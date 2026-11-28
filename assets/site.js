@@ -26,6 +26,16 @@ function vars(g,given){
     o.Grade=age<5?"Pre-K":age===5?"Kindergarten":ord(Math.min(12,age-5))+" grade";}
   if(o.Years!==undefined)o.Years=String(Math.max(1,parseInt(o.Years,10)||1));
   if(o.Sib!==undefined){o.sib=o.Sib.toLowerCase();o.Initial=(o.Kid||"M").charAt(0).toUpperCase();}
+  if(o.Pet!==undefined){const f=o.Sex==="Girl",dog=o.Kind!=="Cat",mem=/^Forever/.test(o.Ed||""),kind=dog?"dog":"cat",yt=o.Years==="1"?"1 year":o.Years+" years",P=o.Pet;
+    Object.assign(o,{he:f?"she":"he",He:f?"She":"He",his:f?"her":"his",His:f?"Her":"His",kind,YearsTxt:yt,Copy:"another family member",CopyShort:"another family member",
+      Title:mem?`Forever Our Good ${f?"Girl":"Boy"}`:`All About ${P}`,
+      Sub:mem?`${P}, our ${kind}. ${+o.Years<=18?cap(WORDS[+o.Years]):o.Years} good year${o.Years==="1"?"":"s"}.`:`Our ${kind}, ${yt} and counting`,
+      Intro:mem?`This is a book about ${P}'s whole life, and most of it is funny.`:`Everyone at our house knows ${P}. This book is for everyone who doesn't yet.`,
+      Loves:dog?"The squeaky duck, the back seat with the window down, and whoever is holding the cheese.":"The sunny spot on the stairs, the box the new shoes came in, and knocking one thing off the table every morning.",
+      Worst:dog?"One whole birthday cake, off the counter, while everyone was singing in the other room.":"Sitting on the keyboard during a very important video call. Twice.",
+      LastQ:mem?"What we'll always remember":`How ${P} says hello`,
+      LastA:mem?(dog?`You waited at the window every afternoon, and you were never once late.`:`You always slept on whoever was saddest that day, and you always knew who it was.`):(dog?"The back half wags first. Then the front half falls over.":"One slow blink from the top of the fridge, then a thump, then a lot of talking."),
+      LastNote:mem?`Thank you for every year, ${P}. Love, your family.`:`Written by the family. Checked by the ${kind}.`});}
   return o;
 }
 const fill=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>k in o?esc(o[k]):m);
@@ -220,7 +230,7 @@ function valentines(){
   <section class="stack"><h2>Start early</h2><p>Every book needs a few days for your answers, a few for us to make it, then printing and the mail. The sooner you start, the less you'll worry.</p></section></div>`;
 }
 /* ---------- "On its way" reveal card: free with every order, so nobody is empty-handed while the book prints ---------- */
-const REVEAL_TO={"in-my-words":o=>o.Rel,"fridge-gallery":()=>"Grandma","two-sides":o=>o.B,"grandpas-stories":o=>o.Elder,"the-year-you-were":o=>o.Kid,"big-sibling":o=>o.Kid,"from-all-of-us":o=>o.Honoree,"family-epic":o=>"the "+o.Family};
+const REVEAL_TO={"in-my-words":o=>o.Rel,"fridge-gallery":()=>"Grandma","two-sides":o=>o.B,"grandpas-stories":o=>o.Elder,"the-year-you-were":o=>o.Kid,"big-sibling":o=>o.Kid,"our-pet":o=>/^Forever/.test(o.Ed||"")?o.Pet+"'s family":o.Pet,"from-all-of-us":o=>o.Honoree,"family-epic":o=>"the "+o.Family};
 const revealUrl=(g,given)=>{const q=giftUrl(g,given,null).split("?")[1];return `${root}reveal.html?gift=${g.id}${q?"&"+q:""}`;};
 function revealCard(g,to,from,msg,arrive,gift10){
   return `<div class="rv-card" id="rv-card">
@@ -324,7 +334,7 @@ function gift(){
    <p class="notice rv-line">Every order comes with a free printable "on its way" card and the full preview pages to show on the day. <a id="rv-link" href="${revealUrl(g,given)}">See the card</a></p></div>
    <div class="stack-lg">${g.photo?`<figure class="p-photo">${img(g.id,g.photo)}</figure>`:""}${full?"":`<div class="book" id="book" tabindex="0" aria-label="Sample book"></div>`}
     ${full?"":`<form class="panel" id="mine" onsubmit="return false"><h3>Make the sample yours</h3><p class="notice">Type real names to see how your book would read. Nothing is saved.</p>
-     <div class="fields">${g.fields.map((f,i)=>fieldHtml(f,given[f.k],"f"+i)).join("")}</div></form>`}${dedHtml()}${saveHtml()}</div></section>${g.id==="in-my-words"?`<p class="md-line"><b>Mother's Day edition:</b> All About Mom, with questions all about her and a spring cover. <a href="${root}mothers-day.html">See it</a>, or <a href="${root}secret-helper.html">make it in secret</a> so every email goes to you.</p>`:""}
+     <div class="fields">${g.fields.map((f,i)=>fieldHtml(f,given[f.k],"f"+i)).join("")}</div></form>`}${dedHtml()}${saveHtml()}</div></section>${g.id==="in-my-words"?`<p class="md-line"><b>Mother's Day edition:</b> All About Mom, with questions all about her and a spring cover. <a href="${root}mothers-day.html">See it</a>, or <a href="${root}secret-helper.html">make it in secret</a> so every email goes to you.</p>`:""}${g.id==="from-all-of-us"?`<p class="md-line"><b>Teacher Appreciation Week, May 3 to 7:</b> a class book where every family adds a drawing and one line, and can add its own copy for ${money(half(g))}. <a href="${root}teacher.html">See the class book</a>.</p>`:""}
   ${g.series?`<section class="stack-lg series" id="series"></section>`:""}
   ${full?fullBookHtml(g,given):""}
   ${g.look&&!full?`<section class="stack-lg look" id="look"><div class="stack"><h2>Look inside</h2><p class="notice">Real page spreads from a sample book. Printed as an 8.5 × 8.5 in hardcover. The family and drawings here are made up.</p></div>
@@ -425,7 +435,7 @@ function chooser(){
   const ans={};let step=0;
   const STEPS=["occ","to","from","names","budget","result"];
   const role={mom:"Mom",dad:"Dad",grandma:"Grandma",grandpa:"Grandpa"};
-  const OCC={birthday:"a birthday",anniversary:"an anniversary",mothers:"Mother's Day",fathers:"Father's Day",valentines:"Valentine's Day",holidays:"the holidays",grandparent:"Grandparents Day",schoolyear:"the end of the school year",graduation:"a graduation",retirement:"a retirement or farewell",teacher:"thanking a teacher or coach",baby:"a new baby",just:"any day"};
+  const OCC={birthday:"a birthday",anniversary:"an anniversary",mothers:"Mother's Day",fathers:"Father's Day",valentines:"Valentine's Day",holidays:"the holidays",grandparent:"Grandparents Day",schoolyear:"the end of the school year",graduation:"a graduation",retirement:"a retirement or farewell",teacher:"thanking a teacher or coach",baby:"a new baby",pet:"a pet",just:"any day"};
   const TO={mom:"Mom",dad:"Dad",grandma:"Grandma",grandpa:"Grandpa",partner:"your partner",parents:"your parents",child:"a child",family:"the whole family",coworker:"a coworker",teacher:"a teacher or coach",friend:"a friend"};
   const FROM={me:"you",mekids:"you and the kids",kids:"the kids",family:"your family",group:"a group"};
   const kidGiving=()=>ans.from==="kids"||ans.from==="mekids";
@@ -492,7 +502,7 @@ function chooser(){
       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="${giftUrl(best.g,v,need)}">See this gift with your names</a><a class="btn ghost" href="${(u=>u+(u.includes("?")?"&":"?")+"two="+(pairFor(best.g)+1)+"#pair")(giftUrl(best.g,v,need))}">Make it two</a><a class="btn ghost" href="#" data-soon>Start this gift</a></div></div>
      <div class="book" id="rbook" tabindex="0" aria-label="Sample book with your names"></div></div>
     <section class="stack-lg"><h3>Also good</h3><div class="cards">${alts.map(a=>`<a class="card" href="${giftUrl(a.g,mapTo(a.g),need)}"><div class="art">${pic(a.g)}</div><div class="body"><h3>${esc(a.g.name)}</h3><p>${esc(a.why[0]||a.g.forLine)}${a.warn.length?". "+esc(a.warn[0]):""}</p><span class="price">$${a.g.price} <small>2nd book half off</small></span></div></a>`).join("")}</div>
-     <p><button type="button" class="linkish" data-restart>Start over</button> or <a href="${root}index.html#gifts">see all eight gifts</a></p></section>`;
+     <p><button type="button" class="linkish" data-restart>Start over</button> or <a href="${root}index.html#gifts">see all nine gifts</a></p></section>`;
     book(document.getElementById("rbook"),best.g,v);
     host.scrollIntoView({behavior:"smooth",block:"start"});
   }
@@ -529,7 +539,7 @@ function thanks(){
     <label class="fld"><span>A message you can send</span><textarea id="ref-msg" rows="3" readonly></textarea></label>
     <div class="upl"><button type="button" class="btn" id="ref-copy">Copy the message</button><button type="button" class="btn ghost" id="ref-share" hidden>Share</button></div>
     <p class="notice" id="ref-note" aria-live="polite">A sample. On the real site the code is made for your order. Nothing here is saved or sent.</p></div></section>
-  <section class="panel stack bday" id="bday"><span class="eyebrow">One quick question</span><h2>When's ${esc(kidName)}'s birthday?</h2>
+  <section class="panel stack bday" id="bday"${g.id==="our-pet"?" hidden":""}><span class="eyebrow">One quick question</span><h2>When's ${esc(kidName)}'s birthday?</h2>
    <p>We'll email you once a year, 3 weeks before it, with the next book in the series. That's all we send. Unsubscribe anytime.</p>
    <div class="save-row"><label class="fld"><span>Birthday</span><input type="date" id="bday-date" max="${iso(today())}"></label><button type="button" class="btn" id="bday-save">Remind me</button></div>
    <p class="notice" id="bday-msg" aria-live="polite">Optional. A sample. On the real site this is saved with your order. Nothing here is saved or sent.</p><div id="bday-mail"></div></section>
@@ -667,5 +677,90 @@ function helper(){
      </div><p class="hp-mom"><b>Emails to ${mom?esc(mom):r}: none.</b> Not the preview, not the reminder, not the shipping notice.</p>`;});
 }
 
-chrome();home();valentines();mothers();helper();thanks();reveal();gift();chooser();
+/* ---------- Teacher class book: From All of Us, for a class ---------- */
+function teacherCover(o){
+  const n=String(o.T||"Ms. Rivera"),fs=Math.max(22,Math.min(46,Math.floor(560/Math.max(8,n.length))));
+  const kids=[["#e5484d","#f1c27d"],["#2f6fdb","#8d5524"],["#f5c518","#e0ac69"],["#3fa34d","#c68642"],["#8a4fd1","#f1c27d"]].map(([c,s],i)=>{const x=72+i*64,up=i%2===0;
+    return `<g><path d="M${x-12} 318 L${x-26} ${up?286:330}" stroke="${s}" stroke-width="8" stroke-linecap="round"/><path d="M${x+12} 318 L${x+26} ${up?286:330}" stroke="${s}" stroke-width="8" stroke-linecap="round"/><rect x="${x-18}" y="306" width="36" height="46" rx="14" fill="${c}"/><circle cx="${x}" cy="288" r="17" fill="${s}"/><path d="M${x-6} 286h2M${x+5} 286h2" stroke="#2b2540" stroke-width="3" stroke-linecap="round"/><path d="M${x-6} 294q6 5 12 0" stroke="#2b2540" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`;}).join("");
+  return `<svg class="md-cover" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sample cover: Thank you, ${esc(n)}, from all of ${esc(o.Class||"Room 12")}">
+ <rect width="400" height="400" fill="#fdf6e3"/><rect x="26" y="34" width="348" height="186" rx="10" fill="#2f5d50" stroke="#8a5a33" stroke-width="10"/>
+ <text x="200" y="104" text-anchor="middle" font-family="Caveat,cursive" font-size="40" fill="#fffdf7">Thank you,</text>
+ <text x="200" y="162" text-anchor="middle" font-family="Caveat,cursive" font-size="${fs}" fill="#ffd447">${esc(n)}</text>
+ <path d="M60 190h60M290 190h50" stroke="#fffdf7" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+ <rect x="26" y="220" width="348" height="10" fill="#8a5a33"/><circle cx="330" cy="208" r="15" fill="#e5484d"/><path d="M330 194q2 -8 8 -10" stroke="#3fa34d" stroke-width="4" fill="none" stroke-linecap="round"/>
+ ${kids}
+ <text x="200" y="386" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="22" fill="#1c2340">From all of ${esc(o.Class||"Room 12")}</text></svg>`;
+}
+function teacher(){
+  if(document.body.dataset.page!=="teacher")return;
+  const g=G.find(x=>x.id==="from-all-of-us");const own=half(g);
+  const st={T:"Ms. Rivera",Class:"Room 12",Size:24};const urls=[];
+  const pages=[{kid:"Leo",line:"You taught me that mistakes are how your brain grows.",art:"kidRocket",copy:true},
+    {kid:"Priya",line:"Thank you for reading the dragon book two times.",art:"kidCat",copy:false},
+    {kid:"Sam",line:"You let me feed the class fish on my birthday.",art:"kidSun",copy:true}];
+  document.getElementById("app").innerHTML=`<div class="wrap">
+  <section class="hero md-hero"><div class="stack-lg"><div class="stack"><span class="eyebrow">Teacher Appreciation Week, May 3 to 7</span><h1>One book from the whole class</h1>
+   <p class="lede">The room parent shares one link. Every family adds their child's drawing and one line for the teacher. We turn it into a hardcover the teacher keeps for good, not another mug.</p></div>
+   <div><div class="price-big">$${g.price}</div><p class="notice" id="tc-price-line"></p></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#tc-setup">Start the class book</a><a class="btn ghost" href="#tc-family">See what families do</a></div></div>
+   <figure class="md-fig"><div id="tc-cover"></div></figure></section>
+  <section class="stack-lg"><div class="stack"><h2>How it works</h2></div><ol class="how">
+   <li><b>The room parent starts it</b><span>The teacher's name, the class and one link to drop in the class group chat.</span></li>
+   <li><b>Each family adds a page</b><span>A drawing and one line, from any phone. No account, about five minutes.</span></li>
+   <li><b>Families can add their own copy</b><span>The same book for ${money(own)}, half off, paid by that family. Copies ride in the class box for free, or ship home for ${money(SHIP)}.</span></li>
+   <li><b>You check every page first</b><span>The room parent sees the whole book, with one free round of changes, before we print.</span></li></ol></section>
+  <section class="panel stack" id="tc-setup"><h3>For the room parent</h3>
+   <div class="fields">
+    <label class="fld"><span>Teacher's name</span><input type="text" data-k="T" maxlength="40" autocomplete="off" placeholder="Ms. Rivera"></label>
+    <label class="fld"><span>Class</span><input type="text" data-k="Class" maxlength="40" autocomplete="off" placeholder="Room 12"></label>
+    <label class="fld"><span>Families in the class</span><input type="number" data-k="Size" min="5" max="40" placeholder="24"></label></div>
+   <p id="tc-split"></p>
+   <label class="fld"><span>A message for the class group chat</span><textarea id="tc-msg" rows="5" readonly></textarea></label>
+   <div class="upl"><button type="button" class="btn" id="tc-copybtn">Copy the message</button></div>
+   <p class="notice" id="tc-note" aria-live="polite">A sample. On the real site the link is made for your class. Nothing here is saved or sent.</p></section>
+  <section class="stack-lg" id="tc-family"><div class="stack"><h2>What each family sees</h2><p class="lede" id="tc-fam-lede"></p></div>
+   <form class="panel stack" id="tc-form" novalidate>
+    <div class="fields"><label class="fld"><span>Child's first name</span><input type="text" id="tc-kid" maxlength="30" autocomplete="off" placeholder="Maya"></label></div>
+    <label class="fld"><span id="tc-line-label"></span><textarea id="tc-line" rows="2" maxlength="140" placeholder="You always know when I need a turn."></textarea></label>
+    <label class="fld"><span>Their drawing (optional)</span><input type="file" id="tc-file" accept="image/*"></label>
+    <label class="gcopy"><input type="checkbox" id="tc-own"><span><b>Add a copy for our family</b><small id="tc-own-sub"></small></span><em>+${money(own)}</em></label>
+    <div><button type="submit" class="btn">Add our page</button></div>
+    <p class="notice" id="tc-fmsg" aria-live="polite">On this test site your drawing stays on your device. Nothing is uploaded.</p></form>
+   <p class="tc-tally" id="tc-tally" aria-live="polite"></p>
+   <div class="tc-grid" id="tc-pages"></div></section>
+  <section class="panel hp-two"><div class="stack"><h2>Ready to start ${"{T}"}'s book?</h2><p id="tc-cta-line"></p></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="tc-start" href="#">Start the class book</a><a class="btn ghost" href="${root}gifts/from-all-of-us.html">See From All of Us</a></div></section></div>`;
+  const per=()=>money(Math.ceil(g.price/st.Size*100)/100);
+  const page=p=>`<figure class="tc-page"><div class="tc-art">${p.url?`<img src="${p.url}" alt="${esc(p.kid)}'s drawing">`:fillSvg(art(p.art))}</div><figcaption><p class="said">“${esc(p.line)}”</p><p class="who">${esc(p.kid)}${p.copy?`<span class="tc-copy">+ own copy</span>`:""}</p></figcaption></figure>`;
+  const tally=()=>{const c=pages.filter(p=>p.copy).length;
+    document.getElementById("tc-pages").innerHTML=pages.map(page).join("");
+    document.getElementById("tc-tally").innerHTML=`<b>${pages.length} of ${st.Size} families</b> have added a page. ${c} ${c===1?"family has":"families have"} added their own copy, ${money(own)} each, paid by them. The room parent pays only for the class book.`;};
+  const show=()=>{const o={T:st.T,Class:st.Class};
+    document.getElementById("tc-cover").innerHTML=teacherCover(o);
+    document.getElementById("tc-price-line").textContent=`For the class book, about ${per()} a family when ${st.Size} families split it. Each family can add its own copy for ${money(own)}.`;
+    document.getElementById("tc-split").innerHTML=`<b>${money(g.price)} for the class book</b> is about ${per()} a family across ${st.Size} families. Shipping is free.`;
+    document.getElementById("tc-msg").value=`Hi ${st.Class} families! For Teacher Appreciation Week we're making ${st.T} a book from the whole class. Each child adds one drawing and one line, which takes about five minutes: [class link]. The book is ${money(g.price)} for the class, about ${per()} a family if we split it. Want a copy for your own family? It's ${money(own)}, half off, when you add your page.`;
+    document.getElementById("tc-fam-lede").textContent=`The link opens one short page. This is it, working: add a page and watch ${st.T}'s book fill up.`;
+    document.getElementById("tc-line-label").textContent=`One line for ${st.T}, in your child's words (140 characters)`;
+    document.getElementById("tc-own-sub").textContent=`The same book about ${st.T}, half off, so your child keeps the class's thank-you too.`;
+    document.querySelector(".hp-two h2").textContent=`Ready to start ${st.T}'s book?`;
+    document.getElementById("tc-cta-line").textContent=`${money(g.price)} for the class book with every family's page, signed. Each family's own copy is ${money(own)}.`;
+    document.getElementById("tc-start").href=giftUrl(g,{Honoree:st.T,Org:st.Class},null);tally();};
+  show();
+  document.getElementById("tc-setup").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value.trim();
+    if(k==="Size"){const n=parseInt(v,10);st.Size=n>=5&&n<=40?n:24;}else st[k]=v||{T:"Ms. Rivera",Class:"Room 12"}[k];show();});
+  const note=document.getElementById("tc-note");
+  document.getElementById("tc-copybtn").onclick=()=>{const t=document.getElementById("tc-msg").value;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>note.textContent="Copied. Paste it into the class group chat.",()=>{document.getElementById("tc-msg").select();note.textContent="Select the message and copy it.";});};
+  document.getElementById("tc-form").addEventListener("submit",e=>{e.preventDefault();const m=document.getElementById("tc-fmsg");
+    const kid=document.getElementById("tc-kid").value.trim(),line=document.getElementById("tc-line").value.trim(),f=document.getElementById("tc-file").files[0],cp=document.getElementById("tc-own").checked;
+    if(!kid){m.textContent="Add your child's first name.";return;}
+    if(!line){m.textContent=`Add one line for ${st.T}.`;return;}
+    if(pages.length>=st.Size){m.textContent=`Every family in ${st.Class} has a page already. Raise the class size above to add more.`;return;}
+    let url="";if(f&&/^image\//.test(f.type)){url=URL.createObjectURL(f);urls.push(url);}
+    pages.push({kid:kid.slice(0,30),line:line.slice(0,140),art:["kidHeart","kidHouse","kidFamily","kidDino"][pages.length%4],copy:cp,url});
+    e.target.reset();m.textContent=`${kid}'s page is in.${cp?` Your copy is ${money(own)}, paid at checkout on the real site.`:""} It stays on your device on this test site.`;tally();});
+}
+
+chrome();home();valentines();mothers();helper();teacher();thanks();reveal();gift();chooser();
 })();

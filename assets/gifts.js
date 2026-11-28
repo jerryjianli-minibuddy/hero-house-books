@@ -129,6 +129,27 @@ window.HHGifts=[
  ]}
 },
 {
+ id:"our-pet", name:"All About Our Pet", short:"All About Biscuit",
+ tags:["parents","kids"], forLine:"For a dog or cat the family loves, or one you're missing", card:"pet",
+ tagline:"Send photos of your dog or cat and a few answers. We make a funny, true book about them: the favorite spot, the worst crime, the way they say hello. A gentle Forever edition remembers a pet you've lost.",
+ price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 32 pages, free shipping on two books",
+ pair:[["A copy for another family member","The same book, for a grown kid, a grandparent or the pet sitter who loved {Pet} too."],["A book for your other pet","{Pet}'s housemate gets a book of their own."]],
+ facts:[["Who buys it","Pet families, and friends of someone who just lost a pet"],["The moment","A gotcha day, the holidays, or saying goodbye"],["Works for","Dogs and cats, any age"],["You see it first","Every page, with one free round of changes"]],
+ fit:{occ:["pet","birthday","holidays","just"],to:["family","child","friend","partner","parents","mom","dad"],from:["me","mekids","kids","family","group"]},
+ time:{collect:2,make:3,needs:"10 to 20 photos of your pet and a few answers about them"},
+ fields:[{k:"Pet",label:"Pet's name",def:"Biscuit"},{k:"Kind",label:"Dog or cat",type:"select",opts:["Dog","Cat"],def:"Dog"},{k:"Sex",label:"Boy or girl",type:"select",opts:["Boy","Girl"],def:"Boy"},{k:"Ed",label:"Edition",type:"select",opts:["All About","Forever (in memory)"],def:"All About"},{k:"Years",label:"Years with you",type:"number",min:1,max:25,def:9}],
+ why:"Most families have hundreds of pet photos and nowhere to put them but a phone. This puts the best ones on a shelf, with the stories that go with them. And when a pet dies, the Forever edition gives the family something to hold that isn't another sympathy card.",
+ how:[["Send photos","10 to 20 of your pet, the silly ones too."],["Answer a few questions","Favorite spot, worst crime, how they say hello, the nickname only your house uses."],["We make the book","A person on our team writes it around your answers, with crayon doodles drawn on your photos."],["See it first","You get every page to check and one free round of changes before we print."]],
+ inside:["A cover with your pet, from your photo","The day they came home","Favorite spot, favorite toy, worst crime","How they say hello","A page of the family's best photos","In the Forever edition, a gentle last page and room for everyone to write a memory"],
+ faq:[["Is the Forever edition sad?","Mostly it's happy, because it's about their whole life. Only the last page says goodbye, gently, in your family's words."],["Can I send it to a friend who lost a pet?","Yes. A few photos and the pet's name are enough. Leave the questions you can't answer blank, and we keep the book to what you know."],["What about other animals?","Dogs and cats first. Tell us about your rabbit and we'll see."],["Do you use AI to write it?","No. A person on our team writes it from your answers, and you check every page."]],
+ sample:{title:"{Title}", caption:"Sample book. {Pet} and the family are made up.", spreads:[
+  [{art:"pet",arg:"{Kind}"},{html:`<h4>{Title}</h4><p class="small">{Sub}</p><p>{Intro}</p>`}],
+  [{art:"kidHouse"},{html:`<p class="who">The day {he} came home</p><p>{Pet} was smaller than a shoebox and cried the whole way home. By bedtime {he} had picked a spot on the couch, and {he} has kept it for {YearsTxt}.</p>`}],
+  [{html:`<p class="who">Things {Pet} loves</p><p>{Loves}</p><p class="who">Worst crime</p><p>{Worst}</p>`},{art:"kidHeart"}],
+  [{art:"pet",arg:"{Kind}"},{html:`<p class="who">{LastQ}</p><p class="said">"{LastA}"</p><p class="small">{LastNote}</p>`}]
+ ]}
+},
+{
  id:"from-all-of-us", look:3, photo:"Coworkers gathered around a desk with an open book of handwritten thank-you notes and flowers", name:"From All of Us", short:"Thank You, Denise",
  tags:["coworkers"], forLine:"For a coworker, coach, teacher or graduate, from the whole group", card:"office",
  tagline:"Everyone adds a memory through one link. We turn the notes into a real hardcover for a retirement, a farewell, a graduation or the end of the season.",
@@ -172,7 +193,7 @@ window.HHGifts=[
 
 /* Choosing helpers shared by the chooser and gift pages */
 window.HHChoose={
- occasions:[["birthday","A birthday"],["anniversary","An anniversary"],["mothers","Mother's Day"],["fathers","Father's Day"],["valentines","Valentine's Day"],["holidays","The holidays"],["grandparent","Grandparents Day"],["schoolyear","End of the school year"],["graduation","A graduation"],["retirement","A retirement or farewell"],["teacher","Thanking a teacher or coach"],["baby","A new baby"],["just","Just because"]],
+ occasions:[["birthday","A birthday"],["anniversary","An anniversary"],["mothers","Mother's Day"],["fathers","Father's Day"],["valentines","Valentine's Day"],["holidays","The holidays"],["grandparent","Grandparents Day"],["schoolyear","End of the school year"],["graduation","A graduation"],["retirement","A retirement or farewell"],["teacher","Thanking a teacher or coach"],["baby","A new baby"],["pet","A pet, or remembering one"],["just","Just because"]],
  recipients:[["mom","Mom"],["dad","Dad"],["grandma","Grandma"],["grandpa","Grandpa"],["partner","My partner"],["parents","My parents, as a couple"],["child","A child"],["family","The whole family"],["coworker","A coworker or boss"],["teacher","A teacher or coach"],["friend","A friend"]],
  givers:[["me","Just me"],["mekids","Me and the kids"],["kids","The kids"],["family","Our family"],["group","A group: coworkers, a class, a team, friends"]],
  budgets:[["50","Under $50: one book"],["80","Under $80: two $49 books fit"],["any","Whatever it takes"]],

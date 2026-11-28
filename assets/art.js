@@ -100,5 +100,23 @@ A.bigSib=(s)=>flat(`<rect width="400" height="400" fill="#fdeef2"/><rect y="300"
 A.kidBaby=()=>crayon(`<ellipse cx="200" cy="190" rx="70" ry="92" stroke="${P.sky}" fill="${P.sky}" fill-opacity=".3"/><circle cx="200" cy="112" r="40" stroke="${P.skin2}"/>
  <path d="M180 108 q8 7 16 0M206 108 q8 7 16 0" stroke="${P.blk}"/><path d="M190 128 q10 8 20 0" stroke="${P.red}"/><path d="M196 72 q6 -16 14 -2" stroke="${P.brn}"/>
  <path d="M300 70 h28 l-28 30 h28M330 40 h20 l-20 22 h20" stroke="${P.blu}"/><path d="M80 250 l10 -20 l10 20 l-22 -12 h24z" stroke="${P.yel}"/>`);
+A.pet=(k)=>{const cat=String(k||"").toLowerCase()==="cat";return flat(`<rect width="400" height="400" fill="#eef4fb"/><rect y="290" width="400" height="110" fill="#d9c3a5"/><ellipse cx="200" cy="330" rx="150" ry="34" fill="#c0504d" opacity=".85"/><ellipse cx="200" cy="330" rx="118" ry="24" fill="none" stroke="#fffdf7" stroke-width="4" stroke-dasharray="10 8"/>
+ <circle cx="330" cy="70" r="24" fill="#ffd447"/><path d="M60 80 c-6 -11 -20 -5 -14 6 l14 12 l14 -12 c6 -11 -8 -17 -14 -6z" fill="#f26fa8"/>
+ ${cat?`<path d="M262 300 q60 -10 40 -70 q-10 -26 -24 -8" stroke="#7a7f8c" stroke-width="16" fill="none" stroke-linecap="round"/>
+ <ellipse cx="200" cy="262" rx="70" ry="58" fill="#8e93a1"/><ellipse cx="200" cy="276" rx="34" ry="34" fill="#e9e6df"/>
+ <ellipse cx="168" cy="318" rx="18" ry="10" fill="#e9e6df"/><ellipse cx="232" cy="318" rx="18" ry="10" fill="#e9e6df"/>
+ <path d="M146 150 L152 92 L188 128 Z" fill="#8e93a1"/><path d="M254 150 L248 92 L212 128 Z" fill="#8e93a1"/><path d="M156 138 L158 108 L178 128 Z" fill="#f6b3c8"/><path d="M244 138 L242 108 L222 128 Z" fill="#f6b3c8"/>
+ <circle cx="200" cy="166" r="58" fill="#8e93a1"/><path d="M180 128 q4 -10 8 0M196 124 q4 -10 8 0M212 128 q4 -10 8 0" stroke="#6c7180" stroke-width="4" fill="none"/>
+ <ellipse cx="178" cy="162" rx="9" ry="12" fill="#3fa34d"/><ellipse cx="222" cy="162" rx="9" ry="12" fill="#3fa34d"/><ellipse cx="178" cy="163" rx="3" ry="9" fill="#2b2540"/><ellipse cx="222" cy="163" rx="3" ry="9" fill="#2b2540"/>
+ <path d="M194 184 h12 l-6 7z" fill="#f26fa8"/><path d="M200 191 q-8 10 -16 4M200 191 q8 10 16 4" stroke="#2b2540" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M150 186 h-34M150 194 l-32 8M250 186 h34M250 194 l32 8" stroke="#fffdf7" stroke-width="3" stroke-linecap="round"/>`
+ :`<path d="M262 270 q46 -18 52 -64" stroke="#b07a42" stroke-width="16" fill="none" stroke-linecap="round"/>
+ <ellipse cx="200" cy="262" rx="74" ry="60" fill="#c98b4f"/><ellipse cx="200" cy="280" rx="36" ry="36" fill="#f3dcb8"/>
+ <ellipse cx="166" cy="318" rx="20" ry="11" fill="#f3dcb8"/><ellipse cx="234" cy="318" rx="20" ry="11" fill="#f3dcb8"/>
+ <circle cx="200" cy="164" r="62" fill="#c98b4f"/><ellipse cx="200" cy="196" rx="34" ry="26" fill="#f3dcb8"/>
+ <path d="M144 124 q-30 10 -24 74 q16 10 30 -12 q4 -34 4 -56z" fill="#8a5a33"/><path d="M256 124 q30 10 24 74 q-16 10 -30 -12 q-4 -34 -4 -56z" fill="#8a5a33"/>
+ <circle cx="178" cy="158" r="8" fill="#2b2540"/><circle cx="222" cy="158" r="8" fill="#2b2540"/><circle cx="181" cy="155" r="2.5" fill="#fffdf7"/><circle cx="225" cy="155" r="2.5" fill="#fffdf7"/>
+ <ellipse cx="200" cy="184" rx="13" ry="9" fill="#2b2540"/><path d="M200 193 v8 M200 201 q-10 8 -18 2M200 201 q10 8 18 2" stroke="#2b2540" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M194 206 q6 18 12 0z" fill="#f26fa8"/><rect x="160" y="222" width="80" height="12" rx="6" fill="#2f6fdb"/><circle cx="200" cy="242" r="9" fill="#ffd447"/>`}`);};
 window.HHArt=A;
 })();

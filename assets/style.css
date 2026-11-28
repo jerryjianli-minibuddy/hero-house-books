@@ -560,3 +560,12 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .hp-mom{margin:0;padding:10px 12px;border-radius:10px;background:var(--teal-soft);font-size:14.5px}
 .hp-two h2{margin:0}
 .hp-banner{margin:0;padding:10px 12px;border-radius:10px;background:var(--teal-soft);border:1.5px dashed var(--accent);font-size:14.5px}
+.tc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.tc-page{margin:0;background:#fffdf7;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.tc-art svg,.tc-art img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;background:#fff}
+.tc-page figcaption{display:flex;flex-direction:column;gap:4px}
+.tc-page .said{margin:0;font-family:var(--hand);font-size:20px;line-height:1.15;color:#1e2a5a}
+.tc-page .who{margin:0;font-size:12px;color:#6b6f86;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tc-copy{text-transform:none;letter-spacing:0;font-size:12px;background:var(--teal-soft);color:var(--ink);padding:2px 8px;border-radius:999px}
+.tc-tally{margin:0}
+#tc-msg,#tc-line{font:inherit;font-size:15px;line-height:1.45}

@@ -118,5 +118,16 @@ A.pet=(k)=>{const cat=String(k||"").toLowerCase()==="cat";return flat(`<rect wid
  <circle cx="178" cy="158" r="8" fill="#2b2540"/><circle cx="222" cy="158" r="8" fill="#2b2540"/><circle cx="181" cy="155" r="2.5" fill="#fffdf7"/><circle cx="225" cy="155" r="2.5" fill="#fffdf7"/>
  <ellipse cx="200" cy="184" rx="13" ry="9" fill="#2b2540"/><path d="M200 193 v8 M200 201 q-10 8 -18 2M200 201 q10 8 18 2" stroke="#2b2540" stroke-width="3" fill="none" stroke-linecap="round"/>
  <path d="M194 206 q6 18 12 0z" fill="#f26fa8"/><rect x="160" y="222" width="80" height="12" rx="6" fill="#2f6fdb"/><circle cx="200" cy="242" r="9" fill="#ffd447"/>`}`);};
+A.grad=(name)=>flat(`<rect width="400" height="400" fill="#eaf3fb"/><rect y="320" width="400" height="80" fill="#cfe3c4"/>
+ <rect x="48" y="70" width="54" height="260" rx="4" fill="#e9cf9f" stroke="#b98d4d" stroke-width="3"/>
+ ${[0,1,2,3,4,5,6,7,8,9,10,11,12].map(i=>`<line x1="48" y1="${310-i*18}" x2="${i%4===0?84:70}" y2="${310-i*18}" stroke="#8a5a33" stroke-width="3"/>`).join("")}
+ <path d="M64 296 l14 0 M66 242 l12 0 M64 170 l16 0 M66 98 l14 0" stroke="#e5484d" stroke-width="5" stroke-linecap="round"/>
+ <g transform="translate(250 130) rotate(-14)"><path d="M-80 0 L0 -36 L80 0 L0 36 Z" fill="#1c2340"/><path d="M-46 14 L-46 50 Q0 74 46 50 L46 14 L0 36 Z" fill="#26305e"/>
+  <circle cx="0" cy="0" r="6" fill="#f2a900"/><path d="M0 0 Q40 10 52 52" stroke="#f2a900" stroke-width="5" fill="none"/><rect x="46" y="50" width="12" height="22" rx="4" fill="#f2a900"/></g>
+ <g transform="translate(250 290) rotate(-8)"><rect x="-70" y="-16" width="140" height="32" rx="16" fill="#fffdf7" stroke="#c9b48a" stroke-width="3"/><ellipse cx="70" cy="0" rx="8" ry="16" fill="#f3e6c8" stroke="#c9b48a" stroke-width="3"/>
+  <rect x="-10" y="-17" width="20" height="34" fill="#e5484d"/><path d="M0 16 l-14 26 M0 16 l14 26" stroke="#e5484d" stroke-width="6" stroke-linecap="round"/></g>
+ <g fill="#f5c518"><path d="M150 60 l5 12 l13 1 l-10 8 l3 13 l-11 -7 l-11 7 l3 -13 l-10 -8 l13 -1z"/><path d="M350 60 l4 9 l10 1 l-8 6 l2 10 l-8 -5 l-8 5 l2 -10 l-8 -6 l10 -1z"/></g>
+ <g fill="#f26fa8"><rect x="170" y="210" width="10" height="6" rx="2" transform="rotate(30 175 213)"/><rect x="330" y="200" width="10" height="6" rx="2" transform="rotate(-20 335 203)"/></g>
+ <g fill="#2f6fdb"><rect x="200" y="40" width="10" height="6" rx="2" transform="rotate(-35 205 43)"/><rect x="360" y="250" width="10" height="6" rx="2" transform="rotate(40 365 253)"/></g>`);
 window.HHArt=A;
 })();

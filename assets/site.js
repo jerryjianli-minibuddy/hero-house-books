@@ -36,6 +36,14 @@ function vars(g,given){
       LastQ:mem?"What we'll always remember":`How ${P} says hello`,
       LastA:mem?(dog?`You waited at the window every afternoon, and you were never once late.`:`You always slept on whoever was saddest that day, and you always knew who it was.`):(dog?"The back half wags first. Then the front half falls over.":"One slow blink from the top of the fridge, then a thump, then a lot of talking."),
       LastNote:mem?`Thank you for every year, ${P}. Love, your family.`:`Written by the family. Checked by the ${kind}.`});}
+  if(o.Stage!==undefined){const K=o.Kid,st=o.Stage,little=st==="Preschool"||st==="Kindergarten";
+    const S={"Preschool":["Five","Kindergarten"],"Kindergarten":["Six","First grade"],"8th grade":["Nine","High school"],"High school":["Thirteen","Wherever you go next"]}[st]||["Thirteen","Wherever you go next"];
+    Object.assign(o,{N:S[0],Next:S[1],
+      FirstLabel:little?"Your first birthday":"First day of kindergarten",
+      FirstLine:little?`One candle, two teeth and cake in both ears. ${K} couldn't walk yet but clapped for everything.`:`A backpack bigger than ${K}, and a lunch that came home uneaten because there was too much to talk about.`,
+      MidLabel:little?"Age three":st==="8th grade"?"Fourth grade":"Seventh grade",
+      MidLine:little?`The year of rain boots, every day, even in the sun. ${K}'s first word at preschool was a very loud no.`:st==="8th grade"?"The science fair volcano that worked a little too well, and the first chapter book read under the covers.":"The braces year, the band year, the year of very strong opinions. We kept every one of those opinions, and most of them were right.",
+      Letter:little?`You walked in on the first day holding the door frame. You walk out holding hands with your best friends. ${S[1]} is lucky to get you.`:st==="8th grade"?"You were the smallest one in that first photo. Look at you now. High school is lucky to get you.":"Thirteen first days, and we took a photo every time, even when you rolled your eyes. We'd do every one of them again. Wherever you go next is lucky to get you."});}
   return o;
 }
 const fill=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>k in o?esc(o[k]):m);
@@ -151,6 +159,16 @@ function editionHtml(g,ed){
    ${row("classic","Classic hardcover","8.5 × 8.5 in with a printed cover.",money(g.price))}
    ${row("heirloom","Heirloom edition","Navy linen cover with the title and their name in gold foil on the spine, and a dust jacket with their name on the front. Larger 8.5 × 11 in pages.",money(HEIR),`<span class="linen" aria-hidden="true"><i></i></span>`)}`;
 }
+/* Family Pack: any three books, the first at full price and the other two half off. Three $49 books = $98, ships free. */
+const PACK_N=3;
+const packTotal=gs=>{const p=gs.map(g=>g.price).sort((a,b)=>b-a);return p.reduce((s,x,i)=>s+(i===0?x:x*0.5),0);};
+function packBanner(g){
+  const ids=String(new URLSearchParams(location.search).get("pack")||"").split(",").filter(Boolean),gs=ids.map(i=>G.find(x=>x.id===i)).filter(Boolean);
+  const n=gs.findIndex(x=>x.id===g.id);if(gs.length!==PACK_N||n<0)return"";
+  const q=location.search.replace(/^\?/,"").split("&").filter(s=>/^pack=/.test(s)).join("&");
+  const nx=gs.filter(x=>x.id!==g.id);
+  return `<p class="hp-banner fp-banner"><b>Family Pack, book ${n+1} of ${PACK_N}:</b> all three come to ${money(packTotal(gs))} and ship free. The other two: ${nx.map(x=>`<a href="${root}gifts/${x.id}.html?${q}">${esc(x.name)}</a>`).join(" and ")}.</p>`;
+}
 function pairHtml(g,o,pick,sibName,p1,ship,note,heir){
   const row=(v,title,sub,add)=>`<label class="pair-opt${pick===v?" on":""}"><input type="radio" name="two" value="${v}"${pick===v?" checked":""}><span><b>${title}</b>${sub?`<small>${sub}</small>`:""}</span><em>${add}</em></label>`;
   const two=pick!=="none";
@@ -230,7 +248,7 @@ function valentines(){
   <section class="stack"><h2>Start early</h2><p>Every book needs a few days for your answers, a few for us to make it, then printing and the mail. The sooner you start, the less you'll worry.</p></section></div>`;
 }
 /* ---------- "On its way" reveal card: free with every order, so nobody is empty-handed while the book prints ---------- */
-const REVEAL_TO={"in-my-words":o=>o.Rel,"fridge-gallery":()=>"Grandma","two-sides":o=>o.B,"grandpas-stories":o=>o.Elder,"the-year-you-were":o=>o.Kid,"big-sibling":o=>o.Kid,"our-pet":o=>/^Forever/.test(o.Ed||"")?o.Pet+"'s family":o.Pet,"from-all-of-us":o=>o.Honoree,"family-epic":o=>"the "+o.Family};
+const REVEAL_TO={"in-my-words":o=>o.Rel,"fridge-gallery":()=>"Grandma","two-sides":o=>o.B,"grandpas-stories":o=>o.Elder,"the-year-you-were":o=>o.Kid,"big-sibling":o=>o.Kid,"far-youve-come":o=>o.Kid,"our-pet":o=>/^Forever/.test(o.Ed||"")?o.Pet+"'s family":o.Pet,"from-all-of-us":o=>o.Honoree,"family-epic":o=>"the "+o.Family};
 const revealUrl=(g,given)=>{const q=giftUrl(g,given,null).split("?")[1];return `${root}reveal.html?gift=${g.id}${q?"&"+q:""}`;};
 function revealCard(g,to,from,msg,arrive,gift10){
   return `<div class="rv-card" id="rv-card">
@@ -325,7 +343,7 @@ function gift(){
   const full=!!(g.book&&window.HHBook&&window.HHBooks&&HHBooks[g.id]);
   const main=document.getElementById("app");
   main.innerHTML=`<div class="wrap">
-  <section class="p-hero"><div class="stack-lg">${qs.get("helper")==="1"?`<p class="hp-banner"><b>Secret helper:</b> every preview and email goes to you, never to ${esc(vars(g,given).Rel||"them")}.</p>`:""}<div class="stack"><span class="eyebrow">${esc(g.forLine)}</span><h1>${esc(g.name)}</h1><p class="lede">${esc(g.tagline)}</p></div>
+  <section class="p-hero"><div class="stack-lg">${qs.get("helper")==="1"?`<p class="hp-banner"><b>Secret helper:</b> every preview and email goes to you, never to ${esc(vars(g,given).Rel||"them")}.</p>`:""}${packBanner(g)}<div class="stack"><span class="eyebrow">${esc(g.forLine)}</span><h1>${esc(g.name)}</h1><p class="lede">${esc(g.tagline)}</p></div>
    <div><div class="price-big" id="price-big">$${g.price}</div><p class="notice" id="price-note">${esc(g.priceNote)}</p></div>
    ${heirOk(g)?`<fieldset class="pair" id="edition"></fieldset>`:""}<div id="more"></div><div id="bi"></div><div id="wall"></div>
    <fieldset class="pair" id="pair"></fieldset>${voiceOk(g)?`<div class="voice" id="voice"></div>`:""}<div id="shipbar"></div>
@@ -334,7 +352,7 @@ function gift(){
    <p class="notice rv-line">Every order comes with a free printable "on its way" card and the full preview pages to show on the day. <a id="rv-link" href="${revealUrl(g,given)}">See the card</a></p></div>
    <div class="stack-lg">${g.photo?`<figure class="p-photo">${img(g.id,g.photo)}</figure>`:""}${full?"":`<div class="book" id="book" tabindex="0" aria-label="Sample book"></div>`}
     ${full?"":`<form class="panel" id="mine" onsubmit="return false"><h3>Make the sample yours</h3><p class="notice">Type real names to see how your book would read. Nothing is saved.</p>
-     <div class="fields">${g.fields.map((f,i)=>fieldHtml(f,given[f.k],"f"+i)).join("")}</div></form>`}${dedHtml()}${saveHtml()}</div></section>${g.id==="in-my-words"?`<p class="md-line"><b>Mother's Day edition:</b> All About Mom, with questions all about her and a spring cover. <a href="${root}mothers-day.html">See it</a>, or <a href="${root}secret-helper.html">make it in secret</a> so every email goes to you.</p><p class="md-line"><b>Father's Day edition:</b> All About Dad, with questions all about him and a summer cover. <a href="${root}fathers-day.html">See it</a>.</p>`:""}${g.id==="fridge-gallery"||g.id==="the-year-you-were"?`<p class="md-line"><b>Not ready for a book yet?</b> Save the drawings as they come home in the free <a href="${root}art-box.html">Art Box</a>. We send one email in December with everything they made.</p>`:""}${g.id==="from-all-of-us"?`<p class="md-line"><b>Teacher Appreciation Week, May 3 to 7:</b> a class book where every family adds a drawing and one line, and can add its own copy for ${money(half(g))}. <a href="${root}teacher.html">See the class book</a>.</p>`:""}
+     <div class="fields">${g.fields.map((f,i)=>fieldHtml(f,given[f.k],"f"+i)).join("")}</div></form>`}${dedHtml()}${saveHtml()}</div></section>${g.id==="in-my-words"?`<p class="md-line"><b>Mother's Day edition:</b> All About Mom, with questions all about her and a spring cover. <a href="${root}mothers-day.html">See it</a>, or <a href="${root}secret-helper.html">make it in secret</a> so every email goes to you.</p><p class="md-line"><b>Father's Day edition:</b> All About Dad, with questions all about him and a summer cover. <a href="${root}fathers-day.html">See it</a>.</p>`:""}${g.id==="fridge-gallery"||g.id==="the-year-you-were"?`<p class="md-line"><b>Not ready for a book yet?</b> Save the drawings as they come home in the free <a href="${root}art-box.html">Art Box</a>. We send one email in December with everything they made.</p>`:""}${g.id==="from-all-of-us"?`<p class="md-line"><b>Teacher Appreciation Week, May 3 to 7:</b> a class book where every family adds a drawing and one line, and can add its own copy for ${money(half(g))}. <a href="${root}teacher.html">See the class book</a>.</p><p class="md-line"><b>For one graduate:</b> Look How Far You've Come, one photo from every school year and a letter from you. <a href="${root}gifts/far-youve-come.html">See it</a>.</p>`:""}
   ${g.series?`<section class="stack-lg series" id="series"></section>`:""}
   ${full?fullBookHtml(g,given):""}
   ${g.look&&!full?`<section class="stack-lg look" id="look"><div class="stack"><h2>Look inside</h2><p class="notice">Real page spreads from a sample book. Printed as an 8.5 × 8.5 in hardcover. The family and drawings here are made up.</p></div>
@@ -459,6 +477,7 @@ function chooser(){
       case"fridge-gallery":case"the-year-you-were":case"big-sibling":Object.assign(v,{Kid:kidName,Age:kidAge});break;
       case"two-sides":Object.assign(v,{A:ans.giver,B:ans.name,Years:ans.years});break;
       case"grandpas-stories":Object.assign(v,{Elder:ans.name||r,Role:(ans.to==="grandma"||ans.to==="mom")?"Grandma":"Grandpa",Grandkid:ans.kid});break;
+      case"far-youve-come":{const n=+kidAge;Object.assign(v,{Kid:kidName,Stage:kidAge===undefined||kidAge===""?undefined:n<=5?"Preschool":n<=7?"Kindergarten":n<=15?"8th grade":"High school"});break;}
       case"from-all-of-us":Object.assign(v,{Honoree:ans.name,Years:ans.years,Org:ans.org});break;
       case"family-epic":Object.assign(v,{Family:ans.to==="family"?String(ans.name||"").replace(/^the\s+/i,""):undefined,Kid:kidName,Age:kidAge,Place:ans.place});break;
     }
@@ -483,7 +502,7 @@ function chooser(){
     if(k==="from")body=`<h2>Who is it from?</h2>${opts("from",C.givers)}`;
     if(k==="names")body=`<h2>Tell us a little about them</h2><p class="notice">Only used to show you a sample with their names. Nothing is saved. Skip anything you like.</p>
       <div class="fields">${namesFields().map(([fk,fl,ty])=>`<label class="fld"><span>${esc(fl)}</span><input data-a="${fk}" type="${ty}" ${ty==="number"?'inputmode="numeric" min="0" max="99"':'maxlength="40" autocomplete="off"'} value="${esc(ans[fk]||"")}"></label>`).join("")}</div>`;
-    if(k==="budget")body=`<h2>What would you like to spend?</h2><p class="notice">Prices are for one book. A second book is always half off, orders of $69 or more ship free, and group gifts can be split.</p>${opts("budget",C.budgets)}`;
+    if(k==="budget")body=`<h2>What would you like to spend?</h2><p class="notice">Prices are for one book. A second book is always half off, in a Family Pack so is the third, orders of $69 or more ship free, and group gifts can be split.</p>${opts("budget",C.budgets)}`;
     if(k==="result")return result();
     host.innerHTML=`<div class="progress" aria-hidden="true"><span style="width:${Math.round(step/total*100)}%"></span></div><p class="notice">Question ${step+1} of ${total}</p>
       <div class="q">${body}</div>
@@ -501,9 +520,21 @@ function chooser(){
       ${(()=>{const pp=best.g.pair[pairFor(best.g)],o=vars(best.g,v);return `<div class="pair-tip"><b>Make it two for ${money(pairTotal(best.g))}.</b> ${fill(pp[0],o)} is ${money(half(best.g))} more. ${fill(pp[1],o)}</div>`;})()}
       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="${giftUrl(best.g,v,need)}">See this gift with your names</a><a class="btn ghost" href="${(u=>u+(u.includes("?")?"&":"?")+"two="+(pairFor(best.g)+1)+"#pair")(giftUrl(best.g,v,need))}">Make it two</a><a class="btn ghost" href="#" data-soon>Start this gift</a></div></div>
      <div class="book" id="rbook" tabindex="0" aria-label="Sample book with your names"></div></div>
+    <section class="panel stack-lg fpack" id="fpack"><div class="stack"><span class="eyebrow">Family Pack</span><h3>Pick any three books. Three $49 books are ${money(packTotal([{price:49},{price:49},{price:49}]))}.</h3><p class="notice">One for each person on your list. The priciest book is full price, the other two are half off, and the whole order ships free. We picked three that fit your answers. Swap any of them.</p></div>
+     <div class="fp-list" role="group" aria-label="Choose three books">${r.filter(a=>a.g.id!=="from-all-of-us").slice(0,6).map((a,i)=>`<label class="fp-opt${i<PACK_N?" on":""}"><input type="checkbox" value="${a.g.id}"${i<PACK_N?" checked":""}><span class="fp-art" aria-hidden="true">${pic(a.g)}</span><span><b>${esc(a.g.name)}</b><small>${esc(a.g.forLine)}</small></span><em>$${a.g.price}</em></label>`).join("")}</div>
+     <div id="fp-sum" aria-live="polite"></div></section>
     <section class="stack-lg"><h3>Also good</h3><div class="cards">${alts.map(a=>`<a class="card" href="${giftUrl(a.g,mapTo(a.g),need)}"><div class="art">${pic(a.g)}</div><div class="body"><h3>${esc(a.g.name)}</h3><p>${esc(a.why[0]||a.g.forLine)}${a.warn.length?". "+esc(a.warn[0]):""}</p><span class="price">$${a.g.price} <small>2nd book half off</small></span></div></a>`).join("")}</div>
-     <p><button type="button" class="linkish" data-restart>Start over</button> or <a href="${root}index.html#gifts">see all nine gifts</a></p></section>`;
+     <p><button type="button" class="linkish" data-restart>Start over</button> or <a href="${root}index.html#gifts">see all ten gifts</a></p></section>`;
     book(document.getElementById("rbook"),best.g,v);
+    const fp=document.getElementById("fpack");
+    const fpSum=()=>{const boxes=[...fp.querySelectorAll("input[type=checkbox]")],on=boxes.filter(b=>b.checked),gs=on.map(b=>G.find(x=>x.id===b.value));
+      boxes.forEach(b=>{b.disabled=!b.checked&&on.length>=PACK_N;b.closest(".fp-opt").classList.toggle("on",b.checked);});
+      const el=document.getElementById("fp-sum");
+      if(gs.length<PACK_N){el.innerHTML=`<p class="fp-total">Pick ${PACK_N-gs.length} more.</p>`;return;}
+      const full=gs.reduce((s,g)=>s+g.price,0),t=packTotal(gs),q="pack="+gs.map(g=>g.id).join(",");
+      el.innerHTML=`<p class="fp-total"><b>${money(t)} for all three.</b> You save ${money(full-t)}, and shipping is free.</p>
+       <div style="display:flex;gap:10px;flex-wrap:wrap">${gs.map((g,i)=>{const u=giftUrl(g,mapTo(g),null);return `<a class="btn${i?" ghost":""}" href="${u}${u.includes("?")?"&":"?"}${q}">${i?"":"Start with "}${esc(g.name)}</a>`;}).join("")}</div>`;};
+    fp.addEventListener("change",fpSum);fpSum();
     host.scrollIntoView({behavior:"smooth",block:"start"});
   }
   host.addEventListener("click",e=>{

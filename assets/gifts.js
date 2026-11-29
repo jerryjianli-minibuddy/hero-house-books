@@ -150,6 +150,27 @@ window.HHGifts=[
  ]}
 },
 {
+ id:"far-youve-come", gcopy:true, name:"Look How Far You've Come", short:"Look How Far You've Come, Nia",
+ tags:["kids","parents"], forLine:"For a graduate, from preschool to high school", card:"grad",
+ tagline:"One photo from every year, from the very first to the last, with a line about who they were that year. It ends with a letter from you. For preschool, kindergarten, 8th grade and high school graduations.",
+ price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 32 pages, free shipping on two books",
+ pair:[["A copy for {Copy}","The same book, so {Copy} can see every year too."],["A book for a classmate","A best friend graduating the same day. Same book, their photos."]],
+ facts:[["Who buys it","Parents, and grandparents who kept every school photo"],["The moment","Graduation day, and the summer before the next school"],["Works for","Preschool, kindergarten, 8th grade and high school"],["You see it first","Every page, with one free round of changes"]],
+ fit:{occ:["graduation","schoolyear"],to:["child"],from:["me","mekids","family"],ages:[4,18]},
+ time:{collect:2,make:3,needs:"one photo from each year (the school picture is fine) and a short letter from you"},
+ fields:[{k:"Kid",label:"Graduate's name",def:"Nia"},{k:"Stage",label:"Graduating from",type:"select",opts:["Preschool","Kindergarten","8th grade","High school"],def:"High school"},{k:"School",label:"School",def:"Maple Street"},{k:"From",label:"Letter from",def:"Mom and Dad"}],
+ why:"Most families take a first-day photo every year and never see them side by side. Put in a row, they tell the story better than any speech: the missing teeth, the haircut year, the sudden height. The letter at the end is the part they keep.",
+ how:[["Send one photo a year","The first-day photo, the school picture, or any photo from that year."],["Add a line for each year","What they loved, what they said, who the teacher was. Skip any year you like."],["Write the letter","A few lines or a page. We send a few questions if you're stuck, and your answers become the letter."],["See it first","You get every page to check and one free round of changes before we print."]],
+ inside:["A cover with their photo from the first year and the last","One page for every year, with your line about it","A height chart drawn across the years","A page for friends and teachers to sign","Your letter, last"],
+ faq:[["How many photos do I need?","One for each year: about 5 for preschool, 6 for kindergarten, 9 for 8th grade and 13 for high school. A missing year gets a drawing instead."],["What if I'm not good at writing letters?","We send a few questions, like what you hoped for on the first day and what surprised you most. Your answers become the letter, in your words."],["Can grandparents give it?","Yes. Anyone with the photos can make it, and a copy for the grandparents is half off."]],
+ sample:{title:"Look How Far You've Come", caption:"Sample book. {Kid} and {School} are made up.", spreads:[
+  [{art:"grad",arg:"{Kid}"},{html:`<h4>Look How Far You've Come</h4><p class="small">{Kid}, {Stage} graduate, {School}</p><p>{N} years, one photo for each. This is the whole way here.</p>`}],
+  [{art:"kidSun"},{html:`<p class="who">{FirstLabel}</p><p>{FirstLine}</p>`}],
+  [{html:`<p class="who">{MidLabel}</p><p>{MidLine}</p>`},{art:"kidRocket"}],
+  [{art:"kidHeart"},{html:`<p class="who">A letter from {From}</p><p>{Letter}</p><p class="small">Love, {From}</p>`}]
+ ]}
+},
+{
  id:"from-all-of-us", look:3, photo:"Coworkers gathered around a desk with an open book of handwritten thank-you notes and flowers", name:"From All of Us", short:"Thank You, Denise",
  tags:["coworkers"], forLine:"For a coworker, coach, teacher or graduate, from the whole group", card:"office",
  tagline:"Everyone adds a memory through one link. We turn the notes into a real hardcover for a retirement, a farewell, a graduation or the end of the season.",
@@ -196,6 +217,6 @@ window.HHChoose={
  occasions:[["birthday","A birthday"],["anniversary","An anniversary"],["mothers","Mother's Day"],["fathers","Father's Day"],["valentines","Valentine's Day"],["holidays","The holidays"],["grandparent","Grandparents Day"],["schoolyear","End of the school year"],["graduation","A graduation"],["retirement","A retirement or farewell"],["teacher","Thanking a teacher or coach"],["baby","A new baby"],["pet","A pet, or remembering one"],["just","Just because"]],
  recipients:[["mom","Mom"],["dad","Dad"],["grandma","Grandma"],["grandpa","Grandpa"],["partner","My partner"],["parents","My parents, as a couple"],["child","A child"],["family","The whole family"],["coworker","A coworker or boss"],["teacher","A teacher or coach"],["friend","A friend"]],
  givers:[["me","Just me"],["mekids","Me and the kids"],["kids","The kids"],["family","Our family"],["group","A group: coworkers, a class, a team, friends"]],
- budgets:[["50","Under $50: one book"],["80","Under $80: two $49 books fit"],["any","Whatever it takes"]],
+ budgets:[["50","Under $50: one book"],["80","Under $80: two $49 books fit"],["100","Under $100: a Family Pack of three"],["any","Whatever it takes"]],
  SECOND:0.5
 };

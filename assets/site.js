@@ -55,7 +55,7 @@ function chrome(){
   head.innerHTML=`<div class="testbar">Test site. Every person, quote, drawing and photo here is made up, and nothing is for sale yet.</div>
   <div class="offerbar"><b>${OFFER}.</b> One for Mom, one for Grandma. No code needed.</div>
   <header class="site-head"><div class="wrap"><a class="brand" href="${root}index.html">${logo}Hero House Books</a>
-  <nav class="nav" aria-label="Main"><a href="${root}choose.html"><b>Help me choose</b></a><a href="${root}valentines.html">Valentine's</a><a href="${root}mothers-day.html">Mother's Day</a><a href="${root}index.html#gifts">All gifts</a><a href="${root}index.html#how">How it works</a><a href="${root}gallery/maya.html">Sample gallery</a></nav></div></header>`;
+  <nav class="nav" aria-label="Main"><a href="${root}choose.html"><b>Help me choose</b></a><a href="${root}valentines.html">Valentine's</a><a href="${root}mothers-day.html">Mother's Day</a><a href="${root}fathers-day.html">Father's Day</a><a href="${root}art-box.html">Art Box</a><a href="${root}index.html#gifts">All gifts</a><a href="${root}index.html#how">How it works</a><a href="${root}gallery/maya.html">Sample gallery</a></nav></div></header>`;
   document.body.prepend(...head.childNodes);
   const foot=document.createElement("footer");foot.className="site-foot";
   foot.innerHTML=`<div class="wrap"><span>Hero House Books. Real words, real drawings, printed in the USA.</span><span>A test site: no orders, no uploads, nothing saved.</span></div>`;
@@ -334,7 +334,7 @@ function gift(){
    <p class="notice rv-line">Every order comes with a free printable "on its way" card and the full preview pages to show on the day. <a id="rv-link" href="${revealUrl(g,given)}">See the card</a></p></div>
    <div class="stack-lg">${g.photo?`<figure class="p-photo">${img(g.id,g.photo)}</figure>`:""}${full?"":`<div class="book" id="book" tabindex="0" aria-label="Sample book"></div>`}
     ${full?"":`<form class="panel" id="mine" onsubmit="return false"><h3>Make the sample yours</h3><p class="notice">Type real names to see how your book would read. Nothing is saved.</p>
-     <div class="fields">${g.fields.map((f,i)=>fieldHtml(f,given[f.k],"f"+i)).join("")}</div></form>`}${dedHtml()}${saveHtml()}</div></section>${g.id==="in-my-words"?`<p class="md-line"><b>Mother's Day edition:</b> All About Mom, with questions all about her and a spring cover. <a href="${root}mothers-day.html">See it</a>, or <a href="${root}secret-helper.html">make it in secret</a> so every email goes to you.</p>`:""}${g.id==="from-all-of-us"?`<p class="md-line"><b>Teacher Appreciation Week, May 3 to 7:</b> a class book where every family adds a drawing and one line, and can add its own copy for ${money(half(g))}. <a href="${root}teacher.html">See the class book</a>.</p>`:""}
+     <div class="fields">${g.fields.map((f,i)=>fieldHtml(f,given[f.k],"f"+i)).join("")}</div></form>`}${dedHtml()}${saveHtml()}</div></section>${g.id==="in-my-words"?`<p class="md-line"><b>Mother's Day edition:</b> All About Mom, with questions all about her and a spring cover. <a href="${root}mothers-day.html">See it</a>, or <a href="${root}secret-helper.html">make it in secret</a> so every email goes to you.</p><p class="md-line"><b>Father's Day edition:</b> All About Dad, with questions all about him and a summer cover. <a href="${root}fathers-day.html">See it</a>.</p>`:""}${g.id==="fridge-gallery"||g.id==="the-year-you-were"?`<p class="md-line"><b>Not ready for a book yet?</b> Save the drawings as they come home in the free <a href="${root}art-box.html">Art Box</a>. We send one email in December with everything they made.</p>`:""}${g.id==="from-all-of-us"?`<p class="md-line"><b>Teacher Appreciation Week, May 3 to 7:</b> a class book where every family adds a drawing and one line, and can add its own copy for ${money(half(g))}. <a href="${root}teacher.html">See the class book</a>.</p>`:""}
   ${g.series?`<section class="stack-lg series" id="series"></section>`:""}
   ${full?fullBookHtml(g,given):""}
   ${g.look&&!full?`<section class="stack-lg look" id="look"><div class="stack"><h2>Look inside</h2><p class="notice">Real page spreads from a sample book. Printed as an 8.5 × 8.5 in hardcover. The family and drawings here are made up.</p></div>
@@ -586,32 +586,57 @@ function momCover(o){return `<svg class="md-cover" viewBox="0 0 400 400" role="i
  <text x="200" y="150" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="46" fill="#1c2340">All About</text>
  <text x="200" y="208" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="62" fill="#e5432d">${esc(o.Rel)}</text>
  <text x="200" y="252" text-anchor="middle" font-family="Caveat,cursive" font-size="28" fill="#1c2340">by ${esc(o.Kid)}, age ${esc(o.Age)}</text></svg>`;}
+/* ---------- All About Dad: the Father's Day edition of In My Words ---------- */
+const DAD_Q=[["What is {Rel} really good at?","“Fixing stuff. Finding the remote. Piggyback rides, but only three.”"],["What does {Rel} say the most?","“Five more minutes.” And “Who wants pancakes?”"],
+ ["If {Rel} were an animal, what would he be?","“A bear. The sleepy kind, on the couch.”"],["What is {Rel}'s favorite food?","“Hot sauce. On everything. Even eggs.”"],
+ ["How old is {Rel}?","“Like a hundred. No, thirty-nine.”"],["What makes {Rel} laugh?","“His own jokes. Every single time.”"],
+ ["What would you give {Rel} if you could give him anything?","“A nap that nobody wakes him up from.”"],["How much do you love {Rel}?","“To the moon and back, and then around the moon one more time.”"]];
+const DAD_MORE=["What is {Rel}'s job?","What does {Rel} do on Saturdays?","What is {Rel}'s favorite song?","What is {Rel} scared of?","What's the best thing {Rel} ever fixed?","What do you and {Rel} do outside?","What would {Rel} be in a superhero movie?","What do you want to tell {Rel} right now?"];
+function dadCover(o){return `<svg class="md-cover" viewBox="0 0 400 400" role="img" aria-label="A summer book cover titled All About ${esc(o.Rel)}, by ${esc(o.Kid)}, age ${esc(o.Age)}, with a crayon kite and a tree">
+ <rect width="400" height="400" fill="#e6f1fb"/><circle cx="70" cy="70" r="32" fill="#ffd447"/>
+ <g stroke="#f2a900" stroke-width="5" stroke-linecap="round">${[0,1,2,3,4,5,6,7].map(i=>{const a=Math.PI/4*i;return `<path d="M${(70+Math.cos(a)*42).toFixed(0)} ${(70+Math.sin(a)*42).toFixed(0)}L${(70+Math.cos(a)*56).toFixed(0)} ${(70+Math.sin(a)*56).toFixed(0)}"/>`;}).join("")}</g>
+ <g transform="translate(340 60) rotate(12)"><path d="M0 -34L26 0L0 34L-26 0Z" fill="#e5432d"/><path d="M0 -34V34M-26 0H26" stroke="#fffdf7" stroke-width="3"/></g>
+ <path d="M340 94Q372 150 356 210T376 300" stroke="#1c2340" stroke-width="2" fill="none" stroke-dasharray="4 5"/>
+ <g fill="#2f6fdb"><path d="M356 128l-10 6l10 4z"/><path d="M364 172l-10 6l10 4z"/></g>
+ <path d="M0 326Q110 298 210 318T400 312V400H0Z" fill="#7cc576"/>
+ <g transform="translate(64 300)"><rect x="-7" y="-10" width="14" height="70" fill="#8a5a33"/><circle cx="0" cy="-36" r="38" fill="#2fa84f"/><circle cx="-24" cy="-14" r="22" fill="#2fa84f"/><circle cx="24" cy="-14" r="22" fill="#2fa84f"/></g>
+ ${[[150,"#f5c518"],[250,"#e8589e"],[350,"#f07b1d"]].map(([x,c])=>`<g transform="translate(${x} 352)"><path d="M0 0V22" stroke="#2fa84f" stroke-width="4"/><circle r="8" fill="${c}"/><circle r="3" fill="#8a5a33"/></g>`).join("")}
+ <text x="200" y="160" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="46" fill="#1c2340">All About</text>
+ <text x="200" y="218" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="62" fill="#2f6fdb">${esc(o.Rel)}</text>
+ <text x="200" y="262" text-anchor="middle" font-family="Caveat,cursive" font-size="28" fill="#1c2340">by ${esc(o.Kid)}, age ${esc(o.Age)}</text></svg>`;}
+const PARENT_PAGES={
+ mothers:{who:"Mom",rels:["Mom","Grandma"],kid:"Ava",Q:()=>MOM_Q,MORE:()=>MOM_MORE,cover:o=>momCover(o),eyebrow:"Mother's Day, Sunday, May 9",h1:"All About Mom",
+  lede:"The Mother's Day edition of In My Words. Your kids answer twenty questions about her, and every answer goes in the book exactly as they said it, next to their own drawings. With a spring cover.",
+  two:"one for Mom, one for Grandma",her:"her",helper:true},
+ fathers:{who:"Dad",rels:["Dad","Grandpa"],kid:"Leo",Q:()=>DAD_Q,MORE:()=>DAD_MORE,cover:o=>dadCover(o),eyebrow:"Father's Day, Sunday, June 20",h1:"All About Dad",
+  lede:"The Father's Day edition of In My Words. Your kids answer twenty questions about him, and every answer goes in the book exactly as they said it, next to their own drawings. With a summer cover.",
+  two:"one for Dad, one for Grandpa",her:"him",helper:false}};
 function mothers(){
-  if(document.body.dataset.page!=="mothers")return;
+  const P=PARENT_PAGES[document.body.dataset.page];if(!P)return;
   const g=G.find(x=>x.id==="in-my-words");
-  const given={Rel:"Mom",Kid:"Ava",Age:"6"};
-  const bookObj={title:"All About {Rel}",spreads:[[],[{t:"qa",q:MOM_Q[0][0],a:MOM_Q[0][1]},{t:"qa",q:MOM_Q[1][0],a:MOM_Q[1][1]}],[{t:"qa",big:true,q:MOM_Q[2][0],a:MOM_Q[2][1]},{t:"qa",big:true,q:MOM_Q[3][0],a:MOM_Q[3][1]}],
-    [{t:"qa",big:true,q:MOM_Q[4][0],a:MOM_Q[4][1]},{t:"qa",q:MOM_Q[5][0],a:MOM_Q[5][1]}],[{t:"qa",q:MOM_Q[6][0],a:MOM_Q[6][1]},{t:"qa",big:true,q:MOM_Q[7][0],a:MOM_Q[7][1]}]]};
+  const given={Rel:P.who,Kid:P.kid,Age:"6"};const Q=P.Q();
+  const bookObj={title:"All About {Rel}",spreads:[[],[{t:"qa",q:Q[0][0],a:Q[0][1]},{t:"qa",q:Q[1][0],a:Q[1][1]}],[{t:"qa",big:true,q:Q[2][0],a:Q[2][1]},{t:"qa",big:true,q:Q[3][0],a:Q[3][1]}],
+    [{t:"qa",big:true,q:Q[4][0],a:Q[4][1]},{t:"qa",q:Q[5][0],a:Q[5][1]}],[{t:"qa",q:Q[6][0],a:Q[6][1]},{t:"qa",big:true,q:Q[7][0],a:Q[7][1]}]]};
   const ctx={book:bookObj,base:"",photos:[]};
   document.getElementById("app").innerHTML=`<div class="wrap">
-  <section class="hero md-hero"><div class="stack-lg"><div class="stack"><span class="eyebrow">Mother's Day, Sunday, May 9</span><h1>All About Mom</h1>
-   <p class="lede">The Mother's Day edition of In My Words. Your kids answer twenty questions about her, and every answer goes in the book exactly as they said it, next to their own drawings. With a spring cover.</p></div>
-   <div><div class="price-big">$${g.price}</div><p class="notice">Two books are ${money(pairTotal(g))} and ship free: one for Mom, one for Grandma.</p></div>
-   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="md-start" href="#">Start All About Mom</a><a class="btn ghost" href="#md-q">See the questions</a></div>
-   <p class="notice">Doing it with the kids for her? <a href="${root}secret-helper.html">Be the secret helper</a>: every email goes to you, never to Mom.</p></div>
+  <section class="hero md-hero"><div class="stack-lg"><div class="stack"><span class="eyebrow">${P.eyebrow}</span><h1>${P.h1}</h1>
+   <p class="lede">${P.lede}</p></div>
+   <div><div class="price-big">$${g.price}</div><p class="notice">Two books are ${money(pairTotal(g))} and ship free: ${P.two}.</p></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="md-start" href="#">Start ${P.h1}</a><a class="btn ghost" href="#md-q">See the questions</a></div>
+   ${P.helper?`<p class="notice">Doing it with the kids for her? <a href="${root}secret-helper.html">Be the secret helper</a>: every email goes to you, never to Mom.</p>`:""}</div>
    <figure class="md-fig" id="md-fig"></figure></section>
   <section class="stack-lg"><form class="panel md-try" id="md-try" onsubmit="return false"><h3>Try it with your names</h3><div class="fields">
-    <label class="fld"><span>The book is about</span><select data-k="Rel"><option>Mom</option><option>Grandma</option></select></label>
-    <label class="fld"><span>Child's name</span><input type="text" data-k="Kid" maxlength="40" autocomplete="off" value="Ava"></label>
+    <label class="fld"><span>The book is about</span><select data-k="Rel">${P.rels.map(r=>`<option>${r}</option>`).join("")}</select></label>
+    <label class="fld"><span>Child's name</span><input type="text" data-k="Kid" maxlength="40" autocomplete="off" value="${P.kid}"></label>
     <label class="fld"><span>Child's age</span><input type="number" data-k="Age" min="2" max="14" value="6"></label></div></form></section>
-  <section class="stack-lg" id="md-q"><div class="stack"><h2>Questions all about her</h2><p class="notice">Real pages from a sample. Ava and her answers are made up.</p></div>
+  <section class="stack-lg" id="md-q"><div class="stack"><h2>Questions all about ${P.her}</h2><p class="notice">Real pages from a sample. ${P.kid} and the answers are made up.</p></div>
    <div class="md-spreads" id="md-spreads"></div>
    <div class="stack"><h3>More of the questions</h3><ul class="md-more" id="md-more"></ul></div></section>
   <section class="stack"><h2>Start early</h2><p>The kids need a few days to answer, then we make it, print it and mail it. The sooner you start, the less you'll worry.</p>
-   <p class="notice">Every order comes with a free printable <a href="${root}reveal.html?gift=in-my-words&amp;Rel=Mom">"on its way" card</a> to give on the day.</p></section></div>`;
-  const show=()=>{const o=vars(g,given);document.getElementById("md-fig").innerHTML=momCover(o);
+   <p class="notice">Every order comes with a free printable <a href="${root}reveal.html?gift=in-my-words&amp;Rel=${P.who}">"on its way" card</a> to give on the day.</p></section></div>`;
+  const show=()=>{const o=vars(g,given);document.getElementById("md-fig").innerHTML=P.cover(o);
     document.getElementById("md-spreads").innerHTML=[1,2,3,4].map(i=>`<div class="hb-book hb-crayon md-book">${HHBook.spreadHtml(bookObj,i,o,ctx)}</div>`).join("");
-    document.getElementById("md-more").innerHTML=MOM_MORE.map(q=>`<li>${fill(q,o)}</li>`).join("");
+    document.getElementById("md-more").innerHTML=P.MORE().map(q=>`<li>${fill(q,o)}</li>`).join("");
     document.getElementById("md-start").href=giftUrl(g,given,null);};show();
   document.getElementById("md-try").addEventListener("input",e=>{const k=e.target.dataset.k;if(k){given[k]=e.target.value;show();}});
 }
@@ -762,5 +787,68 @@ function teacher(){
     e.target.reset();m.textContent=`${kid}'s page is in.${cp?` Your copy is ${money(own)}, paid at checkout on the real site.`:""} It stays on your device on this test site.`;tally();});
 }
 
-chrome();home();valentines();mothers();helper();teacher();thanks();reveal();gift();chooser();
+/* ---------- Art Box: free, save drawings all year, one December email ---------- */
+function artbox(){
+  if(document.body.dataset.page!=="artbox")return;
+  const fg=G.find(x=>x.id==="fridge-gallery"),yy=G.find(x=>x.id==="the-year-you-were");
+  const MAX=60,urls=[];
+  const kids=[{name:"Ava",age:5,items:[["kidSun","The sun in sunglasses","Sep"],["kidCat","Our cat, but purple","Sep"],["kidHouse","Grandma's house","Oct"],["kidRocket","Rocket to the moon","Oct"],["kidDino","A dinosaur eating lunch","Nov"],["kidFamily","All of us at the beach","Nov"]]}];
+  let cur=0;
+  const thumb=it=>it.url?`<img src="${it.url}" alt="${esc(it.cap||"A drawing")}">`:fillSvg(art(it.art));
+  document.getElementById("app").innerHTML=`<div class="wrap">
+  <section class="hero md-hero"><div class="stack-lg"><div class="stack"><span class="eyebrow">Free, all year</span><h1>The Art Box</h1>
+   <p class="lede">A free place to keep your kids' drawings as they come home. Snap a photo, and the fridge can finally be cleared. Once a year, in December, we send one email with everything they made, ready to become a book.</p></div>
+   <div><div class="price-big">Free</div><p class="notice">No card, no subscription. You only pay if you turn the year into a book.</p></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#ab-add">Save a drawing</a><a class="btn ghost" href="#ab-dec">See the December email</a></div></div>
+   <figure class="md-fig ab-fig" aria-hidden="true">${["kidSun","kidRocket","kidCat","kidDino","kidHouse","kidHeart"].map((k,i)=>`<span style="--r:${[-6,4,-2,7,-5,3][i]}deg">${fillSvg(art(k))}</span>`).join("")}</figure></section>
+  <section class="stack-lg"><div class="stack"><h2>How it works</h2></div><ol class="how">
+   <li><b>Snap it when it comes home</b><span>One photo from your phone, any time. Add a few words if you like.</span></li>
+   <li><b>It's saved by child and month</b><span>Private to your family. Grandparents can look if you share the link.</span></li>
+   <li><b>One email in December</b><span>Everything each child made this year, with the best ones on top. That's the only email the Art Box sends.</span></li>
+   <li><b>Make the book if you want</b><span>A Fridge Gallery of the year, or their Year You Were book. Or do nothing, and keep saving.</span></li></ol></section>
+  <section class="panel stack" id="ab-add"><h3>Your Art Box</h3>
+   <div class="ab-tabs" id="ab-tabs" role="tablist"></div>
+   <form class="stack" id="ab-form" novalidate><div class="fields">
+    <label class="fld"><span>Child's first name</span><input type="text" id="ab-kid" maxlength="30" autocomplete="off" placeholder="Ava"></label>
+    <label class="fld"><span>Their age now</span><input type="number" id="ab-age" min="1" max="17" placeholder="5"></label>
+    <label class="fld"><span>A few words (optional)</span><input type="text" id="ab-cap" maxlength="60" autocomplete="off" placeholder="Rocket to the moon"></label></div>
+    <label class="fld"><span>Drawings, as many as you like</span><input type="file" id="ab-files" accept="image/*" multiple></label>
+    <div><button type="submit" class="btn">Save to the Art Box</button></div>
+    <p class="notice" id="ab-msg" aria-live="polite">On this test site your drawings stay on your device and are gone when you close the page. Nothing is uploaded.</p></form>
+   <div class="ab-count" id="ab-count" aria-live="polite"></div>
+   <div class="ab-grid" id="ab-grid"></div></section>
+  <section class="stack-lg" id="ab-dec"><div class="stack"><h2>The December email</h2><p class="lede">One email a year, the first week of December, with what each child saved. Here's a sample.</p></div>
+   <form class="panel stack" id="ab-mailform" novalidate><div class="save-row"><label class="fld"><span>Your email</span><input type="email" id="ab-email" autocomplete="email" placeholder="you@example.com"></label><button type="submit" class="btn">Show my December email</button></div>
+    <p class="notice" id="ab-mmsg" aria-live="polite">A sample. Nothing is saved or sent.</p><div id="ab-mail"></div></form></section></div>`;
+  const tabs=()=>{document.getElementById("ab-tabs").innerHTML=kids.map((k,i)=>`<button type="button" role="tab" aria-selected="${i===cur}" data-i="${i}">${esc(k.name)} <small>${k.items.length}</small></button>`).join("");};
+  const grid=()=>{const k=kids[cur],n=k.items.length,pct=Math.min(100,Math.round(n/MAX*100));
+    document.getElementById("ab-grid").innerHTML=k.items.slice().reverse().map(([a,c,m,u])=>`<figure class="ab-item">${thumb({art:a,cap:c,url:u})}<figcaption>${esc(c||"A drawing")}<small>${esc(m)}</small></figcaption></figure>`).join("");
+    document.getElementById("ab-count").innerHTML=`<p><b>${esc(k.name)} has ${n} drawing${n===1?"":"s"} saved.</b> ${n>=MAX?`That's a full Fridge Gallery. Keep saving: next year starts a new one.`:`A Fridge Gallery holds up to ${MAX}.`}</p><div class="ab-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${MAX}" aria-valuenow="${Math.min(n,MAX)}" aria-label="Drawings toward a Fridge Gallery"><i style="width:${pct}%"></i></div>`;
+    tabs();};
+  grid();
+  document.getElementById("ab-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){cur=+b.dataset.i;grid();}});
+  const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  document.getElementById("ab-form").addEventListener("submit",e=>{e.preventDefault();const m=document.getElementById("ab-msg");
+    const name=document.getElementById("ab-kid").value.trim()||kids[cur].name,ag=parseInt(document.getElementById("ab-age").value,10),cap=document.getElementById("ab-cap").value.trim();
+    const fs=[...document.getElementById("ab-files").files].filter(f=>/^image\//.test(f.type)).slice(0,40);
+    if(!fs.length){m.textContent="Pick at least one photo of a drawing.";return;}
+    let i=kids.findIndex(k=>k.name.toLowerCase()===name.toLowerCase());
+    if(i<0){kids.push({name:name.slice(0,30),age:ag>0&&ag<18?ag:5,items:[]});i=kids.length-1;}else if(ag>0&&ag<18)kids[i].age=ag;
+    const mo=MON[new Date().getMonth()];
+    fs.forEach(f=>{const u=URL.createObjectURL(f);urls.push(u);kids[i].items.push(["",cap,mo,u]);});
+    cur=i;e.target.reset();grid();
+    m.textContent=`Saved ${fs.length} drawing${fs.length===1?"":"s"} for ${kids[i].name}. They stay on your device on this test site.`;});
+  document.getElementById("ab-mailform").addEventListener("submit",e=>{e.preventDefault();const em=document.getElementById("ab-email").value.trim(),mm=document.getElementById("ab-mmsg"),out=document.getElementById("ab-mail");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){mm.textContent="Type your email, like you@example.com.";out.innerHTML="";return;}
+    mm.textContent="A sample of the one email you'd get. Nothing was sent.";
+    const total=kids.reduce((s,k)=>s+k.items.length,0);
+    const subj=kids.length===1?`${kids[0].name} made ${total} drawing${total===1?"":"s"} this year`:`Your kids made ${total} drawings this year`;
+    out.innerHTML=`<div class="mail"><span class="mail-tag">First week of December, to ${esc(em)}</span><b class="mail-subj">${esc(subj)}</b><div class="mail-body">
+     ${kids.map(k=>{const n=k.items.length,o={Kid:k.name,Age:String(k.age)};const yv=vars(yy,o);
+      return `<div class="ab-mailkid"><p><b>${esc(k.name)}, ${n} drawing${n===1?"":"s"}</b></p><div class="ab-strip">${k.items.slice(-6).reverse().map(([a,c,,u])=>thumb({art:a,cap:c,url:u})).join("")}</div>
+       <p><a class="btn" href="${giftUrl(fg,{Kid:k.name},null)}">Make ${esc(k.name)}'s Fridge Gallery, ${money(fg.price)}</a> <a class="btn ghost" href="${giftUrl(yy,o,null)}">Or The Year You Were ${esc(yv.AgeWordCap)}, ${money(yy.price)}</a></p></div>`;}).join("")}
+     <p class="mail-small">This is the only email the Art Box sends each year. Your drawings stay saved either way. Unsubscribe anytime.</p></div></div>`;});
+}
+
+chrome();home();valentines();mothers();artbox();helper();teacher();thanks();reveal();gift();chooser();
 })();

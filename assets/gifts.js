@@ -171,6 +171,27 @@ window.HHGifts=[
  ]}
 },
 {
+ id:"in-loving-memory", gcopy:true, multi:true, name:"In Loving Memory", short:"Remembering Grandma Rose",
+ tags:["grandparents","parents"], forLine:"For a family missing a grandparent or parent", card:"oldPhoto",
+ tagline:"Family photos and the memories everyone writes in, made into one keepsake book about a grandparent or parent who has died. A copy for every brother's and sister's house.",
+ price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 32 pages, every extra copy half off",
+ pair:[["Copies for other families","The same book for each brother's and sister's house. Every extra copy is half off."],["A copy for the grandkids' shelf","Their own copy, so the little ones grow up knowing {Loved}."]],
+ facts:[["Who buys it","Grown children, for their brothers, sisters and the grandkids"],["The moment","A memorial, the first holidays without them, a birthday they would have had"],["Works for","Grandparents and parents"],["You see it first","Every page, with one free round of changes"]],
+ fit:{occ:["memorial","holidays","just"],to:["family","parents","mom","dad","grandma","grandpa"],from:["me","family","group","mekids"]},
+ time:{collect:7,make:3,needs:"20 to 40 family photos, and one link shared with the family so each person can write a memory"},
+ fields:[{k:"Loved",label:"Their name, as the family says it",def:"Grandma Rose"},{k:"Role",label:"They were",type:"select",opts:["Grandma","Grandpa","Mom","Dad"],def:"Grandma"},{k:"Family",label:"Family name",def:"Alvarez"}],
+ why:"After a funeral, the photos end up spread across a dozen phones and the stories stay in people's heads. This gathers both in one place, in everyone's own words, so the grandkids who were too little to remember still get to know them. Families almost always want more than one copy.",
+ how:[["Share one link","With brothers, sisters, cousins and old friends. No sign-up for them."],["Everyone adds a memory","A line or a page, plus any photos they have."],["We make the book","A person on our team arranges every memory and photo, gently, adding nothing the family didn't say."],["See it first","You get every page to check and one free round of changes before we print."]],
+ inside:["A cover with their photo","Their life, in the family's photos","Every memory, signed","What they always used to say","A page for the grandkids who were too little to remember"],
+ faq:[["Can I order a copy for each brother and sister?","Yes. Every extra copy is half off, and each one can ship straight to its own house with a note from you."],["Is it sad?","Mostly it's warm, because it's about a whole life. It's the stories people tell at the gathering after the funeral, kept."],["What if some people never write anything?","That's fine. We make the book from the memories that come in, and you choose when to close the link."]],
+ sample:{title:"In Loving Memory", caption:"Sample book. {Loved}, the {Family} family and every memory are made up.", spreads:[
+  [{art:"oldPhoto"},{html:`<h4>In Loving Memory</h4><p class="small">{Loved}, remembered by the {Family} family</p><p>Twenty-three people wrote something down. This is who {he} was to all of us.</p>`}],
+  [{html:`<p class="who">What {he} always said</p><p class="said">"{Saying}"</p><p class="small">Written down by four of the grandkids, separately.</p>`},{art:"kitchen"}],
+  [{art:"grandmaGarden"},{html:`<p class="who">What we'll miss most</p><p>{His} laugh came up in nine of the notes. The Sunday phone call came up in seven. Nobody could agree on {his} best recipe, so all four are in here.</p>`}],
+  [{art:"kidHeart"},{html:`<p class="who">For the grandkids who were too little</p><p>This is who {Loved} was. Ask anyone in this book, and they'll tell you more.</p>`}]
+ ]}
+},
+{
  id:"from-all-of-us", look:3, photo:"Coworkers gathered around a desk with an open book of handwritten thank-you notes and flowers", name:"From All of Us", short:"Thank You, Denise",
  tags:["coworkers"], forLine:"For a coworker, coach, teacher or graduate, from the whole group", card:"office",
  tagline:"Everyone adds a memory through one link. We turn the notes into a real hardcover for a retirement, a farewell, a graduation or the end of the season.",
@@ -214,7 +235,7 @@ window.HHGifts=[
 
 /* Choosing helpers shared by the chooser and gift pages */
 window.HHChoose={
- occasions:[["birthday","A birthday"],["anniversary","An anniversary"],["mothers","Mother's Day"],["fathers","Father's Day"],["valentines","Valentine's Day"],["holidays","The holidays"],["grandparent","Grandparents Day"],["schoolyear","End of the school year"],["graduation","A graduation"],["retirement","A retirement or farewell"],["teacher","Thanking a teacher or coach"],["baby","A new baby"],["pet","A pet, or remembering one"],["just","Just because"]],
+ occasions:[["birthday","A birthday"],["anniversary","An anniversary"],["mothers","Mother's Day"],["fathers","Father's Day"],["valentines","Valentine's Day"],["holidays","The holidays"],["grandparent","Grandparents Day"],["schoolyear","End of the school year"],["graduation","A graduation"],["retirement","A retirement or farewell"],["teacher","Thanking a teacher or coach"],["baby","A new baby"],["pet","A pet, or remembering one"],["memorial","Remembering someone we lost"],["just","Just because"]],
  recipients:[["mom","Mom"],["dad","Dad"],["grandma","Grandma"],["grandpa","Grandpa"],["partner","My partner"],["parents","My parents, as a couple"],["child","A child"],["family","The whole family"],["coworker","A coworker or boss"],["teacher","A teacher or coach"],["friend","A friend"]],
  givers:[["me","Just me"],["mekids","Me and the kids"],["kids","The kids"],["family","Our family"],["group","A group: coworkers, a class, a team, friends"]],
  budgets:[["50","Under $50: one book"],["80","Under $80: two $49 books fit"],["100","Under $100: a Family Pack of three"],["any","Whatever it takes"]],

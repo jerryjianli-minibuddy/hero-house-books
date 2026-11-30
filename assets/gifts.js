@@ -192,6 +192,27 @@ window.HHGifts=[
  ]}
 },
 {
+ id:"welcome-baby", gcopy:true, name:"Welcome to the World", short:"Welcome to the World, Luna",
+ tags:["kids","parents"], forLine:"For a new baby, from the parents or the shower guests", card:"kidBaby",
+ tagline:"The first ultrasound, the nursery, the first photos and a letter from Mom and Dad, made into the baby's very first book. Shower guests can each add a wish and chip in together.",
+ price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 32 pages, free shipping on two books",
+ pair:[["A copy for {Copy}","The same book, so the grandparents have the first pictures too."],["A Big Sister, Big Brother book","For the older child, so the new baby isn't the only one with a book."]],
+ facts:[["Who buys it","Parents-to-be, and shower guests who want a gift that isn't on the registry"],["The moment","A baby shower, or the first weeks home"],["Works for","Before the birth or after"],["You see it first","Every page, with one free round of changes"]],
+ fit:{occ:["baby"],to:["family","parents","friend","child","mom","dad"],from:["me","group","family","mekids"]},
+ time:{collect:2,make:3,needs:"the ultrasound or first photos, a photo of the nursery, and a short letter from the parents"},
+ fields:[{k:"Baby",label:"Baby's name or nickname",def:"Luna"},{k:"Due",label:"The baby is",type:"select",opts:["Coming soon","Already here"],def:"Coming soon"},{k:"From",label:"Letter from",def:"Mom and Dad"}],
+ why:"Baby gifts get outgrown in a month. This one gets read for years, and it holds the parts nobody else saves: the fuzzy first picture, the room before anyone slept in it, what the parents hoped for before they'd met. Guests at a shower can each write a wish and chip in, so it comes from all of them.",
+ how:[["Send the first pictures","The ultrasound, the nursery, the bump, or the first photos if the baby is here."],["Write the letter","A few lines or a page. We send a few questions if you're stuck, and your answers become the letter."],["Guests add a wish","Share one link at the shower. Each guest writes one line and can chip in toward the book."],["See it first","You get every page to check and one free round of changes before we print."]],
+ inside:["A cover with the first picture","The ultrasound, the bump and the nursery","Who's waiting to meet them","A page of wishes from family and friends","The letter from Mom and Dad, last"],
+ faq:[["We haven't picked a name.","Use a nickname or just \"Baby\". You can send the real name before we print."],["Can shower guests give it together?","Yes. One person starts it, shares one link, and each guest writes a wish and adds what they like toward it."],["The baby is already here.","Even better. Pick Already here and we use the first photos alongside the ultrasound."]],
+ sample:{title:"Welcome to the World, {Baby}", caption:"Sample book. {Baby} and the family are made up.", spreads:[
+  [{art:"kidBaby"},{html:`<h4>Welcome to the World, {Baby}</h4><p class="small">{Sub}</p><p>Before we ever saw you, we were already getting ready for you.</p>`}],
+  [{html:`<p class="who">The first picture of you</p><p>Fuzzy, black and white, and about the size of a lime. We put it on the fridge anyway, and we showed everyone.</p>`},{art:"kidSun"}],
+  [{art:"kidHouse"},{html:`<p class="who">Your room</p><p>Yellow walls, one very soft rabbit, and a chair by the window where somebody will rock you at three in the morning. We already practiced.</p>`}],
+  [{art:"kidHeart"},{html:`<p class="who">A letter from {From}</p><p>{Letter}</p>`}]
+ ]}
+},
+{
  id:"from-all-of-us", look:3, photo:"Coworkers gathered around a desk with an open book of handwritten thank-you notes and flowers", name:"From All of Us", short:"Thank You, Denise",
  tags:["coworkers"], forLine:"For a coworker, coach, teacher or graduate, from the whole group", card:"office",
  tagline:"Everyone adds a memory through one link. We turn the notes into a real hardcover for a retirement, a farewell, a graduation or the end of the season.",

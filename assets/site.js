@@ -36,6 +36,9 @@ function vars(g,given){
       LastQ:mem?"What we'll always remember":`How ${P} says hello`,
       LastA:mem?(dog?`You waited at the window every afternoon, and you were never once late.`:`You always slept on whoever was saddest that day, and you always knew who it was.`):(dog?"The back half wags first. Then the front half falls over.":"One slow blink from the top of the fridge, then a thump, then a lot of talking."),
       LastNote:mem?`Thank you for every year, ${P}. Love, your family.`:`Written by the family. Checked by the ${kind}.`});}
+  if(o.Due!==undefined){const soon=o.Due!=="Already here",B=o.Baby;
+    Object.assign(o,{Sub:soon?`A book for ${B}, before the very first hello`:`A book for ${B}, about the very first days`,
+      Letter:soon?`We don't know yet what you'll look like, what will make you laugh or what your first word will be. We already know we love you. Welcome, ${B}.`:`You're here. Smaller than we thought, louder than we thought, and we love you more than we thought we could. Welcome, ${B}.`});}
   if(o.Loved!==undefined){const f=o.Role==="Grandma"||o.Role==="Mom";
     Object.assign(o,{he:f?"she":"he",He:f?"She":"He",his:f?"her":"his",His:f?"Her":"His",Copy:"another family",CopyShort:"other families",
       Saying:{Grandma:"Eat first. Then tell me everything.",Grandpa:"Measure twice, and call your mother.",Mom:"You can do hard things. Put a sweater on first.",Dad:"Did you check the oil?"}[o.Role]||"Eat first. Then tell me everything."});}
@@ -193,6 +196,35 @@ function hint(g,given){const f=document.getElementById("hint");if(!f)return;let 
   f.querySelector("#hint-copy").addEventListener("click",()=>{const st=f.querySelector("#hint-st"),ok=()=>{st.textContent="Copied. Paste it into any message.";};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text()).then(ok,()=>{st.textContent="Couldn't copy here. Press and hold the note to copy it.";});else st.textContent="Couldn't copy here. Press and hold the note to copy it.";});
   sync();return sync;}
+/* Chip in together: one person starts the book and shares one link; others add money toward it. Same shared-link idea as the class book. Sample only on the test site. */
+const chipOk=g=>g.id!=="from-all-of-us";
+function chipHtml(){return `<form class="panel stack chip" id="chip" onsubmit="return false"><h3>Chip in together</h3><p class="notice">Splitting it with brothers and sisters, coworkers or shower guests? Share one link and everyone adds what they like. You order once it's covered.</p>
+  <div class="fields"><label class="fld"><span>Your name</span><input type="text" id="chip-me" maxlength="40" autocomplete="off" placeholder="Maya"></label><label class="fld"><span>People chipping in</span><input type="number" id="chip-n" inputmode="numeric" min="2" max="40" placeholder="6"></label></div>
+  <p id="chip-split"></p>
+  <div class="chip-pot"><div class="sb-track" aria-hidden="true"><i id="chip-bar"></i></div><p id="chip-got" aria-live="polite"></p><ul class="chip-list" id="chip-list"></ul>
+   <div class="chip-try"><label class="fld"><span>Name</span><input type="text" id="chip-who" maxlength="30" autocomplete="off" placeholder="Alex"></label><label class="fld"><span>Amount</span><input type="number" id="chip-amt" inputmode="numeric" min="1" max="500" placeholder="20"></label><button type="button" class="btn ghost" id="chip-add">Add a sample chip-in</button></div></div>
+  <label class="fld"><span>Message for the group</span><textarea id="chip-msg" rows="4" readonly></textarea></label>
+  <div class="hint-btns"><button type="button" class="btn ghost" id="chip-copy">Copy message</button></div>
+  <p class="notice" id="chip-st">A sample of how it works. Nobody is charged and nothing is sent.</p></form>`;}
+function chip(g,given,getEd){const f=document.getElementById("chip");if(!f)return null;
+  const pot=[["Sam",15],["Priya",10]];let goal=g.price;
+  const $=id=>f.querySelector("#"+id);
+  const n=()=>{const v=parseInt($("chip-n").value,10);return v>=2&&v<=40?v:6;};
+  const me=()=>$("chip-me").value.trim()||"Maya";
+  const each=x=>money(Math.ceil(x/n()*100)/100);
+  function show(){const to=REVEAL_TO[g.id]?REVEAL_TO[g.id](vars(g,given)):"them",got=pot.reduce((s,p)=>s+p[1],0),left=+(goal-got).toFixed(2);
+    const up=heirOk(g)&&getEd()!=="heirloom"?` Make it the Heirloom edition and it's about ${each(goal+HEIR-g.price)} each.`:"";
+    $("chip-split").innerHTML=`<b>${money(goal)} for this order</b> is about ${each(goal)} each across ${n()} people.${up}`;
+    $("chip-bar").style.width=Math.min(100,got/goal*100).toFixed(1)+"%";
+    $("chip-got").innerHTML=left>0?`<b>${money(got)} of ${money(goal)}</b> so far. ${money(left)} to go.`:`<b>Covered!</b> ${money(got)} is in${left<0?`, ${money(-left)} more than the book. Put it toward the voice message or the Heirloom edition`:""}. ${esc(me())} gets an email to place the order.`;
+    $("chip-list").innerHTML=pot.map(p=>`<li><span>${esc(p[0])}</span><b>${money(p[1])}</b></li>`).join("");
+    $("chip-msg").value=`Hi all! I'm putting together ${g.name} for ${to}, from all of us. It comes to ${money(goal)}, about ${each(goal)} each with ${n()} of us. Chip in whatever you like here: [group link]\n${me()}`;}
+  f.addEventListener("input",e=>{if(e.target.id==="chip-me"||e.target.id==="chip-n")show();});
+  $("chip-add").addEventListener("click",()=>{const a=parseFloat($("chip-amt").value);if(!(a>=1&&a<=500)){$("chip-st").textContent="Type an amount from $1 to $500.";return;}
+    pot.push([$("chip-who").value.trim()||"A friend",Math.round(a*100)/100]);$("chip-amt").value="";$("chip-who").value="";$("chip-st").textContent="A sample of how it works. Nobody is charged and nothing is sent.";show();});
+  $("chip-copy").addEventListener("click",()=>{const t=$("chip-msg").value,st=$("chip-st");
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{st.textContent="Copied. Paste it into the group chat.";},()=>{$("chip-msg").select();st.textContent="Select the message and copy it.";});});
+  show();return sub=>{goal=Math.max(1,+sub.toFixed(2));show();};}
 function pairHtml(g,o,pick,sibName,p1,ship,note,heir,n){
   n=g.multi&&pick==="0"?Math.max(1,n||1):1;const h2=half(g)*n;
   const row=(v,title,sub,add)=>`<label class="pair-opt${pick===v?" on":""}"><input type="radio" name="two" value="${v}"${pick===v?" checked":""}><span><b>${title}</b>${sub?`<small>${sub}</small>`:""}</span><em>${add}</em></label>`;
@@ -273,7 +305,7 @@ function valentines(){
   <section class="stack"><h2>Start early</h2><p>Every book needs a few days for your answers, a few for us to make it, then printing and the mail. The sooner you start, the less you'll worry.</p></section></div>`;
 }
 /* ---------- "On its way" reveal card: free with every order, so nobody is empty-handed while the book prints ---------- */
-const REVEAL_TO={"in-my-words":o=>o.Rel,"fridge-gallery":()=>"Grandma","two-sides":o=>o.B,"grandpas-stories":o=>o.Elder,"the-year-you-were":o=>o.Kid,"big-sibling":o=>o.Kid,"far-youve-come":o=>o.Kid,"in-loving-memory":o=>"the "+o.Family+" family","our-pet":o=>/^Forever/.test(o.Ed||"")?o.Pet+"'s family":o.Pet,"from-all-of-us":o=>o.Honoree,"family-epic":o=>"the "+o.Family};
+const REVEAL_TO={"in-my-words":o=>o.Rel,"fridge-gallery":()=>"Grandma","two-sides":o=>o.B,"grandpas-stories":o=>o.Elder,"the-year-you-were":o=>o.Kid,"big-sibling":o=>o.Kid,"far-youve-come":o=>o.Kid,"in-loving-memory":o=>"the "+o.Family+" family","welcome-baby":o=>o.Baby,"our-pet":o=>/^Forever/.test(o.Ed||"")?o.Pet+"'s family":o.Pet,"from-all-of-us":o=>o.Honoree,"family-epic":o=>"the "+o.Family};
 const revealUrl=(g,given)=>{const q=giftUrl(g,given,null).split("?")[1];return `${root}reveal.html?gift=${g.id}${q?"&"+q:""}`;};
 function revealCard(g,to,from,msg,arrive,gift10){
   return `<div class="rv-card" id="rv-card">
@@ -371,13 +403,13 @@ function gift(){
   <section class="p-hero"><div class="stack-lg">${qs.get("helper")==="1"?`<p class="hp-banner"><b>Secret helper:</b> every preview and email goes to you, never to ${esc(vars(g,given).Rel||"them")}.</p>`:""}${packBanner(g)}${qs.get("hint")==="1"?`<p class="hp-banner"><b>Someone dropped you a hint.</b> This is the book they'd love, with the names already in.</p>`:""}<div class="stack"><span class="eyebrow">${esc(g.forLine)}</span><h1>${esc(g.name)}</h1><p class="lede">${esc(g.tagline)}</p></div>
    <div><div class="price-big" id="price-big">$${g.price}</div><p class="notice" id="price-note">${esc(g.priceNote)}</p></div>
    ${heirOk(g)?`<fieldset class="pair" id="edition"></fieldset>`:""}<div id="more"></div><div id="bi"></div><div id="wall"></div>
-   <fieldset class="pair" id="pair"></fieldset>${voiceOk(g)?`<div class="voice" id="voice"></div>`:""}<div id="shipbar"></div>
+   <fieldset class="pair" id="pair"></fieldset>${voiceOk(g)?`<div class="voice" id="voice"></div>`:""}<div id="shipbar"></div>${chipOk(g)?`<p class="notice chip-line">Splitting it with others? <a href="#chip">Chip in together</a> and everyone adds what they like.</p>`:""}
    <dl class="facts">${g.facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>
    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#" data-soon>Start this gift</a>${full?`<a class="btn ghost" href="#look">See every page</a>`:""}<a class="btn ghost" href="${root}choose.html">Not sure? Help me choose</a><a class="btn ghost" href="#savep">Email me my preview</a>${hintOk(g)?`<a class="btn ghost" href="#hint">Drop a hint</a>`:""}</div>
    <p class="notice rv-line">Every order comes with a free printable "on its way" card and the full preview pages to show on the day. <a id="rv-link" href="${revealUrl(g,given)}">See the card</a></p></div>
    <div class="stack-lg">${g.photo?`<figure class="p-photo">${img(g.id,g.photo)}</figure>`:""}${full?"":`<div class="book" id="book" tabindex="0" aria-label="Sample book"></div>`}
     ${full?"":`<form class="panel" id="mine" onsubmit="return false"><h3>Make the sample yours</h3><p class="notice">Type real names to see how your book would read. Nothing is saved.</p>
-     <div class="fields">${g.fields.map((f,i)=>fieldHtml(f,given[f.k],"f"+i)).join("")}</div></form>`}${dedHtml()}${saveHtml()}${hintOk(g)?hintHtml(g):""}</div></section>${g.id==="in-my-words"?`<p class="md-line"><b>Mother's Day edition:</b> All About Mom, with questions all about her and a spring cover. <a href="${root}mothers-day.html">See it</a>, or <a href="${root}secret-helper.html">make it in secret</a> so every email goes to you.</p><p class="md-line"><b>Father's Day edition:</b> All About Dad, with questions all about him and a summer cover. <a href="${root}fathers-day.html">See it</a>.</p>`:""}${g.id==="fridge-gallery"||g.id==="the-year-you-were"?`<p class="md-line"><b>Not ready for a book yet?</b> Save the drawings as they come home in the free <a href="${root}art-box.html">Art Box</a>. We send one email in December with everything they made.</p>`:""}${g.id==="from-all-of-us"?`<p class="md-line"><b>Teacher Appreciation Week, May 3 to 7:</b> a class book where every family adds a drawing and one line, and can add its own copy for ${money(half(g))}. <a href="${root}teacher.html">See the class book</a>.</p><p class="md-line"><b>For one graduate:</b> Look How Far You've Come, one photo from every school year and a letter from you. <a href="${root}gifts/far-youve-come.html">See it</a>.</p>`:""}
+     <div class="fields">${g.fields.map((f,i)=>fieldHtml(f,given[f.k],"f"+i)).join("")}</div></form>`}${dedHtml()}${saveHtml()}${hintOk(g)?hintHtml(g):""}${chipOk(g)?chipHtml():""}</div></section>${g.id==="in-my-words"?`<p class="md-line"><b>Mother's Day edition:</b> All About Mom, with questions all about her and a spring cover. <a href="${root}mothers-day.html">See it</a>, or <a href="${root}secret-helper.html">make it in secret</a> so every email goes to you.</p><p class="md-line"><b>Father's Day edition:</b> All About Dad, with questions all about him and a summer cover. <a href="${root}fathers-day.html">See it</a>.</p>`:""}${g.id==="fridge-gallery"||g.id==="the-year-you-were"?`<p class="md-line"><b>Not ready for a book yet?</b> Save the drawings as they come home in the free <a href="${root}art-box.html">Art Box</a>. We send one email in December with everything they made.</p>`:""}${g.id==="from-all-of-us"?`<p class="md-line"><b>Teacher Appreciation Week, May 3 to 7:</b> a class book where every family adds a drawing and one line, and can add its own copy for ${money(half(g))}. <a href="${root}teacher.html">See the class book</a>.</p><p class="md-line"><b>For one graduate:</b> Look How Far You've Come, one photo from every school year and a letter from you. <a href="${root}gifts/far-youve-come.html">See it</a>.</p>`:""}
   ${g.series?`<section class="stack-lg series" id="series"></section>`:""}
   ${full?fullBookHtml(g,given):""}
   ${g.look&&!full?`<section class="stack-lg look" id="look"><div class="stack"><h2>Look inside</h2><p class="notice">Real page spreads from a sample book. Printed as an 8.5 × 8.5 in hardcover. The family and drawings here are made up.</p></div>
@@ -397,8 +429,8 @@ function gift(){
   const wp=()=>(wall?WALL:0)+(bi?BI:0);
   const p1=()=>(ed==="heirloom"?HEIR:g.price)+(more?MORE:0);
   const vc=voiceOk(g)?voice(g,()=>p1()+ext()+(pick==="0"&&ship?SHIP2*cn():0)+wp()):null;
-  const shipEl=document.getElementById("shipbar");
-  const showShip=()=>{const sub=p1()+ext()+(vc&&vc.on()?VOICE:0)+wp();shipEl.innerHTML=shipBarHtml(sub,pick==="none"?g:null);};
+  const shipEl=document.getElementById("shipbar");let chipSync=null;
+  const showShip=()=>{const sub=p1()+ext()+(vc&&vc.on()?VOICE:0)+wp();shipEl.innerHTML=shipBarHtml(sub,pick==="none"?g:null);if(chipSync)chipSync(sub);};
   const showPair=()=>{pairEl.innerHTML=pairHtml(g,vars(g,given),pick,sibName,p1(),ship,note,ed==="heirloom",copies);const gs=bi&&pairEl.querySelector("label.gcopy small");if(gs)gs.textContent=`The same book in English and ${langName(lang)}, so they read it in their own language. One tap, half off.`;if(vc)vc.total();showShip();};showPair();
   main.addEventListener("change",e=>{if(e.target.id==="voice-on")showShip();});
   ded(g,given,full?bk:null);
@@ -420,7 +452,7 @@ function gift(){
     if(e.target.id==="sibcopy"){pick=e.target.checked?(g.sibIdx!=null?String(g.sibIdx):"sib"):"none";showPair();if(e.target.checked)document.getElementById("sib-name").focus();}});
   pairEl.addEventListener("input",e=>{if(e.target.id==="sib-name")sibName=e.target.value;
     if(e.target.id==="gnote"){note=e.target.value;document.getElementById("gnote-n").textContent=`Printed on a card inside their box. ${200-note.length} characters left.`;}});
-  const hintSync=hint(g,given);
+  const hintSync=hint(g,given);chipSync=chip(g,given,()=>ed);showShip();
   const serEl=document.getElementById("series");const showSeries=()=>{if(serEl)serEl.innerHTML=seriesHtml(vars(g,given));};showSeries();
   document.getElementById("app").addEventListener("input",e=>{if(!e.target.closest("#mine,#mine-book"))return;
     const k=e.target.dataset.k;if(k){given[k]=e.target.value;bk.update(given);showPair();showSeries();document.getElementById("rv-link").href=revealUrl(g,given);dedSample(g,given);if(hintSync)hintSync();}
@@ -551,7 +583,7 @@ function chooser(){
      <div class="fp-list" role="group" aria-label="Choose three books">${r.filter(a=>a.g.id!=="from-all-of-us").slice(0,6).map((a,i)=>`<label class="fp-opt${i<PACK_N?" on":""}"><input type="checkbox" value="${a.g.id}"${i<PACK_N?" checked":""}><span class="fp-art" aria-hidden="true">${pic(a.g)}</span><span><b>${esc(a.g.name)}</b><small>${esc(a.g.forLine)}</small></span><em>$${a.g.price}</em></label>`).join("")}</div>
      <div id="fp-sum" aria-live="polite"></div></section>
     <section class="stack-lg"><h3>Also good</h3><div class="cards">${alts.map(a=>`<a class="card" href="${giftUrl(a.g,mapTo(a.g),need)}"><div class="art">${pic(a.g)}</div><div class="body"><h3>${esc(a.g.name)}</h3><p>${esc(a.why[0]||a.g.forLine)}${a.warn.length?". "+esc(a.warn[0]):""}</p><span class="price">$${a.g.price} <small>2nd book half off</small></span></div></a>`).join("")}</div>
-     <p><button type="button" class="linkish" data-restart>Start over</button> or <a href="${root}index.html#gifts">see all eleven gifts</a></p></section>`;
+     <p><button type="button" class="linkish" data-restart>Start over</button> or <a href="${root}index.html#gifts">see all twelve gifts</a></p></section>`;
     book(document.getElementById("rbook"),best.g,v);
     const fp=document.getElementById("fpack");
     const fpSum=()=>{const boxes=[...fp.querySelectorAll("input[type=checkbox]")],on=boxes.filter(b=>b.checked),gs=on.map(b=>G.find(x=>x.id===b.value));
@@ -597,7 +629,7 @@ function thanks(){
     <label class="fld"><span>A message you can send</span><textarea id="ref-msg" rows="3" readonly></textarea></label>
     <div class="upl"><button type="button" class="btn" id="ref-copy">Copy the message</button><button type="button" class="btn ghost" id="ref-share" hidden>Share</button></div>
     <p class="notice" id="ref-note" aria-live="polite">A sample. On the real site the code is made for your order. Nothing here is saved or sent.</p></div></section>
-  <section class="panel stack bday" id="bday"${g.id==="our-pet"||g.id==="in-loving-memory"?" hidden":""}><span class="eyebrow">One quick question</span><h2>When's ${esc(kidName)}'s birthday?</h2>
+  <section class="panel stack bday" id="bday"${g.id==="our-pet"||g.id==="in-loving-memory"||g.id==="welcome-baby"?" hidden":""}><span class="eyebrow">One quick question</span><h2>When's ${esc(kidName)}'s birthday?</h2>
    <p>We'll email you once a year, 3 weeks before it, with the next book in the series. That's all we send. Unsubscribe anytime.</p>
    <div class="save-row"><label class="fld"><span>Birthday</span><input type="date" id="bday-date" max="${iso(today())}"></label><button type="button" class="btn" id="bday-save">Remind me</button></div>
    <p class="notice" id="bday-msg" aria-live="polite">Optional. A sample. On the real site this is saved with your order. Nothing here is saved or sent.</p><div id="bday-mail"></div></section>

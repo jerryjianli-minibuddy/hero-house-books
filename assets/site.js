@@ -27,7 +27,7 @@ function vars(g,given){
   if(o.Years!==undefined)o.Years=String(Math.max(1,parseInt(o.Years,10)||1));
   if(o.Sib!==undefined){o.sib=o.Sib.toLowerCase();o.Initial=(o.Kid||"M").charAt(0).toUpperCase();}
   if(o.Pet!==undefined){const f=o.Sex==="Girl",dog=o.Kind!=="Cat",mem=/^Forever/.test(o.Ed||""),kind=dog?"dog":"cat",yt=o.Years==="1"?"1 year":o.Years+" years",P=o.Pet;
-    Object.assign(o,{he:f?"she":"he",He:f?"She":"He",his:f?"her":"his",His:f?"Her":"His",kind,YearsTxt:yt,Copy:"another family member",CopyShort:"another family member",
+    Object.assign(o,{he:f?"she":"he",He:f?"She":"He",his:f?"her":"his",His:f?"Her":"His",kind,YearsTxt:yt,him:f?"her":"him",Kept:mem?"kept it for "+yt:"has kept it ever since",Hello:dog?"The back half wags first. Then the front half falls over.":"One slow blink from the top of the fridge, then a thump, then a lot of talking.",Copy:"another family member",CopyShort:"another family member",
       Title:mem?`Forever Our Good ${f?"Girl":"Boy"}`:`All About ${P}`,
       Sub:mem?`${P}, our ${kind}. ${+o.Years<=18?cap(WORDS[+o.Years]):o.Years} good year${o.Years==="1"?"":"s"}.`:`Our ${kind}, ${yt} and counting`,
       Intro:mem?`This is a book about ${P}'s whole life, and most of it is funny.`:`Everyone at our house knows ${P}. This book is for everyone who doesn't yet.`,

@@ -1,0 +1,41 @@
+/* All About Our Pet: the finished example book. Biscuit, the family and every answer here are made up.
+   One text for both editions: {Title}, {Sub}, {Intro}, {LastQ}, {LastA} and {LastNote} switch for the Forever edition. */
+(window.HHBooks=window.HHBooks||{})["our-pet"]={
+ title:"{Title}",
+ spreads:[
+  [{t:"back",quote:"“{Pet} is not allowed on the couch. {Pet} has never once been told.”",who:"The family"},
+   {t:"cover",art:"pet-cover",by:"{Sub}",alt:"Cut-paper picture of a happy {kind} on a round red rug, with a yellow sun and a pink heart"}],
+  [{t:"title",sub:"{Intro}"},
+   {t:"note",lines:["Everyone in our house helped write this.","Some of it is true. All of it is true.","The {kind} checked every page and only sat on two of them."]}],
+  [{t:"stats",title:"{Pet} at a glance",rows:[["Years with us","{YearsTxt}"],["Favorite spot","The couch, left side, by the window"],["Nicknames","{Pet}, Mr. {Pet}, the Boss"],["Best trick","Knowing the word “cheese” from three rooms away"],["Afraid of","The vacuum and one specific bag of leaves"]]},
+   {t:"photo",src:"photo-first",slot:0,cap:"The very first day",alt:"A small {kind} asleep in a cardboard box lined with a blanket, with crayon doodles of stars on the photo"}],
+  [{t:"qa",q:"The day {he} came home",a:"{Pet} was smaller than a shoebox and cried the whole way home. By bedtime {he} had picked a spot on the couch, and {he} {Kept}."},
+   {t:"art",src:"draw-box",tilt:"r",alt:"Cut-paper picture of a cardboard box with two little ears poking out of the top"}],
+  [{t:"art",src:"draw-name",tilt:"l",alt:"Cut-paper picture of a list of names on paper, all crossed out except one, circled in red"},
+   {t:"qa",q:"How {Pet} got {his} name",a:"We made a list of twenty names. {Pet} ignored all of them. Then somebody said “{Pet}”, one ear went up, and that settled it."}],
+  [{t:"qa",big:true,q:"Things {Pet} loves",a:"{Loves}"},
+   {t:"photo",src:"photo-spot",slot:1,cap:"The spot",alt:"A {kind} curled up in a patch of sunlight on a couch cushion, with crayon sun rays drawn on the photo"}],
+  [{t:"qa",big:true,q:"Worst crime",a:"{Worst}"},
+   {t:"art",src:"draw-crime",tilt:"r",alt:"Cut-paper picture of an empty plate with crumbs and a guilty-looking tail disappearing off the edge"}],
+  [{t:"art",src:"draw-hello",tilt:"l",alt:"Cut-paper picture of a front door opening and a very happy pet jumping, with little motion lines"},
+   {t:"qa",q:"How {Pet} says hello",a:"{Hello}"}],
+  [{t:"qa",q:"A normal day for {Pet}",a:"Breakfast. Nap. Check the window. Nap. Supervise dinner. Nap with whoever is on the couch. Repeat."},
+   {t:"photo",src:"photo-window",slot:2,cap:"On window duty",alt:"A {kind} looking out a front window with its nose on the glass, with a crayon bird doodled outside"}],
+  [{t:"qa",q:"Who {Pet} loves most",a:"Officially, everyone the same. Unofficially, whoever is holding the snack."},
+   {t:"art",src:"draw-family",tilt:"r",alt:"Cut-paper picture of a family on a couch with a pet stretched across all of their laps"}],
+  [{t:"qa",q:"The funniest thing {Pet} ever did",a:"Got stuck inside a pillowcase, walked around the house in it for a full minute, and then acted like it was the plan all along."},
+   {t:"photo",src:"photo-silly",slot:3,cap:"Proof",alt:"A {kind} peeking out from under a blanket with one ear inside out, with crayon question marks around it"}],
+  [{t:"photo",src:"photo-family",slot:4,cap:"Everyone, and {Pet}",alt:"A family sitting on front steps with a {kind} in the middle, everyone seen from behind, with crayon hearts on the photo"},
+   {t:"qa",q:"What {Pet} has taught us",a:"Naps are allowed. Being happy to see someone is the best part of the day. Always check the floor after dinner."}],
+  [{t:"art",src:"draw-paw",tilt:"l",alt:"Cut-paper picture of a single paw print in a heart shape"},
+   {t:"hand",src:"pawprint",cap:"{Pet}’s paw, after {YearsTxt}"}],
+  [{t:"reply",title:"Everyone’s favorite {Pet} story",sub:"Each person in the family writes one line and signs it."},
+   {t:"reply",title:"Draw {Pet}",sub:"The kids draw. Nobody is allowed to say the ears are wrong."}],
+  [{t:"qa",big:true,q:"{LastQ}",a:"{LastA}"},
+   {t:"art",src:"draw-heart",tilt:"r",alt:"Cut-paper picture of one big heart with a small paw print tucked inside it"}],
+  [{t:"note",lines:["{LastNote}"]},
+   {t:"photo",src:"photo-last",slot:5,cap:"{Pet}, our good {kind}",alt:"A {kind} asleep with its head on a child's shoe, with crayon stars doodled around it"}],
+  [{t:"qa",big:true,q:"If {Pet} could write one line in this book",a:"“Thank you for the couch. I will be keeping it.”"},
+   {t:"end",lines:["That’s {Pet}.","Everyone at our house knows {him}.","Now you do too."]}]
+ ]
+};

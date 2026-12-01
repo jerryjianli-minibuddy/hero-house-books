@@ -1,0 +1,41 @@
+/* Look How Far You've Come: the finished example book, high school edition (K to 12, one page per year).
+   Nia, Maple Street and every line here are made up. Preschool, kindergarten and 8th grade editions use fewer year pages and more family pages. */
+(window.HHBooks=window.HHBooks||{})["far-youve-come"]={
+ title:"Look How Far You’ve Come, {Kid}",
+ spreads:[
+  [{t:"back",quote:"“I’m not nervous. My backpack is nervous.”",who:"{Kid}, first day of kindergarten"},
+   {t:"cover",art:"grad-cover",by:"{Kid}, {Stage} graduate, {School}",alt:"Two photos side by side, a small child with a huge backpack and a graduate in a cap, with crayon stars between them"}],
+  [{t:"title",sub:"{N} first days of school, one page for each"},
+   {t:"note",lines:["Every year, on the first day, we took a picture by the front door.","Some years you smiled. Some years you rolled your eyes.","Here they all are, in a row."]}],
+  [{t:"stats",title:"{Kid} on graduation day",rows:[["School","{School}"],["First days of school","{N}"],["Backpacks worn out","Six, and one lunchbox lost forever"],["Still can’t stand","Raisins in anything"],["Next","{Next}"]]},
+   {t:"photo",src:"photo-k",slot:0,cap:"Kindergarten. A backpack bigger than you.",alt:"A small child from behind at a front door, wearing a backpack almost as big as they are, with crayon stars on the photo"}],
+  [{t:"photo",src:"photo-1",slot:1,cap:"First grade. Lost the front tooth on day two.",alt:"A first-day photo by a front door with a big gap-toothed grin, with a crayon tooth doodled in the corner"},
+   {t:"photo",src:"photo-2",slot:2,cap:"Second grade. Dinosaurs, only dinosaurs.",alt:"A first-day photo by a front door holding a toy dinosaur, with crayon footprints on the photo"}],
+  [{t:"photo",src:"photo-3",slot:3,cap:"Third grade. The year of the bad haircut.",alt:"A first-day photo by a front door with a very short haircut, with crayon scissors doodled beside it"},
+   {t:"photo",src:"photo-4",slot:4,cap:"Fourth grade. The volcano that worked too well.",alt:"A first-day photo by a front door holding a paper volcano, with crayon lava doodled on the photo"}],
+  [{t:"photo",src:"photo-5",slot:5,cap:"Fifth grade. First chapter book read under the covers.",alt:"A first-day photo by a front door holding a thick book, with a crayon flashlight beam on the photo"},
+   {t:"photo",src:"photo-6",slot:6,cap:"Sixth grade. Too cool to hold hands at the corner.",alt:"A first-day photo by a front door with arms crossed and a small smile, with crayon sunglasses doodled on top"}],
+  [{t:"photo",src:"photo-7",slot:7,cap:"Seventh grade. Braces, band and strong opinions.",alt:"A first-day photo by a front door holding a trumpet case, with crayon music notes on the photo"},
+   {t:"photo",src:"photo-8",slot:8,cap:"Eighth grade. Taller than the door handle, finally.",alt:"A first-day photo by a front door with a pencil line marking height on the frame, with crayon arrows"}],
+  [{t:"photo",src:"photo-9",slot:9,cap:"Ninth grade. New school, same front door.",alt:"A first-day photo by a front door with a new backpack and a nervous smile, with crayon hearts on the photo"},
+   {t:"photo",src:"photo-10",slot:10,cap:"Tenth grade. The learner’s permit year. We were the nervous ones.",alt:"A first-day photo by a front door holding car keys, with a crayon steering wheel doodled beside it"}],
+  [{t:"photo",src:"photo-11",slot:11,cap:"Eleventh grade. Up before us for the first time.",alt:"A first-day photo by a front door in the early morning, with a crayon sunrise on the photo"},
+   {t:"photo",src:"photo-12",slot:12,cap:"Twelfth grade. The last first day.",alt:"A first-day photo by a front door, the same spot as every year, with crayon stars all around"}],
+  [{t:"art",src:"draw-height",tilt:"l",alt:"Cut-paper picture of a door frame covered in pencil height marks, low ones near the floor and the last one near the top"},
+   {t:"qa",big:true,q:"How tall?",a:"Kindergarten: up to the doorknob. Graduation: you have to duck for the porch light."}],
+  [{t:"qa",q:"Things that never changed",a:"Pancakes on the first day. The same spot by the door. Telling the dog goodbye before telling us."},
+   {t:"qa",q:"Things that changed completely",a:"Your handwriting, your music, your bedtime, and how far you’ll walk ahead of us in public."}],
+  [{t:"hand",src:"handprint",cap:"{Kid}’s hand on the first day of kindergarten"},
+   {t:"qa",big:true,q:"Advice from kindergarten {Kid}",a:"“Always bring a snack. And if you don’t know anybody, just sit by the blocks.”"}],
+  [{t:"reply",title:"From your friends",sub:"Everyone signs here at the party."},
+   {t:"reply",title:"From your teachers",sub:"Room for the teachers who knew you best to write a line."}],
+  [{t:"qa",q:"What we hoped on the first day",a:"That you’d find one good friend, eat your lunch, and come home wanting to go back."},
+   {t:"qa",q:"What surprised us most",a:"How brave you got. Somewhere around fourth grade you stopped looking back at the door."}],
+  [{t:"note",lines:["{Letter}","Love, {From}"]},
+   {t:"art",src:"draw-heart",tilt:"r",alt:"Cut-paper picture of one big heart with a small graduation cap on top"}],
+  [{t:"photo",src:"photo-grad",slot:13,cap:"Graduation day, {School}",alt:"A graduate from behind in a cap and gown, tossing the cap in the air, with crayon confetti on the photo"},
+   {t:"qa",q:"What comes next",a:"{Next}. Same advice as kindergarten: bring a snack, and sit by someone new."}],
+  [{t:"qa",big:true,q:"If {Kid} could tell kindergarten {Kid} one thing",a:"“You’re going to be fine. Better than fine. Also, wear the dinosaur shirt as long as you can.”"},
+   {t:"end",lines:["{N} first days.","One front door.","Look how far you’ve come, {Kid}."]}]
+ ]
+};

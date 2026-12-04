@@ -969,7 +969,7 @@ function start(){
   const slots=full?HHBooks[g.id].spreads.flat().filter(p=>p.t==="photo").length:0;
   const steps=["Names",...(slots?["Photos"]:[]),"Your book","Checkout"];
   const hero=HERO[g.id];
-  let step=0,files=[],ed=heirOk(g)&&qs.get("ed")==="heirloom"?"heirloom":"classic",hero2=qs.get("hero2")||"",bk=null;
+  let spell=false,step=0,files=[],ed=heirOk(g)&&qs.get("ed")==="heirloom"?"heirloom":"classic",hero2=qs.get("hero2")||"",bk=null;
   const tq=qs.get("two")||"";let two=tq==="hero"&&hero?"hero":tq==="copy"&&g.gcopy?"copy":/^p\d$/.test(tq)&&g.pair[+tq.slice(1)]?tq:"none";
   document.title=`Start ${g.name} | Hero House Books`;
   const app=document.getElementById("app");
@@ -1003,9 +1003,12 @@ function start(){
     else if(name==="Photos"){body.innerHTML=`<div class="panel stack st-card"><h1>Add a few photos</h1><p class="notice">Optional. Add up to ${slots} and they go straight onto the photo pages, with crayon doodles around them. You can add or swap photos later. On this test site they stay on your device. Nothing is uploaded.</p>
       <div class="upl"><label class="btn ghost">Add photos<input type="file" id="st-files" accept="image/jpeg,image/png,image/webp,image/gif" multiple></label></div><p class="notice" id="st-fn" aria-live="polite">${files.length?`${files.length} photo${files.length>1?"s":""} added.`:""}</p>
       <div class="st-nav"><button type="button" class="btn ghost" data-st="back">Back</button><button type="button" class="btn" data-st="next">Show me the book</button></div></div>`;}
-    else if(name==="Your book"){body.innerHTML=`<div class="stack-lg"><div class="stack"><h1 class="st-h">Here it is: <i id="st-title"></i></h1><p class="lede">Turn the pages${files.length?". Your photos are in":""}. You'll see every page again before we print, and you can change anything once for free.</p></div>
+    else if(name==="Your book"){body.innerHTML=`<div class="stack-lg"><div class="stack"><h1 class="st-h">Here it is: <i id="st-title"></i></h1><p class="lede">Turn the pages${files.length?". Your photos are in":""}. What you see here is the book we print, page for page. You'll see every page again before it goes to print, and you can change anything once for free.</p></div>
       <div id="st-book"${full?"":' class="book" tabindex="0" aria-label="Your book"'}></div>
-      <div class="st-nav"><button type="button" class="btn ghost" data-st="names">Change the names</button><button type="button" class="btn" data-st="next">Love it, keep going</button></div></div>`;
+      <div class="panel stack st-spell"><h2>Check the spelling</h2><p class="notice">A name can't be fixed once the book is printed. Read each one out loud.</p>
+      <dl class="st-names">${g.fields.filter(f=>f.type!=="select"&&f.type!=="number").map(f=>`<div><dt>${esc(f.label)}</dt><dd>${esc(String(given[f.k]||"").trim()||f.def)}</dd></div>`).join("")}</dl>
+      <label class="st-ok"><input type="checkbox" id="st-ok"${spell?" checked":""}> Every name is spelled the way they spell it</label></div>
+      <div class="st-nav"><button type="button" class="btn ghost" data-st="names">Change the names</button><button type="button" class="btn" data-st="next" id="st-go"${spell?"":" disabled"}>Love it, keep going</button></div></div>`;
       const el=document.getElementById("st-book"),t=document.getElementById("st-title");
       if(full){bk=HHBook.mount(el,{book:HHBooks[g.id],base:`${root}assets/books/${g.id}/`,vars:o});if(files.length)bk.photos(files);t.innerHTML=fill(HHBooks[g.id].title,o());}
       else{bk=book(el,g,given);t.innerHTML=bk.title();}}
@@ -1013,9 +1016,10 @@ function start(){
   }
   body.addEventListener("click",e=>{const b=e.target.closest("[data-st]");if(!b)return;const a=b.dataset.st;
     if(a==="next")go(step+1);else if(a==="back")go(step-1);else if(a==="names")go(0);});
-  body.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&e.target.closest("#st-names"))given[k]=e.target.value;if(e.target.id==="st-hero2"){hero2=e.target.value;payLink();}});
+  body.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&e.target.closest("#st-names")){given[k]=e.target.value;spell=false;}if(e.target.id==="st-hero2"){hero2=e.target.value;payLink();}});
   body.addEventListener("change",e=>{const t=e.target;
     if(t.id==="st-files"){files=[...t.files].filter(x=>/^image\//.test(x.type)).slice(0,slots);document.getElementById("st-fn").textContent=files.length?`${files.length} photo${files.length>1?"s":""} added.`:"";}
+    else if(t.id==="st-ok"){spell=t.checked;document.getElementById("st-go").disabled=!spell;}
     else if(t.name==="ed"){ed=t.value;checkout();}else if(t.name==="two"){two=t.value;checkout();if(two==="hero"){const h=document.getElementById("st-hero2");if(h&&!h.value)h.focus();}}
     else if(t.dataset&&t.dataset.k&&t.closest("#st-names"))given[t.dataset.k]=t.value;});
   render();

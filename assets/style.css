@@ -628,3 +628,12 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .nx-card b{font-family:var(--display);font-size:19px}
 .nx-card .nx-go{color:var(--accent);font-weight:600}
 @media (max-width:640px){.pp-hero{flex-wrap:wrap}.st-nav .btn{flex:1;justify-content:center}}
+.st-spell{max-width:640px}
+.st-spell h2{font-size:1.25rem}
+.st-names{display:grid;gap:8px;margin:0}
+.st-names div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid var(--line,#e6dfd3);padding-bottom:6px}
+.st-names dt{font-size:.9rem;color:var(--muted,#6b6257)}
+.st-names dd{margin:0;font-size:1.4rem;font-weight:600;letter-spacing:.02em;text-align:right;overflow-wrap:anywhere}
+.st-ok{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer}
+.st-ok input{width:22px;height:22px;flex:none}
+.btn[disabled]{opacity:.45;cursor:not-allowed}

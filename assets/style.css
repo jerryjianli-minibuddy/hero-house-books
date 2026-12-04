@@ -234,6 +234,10 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .hb-crayon .t-cover,.hb-crayon .t-back{background:#ffd447 radial-gradient(circle at 70% 20%,rgba(255,255,255,.35),transparent 60%)}
 .hb-crayon .t-cover .hb-booktitle{color:#1c2340}
 .hb-crayon .hb-window{transform:rotate(-1.5deg)}
+/* Crayon photos sit as framed snapshots inside the safe area, so nothing drawn on them is lost to the trim or the binding. */
+.hb-crayon .hb-photo{inset:6.5cqw;background:#fff;padding:2cqw;box-shadow:0 1.4cqw 3cqw rgba(30,30,50,.2);transform:rotate(-1deg)}
+.hb-crayon .r .hb-photo{transform:rotate(.8deg)}
+.hb-crayon .hb-photo figcaption{left:-2.4cqw;bottom:5cqw}
 
 /* Classic: white and navy, answers set in an italic serif */
 .hb-classic .hb-pg{background:#ffffff}

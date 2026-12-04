@@ -15,9 +15,10 @@ html,body{margin:0;background:#fff}
 .pp{width:8.75in;height:8.75in;position:relative;overflow:hidden;filter:none;margin:0!important}
 .pp+.pp{break-before:page}
 .pp .hb-pg{width:8.75in;height:8.75in;aspect-ratio:auto;box-shadow:none}
-/* Lay text and art out at the 8.5 in trim size, centered; photos and page color run to the bleed edge. */
+/* Lay text and art out at the 8.5 in trim size, centered; page color (and full-page photos in other styles) run to the bleed edge. Crayon photos are framed snapshots, so they scale with the rest. */
 .pp .hb-pg>:not(.hb-photo){transform:scale(calc(8.5 / 8.75))}
-.pp .hb-crayon .hb-photo figcaption,.pp.hb-crayon .hb-photo figcaption{left:calc(7cqw + .125in);bottom:calc(7cqw + .125in)}
+.pp.hb-crayon .hb-pg>.hb-photo{transform:scale(calc(8.5 / 8.75)) rotate(-1deg)}
+.pp.hb-crayon .r>.hb-photo{transform:scale(calc(8.5 / 8.75)) rotate(.8deg)}
 .pp.hb-classic .hb-photo figcaption{bottom:.62in}
 .pp .hb-art img,.pp .hb-window,.pp .hb-photo figcaption{box-shadow:0 .08in .16in rgba(30,30,50,.18)}
 .hb-front .hb-for{font-family:var(--hand);font-size:9cqw;line-height:1.1;color:#1e2a5a}

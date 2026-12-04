@@ -1,6 +1,7 @@
 /* In My Words: the finished example book. Leo, his dad and every answer here are made up. */
 (window.HHBooks=window.HHBooks||{})["in-my-words"]={
  title:"{Rel}, According to {Kid}",
+ forLine:"For {Rel}, from {Kid}",
  spreads:[
   [{t:"back",quote:"“To the moon and back. And to the moon again. And then to Grandma’s house.”",who:"{Kid}, age {Age}"},
    {t:"cover",art:"draw-cover",by:"Words and drawings by {Kid}, age {Age}"}],
@@ -23,7 +24,7 @@
   [{t:"qa",q:"What does {Rel} do when you’re scared?",a:"“{He} sits on the floor by my bed until I’m asleep. {He} thinks I don’t know {he}’s there, but I know.”"},
    {t:"photo",src:"photo-bedtime",slot:3,alt:"Dad sitting on the floor by his sleeping son's bed, with a crayon moon and Zzz drawn on the photo"}],
   [{t:"art",src:"draw-bear",tilt:"l",alt:"Crayon drawing of a big friendly bear hugging a child, labeled MY DAD IS A BEAR"},
-   {t:"qa",q:"If {Rel} was an animal, what would {he} be?",a:"“A bear. A nice one. {He} growls in the morning but {he} gives the best hugs.”"}],
+   {t:"qa",q:"If {Rel} were an animal, what would {he} be?",a:"“A bear. A nice one. {He} growls in the morning but {he} gives the best hugs.”"}],
   [{t:"qa",q:"How much do you love {Rel}?",a:"“To the moon and back. And to the moon again. And then to Grandma’s house.”"},
    {t:"art",src:"draw-moon",tilt:"r",alt:"Crayon drawing of Dad and son flying to the moon, labeled TO THE MOON AND BACK"}],
   [{t:"hand",src:"handprint",cap:"{Kid}’s hand, age {Age}"},

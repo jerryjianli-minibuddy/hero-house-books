@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Print files for the printer. Renders a book's pages with the same templates as the site preview,
+     at the printer's size: 8.5 x 8.5 in trim, 0.125 in bleed (8.75 x 8.75 in pages), 0.5 in safety margin.
+     ?book=<gift id>&style=crayon|classic&img=<folder of print-resolution PNGs>&part=interior|cover|check
+     Cover: &w=&h= (full sheet, inches), &spine=, &wrap= (wrap around the boards), &over= (board overhang).
+     Sample names below are made up. Real orders pass their own names as URL fields. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+@page{margin:0}
+@media print{body *{visibility:visible!important}}
+html,body{margin:0;background:#fff}
+.pp{width:8.75in;height:8.75in;position:relative;overflow:hidden;filter:none;margin:0!important}
+.pp+.pp{break-before:page}
+.pp .hb-pg{width:8.75in;height:8.75in;aspect-ratio:auto;box-shadow:none}
+/* Lay text and art out at the 8.5 in trim size, centered; photos and page color run to the bleed edge. */
+.pp .hb-pg>:not(.hb-photo){transform:scale(calc(8.5 / 8.75))}
+.pp .hb-crayon .hb-photo figcaption,.pp.hb-crayon .hb-photo figcaption{left:calc(7cqw + .125in);bottom:calc(7cqw + .125in)}
+.pp.hb-classic .hb-photo figcaption{bottom:.62in}
+.pp .hb-art img,.pp .hb-window,.pp .hb-photo figcaption{box-shadow:0 .08in .16in rgba(30,30,50,.18)}
+.hb-front .hb-for{font-family:var(--hand);font-size:9cqw;line-height:1.1;color:#1e2a5a}
+.hb-front .hb-star{width:16cqw;height:16cqw}
+.hb-colo p{font-size:2.9cqw;line-height:1.6;opacity:.75}
+/* Check mode: trim line (red) and 0.5 in safety line (blue) drawn over each page. */
+.check .pp::after{content:"";position:absolute;inset:.125in;outline:1px solid red;box-shadow:inset 0 0 0 .5in rgba(47,111,214,.10);pointer-events:none}
+/* Cover: one sheet, back board on the left, spine, front board on the right. */
+.cv{position:relative;overflow:hidden}
+.cv .cvp{position:absolute;width:8.5in;height:8.5in}
+.cv .hb-pg{width:8.5in;height:8.5in;background:none!important;box-shadow:none}
+.check .cv .board{position:absolute;outline:1px dashed red}
+.check .cv .safe{position:absolute;outline:1px solid rgba(47,111,214,.7)}
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script src="../../assets/book.js"></script>
+<script>
+const q=new URLSearchParams(location.search),id=q.get("book")||"in-my-words",style=q.get("style")||"crayon",part=q.get("part")||"interior";
+const SAMPLE={"in-my-words":{Rel:"Dad",Kid:"Leo",Age:"6",he:"he",He:"He",his:"his",His:"His",rel:"dad"},
+ "two-sides":{A:"Marcus",B:"Dana",Years:"10"}};
+const s=document.createElement("script");s.src=`../../assets/books/${id}/book.js`;s.onload=go;document.head.appendChild(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fill=(t,o)=>String(t).replace(/\{(\w+)\}/g,(m,k)=>k in o?esc(o[k]):m);
+function go(){
+ const book=HHBooks[id],o=Object.assign({},SAMPLE[id]||{});q.forEach((v,k)=>{if(/^[A-Z]/.test(k)||/^(he|his|rel)$/.test(k))o[k]=v;});
+ const img=q.get("img")||`../../assets/books/${id}/`;
+ const ctx={book,base:img,photos:[],drawing:null,ded:null};
+ const page=(p,side)=>HHBook.pageHtml?HHBook.pageHtml(p,o,ctx,side):"";
+ const png=h=>q.get("img")?h.replace(/\.webp"/g,'.png"'):h;
+ const out=document.getElementById("out");
+ if(q.has("check"))document.body.classList.add("check");
+ if(part==="cover"){
+  const W=+q.get("w")||19,H=+q.get("h")||10.25,sp=+q.get("spine")||.25,wrap=+q.get("wrap")||.75,over=+q.get("over")||.125;
+  const bw=(W-2*wrap-sp)/2,bh=H-2*wrap; /* each board as printed on the sheet */
+  const bg={crayon:"#ffd447",classic:"#1d2a52",sketch:"#e4efeb"}[style]||"#fff";
+  /* The 8.5 in face sits inside each board, away from the spine hinge. */
+  const backX=wrap+(bw-8.5)/2,frontX=wrap+bw+sp+(bw-8.5)/2,y=wrap+(bh-8.5)/2;
+  const s0=book.spreads[0];
+  document.head.insertAdjacentHTML("beforeend",`<style>@page{size:${W}in ${H}in}</style>`);
+  out.innerHTML=png(`<div class="cv hb-${style}" style="width:${W}in;height:${H}in;background:${bg}">
+   <div class="cvp" style="left:${backX}in;top:${y}in">${page(s0[0],"l")}</div>
+   <div class="cvp" style="left:${frontX}in;top:${y}in">${page(s0[1],"r")}</div>
+   <div class="board" style="left:${wrap}in;top:${wrap}in;width:${bw}in;height:${bh}in"></div><div class="board" style="left:${wrap+bw+sp}in;top:${wrap}in;width:${bw}in;height:${bh}in"></div>
+   <div class="safe" style="left:${wrap+.5}in;top:${wrap+.5}in;width:${bw-1}in;height:${bh-1}in"></div><div class="safe" style="left:${wrap+bw+sp+.5}in;top:${wrap+.5}in;width:${bw-1}in;height:${bh-1}in"></div></div>`);
+ }else{
+  document.head.insertAdjacentHTML("beforeend",`<style>@page{size:8.75in 8.75in}</style>`);
+  /* Page 1 is a right-hand page on its own, so a short "For" page goes first to keep each designed spread facing.
+     A colophon closes the book on the last left-hand page. */
+  const front={t:"x",html:`<div class="hb-center hb-front">${book.doodles==="ink"?`<svg class="hb-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 84C14 60 10 36 26 24c12-9 22-2 24 8 2-10 12-17 24-8 16 12 12 36-24 60z" fill="none" stroke="#c95c45" stroke-width="3" stroke-linejoin="round"/></svg>`:`<svg class="hb-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8l11 30h32l-26 19 10 31-27-19-27 19 10-31-26-19h32z" fill="#f4b400" fill-opacity=".35" stroke="#f4b400" stroke-width="3" stroke-linejoin="round"/></svg>`}<p class="hb-for">${fill(book.forLine||"For {Rel}, from {Kid}",o)}</p></div>`};
+  const colo={t:"x",html:`<div class="hb-center hb-colo"><p>Made by ${fill(book.madeBy||"{Kid}",o)} with Hero House Books.</p><p>Printed in the USA.</p><p class="hb-mark">Hero House Books</p></div>`};
+  const pages=[front,...book.spreads.slice(1).flat(),colo];
+  if(pages.length%2)pages.push({t:"x",html:""});
+  out.innerHTML=png(pages.map((p,i)=>`<div class="pp hb-book hb-${style}">${p.t==="x"?`<div class="hb-pg ${i%2?"l":"r"}">${p.html}</div>`:page(p,i%2?"l":"r")}</div>`).join(""));
+ }
+ document.querySelectorAll("img").forEach(i=>{i.loading="eager";i.decoding="sync";});
+ Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;}))]).then(()=>{window.__ready=document.querySelectorAll(".pp").length||1;});
+}
+</script>
+</body></html>

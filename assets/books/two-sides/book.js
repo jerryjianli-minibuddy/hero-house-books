@@ -3,6 +3,8 @@
  title:"Two Sides of Us",
  styles:[["sketch","Watercolor"],["classic","Classic"]],
  doodles:"ink",
+ forLine:"For the two of us",
+ madeBy:"{A} and {B}",
  spreads:[
   [{t:"back",quote:"“I still keep the parking ticket in my wallet.”",who:"{A}, year {Years}"},
    {t:"cover",art:"draw-cover",by:"{A} and {B}, {Years} years",alt:"Watercolor sketch of two coffee mugs on a windowsill, their steam curling into one heart"}],

@@ -233,7 +233,7 @@ function pairHtml(g,o,pick,sibName,p1,ship,note,heir,n){
   const who=esc(o.CopyShort||"Grandma & Grandpa");
   const gcx=g.gcopy&&pick==="0"?`<div class="gship">${g.multi?`<label class="fld sib-name"><span>How many extra copies?</span><select id="gcopy-n">${[1,2,3,4,5,6].map(i=>`<option value="${i}"${i===n?" selected":""}>${i} ${i===1?"copy":"copies"}, ${money(half(g)*i)}</option>`).join("")}</select></label>`:""}<label class="sib-top"><input type="checkbox" id="gship"${ship?" checked":""}><span><b>Ship ${n>1?"each one":"it"} straight to them</b><small>${n>1?"Each copy goes in its own box to its own address":"Their copy goes in its own box to their address"}, with its own tracking. We ask for the address when you order.</small></span><em>+${money(SHIP2*n)}</em></label>${ship?`<label class="fld sib-name"><span>Gift note for ${who}</span><textarea id="gnote" maxlength="200" rows="3" placeholder="We made this for you. Love, Maya">${esc(note||"")}</textarea></label><p class="notice" id="gnote-n">Printed on a card inside their box. ${200-(note||"").length} characters left.</p>`:""}</div>`:"";
   const sv=g.sibIdx!=null?String(g.sibIdx):"sib";
-  const sb=g.sib?`<div class="gcopy sibcopy${pick===sv?" on":""}"><label class="sib-top"><input type="checkbox" id="sibcopy"${pick===sv?" checked":""}><span><b>${fill(g.sib[0],o)}</b><small>${fill(g.sib[1],o)} One tap, half off.</small></span><em>+${money(half(g))}</em></label>${pick===sv?`<label class="fld sib-name"><span>Brother or sister's name</span><input type="text" id="sib-name" maxlength="40" autocomplete="off" placeholder="Their name" value="${esc(sibName||"")}"></label><p class="notice">You'll add their photo${g.id==="fridge-gallery"?" and art":""} when you start the order.</p>`:""}</div>`:"";
+  const sb=g.sib?`<div class="gcopy sibcopy${pick===sv?" on":""}"><label class="sib-top"><input type="checkbox" id="sibcopy"${pick===sv?" checked":""}><span><b>${fill(g.sib[0],o)}</b><small>${fill(g.sib[1],o)} One tap, half off.</small></span><em>+${money(half(g))}</em></label>${pick===sv?`<label class="fld sib-name"><span>Brother, sister or cousin's name</span><input type="text" id="sib-name" maxlength="40" autocomplete="off" placeholder="Their name" value="${esc(sibName||"")}"></label><p class="notice">You'll add their photo${g.id==="fridge-gallery"?" and art":""} when you start the order.</p>`:""}</div>`:"";
   return `<legend>${OFFER}</legend>
    ${gc}${gcx}${sb}
    ${row("none","Just one book","",money(p1))}
@@ -405,7 +405,7 @@ function gift(){
    ${heirOk(g)?`<fieldset class="pair" id="edition"></fieldset>`:""}<div id="more"></div><div id="bi"></div><div id="wall"></div>
    <fieldset class="pair" id="pair"></fieldset>${voiceOk(g)?`<div class="voice" id="voice"></div>`:""}<div id="shipbar"></div>${chipOk(g)?`<p class="notice chip-line">Splitting it with others? <a href="#chip">Chip in together</a> and everyone adds what they like.</p>`:""}
    <dl class="facts">${g.facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>
-   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#" data-soon>Start this gift</a>${full?`<a class="btn ghost" href="#look">See every page</a>`:""}<a class="btn ghost" href="${root}choose.html">Not sure? Help me choose</a><a class="btn ghost" href="#savep">Email me my preview</a>${hintOk(g)?`<a class="btn ghost" href="#hint">Drop a hint</a>`:""}</div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="start-btn" href="${startUrl(g,given)}">Start this gift</a>${full?`<a class="btn ghost" href="#look">See every page</a>`:""}<a class="btn ghost" href="${root}choose.html">Not sure? Help me choose</a><a class="btn ghost" href="#savep">Email me my preview</a>${hintOk(g)?`<a class="btn ghost" href="#hint">Drop a hint</a>`:""}</div>
    <p class="notice rv-line">Every order comes with a free printable "on its way" card and the full preview pages to show on the day. <a id="rv-link" href="${revealUrl(g,given)}">See the card</a></p></div>
    <div class="stack-lg">${g.photo?`<figure class="p-photo">${img(g.id,g.photo)}</figure>`:""}${full?"":`<div class="book" id="book" tabindex="0" aria-label="Sample book"></div>`}
     ${full?"":`<form class="panel" id="mine" onsubmit="return false"><h3>Make the sample yours</h3><p class="notice">Type real names to see how your book would read. Nothing is saved.</p>
@@ -455,7 +455,7 @@ function gift(){
   const hintSync=hint(g,given);chipSync=chip(g,given,()=>ed);showShip();
   const serEl=document.getElementById("series");const showSeries=()=>{if(serEl)serEl.innerHTML=seriesHtml(vars(g,given));};showSeries();
   document.getElementById("app").addEventListener("input",e=>{if(!e.target.closest("#mine,#mine-book"))return;
-    const k=e.target.dataset.k;if(k){given[k]=e.target.value;bk.update(given);showPair();showSeries();document.getElementById("rv-link").href=revealUrl(g,given);dedSample(g,given);if(hintSync)hintSync();}
+    const k=e.target.dataset.k;if(k){given[k]=e.target.value;bk.update(given);showPair();showSeries();document.getElementById("rv-link").href=revealUrl(g,given);document.getElementById("start-btn").href=startUrl(g,given);dedSample(g,given);if(hintSync)hintSync();}
   });
 }
 
@@ -612,8 +612,9 @@ function thanks(){
   const qs=new URLSearchParams(location.search);
   const g=G.find(x=>x.id===qs.get("gift"))||G[0];const given={};g.fields.forEach(f=>{if(qs.has(f.k))given[f.k]=qs.get(f.k);});
   const to=REVEAL_TO[g.id](vars(g,given));
-  let from="",heir=false,copy=false;const kidName=vars(g,given).Kid||"your child";
-  const total=()=>(heir?HEIR:g.price)+(copy?half(g):0);
+  const hero=HERO[g.id],nx=nextFor(g,given);
+  let from="",heir=heirOk(g)&&qs.get("ed")==="heirloom",copy=!!g.gcopy&&qs.get("two")==="copy",nh=hero&&qs.get("two")==="hero"?(qs.get("hero2")||""):null;const px=/^p\d$/.test(qs.get("two")||"")&&g.pair[+(qs.get("two")||"").slice(1)]?half(g):0;const kidName=vars(g,given).Kid||"your child";
+  const total=()=>(heir?HEIR:g.price)+(copy?half(g):0)+(nh!==null?half(g):0)+px;
   const msg=code=>`I just made a book for ${to} with Hero House Books and I can't wait to give it. Here's $${REF} off if you want to make one: herohousebooks.com/r/${code.toLowerCase()}`;
   document.getElementById("app").innerHTML=`<div class="wrap">
   <section class="pp" id="pp" aria-labelledby="pp-h"><div class="pp-head"><span class="eyebrow">Right after payment, before the receipt</span><h2 id="pp-h">Your order is paid. One more thing?</h2><p class="notice">One tap adds it to the same order, on the same card. Nothing to type again.</p></div><div class="pp-offers" id="pp-offers"></div><p class="notice">A sample of the step that shows right after checkout. Nothing is charged.</p></section>
@@ -633,6 +634,7 @@ function thanks(){
    <p>We'll email you once a year, 3 weeks before it, with the next book in the series. That's all we send. Unsubscribe anytime.</p>
    <div class="save-row"><label class="fld"><span>Birthday</span><input type="date" id="bday-date" max="${iso(today())}"></label><button type="button" class="btn" id="bday-save">Remind me</button></div>
    <p class="notice" id="bday-msg" aria-live="polite">Optional. A sample. On the real site this is saved with your order. Nothing here is saved or sent.</p><div id="bday-mail"></div></section>
+  ${nx||hero?`<section class="stack-lg nx" id="next"><h2>What's next</h2><div class="nx-grid">${nx?`<a class="panel nx-card" href="${nx.href}"><span class="eyebrow">The next chapter</span><b>${esc(nx.title)}</b><span>${esc(nx.line)}</span><span class="nx-go">Start it</span></a>`:""}${hero?`<a class="panel nx-card" href="${startUrl(g,Object.assign({},given,{[hero[0]]:""},hero[0]==="Kid"?{Age:""}:{}))}"><span class="eyebrow">Same story, new hero</span><b>Make it again for ${HERO_WHO[hero[0]]}</b><span>Your book stays set up. Change one name and we make it again, any time.</span><span class="nx-go">Make another</span></a>`:""}</div></section>`:""}
   <section class="stack-lg"><h2>How the $${REF} works</h2><ol class="how">
    <li><b>Share your code</b><span>Text it, post it, or let the "on its way" card carry it. The card can print it on the inside.</span></li>
    <li><b>They save $${REF}</b><span>On their first book, any gift. It works with the second book half off.</span></li>
@@ -642,9 +644,10 @@ function thanks(){
   const offer=(id,on,title,sub,add,pic)=>`<div class="pp-offer${on?" on":""}">${pic}<div><b>${title}</b><small>${sub}</small></div>${on?`<span class="pp-done">Added</span>`:`<button type="button" class="btn" data-pp="${id}">Add it, ${add}</button>`}</div>`;
   const showPP=()=>{const t=total(),f=shipFee(t);
     document.getElementById("pp-offers").innerHTML=(heirOk(g)?offer("heir",heir,"Make it an Heirloom","Navy linen cover, their name in gold foil on the spine, larger 8.5 × 11 in pages.","+"+money(HEIR-g.price),`<span class="linen" aria-hidden="true"><i></i></span>`):"")+
+      (hero?`<div class="pp-offer pp-hero${nh!==null?" on":""}"><span class="pp-ic" aria-hidden="true">+1</span><div><b>Same story, new hero</b><small>${heroLine(hero).replace(/\.$/,", half off.")} ${hero[1]}</small>${nh!==null?"":`<input type="text" id="pp-hero" maxlength="40" autocomplete="off" placeholder="Their name" aria-label="New hero's name">`}</div>${nh!==null?`<span class="pp-done">Added${nh.trim()?" for "+esc(nh.trim()):""}</span>`:`<button type="button" class="btn" data-pp="hero">Add it, +${money(half(g))}</button>`}</div>`:"")+
       offer("copy",copy,`A second copy for ${esc(vars(g,given).CopyShort||"Grandma & Grandpa")}`,"The same book, half off. Two books ship free.","+"+money(half(g)),g.photo?img(g.id,"",null,true):"");
     document.getElementById("ty-total").textContent=money(t+f)+(f?` with ${money(SHIP)} shipping`:", free shipping");};showPP();
-  document.getElementById("pp-offers").addEventListener("click",e=>{const b=e.target.closest("[data-pp]");if(!b)return;if(b.dataset.pp==="heir")heir=true;else copy=true;showPP();});
+  document.getElementById("pp-offers").addEventListener("click",e=>{const b=e.target.closest("[data-pp]");if(!b)return;if(b.dataset.pp==="heir")heir=true;else if(b.dataset.pp==="hero"){const i=document.getElementById("pp-hero");nh=i?i.value:"";}else copy=true;showPP();});
   document.getElementById("ref-name").addEventListener("input",e=>{from=e.target.value;show();});
   const note=document.getElementById("ref-note");
   document.getElementById("ref-copy").onclick=()=>{const t=document.getElementById("ref-msg").value;
@@ -940,5 +943,83 @@ function artbox(){
      <p class="mail-small">This is the only email the Art Box sends each year. Your drawings stay saved either way. Unsubscribe anytime.</p></div></div>`;});
 }
 
-chrome();home();valentines();mothers();artbox();helper();teacher();thanks();reveal();gift();chooser();
+/* ---------- Start a book: names, photos, see the book with your names, and only then the price ---------- */
+/* [field that names the hero, what changes, index of the gift's own pair option this replaces] */
+const HERO={"in-my-words":["Kid","Same questions, their own answers and drawings.",null],"fridge-gallery":["Kid","Their own art, same frames and layout.",1],"the-year-you-were":["Kid","Their own year, same look and keepsake pages.",1],"big-sibling":["Kid","Their own photos and big-kid jobs.",1],"far-youve-come":["Kid","Their own first days, same front door.",1],"our-pet":["Pet","Their own stories, same pages and look.",1],"grandpas-stories":["Grandkid","Their name on the dedication and every chapter.",null]};
+const heroLine=h=>`The same book ${h[0]==="Grandkid"?"for":"starring"} ${HERO_WHO[h[0]]}.`;
+const HERO_WHO={Kid:"a brother, sister or cousin",Pet:"your other pet",Grandkid:"another grandchild"};
+const startUrl=(g,given,extra)=>{const q=new URLSearchParams({gift:g.id});g.fields.forEach(f=>{const v=given&&given[f.k];if(v!==undefined&&v!==null&&String(v).trim()!=="")q.set(f.k,v);});if(extra)Object.entries(extra).forEach(([k,v])=>{if(v!==undefined&&v!==null&&v!=="")q.set(k,v);});return `${root}start.html?${q}`;};
+const FLIP={Dad:"Mom",Mom:"Dad",Grandpa:"Grandma",Grandma:"Grandpa"};
+const NEXT={
+ "in-my-words":(o,gv)=>({g:"in-my-words",given:Object.assign({},gv,{Rel:FLIP[o.Rel]||"Mom"}),title:`In My Words, about ${FLIP[o.Rel]||"Mom"}`,line:"Same questions, about the other parent. Kids love answering twice, and the two books sit side by side."}),
+ "the-year-you-were":o=>{const a=(parseInt(o.Age,10)||0)+1;return a>18?null:{g:"the-year-you-were",given:{Kid:o.Kid,Age:String(a)},title:`The Year You Were ${cap(WORDS[a])}`,line:"Next birthday's book. It goes on the shelf right next to this one, with the next piece of the picture on the spine."};},
+ "fridge-gallery":o=>({url:`${root}art-box.html`,title:`Next year's gallery for ${o.Kid}`,line:"Save the drawings as they come home in the free Art Box, and next year's book is half made."}),
+ "big-sibling":o=>({g:"welcome-baby",given:{Baby:o.Baby},title:`Welcome to the World, ${o.Baby}`,line:`The baby's own first book, with a page that ${o.Kid} fills in.`}),
+ "welcome-baby":o=>({g:"the-year-you-were",given:{Kid:o.Baby,Age:"1"},title:"The Year You Were One",line:"Their first birthday book, and the start of a shelf that runs to 18."}),
+ "far-youve-come":o=>({url:`${root}teacher.html`,title:`A class book for ${o.Kid}'s teacher`,line:"Every family in the class adds a drawing and one line. The thank-you teachers keep."}),
+ "family-epic":(o,gv)=>({g:"family-epic",given:{Family:o.Family,Kid:o.Kid,Age:gv.Age},title:`Episode 2: the ${o.Family} ride again`,line:"Every Family Epic ends with “to be continued.” Send the next trip and the story picks up where it stopped."}),
+ "grandpas-stories":o=>{const r=FLIP[o.Role]||"Grandma",p=r==="Grandma"?"her":"his";return {g:"grandpas-stories",given:{Role:r,Grandkid:o.Grandkid},title:`The same book for ${r}`,line:`Six Sundays of ${p} stories, in ${p} own words, for ${o.Grandkid}.`};}
+};
+const nextFor=(g,given)=>{const f=NEXT[g.id];const x=f?f(vars(g,given),given):null;if(!x)return null;const ng=x.g&&G.find(y=>y.id===x.g);return ng?Object.assign(x,{href:startUrl(ng,x.given)}):x.url?Object.assign(x,{href:x.url}):null;};
+function start(){
+  if(document.body.dataset.page!=="start")return;
+  const qs=new URLSearchParams(location.search);
+  const g=G.find(x=>x.id===qs.get("gift"))||G[0];const given={};g.fields.forEach(f=>{if(qs.has(f.k))given[f.k]=qs.get(f.k);});
+  const full=!!(g.book&&window.HHBook&&window.HHBooks&&HHBooks[g.id]);
+  const slots=full?HHBooks[g.id].spreads.flat().filter(p=>p.t==="photo").length:0;
+  const steps=["Names",...(slots?["Photos"]:[]),"Your book","Checkout"];
+  const hero=HERO[g.id];
+  let step=0,files=[],ed=heirOk(g)&&qs.get("ed")==="heirloom"?"heirloom":"classic",hero2=qs.get("hero2")||"",bk=null;
+  const tq=qs.get("two")||"";let two=tq==="hero"&&hero?"hero":tq==="copy"&&g.gcopy?"copy":/^p\d$/.test(tq)&&g.pair[+tq.slice(1)]?tq:"none";
+  document.title=`Start ${g.name} | Hero House Books`;
+  const app=document.getElementById("app");
+  app.innerHTML=`<div class="wrap st"><section class="stack st-top"><span class="eyebrow">${esc(g.name)}</span><ol class="st-steps" id="st-steps" aria-label="Steps"></ol></section><section class="st-body" id="st-body"></section></div>`;
+  const body=document.getElementById("st-body"),bar=document.getElementById("st-steps");
+  const o=()=>vars(g,given);
+  const p1=()=>ed==="heirloom"?HEIR:g.price,ext=()=>two==="none"?0:half(g);
+  const row=(name,v,title,sub,add,cur)=>`<label class="pair-opt${cur===v?" on":""}"><input type="radio" name="${name}" value="${v}"${cur===v?" checked":""}><span><b>${title}</b>${sub?`<small>${sub}</small>`:""}</span><em>${add}</em></label>`;
+  const payLink=()=>{const a=document.querySelector('#soon a[href*="thanks.html"]');if(a)a.href=`${root}thanks.html?`+new URLSearchParams(Object.assign({gift:g.id},Object.fromEntries(Object.entries(given).filter(([,v])=>String(v).trim()!=="")),ed==="heirloom"?{ed}:{},two!=="none"?{two}:{},two==="hero"&&hero2.trim()?{hero2:hero2.trim()}:{}));};
+  const go=k=>{step=Math.max(0,Math.min(steps.length-1,k));render();window.scrollTo(0,0);};
+  function checkout(){const sub=p1()+ext(),f=shipFee(sub);
+    body.innerHTML=`<div class="panel stack st-card"><h1>Make it yours</h1>
+     ${heirOk(g)?`<fieldset class="pair"><legend>Pick the edition</legend>${row("ed","classic","Classic hardcover","8.5 × 8.5 in, the book in your preview",money(g.price),ed)}${row("ed","heirloom","Heirloom","Navy linen cover, the name in gold foil on the spine, larger 8.5 × 11 in pages",money(HEIR),ed)}</fieldset>`:""}
+     <fieldset class="pair"><legend>${OFFER}</legend>
+      ${row("two","none","Just this book","",money(p1()),two)}
+      ${hero?row("two","hero","Same story, new hero",`${heroLine(hero)} ${hero[1]}`,"+"+money(half(g)),two):""}
+      ${hero&&two==="hero"?`<label class="fld sib-name"><span>New hero's name</span><input type="text" id="st-hero2" maxlength="40" autocomplete="off" placeholder="Their name" value="${esc(hero2)}"></label>`:""}
+      ${g.gcopy?row("two","copy",g.multi?"A copy for another family":`A copy for ${esc(o().CopyShort||"Grandma & Grandpa")}`,"The same book, so they get their own.","+"+money(half(g)),two):""}
+      ${g.pair.map((x,i)=>(g.gcopy&&i===0)||(hero&&hero[2]===i)?"":row("two","p"+i,fill(x[0],o()),fill(x[1],o()),"+"+money(half(g)),two)).join("")}
+     </fieldset>
+     <dl class="facts st-sum"><div><dt>${esc(g.name)}${ed==="heirloom"?", Heirloom":""}</dt><dd>${money(p1())}</dd></div>${two!=="none"?`<div><dt>Second book, half off</dt><dd>${money(half(g))}</dd></div>`:""}<div><dt>Shipping</dt><dd>${f?money(f):"Free"}</dd></div><div class="st-total"><dt>Total</dt><dd>${money(sub+f)}</dd></div></dl>
+     <p class="notice">${f?"Add a second book and shipping is free. ":""}One honest price, and no subscription.</p>
+     <div class="st-nav"><button type="button" class="btn ghost" data-st="back">Back to the book</button><a class="btn" href="#" data-soon>Continue to payment</a></div></div>`;
+    payLink();}
+  function render(){
+    const name=steps[step];
+    bar.innerHTML=steps.map((s,i)=>`<li${i===step?' aria-current="step"':""}${i<step?' class="done"':""}><span>${i+1}</span>${esc(s)}</li>`).join("");
+    if(name==="Names"){body.innerHTML=`<div class="panel stack st-card"><h1>Who's it for?</h1><p class="notice">Type the real names. Next you see them in the book, before any price or payment.</p>
+      <form class="fields" id="st-names" onsubmit="return false">${g.fields.map((f,i)=>fieldHtml(f,given[f.k],"s"+i)).join("")}</form>
+      <div class="st-nav"><button type="button" class="btn" data-st="next">${slots?"Next":"Show me the book"}</button></div></div>`;}
+    else if(name==="Photos"){body.innerHTML=`<div class="panel stack st-card"><h1>Add a few photos</h1><p class="notice">Optional. Add up to ${slots} and they go straight onto the photo pages, with crayon doodles around them. You can add or swap photos later. On this test site they stay on your device. Nothing is uploaded.</p>
+      <div class="upl"><label class="btn ghost">Add photos<input type="file" id="st-files" accept="image/jpeg,image/png,image/webp,image/gif" multiple></label></div><p class="notice" id="st-fn" aria-live="polite">${files.length?`${files.length} photo${files.length>1?"s":""} added.`:""}</p>
+      <div class="st-nav"><button type="button" class="btn ghost" data-st="back">Back</button><button type="button" class="btn" data-st="next">Show me the book</button></div></div>`;}
+    else if(name==="Your book"){body.innerHTML=`<div class="stack-lg"><div class="stack"><h1 class="st-h">Here it is: <i id="st-title"></i></h1><p class="lede">Turn the pages${files.length?". Your photos are in":""}. You'll see every page again before we print, and you can change anything once for free.</p></div>
+      <div id="st-book"${full?"":' class="book" tabindex="0" aria-label="Your book"'}></div>
+      <div class="st-nav"><button type="button" class="btn ghost" data-st="names">Change the names</button><button type="button" class="btn" data-st="next">Love it, keep going</button></div></div>`;
+      const el=document.getElementById("st-book"),t=document.getElementById("st-title");
+      if(full){bk=HHBook.mount(el,{book:HHBooks[g.id],base:`${root}assets/books/${g.id}/`,vars:o});if(files.length)bk.photos(files);t.innerHTML=fill(HHBooks[g.id].title,o());}
+      else{bk=book(el,g,given);t.innerHTML=bk.title();}}
+    else checkout();
+  }
+  body.addEventListener("click",e=>{const b=e.target.closest("[data-st]");if(!b)return;const a=b.dataset.st;
+    if(a==="next")go(step+1);else if(a==="back")go(step-1);else if(a==="names")go(0);});
+  body.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&e.target.closest("#st-names"))given[k]=e.target.value;if(e.target.id==="st-hero2"){hero2=e.target.value;payLink();}});
+  body.addEventListener("change",e=>{const t=e.target;
+    if(t.id==="st-files"){files=[...t.files].filter(x=>/^image\//.test(x.type)).slice(0,slots);document.getElementById("st-fn").textContent=files.length?`${files.length} photo${files.length>1?"s":""} added.`:"";}
+    else if(t.name==="ed"){ed=t.value;checkout();}else if(t.name==="two"){two=t.value;checkout();if(two==="hero"){const h=document.getElementById("st-hero2");if(h&&!h.value)h.focus();}}
+    else if(t.dataset&&t.dataset.k&&t.closest("#st-names"))given[t.dataset.k]=t.value;});
+  render();
+}
+
+chrome();home();valentines();mothers();artbox();helper();teacher();thanks();reveal();gift();chooser();start();
 })();

@@ -608,3 +608,23 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .chip-try{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
 .chip-try .fld{flex:1 1 110px;min-width:0}
 #chip-msg{font:inherit;width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid var(--line,#ddd);border-radius:10px;resize:vertical}
+/* Start a book: names, photos, preview, then checkout */
+.st-top{padding-bottom:8px}
+.st-steps{display:flex;gap:8px;list-style:none;padding:0;margin:0;flex-wrap:wrap}
+.st-steps li{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--muted);padding:6px 12px 6px 6px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.st-steps li span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;font-weight:600}
+.st-steps li[aria-current]{color:var(--ink);border-color:var(--accent);font-weight:600}
+.st-steps li[aria-current] span{background:var(--accent);color:var(--accent-ink)}
+.st-steps li.done span{background:var(--ink);color:var(--bg)}
+.st-body{padding-top:10px}
+.st-card{max-width:640px}
+.st-h i{font-style:normal;color:var(--accent)}
+.st-nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.st-sum .st-total dd{font-size:20px}
+.pp-ic{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:8px;background:#fdf1f4;color:#e5432d;font-family:var(--display);font-weight:700;font-size:20px}
+.pp-hero input{margin-top:6px;font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;max-width:220px}
+.nx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.nx-card{text-decoration:none;color:var(--ink)}
+.nx-card b{font-family:var(--display);font-size:19px}
+.nx-card .nx-go{color:var(--accent);font-weight:600}
+@media (max-width:640px){.pp-hero{flex-wrap:wrap}.st-nav .btn{flex:1;justify-content:center}}

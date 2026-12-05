@@ -69,7 +69,7 @@ function chrome(){
   head.innerHTML=`<div class="testbar">Test site. Every person, quote, drawing and photo here is made up, and nothing is for sale yet.</div>
   <div class="offerbar"><b>${OFFER}.</b> One for Mom, one for Grandma. No code needed.</div>
   <header class="site-head"><div class="wrap"><a class="brand" href="${root}index.html">${logo}Hero House Books</a>
-  <nav class="nav" aria-label="Main"><a href="${root}choose.html"><b>Help me choose</b></a><a href="${root}valentines.html">Valentine's</a><a href="${root}mothers-day.html">Mother's Day</a><a href="${root}fathers-day.html">Father's Day</a><a href="${root}art-box.html">Art Box</a><a href="${root}index.html#gifts">All gifts</a><a href="${root}index.html#how">How it works</a><a href="${root}gallery/maya.html">Sample gallery</a></nav></div></header>`;
+  <nav class="nav" aria-label="Main"><a href="${root}choose.html"><b>Start your book</b></a><a href="${root}valentines.html">Valentine's</a><a href="${root}mothers-day.html">Mother's Day</a><a href="${root}fathers-day.html">Father's Day</a><a href="${root}art-box.html">Art Box</a><a href="${root}index.html#gifts">All gifts</a><a href="${root}index.html#how">How it works</a><a href="${root}gallery/maya.html">Sample gallery</a></nav></div></header>`;
   document.body.prepend(...head.childNodes);
   const foot=document.createElement("footer");foot.className="site-foot";
   foot.innerHTML=`<div class="wrap"><span>Hero House Books. Real words, real drawings, printed in the USA.</span><span>A test site: no orders, no uploads, nothing saved.</span></div>`;
@@ -409,7 +409,7 @@ function gift(){
    <p class="notice rv-line">Every order comes with a free printable "on its way" card and the full preview pages to show on the day. <a id="rv-link" href="${revealUrl(g,given)}">See the card</a></p></div>
    <div class="stack-lg">${g.photo?`<figure class="p-photo">${img(g.id,g.photo)}</figure>`:""}${full?"":`<div class="book" id="book" tabindex="0" aria-label="Sample book"></div>`}
     ${full?"":`<form class="panel" id="mine" onsubmit="return false"><h3>Make the sample yours</h3><p class="notice">Type real names to see how your book would read. Nothing is saved.</p>
-     <div class="fields">${g.fields.map((f,i)=>fieldHtml(f,given[f.k],"f"+i)).join("")}</div></form>`}${dedHtml()}${saveHtml()}${hintOk(g)?hintHtml(g):""}${chipOk(g)?chipHtml():""}</div></section>${g.id==="in-my-words"?`<p class="md-line"><b>Mother's Day edition:</b> All About Mom, with questions all about her and a spring cover. <a href="${root}mothers-day.html">See it</a>, or <a href="${root}secret-helper.html">make it in secret</a> so every email goes to you.</p><p class="md-line"><b>Father's Day edition:</b> All About Dad, with questions all about him and a summer cover. <a href="${root}fathers-day.html">See it</a>.</p>`:""}${g.id==="fridge-gallery"||g.id==="the-year-you-were"?`<p class="md-line"><b>Not ready for a book yet?</b> Save the drawings as they come home in the free <a href="${root}art-box.html">Art Box</a>. We send one email in December with everything they made.</p>`:""}${g.id==="from-all-of-us"?`<p class="md-line"><b>Teacher Appreciation Week, May 3 to 7:</b> a class book where every family adds a drawing and one line, and can add its own copy for ${money(half(g))}. <a href="${root}teacher.html">See the class book</a>.</p><p class="md-line"><b>For one graduate:</b> Look How Far You've Come, one photo from every school year and a letter from you. <a href="${root}gifts/far-youve-come.html">See it</a>.</p>`:""}
+     <div class="fields">${g.fields.map((f,i)=>fieldHtml(f,given[f.k],"f"+i)).join("")}</div></form>`}${dedHtml()}${saveHtml()}${hintOk(g)?hintHtml(g):""}${chipOk(g)?chipHtml():""}</div></section>${g.id==="in-my-words"?`<p class="md-line"><b>Mother's Day edition:</b> All About Mom, with questions all about her and a spring cover. <a href="${root}mothers-day.html">See it</a>, or <a href="${root}secret-helper.html">make it in secret</a> so every email goes to you.</p><p class="md-line"><b>Lunar New Year edition:</b> red and gold for the Year of the Goat, with a red-envelope wish page, in English and Chinese if you like. <a href="${root}lunar-new-year.html">See it</a>.</p><p class="md-line"><b>Father's Day edition:</b> All About Dad, with questions all about him and a summer cover. <a href="${root}fathers-day.html">See it</a>.</p>`:""}${g.id==="fridge-gallery"||g.id==="the-year-you-were"?`<p class="md-line"><b>Not ready for a book yet?</b> Save the drawings as they come home in the free <a href="${root}art-box.html">Art Box</a>. We send one email in December with everything they made.</p>`:""}${g.id==="from-all-of-us"?`<p class="md-line"><b>Teacher Appreciation Week, May 3 to 7:</b> a class book where every family adds a drawing and one line, and can add its own copy for ${money(half(g))}. <a href="${root}teacher.html">See the class book</a>.</p><p class="md-line"><b>For one graduate:</b> Look How Far You've Come, one photo from every school year and a letter from you. <a href="${root}gifts/far-youve-come.html">See it</a>.</p>`:""}
   ${g.series?`<section class="stack-lg series" id="series"></section>`:""}
   ${full?fullBookHtml(g,given):""}
   ${g.look&&!full?`<section class="stack-lg look" id="look"><div class="stack"><h2>Look inside</h2><p class="notice">Real page spreads from a sample book. Printed as an 8.5 × 8.5 in hardcover. The family and drawings here are made up.</p></div>
@@ -430,7 +430,9 @@ function gift(){
   const p1=()=>(ed==="heirloom"?HEIR:g.price)+(more?MORE:0);
   const vc=voiceOk(g)?voice(g,()=>p1()+ext()+(pick==="0"&&ship?SHIP2*cn():0)+wp()):null;
   const shipEl=document.getElementById("shipbar");let chipSync=null;
-  const showShip=()=>{const sub=p1()+ext()+(vc&&vc.on()?VOICE:0)+wp();shipEl.innerHTML=shipBarHtml(sub,pick==="none"?g:null);if(chipSync)chipSync(sub);};
+  /* the Start button carries what's been picked on this page into the preview and checkout */
+  const sUrl=()=>startUrl(g,given,{ed:ed==="heirloom"?"heirloom":"",two:pick==="none"||pick==="sib"?"":pick==="0"&&g.gcopy?"copy":HERO[g.id]&&HERO[g.id][2]===+pick?"hero":"p"+pick,voice:vc&&vc.on()?"1":"",bi:bi?lang:"",more:more?"1":"",wall:wall?"1":""});
+  const showShip=()=>{const sub=p1()+ext()+(vc&&vc.on()?VOICE:0)+wp();shipEl.innerHTML=shipBarHtml(sub,pick==="none"?g:null);if(chipSync)chipSync(sub);const sb=document.getElementById("start-btn");if(sb)sb.href=sUrl();};
   const showPair=()=>{pairEl.innerHTML=pairHtml(g,vars(g,given),pick,sibName,p1(),ship,note,ed==="heirloom",copies);const gs=bi&&pairEl.querySelector("label.gcopy small");if(gs)gs.textContent=`The same book in English and ${langName(lang)}, so they read it in their own language. One tap, half off.`;if(vc)vc.total();showShip();};showPair();
   main.addEventListener("change",e=>{if(e.target.id==="voice-on")showShip();});
   ded(g,given,full?bk:null);
@@ -455,7 +457,7 @@ function gift(){
   const hintSync=hint(g,given);chipSync=chip(g,given,()=>ed);showShip();
   const serEl=document.getElementById("series");const showSeries=()=>{if(serEl)serEl.innerHTML=seriesHtml(vars(g,given));};showSeries();
   document.getElementById("app").addEventListener("input",e=>{if(!e.target.closest("#mine,#mine-book"))return;
-    const k=e.target.dataset.k;if(k){given[k]=e.target.value;bk.update(given);showPair();showSeries();document.getElementById("rv-link").href=revealUrl(g,given);document.getElementById("start-btn").href=startUrl(g,given);dedSample(g,given);if(hintSync)hintSync();}
+    const k=e.target.dataset.k;if(k){given[k]=e.target.value;bk.update(given);showPair();showSeries();document.getElementById("rv-link").href=revealUrl(g,given);document.getElementById("start-btn").href=sUrl();dedSample(g,given);if(hintSync)hintSync();}
   });
 }
 
@@ -506,15 +508,20 @@ function lookInside(g){
   go(0);
 }
 
-/* ---------- chooser ---------- */
+/* ---------- guided order: six quick taps to the right book and the extras that fit, then straight into the preview ---------- */
+/* No delivery or arrive-by date anywhere in this flow (Jian, Nov 27). */
 function chooser(){
   const host=document.getElementById("chooser");if(!host)return;
-  const ans={};let step=0;
-  const STEPS=["occ","to","from","names","budget","result"];
+  const ans={have:[]};let step=0;
+  const STEPS=["to","from","occ","have","names","budget","result"];
   const role={mom:"Mom",dad:"Dad",grandma:"Grandma",grandpa:"Grandpa"};
-  const OCC={birthday:"a birthday",anniversary:"an anniversary",mothers:"Mother's Day",fathers:"Father's Day",valentines:"Valentine's Day",holidays:"the holidays",grandparent:"Grandparents Day",schoolyear:"the end of the school year",graduation:"a graduation",retirement:"a retirement or farewell",teacher:"thanking a teacher or coach",baby:"a new baby",pet:"a pet",memorial:"remembering someone",just:"any day"};
+  const OCC={birthday:"a birthday",anniversary:"an anniversary",mothers:"Mother's Day",fathers:"Father's Day",valentines:"Valentine's Day",lunar:"Lunar New Year",holidays:"the holidays",grandparent:"Grandparents Day",schoolyear:"the end of the school year",graduation:"a graduation",retirement:"a retirement or farewell",teacher:"thanking a teacher or coach",baby:"a new baby",pet:"a pet",memorial:"remembering someone",just:"any day"};
   const TO={mom:"Mom",dad:"Dad",grandma:"Grandma",grandpa:"Grandpa",partner:"your partner",parents:"your parents",child:"a child",family:"the whole family",coworker:"a coworker",teacher:"a teacher or coach",friend:"a friend"};
   const FROM={me:"you",mekids:"you and the kids",kids:"the kids",family:"your family",group:"a group"};
+  /* what the buyer already has, and the books that are built from it */
+  const HAVE_FIT={kids:["in-my-words","big-sibling"],drawings:["in-my-words","fridge-gallery","the-year-you-were","family-epic"],photos:["the-year-you-were","far-youve-come","welcome-baby","our-pet","family-epic","in-loving-memory"],stories:["grandpas-stories","two-sides","in-loving-memory"],group:["from-all-of-us","in-loving-memory"]};
+  const HAVE_WHY={kids:"the kids' own answers",drawings:"their drawings",photos:"your photos",stories:"the stories",group:"everyone's notes"};
+  const has=k=>ans.have.includes(k);
   const kidGiving=()=>ans.from==="kids"||ans.from==="mekids";
   function namesFields(){
     const f=[];const t=ans.to;
@@ -544,47 +551,83 @@ function chooser(){
   }
   function rank(){
     return G.map(g=>{let s=0;const why=[],warn=[];
-      if(ans.occ){if(g.fit.occ.includes(ans.occ)){s+=3;why.push(`Made for ${OCC[ans.occ]}`);}else s-=2;}
       if(ans.to){if(g.fit.to.includes(ans.to)){s+=4;why.push(`Right for ${TO[ans.to]}${ans.from?`, from ${FROM[ans.from]}`:""}`);}else s-=4;}
+      if(ans.occ){if(g.fit.occ.includes(ans.occ)){s+=3;why.push(ans.occ==="lunar"&&g.id==="in-my-words"?"Comes as a Lunar New Year edition, red and gold":`Made for ${OCC[ans.occ]}`);}else s-=2;}
       if(ans.from){if(g.fit.from.includes(ans.from))s+=2;else s-=1;}
+      const used=ans.have.filter(k=>HAVE_FIT[k]&&HAVE_FIT[k].includes(g.id));
+      if(used.length){s+=2*used.length;why.push(`Built from ${used.map(k=>HAVE_WHY[k]).join(" and ").replace(/ and (?=.* and )/g,", ")}`);}
       const a=ans.to==="child"?ans.age:kidGiving()?ans.kidAge:"";
       if(g.fit.ages&&a!==""&&a!==undefined){const n=+a;if(n<g.fit.ages[0]||n>g.fit.ages[1]){s-=3;warn.push(`Best for ages ${g.fit.ages[0]} to ${g.fit.ages[1]}`);}else{s+=1;why.push(`Works well at age ${n}`);}}
-      if(ans.budget&&ans.budget!=="any"){if(g.price>+ans.budget){s-=3;warn.push(`Over your budget at $${g.price}`);}else{s+=1;why.push(pairTotal(g)<=+ans.budget?`Fits your budget at $${g.price}, or ${money(pairTotal(g))} for two`:`Fits your budget at $${g.price}`);}}
+      if(ans.budget&&ans.budget!=="any"){if(g.price>+ans.budget){s-=3;warn.push(`Over your budget at $${g.price}`);}else{s+=1;why.push(`Fits your budget at $${g.price}`);}}
       return {g,s,why,warn};}).sort((x,y)=>y.s-x.s);
   }
+  /* the extras that fit their answers; only ones their answers clearly point to start ticked */
+  let ex=[],lang="zh-Hans";
+  function extrasFor(g,v){
+    const x=[],b=ans.budget,tight=b==="50",o=vars(g,v);
+    if(ans.occ==="lunar"&&g.id==="in-my-words")x.push({k:"edn",label:"Lunar New Year edition",sub:"Red-and-gold cover, Year of the Goat, and a red-envelope wish page from the kids.",price:0,on:true,why:"For Lunar New Year"});
+    if(has("lang")||(ans.occ==="lunar"&&g.id==="in-my-words"))x.push({k:"bi",label:"Make it bilingual",sub:"Every page in English with Chinese or Spanish beside it, translated by a person, in every copy.",price:BI,on:has("lang"),why:has("lang")?"Someone reads Chinese or Spanish first":"Grandparents can read it in their own language"});
+    if(g.gcopy&&!tight&&(/^(mom|dad)$/.test(ans.to||"")||/^(grandma|grandpa)$/.test(ans.to||"")))x.push({k:"two",v:"copy",label:`A copy for ${o.CopyShort||"Grandma & Grandpa"}`,sub:"The same book, so they get their own. Half off.",price:half(g),on:b==="80"||b==="100"||b==="any"});
+    if(voiceOk(g)&&(has("voices")||/^(grandma|grandpa)$/.test(ans.to||"")))x.push({k:"voice",label:"Add their voice",sub:"A code in the book plays the recording, so you hear them say it.",price:VOICE,on:has("voices"),why:"You have voices to keep"});
+    if(heirOk(g)&&b==="any")x.push({k:"ed",label:"Heirloom edition",sub:"Navy linen cover, the name in gold foil on the spine, larger 8.5 × 11 in pages.",price:HEIR-g.price,on:false});
+    if(has("stories")&&MORE_WHAT[g.id]||has("photos")&&has("drawings"))x.push({k:"more",label:"Add 8 more pages",sub:MORE_WHAT[g.id]||"Room for about 8 more drawings or photos.",price:MORE,on:false});
+    if(has("drawings")&&!tight)x.push({k:"wall",label:"A matching wall print",sub:"The cover, 11 × 14 in on thick matte paper, shipped rolled.",price:WALL,on:false});
+    const out=x.slice(0,5);
+    /* never start over their budget: tick only what still fits, in this order */
+    if(b&&b!=="any"){let t=g.price;out.forEach(e=>{if(!e.on||e.k==="edn")return;if(t+e.price>+b)e.on=false;else t+=e.price;});}
+    return out;
+  }
+  const base=g=>ex.some(e=>e.k==="ed"&&e.on)?HEIR:g.price;
+  const subTotal=g=>base(g)+ex.filter(e=>e.on&&e.k!=="ed").reduce((s,e)=>s+e.price,0);
+  function startParams(){const p={};ex.filter(e=>e.on).forEach(e=>{if(e.k==="edn")p.edn="lunar";if(e.k==="bi")p.bi=lang;if(e.k==="two")p.two=e.v;if(e.k==="voice")p.voice="1";if(e.k==="ed")p.ed="heirloom";if(e.k==="more")p.more="1";if(e.k==="wall")p.wall="1";});return p;}
   const opts=(key,list,sub)=>`<div class="opts" role="radiogroup">${list.map(([k,l])=>`<button type="button" role="radio" aria-checked="${ans[key]===k}" data-set="${key}" data-v="${k}">${esc(l)}</button>`).join("")}</div>${sub||""}`;
+  const occList=()=>C.occasions.filter(([k])=>k==="just"||!ans.to||G.some(g=>g.fit.to.includes(ans.to)&&g.fit.occ.includes(k)));
   function render(){
     const k=STEPS[step],total=STEPS.length-1;
-    let body="";
-    if(k==="occ")body=`<h2>What's the occasion?</h2>${opts("occ",C.occasions)}`;
-    if(k==="to")body=`<h2>Who is it for?</h2>${opts("to",C.recipients)}`;
+    let body="",next="Skip";
+    if(k==="to")body=`<h2>Who is the book for?</h2>${opts("to",C.recipients)}`;
     if(k==="from")body=`<h2>Who is it from?</h2>${opts("from",C.givers)}`;
-    if(k==="names")body=`<h2>Tell us a little about them</h2><p class="notice">Only used to show you a sample with their names. Nothing is saved. Skip anything you like.</p>
-      <div class="fields">${namesFields().map(([fk,fl,ty])=>`<label class="fld"><span>${esc(fl)}</span><input data-a="${fk}" type="${ty}" ${ty==="number"?'inputmode="numeric" min="0" max="99"':'maxlength="40" autocomplete="off"'} value="${esc(ans[fk]||"")}"></label>`).join("")}</div>`;
-    if(k==="budget")body=`<h2>What would you like to spend?</h2><p class="notice">Prices are for one book. A second book is always half off, in a Family Pack so is the third, orders of $69 or more ship free, and group gifts can be split.</p>${opts("budget",C.budgets)}`;
+    if(k==="occ")body=`<h2>What's the occasion?</h2>${opts("occ",occList())}`;
+    if(k==="have"){next="Next";body=`<h2>What do you have to put in it?</h2><p class="notice">Tap all that fit. Not sure? Skip it. Most books need about 15 minutes from you.</p>
+      <div class="opts" role="group" aria-label="What you have">${C.have.map(([hk,hl])=>`<button type="button" aria-pressed="${has(hk)}" data-have="${hk}">${esc(hl)}</button>`).join("")}</div>`;}
+    if(k==="names"){next="Next";body=`<h2>Tell us a little about them</h2><p class="notice">Only used to put their names in your preview. Nothing is saved. Skip anything you like.</p>
+      <div class="fields">${namesFields().map(([fk,fl,ty])=>`<label class="fld"><span>${esc(fl)}</span><input data-a="${fk}" type="${ty}" ${ty==="number"?'inputmode="numeric" min="0" max="99"':'maxlength="40" autocomplete="off"'} value="${esc(ans[fk]||"")}"></label>`).join("")}</div>`;}
+    if(k==="budget")body=`<h2>What would you like to spend?</h2><p class="notice">A second book is always half off, orders of $69 or more ship free, and group gifts can be split.</p>${opts("budget",C.budgets)}`;
     if(k==="result")return result();
     host.innerHTML=`<div class="progress" aria-hidden="true"><span style="width:${Math.round(step/total*100)}%"></span></div><p class="notice">Question ${step+1} of ${total}</p>
       <div class="q">${body}</div>
-      <div class="pager"><button type="button" data-nav="-1" ${step===0?"disabled":""}>Back</button><button type="button" data-nav="1">${k==="names"?"Next":"Skip"}</button></div>`;
+      <div class="pager"><button type="button" data-nav="-1" ${step===0?"disabled":""}>Back</button><button type="button" data-nav="1"${next==="Next"?' class="go"':""}>${next}</button></div>`;
     const first=host.querySelector(".q button,.q input");if(first&&step>0)first.focus({preventScroll:true});
   }
-  const pairFor=g=>g.id==="in-my-words"&&kidGiving()&&/^(mom|dad|grandma|grandpa)$/.test(ans.to||"")?1:0;
+  function orderHtml(g,v){const sub=subTotal(g),f=shipFee(sub),b=ans.budget,over=b&&b!=="any"&&sub>+b;
+    return `<fieldset class="pair go-order"><legend>Your order</legend>
+      <div class="go-line"><span><b>${esc(g.name)}${ex.some(e=>e.k==="edn"&&e.on)?", Lunar New Year edition":""}</b><small>${esc(ex.some(e=>e.k==="ed"&&e.on)?"Heirloom, navy linen, 8.5 × 11 in":g.priceNote)}</small></span><em>${money(base(g))}</em></div>
+      ${ex.filter(e=>e.k!=="edn").map((e,i)=>`<label class="pair-opt${e.on?" on":""}"><input type="checkbox" data-ex="${ex.indexOf(e)}"${e.on?" checked":""}><span><b>${esc(e.label)}</b><small>${esc(e.sub)}${e.why&&e.on?` <i>${esc(e.why)}.</i>`:""}</small>${e.k==="bi"&&e.on?`<span class="seg go-lang" role="group" aria-label="Second language">${LANGS.map(l=>`<button type="button" data-lang="${l[0]}" aria-pressed="${l[0]===lang}" lang="${l[0]}">${l[1]}</button>`).join("")}</span>`:""}</span><em>+${money(e.price)}</em></label>`).join("")}
+      <dl class="facts st-sum"><div><dt>Shipping</dt><dd>${f?money(f):"Free"}</dd></div><div class="st-total"><dt>Total</dt><dd>${money(sub+f)}</dd></div></dl>
+      ${over?`<p class="notice w">That's over your budget of $${b}. Untick an extra to bring it down.</p>`:""}</fieldset>`;}
   function result(){
-    const r=rank(),best=r[0],alts=r.slice(1,3),need=null,v=mapTo(best.g);
+    const r=rank(),best=r[0],alts=r.slice(1,3),v=mapTo(best.g);
+    ex=extrasFor(best.g,v);
+    const draw=()=>{document.getElementById("go-order").innerHTML=orderHtml(best.g,v);document.getElementById("go-start").href=startUrl(best.g,v,startParams());};
     host.innerHTML=`<div class="progress"><span style="width:100%"></span></div>
     <div class="result">
-     <div class="stack-lg"><div class="stack"><span class="eyebrow">Our pick for you</span><h2>${esc(best.g.name)} <span class="muted">$${best.g.price}</span></h2><p class="lede">${esc(best.g.tagline)}</p></div>
+     <div class="stack-lg"><div class="stack"><span class="eyebrow">The right book for you</span><h2>${esc(best.g.name)} <span class="muted">$${best.g.price}</span></h2><p class="lede">${esc(best.g.tagline)}</p></div>
       <ul class="ticks">${best.why.map(w=>`<li>${esc(w)}</li>`).join("")}${best.warn.map(w=>`<li class="w">${esc(w)}</li>`).join("")}</ul>
+      <div id="go-order"></div>
       <p><b>What we'll need from you:</b> ${esc(best.g.time.needs)}.</p>
-      ${(()=>{const pp=best.g.pair[pairFor(best.g)],o=vars(best.g,v);return `<div class="pair-tip"><b>Make it two for ${money(pairTotal(best.g))}.</b> ${fill(pp[0],o)} is ${money(half(best.g))} more. ${fill(pp[1],o)}</div>`;})()}
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="${giftUrl(best.g,v,need)}">See this gift with your names</a><a class="btn ghost" href="${(u=>u+(u.includes("?")?"&":"?")+"two="+(pairFor(best.g)+1)+"#pair")(giftUrl(best.g,v,need))}">Make it two</a><a class="btn ghost" href="#" data-soon>Start this gift</a></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="go-start" href="#">See my book with these names</a><a class="btn ghost" href="${giftUrl(best.g,v,null)}">Read more about it</a></div>
+      <p class="notice">Next you see every page with your names in it, before any payment. Change anything once for free.</p></div>
      <div class="book" id="rbook" tabindex="0" aria-label="Sample book with your names"></div></div>
     <section class="panel stack-lg fpack" id="fpack"><div class="stack"><span class="eyebrow">Family Pack</span><h3>Pick any three books. Three $49 books are ${money(packTotal([{price:49},{price:49},{price:49}]))}.</h3><p class="notice">One for each person on your list. The priciest book is full price, the other two are half off, and the whole order ships free. We picked three that fit your answers. Swap any of them.</p></div>
      <div class="fp-list" role="group" aria-label="Choose three books">${r.filter(a=>a.g.id!=="from-all-of-us").slice(0,6).map((a,i)=>`<label class="fp-opt${i<PACK_N?" on":""}"><input type="checkbox" value="${a.g.id}"${i<PACK_N?" checked":""}><span class="fp-art" aria-hidden="true">${pic(a.g)}</span><span><b>${esc(a.g.name)}</b><small>${esc(a.g.forLine)}</small></span><em>$${a.g.price}</em></label>`).join("")}</div>
      <div id="fp-sum" aria-live="polite"></div></section>
-    <section class="stack-lg"><h3>Also good</h3><div class="cards">${alts.map(a=>`<a class="card" href="${giftUrl(a.g,mapTo(a.g),need)}"><div class="art">${pic(a.g)}</div><div class="body"><h3>${esc(a.g.name)}</h3><p>${esc(a.why[0]||a.g.forLine)}${a.warn.length?". "+esc(a.warn[0]):""}</p><span class="price">$${a.g.price} <small>2nd book half off</small></span></div></a>`).join("")}</div>
-     <p><button type="button" class="linkish" data-restart>Start over</button> or <a href="${root}index.html#gifts">see all twelve gifts</a></p></section>`;
-    book(document.getElementById("rbook"),best.g,v);
+    <section class="stack-lg"><h3>Also good</h3><div class="cards">${alts.map(a=>`<a class="card" href="${giftUrl(a.g,mapTo(a.g),null)}"><div class="art">${pic(a.g)}</div><div class="body"><h3>${esc(a.g.name)}</h3><p>${esc(a.why[0]||a.g.forLine)}${a.warn.length?". "+esc(a.warn[0]):""}</p><span class="price">$${a.g.price} <small>2nd book half off</small></span></div></a>`).join("")}</div>
+     <p><button type="button" class="linkish" data-restart>Start over</button> or <a href="${root}index.html#gifts">see all the gifts</a></p></section>`;
+    if(ex.some(e=>e.k==="edn")){const lv=vars(best.g,v);lv.Call=ans.name||lv.Rel;const rb=document.getElementById("rbook");rb.className="md-fig";rb.removeAttribute("tabindex");rb.setAttribute("aria-label","The Lunar New Year cover with your names");rb.innerHTML=lnyCover(lv);}
+    else book(document.getElementById("rbook"),best.g,v);draw();
+    const go=document.getElementById("go-order");
+    go.addEventListener("change",e=>{const i=e.target.dataset.ex;if(i!==undefined){ex[+i].on=e.target.checked;draw();}});
+    go.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(b){e.preventDefault();lang=b.dataset.lang;draw();}});
     const fp=document.getElementById("fpack");
     const fpSum=()=>{const boxes=[...fp.querySelectorAll("input[type=checkbox]")],on=boxes.filter(b=>b.checked),gs=on.map(b=>G.find(x=>x.id===b.value));
       boxes.forEach(b=>{b.disabled=!b.checked&&on.length>=PACK_N;b.closest(".fp-opt").classList.toggle("on",b.checked);});
@@ -597,13 +640,14 @@ function chooser(){
     host.scrollIntoView({behavior:"smooth",block:"start"});
   }
   host.addEventListener("click",e=>{
-    const s=e.target.closest("[data-set]");if(s){ans[s.dataset.set]=s.dataset.v;step++;render();return;}
+    const s=e.target.closest("[data-set]");if(s){ans[s.dataset.set]=s.dataset.v;if(s.dataset.set==="to"&&ans.occ&&!occList().some(o=>o[0]===ans.occ))delete ans.occ;step++;render();return;}
+    const h=e.target.closest("[data-have]");if(h){const k=h.dataset.have;ans.have=has(k)?ans.have.filter(x=>x!==k):ans.have.concat(k);h.setAttribute("aria-pressed",has(k));return;}
     const n=e.target.closest("[data-nav]");if(n){step=Math.max(0,step+ +n.dataset.nav);render();return;}
-    if(e.target.closest("[data-restart]")){Object.keys(ans).forEach(k=>delete ans[k]);step=0;render();}
+    if(e.target.closest("[data-restart]")){Object.keys(ans).forEach(k=>delete ans[k]);ans.have=[];step=0;render();}
   });
   host.addEventListener("input",e=>{const a=e.target.dataset.a;if(a)ans[a]=e.target.value;});
   host.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("input")){e.preventDefault();step++;render();}});
-  const pre=new URLSearchParams(location.search).get("occ");if(pre&&C.occasions.some(o=>o[0]===pre)){ans.occ=pre;step=1;}
+  const qs0=new URLSearchParams(location.search),pre=qs0.get("occ");if(pre&&C.occasions.some(o=>o[0]===pre))ans.occ=pre;
   render();
 }
 /* ---------- Sample order confirmation, with "Give $10, get $10" ---------- */
@@ -731,6 +775,64 @@ function mothers(){
     document.getElementById("md-spreads").innerHTML=[1,2,3,4].map(i=>`<div class="hb-book hb-crayon md-book">${HHBook.spreadHtml(bookObj,i,o,ctx)}</div>`).join("");
     document.getElementById("md-more").innerHTML=P.MORE().map(q=>`<li>${fill(q,o)}</li>`).join("");
     document.getElementById("md-start").href=giftUrl(g,given,null);};show();
+  document.getElementById("md-try").addEventListener("input",e=>{const k=e.target.dataset.k;if(k){given[k]=e.target.value;show();}});
+}
+
+/* ---------- Lunar New Year edition of In My Words: red-and-gold cover, Year of the Goat, a red-envelope wish page, paired with the bilingual add-on ---------- */
+/* No delivery or arrive-by date anywhere on this page (Jian, Nov 27). */
+const LNY_Q=[["What does {Call} cook for New Year?","“Dumplings. {He} lets me fold them, but mine look like little hats.”"],["What's inside {Call}'s red envelope?","“Money, and a gold sticker. I keep all the envelopes in a shoebox.”"],
+ ["What does {Call} say every time you visit?","“You got so tall! Even when it was only one week.”"],["What animal are you, and what is {Call}?","“I'm a rat. {He}'s a goat, like this year. {He} says that's lucky.”"],
+ ["What's {Call}'s favorite part of New Year?","“When everybody's in the kitchen and it's way too loud.”"],["What did {Call} teach you to say?","“Xīn nián kuài lè. It means happy new year. I say it really fast.”"],
+ ["What does {Call} wish for you?","“That I grow up healthy, and study, and call more.”"],["What do you want to tell {Call}?","“I love you. I'm saving every envelope.”"]];
+const LNY_MORE=["What do you and {Call} do on New Year's Eve?","What does {Call}'s house smell like?","What's the best thing {Call} ever cooked?","What color is lucky, and why?","What would you buy with your red envelope money?","What's one thing only {Call} knows how to do?","What do you wish for in the Year of the Goat?","What does {Call} do when the fireworks start?"];
+const LNY_BI={"zh-Hans":{q:"{Call}过年做什么菜？",a:"“饺子。{zh}让我包，可是我包的像小帽子。”"},"zh-Hant":{q:"{Call}過年做什麼菜？",a:"“餃子。{zh}讓我包，可是我包的像小帽子。”"}};
+function lnyCover(o){return `<svg class="md-cover" viewBox="0 0 400 400" role="img" aria-label="A red and gold book cover titled New Year with ${esc(o.Call)}, by ${esc(o.Kid)}, age ${esc(o.Age)}, Year of the Goat, with two lanterns">
+ <rect width="400" height="400" fill="#b3141c"/><rect x="14" y="14" width="372" height="372" fill="none" stroke="#e2b23c" stroke-width="3"/><rect x="22" y="22" width="356" height="356" fill="none" stroke="#e2b23c" stroke-width="1.2"/>
+ ${[[62,1],[338,-1]].map(([x])=>`<g transform="translate(${x} 22)"><path d="M0 0V26" stroke="#e2b23c" stroke-width="2"/><rect x="-9" y="24" width="18" height="6" rx="2" fill="#e2b23c"/><ellipse cx="0" cy="52" rx="26" ry="23" fill="#e3262f" stroke="#e2b23c" stroke-width="2"/><path d="M-12 32Q-20 52 -12 72M0 29V75M12 32Q20 52 12 72" fill="none" stroke="#e2b23c" stroke-width="1.4"/><rect x="-9" y="73" width="18" height="6" rx="2" fill="#e2b23c"/><path d="M-4 79V100M0 79V104M4 79V100" stroke="#e2b23c" stroke-width="1.5"/></g>`).join("")}
+ <g transform="translate(200 98)"><circle r="44" fill="#e2b23c"/><circle r="38" fill="none" stroke="#b3141c" stroke-width="2"/><text y="16" text-anchor="middle" font-size="46" font-weight="700" fill="#b3141c" font-family="'Noto Serif SC','Songti SC','PingFang SC',serif">福</text></g>
+ <text x="200" y="196" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="36" fill="#f6d77a">New Year with</text>
+ <text x="200" y="252" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="${o.Call.length>9?44:56}" fill="#fff6e0">${esc(o.Call)}</text>
+ <text x="200" y="294" text-anchor="middle" font-family="Caveat,cursive" font-size="28" fill="#fff6e0">by ${esc(o.Kid)}, age ${esc(o.Age)}</text>
+ <path d="M120 326H280" stroke="#e2b23c" stroke-width="1.2"/><text x="200" y="352" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="14" letter-spacing="3" fill="#e2b23c">YEAR OF THE GOAT · 2027</text></svg>`;}
+function lnyEnvelope(o){return `<figure class="lny-env" aria-label="The red-envelope wish page"><div class="lny-card"><span class="lny-to">${esc(o.Kid)}'s wish for ${esc(o.Call)}</span><p class="hand">“I wish you live to 100 and teach me to fold dumplings that don't look like hats.”</p></div>
+  <div class="lny-pocket"><span class="lny-seal" aria-hidden="true">福</span></div><figcaption>The last page: each child writes or draws one wish, and we print it tucked into a red envelope.</figcaption></figure>`;}
+function lunar(){
+  if(document.body.dataset.page!=="lunar")return;
+  const g=G.find(x=>x.id==="in-my-words");
+  const given={Rel:"Grandma",Kid:"Mia",Age:"6",Call:"Nai Nai"};let lang="zh-Hans";
+  const o=()=>{const v=vars(g,given);v.Call=String(given.Call||"").trim().slice(0,24)||v.Rel;v.zh=/^(mom|grandma)$/i.test(v.Rel)?"她":"他";return v;};
+  const Q=LNY_Q;
+  const bookObj={title:"New Year with {Call}",spreads:[[],[{t:"qa",q:Q[0][0],a:Q[0][1]},{t:"qa",q:Q[1][0],a:Q[1][1]}],[{t:"qa",big:true,q:Q[2][0],a:Q[2][1]},{t:"qa",big:true,q:Q[3][0],a:Q[3][1]}],
+    [{t:"qa",big:true,q:Q[4][0],a:Q[4][1]},{t:"qa",q:Q[5][0],a:Q[5][1]}],[{t:"qa",q:Q[6][0],a:Q[6][1]},{t:"qa",big:true,q:Q[7][0],a:Q[7][1]}]]};
+  const ctx={book:bookObj,base:"",photos:[]};
+  document.getElementById("app").innerHTML=`<div class="wrap">
+  <section class="hero md-hero"><div class="stack-lg"><div class="stack"><span class="eyebrow">Lunar New Year, Saturday, Feb 6, 2027</span><h1>The Year of the Goat edition</h1>
+   <p class="lede">In My Words, in red and gold. The grandkids answer questions about Nai Nai, Ye Ye, Lao Lao or whoever they visit for New Year, and every answer goes in the book exactly as they said it, next to their own drawings. The last page is a red envelope holding each child's wish.</p></div>
+   <div class="seg lny-lang" role="group" aria-label="Language">${[["","English",g.price],["zh-Hans","English + 简体中文",g.price+BI],["zh-Hant","English + 繁體中文",g.price+BI]].map(([k,l,p])=>`<button type="button" data-l="${k}" aria-pressed="${k===lang}"${k?` lang="${k}"`:""}>${l} · ${money(p)}</button>`).join("")}</div>
+   <p class="notice">Two books are ${money(pairTotal(g)+(lang?BI:0))} and ship free: one for each side of the family. In two languages, every page has English with Chinese beside it, translated by a person, in both copies.</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="lny-start" href="#">Start the New Year edition</a><a class="btn ghost" href="#md-q">See the questions</a></div></div>
+   <figure class="md-fig" id="md-fig"></figure></section>
+  <section class="stack-lg"><form class="panel md-try" id="md-try" onsubmit="return false"><h3>Try it with your names</h3><div class="fields">
+    <label class="fld"><span>The book is about</span><select data-k="Rel">${["Grandma","Grandpa","Mom","Dad"].map(r=>`<option>${r}</option>`).join("")}</select></label>
+    <label class="fld"><span>What the kids call them</span><input type="text" data-k="Call" maxlength="24" autocomplete="off" value="Nai Nai"></label>
+    <label class="fld"><span>Child's name</span><input type="text" data-k="Kid" maxlength="40" autocomplete="off" value="Mia"></label>
+    <label class="fld"><span>Child's age</span><input type="number" data-k="Age" min="2" max="14" value="6"></label></div></form></section>
+  <section class="stack-lg" id="md-q"><div class="stack"><h2>New Year questions</h2><p class="notice">Real pages from a sample. Mia and the answers are made up.</p></div>
+   <div class="md-spreads" id="md-spreads"></div>
+   <div class="lny-two"><div id="lny-env"></div><div class="stack" id="lny-bi"></div></div>
+   <div class="stack"><h3>More of the questions</h3><ul class="md-more" id="md-more"></ul></div></section>
+  <section class="stack"><h2>Start early</h2><p>The kids need a few days to answer, then we make it, print it and mail it. The sooner you start, the less you'll worry.</p>
+   <p class="notice">Every order comes with a free printable <a href="${root}reveal.html?gift=in-my-words&amp;Rel=Grandma">"on its way" card</a> to give at the New Year visit.</p></section></div>`;
+  const show=()=>{const v=o();document.getElementById("md-fig").innerHTML=lnyCover(v);
+    document.getElementById("md-spreads").innerHTML=[1,2,3,4].map(i=>`<div class="hb-book hb-crayon md-book lny-book">${HHBook.spreadHtml(bookObj,i,v,ctx)}</div>`).join("");
+    document.getElementById("lny-env").innerHTML=lnyEnvelope(v);
+    const b=LNY_BI[lang];document.getElementById("lny-bi").innerHTML=b?`<h3>In two languages</h3><figure class="bi-page lny-bip"><p><b>${fill(Q[0][0],v)}</b><br>${fill(Q[0][1],v)}</p><p lang="${lang}"><b>${fill(b.q,v)}</b><br>${fill(b.a,v)}</p><figcaption>A sample page. Your family's words are translated by a person who reads Chinese, and you see every page before we print. +${money(BI)}, in every copy.</figcaption></figure>`
+      :`<h3>In two languages</h3><p>Pick English + 简体中文 or English + 繁體中文 above, and every page gets Chinese beside the English, so ${esc(v.Call)} reads it in ${v.zh==="她"?"her":"his"} own language. +${money(BI)}, in every copy.</p>`;
+    document.getElementById("md-more").innerHTML=LNY_MORE.map(q=>`<li>${fill(q,v)}</li>`).join("");
+    document.getElementById("lny-start").href=startUrl(g,given,{edn:"lunar",bi:lang});};show();
+  const app=document.getElementById("app");
+  app.querySelector(".lny-lang").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;lang=b.dataset.l;app.querySelectorAll(".lny-lang [data-l]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    app.querySelector(".lny-lang + .notice").innerHTML=`Two books are ${money(pairTotal(g)+(lang?BI:0))} and ship free: one for each side of the family. In two languages, every page has English with Chinese beside it, translated by a person, in both copies.`;show();});
   document.getElementById("md-try").addEventListener("input",e=>{const k=e.target.dataset.k;if(k){given[k]=e.target.value;show();}});
 }
 
@@ -970,17 +1072,22 @@ function start(){
   const steps=["Names",...(slots?["Photos"]:[]),"Your book","Checkout"];
   const hero=HERO[g.id];
   let spell=false,step=0,files=[],ed=heirOk(g)&&qs.get("ed")==="heirloom"?"heirloom":"classic",hero2=qs.get("hero2")||"",bk=null;
+  const lunar=g.id==="in-my-words"&&qs.get("edn")==="lunar";
+  /* extras picked in the guided order (or on the gift page) carry through to checkout, and can be changed here */
+  const xo={voice:voiceOk(g)&&qs.get("voice")==="1",bi:LANGS.some(l=>l[0]===qs.get("bi")),more:qs.get("more")==="1",wall:qs.get("wall")==="1"};let xlang=LANGS.some(l=>l[0]===qs.get("bi"))?qs.get("bi"):lunar?"zh-Hans":"es";
+  const XS=[...(voiceOk(g)?[["voice","Add their voice","A code in the book plays the recording.",VOICE]]:[]),["bi","Make it bilingual","Every page in English with a second language beside it, translated by a person.",BI],["more","Add 8 more pages",MORE_WHAT[g.id]||"Room for about 8 more drawings or photos.",MORE],["wall","A matching wall print","The cover, 11 × 14 in on thick matte paper, shipped rolled.",WALL]];
+  const xt=()=>XS.reduce((s,x)=>s+(xo[x[0]]?x[3]:0),0);
   const tq=qs.get("two")||"";let two=tq==="hero"&&hero?"hero":tq==="copy"&&g.gcopy?"copy":/^p\d$/.test(tq)&&g.pair[+tq.slice(1)]?tq:"none";
-  document.title=`Start ${g.name} | Hero House Books`;
+  document.title=`Start ${g.name}${lunar?", Lunar New Year edition":""} | Hero House Books`;
   const app=document.getElementById("app");
-  app.innerHTML=`<div class="wrap st"><section class="stack st-top"><span class="eyebrow">${esc(g.name)}</span><ol class="st-steps" id="st-steps" aria-label="Steps"></ol></section><section class="st-body" id="st-body"></section></div>`;
+  app.innerHTML=`<div class="wrap st"><section class="stack st-top"><span class="eyebrow">${esc(g.name)}${lunar?", Lunar New Year edition":""}</span><ol class="st-steps" id="st-steps" aria-label="Steps"></ol></section><section class="st-body" id="st-body"></section></div>`;
   const body=document.getElementById("st-body"),bar=document.getElementById("st-steps");
   const o=()=>vars(g,given);
   const p1=()=>ed==="heirloom"?HEIR:g.price,ext=()=>two==="none"?0:half(g);
   const row=(name,v,title,sub,add,cur)=>`<label class="pair-opt${cur===v?" on":""}"><input type="radio" name="${name}" value="${v}"${cur===v?" checked":""}><span><b>${title}</b>${sub?`<small>${sub}</small>`:""}</span><em>${add}</em></label>`;
-  const payLink=()=>{const a=document.querySelector('#soon a[href*="thanks.html"]');if(a)a.href=`${root}thanks.html?`+new URLSearchParams(Object.assign({gift:g.id},Object.fromEntries(Object.entries(given).filter(([,v])=>String(v).trim()!=="")),ed==="heirloom"?{ed}:{},two!=="none"?{two}:{},two==="hero"&&hero2.trim()?{hero2:hero2.trim()}:{}));};
+  const payLink=()=>{const a=document.querySelector('#soon a[href*="thanks.html"]');if(a)a.href=`${root}thanks.html?`+new URLSearchParams(Object.assign({gift:g.id},Object.fromEntries(Object.entries(given).filter(([,v])=>String(v).trim()!=="")),ed==="heirloom"?{ed}:{},two!=="none"?{two}:{},two==="hero"&&hero2.trim()?{hero2:hero2.trim()}:{},lunar?{edn:"lunar"}:{},xo.voice?{voice:"1"}:{},xo.bi?{bi:xlang}:{},xo.more?{more:"1"}:{},xo.wall?{wall:"1"}:{}));};
   const go=k=>{step=Math.max(0,Math.min(steps.length-1,k));render();window.scrollTo(0,0);};
-  function checkout(){const sub=p1()+ext(),f=shipFee(sub);
+  function checkout(){const sub=p1()+ext()+xt(),f=shipFee(sub);
     body.innerHTML=`<div class="panel stack st-card"><h1>Make it yours</h1>
      ${heirOk(g)?`<fieldset class="pair"><legend>Pick the edition</legend>${row("ed","classic","Classic hardcover","8.5 × 8.5 in, the book in your preview",money(g.price),ed)}${row("ed","heirloom","Heirloom","Navy linen cover, the name in gold foil on the spine, larger 8.5 × 11 in pages",money(HEIR),ed)}</fieldset>`:""}
      <fieldset class="pair"><legend>${OFFER}</legend>
@@ -990,7 +1097,8 @@ function start(){
       ${g.gcopy?row("two","copy",g.multi?"A copy for another family":`A copy for ${esc(o().CopyShort||"Grandma & Grandpa")}`,"The same book, so they get their own.","+"+money(half(g)),two):""}
       ${g.pair.map((x,i)=>(g.gcopy&&i===0)||(hero&&hero[2]===i)?"":row("two","p"+i,fill(x[0],o()),fill(x[1],o()),"+"+money(half(g)),two)).join("")}
      </fieldset>
-     <dl class="facts st-sum"><div><dt>${esc(g.name)}${ed==="heirloom"?", Heirloom":""}</dt><dd>${money(p1())}</dd></div>${two!=="none"?`<div><dt>Second book, half off</dt><dd>${money(half(g))}</dd></div>`:""}<div><dt>Shipping</dt><dd>${f?money(f):"Free"}</dd></div><div class="st-total"><dt>Total</dt><dd>${money(sub+f)}</dd></div></dl>
+     <fieldset class="pair"><legend>Extras</legend>${XS.map(x=>`<label class="pair-opt${xo[x[0]]?" on":""}"><input type="checkbox" data-x="${x[0]}"${xo[x[0]]?" checked":""}><span><b>${x[1]}</b><small>${esc(x[2])}</small>${x[0]==="bi"&&xo.bi?`<span class="seg go-lang" role="group" aria-label="Second language">${LANGS.map(l=>`<button type="button" data-xlang="${l[0]}" aria-pressed="${l[0]===xlang}" lang="${l[0]}">${l[1]}</button>`).join("")}</span>`:""}</span><em>+${money(x[3])}</em></label>`).join("")}</fieldset>
+     <dl class="facts st-sum"><div><dt>${esc(g.name)}${lunar?", Lunar New Year edition":""}${ed==="heirloom"?", Heirloom":""}</dt><dd>${money(p1())}</dd></div>${two!=="none"?`<div><dt>Second book, half off</dt><dd>${money(half(g))}</dd></div>`:""}${XS.filter(x=>xo[x[0]]).map(x=>`<div><dt>${x[1]}${x[0]==="bi"?`, ${esc(langName(xlang))}`:""}</dt><dd>${money(x[3])}</dd></div>`).join("")}<div><dt>Shipping</dt><dd>${f?money(f):"Free"}</dd></div><div class="st-total"><dt>Total</dt><dd>${money(sub+f)}</dd></div></dl>
      <p class="notice">${f?"Add a second book and shipping is free. ":""}One honest price, and no subscription.</p>
      <div class="st-nav"><button type="button" class="btn ghost" data-st="back">Back to the book</button><a class="btn" href="#" data-soon>Continue to payment</a></div></div>`;
     payLink();}
@@ -1014,16 +1122,17 @@ function start(){
       else{bk=book(el,g,given);t.innerHTML=bk.title();}}
     else checkout();
   }
-  body.addEventListener("click",e=>{const b=e.target.closest("[data-st]");if(!b)return;const a=b.dataset.st;
+  body.addEventListener("click",e=>{const xl=e.target.closest("[data-xlang]");if(xl){e.preventDefault();xlang=xl.dataset.xlang;checkout();return;}const b=e.target.closest("[data-st]");if(!b)return;const a=b.dataset.st;
     if(a==="next")go(step+1);else if(a==="back")go(step-1);else if(a==="names")go(0);});
   body.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&e.target.closest("#st-names")){given[k]=e.target.value;spell=false;}if(e.target.id==="st-hero2"){hero2=e.target.value;payLink();}});
   body.addEventListener("change",e=>{const t=e.target;
     if(t.id==="st-files"){files=[...t.files].filter(x=>/^image\//.test(x.type)).slice(0,slots);document.getElementById("st-fn").textContent=files.length?`${files.length} photo${files.length>1?"s":""} added.`:"";}
     else if(t.id==="st-ok"){spell=t.checked;document.getElementById("st-go").disabled=!spell;}
+    else if(t.dataset&&t.dataset.x){xo[t.dataset.x]=t.checked;checkout();}
     else if(t.name==="ed"){ed=t.value;checkout();}else if(t.name==="two"){two=t.value;checkout();if(two==="hero"){const h=document.getElementById("st-hero2");if(h&&!h.value)h.focus();}}
     else if(t.dataset&&t.dataset.k&&t.closest("#st-names"))given[t.dataset.k]=t.value;});
   render();
 }
 
-chrome();home();valentines();mothers();artbox();helper();teacher();thanks();reveal();gift();chooser();start();
+chrome();home();valentines();mothers();lunar();artbox();helper();teacher();thanks();reveal();gift();chooser();start();
 })();

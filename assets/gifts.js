@@ -8,7 +8,7 @@ window.HHGifts=[
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, about 26 pages, free shipping on two books",
  pair:[["A copy for {Copy}","The same book, so {Copy} can keep one too."],["A second book about {Other}","{Kid} answers a new set of questions about {Other}. Another 15 minutes, a whole new book."]],
  facts:[["Who buys it","The other parent, or a grandparent"],["The moment","Mother's Day, Father's Day, a birthday"],["Best for kids aged","3 to 12"],["You see it first","Every page, with one free round of changes"]],
- fit:{occ:["mothers","fathers","birthday","holidays","grandparent","just"],to:["mom","dad","grandma","grandpa"],from:["kids","mekids","family"],ages:[3,12]},
+ fit:{occ:["mothers","fathers","birthday","holidays","lunar","grandparent","just"],to:["mom","dad","grandma","grandpa"],from:["kids","mekids","family"],ages:[3,12]},
  time:{collect:3,make:3,needs:"15 minutes of your child answering questions on your phone, 6 to 10 of their drawings and up to 4 family photos"},
  fields:[{k:"Rel",label:"The book is about",type:"select",opts:["Dad","Mom","Grandpa","Grandma"],def:"Dad"},{k:"Kid",label:"Child's name",def:"Leo"},{k:"Age",label:"Child's age",type:"number",min:2,max:14,def:6}],
  why:"Nobody else can write this book. A six-year-old's answer to \"What does Dad do when you're scared?\" is the kind of thing a parent forgets in a year and wants back for the rest of their life. We don't improve the words, and the drawings stay exactly as wonky as they were.",
@@ -72,7 +72,7 @@ window.HHGifts=[
  price:89, priceNote:"Hardcover, 40 pages, voice recordings kept online",
  pair:[["A copy for another family","The same stories, so each grown child's house has one."],["{Spouse}'s stories too","A second book of stories, in {Spouse}'s own voice."]],
  facts:[["Who buys it","Grown kids, for their parent and their own kids"],["The moment","A grandparent's birthday, the holidays, a big anniversary"],["Works for","Any grandparent or older parent who can talk on the phone"],["You see it first","Every page, with one free round of changes"]],
- fit:{occ:["birthday","holidays","grandparent","mothers","fathers","just"],to:["grandma","grandpa","mom","dad"],from:["me","family","mekids"]},
+ fit:{occ:["birthday","holidays","lunar","grandparent","mothers","fathers","just"],to:["grandma","grandpa","mom","dad"],from:["me","family","mekids"]},
  time:{collect:42,make:5,needs:"your grandparent free for six short phone calls, one a week, and a few old photos"},
  fields:[{k:"Elder",label:"What the grandkids call them",def:"Grandpa Walt"},{k:"Role",label:"They are a",type:"select",opts:["Grandpa","Grandma"],def:"Grandpa"},{k:"Grandkid",label:"Grandchild's name",def:"Noah"}],
  why:"The stories a grandparent tells at dinner are gone the day they are. Memoir services ask an 80-year-old to type answers for a year. This asks them to talk, which they're already good at, and keeps their actual voice for the grandkids.",
@@ -256,9 +256,10 @@ window.HHGifts=[
 
 /* Choosing helpers shared by the chooser and gift pages */
 window.HHChoose={
- occasions:[["birthday","A birthday"],["anniversary","An anniversary"],["mothers","Mother's Day"],["fathers","Father's Day"],["valentines","Valentine's Day"],["holidays","The holidays"],["grandparent","Grandparents Day"],["schoolyear","End of the school year"],["graduation","A graduation"],["retirement","A retirement or farewell"],["teacher","Thanking a teacher or coach"],["baby","A new baby"],["pet","A pet, or remembering one"],["memorial","Remembering someone we lost"],["just","Just because"]],
+ occasions:[["birthday","A birthday"],["anniversary","An anniversary"],["mothers","Mother's Day"],["fathers","Father's Day"],["valentines","Valentine's Day"],["lunar","Lunar New Year"],["holidays","The holidays"],["grandparent","Grandparents Day"],["schoolyear","End of the school year"],["graduation","A graduation"],["retirement","A retirement or farewell"],["teacher","Thanking a teacher or coach"],["baby","A new baby"],["pet","A pet, or remembering one"],["memorial","Remembering someone we lost"],["just","Just because"]],
  recipients:[["mom","Mom"],["dad","Dad"],["grandma","Grandma"],["grandpa","Grandpa"],["partner","My partner"],["parents","My parents, as a couple"],["child","A child"],["family","The whole family"],["coworker","A coworker or boss"],["teacher","A teacher or coach"],["friend","A friend"]],
  givers:[["me","Just me"],["mekids","Me and the kids"],["kids","The kids"],["family","Our family"],["group","A group: coworkers, a class, a team, friends"]],
+ have:[["kids","Kids who can answer a few questions"],["drawings","Their drawings"],["photos","Family photos"],["stories","Someone with stories to tell"],["voices","A voice to keep, on video or a voice memo"],["group","Notes from a group: class, team or family"],["lang","Someone who reads Chinese or Spanish first"]],
  budgets:[["50","Under $50: one book"],["80","Under $80: two $49 books fit"],["100","Under $100: a Family Pack of three"],["any","Whatever it takes"]],
  SECOND:0.5
 };

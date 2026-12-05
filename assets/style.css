@@ -641,3 +641,31 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .st-ok{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer}
 .st-ok input{width:22px;height:22px;flex:none}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
+/* Guided order: multi-pick answers, the order summary with its extras, and the language picker inside an extra */
+.opts button[aria-pressed="true"]{border-color:var(--accent);background:var(--teal-soft)}
+.opts button[aria-pressed="true"]::before{content:"✓ ";color:var(--accent)}
+.pager button.go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.go-order .go-line{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:10px 0}
+.go-order .go-line small{display:block;color:var(--muted);font-size:13px}
+.go-order .go-line em{font-style:normal;font-weight:600}
+.go-order small i{font-style:normal;color:var(--accent)}
+.go-order .notice.w{color:#b3261e}
+.go-lang{display:flex;width:fit-content;max-width:100%;margin-top:8px;flex-wrap:wrap;border-radius:14px}
+.go-lang button{padding:6px 12px}
+@media (max-width:560px){.opts{grid-template-columns:1fr 1fr}.opts button{padding:12px;font-size:14px}}
+/* Lunar New Year edition: red and gold, the red-envelope wish page */
+.lny-band{background:#fbe9e6}
+.lny-lang{flex-wrap:wrap;border-radius:16px}
+.lny-lang button[aria-pressed="true"]{background:#b3141c;color:#fff6e0}
+.lny-book .hb-pg{background:#fffaf2}
+.lny-two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.lny-env{margin:0;position:relative;padding-top:56px}
+.lny-card{background:#fffaf2;border:1px solid #ecd9b5;border-radius:6px;padding:18px 20px 70px;margin:0 22px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.lny-card .lny-to{font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#b3141c}
+.lny-card .hand{font:500 24px/1.25 Caveat,cursive;margin:8px 0 0;color:#1c2340}
+.lny-pocket{position:relative;margin-top:-62px;height:120px;background:#c8161f;border-radius:8px;box-shadow:inset 0 0 0 3px #e2b23c,0 8px 20px rgba(120,10,10,.25);display:flex;justify-content:center;align-items:center}
+.lny-pocket::before{content:"";position:absolute;inset:0;border-radius:8px;background:linear-gradient(160deg,transparent 48%,rgba(0,0,0,.08) 50%,transparent 52%),linear-gradient(200deg,transparent 48%,rgba(0,0,0,.08) 50%,transparent 52%)}
+.lny-seal{position:relative;width:52px;height:52px;border-radius:50%;background:#e2b23c;color:#b3141c;font:700 30px/52px "Noto Serif SC","Songti SC",serif;text-align:center}
+.lny-env figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.lny-bip p[lang]{font-family:"Noto Serif SC","PingFang SC","Songti SC",serif}
+@media (max-width:760px){.lny-two{grid-template-columns:1fr}}

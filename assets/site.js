@@ -137,7 +137,7 @@ function wallHtml(g,on){return `<label class="gcopy wall-top${on?" on":""}"><inp
 /* Bilingual edition: every page in English with Spanish or Chinese beside it, in this book and any copy. Same page count and Lulu price when the text fits; the long-text books may need 8 more pages (about $1.72). */
 const BI=10;
 /* Cover puzzle (Jian, Dec 6): 252-piece jigsaw of the book's cover in a gift tin, made by Printful in the US. Printful's exact 252-piece cost not confirmed yet. */
-const PUZZLE=25;
+const PUZZLE=35;
 const puzzleThumb=g=>`<span class="pz-thumb" aria-hidden="true">${wallPic(g)}<svg viewBox="0 0 60 60" preserveAspectRatio="none"><path d="M20 0v60M40 0v60M0 20h60M0 40h60" stroke="#fff" stroke-width="1.2" stroke-opacity=".85" fill="none"/><circle cx="20" cy="10" r="3" fill="none" stroke="#fff" stroke-opacity=".85"/><circle cx="40" cy="30" r="3" fill="none" stroke="#fff" stroke-opacity=".85"/><circle cx="10" cy="40" r="3" fill="none" stroke="#fff" stroke-opacity=".85"/><circle cx="50" cy="20" r="3" fill="none" stroke="#fff" stroke-opacity=".85"/></svg></span>`;
 /* Big print (Jian, Dec 6): free; larger type and fewer words a page. On by default when the book goes to a grandparent or a couple together 30+ years. */
 const bigDefault=(g,o)=>g.id==="grandpas-stories"||(g.id==="in-my-words"&&/^Grand/.test(o.Rel||""))||(g.id==="two-sides"&&+o.Years>=30);

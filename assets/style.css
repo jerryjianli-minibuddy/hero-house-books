@@ -740,3 +740,27 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .page .gn{font-family:var(--hand);font-size:1.45em;line-height:1.35;margin:0}
 .page .gn-last{font-family:var(--hand);font-size:2em;line-height:1.2;margin:0;color:#f6d77a}
 @media (prefers-color-scheme:dark){.es-band{background:#3a2f1c;color:#f4ecd6}.es-band h2,.es-band p{color:#f4ecd6}.bed-seg label:has(input:checked){background:#26305a;color:#f4ecd6}}
+
+/* Lunar New Year cover on every book (Dec 7) */
+.lny-box.on{border-color:#b3141c}
+.lny-box .st-ok,.rh-box .st-ok{font-weight:400}
+.lny-box textarea{font:inherit}
+.lny-prev{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.lny-cv svg{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 8px 22px rgba(120,10,10,.22)}
+.lny-wishpg{padding-top:24px}
+.lny-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
+.lny-tile{display:flex;flex-direction:column;gap:6px;color:var(--ink);text-decoration:none}
+.lny-tile svg{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 6px 16px rgba(120,10,10,.18);transition:transform .15s}
+.lny-tile:hover svg{transform:translateY(-3px)}
+.lny-tile small{color:var(--muted);font-size:13px;line-height:1.35}
+@media (max-width:600px){.lny-prev{grid-template-columns:1fr}.lny-grid{grid-template-columns:1fr 1fr;gap:12px}}
+/* The real hero last page (Dec 7) */
+.rh-spread{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#fffaf2;border:1px solid var(--line);border-radius:10px;padding:18px}
+.rh-side{margin:0;display:flex;flex-direction:column;gap:6px}
+.rh-frame{aspect-ratio:1;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.rh-frame svg,.rh-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.rh-photo.empty{display:flex;align-items:center;justify-content:center;border:2px dashed #c9c2b0;background:#faf6ec;box-shadow:none;color:#7a735f;font-size:14px;text-align:center;padding:10px}
+.rh-side figcaption{font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#7a735f;text-align:center}
+.rh-line{grid-column:1/-1;margin:4px 0 0;text-align:center;font:500 28px/1.2 Caveat,cursive;color:#1c2340}
+.rh-act{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.rh-act input[type=file]{position:absolute;width:1px;height:1px;opacity:0}

@@ -6,6 +6,7 @@
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fill=(s,o)=>String(s==null?"":s).replace(/\{(\w+)\}/g,(m,k)=>k in o?esc(o[k]):m);
 const STYLES=[["crayon","Crayon"],["classic","Classic"]];
+const es=()=>document.documentElement.lang==="es";
 
 /* Crayon doodles laid over a customer's own photo in the preview.
    They sit near the edges so they work on any picture. In a real book an artist draws them to fit the photo. */
@@ -41,7 +42,7 @@ const T={
   note(p,o){return `<div class="hb-center hb-note">${p.lines.map(l=>`<p>${fill(l,o)}</p>`).join("")}</div>`;},
   qa(p,o){return `<div class="hb-qa${p.big?" big":""}"><p class="hb-q">${fill(p.q,o)}</p><p class="hb-a">${fill(p.a,o)}</p>${p.two?`<p class="hb-q">${fill(p.two.q,o)}</p><p class="hb-a">${fill(p.two.a,o)}</p>`:""}</div>`;},
   art(p,o,ctx){return `<figure class="hb-art${p.tilt?" tilt-"+p.tilt:""}"><img src="${ctx.base}${p.src}.webp" alt="${esc(fill(p.alt,o))}" loading="lazy" decoding="async"></figure>`;},
-  photo(p,o,ctx){const s=photoSrc(p,ctx);return `<figure class="hb-photo${s.mine?" mine":""}"><img src="${esc(s.src)}" alt="${s.mine?"Your photo":esc(fill(p.alt,o))}" loading="lazy" decoding="async">${s.mine?doodle(p.slot,o,ctx.book.doodles):""}${p.cap?`<figcaption>${fill(p.cap,o)}</figcaption>`:""}</figure>`;},
+  photo(p,o,ctx){const s=photoSrc(p,ctx);return `<figure class="hb-photo${s.mine?" mine":""}"><img src="${esc(s.src)}" alt="${s.mine?(es()?"Tu foto":"Your photo"):esc(fill(p.alt,o))}" loading="lazy" decoding="async">${s.mine?doodle(p.slot,o,ctx.book.doodles):""}${p.cap?`<figcaption>${fill(p.cap,o)}</figcaption>`:""}</figure>`;},
   hand(p,o,ctx){return `<figure class="hb-hand"><img src="${ctx.base}${p.src}.webp" alt="A child's blue paint handprint" loading="lazy" decoding="async"><figcaption>${fill(p.cap,o)}</figcaption></figure>`;},
   reply(p,o){return `<div class="hb-reply"><h4>${fill(p.title,o)}</h4><p class="hb-sub">${fill(p.sub,o)}</p><div class="hb-lines"></div></div>`;},
   /* Two Sides: one partner's answer on a page, the other's on the facing page. */
@@ -51,7 +52,7 @@ const T={
   /* Year You Were: a keepsake card of that year's facts (height, teeth, best friend). */
   stats(p,o){return `<div class="hb-stats"><h4>${fill(p.title,o)}</h4><dl>${p.rows.map(r=>`<dt>${fill(r[0],o)}</dt><dd>${fill(r[1],o)}</dd>`).join("")}</dl></div>`;},
   /* Grandpa's Stories: a chapter opener with a voice code, and plain story pages. */
-  chapter(p,o){return `<div class="hb-chapter"><p class="hb-chn">${fill(p.n,o)}</p><h4>${fill(p.title,o)}</h4>${(p.paras||[]).map(x=>`<p>${fill(x,o)}</p>`).join("")}<div class="hb-voice"><span class="hb-qr" aria-hidden="true"></span><span>Scan to hear it told</span></div></div>`;},
+  chapter(p,o){return `<div class="hb-chapter"><p class="hb-chn">${fill(p.n,o)}</p><h4>${fill(p.title,o)}</h4>${(p.paras||[]).map(x=>`<p>${fill(x,o)}</p>`).join("")}<div class="hb-voice"><span class="hb-qr" aria-hidden="true"></span><span>${es()?"Escanea para oírlo":"Scan to hear it told"}</span></div></div>`;},
   story(p,o){return `<div class="hb-story">${p.paras.map(x=>`<p>${fill(x,o)}</p>`).join("")}</div>`;},
   family(p,o){return `<div class="hb-family"><h4>${fill(p.title,o)}</h4><p class="hb-sub">${fill(p.sub,o)}</p><div class="hb-tree"><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="hb-lines"></div></div>`;},
   /* Fridge Gallery: one framed piece with its title, month and the artist's words; and a back-of-book index. */
@@ -69,7 +70,7 @@ const T={
 };
 function pageHtml(p,o,ctx,side){return `<div class="hb-pg ${side} t-${p.t}">${(T[p.t]||T.note)(p,o,ctx)}</div>`;}
 function spreadHtml(book,i,o,ctx){const s=book.spreads[i];return `<div class="hb-spread${i===0?" is-cover":""}">${pageHtml(s[0],o,ctx,"l")}${pageHtml(s[1],o,ctx,"r")}</div>`;}
-const label=i=>i===0?"Cover":`Pages ${i*2-1} and ${i*2}`;
+const label=i=>i===0?(es()?"Portada":"Cover"):es()?`Páginas ${i*2-1} y ${i*2}`:`Pages ${i*2-1} and ${i*2}`;
 
 /* ---------- viewer ---------- */
 function mount(el,opt){
@@ -79,9 +80,9 @@ function mount(el,opt){
   el.classList.add("hb");
   el.innerHTML=`<div class="hb-stage" tabindex="0" aria-roledescription="book" aria-label="Sample book, use the arrow keys to turn pages"><div class="hb-book hb-${style}" aria-live="polite"></div>
     <button type="button" class="look-nav prev" aria-label="Previous pages">&#8249;</button><button type="button" class="look-nav next" aria-label="Next pages">&#8250;</button></div>
-   <div class="look-bar"><span class="hb-count"></span><div class="hb-jump" role="group" aria-label="Go to pages">${book.spreads.map((_,k)=>`<button type="button" data-i="${k}">${k===0?"Cover":k*2-1}</button>`).join("")}</div></div>`;
+   <div class="look-bar"><span class="hb-count"></span><div class="hb-jump" role="group" aria-label="Go to pages">${book.spreads.map((_,k)=>`<button type="button" data-i="${k}">${k===0?(es()?"Portada":"Cover"):k*2-1}</button>`).join("")}</div></div>`;
   const pg=el.querySelector(".hb-book"),cnt=el.querySelector(".hb-count"),jump=[...el.querySelectorAll(".hb-jump button")],stage=el.querySelector(".hb-stage");
-  function show(){pg.className=`hb-book hb-${style}`;pg.innerHTML=spreadHtml(book,i,o,ctx);cnt.textContent=i===0?"Cover":`${label(i)} of ${n*2-2}`;
+  function show(){pg.className=`hb-book hb-${style}`;pg.innerHTML=spreadHtml(book,i,o,ctx);cnt.textContent=i===0?label(0):`${label(i)} ${es()?"de":"of"} ${n*2-2}`;
     jump.forEach((b,k)=>b.setAttribute("aria-current",k===i?"true":"false"));if(opt.onShow)opt.onShow(i);}
   const go=k=>{i=Math.max(0,Math.min(n-1,k));show();};
   el.querySelector(".prev").onclick=()=>go(i-1);el.querySelector(".next").onclick=()=>go(i+1);

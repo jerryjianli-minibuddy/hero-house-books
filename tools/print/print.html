@@ -4,6 +4,10 @@
      at the printer's size: 8.5 x 8.5 in trim, 0.125 in bleed (8.75 x 8.75 in pages), 0.5 in safety margin.
      ?book=<gift id>&style=crayon|classic&img=<folder of print-resolution PNGs>&part=interior|cover|check
      Cover: &w=&h= (full sheet, inches), &spine=, &wrap= (wrap around the boards), &over= (board overhang).
+     Free pages (same fields as the order link): &ac=1 [&acl=line|line] name poem, &pat=dino,stars&pal=sky pattern first and last pages,
+     &lny=1 [&lw=] Lunar New Year cover and lucky wishes page, &rh=1 [&rhimg=] the real hero page, &o18=1 [&o18f=&o18t=] Open when you're 18 letter,
+     &wd=YYYY-MM-DD wedding date on the Two Sides cover, &lang=es Spanish. &part=extras renders only the free pages, in order, for merge.mjs
+     to add to a finished interior PDF (window.__plan says where each one goes).
      Sample names below are made up. Real orders pass their own names as URL fields. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
@@ -12,31 +16,56 @@
 @page{margin:0}
 @media print{body *{visibility:visible!important}}
 html,body{margin:0;background:#fff}
-.pp{width:8.75in;height:8.75in;position:relative;overflow:hidden;filter:none;margin:0!important}
-.pp+.pp{break-before:page}
-.pp .hb-pg{width:8.75in;height:8.75in;aspect-ratio:auto;box-shadow:none}
+.ppg{width:8.75in;height:8.75in;position:relative;overflow:hidden;filter:none;margin:0!important}
+.ppg+.ppg{break-before:page}
+.ppg .hb-pg{width:8.75in;height:8.75in;aspect-ratio:auto;box-shadow:none}
 /* Lay text and art out at the 8.5 in trim size, centered; page color (and full-page photos in other styles) run to the bleed edge. Crayon photos are framed snapshots, so they scale with the rest. */
-.pp .hb-pg>:not(.hb-photo){transform:scale(calc(8.5 / 8.75))}
-.pp.hb-crayon .hb-pg>.hb-photo{transform:scale(calc(8.5 / 8.75)) rotate(-1deg)}
-.pp.hb-crayon .r>.hb-photo{transform:scale(calc(8.5 / 8.75)) rotate(.8deg)}
-.pp.hb-classic .hb-photo figcaption{bottom:.62in}
-.pp .hb-art img,.pp .hb-window,.pp .hb-photo figcaption{box-shadow:0 .08in .16in rgba(30,30,50,.18)}
+.ppg .hb-pg>:not(.hb-photo){transform:scale(calc(8.5 / 8.75))}
+.ppg.hb-crayon .hb-pg>.hb-photo{transform:scale(calc(8.5 / 8.75)) rotate(-1deg)}
+.ppg.hb-crayon .r>.hb-photo{transform:scale(calc(8.5 / 8.75)) rotate(.8deg)}
+.ppg.hb-classic .hb-photo figcaption{bottom:.62in}
+.ppg .hb-art img,.ppg .hb-window,.ppg .hb-photo figcaption{box-shadow:0 .08in .16in rgba(30,30,50,.18)}
 .hb-front .hb-for{font-family:var(--hand);font-size:9cqw;line-height:1.1;color:#1e2a5a}
 .hb-front .hb-star{width:16cqw;height:16cqw}
 .hb-colo p{font-size:2.9cqw;line-height:1.6;opacity:.75}
 /* Check mode: trim line (red) and 0.5 in safety line (blue) drawn over each page. */
-.check .pp::after{content:"";position:absolute;inset:.125in;outline:1px solid red;box-shadow:inset 0 0 0 .5in rgba(47,111,214,.10);pointer-events:none}
+.check .ppg::after{content:"";position:absolute;inset:.125in;outline:1px solid red;box-shadow:inset 0 0 0 .5in rgba(47,111,214,.10);pointer-events:none}
 /* Cover: one sheet, back board on the left, spine, front board on the right. */
 .cv{position:relative;overflow:hidden}
 .cv .cvp{position:absolute;width:8.5in;height:8.5in}
 .cv .hb-pg{width:8.5in;height:8.5in;background:none!important;box-shadow:none}
 .check .cv .board{position:absolute;outline:1px dashed red}
 .check .cv .safe{position:absolute;outline:1px solid rgba(47,111,214,.7)}
+/* The site's header and footer are not part of the book. */
+body>:not(#out){display:none!important}
+/* Free pages. Each sits in the 7.5 in safe area; page color runs to the bleed. */
+.ppg .hb-pg.xp{display:flex;align-items:center;justify-content:center}
+.xp>.xin{transform:none!important}
+.xp .pr-pat{position:absolute;inset:0;width:100%;height:100%;transform:none!important}
+.xp.x-ac{background:#fffdf7}
+.pr-ac{width:6.6in;display:flex;flex-direction:column;gap:.18in}
+.pr-ac-h{margin:0;text-align:center;font:700 .5in/1 "Bricolage Grotesque",sans-serif;letter-spacing:.06em;color:#1c2340}
+.pr-ac ol{list-style:none;margin:0;padding:0;display:grid;gap:calc(1.2in / var(--n))}
+.pr-ac li{display:flex;align-items:baseline;gap:.22in;border-bottom:1px dashed #e4dccb;padding-bottom:calc(.5in / var(--n))}
+.pr-ac b{font:700 min(.6in,calc(4.8in / var(--n) * .7))/1 "Bricolage Grotesque",sans-serif;color:#c9566b;min-width:.7in;text-align:center}
+.pr-ac span{font:500 min(.44in,calc(4.8in / var(--n) * .5))/1.1 Caveat,cursive;color:#1c2340;overflow-wrap:anywhere}
+.xp.x-lny{background:#fbf3e4}
+.xp.x-lny .lny-env{width:400px}
+.xp.x-rh{background:#fffaf2}
+.xp.x-rh .rh-spread{border:0;background:none;padding:0;width:470px}
+.xp.x-o18{background:#f7f0e2}
+.xp.x-o18 .o18-env{width:420px}
+.xp.x-o18 .o18-letter{width:420px;box-sizing:border-box}
+.xp .xin{zoom:var(--z)}
 </style>
 </head>
 <body>
 <div id="out"></div>
 <script src="../../assets/book.js"></script>
+<script src="../../assets/art.js"></script>
+<script src="../../assets/gifts.js"></script>
+<script src="../../assets/es.js"></script>
+<script src="../../assets/site.js"></script>
 <script>
 const q=new URLSearchParams(location.search),id=q.get("book")||"in-my-words",style=q.get("style")||"crayon",part=q.get("part")||"interior";
 const SAMPLE={"in-my-words":{Rel:"Dad",Kid:"Leo",Age:"6",he:"he",He:"He",his:"his",His:"His",rel:"dad"},
@@ -45,7 +74,10 @@ const s=document.createElement("script");s.src=`../../assets/books/${id}/book.js
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fill=(t,o)=>String(t).replace(/\{(\w+)\}/g,(m,k)=>k in o?esc(o[k]):m);
 function go(){
- const book=HHBooks[id],o=Object.assign({},SAMPLE[id]||{});q.forEach((v,k)=>{if(/^[A-Z]/.test(k)||/^(he|his|rel)$/.test(k))o[k]=v;});
+ const P=window.HHPrint,g=P.gift(id),given=Object.assign({},SAMPLE[id]||{});q.forEach((v,k)=>{if(/^[A-Z]/.test(k)||/^(he|his|rel)$/.test(k))given[k]=v;});
+ let book=(P.ES&&HHEs.books&&HHEs.books[id])||HHBooks[id];const wd=q.get("wd")||"";if(wd&&P.wdOk(wd))book=P.wdBook(book,wd);
+ const o=Object.assign({},given),ov=P.vars(g,given);
+ if(P.ES)document.documentElement.lang="es";
  const img=q.get("img")||`../../assets/books/${id}/`;
  const ctx={book,base:img,photos:[],drawing:null,ded:null};
  const page=(p,side)=>HHBook.pageHtml?HHBook.pageHtml(p,o,ctx,side):"";
@@ -58,11 +90,14 @@ function go(){
   const bg={crayon:"#ffd447",classic:"#1d2a52",sketch:"#e4efeb"}[style]||"#fff";
   /* The 8.5 in face sits inside each board, away from the spine hinge. */
   const backX=wrap+(bw-8.5)/2,frontX=wrap+bw+sp+(bw-8.5)/2,y=wrap+(bh-8.5)/2;
-  const s0=book.spreads[0];
+  const s0=book.spreads[0],lny=q.get("lny")==="1";
   document.head.insertAdjacentHTML("beforeend",`<style>@page{size:${W}in ${H}in}</style>`);
-  out.innerHTML=png(`<div class="cv hb-${style}" style="width:${W}in;height:${H}in;background:${bg}">
-   <div class="cvp" style="left:${backX}in;top:${y}in">${page(s0[0],"l")}</div>
-   <div class="cvp" style="left:${frontX}in;top:${y}in">${page(s0[1],"r")}</div>
+  /* Lunar New Year: the red and gold cover from the site, kept 0.3 in inside the board so its gold frame clears the trim. */
+  const cvr=s0.find(p=>p.t==="cover")||{},lnyBack=`<svg viewBox="0 0 400 400" style="width:7.9in;height:7.9in;margin:.3in" aria-hidden="true"><rect width="400" height="400" fill="#b3141c"/><rect x="14" y="14" width="372" height="372" fill="none" stroke="#e2b23c" stroke-width="3"/><rect x="22" y="22" width="356" height="356" fill="none" stroke="#e2b23c" stroke-width="1.2"/><g transform="translate(200 170)"><circle r="40" fill="#e2b23c"/><circle r="34" fill="none" stroke="#b3141c" stroke-width="2"/><text y="15" text-anchor="middle" font-size="42" font-weight="700" fill="#b3141c" font-family="'Noto Serif SC','Songti SC','PingFang SC',serif">福</text></g><text x="200" y="262" text-anchor="middle" font-family="Caveat,cursive" font-size="26" fill="#fff6e0">${P.L("Lucky wishes for the Year of the Goat","Buenos deseos para el Año de la Cabra")}</text><text x="200" y="352" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="15" letter-spacing="1" fill="#e2b23c">Hero House Books</text></svg>`;
+  const face=(p,side)=>lny?(side==="l"?lnyBack:`<div style="width:7.9in;height:7.9in;margin:.3in">${P.lnyAnyCover(fill(book.title,o),fill(cvr.by||"",o)).replace('class="md-cover lny-any"','style="width:100%;height:100%;display:block"')}</div>`):page(p,side);
+  out.innerHTML=png(`<div class="cv hb-${style}" style="width:${W}in;height:${H}in;background:${lny?"#b3141c":bg}">
+   <div class="cvp" style="left:${backX}in;top:${y}in">${face(s0[0],"l")}</div>
+   <div class="cvp" style="left:${frontX}in;top:${y}in">${face(s0[1],"r")}</div>
    <div class="board" style="left:${wrap}in;top:${wrap}in;width:${bw}in;height:${bh}in"></div><div class="board" style="left:${wrap+bw+sp}in;top:${wrap}in;width:${bw}in;height:${bh}in"></div>
    <div class="safe" style="left:${wrap+.5}in;top:${wrap+.5}in;width:${bw-1}in;height:${bh-1}in"></div><div class="safe" style="left:${wrap+bw+sp+.5}in;top:${wrap+.5}in;width:${bw-1}in;height:${bh-1}in"></div></div>`);
  }else{
@@ -71,12 +106,34 @@ function go(){
      A colophon closes the book on the last left-hand page. */
   const front={t:"x",html:`<div class="hb-center hb-front">${book.doodles==="ink"?`<svg class="hb-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 84C14 60 10 36 26 24c12-9 22-2 24 8 2-10 12-17 24-8 16 12 12 36-24 60z" fill="none" stroke="#c95c45" stroke-width="3" stroke-linejoin="round"/></svg>`:`<svg class="hb-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8l11 30h32l-26 19 10 31-27-19-27 19 10-31-26-19h32z" fill="#f4b400" fill-opacity=".35" stroke="#f4b400" stroke-width="3" stroke-linejoin="round"/></svg>`}<p class="hb-for">${fill(book.forLine||"For {Rel}, from {Kid}",o)}</p></div>`};
   const colo={t:"x",html:`<div class="hb-center hb-colo"><p>Made by ${fill(book.madeBy||"{Kid}",o)} with Hero House Books.</p><p>Printed in the USA.</p><p class="hb-mark">Hero House Books</p></div>`};
+  if(part==="extras"){extras(book,g,o,ov,img,out,png,colo);return finish();}
   const pages=[front,...book.spreads.slice(1).flat(),colo];
   if(pages.length%2)pages.push({t:"x",html:""});
-  out.innerHTML=png(pages.map((p,i)=>`<div class="pp hb-book hb-${style}">${p.t==="x"?`<div class="hb-pg ${i%2?"l":"r"}">${p.html}</div>`:page(p,i%2?"l":"r")}</div>`).join(""));
+  out.innerHTML=png(pages.map((p,i)=>`<div class="ppg hb-book hb-${style}">${p.t==="x"?`<div class="hb-pg ${i%2?"l":"r"}">${p.html}</div>`:page(p,i%2?"l":"r")}</div>`).join(""));
  }
+ finish();
+}
+function finish(){
  document.querySelectorAll("img").forEach(i=>{i.loading="eager";i.decoding="sync";});
- Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;}))]).then(()=>{window.__ready=document.querySelectorAll(".pp").length||1;});
+ Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;}))]).then(()=>{window.__ready=document.querySelectorAll(".ppg").length||1;});
+}
+/* The free pages a buyer picked, rendered on their own. merge.mjs puts them into the finished interior:
+   first replaces page 1 (the old page 1 moves into the front block), front goes after page 1, back goes before the colophon, last ends the book. */
+function extras(book,g,o,ov,img,out,png,colo){
+ const P=window.HHPrint,L=P.L,pages=[],plan={first:null,front:[],back:[],last:null},add=(cls,html,z)=>{pages.push(`<div class="ppg hb-book"><div class="hb-pg xp ${cls}"><div class="xin" style="--z:${z||1}">${html}</div></div></div>`);return pages.length-1;};
+ const pat=(q.get("pat")||"").split(",").filter(Boolean),pal=q.get("pal")||P.PAT_PAL_DEF(g);
+ if(q.has("pat")){const keys=pat.length?pat:P.PAT_DEF[g.id]||["stars"],nm=P.rhWho(g,ov)||g.name;
+  plan.first=add("x-pat",P.patPage(g,keys,pal,nm,true));plan.last=add("x-pat",P.patPage(g,keys,pal,nm,false));}
+ if(q.get("lny")==="1")plan.front.push(add("x-lny",P.lnyWishHtml(P.rhWho(g,ov)||g.name,(q.get("lw")||"").slice(0,200)),1.55));
+ if(q.get("ac")==="1"&&P.AC_KEY[id]){const w=P.acWord(ov[P.AC_KEY[id]]),ls=P.acLetters(w);if(ls.length)plan.front.push(add("x-ac",P.acPage(w,ls,(q.get("acl")||"").split("|").map(x=>x.slice(0,40)))));}
+ if(q.get("o18")==="1"&&P.o18Ok(g)){const t=document.createElement("div"),txt=(q.get("o18t")||"").slice(0,600);t.innerHTML=P.o18Html(ov[P.O18_HERO[g.id]]||"",(q.get("o18f")||"").slice(0,40),txt);
+  const fs=txt.length>420?15:txt.length>260?17.5:21;t.querySelector(".o18-letter .hand").style.fontSize=fs+"px";
+  plan.back.push(add("x-o18",t.querySelector(".o18-env").outerHTML,1.55),add("x-o18",t.querySelector(".o18-letter").outerHTML,1.5));}
+ if(q.get("rh")==="1"){const t=document.createElement("div");t.innerHTML=P.rhPageHtml(g,ov,q.get("rhimg")||"");
+  /* In a finished book the drawn side is the book's own cover picture. */
+  const cv=(book.spreads[0]||[]).find(p=>p.t==="cover");if(cv&&cv.art&&HHBooks[id]){t.querySelector(".rh-drawn .rh-frame").innerHTML=`<img src="${img}${cv.art}.${q.get("img")?"png":"webp"}" alt="">`;}
+  plan.back.push(add("x-rh",t.innerHTML,1.5));}
+ out.innerHTML=png(pages.join(""));window.__plan=plan;
 }
 </script>
 </body></html>

@@ -9,3 +9,12 @@
 - Use static (non-variable) fonts so the PDF embeds TrueType fonts; `render.mjs` takes a fonts.css URL for that.
 
 `render.mjs` writes the interior, the cover and both check copies with headless Chrome.
+
+## Free pages
+
+The same order fields turn on the free pages: `ac=1` name poem, `pat=<favorites>&pal=<palette>` pattern pages, `lny=1` Lunar New Year cover and lucky wishes page, `rh=1&rhimg=<photo>` the real hero page, `o18=1` the Open when you're 18 letter, `wd=YYYY-MM-DD` the wedding date on the Two Sides cover, `lang=es` Spanish.
+
+- `part=extras` renders only the free pages the order picked, and sets `window.__plan`.
+- `merge.mjs` puts them into a finished interior PDF: the pattern name plate becomes page 1 and the full pattern the last page; the name poem and lucky wishes go after page 1; the letter and the real hero page go before the colophon. Blank pages keep every spread facing.
+- `part=cover&lny=1` draws the red and gold cover; `part=cover&wd=...` puts the wedding date on the Two Sides cover.
+- The page wrapper class is `ppg`. Don't rename it `pp`: the site's style sheet uses `.pp` for the order-page offer box, which once added a teal band and padding to every printed page.

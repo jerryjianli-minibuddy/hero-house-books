@@ -1622,5 +1622,21 @@ function start(){
   render();
 }
 
+/* ---------- Print templates for the free pages (tools/print/print.html renders them at the printer's size) ---------- */
+/* One pattern page, square: the full pattern for the last page, or with the name plate for the first page. */
+function patPage(g,keys,pk,name,plate){const p=PAT_PAL[pk]||PAT_PAL.sky,id="pq"+(++patN),ks=keys.length?keys:["stars"];
+  const spots=[[8,8,-10,.9],[64,16,12,.72],[18,62,8,.72],[66,64,-6,.9]];
+  const tile=spots.map((s,i)=>`<g transform="translate(${s[0]} ${s[1]}) rotate(${s[2]} 20 20) translate(20 20) scale(${s[3]}) translate(-20 -20)">${PAT_FAV[ks[i%ks.length]][2](p.c[(i+(i>>1))%3],p)}</g>`).join("");
+  const top=g.id==="in-loving-memory"?L("In loving memory of","En memoria de"):PAT_KIDS.includes(g.id)?L("This book belongs to","Este libro es de"):L("Made for","Hecho para");
+  const n=String(name||"").trim()||L("Their name here","Su nombre aquí"),fs=Math.max(24,Math.min(54,Math.floor(470/Math.max(7,n.length))));
+  return `<svg class="pr-pat" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(L(`Pattern page with ${patNames(ks)}`,`Página con ${patNames(ks)}`))}"><defs><pattern id="${id}" width="100" height="100" patternUnits="userSpaceOnUse" patternTransform="translate(-6 -6)"><rect width="110" height="110" fill="${p.bg}"/><g transform="scale(.909)" stroke="${PAT_INK}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${tile}<circle cx="56" cy="4" r="2.2" fill="${p.c[1]}" opacity=".55" stroke="none"/><circle cx="4" cy="56" r="2.2" fill="${p.c[0]}" opacity=".45" stroke="none"/><circle cx="58" cy="104" r="2.2" fill="${p.c[2]}" opacity=".5" stroke="none"/></g></pattern></defs>
+   <rect width="400" height="400" fill="url(#${id})"/>${plate?`<rect x="62" y="128" width="276" height="144" rx="18" fill="#fff" stroke="${p.c[0]}" stroke-width="3"/><rect x="71" y="137" width="258" height="126" rx="12" fill="none" stroke="${p.c[0]}" stroke-width="1" stroke-dasharray="4 4" opacity=".6"/>
+   <text x="200" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#5b5662" letter-spacing=".5">${esc(top)}</text>
+   <text x="200" y="${222+Math.round(fs/4)}" text-anchor="middle" font-family="Caveat,cursive" font-size="${fs}" fill="${PAT_INK}">${esc(n)}</text>`:""}</svg>`;}
+/* The name poem as a full page: the name on top, one letter and line per row. */
+function acPage(word,letters,lines){const sug=acSug(letters),n=Math.max(4,letters.length);
+  return `<div class="pr-ac" style="--n:${n}"><p class="pr-ac-h">${esc(word)}</p><ol>${letters.map((c,i)=>`<li><b>${esc(c)}</b><span>${esc((lines[i]||"").trim()||sug[i])}</span></li>`).join("")}</ol></div>`;}
+window.HHPrint={vars,gift:id=>G.find(x=>x.id===id),ES,L,lnyAnyCover,lnyWishHtml,rhPageHtml,rhWho,rhMany,o18Html,O18_HERO,o18Ok,patPage,PAT_DEF,PAT_PAL_DEF,acPage,acWord,acLetters,AC_KEY,wdBook,wdOk};
+
 chrome();home();esHome();valentines();mothers();lunar();artbox();helper();teacher();farewell();reaction();paper();clients();thanks();reveal();gift();chooser();start();
 })();

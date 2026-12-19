@@ -2,6 +2,27 @@
    Sample text uses {Tokens} filled from the names a shopper types; defaults come from each field's def. */
 window.HHGifts=[
 {
+ id:"fridge-gallery", artUp:60, gcopy:true, sibIdx:1, sib:["A gallery for {Kid}\u2019s brother, sister or cousin","Their own art book, same frames and layout."], look:4, photo:"A fridge covered in children's drawings, with an open art book of the same drawings on the counter below", name:"The Fridge Gallery", short:"Maya's Year in Art",
+ tags:["kids","parents","grandparents"], forLine:"For the artist, and the grandparents who want copies", card:"kidRocket",
+ tagline:"Snap their school art all year. We turn it into a private online gallery and, in June, a hardcover book of the year.",
+ price:69, priceNote:"40-page hardcover, up to 60 pieces, online gallery included",
+ pair:[["A copy for the grandparents","The same book of {Kid}'s year, for Grandma and Grandpa's shelf."],["A book for a brother or sister","Each kid gets their own year in art."]],
+ facts:[["Who buys it","Parents, often with grandparents chipping in"],["The moment","End of the school year, or a birthday"],["Best for kids aged","2 to 12"],["You see it first","Every page, with one free round of changes"]],
+ fit:{occ:["schoolyear","birthday","holidays","grandparent","just"],to:["child","grandma","grandpa","mom","dad"],from:["me","mekids","family"],ages:[2,12]},
+ time:{collect:2,make:3,needs:"phone photos of the art you've kept, and a word or two about any favorites"},
+ fields:[{k:"Kid",label:"Artist's name",def:"Maya"},{k:"Age",label:"Artist's age",type:"number",min:2,max:14,def:5}],
+ why:"Every family has the same pile on the counter and the same guilt about the recycling bin. This keeps the piece without keeping the paper, and it gives the grandparents a link they'll open every week. Rivals charge $99 to $175 and most want you to mail the originals in a box.",
+ how:[["Snap it","Take a phone photo of each piece as it comes home. Add what they said about it if you like."],["We clean it up","We straighten, crop and color-correct each photo so it looks like a gallery print."],["Share the gallery","Grandparents get a private link, grouped by school year."],["Get the book","In June, or whenever you're ready, we design the year into a hardcover."]],
+ inside:["Each piece on its own page or paired by theme","Your child's title and what they said about it","A school-year index at the back","A matching online gallery to share"],
+ faq:[["Do I mail in the art?","No. Phone photos are enough. Originals stay home."],["Who can see the gallery?","Only people you send the private link to."],["Can I add more than 60 pieces?","Yes, extra pages are added at cost."]],
+ sample:{title:"{Kid}'s Year in Art", caption:"Sample book. {Kid} and the art are made up.", link:["See a sample online gallery","../gallery/maya.html"], spreads:[
+  [{art:"kidRocket"},{html:`<h4>{Kid}'s Big Year</h4><p class="small">{Grade}, Room 12</p><p>31 drawings, 4 paintings and 1 macaroni necklace (photographed).</p>`}],
+  [{art:"kidCat"},{html:`<p class="who">Rainbow Cat, September</p><p class="said">"She is rainbow because she ate a rainbow."</p><p class="small">{Kid}, age {Age}</p>`}],
+  [{art:"kidDino"},{art:"kidHouse"}],
+  [{html:`<p class="who">{Kid} at the end of {Grade}</p><p><b>Favorite color:</b> purple, "but sparkly."</p><p><b>Best thing I made:</b> "The dinosaur. He likes tacos."</p>`},{art:"kidFamily"}]
+ ]}
+},
+{
  id:"in-my-words", gcopy:true, sib:["Same book by {Kid}\u2019s brother, sister or cousin","Same questions about {Rel}, their own answers and drawings."], book:true, fillDemo:{raw:"photo-steps-raw",done:"photo-steps"}, bookNote:"Leo, his dad, the answers and the drawings are made up.", photo:"A hardcover book titled Mom, According to Ava with a child's drawing on the cover, next to tulips on a sunny table", name:"In My Words", short:"Dad, According to Leo",
  tags:["parents"], forLine:"For Mom, Dad or a grandparent, from the kids", card:"kidDad",
  tagline:"Your child describes Mom, Dad or a grandparent in their own words. Every answer goes in the book exactly as they said it, next to their own drawings.",
@@ -21,27 +42,6 @@ window.HHGifts=[
   [{art:"kidHeart"},{html:`<p class="who">How much do you love {Rel}?</p><p class="said">"More than a hundred thousand. And also the moon."</p>`}],
   [{html:`<p class="who">What does {Rel} do when you're scared?</p><p class="said">"{He} sits on the floor by my bed until I'm asleep. {He} thinks I don't know {he}'s there, but I know."</p>`},{art:"kidSun"}],
   [{html:`<p class="who">What do you want to tell {Rel}?</p><p class="said">"Can we go to the lake again. I'll be brave with the worms this time."</p>`},{html:`<p class="small">Recorded at the kitchen table, April 2027.</p><p class="small">{Kid}, age {Age}.</p>`}]
- ]}
-},
-{
- id:"fridge-gallery", gcopy:true, sibIdx:1, sib:["A gallery for {Kid}\u2019s brother, sister or cousin","Their own art book, same frames and layout."], look:4, photo:"A fridge covered in children's drawings, with an open art book of the same drawings on the counter below", name:"The Fridge Gallery", short:"Maya's Year in Art",
- tags:["kids","parents","grandparents"], forLine:"For the artist, and the grandparents who want copies", card:"kidRocket",
- tagline:"Snap their school art all year. We turn it into a private online gallery and, in June, a hardcover book of the year.",
- price:69, priceNote:"40-page hardcover, up to 60 pieces, online gallery included",
- pair:[["A copy for the grandparents","The same book of {Kid}'s year, for Grandma and Grandpa's shelf."],["A book for a brother or sister","Each kid gets their own year in art."]],
- facts:[["Who buys it","Parents, often with grandparents chipping in"],["The moment","End of the school year, or a birthday"],["Best for kids aged","2 to 12"],["You see it first","Every page, with one free round of changes"]],
- fit:{occ:["schoolyear","birthday","holidays","grandparent","just"],to:["child","grandma","grandpa","mom","dad"],from:["me","mekids","family"],ages:[2,12]},
- time:{collect:2,make:3,needs:"phone photos of the art you've kept, and a word or two about any favorites"},
- fields:[{k:"Kid",label:"Artist's name",def:"Maya"},{k:"Age",label:"Artist's age",type:"number",min:2,max:14,def:5}],
- why:"Every family has the same pile on the counter and the same guilt about the recycling bin. This keeps the piece without keeping the paper, and it gives the grandparents a link they'll open every week. Rivals charge $99 to $175 and most want you to mail the originals in a box.",
- how:[["Snap it","Take a phone photo of each piece as it comes home. Add what they said about it if you like."],["We clean it up","We straighten, crop and color-correct each photo so it looks like a gallery print."],["Share the gallery","Grandparents get a private link, grouped by school year."],["Get the book","In June, or whenever you're ready, we design the year into a hardcover."]],
- inside:["Each piece on its own page or paired by theme","Your child's title and what they said about it","A school-year index at the back","A matching online gallery to share"],
- faq:[["Do I mail in the art?","No. Phone photos are enough. Originals stay home."],["Who can see the gallery?","Only people you send the private link to."],["Can I add more than 60 pieces?","Yes, extra pages are added at cost."]],
- sample:{title:"{Kid}'s Year in Art", caption:"Sample book. {Kid} and the art are made up.", link:["See a sample online gallery","../gallery/maya.html"], spreads:[
-  [{art:"kidRocket"},{html:`<h4>{Kid}'s Big Year</h4><p class="small">{Grade}, Room 12</p><p>31 drawings, 4 paintings and 1 macaroni necklace (photographed).</p>`}],
-  [{art:"kidCat"},{html:`<p class="who">Rainbow Cat, September</p><p class="said">"She is rainbow because she ate a rainbow."</p><p class="small">{Kid}, age {Age}</p>`}],
-  [{art:"kidDino"},{art:"kidHouse"}],
-  [{html:`<p class="who">{Kid} at the end of {Grade}</p><p><b>Favorite color:</b> purple, "but sparkly."</p><p><b>Best thing I made:</b> "The dinosaur. He likes tacos."</p>`},{art:"kidFamily"}]
  ]}
 },
 {

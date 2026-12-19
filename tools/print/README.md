@@ -18,3 +18,15 @@ The same order fields turn on the free pages: `ac=1` name poem, `pat=<favorites>
 - `merge.mjs` puts them into a finished interior PDF: the pattern name plate becomes page 1 and the full pattern the last page; the name poem and lucky wishes go after page 1; the letter and the real hero page go before the colophon. Blank pages keep every spread facing.
 - `part=cover&lny=1` draws the red and gold cover; `part=cover&wd=...` puts the wedding date on the Two Sides cover.
 - The page wrapper class is `ppg`. Don't rename it `pp`: the site's style sheet uses `.pp` for the order-page offer box, which once added a teal band and padding to every printed page.
+
+## The Fridge Gallery and its calendar
+
+`make-art-book.mjs` turns one order into the printer's files with no hand layout, and says whether the order can go straight to the printer.
+
+    node make-art-book.mjs order.json <out dir> [fonts.css]
+
+- `order.json`: `{"kid":"Maya","age":5,"lang":"en","cover":0,"cal":{"start":"2027-01"},"pieces":[{"src":"art/01.jpg","title":"Rainbow Cat","said":"..."}]}`. Piece paths are read from the order's folder; `title` and `said` are optional.
+- It renders `art-book.html` three ways: the interior (24 to 40 pages at 8.75 x 8.75 in; one piece a page, two a page past 37, open "room for one more" pages up to the 24-page least), the cover sheet (19 x 10.25 in, 0.25 in spine, same geometry as `print.html`), and the calendar if ordered (26 pages at 11.25 x 8.75 in: cover, a picture page and a month page for each of 12 months, back).
+- Every piece gets the same clean-up as the buyer's preview (`HHPrint.cleanCanvas`), at print resolution, and the site preview uses the same page plan, so the buyer approves the book that prints.
+- `report.json` and the exit code: 0 means ready for the printer; 2 means a person is needed, with the reason (a photo under 150 ppi where it prints, a missing name, no art, a page count that doesn't add up). Under 200 ppi is a note, not a stop.
+- Check the calendar's page order and size against Lulu's calendar template before the first calendar order.

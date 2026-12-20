@@ -1,0 +1,36 @@
+# Hero House Books on Shopify
+
+Everything the real store needs lives here and on the `shopify-theme` branch, so moving into a new Shopify store is a theme upload and one product import. Nothing here needs a Shopify account until move day.
+
+## What's here
+
+| Where | What |
+|---|---|
+| branch `shopify-theme` | The full store theme (built on Shopify's free Dawn theme). My First Art Book is the lead on the homepage. Product pages use taps for every choice; only names are typed. |
+| `shopify/hero-house-theme.zip` | The same theme as one file, for Online Store > Themes > Add theme > Upload zip file. Rebuild it with `shopify/make-theme-zip.sh`. |
+| `shopify/products.csv` | All 13 products (12 books and the art calendar) with prices, editions, photos, SEO text and the Books and Calendars collections. Rebuild it with `python3 shopify/make-csv.py`. |
+| `shopify/products.json` | The same products in Shopify's API format (source for the CSV). |
+| `shopify/images/` | Product photos the import pulls in (public links to this repo). |
+| `shopify/policies/` | Refund and shipping policies, plus a privacy note. No delivery dates anywhere. |
+
+## Move day, in order
+
+1. **Make the Shopify account** (free trial: 3 days free, then $1 a month for 3 months, then Basic at $39 a month, or $29 a month billed yearly, per shopify.com/pricing on Dec 20, 2026). Use the free myshopify address. No domain yet.
+2. **Theme:** Online Store > Themes > Add theme > Upload zip file > `hero-house-theme.zip` > Publish. (Or Connect from GitHub, repo `hero-house-books`, branch `shopify-theme`, which keeps the store in sync with GitHub.)
+3. **Products:** Products > Import > `products.csv`. This also makes the Books and Calendars collections.
+4. **Menus:** Main menu: Home, Books (`/collections/books`), Art Calendar (`/products/art-calendar`), Contact. Footer menu: Refund policy, Shipping policy, Privacy policy, Contact.
+5. **Policies:** Settings > Policies: paste `refund-policy.md` and `shipping-policy.md`; let Shopify make privacy and terms, then add `privacy-note.md` to privacy.
+6. **Shipping:** Settings > Shipping: US only; free shipping on orders $69 and up; a flat rate below that.
+7. **Second book half off:** Discounts > Automatic > Buy X get Y: buy 1 from Books, get 1 from Books at 50% off.
+8. **Payments:** Settings > Payments > Shopify Payments (needs the owner's bank account and tax details).
+9. **Before opening:** place one test order with Shopify's test payment mode and check the names and taps show on the order.
+
+## How ordering works
+
+- Every product page shows the choices from `snippets/hh-fields.liquid` (made from the test site's `assets/gifts.js`). Short lists and small number ranges are tap buttons; names are short text boxes. All of them ride along on the order as line item properties, so each order already says who the book is for.
+- Photos come after checkout: the order email links to the upload and preview page. Nothing prints until the buyer approves every page.
+- To change a product's choices, edit `snippets/hh-fields.liquid` on the theme branch.
+
+## Not built yet (needs the live store or an app)
+
+Voice add-on, bilingual edition, +8 pages, wall print, gift reveal card, chip in together, class book family copies, and the post-purchase offer. These are on the test site and come over once the store has accounts and apps.

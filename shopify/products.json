@@ -1,0 +1,863 @@
+[
+ {
+  "handle": "my-first-art-book",
+  "input": {
+   "title": "My First Art Book",
+   "handle": "my-first-art-book",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "book"
+   ],
+   "descriptionHtml": "<p>Snap their school art all year. We turn it into a private online gallery and, in June, a hardcover book of the year.</p><p><strong>40-page hardcover, up to 60 pieces, online gallery included</strong></p><h3>How it works</h3><ol><li><strong>Snap it.</strong> Take a phone photo of each piece as it comes home. Add what they said about it if you like.</li><li><strong>We clean it up.</strong> We straighten, crop and color-correct each photo so it looks like a gallery print.</li><li><strong>Share the gallery.</strong> Grandparents get a private link, grouped by school year.</li><li><strong>Get the book.</strong> In June, or whenever you're ready, we design the year into a hardcover.</li></ol><h3>Inside the book</h3><ul><li>Each piece on its own page or paired by theme</li><li>Your child's title and what they said about it</li><li>A school-year index at the back</li><li>A matching online gallery to share</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do I mail in the art?</strong><br>No. Phone photos are enough. Originals stay home.</p><p><strong>Who can see the gallery?</strong><br>Only people you send the private link to.</p><p><strong>Can I add more than 60 pieces?</strong><br>Yes, extra pages are added at cost.</p>",
+   "seo": {
+    "title": "My First Art Book | Hero House Books",
+    "description": "Snap their school art all year. We turn it into a private online gallery and, in June, a hardcover book of the year."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/fridge-gallery.webp",
+     "alt": "An open hardcover book of a child's crayon drawings on a kitchen table, next to the closed book with a rainbow cat on the cover, and a fridge full of drawings behind",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Title",
+     "values": [
+      {
+       "name": "Default Title"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Title",
+       "name": "Default Title"
+      }
+     ],
+     "price": "69.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "in-my-words",
+  "input": {
+   "title": "In My Words",
+   "handle": "in-my-words",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "parents",
+    "book"
+   ],
+   "descriptionHtml": "<p>Your child describes Mom, Dad or a grandparent in their own words. Every answer goes in the book exactly as they said it, next to their own drawings.</p><p><strong>Hardcover, 8.5 × 8.5 in, about 26 pages, free shipping on two books</strong></p><h3>How it works</h3><ol><li><strong>Get 20 questions.</strong> We send a short list made for their age: what's Dad's job, what makes him laugh, what do you want to tell him.</li><li><strong>Record 15 minutes.</strong> Ask them on your phone, video or voice, in one go or over a week. Send the recordings, 6 to 10 of their drawings and up to 4 family photos.</li><li><strong>We write nothing.</strong> We type their answers word for word, pick the best 12 to 14, draw crayon doodles on your photos and design the book around their art.</li><li><strong>See it first.</strong> You get every page to check and one free round of changes before we print.</li></ol><h3>Inside the book</h3><ul><li>A cover with their drawing of the person</li><li>Their best 12 to 14 answers, word for word</li><li>Their drawings, cleaned up but never redrawn</li><li>Your family photos, with crayon doodles drawn on them</li><li>Their handprint, and a last page: \"What do you want to tell them?\"</li><li>A blank page at the back for the grown-up to write back</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>What if my child is shy?</strong><br>Short sessions work best. Most families record 3 or 4 short chats over a week. Silly answers are the best ones.</p><p><strong>Can two kids share one book?</strong><br>Yes. Each answer is signed with who said it, up to 3 kids.</p><p><strong>Do you use AI to write it?</strong><br>No. Every word is your child's. A person on our team lays out the book.</p>",
+   "seo": {
+    "title": "In My Words | Hero House Books",
+    "description": "Your child describes Mom, Dad or a grandparent in their own words. Every answer goes in the book exactly as they said it, next to their own drawings."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/in-my-words.webp",
+     "alt": "The hardcover book Dad, According to Leo propped on a sunny kitchen table, with a second copy open to a crayon drawing and a box of crayons",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      },
+      {
+       "name": "Heirloom edition"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    },
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Heirloom edition"
+      }
+     ],
+     "price": "69.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "two-sides",
+  "input": {
+   "title": "Two Sides of Us",
+   "handle": "two-sides",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "partner",
+    "book"
+   ],
+   "descriptionHtml": "<p>You both answer the same questions, separately. The book puts your answers side by side, and neither of you sees the other's until it's opened.</p><p><strong>Hardcover, 32 pages, free shipping on two books</strong></p><h3>How it works</h3><ol><li><strong>Two private links.</strong> Each of you gets 15 questions. If it's a surprise, a friend asks your partner for you.</li><li><strong>Answer in your own words.</strong> Type or record. Long or short, funny or serious.</li><li><strong>We pair the answers.</strong> Same question, two sides, one spread. We add a small drawing for each chapter.</li><li><strong>Open it together.</strong> It arrives sealed with a note: open on the day.</li></ol><h3>Inside the book</h3><ul><li>How you met, told twice</li><li>The most \"us\" thing you do</li><li>What I've never told you</li><li>A blank last page to write the next chapter</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Can I do it without my partner knowing?</strong><br>Yes. A friend or family member can send them the questions as a \"fun quiz\".</p><p><strong>Can it be for my parents' 50th?</strong><br>Yes. Grown kids gather both parents' answers, often over a phone call each.</p>",
+   "seo": {
+    "title": "Two Sides of Us | Hero House Books",
+    "description": "You both answer the same questions, separately. The book puts your answers side by side, and neither of you sees the other's until it's opened."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/two-sides.webp",
+     "alt": "The book Two Sides of Us on a linen sofa, with a copy open to watercolor sketches of a first date and two coffee mugs beside it",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      },
+      {
+       "name": "Heirloom edition"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    },
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Heirloom edition"
+      }
+     ],
+     "price": "69.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "grandpas-stories",
+  "input": {
+   "title": "Tell Me When You Were Little",
+   "handle": "grandpas-stories",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "grandparents",
+    "book"
+   ],
+   "descriptionHtml": "<p>A grandparent tells us six stories, one a week, by phone. We turn them into an illustrated hardcover, with a code on each chapter to hear their voice.</p><p><strong>Hardcover, 40 pages, voice recordings kept online</strong></p><h3>How it works</h3><ol><li><strong>Pick six questions.</strong> From our list or your own: the house they grew up in, how they met, the worst job they ever had.</li><li><strong>One call a week.</strong> Each week they call a number and tell one story. No app, no typing.</li><li><strong>We write it up.</strong> We tidy the transcript but keep their words and their way of saying things.</li><li><strong>Illustrated and printed.</strong> Each chapter gets a drawing from an old photo you send, plus a code that plays their voice.</li></ol><h3>Inside the book</h3><ul><li>Six chapters in their own voice</li><li>A drawing for each chapter, made from your old photos</li><li>A code on each chapter that plays the recording</li><li>A family page for photos and dates</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>What if they ramble?</strong><br>Good. We keep the best of it and the recording keeps all of it.</p><p><strong>Can more than one grandparent take part?</strong><br>Yes, as a pair book. Each story is signed.</p><p><strong>How long are the recordings kept?</strong><br>We'd keep them online for at least 10 years, and give you the files.</p>",
+   "seo": {
+    "title": "Tell Me When You Were Little | Hero House Books",
+    "description": "A grandparent tells us six stories, one a week, by phone. We turn them into an illustrated hardcover, with a code on each chapter to hear their voice."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/grandpas-stories.webp",
+     "alt": "The book Grandpa Walt's Stories on an old oak table, with a copy open to a pencil drawing of a pickup truck and an old farmhouse photo",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Title",
+     "values": [
+      {
+       "name": "Default Title"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Title",
+       "name": "Default Title"
+      }
+     ],
+     "price": "89.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "the-year-you-were",
+  "input": {
+   "title": "The Year You Were Five",
+   "handle": "the-year-you-were",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "book"
+   ],
+   "descriptionHtml": "<p>One small book every birthday: what they said, loved and feared that year, and a letter from you. By eighteen it's a shelf of who they were.</p><p><strong>Hardcover, 32 pages, free shipping on two books</strong></p><h3>How it works</h3><ol><li><strong>We send a reminder.</strong> A month before the birthday, with this year's questions for their age.</li><li><strong>Fill it in over a week.</strong> Their answers, a few photos or drawings, and a letter from you.</li><li><strong>We design that year.</strong> Same layout every year so the books match, with that year's colors.</li><li><strong>Add it to the shelf.</strong> The spine shows their name and age.</li></ol><h3>Inside the book</h3><ul><li>\"At five, Ava says\": best food, scariest thing, what I'll be</li><li>Things they learned this year</li><li>Their drawing of themselves at that age</li><li>A letter from you, to read when they're grown</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Is this a subscription?</strong><br>No. You order each year if you want to. We only send a reminder.</p><p><strong>Can I start at 7 and go back?</strong><br>Yes. You can make earlier years from what you remember and your photos.</p><p><strong>What about a new baby?</strong><br>Book zero, The Year You Were Born, is filled in by you: the day they arrived, the first weeks, a letter.</p>",
+   "seo": {
+    "title": "The Year You Were Five | Hero House Books",
+    "description": "One small book every birthday: what they said, loved and feared that year, and a letter from you. By eighteen it's a shelf of who they were."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/the-year-you-were.webp",
+     "alt": "The book Ava at Five on a party table with balloons and cake, with a copy open to a number five made of balloons",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      },
+      {
+       "name": "Heirloom edition"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    },
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Heirloom edition"
+      }
+     ],
+     "price": "69.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "big-sibling",
+  "input": {
+   "title": "Big Sister, Big Brother",
+   "handle": "big-sibling",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "grandparents",
+    "book"
+   ],
+   "descriptionHtml": "<p>A book that stars your child, not a cartoon family: their photos, their room, the new baby's real name and the jobs only a big sister or brother can do. Read it together before the baby comes.</p><p><strong>Hardcover, 8.5 × 8.5 in, 32 pages, free shipping on two books</strong></p><h3>How it works</h3><ol><li><strong>Send photos.</strong> 8 to 12 of your child, and the baby's room or a sonogram if you like. Tell us the baby's name, or a nickname for now.</li><li><strong>Pick their jobs.</strong> Choose the big sister or brother jobs that fit your child: singing the song, finding the pacifier, showing the baby how to laugh.</li><li><strong>We make the book.</strong> Your photos, with crayon doodles drawn on them, and your family's own words for Mom, Dad or Grandma.</li><li><strong>See it first.</strong> You get every page to check and one free round of changes before we print.</li></ol><h3>Inside the book</h3><ul><li>A cover with your child holding the baby, from your photo</li><li>What your house is like now, with them in it</li><li>What babies are like: tiny, loud, no teeth</li><li>The jobs only a big sister or brother can do</li><li>\"Our hearts don't split, they get bigger\"</li><li>A page for them to draw the baby's first picture</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>We haven't picked a name yet.</strong><br>Use a nickname or just \"the baby\". You can send the real name before we print.</p><p><strong>The baby is already here.</strong><br>Even better. We use photos of the two of them together.</p><p><strong>We call each other different names.</strong><br>Tell us. Mama, Papa, two moms, a grandma who lives with you: the book uses your family's words.</p><p><strong>Do you use AI to write it?</strong><br>No. A person on our team writes it around your child and your family, and you check every page.</p>",
+   "seo": {
+    "title": "Big Sister, Big Brother | Hero House Books",
+    "description": "A book that stars your child, not a cartoon family: their photos, their room, the new baby's real name and the jobs only a big sister or brother can do. Read it together before the baby comes."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/big-sibling.webp",
+     "alt": "The book Mia Is Going to Be a Big Sister on a nursery dresser, next to a mint baby blanket and a stuffed bunny",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      },
+      {
+       "name": "Heirloom edition"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    },
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Heirloom edition"
+      }
+     ],
+     "price": "69.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "our-pet",
+  "input": {
+   "title": "All About Our Pet",
+   "handle": "our-pet",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "parents",
+    "kids",
+    "book"
+   ],
+   "descriptionHtml": "<p>Send photos of your dog or cat and a few answers. We make a funny, true book about them: the favorite spot, the worst crime, the way they say hello. A gentle Forever edition remembers a pet you've lost.</p><p><strong>Hardcover, 8.5 × 8.5 in, 32 pages, free shipping on two books</strong></p><h3>How it works</h3><ol><li><strong>Send photos.</strong> 10 to 20 of your pet, the silly ones too.</li><li><strong>Answer a few questions.</strong> Favorite spot, worst crime, how they say hello, the nickname only your house uses.</li><li><strong>We make the book.</strong> A person on our team writes it around your answers, with crayon doodles drawn on your photos.</li><li><strong>See it first.</strong> You get every page to check and one free round of changes before we print.</li></ol><h3>Inside the book</h3><ul><li>A cover with your pet, from your photo</li><li>The day they came home</li><li>Favorite spot, favorite toy, worst crime</li><li>How they say hello</li><li>A page of the family's best photos</li><li>In the Forever edition, a gentle last page and room for everyone to write a memory</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Is the Forever edition sad?</strong><br>Mostly it's happy, because it's about their whole life. Only the last page says goodbye, gently, in your family's words.</p><p><strong>Can I send it to a friend who lost a pet?</strong><br>Yes. A few photos and the pet's name are enough. Leave the questions you can't answer blank, and we keep the book to what you know.</p><p><strong>What about other animals?</strong><br>Dogs and cats first. Tell us about your rabbit and we'll see.</p><p><strong>Do you use AI to write it?</strong><br>No. A person on our team writes it from your answers, and you check every page.</p>",
+   "seo": {
+    "title": "All About Our Pet | Hero House Books",
+    "description": "Send photos of your dog or cat and a few answers. We make a funny, true book about them: the favorite spot, the worst crime, the way they say hello. A gentle Forever edition remembers a pet you've lost."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/our-pet.webp",
+     "alt": "The book All About Biscuit on a living room rug, with a copy open to drawings of a golden puppy, next to a dog toy and leash",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      },
+      {
+       "name": "Heirloom edition"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    },
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Heirloom edition"
+      }
+     ],
+     "price": "69.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "far-youve-come",
+  "input": {
+   "title": "Look How Far You've Come",
+   "handle": "far-youve-come",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "book"
+   ],
+   "descriptionHtml": "<p>One photo from every year, from the very first to the last, with a line about who they were that year. It ends with a letter from you. For preschool, kindergarten, 8th grade and high school graduations.</p><p><strong>Hardcover, 8.5 × 8.5 in, 32 pages, free shipping on two books</strong></p><h3>How it works</h3><ol><li><strong>Send one photo a year.</strong> The first-day photo, the school picture, or any photo from that year.</li><li><strong>Add a line for each year.</strong> What they loved, what they said, who the teacher was. Skip any year you like.</li><li><strong>Write the letter.</strong> A few lines or a page. We send a few questions if you're stuck, and your answers become the letter.</li><li><strong>See it first.</strong> You get every page to check and one free round of changes before we print.</li></ol><h3>Inside the book</h3><ul><li>A cover with their photo from the first year and the last</li><li>One page for every year, with your line about it</li><li>A height chart drawn across the years</li><li>A page for friends and teachers to sign</li><li>Your letter, last</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>How many photos do I need?</strong><br>One for each year: about 5 for preschool, 6 for kindergarten, 9 for 8th grade and 13 for high school. A missing year gets a drawing instead.</p><p><strong>What if I'm not good at writing letters?</strong><br>We send a few questions, like what you hoped for on the first day and what surprised you most. Your answers become the letter, in your words.</p><p><strong>Can grandparents give it?</strong><br>Yes. Anyone with the photos can make it, and a copy for the grandparents is half off.</p>",
+   "seo": {
+    "title": "Look How Far You've Come | Hero House Books",
+    "description": "One photo from every year, from the very first to the last, with a line about who they were that year. It ends with a letter from you. For preschool, kindergarten, 8th grade and high school graduations."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/far-youve-come.webp",
+     "alt": "The book Look How Far You've Come, Nia on a desk with a graduation cap and flowers, with a copy open to watercolors of a girl walking to school",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      },
+      {
+       "name": "Heirloom edition"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    },
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Heirloom edition"
+      }
+     ],
+     "price": "69.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "in-loving-memory",
+  "input": {
+   "title": "In Loving Memory",
+   "handle": "in-loving-memory",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "grandparents",
+    "parents",
+    "book"
+   ],
+   "descriptionHtml": "<p>Family photos and the memories everyone writes in, made into one keepsake book about a grandparent or parent who has died. A copy for every brother's and sister's house.</p><p><strong>Hardcover, 8.5 × 8.5 in, 32 pages, every extra copy half off</strong></p><h3>How it works</h3><ol><li><strong>Share one link.</strong> With brothers, sisters, cousins and old friends. No sign-up for them.</li><li><strong>Everyone adds a memory.</strong> A line or a page, plus any photos they have.</li><li><strong>We make the book.</strong> A person on our team arranges every memory and photo, gently, adding nothing the family didn't say.</li><li><strong>See it first.</strong> You get every page to check and one free round of changes before we print.</li></ol><h3>Inside the book</h3><ul><li>A cover with their photo</li><li>Their life, in the family's photos</li><li>Every memory, signed</li><li>What they always used to say</li><li>A page for the grandkids who were too little to remember</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Can I order a copy for each brother and sister?</strong><br>Yes. Every extra copy is half off, and each one can ship straight to its own house with a note from you.</p><p><strong>Is it sad?</strong><br>Mostly it's warm, because it's about a whole life. It's the stories people tell at the gathering after the funeral, kept.</p><p><strong>What if some people never write anything?</strong><br>That's fine. We make the book from the memories that come in, and you choose when to close the link.</p>",
+   "seo": {
+    "title": "In Loving Memory | Hero House Books",
+    "description": "Family photos and the memories everyone writes in, made into one keepsake book about a grandparent or parent who has died. A copy for every brother's and sister's house."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/in-loving-memory.webp",
+     "alt": "Two copies of the book Remembering Grandma Rose on a side table, with reading glasses, a cup of tea and pink roses",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      },
+      {
+       "name": "Heirloom edition"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    },
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Heirloom edition"
+      }
+     ],
+     "price": "69.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "welcome-baby",
+  "input": {
+   "title": "Welcome to the World",
+   "handle": "welcome-baby",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "book"
+   ],
+   "descriptionHtml": "<p>The first ultrasound, the nursery, the first photos and a letter from Mom and Dad, made into the baby's very first book. Shower guests can each add a wish and chip in together.</p><p><strong>Hardcover, 8.5 × 8.5 in, 32 pages, free shipping on two books</strong></p><h3>How it works</h3><ol><li><strong>Send the first pictures.</strong> The ultrasound, the nursery, the bump, or the first photos if the baby is here.</li><li><strong>Write the letter.</strong> A few lines or a page. We send a few questions if you're stuck, and your answers become the letter.</li><li><strong>Guests add a wish.</strong> Share one link at the shower. Each guest writes one line and can chip in toward the book.</li><li><strong>See it first.</strong> You get every page to check and one free round of changes before we print.</li></ol><h3>Inside the book</h3><ul><li>A cover with the first picture</li><li>The ultrasound, the bump and the nursery</li><li>Who's waiting to meet them</li><li>A page of wishes from family and friends</li><li>The letter from Mom and Dad, last</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>We haven't picked a name.</strong><br>Use a nickname or just \"Baby\". You can send the real name before we print.</p><p><strong>Can shower guests give it together?</strong><br>Yes. One person starts it, shares one link, and each guest writes a wish and adds what they like toward it.</p><p><strong>The baby is already here.</strong><br>Even better. Pick Already here and we use the first photos alongside the ultrasound.</p>",
+   "seo": {
+    "title": "Welcome to the World | Hero House Books",
+    "description": "The first ultrasound, the nursery, the first photos and a letter from Mom and Dad, made into the baby's very first book. Shower guests can each add a wish and chip in together."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/welcome-baby.webp",
+     "alt": "The book Welcome to the World, Luna on a nursery armchair, with a copy open to a watercolor moon and tiny footprints, next to a knit baby hat",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      },
+      {
+       "name": "Heirloom edition"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    },
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Heirloom edition"
+      }
+     ],
+     "price": "69.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "from-all-of-us",
+  "input": {
+   "title": "From All of Us",
+   "handle": "from-all-of-us",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "coworkers",
+    "book"
+   ],
+   "descriptionHtml": "<p>Everyone adds a memory through one link. We turn the notes into a real hardcover for a retirement, a farewell, a graduation or the end of the season.</p><p><strong>Hardcover, 40 pages, about $4 each when 20 people chip in</strong></p><h3>How it works</h3><ol><li><strong>Share one link.</strong> With the team, the parents, the whole club. No sign-up for them.</li><li><strong>Everyone writes a note.</strong> A sentence or a page, plus an optional photo.</li><li><strong>We make the book.</strong> Every note goes in, signed. We add drawings and a \"what we'll miss\" page.</li><li><strong>One payment.</strong> The organizer pays once and can split it through the link.</li></ol><h3>Inside the book</h3><ul><li>Every note, signed</li><li>Photos people added</li><li>A \"what we'll miss most\" page from all the notes</li><li>Space for the last few people who were late</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>What if someone writes something awkward?</strong><br>The organizer sees every note before we print.</p><p><strong>Can it be for a teacher or a graduate?</strong><br>Yes. A class thank-you for a teacher, or family and friends writing to a graduate, both work the same way.</p>",
+   "seo": {
+    "title": "From All of Us | Hero House Books",
+    "description": "Everyone adds a memory through one link. We turn the notes into a real hardcover for a retirement, a farewell, a graduation or the end of the season."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/from-all-of-us.webp",
+     "alt": "The book Thank You, Denise on an office desk, with a copy open to a collage of handwritten notes, next to sunflowers and coffee",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Title",
+     "values": [
+      {
+       "name": "Default Title"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Title",
+       "name": "Default Title"
+      }
+     ],
+     "price": "79.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "family-epic",
+  "input": {
+   "title": "The Family Epic",
+   "handle": "family-epic",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "book"
+   ],
+   "descriptionHtml": "<p>Send photos and the story of a real family trip. We turn it into a comic book where your family are the heroes, and the dramatic parts get more dramatic.</p><p><strong>Comic book hardcover, 32 pages, free shipping on two books</strong></p><h3>How it works</h3><ol><li><strong>Tell us the trip.</strong> Where you went, who was there and the one moment everyone retells.</li><li><strong>Send photos.</strong> A few clear photos of each person and some from the trip.</li><li><strong>We draw the episode.</strong> A person on our team writes and draws it in our comic style.</li><li><strong>See it first.</strong> Every page, with one round of changes.</li></ol><h3>Inside the book</h3><ul><li>A cover where you're the heroes</li><li>The real trip, told as an adventure</li><li>Each person's character page</li><li>A \"true story, mostly\" page with your real photos</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Will the faces look like us?</strong><br>We draw each person from your photos, and you see every page before we print.</p><p><strong>Can we pick the style?</strong><br>One house comic style at first.</p>",
+   "seo": {
+    "title": "The Family Epic | Hero House Books",
+    "description": "Send photos and the story of a real family trip. We turn it into a comic book where your family are the heroes, and the dramatic parts get more dramatic."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/family-epic.webp",
+     "alt": "The comic book The Parkers and the Gator of Caddo Lake on a lake dock, with a copy open to comic panels of a family canoe trip",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      },
+      {
+       "name": "Heirloom edition"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    },
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Heirloom edition"
+      }
+     ],
+     "price": "69.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "art-calendar",
+  "input": {
+   "title": "Art Calendar",
+   "handle": "art-calendar",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Calendar",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "calendar"
+   ],
+   "descriptionHtml": "<p>Twelve of their drawings, one for each month, with their name on the cover.</p><p><strong>11 × 8.5 in, wire-bound to hang, printed in the USA.</strong> It ships in its own box.</p><h3>How it works</h3><ol><li><strong>Type their name</strong> and tap the month it starts.</li><li><strong>Pick 12 photos</strong> of their art. We color-correct each one so the paper looks white.</li><li><strong>See every month</strong> before we print.</li></ol><p>$39 on its own, or $29 added to My First Art Book, and that order ships free.</p>",
+   "seo": {
+    "title": "Art Calendar | Hero House Books",
+    "description": "Twelve of their drawings, one for each month, with their name on the cover."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/calendar.webp",
+     "alt": "A wall calendar of a child’s art hanging in a kitchen, open to a crayon sun wearing sunglasses, above the matching My First Art Book",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Title",
+     "values": [
+      {
+       "name": "Default Title"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Title",
+       "name": "Default Title"
+      }
+     ],
+     "price": "39.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ }
+]

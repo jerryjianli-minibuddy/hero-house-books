@@ -923,3 +923,10 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 @media (min-width:561px){.spread{grid-template-rows:minmax(0,1fr)}}
 .page{min-height:0}
 .page:has(.art-fig){overflow:hidden}
+/* Goodnight, Little Hero: watercolor night art, calm type */
+.page.img-page img{width:100%;height:100%;object-fit:cover;display:block}
+.bedtime .page.img-page::after{display:none}
+.night-book .page p{font-size:1.02em;line-height:1.6}
+.page .toc{margin:.4em 0 0;padding-left:1.3em;font-size:.95em;line-height:1.7}
+.bedtime .page .toc{color:#e9e3f7}
+.page .end{font-family:var(--hand);font-size:1.4em;color:#f6d77a;margin-top:.4em}

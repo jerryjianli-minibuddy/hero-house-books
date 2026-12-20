@@ -213,6 +213,30 @@ window.HHGifts=[
  ]}
 },
 {
+ id:"goodnight", gcopy:true, sibIdx:1, sib:["Goodnight stories for {Kid}\u2019s brother, sister or cousin","Same five stories, their name, their buddy."], photo:"The book Goodnight, Nora on a nightstand beside a warm lamp and a plush bunny, with a copy open to a watercolor moon over a sleeping town", name:"Goodnight, Little Hero", short:"Goodnight, Nora",
+ tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 2 to 8", card:"kidSun",
+ tagline:"Five short, calming bedtime stories, and your child is the hero of every one. A few taps for their name, their buddy and what they love, then see the whole book free.",
+ price:59, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, five stories, free shipping at $69",
+ pair:[["A copy for {Copy}","The same stories, so bedtime at the grandparents' sounds like home."],["A book for a brother or sister","Same five stories, with their name and their own buddy."]],
+ facts:[["Who buys it","Parents and grandparents"],["The moment","Birthdays, the holidays, a new big-kid bed"],["Best for kids aged","2 to 8"],["You see it first","Every page, with one free round of changes"]],
+ fit:{occ:["birthday","holidays","just","grandparent"],to:["child"],from:["me","family","mekids"],ages:[2,8]},
+ time:{collect:0,make:3,needs:"their name, age and a few taps; a photo for the last page if you like"},
+ fields:[{k:"Kid",label:"Child's name",def:"Nora"},{k:"Age",label:"Age",type:"number",min:2,max:8,def:4},{k:"Buddy",label:"Bedtime buddy",type:"select",opts:["Bunny","Teddy","Puppy","Dragon"],def:"Bunny"},{k:"Loves",label:"Loves",type:"select",opts:["Space","The ocean","Dinosaurs"],def:"Space"},{k:"Tuck",label:"Who tucks them in",type:"select",opts:["Mom and Dad","Mom","Dad","Grandma"],def:"Mom and Dad"}],
+ why:"Bedtime is the one part of the day you read the same book forty times. This one has their name in every story, the buddy they actually sleep with, and the people who actually tuck them in. Each story takes about three minutes and gets quieter as it goes.",
+ how:[["Tap a few things","Their name, age, bedtime buddy, what they love and who tucks them in. That's all."],["See the whole book","Every page, free, right away. Change anything once for free."],["Add a photo if you like","The last page puts your photo of them beside the hero in the book."],["We print it","A hardcover, made in the USA."]],
+ inside:["Five stories, about three minutes each","A first story about what they love: space, the ocean or dinosaurs","Their bedtime buddy in its own story","Goodnight to the people who tuck them in, by name","Your photo on the last page, the real hero"],
+ faq:[["Does the hero look like my child?","The hero is drawn small, in hooded star pajamas, so every child can see themselves in it. Your photo goes on the last page."],["How long is each story?","About three minutes read aloud. Each one gets slower and quieter toward the end."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
+ sample:{title:"Goodnight, {Kid}", caption:"Sample book. {Kid} and the family are made up. Tap a buddy or a favorite above and the stories change.", night:true, spreads:[
+  [{img:"cover"},{html:`<h4>Goodnight, {Kid}</h4><p class="small">Five bedtime stories starring {Kid}</p><ol class="toc"><li>{S1T}</li><li>{Buddy} Can't Sleep</li><li>The Last Train to Sleepytown</li><li>The Garden That Closes Its Eyes</li><li>Goodnight, House</li></ol>`}],
+  [{img:"{S1img}"},{html:`<p class="who">1. {S1T}</p><p>{S1a}</p>`}],
+  [{html:`<p>{S1b}</p>`},{html:`<p>{S1c}</p><p class="end">The end</p>`}],
+  [{img:"buddy"},{html:`<p class="who">2. {Buddy} Can't Sleep</p><p>{Buddy} was wide awake. "Let's count something slow," said {Kid}. "Not jumping sheep. Something slower." So they looked out the window and counted clouds. One, drifting. Two, drifting. Three, not moving at all.</p>`}],
+  [{html:`<p class="who">3. The Last Train to Sleepytown</p><p>The last train of the night has one passenger, and it's {Kid}. At every stop it gets a little quieter. Yawning Junction. Pillow Hill. The station where the lights are always low. Next stop, Sleepytown. All aboard.</p>`},{img:"train"}],
+  [{img:"garden"},{html:`<p class="who">4. The Garden That Closes Its Eyes</p><p>When the sun goes down, the garden gets ready for bed. The daisies fold their petals. The snail pulls in its horns. The owl says one soft who, and the fireflies switch on their tiny lights so {Kid} can find the way home.</p>`}],
+  [{html:`<p class="who">5. Goodnight, House</p><p class="gn">Goodnight, front door.<br>Goodnight, stairs.<br>Goodnight, kitchen, and the very last cookie.<br>Goodnight, {Buddy}.<br>Goodnight, {Tuck}.</p><p class="gn-last">And goodnight, {Kid}.</p><p class="small">Sleep tight. We'll read it again tomorrow.</p>`},{img:"house"}]
+ ]}
+},
+{
  id:"from-all-of-us", look:3, photo:"The book Thank You, Denise on an office desk, with a copy open to a collage of handwritten notes, next to sunflowers and coffee", name:"From All of Us", short:"Thank You, Denise",
  tags:["coworkers"], forLine:"For a coworker, coach, teacher or graduate, from the whole group", card:"office",
  tagline:"Everyone adds a memory through one link. We turn the notes into a real hardcover for a retirement, a farewell, a graduation or the end of the season.",

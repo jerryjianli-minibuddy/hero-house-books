@@ -1,0 +1,69 @@
+/* Hero House Books brand layer on top of Dawn */
+:root {
+  --hh-ink: #1c2340; --hh-muted: #5d6482; --hh-line: #dfe2ee; --hh-accent: #0f7c86;
+  --hh-sun: #f2a900; --hh-sun-soft: #fff3cf; --hh-teal-soft: #dff2f3; --hh-paper: #fffdf7;
+  --font-heading-family: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-heading-weight: 700;
+}
+h1, h2, h3, .h0, .h1, .h2, .h3 { letter-spacing: -0.015em; }
+.hh-hand { font-family: "Caveat", "Bradley Hand", cursive; font-size: 1.35em; line-height: 1.1; color: var(--hh-accent); }
+.hh-wrap { max-width: var(--page-width); margin: 0 auto; padding: 0 1.5rem; }
+@media (min-width: 750px) { .hh-wrap { padding: 0 5rem; } }
+
+/* Hero */
+.hh-hero { padding: 4rem 0 5rem; }
+.hh-hero__grid { display: grid; gap: 3rem; align-items: center; }
+@media (min-width: 990px) { .hh-hero__grid { grid-template-columns: 1fr 1.1fr; gap: 5rem; } }
+.hh-hero__kicker { font-size: 1.4rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--hh-accent); margin: 0 0 1.2rem; }
+.hh-hero h1 { font-size: clamp(3.6rem, 6vw, 5.8rem); line-height: 1.04; margin: 0 0 1.6rem; }
+.hh-hero__text { font-size: 1.8rem; line-height: 1.55; color: var(--hh-muted); margin: 0 0 2.4rem; max-width: 46rem; }
+.hh-hero__price { font-size: 1.6rem; margin: 0 0 2.4rem; color: var(--hh-ink); }
+.hh-hero__price b { font-family: var(--font-heading-family); font-size: 2.6rem; margin-right: .6rem; }
+.hh-hero__btns { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+.hh-hero__img { border-radius: 2rem; overflow: hidden; box-shadow: 0 2rem 5rem rgba(28,35,64,.16); }
+.hh-hero__img img { display: block; width: 100%; height: auto; }
+
+/* Product cards */
+.hh-grid { padding: 4rem 0; }
+.hh-grid h2 { margin: 0 0 .8rem; }
+.hh-grid__sub { color: var(--hh-muted); margin: 0 0 3rem; font-size: 1.7rem; }
+.hh-grid__list { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr)); list-style: none; margin: 0; padding: 0; }
+.hh-card { background: #fff; border: 1px solid var(--hh-line); border-radius: 1.8rem; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.hh-card a { color: inherit; text-decoration: none; display: flex; flex-direction: column; height: 100%; }
+.hh-card img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.hh-card__body { padding: 1.6rem 1.8rem 2rem; display: flex; flex-direction: column; gap: .6rem; flex: 1; }
+.hh-card__title { font-family: var(--font-heading-family); font-weight: 700; font-size: 2rem; line-height: 1.2; }
+.hh-card__line { color: var(--hh-muted); font-size: 1.5rem; line-height: 1.45; flex: 1; }
+.hh-card__price { font-weight: 600; font-size: 1.6rem; }
+.hh-card--lead { border: 2px solid var(--hh-accent); }
+.hh-card__badge { display: inline-block; align-self: flex-start; background: var(--hh-sun-soft); color: #7a5600; font-weight: 600; font-size: 1.3rem; padding: .3rem 1rem; border-radius: 99px; }
+.hh-card a:hover .hh-card__title { color: var(--hh-accent); }
+
+/* How it works */
+.hh-how { padding: 5rem 0; background: var(--hh-teal-soft); }
+.hh-how h2 { margin: 0 0 3rem; }
+.hh-how ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); counter-reset: s; }
+.hh-how li { counter-increment: s; background: #fff; border-radius: 1.6rem; padding: 2rem; }
+.hh-how li::before { content: counter(s); display: block; font-family: var(--font-heading-family); font-weight: 700; font-size: 2.6rem; color: var(--hh-accent); margin-bottom: .6rem; }
+.hh-how b { display: block; font-size: 1.8rem; margin-bottom: .4rem; }
+.hh-how p { margin: 0; color: var(--hh-muted); font-size: 1.5rem; line-height: 1.5; }
+
+/* Promise band */
+.hh-promise { padding: 3rem 0; }
+.hh-promise ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); }
+.hh-promise li { border: 1px solid var(--hh-line); border-radius: 1.6rem; padding: 1.8rem 2rem; background: var(--hh-paper); }
+.hh-promise b { display: block; font-family: var(--font-heading-family); font-size: 1.9rem; margin-bottom: .3rem; }
+.hh-promise span { color: var(--hh-muted); font-size: 1.5rem; }
+
+/* Tap personalization on product pages */
+.hh-pz { margin: 1.6rem 0 2rem; display: grid; gap: 1.6rem; }
+.hh-pz__fields { display: grid; gap: 1.6rem; }
+.hh-pz__label { margin: 0 0 .6rem; font-weight: 600; font-size: 1.5rem; }
+.hh-pz__taps { display: flex; flex-wrap: wrap; gap: .8rem; }
+.hh-pz__tap { font: inherit; font-size: 1.5rem; min-height: 4.4rem; min-width: 4.4rem; padding: .8rem 1.6rem; border-radius: 99px; border: 1px solid rgba(28,35,64,.35); background: #fff; color: var(--hh-ink); cursor: pointer; }
+.hh-pz__taps--small .hh-pz__tap { padding: .8rem 1rem; }
+.hh-pz__tap[aria-pressed="true"] { background: var(--hh-accent); border-color: var(--hh-accent); color: #fff; }
+.hh-pz__tap:focus-visible { outline: 2px solid var(--hh-accent); outline-offset: 2px; }
+.hh-pz__hidden { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.hh-pz__input { width: 100%; max-width: 32rem; font: inherit; font-size: 1.6rem; padding: 1rem 1.4rem; border: 1px solid rgba(28,35,64,.35); border-radius: 1.2rem; background: #fff; }
+.hh-pz__note { margin: 0; font-size: 1.4rem; color: var(--hh-muted); background: var(--hh-sun-soft); border-radius: 1.2rem; padding: 1.2rem 1.4rem; }

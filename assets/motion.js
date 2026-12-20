@@ -75,8 +75,9 @@ ready(()=>{
     /* best sellers first so they sit in the middle row */
     const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     const place=()=>{
-      const n=items.length,wide=stage.clientWidth>700,cols=wide?5:3,rows=Math.ceil(n/cols);
-      stage.style.setProperty("--rows",rows);
+      const n=items.length,W=stage.clientWidth,cols=W>=740?5:W>=560?4:3,rows=Math.ceil(n/cols);
+      const u=Math.round(Math.min(W/cols*.86,190));
+      stage.style.setProperty("--rows",rows);stage.style.setProperty("--u",u+"px");
       stage.querySelectorAll(".fb").forEach((fb,i)=>{const r=Math.floor(i/cols),c=i%cols,inRow=Math.min(cols,n-r*cols),off=(cols-inRow)/2;
         const j1=((i*37)%11-5)/100,j2=((i*53)%9-4)/100;
         fb.style.setProperty("--fx",(((c+off+.5)/cols+j1*.6)*100).toFixed(1)+"%");

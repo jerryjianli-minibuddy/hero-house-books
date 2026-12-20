@@ -1306,3 +1306,11 @@ html.motion-reduce .fb-bob,html.motion-reduce .fb::after{animation:none}
  .fb .b3 .front b{font-size:calc(var(--u)*var(--fs)*.1)}.fb .b3 .front b.ink{font-size:calc(var(--u)*var(--fs)*.09)}}
 /* on touch screens a sideways swipe spins a book and an up-down swipe still scrolls the page */
 .fb{touch-action:pan-y}
+
+/* Floating books as the home hero (Dec 20) */
+.h-hero{background:radial-gradient(ellipse at 72% 45%,#26665f 0,var(--brand) 48%,var(--brand-deep) 100%);grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:center}
+.h-hero .h-float-stage{position:relative;height:calc(var(--rows,3)*var(--u,160px)*1.12 + 40px);margin:24px clamp(12px,3vw,40px) 24px 0;perspective:1600px;touch-action:pan-y}
+.h-hero .h-float-hint{right:2%;bottom:0}
+.h-hero .h-hero-copy::after{display:none}
+.h-hero .h-float-stage{margin:48px clamp(12px,3vw,40px) 40px 0}
+@media (max-width:860px){.h-hero{grid-template-columns:1fr}.h-hero .h-float-stage{order:-1;margin:36px 12px 0;height:calc(var(--rows,5)*var(--u,104px)*1.22 + 20px)}.h-hero .h-float-hint{bottom:-6px}}

@@ -1,0 +1,261 @@
+{
+  "_note": "Post ideas waiting to be used. plan.mjs picks from here each week; the weekly run adds new ideas at the bottom. pillar: show | feel | help | moment | craft. hook: the opening style being tested. Dates are when a post may run (from, until). Every person and drawing in the samples is made up; captions must never present them as customers.",
+  "posts": [
+    {
+      "id": "hello-hero-house", "pillar": "craft", "hook": "intro", "format": "carousel", "gift": "", "from": "2027-01-01", "until": "2027-01-10", "priority": 3,
+      "caption": "Hero House Books is open.\n\nWe make hardcover books where your kid is the hero: their art, their words, their bedtime. You see every page before we print, and you get one round of changes free.\n\nStart with a few taps. Personalize yours: {link}",
+      "hashtags": ["personalizedbooks", "keepsakebook", "kidsart", "giftsforkids", "momlife"],
+      "pinTitle": "Personalized hardcover books starring your child",
+      "pinDesc": "Keepsake books made from your kid's art, words and photos. See every page free before it prints. Art books, bedtime stories, big sister books and more.",
+      "slides": [
+        { "kind": "hero", "img": "img:assets/img/home-hero.webp", "pos": "50% 40%", "eyebrow": "Now open", "head": "Books where your kid is the hero", "sub": "Made from their art, their words and your photos." },
+        { "kind": "hero", "img": "img:assets/img/fridge-gallery.webp", "eyebrow": "My First Art Book · $69", "head": "The art pile, made into a hardcover", "sub": "Phone photos are enough. The originals stay home." },
+        { "kind": "hero", "img": "img:assets/img/goodnight.webp", "eyebrow": "Goodnight, Little Hero · $59", "head": "Five bedtime stories starring them", "sub": "Their name, their buddy, the things they love." },
+        { "kind": "hero", "img": "img:assets/img/in-my-words.webp", "eyebrow": "In My Words · $49", "head": "Dad, described by a six-year-old", "sub": "Every answer printed exactly as they said it." },
+        { "kind": "quote", "bg": "green", "eyebrow": "How it works", "head": "Tap a few choices. See every page free. Then we print.", "sub": "One round of changes is on us.", "cta": "{linkText}" }
+      ]
+    },
+    {
+      "id": "the-art-pile", "pillar": "feel", "hook": "relatable", "format": "carousel", "gift": "fridge-gallery", "from": "2027-01-01", "until": "", "priority": 3,
+      "caption": "Every house has the pile. The counter, the fridge, the bin you feel a little guilty about.\n\nMy First Art Book keeps the piece without keeping the paper. Snap each drawing with your phone as it comes home. We straighten it, crop out the table and your thumb, and give each one a little museum placard with what your kid said about it.\n\n40-page hardcover, up to 60 pieces, private online gallery for the grandparents. $69.\n\nSave this for the next time the fridge door won't close. {link}",
+      "hashtags": ["kidsart", "kidsartwork", "toddlerart", "preschoolart", "keepsake"],
+      "pinTitle": "What to do with all your kids' artwork",
+      "pinDesc": "Turn the pile of kids' drawings into a hardcover art book. Snap phone photos, we clean them up and add a museum placard to each piece. Up to 60 pieces, $69.",
+      "slides": [
+        { "kind": "quote", "bg": "cream", "eyebrow": "Every parent knows", "head": "The fridge is full. The counter is full. The bin is judging you.", "hand": "There's a better place for it." },
+        { "kind": "image", "img": "spread:fridge-gallery:1", "eyebrow": "My First Art Book", "head": "Every piece gets its own page and placard", "note": "Sample book. Maya and her art are made up." },
+        { "kind": "ba", "src": "img:tools/artfix/samples/messy-02.jpg", "eyebrow": "No scanner needed", "head": "A quick phone photo is enough", "sub": "We find the paper, straighten it and even out the shadows.", "beforeLabel": "Phone photo", "afterLabel": "In the book" },
+        { "kind": "quote", "bg": "green", "eyebrow": "My First Art Book · $69", "head": "Keep the piece, not the paper.", "sub": "Up to 60 pieces, a private online gallery, and a hardcover of the year.", "cta": "{linkText}" }
+      ]
+    },
+    {
+      "id": "goodnight-starring", "pillar": "show", "hook": "show-inside", "format": "carousel", "gift": "goodnight", "from": "2027-01-01", "until": "", "priority": 3,
+      "caption": "Bedtime, starring them.\n\nGoodnight, Little Hero is five short, calming stories, and your child is the hero of every one. Pick their buddy (bunny, teddy, puppy or dragon), what they love (space, the ocean or dinosaurs) and who tucks them in.\n\nThe stories get quieter as the book goes, so the last page lands right at lights out. You read the whole thing free before you buy. $59.\n\nSwipe for a look inside. {link}",
+      "hashtags": ["bedtimestories", "bedtimeroutine", "personalizedbook", "toddlerbooks", "kidsbooks"],
+      "pinTitle": "Personalized bedtime story book starring your child",
+      "pinDesc": "Five calming bedtime stories with your child as the hero. Choose their buddy, favorite things and who tucks them in. Watercolor pictures, full free preview, $59.",
+      "slides": [
+        { "kind": "image", "bg": "night", "img": "spread:goodnight:0", "eyebrow": "Goodnight, Little Hero", "head": "Five bedtime stories, and they're the hero of every one", "note": "Sample book. Nora is made up." },
+        { "kind": "image", "bg": "night", "img": "spread:goodnight:1", "eyebrow": "Story 1", "head": "The moon who couldn't sleep" },
+        { "kind": "image", "bg": "night", "img": "spread:goodnight:3", "eyebrow": "Story 2", "head": "Their buddy comes along" },
+        { "kind": "image", "bg": "night", "img": "spread:goodnight:6", "eyebrow": "The last page", "head": "Goodnight, house. Goodnight, them." },
+        { "kind": "quote", "bg": "night", "eyebrow": "Goodnight, Little Hero · $59", "head": "Read the whole book free before you buy.", "sub": "Name, buddy, favorite things, who tucks them in. A few taps.", "cta": "{linkText}" }
+      ]
+    },
+    {
+      "id": "photograph-kids-art", "pillar": "help", "hook": "how-to", "format": "carousel", "gift": "fridge-gallery", "from": "2027-01-01", "until": "", "priority": 2,
+      "caption": "How to photograph your kid's art so it looks like a print, in about ten seconds a piece.\n\n1. Daylight near a window, flash off.\n2. Phone flat above the paper, not at an angle.\n3. All four corners in the frame.\n4. A darker table under white paper.\n5. Ask them what it is, and write down the answer word for word. That's the part you'll treasure.\n\nSave this for the next school pickup. And if your photos come out crooked anyway, My First Art Book straightens them for you. {link}",
+      "hashtags": ["kidsart", "parentinghacks", "kidsartwork", "momhacks", "preschoolart"],
+      "pinTitle": "How to photograph kids' artwork with your phone",
+      "pinDesc": "Five quick tips for photographing children's drawings with a phone so they look like prints: daylight, shoot straight down, show the corners, darker background, write down what they said.",
+      "slides": [
+        { "kind": "quote", "bg": "cream", "eyebrow": "Save this", "head": "Photograph their art so it looks like a print", "hand": "10 seconds a piece" },
+        { "kind": "tips", "eyebrow": "5 small things", "head": "Phone-photo tips for kids' art", "items": ["Daylight near a window. Flash off.", "Phone flat above the paper, not at an angle.", "All four corners in the frame.", "A darker table under white paper.", "Ask what it is. Write the answer down word for word."] },
+        { "kind": "ba", "src": "img:tools/artfix/samples/messy-04.jpg", "eyebrow": "Crooked anyway?", "head": "We fix that part for you", "beforeLabel": "Phone photo", "afterLabel": "In the book" },
+        { "kind": "quote", "bg": "green", "eyebrow": "My First Art Book · $69", "head": "Snap it as it comes home. We make the book.", "cta": "{linkText}" }
+      ]
+    },
+    {
+      "id": "book-one-of-eighteen", "pillar": "moment", "hook": "show-inside", "format": "carousel", "gift": "the-year-you-were", "from": "2027-01-01", "until": "", "priority": 2,
+      "caption": "Book one of eighteen.\n\nThe Year You Were Five is a small book you make on each birthday: what they said, loved and feared that year, and a letter from you. By eighteen there's a whole shelf of who they were.\n\nThe answers in the sample are made up. Yours will be better, because they'll be real. $49. {link}",
+      "hashtags": ["birthdaytradition", "keepsake", "milestones", "momlife", "giftsforkids"],
+      "pinTitle": "A birthday book tradition: one book every year until 18",
+      "pinDesc": "A small keepsake book each birthday with your child's favorite things, funny quotes, fears and a letter from you. Builds into a shelf of 18 books.",
+      "slides": [
+        { "kind": "hero", "img": "img:assets/img/the-year-you-were.webp", "eyebrow": "The Year You Were Five", "head": "Book one of eighteen", "sub": "One small book every birthday, until they're grown." },
+        { "kind": "image", "img": "spread:the-year-you-were:1", "eyebrow": "Inside", "head": "What they said, word for word", "note": "Sample book. Ava is made up." },
+        { "kind": "image", "img": "spread:the-year-you-were:3", "eyebrow": "The last page", "head": "And a letter from you" },
+        { "kind": "quote", "bg": "green", "eyebrow": "The Year You Were · $49", "head": "By eighteen, a shelf of who they were.", "cta": "{linkText}" }
+      ]
+    },
+    {
+      "id": "forget-by-friday", "pillar": "feel", "hook": "relatable", "format": "single", "gift": "in-my-words", "from": "2027-01-01", "until": "", "priority": 2,
+      "caption": "The funniest thing your kid said this week? You'll have forgotten it by Friday.\n\nIn My Words is a book where your child describes Mom, Dad or a grandparent, and every answer goes in exactly as they said it. Spelling, logic and all. $49.\n\nTell us the best one you remember in the comments. {link}",
+      "hashtags": ["kidssaythedarndest", "kidquotes", "momlife", "dadlife", "giftfordad"],
+      "pinTitle": "Write down the funny things your kids say",
+      "pinDesc": "Keep your child's funny quotes forever. In My Words is a hardcover where your kid describes Mom, Dad or a grandparent in their own words.",
+      "slides": [
+        { "kind": "quote", "bg": "cream", "eyebrow": "A small warning", "head": "The funniest thing they said this week? Gone by Friday.", "hand": "Unless you write it down.", "cta": "{linkText}" }
+      ],
+      "pin": { "kind": "hero", "img": "img:assets/img/in-my-words.webp", "eyebrow": "In My Words", "head": "Write down what they say before you forget it", "sub": "A hardcover where your kid describes Mom, Dad or a grandparent." }
+    },
+    {
+      "id": "biscuit-worst-crime", "pillar": "show", "hook": "funny", "format": "carousel", "gift": "our-pet", "from": "2027-01-01", "until": "", "priority": 2,
+      "caption": "Every dog has a worst crime. Every cat has three.\n\nAll About Our Pet is a funny, true book about them: the favorite spot, the worst crime, how they say hello. Send photos and a few answers, and the whole family can add a line. $49.\n\nWhat's your pet's worst crime? {link}",
+      "hashtags": ["doglife", "catsofinstagram", "petlovers", "dogmom", "petgifts"],
+      "pinTitle": "A personalized book about your dog or cat",
+      "pinDesc": "A funny keepsake book about your pet: favorite spot, worst crime, how they say hello. Made from your photos and the family's answers. Great gift for pet lovers.",
+      "slides": [
+        { "kind": "hero", "img": "img:assets/img/our-pet.webp", "eyebrow": "All About Our Pet", "head": "A true book about the family's most famous member" },
+        { "kind": "image", "img": "spread:our-pet:2", "eyebrow": "Page 6", "head": "Worst crime", "note": "Sample book. Biscuit is made up. Probably innocent." },
+        { "kind": "image", "img": "spread:our-pet:3", "eyebrow": "Page 8", "head": "How he says hello" },
+        { "kind": "quote", "bg": "green", "eyebrow": "All About Our Pet · $49", "head": "Written by the family. Checked by the dog.", "cta": "{linkText}" }
+      ]
+    },
+    {
+      "id": "originals-stay-home", "pillar": "craft", "hook": "before-after", "format": "carousel", "gift": "fridge-gallery", "from": "2027-01-01", "until": "", "priority": 2,
+      "caption": "Most art-book companies want you to mail the originals in a box. We don't.\n\nA phone photo is enough. We find the paper, undo the tilt, take your hand back out of the shot, and even out the shadows, so it prints like a scan. The originals stay on your fridge.\n\nMy First Art Book, $69. {link}",
+      "hashtags": ["kidsart", "kidsartwork", "beforeandafter", "keepsake", "artbook"],
+      "pinTitle": "Make a book of your kids' art from phone photos",
+      "pinDesc": "No scanning, no mailing originals. Phone photos of kids' drawings are cleaned up to look like scans and printed in a hardcover art book.",
+      "slides": [
+        { "kind": "quote", "bg": "cream", "eyebrow": "No box. No shipping the originals.", "head": "A phone photo is enough.", "hand": "Swipe for before and after" },
+        { "kind": "ba", "src": "img:tools/artfix/samples/messy-10.jpg", "eyebrow": "Before and after", "head": "Crooked, shadowy, thumb in the shot", "beforeLabel": "Phone photo", "afterLabel": "In the book" },
+        { "kind": "ba", "src": "img:tools/artfix/samples/messy-00.jpg", "eyebrow": "Before and after", "head": "Taken on the kitchen table", "beforeLabel": "Phone photo", "afterLabel": "In the book" },
+        { "kind": "quote", "bg": "green", "eyebrow": "My First Art Book · $69", "head": "The originals stay on your fridge.", "cta": "{linkText}" }
+      ]
+    },
+    {
+      "id": "bedtime-wind-down", "pillar": "help", "hook": "how-to", "format": "carousel", "gift": "goodnight", "from": "2027-01-01", "until": "", "priority": 2,
+      "caption": "Five small things that make bedtime wind down instead of wind up.\n\n1. Same order every night: bath, teeth, book, light.\n2. Dim the lights before the book, not after.\n3. Let them pick the book, you pick how many.\n4. Read slower than feels natural.\n5. End on the same goodnight line every time.\n\nWe built Goodnight, Little Hero around the last one: every story gets quieter, and the final page says goodnight to their whole house. {link}",
+      "hashtags": ["bedtimeroutine", "toddlersleep", "sleeptips", "momlife", "bedtimestories"],
+      "pinTitle": "5 bedtime routine tips for toddlers and preschoolers",
+      "pinDesc": "Simple ways to make bedtime calmer: same order every night, dim lights early, read slowly, end on the same goodnight line. Plus a bedtime book starring your child.",
+      "slides": [
+        { "kind": "quote", "bg": "night", "eyebrow": "Save this", "head": "Bedtime that winds down, not up", "hand": "5 small things" },
+        { "kind": "tips", "bg": "cream", "eyebrow": "Tonight", "head": "A calmer bedtime", "items": ["Same order every night: bath, teeth, book, light.", "Dim the lights before the book, not after.", "They pick the book. You pick how many.", "Read slower than feels natural.", "End on the same goodnight line every time."] },
+        { "kind": "image", "bg": "night", "img": "spread:goodnight:6", "eyebrow": "Goodnight, Little Hero · $59", "head": "Every story gets quieter. The last one says goodnight to the whole house.", "hs": 5.4, "cta": "{linkText}" }
+      ]
+    },
+    {
+      "id": "big-sister-prep", "pillar": "show", "hook": "show-inside", "format": "carousel", "gift": "big-sibling", "from": "2027-01-01", "until": "", "priority": 2,
+      "caption": "Getting a toddler ready for a new baby is mostly about one message: you're still you, and you're still loved.\n\nBig Sister, Big Brother stars your child, not a cartoon family: their photos, their room, the baby's real name, and the jobs only a big sister can do. $49.\n\nKnow someone expecting their second? Send this to them. {link}",
+      "hashtags": ["bigsister", "bigbrother", "secondbaby", "siblingprep", "pregnancyannouncement"],
+      "pinTitle": "Big sister book to prepare a toddler for a new baby",
+      "pinDesc": "A personalized big sister or big brother book with your child's photos and the new baby's name. Helps toddlers get ready for a new sibling.",
+      "slides": [
+        { "kind": "hero", "img": "img:assets/img/big-sibling.webp", "eyebrow": "Big Sister, Big Brother", "head": "A new-baby book that stars the big kid" },
+        { "kind": "image", "img": "spread:big-sibling:3", "eyebrow": "Inside", "head": "Jobs only a big sister can do", "note": "Sample book. Mia and Theo are made up." },
+        { "kind": "image", "img": "spread:big-sibling:4", "eyebrow": "The last page", "head": "Hearts don't split. They get bigger." },
+        { "kind": "quote", "bg": "green", "eyebrow": "Big Sister, Big Brother · $49", "head": "Their photos, their room, the baby's real name.", "cta": "{linkText}" }
+      ]
+    },
+    {
+      "id": "summer-of-1974", "pillar": "feel", "hook": "story", "format": "carousel", "gift": "grandpas-stories", "from": "2027-01-01", "until": "", "priority": 2,
+      "caption": "Ask Grandpa about the summer of 1974. Then write it down before it's gone.\n\nTell Me When You Were Little: a grandparent tells us six stories by phone, one a week. We turn them into an illustrated hardcover, with a code to hear their voice tell it. $89.\n\nTag the person whose stories you'd want in a book. {link}",
+      "hashtags": ["grandparents", "familystories", "familyhistory", "giftforgrandpa", "legacy"],
+      "pinTitle": "Turn grandpa's stories into a book",
+      "pinDesc": "A grandparent tells six stories by phone, one a week. We turn them into an illustrated keepsake hardcover with their recorded voice. A meaningful gift for grandparents.",
+      "slides": [
+        { "kind": "hero", "img": "img:assets/img/grandpas-stories.webp", "eyebrow": "Tell Me When You Were Little", "head": "Six Sundays, six phone calls, one book" },
+        { "kind": "image", "img": "spread:grandpas-stories:1", "eyebrow": "Chapter 2", "head": "The summer of 1974", "note": "Sample book. Grandpa Walt is made up." },
+        { "kind": "image", "img": "spread:grandpas-stories:2", "eyebrow": "Chapter 5", "head": "What I'd tell you at sixteen" },
+        { "kind": "quote", "bg": "green", "eyebrow": "Tell Me When You Were Little · $89", "head": "Their stories, in their words, with their voice.", "cta": "{linkText}" }
+      ]
+    },
+    {
+      "id": "museum-placard", "pillar": "craft", "hook": "funny", "format": "single", "gift": "fridge-gallery", "from": "2027-01-01", "until": "", "priority": 2,
+      "caption": "Every piece in My First Art Book gets a museum placard: a title, the medium, and what the artist said about it.\n\nPick the style for the whole book with one tap (Funny, Sweet, Museum or none), then change any single piece. The humor is always about the art, never about the kid.\n\nWhat would the placard on your fridge say? {link}",
+      "hashtags": ["kidsart", "kidsartwork", "artmuseum", "funnykids", "preschoolart"],
+      "pinTitle": "Kids' art book with museum placards",
+      "pinDesc": "A hardcover art book where every child's drawing gets a museum-style placard with a title, medium and the artist's own words.",
+      "slides": [
+        { "kind": "quote", "bg": "paper", "eyebrow": "Gallery 1 · Kitchen wing", "head": "\u201cRainbow Cat\u201d", "hand": "\u201cShe is rainbow because she ate a rainbow.\u201d", "sub": "Maya, age 5 · Crayon on paper. On loan from the fridge.", "cta": "{linkText}" }
+      ],
+      "pin": { "kind": "image", "img": "spread:fridge-gallery:1", "eyebrow": "My First Art Book", "head": "Every piece gets a museum placard", "note": "Sample book. Maya is made up." }
+    },
+    {
+      "id": "two-sides-wallet", "pillar": "moment", "hook": "story", "format": "carousel", "gift": "two-sides", "from": "2027-01-11", "until": "2027-02-14", "priority": 3,
+      "caption": "You both answer the same questions, separately. Neither of you sees the other's answers until the book opens.\n\nTwo Sides of Us puts them side by side: the first date, the fight about the thermostat, the thing you've never said out loud. $49.\n\nFor Valentine's, give the reveal card on the day, and the book follows. {link}",
+      "hashtags": ["valentinesgift", "anniversarygift", "couplegoals", "giftforhim", "giftforher"],
+      "pinTitle": "Valentine's gift: a book of your love story, both sides",
+      "pinDesc": "Both partners answer the same questions separately; the book shows the answers side by side. A personal anniversary or Valentine's gift. Includes a printable reveal card.",
+      "slides": [
+        { "kind": "hero", "img": "img:assets/img/two-sides.webp", "eyebrow": "Two Sides of Us", "head": "Same questions. Two answers. One book." },
+        { "kind": "quote", "bg": "cream", "eyebrow": "His side", "head": "\u201cI still keep the parking ticket in my wallet.\u201d", "sub": "Sample answer. Marcus and Dana are made up." },
+        { "kind": "quote", "bg": "cream", "eyebrow": "Her side", "head": "\u201cHe thinks I don't remember. I remember the row number.\u201d", "sub": "Sample answer." },
+        { "kind": "quote", "bg": "green", "eyebrow": "Two Sides of Us · $49", "head": "Give the reveal card on the day. The book follows.", "cta": "{linkText}" }
+      ]
+    },
+    {
+      "id": "questions-about-dad", "pillar": "help", "hook": "how-to", "format": "carousel", "gift": "in-my-words", "from": "2027-01-01", "until": "", "priority": 2,
+      "caption": "Ask your kid these about Dad (or Mom, or Grandma) and write the answers down word for word. Don't correct anything.\n\nHow old is Dad? What does he do at work? What's his favorite food? What is he really good at? What makes him laugh? What does he say a lot? If Dad were an animal, what would he be? How much do you love him?\n\nSave this for a car ride. Then put the answers in a book: In My Words, $49. {link}",
+      "hashtags": ["questionsforkids", "fathersdaygift", "kidquotes", "dadlife", "giftfordad"],
+      "pinTitle": "Questions to ask your child about Dad (all about my dad)",
+      "pinDesc": "A list of fun questions to ask kids about Dad, Mom or Grandma. Write their answers word for word and turn them into a keepsake book.",
+      "slides": [
+        { "kind": "quote", "bg": "cream", "eyebrow": "Save this for a car ride", "head": "8 questions to ask your kid about Dad", "hand": "Write down every answer. Fix nothing." },
+        { "kind": "tips", "eyebrow": "Part 1", "head": "Ask, then wait", "items": ["How old is Dad?", "What does he do at work?", "What's his favorite food?", "What is he really good at?"] },
+        { "kind": "tips", "eyebrow": "Part 2", "head": "The good ones", "items": ["What makes him laugh?", "What does he say a lot?", "If Dad were an animal, what would he be?", "How much do you love him?"] },
+        { "kind": "hero", "img": "img:assets/img/in-my-words.webp", "eyebrow": "In My Words · $49", "head": "Put the answers in a book", "sub": "Printed exactly as they said it.", "cta": "{linkText}" }
+      ]
+    },
+    {
+      "id": "size-of-a-lime", "pillar": "feel", "hook": "story", "format": "carousel", "gift": "welcome-baby", "from": "2027-01-01", "until": "", "priority": 1,
+      "caption": "Fuzzy, black and white, and about the size of a lime. You put it on the fridge anyway.\n\nWelcome to the World is the baby's very first book: the first ultrasound, the nursery, the first photos and a letter from you. $49.\n\nA good one for a baby shower. {link}",
+      "hashtags": ["babyshowergift", "newbaby", "pregnancy", "babybook", "firsttimemom"],
+      "pinTitle": "Personalized baby book: a keepsake from before they were born",
+      "pinDesc": "The baby's first book: ultrasound, nursery, first photos and a letter from Mom and Dad. A meaningful baby shower gift.",
+      "slides": [
+        { "kind": "hero", "img": "img:assets/img/welcome-baby.webp", "eyebrow": "Welcome to the World", "head": "Their first book, about the months before they were born" },
+        { "kind": "image", "img": "spread:welcome-baby:1", "eyebrow": "Inside", "head": "The first picture of you", "note": "Sample book. Luna is made up." },
+        { "kind": "image", "img": "spread:welcome-baby:3", "eyebrow": "The last page", "head": "A letter from you" },
+        { "kind": "quote", "bg": "green", "eyebrow": "Welcome to the World · $49", "head": "Ultrasound, nursery, first photos, your letter.", "cta": "{linkText}" }
+      ]
+    },
+    {
+      "id": "year-of-the-goat", "pillar": "moment", "hook": "seasonal", "format": "single", "gift": "in-my-words", "from": "2027-01-15", "until": "2027-02-06", "priority": 3,
+      "caption": "Lunar New Year falls on February 6. Year of the Goat.\n\nThe Lunar New Year edition of In My Words comes in red and gold, with a red-envelope wish page from the kids, in English and Chinese if you like. A gift for the grandparents that they'll actually read every year. $49. {link}",
+      "hashtags": ["lunarnewyear", "yearofthegoat", "chinesenewyear", "giftforgrandparents", "新年快乐"],
+      "pinTitle": "Lunar New Year gift for grandparents: a book from the grandkids",
+      "pinDesc": "Year of the Goat edition of a personalized book where kids describe their grandparents. Red and gold, with a red-envelope wish page, in English and Chinese.",
+      "slides": [
+        { "kind": "quote", "bg": "red", "eyebrow": "Lunar New Year · Year of the Goat", "head": "A red-and-gold book of the grandkids' wishes", "sub": "English, or English and Chinese. In My Words, $49.", "cta": "{linkText}" }
+      ]
+    },
+    {
+      "id": "valentine-from-kids", "pillar": "moment", "hook": "seasonal", "format": "carousel", "gift": "in-my-words", "from": "2027-01-18", "until": "2027-02-14", "priority": 3,
+      "caption": "A Valentine for Dad, written by the kids. Every word theirs.\n\nIn My Words: your child describes Dad, Mom or a grandparent, and it goes in the book exactly as they said it. On the day, give the printable reveal card; the book follows. $49. {link}",
+      "hashtags": ["valentinesgift", "giftfordad", "valentinesdayforhim", "kidquotes", "momlife"],
+      "pinTitle": "Valentine's gift for Dad from the kids",
+      "pinDesc": "A personalized book where your child describes Dad in their own words. Printable reveal card for Valentine's Day. A gift he'll keep forever.",
+      "slides": [
+        { "kind": "hero", "img": "img:assets/img/in-my-words.webp", "eyebrow": "Valentine's, from the kids", "head": "Dad, according to a six-year-old" },
+        { "kind": "image", "img": "spread:in-my-words:0", "eyebrow": "Inside", "head": "Every answer, exactly as they said it", "note": "Sample book. Leo is made up." },
+        { "kind": "quote", "bg": "green", "eyebrow": "In My Words · $49", "head": "Give the reveal card on the day. The book follows.", "cta": "{linkText}" }
+      ]
+    },
+    {
+      "id": "keep-photo-let-go", "pillar": "help", "hook": "how-to", "format": "carousel", "gift": "fridge-gallery", "from": "2027-01-01", "until": "", "priority": 2,
+      "caption": "A guilt-free system for kids' art: keep, photo, let go.\n\nKeep: one or two a month that make you stop.\nPhoto: everything else, the day it comes home, with what they said about it.\nLet go: after a week on the fridge. The photo is the keepsake now.\n\nAt the end of the year, the photos become My First Art Book. {link}",
+      "hashtags": ["declutter", "kidsart", "organizingtips", "momhacks", "minimalistmom"],
+      "pinTitle": "How to organize kids' artwork without the guilt",
+      "pinDesc": "Keep, photo, let go: a simple system for kids' art and school papers. Photograph each piece, keep a few, and turn the year into a hardcover art book.",
+      "slides": [
+        { "kind": "quote", "bg": "cream", "eyebrow": "Save this", "head": "A guilt-free system for kids' art", "hand": "Keep · Photo · Let go" },
+        { "kind": "tips", "eyebrow": "The system", "head": "Three piles", "items": ["Keep: one or two a month that make you stop.", "Photo: everything else, the day it comes home, with what they said.", "Let go: after a week on the fridge. The photo is the keepsake now."] },
+        { "kind": "hero", "img": "img:assets/img/fridge-gallery.webp", "eyebrow": "My First Art Book · $69", "head": "At the end of the year, the photos become a book", "cta": "{linkText}" }
+      ]
+    },
+    {
+      "id": "hundred-days", "pillar": "moment", "hook": "seasonal", "format": "single", "gift": "fridge-gallery", "from": "2027-01-25", "until": "2027-02-19", "priority": 2,
+      "caption": "Around the 100th day of school, most kindergartners have brought home a small mountain of art.\n\nSnap them now, a few a day, and by June it's a hardcover with a placard for every piece. My First Art Book, $69. {link}",
+      "hashtags": ["100daysofschool", "kindergarten", "kidsart", "teachersofinstagram", "momlife"],
+      "pinTitle": "100th day of school keepsake: a book of their art",
+      "pinDesc": "Turn the art from the first 100 days of school into a hardcover art book. Snap phone photos, get a museum placard on every piece.",
+      "slides": [
+        { "kind": "quote", "bg": "sun", "eyebrow": "100 days of school", "head": "100 days. About 100 drawings.", "hand": "Snap them before they disappear.", "cta": "{linkText}" }
+      ]
+    },
+    {
+      "id": "see-every-page", "pillar": "craft", "hook": "trust", "format": "single", "gift": "", "from": "2027-01-01", "until": "", "priority": 2,
+      "caption": "Why we show you every page before we print anything.\n\nPersonalized books go wrong in small ways: a misspelled name, a photo cropped through someone's head. So you see the whole book first, free, and you get one round of changes on us. One honest price, no subscription. {link}",
+      "hashtags": ["personalizedbooks", "smallbusiness", "keepsakebook", "giftsforkids", "shopsmall"],
+      "pinTitle": "Personalized books you can preview page by page",
+      "pinDesc": "See every page of your personalized book free before it prints, with one free round of changes. One honest price, no subscription.",
+      "slides": [
+        { "kind": "quote", "bg": "green", "eyebrow": "How we work", "head": "You see every page before we print a thing.", "sub": "One round of changes free. One honest price. No subscription.", "cta": "{linkText}" }
+      ]
+    },
+    {
+      "id": "class-book", "pillar": "show", "hook": "gift-idea", "format": "single", "gift": "from-all-of-us", "from": "2027-01-01", "until": "", "priority": 1,
+      "caption": "A retirement card gets signed by twenty people and read once. This gets read for years.\n\nFrom All of Us: everyone adds a memory through one link, and we turn the notes into a real hardcover. For a retirement, a farewell or a teacher. $79. {link}",
+      "hashtags": ["retirementgift", "farewellgift", "teacherappreciation", "coworkergift", "groupgift"],
+      "pinTitle": "Group gift idea: a book of memories from everyone",
+      "pinDesc": "Collect memories from coworkers, classmates or family through one link and turn them into a hardcover book. Retirement, farewell and teacher gift.",
+      "slides": [
+        { "kind": "hero", "img": "img:assets/img/from-all-of-us.webp", "eyebrow": "From All of Us · $79", "head": "The group card, but people keep it", "sub": "Everyone adds a memory through one link.", "cta": "{linkText}" }
+      ]
+    }
+  ]
+}

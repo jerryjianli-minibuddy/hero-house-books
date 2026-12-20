@@ -1,0 +1,25 @@
+<section class="hh-how">
+  <div class="hh-wrap">
+    <h2>{{ section.settings.heading }}</h2>
+    <ol>
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}><b>{{ block.settings.title }}</b><p>{{ block.settings.text }}</p></li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero House steps",
+  "tag": "div",
+  "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "How it works" }],
+  "blocks": [
+    { "type": "step", "name": "Step", "settings": [
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "textarea", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "presets": [{ "name": "Hero House steps" }]
+}
+{% endschema %}

@@ -1,0 +1,286 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hh-hero",
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
+    },
+    "promise": {
+      "type": "hh-promise",
+      "blocks": {
+        "p_1": {
+          "type": "item",
+          "settings": {
+            "title": "You see it before we print",
+            "text": "Every page, with one free round of changes."
+          }
+        },
+        "p_2": {
+          "type": "item",
+          "settings": {
+            "title": "Second book half off",
+            "text": "Order two books and the second is half price."
+          }
+        },
+        "p_3": {
+          "type": "item",
+          "settings": {
+            "title": "Free shipping at $69",
+            "text": "On orders of $69 or more in the US."
+          }
+        }
+      },
+      "block_order": [
+        "p_1",
+        "p_2",
+        "p_3"
+      ]
+    },
+    "books": {
+      "type": "hh-products",
+      "blocks": {
+        "book_1": {
+          "type": "book",
+          "settings": {
+            "handle": "my-first-art-book",
+            "line": "Snap their art all year. We make it a private gallery and a hardcover book.",
+            "badge": "Our lead book"
+          }
+        },
+        "book_2": {
+          "type": "book",
+          "settings": {
+            "handle": "in-my-words",
+            "line": "Your child describes Mom, Dad or a grandparent, word for word.",
+            "badge": ""
+          }
+        },
+        "book_3": {
+          "type": "book",
+          "settings": {
+            "handle": "the-year-you-were",
+            "line": "A birthday book about who they are at this age.",
+            "badge": ""
+          }
+        },
+        "book_4": {
+          "type": "book",
+          "settings": {
+            "handle": "grandpas-stories",
+            "line": "A grandparent's childhood stories, kept for the grandkids.",
+            "badge": ""
+          }
+        },
+        "book_5": {
+          "type": "book",
+          "settings": {
+            "handle": "two-sides",
+            "line": "Your story as a couple, told from both sides.",
+            "badge": ""
+          }
+        },
+        "book_6": {
+          "type": "book",
+          "settings": {
+            "handle": "big-sibling",
+            "line": "Gets a child ready to become a big sister or brother.",
+            "badge": ""
+          }
+        },
+        "book_7": {
+          "type": "book",
+          "settings": {
+            "handle": "welcome-baby",
+            "line": "A first book for a new baby, from the people who waited.",
+            "badge": ""
+          }
+        },
+        "book_8": {
+          "type": "book",
+          "settings": {
+            "handle": "our-pet",
+            "line": "A book about the dog or cat the family loves, or misses.",
+            "badge": ""
+          }
+        },
+        "book_9": {
+          "type": "book",
+          "settings": {
+            "handle": "far-youve-come",
+            "line": "For a graduate, from preschool to high school.",
+            "badge": ""
+          }
+        },
+        "book_10": {
+          "type": "book",
+          "settings": {
+            "handle": "in-loving-memory",
+            "line": "A family's stories about someone they miss.",
+            "badge": ""
+          }
+        },
+        "book_11": {
+          "type": "book",
+          "settings": {
+            "handle": "from-all-of-us",
+            "line": "One book from a whole team, class or group.",
+            "badge": ""
+          }
+        },
+        "book_12": {
+          "type": "book",
+          "settings": {
+            "handle": "family-epic",
+            "line": "Your family trip, drawn as a comic book.",
+            "badge": ""
+          }
+        },
+        "book_13": {
+          "type": "book",
+          "settings": {
+            "handle": "art-calendar",
+            "line": "Twelve of their drawings, one for each month.",
+            "badge": ""
+          }
+        }
+      },
+      "block_order": [
+        "book_1",
+        "book_2",
+        "book_3",
+        "book_4",
+        "book_5",
+        "book_6",
+        "book_7",
+        "book_8",
+        "book_9",
+        "book_10",
+        "book_11",
+        "book_12",
+        "book_13"
+      ],
+      "settings": {
+        "heading": "Every book",
+        "sub": "Hardcover books made from your family's own words, photos and art.",
+        "anchor": "books",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "how": {
+      "type": "hh-how",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Tap a few choices",
+            "text": "Pick the book and tap names and ages. No long forms."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Add photos",
+            "text": "After you order, we email a link to add photos or their art from your phone."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "See every page first",
+            "text": "You see the whole book with your names in it before we print, with one free round of changes."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "We print and ship",
+            "text": "Once you say it looks right, we print the hardcover and send it with tracking."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "settings": {
+        "heading": "How it works"
+      }
+    },
+    "faq": {
+      "type": "collapsible-content",
+      "blocks": {
+        "q_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do I mail in the art or photos?",
+            "icon": "none",
+            "row_content": "<p>No. Phone photos are enough. Originals stay home.</p>"
+          }
+        },
+        "q_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "When do I see the book?",
+            "icon": "none",
+            "row_content": "<p>Before anything prints. We send every page with your names in it, and you get one free round of changes.</p>"
+          }
+        },
+        "q_3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What if something is spelled wrong?",
+            "icon": "none",
+            "row_content": "<p>Fix it in your free round of changes. Nothing prints until you say it looks right.</p>"
+          }
+        },
+        "q_4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I order copies for grandparents?",
+            "icon": "none",
+            "row_content": "<p>Yes. Extra books in the same order are half off.</p>"
+          }
+        },
+        "q_5": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Who sees our photos?",
+            "icon": "none",
+            "row_content": "<p>Only us, to make your book. The My First Art Book gallery is private to the people you send the link to.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Questions",
+        "heading_size": "h1",
+        "heading_alignment": "left",
+        "layout": "none",
+        "color_scheme": "scheme-1",
+        "container_color_scheme": "scheme-2",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 48,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "promise",
+    "books",
+    "how",
+    "faq"
+  ]
+}

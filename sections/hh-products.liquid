@@ -1,0 +1,51 @@
+<section class="hh-grid color-{{ section.settings.color_scheme }} gradient" id="{{ section.settings.anchor | default: 'books' }}">
+  <div class="hh-wrap">
+    <h2>{{ section.settings.heading }}</h2>
+    {%- if section.settings.sub != blank -%}<p class="hh-grid__sub">{{ section.settings.sub }}</p>{%- endif -%}
+    <ul class="hh-grid__list">
+      {%- for block in section.blocks -%}
+        {%- assign p = all_products[block.settings.handle] -%}
+        {%- if p != blank -%}
+          <li class="hh-card{% if block.settings.badge != blank %} hh-card--lead{% endif %}" {{ block.shopify_attributes }}>
+            <a href="{{ p.url }}">
+              {%- if p.featured_image -%}
+                {{ p.featured_image | image_url: width: 720 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, (min-width: 600px) 50vw, 100vw', widths: '360, 540, 720', alt: p.featured_image.alt }}
+              {%- endif -%}
+              <div class="hh-card__body">
+                {%- if block.settings.badge != blank -%}<span class="hh-card__badge">{{ block.settings.badge }}</span>{%- endif -%}
+                <span class="hh-card__title">{{ p.title }}</span>
+                <span class="hh-card__line">{{ block.settings.line }}</span>
+                <span class="hh-card__price">{% if p.price_varies %}From {% endif %}{{ p.price_min | money_without_trailing_zeros }}</span>
+              </div>
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero House books",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Every book" },
+    { "type": "text", "id": "sub", "label": "Line under heading" },
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "books" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.colors.label", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "book",
+      "name": "Book",
+      "settings": [
+        { "type": "text", "id": "handle", "label": "Product handle" },
+        { "type": "text", "id": "line", "label": "Short line" },
+        { "type": "text", "id": "badge", "label": "Badge (optional)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hero House books" }]
+}
+{% endschema %}

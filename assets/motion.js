@@ -65,6 +65,32 @@ ready(()=>{
   /* product cards lean toward the mouse a little */
   if(fine&&!reduce){document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card .art");document.querySelectorAll(".card .art.tilting").forEach(a=>{if(a!==c){a.classList.remove("tilting");a.style.transform="";}});if(!c)return;const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add("tilting");c.style.transform=`perspective(900px) rotateX(${-y*5}deg) rotateY(${x*7}deg) translateY(-4px)`;},{passive:true});}
 
+  /* floating books: one for every product, built from the catalog so new books show up on their own */
+  const stage=document.getElementById("float-stage");
+  if(stage&&window.HHGifts&&!stage.querySelector(".fb")){
+    const COVERS={"goodnight":["assets/books/goodnight/cover.webp","Goodnight, Nora",""],"in-my-words":["assets/books/in-my-words/draw-cover.webp","Dad, According to Leo","ink"],"two-sides":["assets/books/two-sides/draw-cover.webp","Two Sides of Us","ink"]};
+    const COLORS=["#c94f2c","#1f2a4d","#6f9282","#e0a21b","#1d5550","#b4475f","#3d5a80","#8a5a3c"];
+    const items=window.HHGifts.map(g=>({id:g.id,name:g.name,href:"gifts/"+g.id+".html"}));
+    items.push({id:"calendar",name:"Art Calendar",href:"calendar.html"});
+    /* best sellers first so they sit in the middle row */
+    const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    const place=()=>{
+      const n=items.length,wide=stage.clientWidth>700,cols=wide?5:3,rows=Math.ceil(n/cols);
+      stage.style.setProperty("--rows",rows);
+      stage.querySelectorAll(".fb").forEach((fb,i)=>{const r=Math.floor(i/cols),c=i%cols,inRow=Math.min(cols,n-r*cols),off=(cols-inRow)/2;
+        const j1=((i*37)%11-5)/100,j2=((i*53)%9-4)/100;
+        fb.style.setProperty("--fx",(((c+off+.5)/cols+j1*.6)*100).toFixed(1)+"%");
+        fb.style.setProperty("--fy",(((r+.5)/rows+j2*.5)*100).toFixed(1)+"%");});
+    };
+    items.forEach((it,i)=>{const cv=COVERS[it.id],img=cv?cv[0]:"assets/img/"+it.id+"-sm.webp",title=cv?cv[1]:it.name,cls=cv?cv[2]:"ink";
+      const fs=[.82,.7,.9,.76,.66][i%5],ry=[-24,18,-10,26,-18,12][i%6],d=-(i*0.73%5).toFixed(2);
+      const el=document.createElement("div");el.className="fb";el.dataset.href=it.href;
+      el.style.cssText=`--fs:${fs};--fry:${ry}deg;--fd:${d}s;--bk:${COLORS[i%COLORS.length]};z-index:${Math.round(fs*10)}`;
+      el.innerHTML=`<div class="fb-bob"><div class="b3" role="link" aria-label="${esc(it.name)}"><div class="f front" style="background-image:url(${img})"><b class="${cls}">${esc(title)}</b></div><div class="f back"><span>${esc(it.name)}</span></div><div class="f spine"><span>${esc(it.name)}</span></div><div class="f edge"></div><div class="f top"></div><div class="f bottom"></div></div></div>`;
+      stage.insertBefore(el,stage.querySelector(".h-float-hint"));});
+    place();let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(place,150);});
+  }
+
   /* floating books: drag (mouse or finger) to spin; they keep spinning a moment, then drift slowly. A tap opens the book's page. */
   document.querySelectorAll(".fb").forEach(fb=>{
     const b=fb.querySelector(".b3");let ry=parseFloat(getComputedStyle(fb).getPropertyValue("--fry"))||0,rx=-8,vy=reduce?0:.12,vx=0,drag=null,raf=0,moved=0;

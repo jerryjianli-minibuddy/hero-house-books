@@ -190,9 +190,12 @@
       const keep = cs.filter(c => dist(c[0], c[1], c[2], paper) > 32);
       if (keep.length) table = keep;
     }
+    /* a scan, or a photo taken so close the paper fills it: the frame itself is paper */
+    let bpap = 0, bn = 0;
+    if (paper) for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) if (x < bw || y < bw || x >= w - bw || y >= h - bw) { const o = (y * w + x) * 3; bn++; if (f[o] + f[o + 1] + f[o + 2] > 3 * 205 && sat(f[o], f[o + 1], f[o + 2]) < .14 && dist(f[o], f[o + 1], f[o + 2], paper) < 28) bpap++; }
     const ms = []; for (let i = 0; i < N; i += 3) ms.push(M[i]); ms.sort((a, b) => a - b);
     const thr = Math.max(40, ms[Math.floor(ms.length * .86)]);
-    return { sm, w, h, N, f, M, A, table, paper, thr };
+    return { sm, w, h, N, f, M, A, table, paper, thr, framePaper: bn ? bpap / bn : 0 };
   }
   /* is this color like the table? compares tint and allows the light to vary by about a third */
   function tableLike(P, r, g, b) {
@@ -315,6 +318,7 @@
   function detect(img) {
     const P = prep(img), { w, h, sm } = P;
     const full = [[0, 0], [img.w - 1, 0], [img.w - 1, img.h - 1], [0, img.h - 1]];
+    if (P.framePaper > .85) return { quad: full, conf: .9, why: "fills-frame", from: "frame" };
     const cands = houghQuads(P).map(q => ({ q, from: "edges" }));
     const cq = colorQuad(P); if (cq) cands.push({ q: cq, from: "color" });
     let best = null; const ok = [];

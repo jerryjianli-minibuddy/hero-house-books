@@ -889,3 +889,33 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .afx-after{background:#eceef3;border-radius:8px;padding:10px;line-height:0}
 .afx-after img{width:100%;height:auto;max-height:62vh;object-fit:contain;display:block;box-shadow:0 2px 10px rgba(0,0,0,.18);transition:opacity .15s}
 @media (max-width:640px){.afx-pair{grid-template-columns:1fr}.afx-stage img{max-height:32vh}.afx-after img{max-height:36vh}}
+/* Museum placards on My First Art Book pages */
+.tapset button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.page .art-fig{margin:0;height:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%}
+.page .art-fig .art-img{flex:0 1 auto;max-height:72%;min-height:0}
+.page .art-two .art-fig{flex:1 1 0;gap:3%}
+.page .art-two .art-fig .art-img{max-height:74%}
+.plac{font-family:var(--body);text-align:left;align-self:center;max-width:88%;border-left:2px solid #c9a227;padding:.15em 0 .15em .7em;line-height:1.3;color:#1c2340}
+.plac b{display:block;font-family:var(--display);font-size:1.02em;font-style:italic;font-weight:700}
+.plac small{display:block;font-size:.7em;letter-spacing:.02em;color:#6b6f86}
+.plac i{display:block;font-family:var(--hand);font-style:normal;font-size:1.15em;color:#1e2a5a;margin-top:.15em}
+.plac span{display:block;font-size:.74em;margin-top:.25em;color:#2d3352}
+.plac.sm{font-size:.85em}
+.cap-tone{margin-top:6px;display:flex;flex-direction:column;gap:8px}
+.cap-eg{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.plac-eg{background:#fffdf7;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:#1c2340}
+.plac-eg .plac{max-width:none;font-size:16px}
+.afx-q{margin:6px 0 2px;font-weight:600;font-size:14px}
+.afx-cap{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.afx-cap h4{margin:0;font-family:var(--display);font-size:17px}
+.afx-plac{background:#fffdf7;border:1px solid var(--line);border-left:3px solid #c9a227;border-radius:8px;padding:10px 14px;line-height:1.35;color:#1c2340}
+.afx-plac b{display:block;font-family:var(--display);font-style:italic}
+.afx-plac small{display:block;font-size:12px;color:#6b6f86}
+.afx-plac i{display:block;font-family:var(--hand);font-style:normal;font-size:20px;color:#1e2a5a}
+.afx-plac span{display:block;font-size:14px;margin-top:4px}
+.afx-cap .tapset button{font-size:13.5px;padding:6px 11px;min-height:36px}
+.afx-row{display:flex;gap:8px}
+.afx-own summary{cursor:pointer;font-size:14px;color:var(--accent);font-weight:600}
+.afx-own .fld{margin-top:8px}
+.afx-own textarea{width:100%;font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;box-sizing:border-box}
+.hb-piece figcaption small.hb-note{display:block;margin-top:.35em;font-size:.78em;opacity:.8;max-width:30em;margin-left:auto;margin-right:auto}

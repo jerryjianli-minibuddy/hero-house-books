@@ -4,7 +4,7 @@
      The art gets the same clean-up the buyer saw in the preview (assets/artfix.js: find the sheet, straighten it, take out a hand,
      even the light), at print resolution, using the corners the buyer set when they moved them.
      ?part=interior|cover|calendar [&lang=es] [&check=1] [&order=<url of order.json>]
-     make-art-book.mjs passes the order as window.ORDER: {kid, age, pieces:[{src, title?, said?, corners?:[[x,y]x4] in the photo's pixels, top-left first}], cover?, cal?:{start:"YYYY-MM"}}.
+     make-art-book.mjs passes the order as window.ORDER: {kid, age, pieces:[{src, title?, said?, note?, medium?, corners?:[[x,y]x4] in the photo's pixels, top-left first}], cover?, cal?:{start:"YYYY-MM"}}.
      Interior: 24 to 40 pages at 8.75 x 8.75 in (8.5 in trim, 0.125 in bleed), art kept 0.5 in inside the trim. The site preview (artGift in site.js) uses the same page plan.
      Cover: one sheet, default 19 x 10.25 in with a 0.25 in spine, as print.html. Calendar: 11.25 x 8.75 in pages (11 x 8.5 in trim).
      window.__report says whether the order can go to the printer, and what needs a person if not. -->
@@ -25,9 +25,11 @@ body>:not(#out){display:none!important}
 .art.two figure{flex:1 1 0;min-height:0}
 figure{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.08in;width:100%;height:100%;min-height:0}
 figure img{display:block;max-width:100%;max-height:100%;min-height:0;object-fit:contain;box-shadow:0 .05in .14in rgba(30,30,50,.16);background:#fff}
-figcaption{font-size:12pt;line-height:1.35}
-figcaption b{display:block;font-weight:600}
-figcaption i{color:#4b4b57}
+figcaption{font-size:12pt;line-height:1.35;text-align:left;border-left:2px solid #c9a227;padding:.02in 0 .02in .12in;max-width:6.4in}
+figcaption b{display:block;font-weight:600;font-style:italic;font-family:"Bricolage Grotesque",Inter,sans-serif}
+figcaption small{display:block;font-family:Inter,sans-serif;font-size:9pt;color:#6b6874}
+figcaption i{display:block;color:#1e2a5a;font-family:Caveat,cursive;font-style:normal;font-size:15pt}
+figcaption span{display:block;font-size:10.5pt;color:#3a3a46;margin-top:.03in}
 .ttl{font-family:Caveat,cursive;font-size:44pt;line-height:1.05;color:#1e2a5a;margin:0}
 .sub{font-family:Inter,sans-serif;font-size:12pt;color:#5b5662;margin:0}
 .room{border:2px dashed #c9c9d3;border-radius:.2in;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.3in;box-sizing:border-box;font-family:Inter,sans-serif;font-size:11pt;color:#8a8794}
@@ -61,7 +63,7 @@ figcaption i{color:#4b4b57}
 const q=new URLSearchParams(location.search),part=q.get("part")||"interior",PART={interior:"Book",cover:"Cover",calendar:"Calendar"}[part]||part;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const MAXP=40,MAX_ART=MAXP-3; /* the 40-page book: title page, end page and colophon, and 37 pages of art */
-const BOX1=[7.5,7.5],BOX1C=[7.5,6.7],BOX2=[7.5,3.45],BOX2C=[7.5,3.05]; /* inches each piece can fill */
+const BOX1=[7.5,7.5],BOX1C=[7.5,6.1],BOX2=[7.5,3.45],BOX2C=[7.5,2.8]; /* inches each piece can fill */
 const report={status:"ready",problems:[],warnings:[],pages:0,pieces:0};
 const need=t=>{report.status="needs_you";report.problems.push(t);};
 async function getOrder(){if(window.ORDER)return window.ORDER;const r=await fetch(q.get("order"));return r.json();}
@@ -79,12 +81,17 @@ function prep(p,i){return new Promise(res=>{const im=new Image();im.onload=()=>{
 /* the size a piece prints at in a box, and whether it is sharp enough there */
 function ppiCheck(p,box){const s=Math.min(box[0]/p.w,box[1]/p.h),ppi=Math.round(1/s);
   if(ppi<150)need(`${PART}: piece ${p.n} will print blurry (${ppi} ppi). Ask for a closer photo.`);else if(ppi<200)report.warnings.push(`${PART}: piece ${p.n} is a little soft (${ppi} ppi).`);return ppi;}
-const fig=(p,box)=>{const c=!!(p.title||p.said);ppiCheck(p,c?(box===BOX1?BOX1C:BOX2C):box);
-  return `<figure><img src="${p.url}" alt="">${c?`<figcaption>${p.title?`<b>${esc(p.title)}</b>`:""}${p.said?`<i>“${esc(p.said)}”</i>`:""}</figcaption>`:""}</figure>`;};
+/* the museum placard the buyer saw: title, "Maya, age 5 · Crayon on paper", their words, and our short note (one-a-page pieces only) */
+const MEDIUM={crayon:["Crayon","Crayón"],marker:["Marker","Plumón"],paint:["Paint","Pintura"],pencil:["Pencil","Lápiz"],mixed:["Mixed media","Técnica mixta"]};
+let PL={kid:"",age:"",es:false};
+const fig=(p,box)=>{const c=!!(p.title||p.said||p.note);ppiCheck(p,c?(box===BOX1?BOX1C:BOX2C):box);
+  const m=MEDIUM[p.medium],line=m&&PL.kid?`${esc(PL.kid)}, ${PL.es?`${esc(PL.age)} años`:`age ${esc(PL.age)}`} · ${m[PL.es?1:0]} ${PL.es?"sobre papel":"on paper"}`:"";
+  return `<figure><img src="${p.url}" alt="">${c?`<figcaption>${p.title?`<b>${esc(p.title)}</b>`:""}${line?`<small>${line}</small>`:""}${p.said?`<i>“${esc(p.said)}”</i>`:""}${p.note&&box===BOX1?`<span>${esc(p.note)}</span>`:""}</figcaption>`:""}</figure>`;};
 const page=(cls,html)=>`<div class="pg ${cls}"><div class="trim" style="inset:.125in"></div><div class="saferect" style="inset:.625in"></div>${html}</div>`;
 async function go(){
   const P=window.HHPrint,L=P.L,O=await getOrder(),g=P.gift("fridge-gallery");
   const kid=String(O.kid||"").trim();if(!kid)need("The artist's name is missing.");
+  PL={kid,age:String(O.age||""),es:(O.lang||q.get("lang"))==="es"};
   const v=P.vars(g,{Kid:kid||"Maya",Age:String(O.age||"")}),K=esc(kid||"Maya"),grade=esc(v.Grade||"");
   const raw=(O.pieces||[]).slice(0,2*MAX_ART);if(!raw.length)need("The order has no art.");if((O.pieces||[]).length>2*MAX_ART)need(`The order has ${(O.pieces||[]).length} pieces; the book holds ${2*MAX_ART}.`);
   const pcs=(await Promise.all(raw.map(prep))).filter(Boolean),n=pcs.length;report.pieces=n;

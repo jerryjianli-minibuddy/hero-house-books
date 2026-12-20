@@ -56,7 +56,7 @@ const T={
   story(p,o){return `<div class="hb-story">${p.paras.map(x=>`<p>${fill(x,o)}</p>`).join("")}</div>`;},
   family(p,o){return `<div class="hb-family"><h4>${fill(p.title,o)}</h4><p class="hb-sub">${fill(p.sub,o)}</p><div class="hb-tree"><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="hb-lines"></div></div>`;},
   /* My First Art Book: one framed piece with its title, month and the artist's words; and a back-of-book index. */
-  piece(p,o,ctx){return `<figure class="hb-piece${p.full?" full":""}"><div class="hb-frame"><img src="${ctx.base}${p.src}.webp" alt="${esc(fill(p.title,o))}, a child's artwork" loading="lazy" decoding="async"></div><figcaption><b>${fill(p.title,o)}</b><span>${fill(p.when,o)}</span><em>${fill(p.said,o)}</em></figcaption></figure>`;},
+  piece(p,o,ctx){return `<figure class="hb-piece${p.full?" full":""}"><div class="hb-frame"><img src="${ctx.base}${p.src}.webp" alt="${esc(fill(p.title,o))}, a child's artwork" loading="lazy" decoding="async"></div><figcaption><b>${fill(p.title,o)}</b><span>${fill(p.when,o)}</span><em>${fill(p.said,o)}</em>${p.note?`<small class="hb-note">${fill(p.note,o)}</small>`:""}</figcaption></figure>`;},
   index(p,o){return `<div class="hb-index"><h4>${fill(p.title,o)}</h4><ol>${p.items.map(x=>`<li>${fill(x,o)}</li>`).join("")}</ol></div>`;},
   /* From All of Us: signed notes as little cards, a section opener, a "what we'll miss" tally and a page of names. */
   notes(p,o){return `<div class="hb-notes n${p.items.length}">${p.items.map((x,i)=>`<div class="hb-card c${i}"><p>${fill(x[0],o)}</p><span>${fill(x[1],o)}</span></div>`).join("")}</div>`;},

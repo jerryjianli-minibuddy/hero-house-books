@@ -183,18 +183,25 @@ function cleanCanvas(cx,w,h){
    reaching in, even the light, white paper, true colors. Parents can drag the corners when it isn't sure. Flags a photo
    whose sheet is under 1100 px on its short side (soft at full page). Falls back to the color fix alone without artfix.js. */
 const jpg=(cv,q)=>new Promise(r=>cv.toBlob(r,"image/jpeg",q));
+/* Museum placards (assets/captions.js): a title, "Maya, age 5 · Crayon on paper" and a short curator's note in the tone the parent picked.
+   a.cap holds the parent's taps and any words they typed; typed words win. */
+function capOf(a,i){if(!a.cap){const l=a.look||{};a.cap={subj:"any",seed:i+1,medium:l.medium||"mixed"};}return a.cap;}
+function placardOf(a,i,ctx){const c=capOf(a,i),l=a.look||{};
+  const p=window.HHCaps?HHCaps.placard({subj:c.subj,tone:ctx.tone,seed:c.seed,c1:l.c1||"blue",c2:l.c2||"yellow",medium:c.medium},{Kid:ctx.Kid,age:ctx.age,n:i+1,es:ES}):{title:L(`Piece ${i+1}`,`Dibujo ${i+1}`),line:"",note:""};
+  return {title:c.title!=null&&c.title.trim()?c.title.trim():p.title,line:p.line,note:ctx.tone==="none"?"":c.note!=null&&c.note.trim()?c.note.trim():p.note,said:(c.said||"").trim()};}
+const placardHtml=(P,small)=>`<figcaption class="plac${small?" sm":""}"><b>${esc(P.title)}</b>${P.line?`<small>${esc(P.line)}</small>`:""}${P.said?`<i>“${esc(P.said)}”</i>`:""}${P.note&&!small?`<span>${esc(P.note)}</span>`:""}</figcaption>`;
 async function cleanArt(file,quad){
   const AF=window.HHArtFix;
   if(!AF){const bm=await createImageBitmap(file),W=bm.width,H=bm.height,sc=Math.min(1,1400/Math.max(W,H)),w=Math.round(W*sc),h=Math.round(H*sc);
     const cv=document.createElement("canvas");cv.width=w;cv.height=h;const cx=cv.getContext("2d");cx.drawImage(bm,0,0,w,h);if(bm.close)bm.close();
     cleanCanvas(cx,w,h);return {url:URL.createObjectURL(await jpg(cv,.88)),small:Math.min(W,H)<1200,file};}
   const {cv,W,H}=await AF.loadFile(file,2000),img=AF.fromCanvas(cv),r=AF.fix(img,{maxSide:1600,quad});
-  const url=URL.createObjectURL(await jpg(AF.toCanvas(r),.9));
+  const url=URL.createObjectURL(await jpg(AF.toCanvas(r),.9)),look=window.HHCaps?HHCaps.read(r):{c1:"blue",c2:"yellow",medium:"mixed"};
   const k=W/cv.width,side=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),q=r.quad,short=Math.min(side(q[0],q[1])+side(q[2],q[3]),side(q[1],q[2])+side(q[3],q[0]))/2*k;
   let before=null;if(!quad){const s=Math.min(1,900/Math.max(cv.width,cv.height)),b=document.createElement("canvas");b.width=Math.round(cv.width*s);b.height=Math.round(cv.height*s);b.getContext("2d").drawImage(cv,0,0,b.width,b.height);before=URL.createObjectURL(await jpg(b,.82));}
-  return {url,before,file,quad:q,cw:cv.width,ch:cv.height,conf:quad?1:r.conf,mine:!!quad,hand:r.hand,small:short<1100,corners:q.map(p=>[Math.round(p[0]*k),Math.round(p[1]*k)])};}
+  return {url,before,file,quad:q,cw:cv.width,ch:cv.height,conf:quad?1:r.conf,mine:!!quad,hand:r.hand,small:short<1100,corners:q.map(p=>[Math.round(p[0]*k),Math.round(p[1]*k)]),look};}
 /* The corner editor: the photo with the four corners to drag, beside the cleaned page. */
-function artEditor(a,n,onDone){
+function artEditor(a,n,onDone,ctx){
   if(!a.before||!window.HHArtFix){onDone&&onDone(null);return;}
   const d=document.createElement("dialog");d.className="afx-dlg";
   let q=a.quad.map(p=>p.slice());const cw=a.cw,ch=a.ch;
@@ -202,13 +209,26 @@ function artEditor(a,n,onDone){
     <p class="notice">${L("Drag the four dots onto the corners of the paper. The clean page updates when you let go.","Arrastra los cuatro puntos a las esquinas del papel. La página limpia se actualiza al soltar.")}</p>
     <div class="afx-pair"><figure><figcaption>${L("Your photo","Tu foto")}</figcaption><div class="afx-stage"><img src="${a.before}" alt="" draggable="false"><svg viewBox="0 0 ${cw} ${ch}" preserveAspectRatio="none" aria-hidden="true"><polygon class="afx-poly"/></svg>${[0,1,2,3].map(i=>`<button type="button" class="afx-h" data-h="${i}" aria-label="${L(["Top left","Top right","Bottom right","Bottom left"][i]+" corner",["Esquina superior izquierda","Esquina superior derecha","Esquina inferior derecha","Esquina inferior izquierda"][i])}"></button>`).join("")}</div></figure>
     <figure><figcaption>${L("In the book","En el libro")}</figcaption><div class="afx-after"><img src="${a.url}" alt="${esc(L(`Piece ${n}, cleaned up`,`Dibujo ${n}, limpio`))}"></div></figure></div>
+    ${ctx&&window.HHCaps?`<div class="afx-cap"><h4>${L("The placard","La placa")}</h4>
+      <div class="afx-plac" aria-live="polite"></div>
+      <p class="afx-q">${L("What is it?","¿Qué es?")}</p><div class="tapset afx-subj">${HHCaps.ORDER.map(k=>`<button type="button" data-subj="${k}">${esc(HHCaps.SUBJ[k][ES?"es":"en"])}</button>`).join("")}</div>
+      <p class="afx-q">${L("Made with","Hecho con")}</p><div class="tapset afx-med">${Object.keys(HHCaps.MED).map(k=>`<button type="button" data-med="${k}">${esc(HHCaps.MED[k][ES?1:0])}</button>`).join("")}</div>
+      <div class="afx-row"><button type="button" class="btn ghost" data-afx="shuffle">${L("Another one","Otra")}</button></div>
+      <details class="afx-own"><summary>${L("Write your own (optional)","Escribe la tuya (opcional)")}</summary>
+        <label class="fld"><span>${L("Title","Título")}</span><input type="text" maxlength="60" data-capf="title"></label>
+        <label class="fld"><span>${L("Note","Nota")}</span><textarea rows="2" maxlength="160" data-capf="note"></textarea></label>
+        <label class="fld"><span>${ES?`Lo que dijo ${esc(ctx.Kid)}`:`What ${esc(ctx.Kid)} said about it`}</span><input type="text" maxlength="120" data-capf="said" placeholder="${L("She is rainbow because she ate a rainbow.","Es arcoíris porque se comió un arcoíris.")}"></label></details></div>`:""}
     <div class="st-nav"><button type="button" class="btn ghost" data-afx="auto">${L("Back to automatic","Volver a automático")}</button><button type="button" class="btn" data-afx="done">${L("Done","Listo")}</button></div></div>`;
   document.body.appendChild(d);d.showModal();
   const st=d.querySelector(".afx-stage"),poly=d.querySelector(".afx-poly"),hs=[...d.querySelectorAll(".afx-h")],after=d.querySelector(".afx-after img");
   let cur=a,busy=false,again=false;
+  const cap=capOf(a,n-1),plac=d.querySelector(".afx-plac");
+  const showCap=()=>{if(!plac)return;const P=placardOf(cur,n-1,ctx);plac.innerHTML=`<b>${esc(P.title)}</b><small>${esc(P.line)}</small>${P.said?`<i>\u201c${esc(P.said)}\u201d</i>`:""}${P.note?`<span>${esc(P.note)}</span>`:""}`;
+    d.querySelectorAll("[data-subj]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.subj===cap.subj?"true":"false"));d.querySelectorAll("[data-med]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.med===cap.medium?"true":"false"));};
+  d.querySelectorAll("[data-capf]").forEach(f=>{f.value=cap[f.dataset.capf]||"";f.addEventListener("input",()=>{cap[f.dataset.capf]=f.value;showCap();});});
   const place=()=>{poly.setAttribute("points",q.map(p=>p.join(",")).join(" "));hs.forEach((h,i)=>{h.style.left=(Math.max(0,Math.min(cw,q[i][0]))/cw*100)+"%";h.style.top=(Math.max(0,Math.min(ch,q[i][1]))/ch*100)+"%";});};
   const redo=async()=>{if(busy){again=true;return;}busy=true;after.style.opacity=.55;
-    try{const r=await cleanArt(a.file,q.map(p=>p.slice()));r.before=a.before;if(cur!==a)URL.revokeObjectURL(cur.url);cur=r;after.src=r.url;}catch(_){}
+    try{const r=await cleanArt(a.file,q.map(p=>p.slice()));r.before=a.before;r.cap=cap;r.look=a.look;if(cur!==a)URL.revokeObjectURL(cur.url);cur=r;after.src=r.url;}catch(_){}
     busy=false;after.style.opacity=1;if(again){again=false;redo();}};
   let drag=-1;
   const pt=e=>{const b=st.getBoundingClientRect();return [Math.max(0,Math.min(cw,(e.clientX-b.left)/b.width*cw)),Math.max(0,Math.min(ch,(e.clientY-b.top)/b.height*ch))];};
@@ -217,11 +237,15 @@ function artEditor(a,n,onDone){
   const up=()=>{if(drag<0)return;drag=-1;redo();};st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);
   /* keyboard: arrows move the focused corner */
   st.addEventListener("keydown",e=>{const h=e.target.closest(".afx-h");if(!h)return;const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!k)return;e.preventDefault();const i=+h.dataset.h,s=Math.max(cw,ch)/(e.shiftKey?40:200);q[i]=[Math.max(0,Math.min(cw,q[i][0]+k[0]*s)),Math.max(0,Math.min(ch,q[i][1]+k[1]*s))];place();clearTimeout(st._t);st._t=setTimeout(redo,350);});
-  d.addEventListener("click",async e=>{const b=e.target.closest("[data-afx]");if(!b)return;
-    if(b.dataset.afx==="auto"){const r=await cleanArt(a.file);if(cur!==a)URL.revokeObjectURL(cur.url);URL.revokeObjectURL(r.before);r.before=a.before;cur=r;q=r.quad.map(p=>p.slice());after.src=r.url;place();return;}
+  d.addEventListener("click",async e=>{
+    const sb=e.target.closest("[data-subj]");if(sb){cap.subj=sb.dataset.subj;cap.title=cap.title&&cap.title.trim()?cap.title:"";showCap();return;}
+    const mb=e.target.closest("[data-med]");if(mb){cap.medium=mb.dataset.med;showCap();return;}
+    const b=e.target.closest("[data-afx]");if(!b)return;
+    if(b.dataset.afx==="shuffle"){cap.seed=(cap.seed||1)+1;cap.title="";cap.note="";d.querySelectorAll("[data-capf]").forEach(f=>{if(f.dataset.capf!=="said")f.value="";});showCap();return;}
+    if(b.dataset.afx==="auto"){const r=await cleanArt(a.file);if(cur!==a)URL.revokeObjectURL(cur.url);URL.revokeObjectURL(r.before);r.before=a.before;r.cap=cap;r.look=a.look;cur=r;q=r.quad.map(p=>p.slice());after.src=r.url;place();return;}
     d.close();});
   d.addEventListener("close",()=>{d.remove();onDone&&onDone(cur===a?null:cur);});
-  place();}
+  place();showCap();}
 const PUZZLE=35;
 /* Art calendar (Jian, Dec 19): 12 months of their art, 11 x 8.5 in, wire-bound. Lulu makes it (lulu.com/create/calendars, read Dec 19: 11 x 8.5 in wire-O, up to 18 months, 3 to 5 business days to make).
    Lulu's exact cost isn't readable from here. Published print-on-demand costs run about $9 to $12 plus about $6 US shipping (Gelato from $9.07 plus $6.05, Clever Business, Jan 2026; Printful about $12, PrintKK). */
@@ -1569,7 +1593,7 @@ function start(){
   const slots=full?BK.spreads.flat().filter(p=>p.t==="photo").length:0;
   const steps=["Names",...(slots?["Photos"]:[]),...(g.artUp?["Their art"]:[]),"Your book","Checkout"],SN={Names:"Nombres",Photos:"Fotos","Their art":"Sus dibujos","Your book":"Tu libro",Checkout:"Pagar"};
   const hero=HERO[g.id];
-  let spell=false,step=0,files=[],arts=[],artBad=0,artBusy=false,ed=heirOk(g)&&qs.get("ed")==="heirloom"?"heirloom":"classic",hero2=qs.get("hero2")||"",bk=null;
+  let spell=false,step=0,files=[],arts=[],artBad=0,artBusy=false,capTone="funny",ed=heirOk(g)&&qs.get("ed")==="heirloom"?"heirloom":"classic",hero2=qs.get("hero2")||"",bk=null;
   const lunar=g.id==="in-my-words"&&qs.get("edn")==="lunar";
   /* a client gift: a business paid for the book (clients.html) and its line goes on the dedication page */
   const from=(qs.get("from")||"").trim().slice(0,50),bded=(qs.get("bded")||"").trim().slice(0,140);
@@ -1620,6 +1644,8 @@ function start(){
   /* The art step (My First Art Book): pick many photos at once, each is color-corrected on the spot, and small photos are flagged
      before the order, not after it prints. Nothing to type. */
   const kidName=()=>firstName(o()[AC_KEY[g.id]]||"")||L("their","sus");
+  const capCtx=()=>({Kid:firstName(o()[AC_KEY[g.id]]||"")||(ES?"Maya":"Maya"),age:String(o().Age||5),tone:capTone});
+  const toneRow=()=>window.HHCaps?`<div class="cap-tone"><p class="afx-q">${L("Every piece gets a museum placard with a short note. Pick the style:","Cada dibujo lleva una placa de museo con una nota corta. Elige el estilo:")}</p><div class="tapset" role="radiogroup" aria-label="${L("Placard style","Estilo de placa")}">${Object.keys(HHCaps.TONES).map(k=>`<button type="button" role="radio" data-tone="${k}" aria-checked="${k===capTone}" aria-pressed="${k===capTone}">${esc(HHCaps.TONES[k][ES?1:0])}</button>`).join("")}</div>${arts.length?`<p class="cap-eg">${L("Like this:","Así:")}</p><div class="plac-eg">${placardHtml(placardOf(arts[0],0,capCtx()))}</div>`:""}</div>`:"";
   const unsure=a=>a.before&&!a.mine&&a.conf<.55;
   function artList(){return arts.map((a,i)=>`<li class="art-t${a.small?" low":""}${unsure(a)?" chk":""}">${a.before?`<button type="button" class="art-ed" data-ed="${i}" aria-label="${esc(L(`Piece ${i+1}: check the crop`,`Dibujo ${i+1}: revisar el recorte`))}"><img src="${a.url}" alt=""></button>`:`<img src="${a.url}" alt="${esc(L(`Piece ${i+1}`,`Dibujo ${i+1}`))}">`}<button type="button" class="art-rm" data-rm="${i}" aria-label="${esc(L(`Remove piece ${i+1}`,`Quitar el dibujo ${i+1}`))}">×</button>${unsure(a)?`<span class="art-warn">${L("Check the corners","Revisa las esquinas")}</span>`:a.small?`<span class="art-warn">${L("Small photo","Foto pequeña")}</span>`:""}</li>`).join("");}
   function artNote(){const n=arts.length,low=arts.filter(a=>a.small).length,chk=arts.filter(unsure).length;
@@ -1629,7 +1655,7 @@ function start(){
   function artStep(){const k=kidName(),full60=arts.length>=g.artUp;
     body.innerHTML=`<div class="panel stack st-card"><h1>${ES?`Agrega los dibujos${k!=="sus"?" de "+esc(k):""}`:`Add ${k==="their"?"their":esc(k)+"\u2019s"} art`}</h1><p class="notice">${L(`Pick as many as you like from your photos at once, or take new ones. Up to ${g.artUp} go in the book. Each one is straightened and cropped to the paper, with hands, table and shadows taken out. Tap any piece to see the before and after, or to move the corners. You see every page before we print. On this test site the photos stay on your device. Nothing is uploaded.`,`Escoge todos los que quieras de tus fotos a la vez, o toma fotos nuevas. Caben hasta ${g.artUp} en el libro. Cada uno se endereza y se recorta al papel, sin manos, mesa ni sombras. Toca cualquier dibujo para ver el antes y el después, o para mover las esquinas. Ves cada página antes de imprimir. En este sitio de prueba las fotos se quedan en tu dispositivo. No se sube nada.`)}</p>
       <div class="upl">${full60?"":`<label class="btn${arts.length?" ghost":""}">${arts.length?L("Add more","Agregar más"):L("Choose photos","Escoger fotos")}<input type="file" id="st-art" accept="image/*" multiple></label>`}</div>
-      <p class="notice" id="art-n" aria-live="polite">${artNote()}</p><ul class="art-grid" id="art-grid">${artList()}</ul>
+      <p class="notice" id="art-n" aria-live="polite">${artNote()}</p><ul class="art-grid" id="art-grid">${artList()}</ul>${toneRow()}
       <p class="notice small">${L("Not all of it home yet? Order now and add pieces any time before we print.","¿Todavía no llegan todos? Pide ahora y agrega dibujos cuando quieras antes de imprimir.")}</p>
       <div class="st-nav"><button type="button" class="btn ghost" data-st="back">${L("Back","Atrás")}</button><button type="button" class="btn" data-st="next">${arts.length?L("Show me the book","Muéstrame el libro"):L("Skip for now, show the sample","Saltar por ahora, ver la muestra")}</button></div></div>`;}
   async function addArt(list){const room=g.artUp-arts.length;artBusy=true;
@@ -1640,11 +1666,12 @@ function start(){
      open "room for one more" pages up to the printer's 24-page least, an end page and a colophon. So the preview is the book. */
   const artPlan=n=>{const pages=Math.max(24,Math.min(40,n+3+(n+3)%2)),artP=pages-3,two=Math.max(0,n-artP),one=n-2*two;return {pages,one,two,room:artP-one-two};};
   function artGift(){if(!arts.length)return g;const n=arts.length,pl=artPlan(n);let k=0;
-    const img=()=>{const i=k++;return `<img class="art-img" src="${arts[i].url}" alt="${esc(L(`Piece ${i+1}`,`Dibujo ${i+1}`))}">`;};
+    const ctx=capCtx();
+    const img=(small)=>{const i=k++,P=placardOf(arts[i],i,ctx);return `<figure class="art-fig"><img class="art-img" src="${arts[i].url}" alt="${esc(P.title)}">${placardHtml(P,small)}</figure>`;};
     const cnt=ES?`${n} dibujo${n>1?"s":""}`:`${n} piece${n>1?"s":""} of art`;
     const pg=[{html:L(`<h4>{Kid}'s Year in Art</h4><p class="small">{Grade}</p><p>${cnt}.</p>`,`<h4>El año de {Kid} en dibujos</h4><p class="small">{Grade}</p><p>${cnt}.</p>`)}];
     for(let i=0;i<pl.one;i++)pg.push({html:img()});
-    for(let i=0;i<pl.two;i++)pg.push({html:`<div class="art-two">${img()}${img()}</div>`});
+    for(let i=0;i<pl.two;i++)pg.push({html:`<div class="art-two">${img(1)}${img(1)}</div>`});
     for(let i=0;i<pl.room;i++)pg.push({html:`<div class="art-room">${L("Room for one more. Paste in a favorite, or draw one here.","Espacio para uno más. Pega tu favorito o dibuja uno aquí.")}</div>`});
     pg.push({html:L(`<p class="who">{Kid} at the end of {Grade}</p><p>${cnt}, one year, all in one place.</p>`,`<p class="who">{Kid} al terminar {Grade}</p><p>${cnt}, un año, todo en un solo lugar.</p>`)});
     pg.push({html:`<p class="small" style="text-align:center">${L("Made by {Kid} with Hero House Books. Printed in the USA.","Hecho por {Kid} con Hero House Books. Impreso en Estados Unidos.")}</p>`});
@@ -1699,7 +1726,8 @@ function start(){
     else checkout();
   }
   body.addEventListener("click",e=>{const rm=e.target.closest("[data-rm]");if(rm){const a=arts.splice(+rm.dataset.rm,1)[0];if(a){URL.revokeObjectURL(a.url);if(a.before)URL.revokeObjectURL(a.before);}artStep();return;}
-    const ed=e.target.closest("[data-ed]");if(ed){const i=+ed.dataset.ed,a=arts[i];artEditor(a,i+1,r=>{if(r&&arts[i]===a){URL.revokeObjectURL(a.url);arts[i]=r;}if(steps[step]==="Their art")artStep();});return;}const xl=e.target.closest("[data-xlang]");if(xl){e.preventDefault();xlang=xl.dataset.xlang;checkout();return;}const b=e.target.closest("[data-st]");if(!b)return;const a=b.dataset.st;
+    const ed=e.target.closest("[data-ed]");if(ed){const i=+ed.dataset.ed,a=arts[i];artEditor(a,i+1,r=>{if(r&&arts[i]===a){URL.revokeObjectURL(a.url);arts[i]=r;}if(steps[step]==="Their art")artStep();},capCtx());return;}
+    const tn=e.target.closest("[data-tone]");if(tn){capTone=tn.dataset.tone;artStep();return;}const xl=e.target.closest("[data-xlang]");if(xl){e.preventDefault();xlang=xl.dataset.xlang;checkout();return;}const b=e.target.closest("[data-st]");if(!b)return;const a=b.dataset.st;
     if(a==="next")go(step+1);else if(a==="back")go(step-1);else if(a==="names")go(0);});
   body.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&e.target.closest("#st-names")){given[k]=e.target.value;spell=false;}if(e.target.id==="st-hero2"){hero2=e.target.value;payLink();}if(e.target.dataset&&e.target.dataset.ac!==undefined){acl[+e.target.dataset.ac]=e.target.value.slice(0,40);document.getElementById("ac-prev").innerHTML=acHtml(acW(),acL(),acl);payLink();}if(e.target.id==="bed-names"){gnames=e.target.value.slice(0,200);showBook();}if(e.target.id==="bed-pet"){gpet=e.target.value.slice(0,30);showBook();}if(e.target.id==="o18-from"||e.target.id==="o18-text"){if(e.target.id==="o18-from")o18f=e.target.value.slice(0,40);else o18t=e.target.value.slice(0,600);document.getElementById("o18-prev").innerHTML=o18Html(o()[O18_HERO[g.id]]||"",o18f.trim(),o18t.trim());payLink();}if(e.target.id==="lny-wish"){lwish=e.target.value.slice(0,200);document.getElementById("lny-wp").innerHTML=lnyWishHtml(rhWho(g,o())||g.name,lwish.trim());}if(e.target.id==="np-why"){why=e.target.value.slice(0,140);document.getElementById("np-spread").innerHTML=namePageHtml(g,o(),why.trim());}});
   body.addEventListener("change",e=>{const t=e.target;

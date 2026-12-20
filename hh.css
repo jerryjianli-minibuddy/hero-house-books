@@ -58,7 +58,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3 { letter-spacing: -0.015em; }
 /* Tap personalization on product pages */
 .hh-pz { margin: 1.6rem 0 2rem; display: grid; gap: 1.6rem; }
 .hh-pz__fields { display: grid; gap: 1.6rem; }
-.hh-pz__label { margin: 0 0 .6rem; font-weight: 600; font-size: 1.5rem; }
+.hh-pz__label { display: block; margin: 0 0 .6rem; font-weight: 600; font-size: 1.5rem; }
 .hh-pz__taps { display: flex; flex-wrap: wrap; gap: .8rem; }
 .hh-pz__tap { font: inherit; font-size: 1.5rem; min-height: 4.4rem; min-width: 4.4rem; padding: .8rem 1.6rem; border-radius: 99px; border: 1px solid rgba(28,35,64,.35); background: #fff; color: var(--hh-ink); cursor: pointer; }
 .hh-pz__taps--small .hh-pz__tap { padding: .8rem 1rem; }

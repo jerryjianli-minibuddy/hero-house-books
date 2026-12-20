@@ -15,7 +15,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3 { letter-spacing: -0.015em; }
 .hh-hero__grid { display: grid; gap: 3rem; align-items: center; }
 @media (min-width: 990px) { .hh-hero__grid { grid-template-columns: 1fr 1.1fr; gap: 5rem; } }
 .hh-hero__kicker { font-size: 1.4rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--hh-accent); margin: 0 0 1.2rem; }
-.hh-hero h1 { font-size: clamp(3.6rem, 6vw, 5.8rem); line-height: 1.04; margin: 0 0 1.6rem; }
+.hh-hero h1 { font-size: clamp(3.6rem, 5vw, 5.4rem); line-height: 1.04; margin: 0 0 1.6rem; }
 .hh-hero__text { font-size: 1.8rem; line-height: 1.55; color: var(--hh-muted); margin: 0 0 2.4rem; max-width: 46rem; }
 .hh-hero__price { font-size: 1.6rem; margin: 0 0 2.4rem; color: var(--hh-ink); }
 .hh-hero__price b { font-family: var(--font-heading-family); font-size: 2.6rem; margin-right: .6rem; }

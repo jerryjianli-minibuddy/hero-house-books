@@ -115,11 +115,13 @@
     const es = !!ctx.es, S = SUBJ[p.subj] || SUBJ.any, tone = p.tone || "funny";
     const v = { Kid: ctx.Kid || (es ? "el artista" : "the artist"), age: ctx.age || "5", n: ctx.n || 1, c1: p.c1, c2: p.c2, medium: p.medium, thing: S.thing[es ? 1 : 0] };
     /* pieces in a row get different lines: the seed walks the lists in order */
-    const seed = Math.max(1, p.seed || 1), t = S.titles[(seed - 1) % S.titles.length];
+    const seed = Math.max(1, p.seed || 1), okC = l => (p.c1 || !/\{c1\}/i.test(l[0])) && (p.c2 || !/\{c2\}/i.test(l[0])),
+      tl = S.titles.filter(okC).length ? S.titles.filter(okC) : SUBJ.any.titles.filter(okC), t = tl[(seed - 1) % tl.length];
     const title = fill(t[es ? 1 : 0], v, es);
     let note = "";
     if (tone !== "none") {
-      const pool = (MORE[p.subj] && MORE[p.subj][tone] || []).concat(MORE[p.subj] && MORE[p.subj][tone] || []).concat(ANY[tone]); /* subject lines twice as likely */
+      const pool = (MORE[p.subj] && MORE[p.subj][tone] || []).concat(MORE[p.subj] && MORE[p.subj][tone] || []).concat(ANY[tone]) /* subject lines twice as likely */
+        .filter(okC); /* no colour lines when the colours are unknown */
       note = fill(pool[(seed * 3 + (tone === "sweet" ? 1 : tone === "museum" ? 2 : 0)) % pool.length][es ? 1 : 0], v, es);
     }
     const line = `${v.Kid}, ${es ? v.age + " años" : "age " + v.age} \u00b7 ${(MED[p.medium] || MED.mixed)[es ? 1 : 0]} ${es ? "sobre papel" : "on paper"}`;

@@ -8,7 +8,7 @@ Everything the real store needs lives here and on the `shopify-theme` branch, so
 |---|---|
 | branch `shopify-theme` | The full store theme (built on Shopify's free Dawn theme). My First Art Book is the lead on the homepage. Product pages use taps for every choice; only names are typed. |
 | `shopify/hero-house-theme.zip` | The same theme as one file, for Online Store > Themes > Add theme > Upload zip file. Rebuild it with `shopify/make-theme-zip.sh`. |
-| `shopify/products.csv` | All 13 products (12 books and the art calendar) with prices, editions, photos, SEO text and the Books and Calendars collections. Rebuild it with `python3 shopify/make-csv.py`. |
+| `shopify/products.csv` | All 14 products (13 books and the art calendar) with prices, editions, photos, SEO text and the Books and Calendars collections. Rebuild it with `python3 shopify/make-csv.py`. |
 | `shopify/products.json` | The same products in Shopify's API format (source for the CSV). |
 | `shopify/images/` | Product photos the import pulls in (public links to this repo). |
 | `shopify/policies/` | Refund and shipping policies, plus a privacy note. No delivery dates anywhere. |

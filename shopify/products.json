@@ -806,6 +806,62 @@
   }
  },
  {
+  "handle": "goodnight-little-hero",
+  "input": {
+   "title": "Goodnight, Little Hero",
+   "handle": "goodnight-little-hero",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "bedtime",
+    "book"
+   ],
+   "descriptionHtml": "<p>Five short, calming bedtime stories, and your child is the hero of every one. A few taps for their name, their bedtime buddy and what they love, then see the whole book free.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, five stories</strong></p><h3>How it works</h3><ol><li><strong>Tap a few things.</strong> Their name, age, bedtime buddy (bunny, teddy, puppy or dragon), what they love (space, the ocean or dinosaurs) and who tucks them in.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>Add a photo if you like.</strong> The last page puts your photo of them beside the hero in the book.</li><li><strong>We print it.</strong> A hardcover, made in the USA.</li></ol><h3>Inside the book</h3><ul><li>Five stories, about three minutes each, each one quieter than the last</li><li>A first story about what they love: the moon, a humming whale or the littlest dinosaur</li><li>Their own bedtime buddy in its own story</li><li>The last train to Sleepytown and the garden that closes its eyes</li><li>Goodnight to the people who tuck them in, by name</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does the hero look like my child?</strong><br>The hero is drawn small, in hooded star pajamas, so every child can see themselves in it. Your photo goes on the last page.</p><p><strong>How long is each story?</strong><br>About three minutes read aloud. Each one gets slower and quieter toward the end.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "seo": {
+    "title": "Goodnight, Little Hero | Hero House Books",
+    "description": "Five short, calming bedtime stories starring your child. Pick their name, bedtime buddy and what they love, and see the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/goodnight.webp",
+     "alt": "The book Goodnight, Nora on a nightstand beside a warm lamp and a plush bunny, with a copy open to a watercolor moon over a sleeping town",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "59.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "art-calendar",
   "input": {
    "title": "Art Calendar",

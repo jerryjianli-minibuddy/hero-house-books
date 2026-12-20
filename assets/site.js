@@ -89,7 +89,7 @@ function chrome(){
   document.body.append(d);
   document.addEventListener("click",e=>{const t=e.target.closest("[data-soon]");if(t){e.preventDefault();d.showModal();}});
   /* tap choices: set the hidden input and tell the page, as typing would */
-  document.addEventListener("click",e=>{const b=e.target.closest(".tapset button");if(!b)return;e.preventDefault();const s=b.closest(".tapset"),h=s.querySelector("input");
+  document.addEventListener("click",e=>{const b=e.target.closest(".tapset button");if(!b)return;e.preventDefault();const s=b.closest(".tapset"),h=s.querySelector("input");if(!h)return;
     s.querySelectorAll("button").forEach(x=>x.setAttribute("aria-checked",x===b));h.value=b.dataset.v;
     h.dispatchEvent(new Event("input",{bubbles:true}));h.dispatchEvent(new Event("change",{bubbles:true}));});
   document.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.closest(".tapset button");if(!b||!/^Arrow/.test(e.key))return;e.preventDefault();

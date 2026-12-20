@@ -869,3 +869,4 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .em-btns{display:flex;flex-wrap:wrap;gap:8px}
 .em-btn{display:inline-block;border:1.5px solid #127b80;color:#127b80;border-radius:999px;padding:8px 14px;font:600 14px var(--body)}
 .em-btn.pri{background:#127b80;color:#fff}
+.cal-photo{max-width:520px}

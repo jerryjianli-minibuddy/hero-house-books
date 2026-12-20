@@ -2,7 +2,7 @@
    Sample text uses {Tokens} filled from the names a shopper types; defaults come from each field's def. */
 window.HHGifts=[
 {
- id:"fridge-gallery", artUp:60, gcopy:true, sibIdx:1, sib:["A gallery for {Kid}\u2019s brother, sister or cousin","Their own art book, same frames and layout."], look:4, photo:"A fridge covered in children's drawings, with an open art book of the same drawings on the counter below", name:"The Fridge Gallery", short:"Maya's Year in Art",
+ id:"fridge-gallery", artUp:60, gcopy:true, sibIdx:1, sib:["A gallery for {Kid}\u2019s brother, sister or cousin","Their own art book, same frames and layout."], look:4, photo:"An open hardcover book of a child's crayon drawings on a kitchen table, next to the closed book with a rainbow cat on the cover, and a fridge full of drawings behind", name:"The Fridge Gallery", short:"Maya's Year in Art",
  tags:["kids","parents","grandparents"], forLine:"For the artist, and the grandparents who want copies", card:"kidRocket",
  tagline:"Snap their school art all year. We turn it into a private online gallery and, in June, a hardcover book of the year.",
  price:69, priceNote:"40-page hardcover, up to 60 pieces, online gallery included",
@@ -23,7 +23,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"in-my-words", gcopy:true, sib:["Same book by {Kid}\u2019s brother, sister or cousin","Same questions about {Rel}, their own answers and drawings."], book:true, fillDemo:{raw:"photo-steps-raw",done:"photo-steps"}, bookNote:"Leo, his dad, the answers and the drawings are made up.", photo:"A hardcover book titled Mom, According to Ava with a child's drawing on the cover, next to tulips on a sunny table", name:"In My Words", short:"Dad, According to Leo",
+ id:"in-my-words", gcopy:true, sib:["Same book by {Kid}\u2019s brother, sister or cousin","Same questions about {Rel}, their own answers and drawings."], book:true, fillDemo:{raw:"photo-steps-raw",done:"photo-steps"}, bookNote:"Leo, his dad, the answers and the drawings are made up.", photo:"The hardcover book Dad, According to Leo propped on a sunny kitchen table, with a second copy open to a crayon drawing and a box of crayons", name:"In My Words", short:"Dad, According to Leo",
  tags:["parents"], forLine:"For Mom, Dad or a grandparent, from the kids", card:"kidDad",
  tagline:"Your child describes Mom, Dad or a grandparent in their own words. Every answer goes in the book exactly as they said it, next to their own drawings.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, about 26 pages, free shipping on two books",
@@ -45,7 +45,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"two-sides", book:true, fillDemo:{raw:"photo-early-raw",done:"photo-early"}, bookNote:"Marcus, Dana, their answers and their photos are made up.", upload:{coverWhat:"one cover picture",coverBtn:"Add a cover picture",coverDone:"Your picture is on the cover. In a real book an artist can turn it into a watercolor sketch.",doneAlt:"The same photo with a few white ink doodles drawn on it",doneSub:"A few ink doodles drawn to fit your picture.",pageSub:"Right next to both of your answers."}, photo:"A couple on the sofa with tea, looking through a book with a photo of the two of them on a date", name:"Two Sides of Us", short:"Marcus and Dana, Ten Years",
+ id:"two-sides", book:true, fillDemo:{raw:"photo-early-raw",done:"photo-early"}, bookNote:"Marcus, Dana, their answers and their photos are made up.", upload:{coverWhat:"one cover picture",coverBtn:"Add a cover picture",coverDone:"Your picture is on the cover. In a real book an artist can turn it into a watercolor sketch.",doneAlt:"The same photo with a few white ink doodles drawn on it",doneSub:"A few ink doodles drawn to fit your picture.",pageSub:"Right next to both of your answers."}, photo:"The book Two Sides of Us on a linen sofa, with a copy open to watercolor sketches of a first date and two coffee mugs beside it", name:"Two Sides of Us", short:"Marcus and Dana, Ten Years",
  tags:["partner"], forLine:"For a husband, wife or partner, or for your parents' anniversary", card:"couple",
  tagline:"You both answer the same questions, separately. The book puts your answers side by side, and neither of you sees the other's until it's opened.",
  price:49, priceNote:"Hardcover, 32 pages, free shipping on two books",
@@ -66,7 +66,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"grandpas-stories", look:3, photo:"A grandparent's hands holding a book of old family photos while a grandchild points at one", name:"Tell Me When You Were Little", short:"Grandpa Walt's Stories",
+ id:"grandpas-stories", look:3, photo:"The book Grandpa Walt's Stories on an old oak table, with a copy open to a pencil drawing of a pickup truck and an old farmhouse photo", name:"Tell Me When You Were Little", short:"Grandpa Walt's Stories",
  tags:["grandparents"], forLine:"For a grandparent, and for the grandkids after", card:"porch",
  tagline:"A grandparent tells us six stories, one a week, by phone. We turn them into an illustrated hardcover, with a code on each chapter to hear their voice.",
  price:89, priceNote:"Hardcover, 40 pages, voice recordings kept online",
@@ -86,7 +86,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"the-year-you-were", gcopy:true, series:true, sibIdx:1, sib:["Same book starring {Kid}\u2019s brother, sister or cousin","Their own year, with the same look and keepsake pages."], look:4, photo:"A fifth birthday table with a cake, party hats and a child's hands on an illustrated picture book", name:"The Year You Were Five", short:"Ava at Five",
+ id:"the-year-you-were", gcopy:true, series:true, sibIdx:1, sib:["Same book starring {Kid}\u2019s brother, sister or cousin","Their own year, with the same look and keepsake pages."], look:4, photo:"The book Ava at Five on a party table with balloons and cake, with a copy open to a number five made of balloons", name:"The Year You Were Five", short:"Ava at Five",
  tags:["kids"], forLine:"For a child's birthday, from parents or grandparents", card:"cake",
  tagline:"One small book every birthday: what they said, loved and feared that year, and a letter from you. By eighteen it's a shelf of who they were.",
  price:49, priceNote:"Hardcover, 32 pages, free shipping on two books",
@@ -107,7 +107,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"big-sibling", gcopy:true, sibIdx:1, sib:["A book for another big kid","Each big brother or sister gets their own book, with their own photos and jobs."], name:"Big Sister, Big Brother", short:"Mia Is Going to Be a Big Sister",
+ id:"big-sibling", gcopy:true, sibIdx:1, sib:["A book for another big kid","Each big brother or sister gets their own book, with their own photos and jobs."], photo:"The book Mia Is Going to Be a Big Sister on a nursery dresser, next to a mint baby blanket and a stuffed bunny", name:"Big Sister, Big Brother", short:"Mia Is Going to Be a Big Sister",
  tags:["kids","grandparents"], forLine:"For a child about to become a big sister or brother", card:"bigSib",
  tagline:"A book that stars your child, not a cartoon family: their photos, their room, the new baby's real name and the jobs only a big sister or brother can do. Read it together before the baby comes.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 32 pages, free shipping on two books",
@@ -129,7 +129,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"our-pet", name:"All About Our Pet", short:"All About Biscuit",
+ id:"our-pet", photo:"The book All About Biscuit on a living room rug, with a copy open to drawings of a golden puppy, next to a dog toy and leash", name:"All About Our Pet", short:"All About Biscuit",
  tags:["parents","kids"], forLine:"For a dog or cat the family loves, or one you're missing", card:"pet",
  tagline:"Send photos of your dog or cat and a few answers. We make a funny, true book about them: the favorite spot, the worst crime, the way they say hello. A gentle Forever edition remembers a pet you've lost.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 32 pages, free shipping on two books",
@@ -150,7 +150,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"far-youve-come", gcopy:true, name:"Look How Far You've Come", short:"Look How Far You've Come, Nia",
+ id:"far-youve-come", gcopy:true, photo:"The book Look How Far You've Come, Nia on a desk with a graduation cap and flowers, with a copy open to watercolors of a girl walking to school", name:"Look How Far You've Come", short:"Look How Far You've Come, Nia",
  tags:["kids","parents"], forLine:"For a graduate, from preschool to high school", card:"grad",
  tagline:"One photo from every year, from the very first to the last, with a line about who they were that year. It ends with a letter from you. For preschool, kindergarten, 8th grade and high school graduations.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 32 pages, free shipping on two books",
@@ -171,7 +171,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"in-loving-memory", gcopy:true, multi:true, name:"In Loving Memory", short:"Remembering Grandma Rose",
+ id:"in-loving-memory", gcopy:true, multi:true, photo:"Two copies of the book Remembering Grandma Rose on a side table, with reading glasses, a cup of tea and pink roses", name:"In Loving Memory", short:"Remembering Grandma Rose",
  tags:["grandparents","parents"], forLine:"For a family missing a grandparent or parent", card:"oldPhoto",
  tagline:"Family photos and the memories everyone writes in, made into one keepsake book about a grandparent or parent who has died. A copy for every brother's and sister's house.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 32 pages, every extra copy half off",
@@ -192,7 +192,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"welcome-baby", gcopy:true, name:"Welcome to the World", short:"Welcome to the World, Luna",
+ id:"welcome-baby", gcopy:true, photo:"The book Welcome to the World, Luna on a nursery armchair, with a copy open to a watercolor moon and tiny footprints, next to a knit baby hat", name:"Welcome to the World", short:"Welcome to the World, Luna",
  tags:["kids","parents"], forLine:"For a new baby, from the parents or the shower guests", card:"kidBaby",
  tagline:"The first ultrasound, the nursery, the first photos and a letter from Mom and Dad, made into the baby's very first book. Shower guests can each add a wish and chip in together.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 32 pages, free shipping on two books",
@@ -213,7 +213,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"from-all-of-us", look:3, photo:"Coworkers gathered around a desk with an open book of handwritten thank-you notes and flowers", name:"From All of Us", short:"Thank You, Denise",
+ id:"from-all-of-us", look:3, photo:"The book Thank You, Denise on an office desk, with a copy open to a collage of handwritten notes, next to sunflowers and coffee", name:"From All of Us", short:"Thank You, Denise",
  tags:["coworkers"], forLine:"For a coworker, coach, teacher or graduate, from the whole group", card:"office",
  tagline:"Everyone adds a memory through one link. We turn the notes into a real hardcover for a retirement, a farewell, a graduation or the end of the season.",
  price:79, priceNote:"Hardcover, 40 pages, about $4 each when 20 people chip in",
@@ -233,7 +233,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"family-epic", gcopy:true, look:3, photo:"An open comic book of a family canoe trip on a dock by a misty cypress lake", name:"The Family Epic", short:"The Parkers and the Gator of Caddo Lake",
+ id:"family-epic", gcopy:true, look:3, photo:"The comic book The Parkers and the Gator of Caddo Lake on a lake dock, with a copy open to comic panels of a family canoe trip", name:"The Family Epic", short:"The Parkers and the Gator of Caddo Lake",
  tags:["kids","parents"], forLine:"For the whole family, about a trip you took", card:"lake",
  tagline:"Send photos and the story of a real family trip. We turn it into a comic book where your family are the heroes, and the dramatic parts get more dramatic.",
  price:49, priceNote:"Comic book hardcover, 32 pages, free shipping on two books",

@@ -91,13 +91,20 @@ function chrome(){
   head.innerHTML=ES?`<div class="testbar">Sitio de prueba. Todas las personas, frases, dibujos y fotos son inventados, y nada está a la venta todavía. <b lang="en">Spanish text not yet checked by a native speaker.</b></div>
   <div class="offerbar"><b>Compra uno y el segundo libro va a mitad de precio.</b> Uno para mamá, otro para la abuela. Sin código.</div>
   <header class="site-head"><div class="wrap"><a class="brand" href="${root}es.html">${logo}Hero House Books</a>
-  <nav class="nav" aria-label="Menú"><a href="${root}es.html#libros"><b>Empieza tu libro</b></a><a href="${root}es.html#libros">Todos los libros</a><a href="${root}es.html#como">Cómo funciona</a><a class="lang-sw" href="${enUrl}" lang="en" hreflang="en">English</a></nav></div></header>`:`<div class="testbar">Test site. Every person, quote, drawing and photo here is made up, and nothing is for sale yet.</div>
+  <nav class="nav" aria-label="Menú"><a href="${root}es.html#libros">Todos los libros</a><a class="nav-hide" href="${root}es.html#como">Cómo funciona</a><a class="lang-sw" href="${enUrl}" lang="en" hreflang="en">English</a><a class="nav-cta" href="${root}es.html#libros">Empieza tu libro</a></nav></div></header>`:`<div class="testbar">Test site. Every person, quote, drawing and photo here is made up, and nothing is for sale yet.</div>
   <div class="offerbar"><b>${OFFER}.</b> One for Mom, one for Grandma. No code needed.</div>
   <header class="site-head"><div class="wrap"><a class="brand" href="${root}index.html">${logo}Hero House Books</a>
-  <nav class="nav" aria-label="Main"><a href="${root}choose.html"><b>Start your book</b></a><a href="${root}valentines.html">Valentine's</a><a href="${root}mothers-day.html">Mother's Day</a><a href="${root}fathers-day.html">Father's Day</a><a href="${root}art-box.html">Art Box</a><a href="${root}index.html#gifts">All gifts</a><a href="${root}index.html#how">How it works</a><a href="${root}gallery/maya.html">Sample gallery</a><a class="lang-sw" href="${root}es.html" lang="es" hreflang="es">Español</a></nav></div></header>`;
+  <nav class="nav" aria-label="Main"><a href="${root}index.html#gifts">All books</a><a href="${root}index.html?for=kids#gifts">For kids</a><a href="${root}index.html?for=grandparents#gifts">For grandparents</a><a class="nav-hide" href="${root}index.html#occasions">Occasions</a><a class="nav-hide" href="${root}index.html#how">How it works</a><a class="lang-sw" href="${root}es.html" lang="es" hreflang="es">Español</a><a class="nav-cta" href="${root}choose.html">Start your book</a></nav></div></header>`;
   document.body.prepend(...head.childNodes);
   const foot=document.createElement("footer");foot.className="site-foot";
-  foot.innerHTML=ES?`<div class="wrap"><span>Hero House Books. Palabras reales, dibujos reales, impreso en Estados Unidos.</span><span>Un sitio de prueba: sin pedidos, sin archivos subidos, nada se guarda.</span></div>`:`<div class="wrap"><span>Hero House Books. Real words, real drawings, printed in the USA.</span><span>A test site: no orders, no uploads, nothing saved.</span></div>`;
+  foot.innerHTML=ES?`<div class="wrap"><div class="foot-grid"><div class="foot-brand"><span class="brand">${logo}Hero House Books</span><p>Libros que tienen de protagonista a quien más quieres. Impresos en Estados Unidos.</p></div>
+   <div><h4>Libros</h4><ul><li><a href="${root}es.html#libros">Todos los libros</a></li><li><a href="${root}es.html#como">Cómo funciona</a></li><li><a href="${root}index.html">English</a></li></ul></div>
+   <div><h4>Ayuda</h4><ul><li><a href="${root}emails.html">Los correos que recibes</a></li><li><a href="${root}thanks.html">Después de pedir</a></li></ul></div><div></div></div>
+   <div class="foot-bottom"><span>© Hero House Books. Palabras reales, dibujos reales, impreso en Estados Unidos.</span><span>Un sitio de prueba: sin pedidos, sin archivos subidos, nada se guarda.</span></div></div>`:`<div class="wrap"><div class="foot-grid"><div class="foot-brand"><span class="brand">${logo}Hero House Books</span><p>Books that star the people you love, in their own words and drawings. Printed in the USA.</p></div>
+   <div><h4>Books</h4><ul><li><a href="${root}index.html#gifts">All books</a></li><li><a href="${root}gifts/fridge-gallery.html">My First Art Book</a></li><li><a href="${root}gifts/goodnight.html">Goodnight, Little Hero</a></li><li><a href="${root}calendar.html">Art calendar</a></li><li><a href="${root}clients.html">Client gifts</a></li></ul></div>
+   <div><h4>Occasions</h4><ul><li><a href="${root}valentines.html">Valentine's Day</a></li><li><a href="${root}lunar-new-year.html">Lunar New Year</a></li><li><a href="${root}mothers-day.html">Mother's Day</a></li><li><a href="${root}fathers-day.html">Father's Day</a></li><li><a href="${root}teacher.html">Teacher thank-you</a></li></ul></div>
+   <div><h4>Help</h4><ul><li><a href="${root}index.html#how">How it works</a></li><li><a href="${root}index.html#faq">Questions</a></li><li><a href="${root}emails.html">The emails you get</a></li><li><a href="${root}art-box.html">Free Art Box</a></li><li><a href="${root}es.html" lang="es">En español</a></li></ul></div></div>
+   <div class="foot-bottom"><span>© Hero House Books. Real words, real drawings, printed in the USA.</span><span>A test site: no orders, no uploads, nothing saved.</span></div></div>`;
   document.body.append(foot);
   const d=document.createElement("dialog");d.id="soon";
   d.innerHTML=ES?`<div class="dlg"><h3>Todavía no tomamos pedidos</h3><p>Este es un sitio de prueba para probar ideas. Nada de lo que hagas aquí se guarda ni se cobra.</p><form method="dialog"><button class="btn">Entendido</button></form></div>`:`<div class="dlg"><h3>Not taking orders yet</h3><p>This is a test site for trying out ideas. Nothing you click here is saved or charged.</p><p class="notice">After a real order you'd see <a href="${root}thanks.html${document.body.dataset.gift?"?gift="+document.body.dataset.gift:""}">this thank-you page</a>, with a free printable "on its way" card and a $10 code to share.</p><form method="dialog"><button class="btn">Got it</button></form></div>`;
@@ -128,24 +135,46 @@ function book(el,g,given){
 }
 const img=(n,alt,cls,sm)=>`<img${cls?` class="${cls}"`:""} src="${root}assets/img/${n}${sm?"-sm":""}.webp" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 const pic=g=>g.photo?img(g.id,g.photo,"",true):fillSvg(art(g.card));
-function card(g){return `<a class="card" href="${root}gifts/${g.id}.html" data-tags="${g.tags.join(" ")}"><div class="art">${pic(g)}</div><div class="body"><span class="for">${esc(g.forLine)}</span><h3>${esc(g.name)}</h3><p>${esc(g.tagline)}</p><span class="price">$${g.price} <small>2nd book half off</small></span></div></a>`;}
+function card(g){return `<a class="card" href="${root}gifts/${g.id}.html" data-tags="${g.tags.join(" ")}"><div class="art">${pic(g)}</div><div class="body"><span class="for">${esc(g.forLine)}</span><h3>${esc(g.name)}</h3><p>${esc(g.tagline)}</p><span class="price">$${g.price} <small>2nd book half off</small></span><span class="card-cta">Personalize</span></div></a>`;}
 const giftUrl=(g,given,need)=>{const q=new URLSearchParams();g.fields.forEach(f=>{if(given&&given[f.k]!==undefined&&String(given[f.k]).trim()!=="")q.set(f.k,given[f.k]);});if(need)q.set("need",iso(need));const s=q.toString();return `${root}gifts/${g.id}.html${s?"?"+s:""}`;};
 
 /* ---------- home ---------- */
 function home(){
   const grid=document.getElementById("grid");if(!grid)return;
   grid.innerHTML=G.map(card).join("");
+  /* bestsellers row (home v2): a badge on each, same card as the catalog */
+  const best=document.getElementById("best-grid");
+  if(best){const B=[["fridge-gallery","Bestseller"],["goodnight","New"],["in-my-words","Most gifted"],["the-year-you-were",""]];
+    best.innerHTML=B.map(([id,b])=>{const g=G.find(x=>x.id===id);return g?card(g).replace('<div class="art">',`<div class="art">${b?`<span class="badge">${b}</span>`:""}`):"";}).join("");}
   const q=document.getElementById("quote-art");if(q)q.innerHTML=img("fridge-gallery","A fridge covered in children's drawings, with an open hardcover book of the same drawings on the counter below");
   const chips=document.querySelectorAll("#gifts .chips button");
-  chips.forEach(c=>c.addEventListener("click",()=>{chips.forEach(x=>x.setAttribute("aria-pressed",x===c));const t=c.dataset.tag;
-    grid.querySelectorAll(".card").forEach(k=>k.hidden=!(t==="all"||k.dataset.tags.split(" ").includes(t)));}));
+  const filter=t=>{chips.forEach(x=>x.setAttribute("aria-pressed",x.dataset.tag===t));grid.querySelectorAll(".card").forEach(k=>k.hidden=!(t==="all"||k.dataset.tags.split(" ").includes(t)));};
+  chips.forEach(c=>c.addEventListener("click",()=>filter(c.dataset.tag)));
+  /* ?for=kids#gifts (from the header and the "who is it for" tiles) opens the catalog already filtered */
+  const pre=new URLSearchParams(location.search).get("for");
+  if(pre&&[...chips].some(c=>c.dataset.tag===pre))filter(pre);
+  document.querySelectorAll('a[href^="?for="]').forEach(a=>a.addEventListener("click",e=>{const t=new URLSearchParams(a.getAttribute("href").split("#")[0].slice(1)).get("for");if(!t)return;e.preventDefault();filter(t);history.replaceState(null,"",`?for=${t}#gifts`);document.getElementById("gifts").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}));
+  tryIt();
+}
+/* "Type a name. Watch it become a book." on the home page: the Goodnight cover and last page update as they type */
+function tryIt(){
+  const nm=document.getElementById("try-name");if(!nm)return;
+  const title=document.getElementById("try-title"),pg=document.getElementById("try-page"),go=document.getElementById("try-go"),bud=document.getElementById("try-buddy");
+  let buddy="Bunny";
+  const clean=v=>v.replace(/[^\p{L}\p{M}' .-]/gu,"").replace(/\s+/g," ").trim().slice(0,14);
+  const show=pop=>{const n=clean(nm.value)||"Nora";title.textContent=`Goodnight, ${n}`;pg.querySelector("[data-n]").textContent=n;pg.querySelector("[data-b]").textContent=buddy;
+    const q=new URLSearchParams({gift:"goodnight"});if(clean(nm.value))q.set("Kid",n);q.set("Buddy",buddy);go.href=`start.html?${q}`;go.textContent=clean(nm.value)?`See ${n}'s whole book`:"See the whole book";
+    if(pop){[title,pg].forEach(el=>{el.classList.remove("h-pop");void el.offsetWidth;el.classList.add("h-pop");});}};
+  nm.addEventListener("input",()=>show(false));nm.addEventListener("change",()=>show(true));
+  bud.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;buddy=b.dataset.v;bud.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));show(true);});
+  show(false);
 }
 
 /* ---------- Spanish home (es.html): every book, written in Spanish, at the same price ---------- */
 function esHome(){
   if(document.body.dataset.page!=="es-home"||!ES)return;
   const grid=document.getElementById("grid");
-  grid.innerHTML=G.map(g0=>{const g=esGift(g0);return `<a class="card" href="${esStartUrl(g0)}" data-tags="${g0.tags.join(" ")}"><div class="art">${pic(g0)}</div><div class="body"><span class="for">${esc(g.forLine)}</span><h3>${esc(g.name)}</h3><p>${esc(g.tagline)}</p><span class="price">$${g0.price} <small>2.º libro a mitad de precio</small>${bedOk(g0)?` <small class="bed-tag">Edición para dormir gratis</small>`:""}</span></div></a>`;}).join("");
+  grid.innerHTML=G.map(g0=>{const g=esGift(g0);return `<a class="card" href="${esStartUrl(g0)}" data-tags="${g0.tags.join(" ")}"><div class="art">${pic(g0)}</div><div class="body"><span class="for">${esc(g.forLine)}</span><h3>${esc(g.name)}</h3><p>${esc(g.tagline)}</p><span class="price">$${g0.price} <small>2.º libro a mitad de precio</small>${bedOk(g0)?` <small class="bed-tag">Edición para dormir gratis</small>`:""}</span><span class="card-cta">Personalizar</span></div></a>`;}).join("");
   const q=document.getElementById("quote-art");if(q)q.innerHTML=img("fridge-gallery","Un refri lleno de dibujos de niños, con un libro de pasta dura abierto con los mismos dibujos en la mesa");
   const chips=document.querySelectorAll("#libros .chips button");
   chips.forEach(c=>c.addEventListener("click",()=>{chips.forEach(x=>x.setAttribute("aria-pressed",x===c));const t=c.dataset.tag;
@@ -524,6 +553,8 @@ function ded(g,given,bk){
     note.textContent=`This is how it prints on page 1${bk?", and it's on page 1 of the book below too":""}. In a real book we lift the writing off the paper and keep every stroke. We never retype it.`;e.target.value="";};
   rs.onclick=()=>{if(dedUrl)URL.revokeObjectURL(dedUrl);dedUrl=null;dedSample(g,given);rs.hidden=true;if(bk)bk.dedication(null);note.textContent="Your photo stays on this device. Nothing is uploaded.";};
 }
+/* gift page v2: what every book comes with, right under the price */
+const PB_ICONS=[[`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`,"Every page free to preview before you pay"],[`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>`,"Your names and details on every page"],[`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>`,"Hardcover, printed in the USA"],[`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`,"One free round of changes"]];
 function gift(){
   const id=document.body.dataset.gift;if(!id)return;const g=G.find(x=>x.id===id);if(!g)return;
   document.title=`${g.name} | Hero House Books`;
@@ -535,10 +566,14 @@ function gift(){
   main.innerHTML=`<div class="wrap">
   <section class="p-hero"><div class="stack-lg">${qs.get("helper")==="1"?`<p class="hp-banner"><b>Secret helper:</b> every preview and email goes to you, never to ${esc(vars(g,given).Rel||"them")}.</p>`:""}${packBanner(g)}${qs.get("hint")==="1"?`<p class="hp-banner"><b>Someone dropped you a hint.</b> This is the book they'd love, with the names already in.</p>`:""}<div class="stack"><span class="eyebrow">${esc(g.forLine)}</span><h1>${esc(g.name)}</h1><p class="lede">${esc(g.tagline)}</p></div>
    <div><div class="price-big" id="price-big">$${g.price}</div><p class="notice" id="price-note">${esc(g.priceNote)}</p></div>
+   <ul class="p-benefits">${PB_ICONS.map(([ic,t])=>`<li>${ic}<span>${t}</span></li>`).join("")}</ul>
+   <div class="p-cta-row"><a class="btn lg block" id="start-btn" href="${startUrl(g,given)}">Personalize this book</a>
+    <div class="p-sub-ctas">${full?`<a href="#look">See every page</a>`:""}<a href="${root}choose.html">Not sure? Help me choose</a><a href="#savep">Email me my preview</a>${hintOk(g)?`<a href="#hint">Drop a hint</a>`:""}</div></div>
+   <p class="p-extras-h">Make it extra special</p>
    ${heirOk(g)?`<fieldset class="pair" id="edition"></fieldset>`:""}<div id="more"></div><div id="bi"></div><div id="wall"></div>
    <fieldset class="pair" id="pair"></fieldset>${voiceOk(g)?`<div class="voice" id="voice"></div>`:""}<div id="shipbar"></div>${chipOk(g)?`<p class="notice chip-line">Splitting it with others? <a href="#chip">Chip in together</a> and everyone adds what they like.</p>`:""}
    <dl class="facts">${g.facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>
-   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="start-btn" href="${startUrl(g,given)}">Start this gift</a>${full?`<a class="btn ghost" href="#look">See every page</a>`:""}<a class="btn ghost" href="${root}choose.html">Not sure? Help me choose</a><a class="btn ghost" href="#savep">Email me my preview</a>${hintOk(g)?`<a class="btn ghost" href="#hint">Drop a hint</a>`:""}</div>
+   <a class="btn lg block" href="${startUrl(g,given)}" data-start2>Personalize this book</a>
    <p class="notice rv-line">Every order comes with a free printable "on its way" card and the full preview pages to show on the day. <a id="rv-link" href="${revealUrl(g,given)}">See the card</a></p></div>
    <div class="stack-lg">${g.photo?`<figure class="p-photo">${img(g.id,g.photo)}</figure>`:""}${full?"":`<div class="book" id="book" tabindex="0" aria-label="Sample book"></div>`}
     ${full?"":`<form class="panel" id="mine" onsubmit="return false"><h3>Make the sample yours</h3><p class="notice">Type real names to see how your book would read. Nothing is saved.</p>
@@ -565,7 +600,7 @@ function gift(){
   const shipEl=document.getElementById("shipbar");let chipSync=null;
   /* the Start button carries what's been picked on this page into the preview and checkout */
   const sUrl=()=>startUrl(g,given,{ed:ed==="heirloom"?"heirloom":"",two:pick==="none"||pick==="sib"?"":pick==="0"&&g.gcopy?"copy":HERO[g.id]&&HERO[g.id][2]===+pick?"hero":"p"+pick,voice:vc&&vc.on()?"1":"",bi:bi?lang:"",more:more?"1":"",wall:wall?"1":""});
-  const showShip=()=>{const sub=p1()+ext()+(vc&&vc.on()?VOICE:0)+wp();shipEl.innerHTML=shipBarHtml(sub,pick==="none"?g:null);if(chipSync)chipSync(sub);const sb=document.getElementById("start-btn");if(sb)sb.href=sUrl();};
+  const showShip=()=>{const sub=p1()+ext()+(vc&&vc.on()?VOICE:0)+wp();shipEl.innerHTML=shipBarHtml(sub,pick==="none"?g:null);if(chipSync)chipSync(sub);const sb=document.getElementById("start-btn");if(sb)sb.href=sUrl();document.querySelectorAll("[data-start2]").forEach(a=>a.href=sUrl());};
   const showPair=()=>{pairEl.innerHTML=pairHtml(g,vars(g,given),pick,sibName,p1(),ship,note,ed==="heirloom",copies);const gs=bi&&pairEl.querySelector("label.gcopy small");if(gs)gs.textContent=`The same book in English and ${langName(lang)}, so they read it in their own language. One tap, half off.`;if(vc)vc.total();showShip();};showPair();
   main.addEventListener("change",e=>{if(e.target.id==="voice-on")showShip();});
   ded(g,given,full?bk:null);
@@ -590,7 +625,7 @@ function gift(){
   const hintSync=hint(g,given);chipSync=chip(g,given,()=>ed);showShip();
   const serEl=document.getElementById("series");const showSeries=()=>{if(serEl)serEl.innerHTML=seriesHtml(vars(g,given));};showSeries();
   document.getElementById("app").addEventListener("input",e=>{if(!e.target.closest("#mine,#mine-book"))return;
-    const k=e.target.dataset.k;if(k){given[k]=e.target.value;bk.update(given);showPair();showSeries();document.getElementById("rv-link").href=revealUrl(g,given);document.getElementById("start-btn").href=sUrl();dedSample(g,given);if(hintSync)hintSync();}
+    const k=e.target.dataset.k;if(k){given[k]=e.target.value;bk.update(given);showPair();showSeries();document.getElementById("rv-link").href=revealUrl(g,given);document.getElementById("start-btn").href=sUrl();document.querySelectorAll("[data-start2]").forEach(a=>a.href=sUrl());dedSample(g,given);if(hintSync)hintSync();}
   });
 }
 

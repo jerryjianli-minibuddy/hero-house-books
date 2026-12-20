@@ -2,68 +2,149 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@500&family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@500&family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <title>Hero House Books</title>
 <meta name="description" content="Test site: books about the people you love, in their own words.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-root="">
-<main id="app"><div class="wrap">
-<section class="hero">
- <div class="stack-lg">
-  <div class="stack"><span class="eyebrow">My First Art Book</span>
-  <h1>The fridge is full. Make their art a real book.</h1>
-  <p class="lede">Snap each drawing as it comes home. We clean it up, share a private gallery with the grandparents, and make the year into a hardcover whenever you're ready. The originals stay home.</p>
-  <p class="offer-line"><b>$69, and it ships free.</b> A 40-page hardcover of up to 60 pieces, with the online gallery included. A copy for the grandparents is half off, $34.50.</p></div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="start.html?gift=fridge-gallery">Start My First Art Book</a><a class="btn ghost" href="gallery/maya.html">See a sample gallery</a></div>
-  <div class="stack" style="gap:8px"><span class="notice">Or a book about someone you love, in their own words: <a href="choose.html">find yours in 6 quick taps</a>, <a href="#gifts">see all twelve</a>, or start from the occasion:</span>
-  <nav class="occasions" aria-label="Shop by occasion"><a href="choose.html?occ=birthday">Birthday</a><a href="choose.html?occ=anniversary">Anniversary</a><a href="paper-anniversary.html">1st anniversary</a><a href="choose.html?occ=mothers">Mother's Day</a><a href="choose.html?occ=fathers">Father's Day</a><a href="choose.html?occ=holidays">Holidays</a><a href="farewell.html">Retirement &amp; farewell</a><a href="choose.html?occ=teacher">Teacher thank-you</a><a href="choose.html?occ=graduation">Graduation</a><a href="choose.html?occ=baby">New baby</a></nav></div>
+<main id="app" class="home2">
+<section class="h-hero" aria-labelledby="h-title">
+ <div class="h-hero-copy">
+  <span class="eyebrow" style="color:#f6c344">Personalized hardcover books</span>
+  <h1 id="h-title">Books that star the people <em>you love.</em></h1>
+  <p class="lede">Their name, their words, their drawings, in a hardcover they'll keep for good. Tap in a few details and see every page free before you pay.</p>
+  <div class="h-hero-ctas"><a class="btn light lg" href="choose.html">Find their book</a><a class="btn ghost lg" href="#best">See bestsellers</a></div>
+  <ul class="h-hero-proof"><li>Every page free to preview</li><li>Printed in the USA</li><li>2nd book half off</li></ul>
  </div>
- <figure class="hero-quote" style="margin:0">
-  <div id="quote-art" style="border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:var(--paper)"></div>
-  <blockquote class="hand" style="margin:0">"She is rainbow because she ate a rainbow."</blockquote>
-  <small>Maya, 5, about her Rainbow Cat, in the sample <a href="gifts/fridge-gallery.html">Maya's Year in Art</a>. Maya, her art and this photo are made up for this test site.</small>
- </figure>
+ <figure class="h-hero-photo" style="margin:0"><img src="assets/img/home-hero.webp" srcset="assets/img/home-hero-sm.webp 800w, assets/img/home-hero.webp 1291w" sizes="(max-width:860px) 100vw, 55vw" alt="A mother and daughter on the sofa, the girl pointing in delight at her own name in a picture book" fetchpriority="high"><figcaption>Sample photo</figcaption></figure>
 </section>
-<section class="stack-lg" id="gifts">
- <div class="stack"><h2>Who is it for?</h2>
- <div class="chips" role="group" aria-label="Filter gifts">
+
+<div class="h-wide"><div class="h-trust">
+ <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#e6f1ee"/><path d="M10 22s4.5-7 12-7 12 7 12 7-4.5 7-12 7-12-7-12-7z" fill="none" stroke="#1d5550" stroke-width="2"/><circle cx="22" cy="22" r="3.6" fill="#1d5550"/></svg><p><b>See it all first</b><span>Every page, free, before you pay</span></p></div>
+ <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#fbf4e8"/><path d="M12 14h8a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2h-8zM32 14h-8a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h8z" fill="none" stroke="#1d5550" stroke-width="2" stroke-linejoin="round"/></svg><p><b>A real hardcover</b><span>Printed and bound in the USA</span></p></div>
+ <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#fff4d6"/><rect x="11" y="15" width="12" height="16" rx="1.5" fill="none" stroke="#1d5550" stroke-width="2"/><rect x="21" y="12" width="12" height="16" rx="1.5" fill="#fff4d6" stroke="#1d5550" stroke-width="2"/><text x="27" y="23.5" font-size="7" font-family="Inter,sans-serif" font-weight="700" fill="#1d5550" text-anchor="middle">½</text></svg><p><b>Second book half off</b><span>One for them, one for Grandma</span></p></div>
+</div></div>
+
+<section class="h-sec h-wide" aria-labelledby="who-h">
+ <div class="h-sec-head"><div><h2 id="who-h">Who are you making a book for?</h2></div></div>
+ <div class="h-who">
+  <a href="?for=kids#gifts"><img src="assets/img/the-year-you-were-sm.webp" alt="" loading="lazy"><span>Kids</span></a>
+  <a href="?for=parents#gifts"><img src="assets/img/in-my-words-sm.webp" alt="" loading="lazy"><span>Mom &amp; Dad</span></a>
+  <a href="?for=grandparents#gifts"><img src="assets/img/home-grandma-sm.webp" alt="" loading="lazy" style="object-position:40% 50%"><span>Grandparents</span></a>
+  <a href="?for=partner#gifts"><img src="assets/img/two-sides-sm.webp" alt="" loading="lazy"><span>A partner</span></a>
+  <a href="gifts/welcome-baby.html"><img src="assets/img/welcome-baby-sm.webp" alt="" loading="lazy"><span>A new baby</span></a>
+  <a href="?for=coworkers#gifts"><img src="assets/img/from-all-of-us-sm.webp" alt="" loading="lazy"><span>Teachers &amp; coworkers</span></a>
+ </div>
+</section>
+
+<section class="h-try" aria-labelledby="try-h"><div class="h-sec h-wide"><div class="h-try-grid">
+ <div class="h-try-form">
+  <span class="eyebrow">Try it now</span>
+  <h2 id="try-h">Type a name. Watch it become a book.</h2>
+  <p class="lede" style="font-size:17px">This is how every Hero House book works: a few taps, and the whole book is theirs. No account, no payment to look.</p>
+  <label>Child's first name<input id="try-name" type="text" maxlength="14" autocomplete="off" placeholder="Nora" spellcheck="false"></label>
+  <div><b style="font-size:14.5px">Their bedtime buddy</b><div class="h-try-opts" id="try-buddy" role="group" aria-label="Bedtime buddy" style="margin-top:8px">
+   <button type="button" aria-pressed="true" data-v="Bunny">Bunny</button><button type="button" aria-pressed="false" data-v="Teddy">Teddy</button><button type="button" aria-pressed="false" data-v="Puppy">Puppy</button><button type="button" aria-pressed="false" data-v="Dragon">Dragon</button></div></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="btn lg" id="try-go" href="start.html?gift=goodnight">See the whole book</a><a class="h-link" href="gifts/goodnight.html">About Goodnight, Little Hero</a></div>
+ </div>
+ <div class="h-try-stage" aria-live="polite">
+  <div class="h-cover"><img src="assets/books/goodnight/cover.webp" alt="Cover of the sample book" loading="lazy"><b id="try-title">Goodnight, Nora</b><small>Five bedtime stories</small></div>
+  <div class="h-page" id="try-page"><span class="who">5. Goodnight, House</span><p class="gn">Goodnight, front door.<br>Goodnight, stairs.<br>Goodnight, <span data-b>Bunny</span>.</p><p>And goodnight, <span data-n>Nora</span>.</p></div>
+ </div>
+</div></div></section>
+
+<section class="h-sec h-wide" id="best" aria-labelledby="best-h">
+ <div class="h-sec-head"><div><h2 id="best-h">Our most-loved books</h2><p>The ones families come back for, every birthday and holiday.</p></div><a class="h-link" href="#gifts">Shop all books</a></div>
+ <div class="cards" id="best-grid"></div>
+</section>
+
+<section class="h-wide" aria-labelledby="gma-h"><div class="h-split blush">
+ <figure><img src="assets/img/home-grandma.webp" alt="A grandmother hugging an open book while her grandson leans on her shoulder" loading="lazy"></figure>
+ <div class="h-split-copy"><span class="eyebrow" style="color:#7a2e4a">For grandparents</span><h2 id="gma-h">The gift that ends up on the nightstand, not in a drawer.</h2><p>The grandkids' own answers about them, or their own stories told over the phone and turned into a book. Add a copy for Grandma's house at half off with one tap.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="index.html?for=grandparents#gifts">Books for grandparents</a></div></div>
+</div></section>
+
+<section class="h-sec h-wide" id="occasions" aria-labelledby="occ-h">
+ <div class="h-sec-head"><div><h2 id="occ-h">A book for every moment</h2><p>Every book starts with a few answers, so start a little early.</p></div></div>
+ <div class="h-occ">
+  <a href="choose.html?occ=birthday"><div class="ph"><img src="assets/img/the-year-you-were-sm.webp" alt="" loading="lazy"></div>Birthdays<small>The Year You Were Five</small></a>
+  <a href="valentines.html"><div class="ph"><img src="assets/img/two-sides-sm.webp" alt="" loading="lazy"></div>Valentine's Day<small>Both sides of your story</small></a>
+  <a href="mothers-day.html"><div class="ph"><img src="assets/img/in-my-words-sm.webp" alt="" loading="lazy"></div>Mother's &amp; Father's Day<small>In the kids' own words</small></a>
+  <a href="choose.html?occ=baby"><div class="ph"><img src="assets/img/welcome-baby-sm.webp" alt="" loading="lazy"></div>New baby<small>Welcome to the World</small></a>
+  <a href="choose.html?occ=graduation"><div class="ph"><img src="assets/img/far-youve-come-sm.webp" alt="" loading="lazy"></div>Graduation<small>Look How Far You've Come</small></a>
+  <a href="farewell.html"><div class="ph"><img src="assets/img/from-all-of-us-sm.webp" alt="" loading="lazy"></div>Farewells &amp; thank-yous<small>From all of us</small></a>
+ </div>
+ <nav class="h-pills" aria-label="More occasions"><a href="lunar-new-year.html">Lunar New Year</a><a href="fathers-day.html">Father's Day</a><a href="paper-anniversary.html">1st anniversary</a><a href="choose.html?occ=anniversary">Anniversary</a><a href="teacher.html">Teacher thank-you</a><a href="gifts/in-loving-memory.html">In memory</a><a href="choose.html?occ=holidays">Holidays</a></nav>
+</section>
+
+<section class="h-steps-band" id="how" aria-labelledby="how-h"><div class="h-sec h-wide">
+ <div class="h-sec-head"><div><h2 id="how-h">Made in minutes, kept for years</h2></div><a class="h-link" href="emails.html">See the emails you get along the way</a></div>
+ <ol class="h-steps">
+  <li><div><b>Pick their book</b><span>Find one by who it's for, or answer six quick taps.</span></div></li>
+  <li><div><b>Tap in the details</b><span>Names, ages, a few answers. Mostly taps, hardly any typing.</span></div></li>
+  <li><div><b>See every page</b><span>Free, right away. Change anything once for free.</span></div></li>
+  <li><div><b>We print it</b><span>A hardcover made in the USA. Orders of $69 or more ship free.</span></div></li>
+ </ol>
+</div></section>
+
+<section class="h-sec h-wide" aria-labelledby="promise-h">
+ <h2 id="promise-h" style="margin-bottom:28px">Our promise</h2>
+ <div class="h-promise">
+  <div><b>Their words, never ours</b><p>We don't write the story. The people in it do.</p></div>
+  <div><b>See it before we print</b><p>Every page, exactly as it prints, and you check every name before you pay.</p></div>
+  <div><b>One honest price</b><p>The second book is always half off. No coupons to chase.</p></div>
+  <div><b>No subscription</b><p>Buy one book. We'll never auto-renew you.</p></div>
+ </div>
+</section>
+
+<section class="h-wide" aria-labelledby="gn-h"><div class="h-split night rev">
+ <figure><img src="assets/img/goodnight.webp" alt="The book Goodnight, Nora on a nightstand beside a lamp and a plush bunny" loading="lazy"></figure>
+ <div class="h-split-copy"><span class="eyebrow" style="color:#f6d77a">New</span><h2 id="gn-h">Goodnight, Little Hero</h2><p>Five short, calming bedtime stories, and your child is the hero of every one. Their name, their bedtime buddy, the people who tuck them in.</p><div><a class="btn light" href="gifts/goodnight.html">Personalize it, $59</a></div></div>
+</div></section>
+
+<section class="h-sec h-wide" id="gifts" aria-labelledby="all-h">
+ <div class="h-sec-head"><div><h2 id="all-h">Every book</h2></div>
+ <div class="chips" role="group" aria-label="Filter books">
   <button type="button" data-tag="all" aria-pressed="true">Everyone</button>
+  <button type="button" data-tag="kids" aria-pressed="false">Kids</button>
   <button type="button" data-tag="parents" aria-pressed="false">Mom and Dad</button>
   <button type="button" data-tag="grandparents" aria-pressed="false">Grandparents</button>
   <button type="button" data-tag="partner" aria-pressed="false">A partner</button>
-  <button type="button" data-tag="kids" aria-pressed="false">Kids</button>
   <button type="button" data-tag="coworkers" aria-pressed="false">Coworkers and teachers</button>
  </div></div>
  <div class="cards" id="grid"></div>
+ <p class="notice" style="margin-top:22px">Not sure which one? <a href="choose.html">Find theirs in six quick taps</a>.</p>
 </section>
-<section class="stack-lg" id="how">
- <h2>How it works</h2>
- <div class="steps">
-  <div class="step"><b>1. You gather the real stuff</b><p>Answers, drawings, stories or notes. By phone, in about 15 minutes, no app to learn.</p></div>
-  <div class="step"><b>2. A person makes the book</b><p>We keep every word as it was said. You see every page and get one free round of changes.</p></div>
-  <div class="step"><b>3. It arrives, printed in the USA</b><p>A hardcover you check page by page first. Orders of $69 or more ship free.</p></div>
- </div>
- <p class="notice"><a href="emails.html">See the emails you get along the way</a>.</p>
-</section>
-<section id="promise">
- <div class="promise">
-  <div><h3>Their words, never ours</h3><p>We don't write the story. The people in it do.</p></div>
-  <div><h3>See it before we print</h3><p>Every page, exactly as it prints, and you tick off every name before you pay.</p></div>
-  <div><h3>One honest price</h3><p>The second book is always half off, and orders of $69 or more ship free. No coupons to chase.</p></div>
-  <div><h3>No subscription</h3><p>Buy one book. We'll never auto-renew you.</p></div>
+
+<section class="h-sec h-wide" aria-labelledby="more-h" style="padding-top:0">
+ <h2 id="more-h" style="margin-bottom:24px">More from Hero House</h2>
+ <div class="h-more">
+  <a href="calendar.html" style="--tile:#fff4d6"><b>A year of their art on the wall</b><span>Twelve of their drawings, one a month. $39, or $29 with My First Art Book.</span><em>See the art calendar</em></a>
+  <a href="art-box.html" style="--tile:#e6f1ee"><b>The free Art Box</b><span>Save their drawings all year. We email everything they made in December.</span><em>Open the Art Box</em></a>
+  <a href="start.html?gift=the-year-you-were&amp;bed=1" style="--tile:#e7e4f6"><b>Free Bedtime edition</b><span>Kids' books in calm rhyme with night colors, ending with goodnight to the family by name.</span><em>See a sample</em></a>
+  <a href="clients.html" style="--tile:#f4f1ea"><b>Gifts for your clients</b><span>Realtors, dentists, pediatricians: 10 or more books at $39 each.</span><em>See client gifts</em></a>
+  <a href="reaction.html" style="--tile:#fde3d8"><b>Film them opening it</b><span>Post the moment they see their name, marked as an ad, and get $10 back.</span><em>See how it works</em></a>
+  <a href="es.html" lang="es" style="--tile:#f4c9d833"><b>¿En español?</b><span>Todos nuestros libros, escritos completamente en español, al mismo precio.</span><em>Ver los libros</em></a>
  </div>
 </section>
-<section><div class="cta-band cal-band"><div class="stack"><h2>A year of their art on the wall.</h2><p>Twelve of their drawings, one for each month, with their name on the cover. $39, or $29 with My First Art Book.</p></div><a class="btn" href="calendar.html">See the art calendar</a></div></section>
-<section><div class="cta-band lny-band"><div class="stack"><h2>Lunar New Year is Saturday, Feb 6.</h2><p>The Year of the Goat. The grandkids' words about Nai Nai or Ye Ye, in red and gold, in English and Chinese if you like. Start early: every book begins with their answers.</p></div><a class="btn" href="lunar-new-year.html">See the New Year edition</a></div></section>
-<section><div class="cta-band"><div class="stack"><h2>Valentine's Day is Sunday, Feb 14.</h2><p>The kids' words about Mom or Dad, or both sides of your story. Start early: every book begins with your answers.</p></div><a class="btn" href="valentines.html">See Valentine's gifts</a></div></section>
-<section><div class="cta-band md-band"><div class="stack"><h2>Mother's Day is Sunday, May 9.</h2><p>All About Mom: the kids answer questions about her, in their own words, with a spring cover.</p></div><a class="btn" href="mothers-day.html">See All About Mom</a></div></section>
-<section><div class="cta-band fd-band"><div class="stack"><h2>Father's Day is Sunday, June 20.</h2><p>All About Dad: the kids answer questions about him, in their own words, with a summer cover.</p></div><a class="btn" href="fathers-day.html">See All About Dad</a></div></section>
-<section><div class="cta-band biz-band"><div class="stack"><h2>Gifts for your clients</h2><p>Realtors, dentists, pediatricians and vets: 10 or more books at $39 each. Each family makes their own book, with your name on the first page.</p></div><a class="btn" href="clients.html">See client gifts</a></div></section>
-<section><div class="cta-band bed-band"><div class="stack"><h2>A free Bedtime edition for kids' books</h2><p>The same story in calm rhyme with night colors. It ends by saying goodnight to your family and pet by name, so it's the one they ask for every night.</p></div><a class="btn" href="start.html?gift=the-year-you-were&amp;bed=1">See a sample</a></div></section>
-<section><div class="cta-band rx-band"><div class="stack"><h2>Film them opening it. Get $10 back.</h2><p>Post the moment they see their name on the cover, marked as an ad, and we send $10 back to your card.</p></div><a class="btn" href="reaction.html">See how it works</a></div></section>
-<section><div class="cta-band es-band" lang="es"><div class="stack"><h2>¿En español?</h2><p>Todos nuestros libros, escritos completamente en español, al mismo precio de $49.</p></div><a class="btn" href="es.html">Ver los libros en español</a></div></section>
-<section><div class="cta-band"><div class="stack"><h2>Not ready for a book yet?</h2><p>Save their drawings all year in the free Art Box. We send one email in December with everything they made.</p></div><a class="btn" href="art-box.html">Open the Art Box</a></div></section>
-</div></main>
+
+<section class="h-sec h-wide" id="faq" aria-labelledby="faq-h" style="padding-top:8px">
+ <h2 id="faq-h" style="margin-bottom:14px">Questions</h2>
+ <div class="h-faq">
+  <details><summary>Can I see the book before I pay?</summary><p>Yes. You see every page with your names in it, free, before anything is charged. You also get one free round of changes before we print.</p></details>
+  <details><summary>Who writes the words?</summary><p>The people in the book do. Their answers, drawings and stories go in as they said them. We design the pages around them.</p></details>
+  <details><summary>How much are the books?</summary><p>Most books are $49 in hardcover. The second book in an order is always half off, and orders of $69 or more ship free.</p></details>
+  <details><summary>Where are the books printed?</summary><p>In the USA, as 8.5 × 8.5 in hardcovers on thick paper. The Heirloom edition is a larger navy linen hardcover with gold foil.</p></details>
+  <details><summary>Can I order the same book for the grandparents?</summary><p>Yes. Add a copy for Grandma and Grandpa with one tap at half off, and we can ship it straight to their house.</p></details>
+  <details><summary>Is there a subscription?</summary><p>No. You buy one book at a time, and we never auto-renew anything.</p></details>
+ </div>
+</section>
+
+<section class="h-news" aria-labelledby="news-h"><div class="h-wide">
+ <h2 id="news-h">Never miss a birthday</h2>
+ <p>One email a few weeks before the birthdays and holidays you pick. Nothing else.</p>
+ <form onsubmit="return false"><label class="sr-only" for="news-email">Email</label><input id="news-email" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" type="button" data-soon>Remind me</button></form>
+</div></section>
+</main>
 <script src="assets/art.js"></script><script src="assets/gifts.js"></script><script src="assets/site.js"></script>
 </body></html>

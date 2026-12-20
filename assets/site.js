@@ -68,7 +68,7 @@ function vars(g,given){
       `They counted the big dinosaurs, already asleep. One long neck, curled up like a slide. Two spiky tails. Three roars, turned into snores. The littlest dinosaur blinked. Then it blinked again, slower.`,
       `"Maybe I'm a little tired," said the littlest dinosaur, and it tucked its tail around its toes. ${K} patted its nose and whispered goodnight, then tiptoed home very quietly, so no one would wake up.`]}[o.Loves]||null;
     const s1=S||["The Moon Who Couldn't Sleep","s1-space","","",""];
-    Object.assign(o,{S1T:s1[0],S1img:s1[1],S1a:s1[2],S1b:s1[3],S1c:s1[4],Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});}
+    Object.assign(o,{BuddyImg:String(o.Buddy).toLowerCase(),S1T:s1[0],S1img:s1[1],S1a:s1[2],S1b:s1[3],S1c:s1[4],Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});}
   return o;
 }
 const V=(g,given)=>ES?HHEs.vars(g,vars(g,given)):vars(g,given);

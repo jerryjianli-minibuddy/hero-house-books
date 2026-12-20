@@ -1,4 +1,4 @@
-/* The Fridge Gallery: the finished example book. Maya, her teacher and every piece of art here are made up. */
+/* My First Art Book: the finished example book. Maya, her teacher and every piece of art here are made up. */
 (window.HHBooks=window.HHBooks||{})["fridge-gallery"]={
  title:"{Kid}’s Year in Art",
  spreads:[

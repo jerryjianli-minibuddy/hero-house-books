@@ -153,7 +153,7 @@ const HEIR=69;
 const heirOk=g=>g.price===49;
 /* Grandparents' copy shipped to their own address: a second Lulu shipment, Mail from $5.69 */
 const SHIP2=5.95;
-/* Free shipping from $69: two $49 books ($73.50), Fridge Gallery and the Heirloom edition ship free. One $49 book pays $5.95. */
+/* Free shipping from $69: two $49 books ($73.50), My First Art Book and the Heirloom edition ship free. One $49 book pays $5.95. */
 const SHIP=5.95,FREE_AT=69;
 const shipFee=sub=>sub>=FREE_AT?0:SHIP;
 function shipBarHtml(sub,g){const left=+(FREE_AT-sub).toFixed(2),pct=Math.min(100,sub/FREE_AT*100);
@@ -1059,7 +1059,7 @@ function artbox(){
    <li><b>Snap it when it comes home</b><span>One photo from your phone, any time. Add a few words if you like.</span></li>
    <li><b>It's saved by child and month</b><span>Private to your family. Grandparents can look if you share the link.</span></li>
    <li><b>One email in December</b><span>Everything each child made this year, with the best ones on top. That's the only email the Art Box sends.</span></li>
-   <li><b>Make the book if you want</b><span>A Fridge Gallery of the year, or their Year You Were book. Or do nothing, and keep saving.</span></li></ol></section>
+   <li><b>Make the book if you want</b><span>My First Art Book of the year, or their Year You Were book. Or do nothing, and keep saving.</span></li></ol></section>
   <section class="panel stack" id="ab-add"><h3>Your Art Box</h3>
    <div class="ab-tabs" id="ab-tabs" role="tablist"></div>
    <form class="stack" id="ab-form" novalidate><div class="fields">
@@ -1077,7 +1077,7 @@ function artbox(){
   const tabs=()=>{document.getElementById("ab-tabs").innerHTML=kids.map((k,i)=>`<button type="button" role="tab" aria-selected="${i===cur}" data-i="${i}">${esc(k.name)} <small>${k.items.length}</small></button>`).join("");};
   const grid=()=>{const k=kids[cur],n=k.items.length,pct=Math.min(100,Math.round(n/MAX*100));
     document.getElementById("ab-grid").innerHTML=k.items.slice().reverse().map(([a,c,m,u])=>`<figure class="ab-item">${thumb({art:a,cap:c,url:u})}<figcaption>${esc(c||"A drawing")}<small>${esc(m)}</small></figcaption></figure>`).join("");
-    document.getElementById("ab-count").innerHTML=`<p><b>${esc(k.name)} has ${n} drawing${n===1?"":"s"} saved.</b> ${n>=MAX?`That's a full Fridge Gallery. Keep saving: next year starts a new one.`:`A Fridge Gallery holds up to ${MAX}.`}</p><div class="ab-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${MAX}" aria-valuenow="${Math.min(n,MAX)}" aria-label="Drawings toward a Fridge Gallery"><i style="width:${pct}%"></i></div>`;
+    document.getElementById("ab-count").innerHTML=`<p><b>${esc(k.name)} has ${n} drawing${n===1?"":"s"} saved.</b> ${n>=MAX?`That's a full art book. Keep saving: next year starts a new one.`:`My First Art Book holds up to ${MAX}.`}</p><div class="ab-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${MAX}" aria-valuenow="${Math.min(n,MAX)}" aria-label="Drawings toward My First Art Book"><i style="width:${pct}%"></i></div>`;
     tabs();};
   grid();
   document.getElementById("ab-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){cur=+b.dataset.i;grid();}});
@@ -1100,7 +1100,7 @@ function artbox(){
     out.innerHTML=`<div class="mail"><span class="mail-tag">First week of December, to ${esc(em)}</span><b class="mail-subj">${esc(subj)}</b><div class="mail-body">
      ${kids.map(k=>{const n=k.items.length,o={Kid:k.name,Age:String(k.age)};const yv=vars(yy,o);
       return `<div class="ab-mailkid"><p><b>${esc(k.name)}, ${n} drawing${n===1?"":"s"}</b></p><div class="ab-strip">${k.items.slice(-6).reverse().map(([a,c,,u])=>thumb({art:a,cap:c,url:u})).join("")}</div>
-       <p><a class="btn" href="${giftUrl(fg,{Kid:k.name},null)}">Make ${esc(k.name)}'s Fridge Gallery, ${money(fg.price)}</a> <a class="btn ghost" href="${giftUrl(yy,o,null)}">Or The Year You Were ${esc(yv.AgeWordCap)}, ${money(yy.price)}</a></p></div>`;}).join("")}
+       <p><a class="btn" href="${giftUrl(fg,{Kid:k.name},null)}">Make ${esc(k.name)}'s First Art Book, ${money(fg.price)}</a> <a class="btn ghost" href="${giftUrl(yy,o,null)}">Or The Year You Were ${esc(yv.AgeWordCap)}, ${money(yy.price)}</a></p></div>`;}).join("")}
      <p class="mail-small">This is the only email the Art Box sends each year. Your drawings stay saved either way. Unsubscribe anytime.</p></div></div>`;});
 }
 
@@ -1581,7 +1581,7 @@ function start(){
   function bedBox(){return `<div class="panel stack bed-box${bed?" on":""}" id="bed-box"><h2>${L("Daytime or bedtime?","¿De día o para dormir?")}</h2><p class="notice">${L("The Bedtime edition is free. Same story, told in calm rhyme with night colors, and it ends by saying goodnight to your family and pet by name.","La edición para dormir es gratis. La misma historia, contada en rimas tranquilas con colores de noche, y termina dándole las buenas noches a tu familia y a tu mascota por su nombre.")}</p>
     <div class="seg bed-seg" role="radiogroup" aria-label="${L("Edition","Edición")}"><label><input type="radio" name="bed" value="0"${bed?"":" checked"}> ${L("Daytime","De día")}</label><label><input type="radio" name="bed" value="1"${bed?" checked":""}> ${L("Bedtime","Para dormir")} <small>${L("Free","Gratis")}</small></label></div>
     ${bed?`<div class="fields"><label class="fld"><span>${L("Say goodnight to","Dar las buenas noches a")}</span><input type="text" id="bed-names" maxlength="200" autocomplete="off" placeholder="${(ES?HHEs.goodnight:GN_EN).def}" value="${esc(gnames)}"></label><label class="fld"><span>${L("Your pet's name (optional)","Nombre de tu mascota (opcional)")}</span><input type="text" id="bed-pet" maxlength="30" autocomplete="off" placeholder="${L("Biscuit","Canela")}" value="${esc(gpet)}"></label></div><p class="notice">${L("Separate names with commas. The last page says goodnight to ","Separa los nombres con comas. La última página le da las buenas noches a ")}${esc(o()[BED_HERO[g.id]]||"")}.</p>`:""}</div>`;}
-  /* The art step (The Fridge Gallery): pick many photos at once, each is color-corrected on the spot, and small photos are flagged
+  /* The art step (My First Art Book): pick many photos at once, each is color-corrected on the spot, and small photos are flagged
      before the order, not after it prints. Nothing to type. */
   const kidName=()=>firstName(o()[AC_KEY[g.id]]||"")||L("their","sus");
   function artList(){return arts.map((a,i)=>`<li class="art-t${a.small?" low":""}"><img src="${a.url}" alt="${esc(L(`Piece ${i+1}`,`Dibujo ${i+1}`))}"><button type="button" class="art-rm" data-rm="${i}" aria-label="${esc(L(`Remove piece ${i+1}`,`Quitar el dibujo ${i+1}`))}">×</button>${a.small?`<span class="art-warn">${L("Small photo","Foto pequeña")}</span>`:""}</li>`).join("");}
@@ -1716,9 +1716,9 @@ function calendar(){
     const pick=document.getElementById("cal-pick");if(pick)pick.textContent=arts.length?L("Change the photos","Cambiar las fotos"):L("Choose 12 photos","Escoger 12 fotos");
     document.getElementById("cal-book").href=`${root}start.html?gift=fridge-gallery&cal=1${name.trim()?"&Kid="+encodeURIComponent(name.trim()):""}${ES?"&lang=es":""}`;}
   app.innerHTML=`<div class="wrap">
-   <section class="stack" style="padding-bottom:12px"><span class="eyebrow">${L("The Fridge Gallery Calendar","El calendario de la galería del refri")}</span><h1>${L("A year of their art on the wall.","Un año de sus dibujos en la pared.")}</h1>
+   <section class="stack" style="padding-bottom:12px"><span class="eyebrow">${L("My First Art Book Calendar","El calendario de Mi primer libro de arte")}</span><h1>${L("A year of their art on the wall.","Un año de sus dibujos en la pared.")}</h1>
     <p class="lede">${L("Twelve of their drawings, one for each month, with their name on the cover. Type their name, tap a start month, pick the photos. That's it.","Doce de sus dibujos, uno para cada mes, con su nombre en la portada. Escribe su nombre, toca el mes para empezar, escoge las fotos. Listo.")}</p>
-    <p class="offer-line"><b>${L(`${money(CAL_SOLO)} on its own, or ${money(CAL)} added to a Fridge Gallery book.`,`${money(CAL_SOLO)} solo, o ${money(CAL)} si lo agregas a un libro de la galería del refri.`)}</b> ${L("11 × 8.5 in, wire-bound to hang, printed in the USA. It ships in its own box.","De 11 × 8.5 in, con espiral para colgar, impreso en Estados Unidos. Llega en su propia caja.")}</p><figure class="p-photo cal-photo" style="margin:0">${img("calendar",L("A wall calendar of a child\u2019s art hanging in a kitchen, open to a crayon sun wearing sunglasses, above the matching Fridge Gallery book","Un calendario de pared con dibujos de un niño colgado en la cocina, abierto en un sol de crayón con lentes, sobre el libro de la galería del refri"))}</figure></section>
+    <p class="offer-line"><b>${L(`${money(CAL_SOLO)} on its own, or ${money(CAL)} added to My First Art Book.`,`${money(CAL_SOLO)} solo, o ${money(CAL)} si lo agregas a Mi primer libro de arte.`)}</b> ${L("11 × 8.5 in, wire-bound to hang, printed in the USA. It ships in its own box.","De 11 × 8.5 in, con espiral para colgar, impreso en Estados Unidos. Llega en su propia caja.")}</p><figure class="p-photo cal-photo" style="margin:0">${img("calendar",L("A wall calendar of a child\u2019s art hanging in a kitchen, open to a crayon sun wearing sunglasses, above the matching My First Art Book","Un calendario de pared con dibujos de un niño colgado en la cocina, abierto en un sol de crayón con lentes, sobre Mi primer libro de arte"))}</figure></section>
    <section class="panel stack cal-setup" style="padding-top:20px">
     <div class="fields"><label class="fld"><span>${L("Artist's name","Nombre del artista")}</span><input type="text" id="cal-name" maxlength="40" autocomplete="off" placeholder="Maya" value="${esc(name)}"></label></div>
     <div class="fld"><span id="cal-sl">${L("Starts in","Empieza en")}</span><div class="tapset" role="radiogroup" aria-labelledby="cal-sl"><input type="hidden" id="cal-start" value="0">${starts.map(([y,m],i)=>`<button type="button" role="radio" aria-checked="${i===start}" data-v="${i}">${esc(monthName(m).slice(0,1).toUpperCase()+monthName(m).slice(1))} ${y}</button>`).join("")}</div></div>
@@ -1726,8 +1726,8 @@ function calendar(){
     <p class="notice" id="cal-n" aria-live="polite"></p>
     <p class="notice small">${L("Each photo is color-corrected so the paper looks white. On this test site the photos stay on your device. Nothing is uploaded.","Cada foto se corrige de color para que el papel se vea blanco. En este sitio de prueba las fotos se quedan en tu dispositivo. No se sube nada.")}</p></section>
    <section class="stack"><h2>${L("Your calendar","Tu calendario")}</h2><div class="cal-prev" id="cal-prev"></div></section>
-   <section><div class="st-nav cal-nav"><a class="btn ghost" id="cal-book" href="#">${L(`Add it to a Fridge Gallery book, ${money(CAL)}`,`Agrégalo a un libro de la galería del refri, ${money(CAL)}`)}</a><a class="btn" href="#" data-soon>${L(`Order the calendar, ${money(CAL_SOLO)}`,`Pedir el calendario, ${money(CAL_SOLO)}`)}</a></div>
-    <p class="notice">${L(`On its own, shipping is ${money(SHIP)}. Added to a Fridge Gallery book, the order ships free.`,`Solo, el envío cuesta ${money(SHIP)}. Agregado a un libro de la galería del refri, el pedido se envía gratis.`)}</p></section></div>`;
+   <section><div class="st-nav cal-nav"><a class="btn ghost" id="cal-book" href="#">${L(`Add it to My First Art Book, ${money(CAL)}`,`Agrégalo a Mi primer libro de arte, ${money(CAL)}`)}</a><a class="btn" href="#" data-soon>${L(`Order the calendar, ${money(CAL_SOLO)}`,`Pedir el calendario, ${money(CAL_SOLO)}`)}</a></div>
+    <p class="notice">${L(`On its own, shipping is ${money(SHIP)}. Added to My First Art Book, the order ships free.`,`Solo, el envío cuesta ${money(SHIP)}. Agregado a Mi primer libro de arte, el pedido se envía gratis.`)}</p></section></div>`;
   app.addEventListener("input",e=>{if(e.target.id==="cal-name"){name=e.target.value.slice(0,40);draw();}else if(e.target.id==="cal-start"){start=+e.target.value||0;draw();}});
   app.addEventListener("change",async e=>{if(e.target.id!=="cal-file"||busy)return;const l=[...e.target.files].filter(x=>!x.type||/^image\//.test(x.type)).slice(0,12);e.target.value="";if(!l.length)return;
     arts.forEach(a=>URL.revokeObjectURL(a.url));arts=[];bad=0;busy=true;draw();

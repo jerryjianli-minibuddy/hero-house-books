@@ -2,7 +2,7 @@
    Sample text uses {Tokens} filled from the names a shopper types; defaults come from each field's def. */
 window.HHGifts=[
 {
- id:"fridge-gallery", artUp:60, gcopy:true, sibIdx:1, sib:["A gallery for {Kid}\u2019s brother, sister or cousin","Their own art book, same frames and layout."], look:4, photo:"An open hardcover book of a child's crayon drawings on a kitchen table, next to the closed book with a rainbow cat on the cover, and a fridge full of drawings behind", name:"The Fridge Gallery", short:"Maya's Year in Art",
+ id:"fridge-gallery", artUp:60, gcopy:true, sibIdx:1, sib:["A gallery for {Kid}\u2019s brother, sister or cousin","Their own art book, same frames and layout."], look:4, photo:"An open hardcover book of a child's crayon drawings on a kitchen table, next to the closed book with a rainbow cat on the cover, and a fridge full of drawings behind", name:"My First Art Book", short:"Maya's Year in Art",
  tags:["kids","parents","grandparents"], forLine:"For the artist, and the grandparents who want copies", card:"kidRocket",
  tagline:"Snap their school art all year. We turn it into a private online gallery and, in June, a hardcover book of the year.",
  price:69, priceNote:"40-page hardcover, up to 60 pieces, online gallery included",

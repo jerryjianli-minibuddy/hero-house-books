@@ -19,7 +19,7 @@ The same order fields turn on the free pages: `ac=1` name poem, `pat=<favorites>
 - `part=cover&lny=1` draws the red and gold cover; `part=cover&wd=...` puts the wedding date on the Two Sides cover.
 - The page wrapper class is `ppg`. Don't rename it `pp`: the site's style sheet uses `.pp` for the order-page offer box, which once added a teal band and padding to every printed page.
 
-## The Fridge Gallery and its calendar
+## My First Art Book and its calendar
 
 `make-art-book.mjs` turns one order into the printer's files with no hand layout, and says whether the order can go straight to the printer.
 

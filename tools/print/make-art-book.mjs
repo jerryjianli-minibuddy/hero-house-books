@@ -1,4 +1,4 @@
-// Makes the printer's files for one Fridge Gallery order, with no hand layout, and says whether it can go to the printer.
+// Makes the printer's files for one My First Art Book order, with no hand layout, and says whether it can go to the printer.
 // node make-art-book.mjs <order.json> <out dir> [fonts.css]
 // order.json: {"kid":"Maya","age":5,"lang":"en","cover":0,"cal":{"start":"2027-01"},"pieces":[{"src":"art/01.jpg","title":"Rainbow Cat","said":"She ate a rainbow."}]}
 // Piece paths are read from the order's own folder. fonts.css should point at static (non-variable) fonts so the PDFs embed TrueType.

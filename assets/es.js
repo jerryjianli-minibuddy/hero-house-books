@@ -58,7 +58,7 @@ g["in-my-words"]={name:"En sus propias palabras",forLine:"Para mamá, papá o un
  f:{Rel:["El libro es sobre"],Kid:["Nombre del niño o la niña"],Age:["Edad"]},
  pair:[["Una copia para {Copy}","El mismo libro, para que {Copy} también tengan uno."],["Un segundo libro sobre {Other}","{Kid} contesta otras preguntas sobre {Other}. Otros 15 minutos, un libro nuevo."]],
  sample:{title:"{Rel}, según {Kid}",caption:"Libro de muestra. {Kid}, {Rel} y los dibujos son inventados.",spreads:[]}};
-g["fridge-gallery"]={name:"La galería del refri",forLine:"Para el artista, y para los abuelos que quieren copia",
+g["fridge-gallery"]={name:"Mi primer libro de arte",forLine:"Para el artista, y para los abuelos que quieren copia",
  tagline:"Toma fotos de sus dibujos de la escuela todo el año. Los convertimos en una galería privada en línea y, en junio, en un libro de pasta dura con todo su año.",
  f:{Kid:["Nombre del artista"],Age:["Edad del artista"]},
  pair:[["Una copia para los abuelos","El mismo libro del año de {Kid}, para el librero de los abuelos."],["Un libro para un hermano o una hermana","Cada niño tiene su propio año en dibujos."]],

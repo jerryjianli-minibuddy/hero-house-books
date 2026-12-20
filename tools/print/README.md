@@ -25,8 +25,17 @@ The same order fields turn on the free pages: `ac=1` name poem, `pat=<favorites>
 
     node make-art-book.mjs order.json <out dir> [fonts.css]
 
-- `order.json`: `{"kid":"Maya","age":5,"lang":"en","cover":0,"cal":{"start":"2027-01"},"pieces":[{"src":"art/01.jpg","title":"Rainbow Cat","said":"..."}]}`. Piece paths are read from the order's folder; `title` and `said` are optional.
+- `order.json`: `{"kid":"Maya","age":5,"lang":"en","cover":0,"cal":{"start":"2027-01"},"pieces":[{"src":"art/01.jpg","title":"Rainbow Cat","said":"..."}]}`. Piece paths are read from the order's folder; `title` and `said` are optional. `corners` (optional) is the four corners of the paper in the photo's own pixels, top-left first, when the buyer moved them on the site; without it the corners are found again.
 - It renders `art-book.html` three ways: the interior (24 to 40 pages at 8.75 x 8.75 in; one piece a page, two a page past 37, open "room for one more" pages up to the 24-page least), the cover sheet (19 x 10.25 in, 0.25 in spine, same geometry as `print.html`), and the calendar if ordered (26 pages at 11.25 x 8.75 in: cover, a picture page and a month page for each of 12 months, back).
 - Every piece gets the same clean-up as the buyer's preview (`HHPrint.cleanCanvas`), at print resolution, and the site preview uses the same page plan, so the buyer approves the book that prints.
 - `report.json` and the exit code: 0 means ready for the printer; 2 means a person is needed, with the reason (a photo under 150 ppi where it prints, a missing name, no art, a page count that doesn't add up). Under 200 ppi is a note, not a stop.
 - Check the calendar's page order and size against Lulu's calendar template before the first calendar order.
+
+## Art clean-up (`assets/artfix.js`)
+
+Each photo of a piece goes through the same steps in the buyer's preview and in the print files: find the sheet of paper (straight edges and the paper's color against the table, scored together), fit its four sides even when a hand or a fold hides a corner, undo the tilt and perspective, take out a hand reaching in from outside the sheet, even out shadows and fold shading, and make the paper white while keeping the crayon colors. When it isn't sure, the buyer sees "Check the corners" and can drag them; the print tool flags the piece for a person.
+
+Test it on made-up messy photos (tilted, folded, hands, shadows, run-off sheets, four kinds of table):
+
+    python3 tools/artfix/make-test-photos.py /tmp/afx 40 11
+    npm i jpeg-js && node tools/artfix/run-test.cjs /tmp/afx

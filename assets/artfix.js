@@ -543,6 +543,28 @@
     return img;
   }
 
+  /* ---------- 5. fold lines ---------- */
+  /* A fold leaves a thin, faint line straight across the page. Rows and columns where most pixels are a little darker than
+     the pixels 3 above and below get those pixels lifted to their neighbors. Pencil lines are much darker and stay. */
+  function creases(img) {
+    const { data: d, w, h } = img, lum = new Float32Array(w * h), ok = new Uint8Array(w * h);
+    for (let i = 0; i < w * h; i++) { const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2]; lum[i] = .299 * r + .587 * g + .114 * b; ok[i] = sat(r, g, b) < .35 && lum[i] > 110 ? 1 : 0; }
+    let fixed = 0;
+    for (const vert of [false, true]) {
+      const n = vert ? w : h, len = vert ? h : w, at = (line, k) => vert ? k * w + line : line * w + k;
+      for (let line = 5; line < n - 5; line++) {
+        let hit = 0, seen = 0;
+        for (let k = 0; k < len; k += 2) { const i = at(line, k); if (!ok[i]) continue; seen++; const a = lum[at(line - 4, k)], b = lum[at(line + 4, k)], c = lum[i], m = Math.min(a, b); if (m - c > 6 && m - c < 115) hit++; }
+        if (seen < len * .25 || hit < len / 2 * .4) continue;
+        for (let k = 0; k < len; k++) {
+          const i = at(line, k); if (!ok[i]) continue; const a = at(line - 4, k), b = at(line + 4, k), m = Math.min(lum[a], lum[b]);
+          if (m - lum[i] > 4 && m - lum[i] < 120) { for (let c = 0; c < 3; c++) d[i * 4 + c] = (d[a * 4 + c] + d[b * 4 + c]) / 2; fixed++; }
+        }
+      }
+    }
+    return fixed;
+  }
+
   /* ---------- all together ---------- */
   function fix(img, opt) {
     opt = opt || {};
@@ -550,6 +572,7 @@
     const out = warp(img, det.quad, opt.maxSide || 1600, det.why === "fills-frame" || det.conf === 0 && !opt.quad ? 0 : opt.inset);
     const hand = opt.keepHands ? 0 : removeHand(out, img, det.quad);
     light(out);
+    creases(out);
     return { data: out.data, w: out.w, h: out.h, quad: det.quad, conf: det.conf, why: det.why, hand };
   }
 
@@ -562,6 +585,6 @@
     cv.getContext("2d").drawImage(bm, 0, 0, cv.width, cv.height); const W = bm.width, H = bm.height; if (bm.close) bm.close();
     return { cv, W, H };
   }
-  const api = { _prep: prep, _score: score, _hough: houghQuads, detect, warp, removeHand, light, fix, outSize, homography, fromCanvas, toCanvas, loadFile, skin };
+  const api = { _prep: prep, _score: score, _hough: houghQuads, detect, warp, removeHand, light, creases, fix, outSize, homography, fromCanvas, toCanvas, loadFile, skin };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.HHArtFix = api;
 })(typeof window !== "undefined" ? window : globalThis);

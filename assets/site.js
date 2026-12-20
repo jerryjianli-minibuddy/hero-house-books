@@ -128,7 +128,9 @@ function book(el,g,given){
   if(g.sample.night)el.classList.add("bedtime","night-book");
   function show(){sp.innerHTML=g.sample.spreads[i].map(page).join("");lab.textContent=L(`Spread ${i+1} of ${n}`,`Páginas ${i+1} de ${n}`);b.disabled=i===0;f.disabled=i===n-1;
     note.innerHTML=fill(g.sample.caption,o)+(g.sample.link?` <a href="${root}${g.sample.link[1].replace("../","")}">${esc(g.sample.link[0])}</a>`:"");}
-  el.onclick=e=>{const p=e.target.closest("[data-p]");if(!p)return;i=Math.max(0,Math.min(n-1,i+ +p.dataset.p));show();};
+  /* a click turns the page: the new page swings in from the spine (keyboard arrows stay instant) */
+  el.onclick=e=>{const p=e.target.closest("[data-p]");if(!p)return;const j=Math.max(0,Math.min(n-1,i+ +p.dataset.p));if(j===i)return;const fwd=j>i;i=j;show();
+    if(window.HHMotion)HHMotion.turn(sp,fwd);};
   el.onkeydown=e=>{if(e.key==="ArrowRight"){i=Math.min(n-1,i+1);show();}if(e.key==="ArrowLeft"){i=Math.max(0,i-1);show();}};
   show();
   return {update(ng){o=V(g,ng);show();},title:()=>fill(g.sample.title,o)};
@@ -162,7 +164,7 @@ function tryIt(){
   const title=document.getElementById("try-title"),pg=document.getElementById("try-page"),go=document.getElementById("try-go"),bud=document.getElementById("try-buddy");
   let buddy="Bunny";
   const clean=v=>v.replace(/[^\p{L}\p{M}' .-]/gu,"").replace(/\s+/g," ").trim().slice(0,14);
-  const show=pop=>{const n=clean(nm.value)||"Nora";title.textContent=`Goodnight, ${n}`;pg.querySelector("[data-n]").textContent=n;pg.querySelector("[data-b]").textContent=buddy;
+  const show=pop=>{const n=clean(nm.value)||"Nora";title.textContent=`Goodnight, ${n}`;(document.getElementById("try-book")||pg).querySelectorAll("[data-n]").forEach(x=>x.textContent=n);pg.querySelector("[data-b]").textContent=buddy;
     const q=new URLSearchParams({gift:"goodnight"});if(clean(nm.value))q.set("Kid",n);q.set("Buddy",buddy);go.href=`start.html?${q}`;go.textContent=clean(nm.value)?`See ${n}'s whole book`:"See the whole book";
     if(pop){[title,pg].forEach(el=>{el.classList.remove("h-pop");void el.offsetWidth;el.classList.add("h-pop");});}};
   nm.addEventListener("input",()=>show(false));nm.addEventListener("change",()=>show(true));

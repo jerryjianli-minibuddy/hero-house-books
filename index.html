@@ -12,7 +12,7 @@
 <section class="h-hero" aria-labelledby="h-title">
  <div class="h-hero-copy">
   <span class="eyebrow" style="color:#f6c344">Personalized hardcover books</span>
-  <h1 id="h-title">Books that star the people <em>you love.</em></h1>
+  <h1 id="h-title" data-split>Books that star the people <em>you love.</em></h1>
   <p class="lede">Their name, their words, their drawings, in a hardcover they'll keep for good. Tap in a few details and see every page free before you pay.</p>
   <div class="h-hero-ctas"><a class="btn light lg" href="choose.html">Find their book</a><a class="btn ghost lg" href="#best">See bestsellers</a></div>
   <ul class="h-hero-proof"><li>Every page free to preview</li><li>Printed in the USA</li><li>2nd book half off</li></ul>
@@ -25,6 +25,16 @@
  <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#fbf4e8"/><path d="M12 14h8a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2h-8zM32 14h-8a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h8z" fill="none" stroke="#1d5550" stroke-width="2" stroke-linejoin="round"/></svg><p><b>A real hardcover</b><span>Printed and bound in the USA</span></p></div>
  <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#fff4d6"/><rect x="11" y="15" width="12" height="16" rx="1.5" fill="none" stroke="#1d5550" stroke-width="2"/><rect x="21" y="12" width="12" height="16" rx="1.5" fill="#fff4d6" stroke="#1d5550" stroke-width="2"/><text x="27" y="23.5" font-size="7" font-family="Inter,sans-serif" font-weight="700" fill="#1d5550" text-anchor="middle">½</text></svg><p><b>Second book half off</b><span>One for them, one for Grandma</span></p></div>
 </div></div>
+
+<section class="h-float" aria-labelledby="float-h"><div class="h-wide h-float-in">
+ <div class="h-float-copy"><span class="eyebrow">Pick one up</span><h2 id="float-h">Give it a spin.</h2><p>Every book is a real hardcover with their name on the cover. Grab one with your mouse or finger and turn it around.</p><a class="btn" href="#best">See the books</a></div>
+ <div class="h-float-stage" id="float-stage">
+  <div class="fb" data-href="gifts/in-my-words.html" style="--fx:6%;--fy:18%;--fs:.86;--fry:-28deg;--fd:0s"><div class="fb-bob"><div class="b3" aria-label="In My Words, sample cover"><div class="f front" style="background-image:url(assets/books/in-my-words/draw-cover.webp)"><b class="ink">Dad, According to Leo</b></div><div class="f back"><span>In My Words</span></div><div class="f spine"><span>Dad, According to Leo</span></div><div class="f edge"></div><div class="f top"></div><div class="f bottom"></div></div></div></div>
+  <div class="fb" data-href="gifts/goodnight.html" style="--fx:34%;--fy:2%;--fs:1;--fry:18deg;--fd:-1.6s"><div class="fb-bob"><div class="b3 night" aria-label="Goodnight, Little Hero, sample cover"><div class="f front" style="background-image:url(assets/books/goodnight/cover.webp)"><b>Goodnight, Nora</b></div><div class="f back"><span>Goodnight, Little Hero</span></div><div class="f spine"><span>Goodnight, Nora</span></div><div class="f edge"></div><div class="f top"></div><div class="f bottom"></div></div></div></div>
+  <div class="fb" data-href="gifts/two-sides.html" style="--fx:62%;--fy:28%;--fs:.8;--fry:-14deg;--fd:-3.1s"><div class="fb-bob"><div class="b3 sage" aria-label="Two Sides of Us, sample cover"><div class="f front" style="background-image:url(assets/books/two-sides/draw-cover.webp)"><b class="ink">Two Sides of Us</b></div><div class="f back"><span>Two Sides of Us</span></div><div class="f spine"><span>Two Sides of Us</span></div><div class="f edge"></div><div class="f top"></div><div class="f bottom"></div></div></div></div>
+  <p class="h-float-hint" aria-hidden="true">Drag to spin</p>
+ </div>
+</div></section>
 
 <section class="h-sec h-wide" aria-labelledby="who-h">
  <div class="h-sec-head"><div><h2 id="who-h">Who are you making a book for?</h2></div></div>
@@ -49,8 +59,13 @@
   <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="btn lg" id="try-go" href="start.html?gift=goodnight">See the whole book</a><a class="h-link" href="gifts/goodnight.html">About Goodnight, Little Hero</a></div>
  </div>
  <div class="h-try-stage" aria-live="polite">
-  <div class="h-cover"><img src="assets/books/goodnight/cover.webp" alt="Cover of the sample book" loading="lazy"><b id="try-title">Goodnight, Nora</b><small>Five bedtime stories</small></div>
-  <div class="h-page" id="try-page"><span class="who">5. Goodnight, House</span><p class="gn">Goodnight, front door.<br>Goodnight, stairs.<br>Goodnight, <span data-b>Bunny</span>.</p><p>And goodnight, <span data-n>Nora</span>.</p></div>
+  <div class="bk3" id="try-book" role="button" tabindex="-1" aria-label="Sample book. Click to open or close.">
+   <div class="bk-tilt">
+    <div class="bk-page" id="try-page"><span class="who">5. Goodnight, House</span><p class="gn">Goodnight, front door.<br>Goodnight, stairs.<br>Goodnight, <span data-b>Bunny</span>.</p><p>And goodnight, <span data-n>Nora</span>.</p></div>
+    <div class="bk-cover"><div class="bk-front"><img src="assets/books/goodnight/cover.webp" alt="" loading="lazy"><b id="try-title">Goodnight, Nora</b><small>Five bedtime stories</small><i class="bk-shine" aria-hidden="true"></i></div>
+     <div class="bk-back"><span>This book belongs to</span><b data-n>Nora</b><em>with love, from <span data-t>Mom and Dad</span></em></div></div>
+   </div>
+  </div>
  </div>
 </div></div></section>
 
@@ -146,5 +161,5 @@
  <form onsubmit="return false"><label class="sr-only" for="news-email">Email</label><input id="news-email" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" type="button" data-soon>Remind me</button></form>
 </div></section>
 </main>
-<script src="assets/art.js"></script><script src="assets/gifts.js"></script><script src="assets/site.js"></script>
+<script src="assets/art.js"></script><script src="assets/gifts.js"></script><script src="assets/site.js"></script><script src="assets/motion.js"></script>
 </body></html>

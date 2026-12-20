@@ -68,6 +68,10 @@ body>:not(#out){display:none!important}
 <script src="../../assets/site.js"></script>
 <script>
 const q=new URLSearchParams(location.search),id=q.get("book")||"in-my-words",style=q.get("style")||"crayon",part=q.get("part")||"interior";
+/* The "For" page and the colophon's maker, for books whose book.js doesn't set forLine or madeBy. */
+const FOR={"fridge-gallery":["For {Kid}","{Kid}"],"grandpas-stories":["For {Grandkid}, from {Elder}","{Elder}"],"the-year-you-were":["For {Kid}","{Kid}'s family"],
+ "big-sibling":["For {Kid}","{Kid}'s family"],"our-pet":["For everyone who loves {Pet}","{Pet}'s family"],"far-youve-come":["For {Kid}","{From}"],
+ "from-all-of-us":["For {Honoree}, from all of us","everyone at {Org}"],"family-epic":["For {Family}","{Family}"]};
 const SAMPLE={"in-my-words":{Rel:"Dad",Kid:"Leo",Age:"6",he:"he",He:"He",his:"his",His:"His",rel:"dad"},
  "two-sides":{A:"Marcus",B:"Dana",Years:"10"}};
 const s=document.createElement("script");s.src=`../../assets/books/${id}/book.js`;s.onload=go;document.head.appendChild(s);
@@ -76,7 +80,8 @@ const fill=(t,o)=>String(t).replace(/\{(\w+)\}/g,(m,k)=>k in o?esc(o[k]):m);
 function go(){
  const P=window.HHPrint,g=P.gift(id),given=Object.assign({},SAMPLE[id]||{});q.forEach((v,k)=>{if(/^[A-Z]/.test(k)||/^(he|his|rel)$/.test(k))given[k]=v;});
  let book=(P.ES&&HHEs.books&&HHEs.books[id])||HHBooks[id];const wd=q.get("wd")||"";if(wd&&P.wdOk(wd))book=P.wdBook(book,wd);
- const o=Object.assign({},given),ov=P.vars(g,given);
+ /* the same names and words as the buyer's preview (site.js V): pronouns, age words, Spanish forms */
+ const ov=P.vars(g,given),o=P.ES&&HHEs.vars?HHEs.vars(g,ov):ov;
  if(P.ES)document.documentElement.lang="es";
  const img=q.get("img")||`../../assets/books/${id}/`;
  const ctx={book,base:img,photos:[],drawing:null,ded:null};
@@ -104,8 +109,8 @@ function go(){
   document.head.insertAdjacentHTML("beforeend",`<style>@page{size:8.75in 8.75in}</style>`);
   /* Page 1 is a right-hand page on its own, so a short "For" page goes first to keep each designed spread facing.
      A colophon closes the book on the last left-hand page. */
-  const front={t:"x",html:`<div class="hb-center hb-front">${book.doodles==="ink"?`<svg class="hb-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 84C14 60 10 36 26 24c12-9 22-2 24 8 2-10 12-17 24-8 16 12 12 36-24 60z" fill="none" stroke="#c95c45" stroke-width="3" stroke-linejoin="round"/></svg>`:`<svg class="hb-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8l11 30h32l-26 19 10 31-27-19-27 19 10-31-26-19h32z" fill="#f4b400" fill-opacity=".35" stroke="#f4b400" stroke-width="3" stroke-linejoin="round"/></svg>`}<p class="hb-for">${fill(book.forLine||"For {Rel}, from {Kid}",o)}</p></div>`};
-  const colo={t:"x",html:`<div class="hb-center hb-colo"><p>Made by ${fill(book.madeBy||"{Kid}",o)} with Hero House Books.</p><p>Printed in the USA.</p><p class="hb-mark">Hero House Books</p></div>`};
+  const front={t:"x",html:`<div class="hb-center hb-front">${book.doodles==="ink"?`<svg class="hb-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 84C14 60 10 36 26 24c12-9 22-2 24 8 2-10 12-17 24-8 16 12 12 36-24 60z" fill="none" stroke="#c95c45" stroke-width="3" stroke-linejoin="round"/></svg>`:`<svg class="hb-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8l11 30h32l-26 19 10 31-27-19-27 19 10-31-26-19h32z" fill="#f4b400" fill-opacity=".35" stroke="#f4b400" stroke-width="3" stroke-linejoin="round"/></svg>`}<p class="hb-for">${fill(book.forLine||FOR[id]?.[0]||"For {Rel}, from {Kid}",o)}</p></div>`};
+  const colo={t:"x",html:`<div class="hb-center hb-colo"><p>Made by ${fill(book.madeBy||FOR[id]?.[1]||"{Kid}",o)} with Hero House Books.</p><p>Printed in the USA.</p><p class="hb-mark">Hero House Books</p></div>`};
   if(part==="extras"){extras(book,g,o,ov,img,out,png,colo);return finish();}
   const pages=[front,...book.spreads.slice(1).flat(),colo];
   if(pages.length%2)pages.push({t:"x",html:""});

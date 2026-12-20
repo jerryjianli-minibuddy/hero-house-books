@@ -826,7 +826,9 @@ function thanks(){
   const to=REVEAL_TO[g.id](vars(g,given));
   const hero=HERO[g.id],nx=nextFor(g,given);
   let from="",heir=heirOk(g)&&qs.get("ed")==="heirloom",copy=!!g.gcopy&&qs.get("two")==="copy",nh=hero&&qs.get("two")==="hero"?(qs.get("hero2")||""):null;const px=/^p\d$/.test(qs.get("two")||"")&&g.pair[+(qs.get("two")||"").slice(1)]?half(g):0;const kidName=vars(g,given).Kid||"your child";
-  const total=()=>(heir?HEIR:g.price)+(copy?half(g):0)+(nh!==null?half(g):0)+px;
+  /* extras picked at checkout ride along in the link, so the confirmation total matches the checkout total */
+  const xt=(voiceOk(g)&&qs.get("voice")==="1"?VOICE:0)+(qs.get("bi")?BI:0)+(qs.get("more")==="1"?MORE:0)+(qs.get("wall")==="1"?WALL:0)+(qs.get("puzzle")==="1"?PUZZLE:0)+(g.artUp&&qs.get("cal")==="1"?CAL:0);
+  const total=()=>(heir?HEIR:g.price)+(copy?half(g):0)+(nh!==null?half(g):0)+px+xt;
   const msg=code=>`I just made a book for ${to} with Hero House Books and I can't wait to give it. Here's $${REF} off if you want to make one: herohousebooks.com/r/${code.toLowerCase()}`;
   document.getElementById("app").innerHTML=`<div class="wrap">
   <section class="pp" id="pp" aria-labelledby="pp-h"><div class="pp-head"><span class="eyebrow">Right after payment, before the receipt</span><h2 id="pp-h">Your order is paid. One more thing?</h2><p class="notice">One tap adds it to the same order, on the same card. Nothing to type again.</p></div><div class="pp-offers" id="pp-offers"></div><p class="notice">A sample of the step that shows right after checkout. Nothing is charged.</p></section>

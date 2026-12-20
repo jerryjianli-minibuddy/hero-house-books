@@ -92,7 +92,7 @@ async function go(){
   const P=window.HHPrint,L=P.L,O=await getOrder(),g=P.gift("fridge-gallery");
   const kid=String(O.kid||"").trim();if(!kid)need("The artist's name is missing.");
   PL={kid,age:String(O.age||""),es:(O.lang||q.get("lang"))==="es"};
-  const v=P.vars(g,{Kid:kid||"Maya",Age:String(O.age||"")}),K=esc(kid||"Maya"),grade=esc(v.Grade||"");
+  const v0=P.vars(g,{Kid:kid||"Maya",Age:String(O.age||"")}),v=P.ES&&window.HHEs&&HHEs.vars?HHEs.vars(g,v0):v0,K=esc(kid||"Maya"),grade=esc(v.Grade||"");
   const raw=(O.pieces||[]).slice(0,2*MAX_ART);if(!raw.length)need("The order has no art.");if((O.pieces||[]).length>2*MAX_ART)need(`The order has ${(O.pieces||[]).length} pieces; the book holds ${2*MAX_ART}.`);
   const pcs=(await Promise.all(raw.map(prep))).filter(Boolean),n=pcs.length;report.pieces=n;
   const cnt=L(`${n} piece${n===1?"":"s"} of art`,`${n} dibujo${n===1?"":"s"}`),title=L(`${K}'s Year in Art`,`El año de ${K} en dibujos`);

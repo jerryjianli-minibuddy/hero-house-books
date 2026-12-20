@@ -19,9 +19,9 @@ for(const part of parts){
   const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.setRequestInterception(true);p.on('request',r=>/fonts\.(googleapis|gstatic)\.com/.test(r.url())?r.abort():r.continue());
   await p.evaluateOnNewDocument(o=>{window.ORDER=o;},order);
-  await p.goto(`${tool}?part=${part}${order.lang==='es'?'&lang=es':''}`,{waitUntil:'load'});
+  await p.goto(`${tool}?part=${part}${order.lang==='es'?'&lang=es':''}`,{waitUntil:'domcontentloaded',timeout:120000}); // full-size phone photos keep the page busy past the usual 30 s load wait; __report below is the real finish line
   if(fonts)await p.addStyleTag({content:fs.readFileSync(fonts,'utf8').replace(/url\((?!data:)([^)]+)\)/g,(m,u)=>`url(${pathToFileURL(path.resolve(path.dirname(fonts),u.replace(/["']/g,''))).href})`)});
-  await p.waitForFunction('window.__report',{timeout:180000});await p.evaluate(()=>document.fonts.ready);
+  await p.waitForFunction('window.__report',{timeout:900000,polling:1000});await p.evaluate(()=>document.fonts.ready);
   const file=`${safeName} - Year in Art - ${part}.pdf`;
   await p.pdf({path:path.join(out,file),preferCSSPageSize:true,printBackground:true});
   const r=await p.evaluate(()=>window.__report);if(errs.length){r.status='needs_you';r.problems.push(...errs.map(e=>'Page error: '+e));}

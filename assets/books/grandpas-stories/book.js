@@ -1,6 +1,7 @@
 /* Tell Me When You Were Little: the finished example book. Grandpa Walt, his family and every story here are made up. */
 (window.HHBooks=window.HHBooks||{})["grandpas-stories"]={
  title:"{Elder}’s Stories",
+ sampleSpreads:8,
  spreads:[
   [{t:"back",quote:"“When you’re wrong, say so fast. Being wrong slow is what costs you.”",who:"{Elder}"},
    {t:"cover",art:"draw-cover",by:"Told by {Elder}, for {Grandkid}",alt:"Pencil drawing of a front porch with two rocking chairs and a coffee cup on the rail"}],

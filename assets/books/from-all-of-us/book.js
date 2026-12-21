@@ -1,6 +1,7 @@
 /* From All of Us: the finished example book. Denise, Bright Path and everyone who wrote here are made up. */
 (window.HHBooks=window.HHBooks||{})["from-all-of-us"]={
  title:"Thank You, {Honoree}",
+ sampleSpreads:8,
  doodles:"ink",
  spreads:[
   [{t:"back",quote:"“You made a place people wanted to come back to on Monday.”",who:"Tomás, warehouse"},

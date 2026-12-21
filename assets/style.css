@@ -1430,3 +1430,7 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
  .h-hero .ring-ctas{margin-top:6px}
  .h-hero .ring-arrow{width:38px;height:38px}
 }
+
+/* Covers with long titles: smaller title, smaller window, so the byline fits */
+.hb-cover.long .hb-booktitle{font-size:8cqw;line-height:1.05}
+.hb-cover.long .hb-window{width:62%}

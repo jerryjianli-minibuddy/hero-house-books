@@ -118,6 +118,20 @@ for (const [view, opts] of Object.entries(views)) {
         if (!checkedLinks.get(u)) add(rel, view, 'broken link', u.slice(origin.length));
       }
     }
+    // Let entrance animations finish (scroll reveals run up to ~1.6s), so a
+    // screenshot never shows a half-revealed photo that looks like a bug.
+    await page.waitForTimeout(1200);
+    await page.evaluate(() => Promise.race([
+      Promise.all(document.getAnimations()
+        .filter(a => { const t = a.effect && a.effect.getComputedTiming(); return t && Number.isFinite(t.endTime); })
+        .map(a => a.finished.catch(() => {}))),
+      new Promise(r => setTimeout(r, 3000)),
+    ]));
+    // A reveal in the first screen that never played leaves content hidden.
+    const stuck = await page.evaluate(() => [...document.querySelectorAll('.rv:not(.in), .rv-clip:not(.in)')]
+      .filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top < innerHeight - 80 && r.bottom > 0; })
+      .map(el => (el.tagName.toLowerCase() + '.' + String(el.className).trim().split(/\s+/).join('.')).slice(0, 80)));
+    for (const s of stuck.slice(0, 3)) add(rel, view, 'hidden by a reveal that never played', s);
     if (shotsDir) {
       fs.mkdirSync(shotsDir, { recursive: true });
       await page.screenshot({ path: path.join(shotsDir, `${view}-${rel.replace(/\//g, '_')}.jpg`), type: 'jpeg', quality: 60 });

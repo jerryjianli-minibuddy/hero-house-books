@@ -113,7 +113,15 @@ ready(()=>{
   /* book carousel (home hero): every product on a ring in 3D space. The one in front is big; drag or use the arrows to bring another round. */
   const stage=document.getElementById("float-stage");
   if(stage&&window.HHGifts&&!stage.querySelector(".ring")){
-    const COVERS={"goodnight":["assets/books/goodnight/cover.webp","Goodnight, Nora",""],"in-my-words":["assets/books/in-my-words/draw-cover.webp","Dad, According to Leo","ink"],"two-sides":["assets/books/two-sides/draw-cover.webp","Two Sides of Us","ink"]};
+    /* real book covers: [cover art, title on the cover, small line]. A book with no cover art yet falls back to its product photo. */
+    const B="assets/books/";
+    const COVERS={"goodnight":[B+"goodnight/cover.webp","Goodnight, Nora","Five bedtime stories"],"in-my-words":[B+"in-my-words/draw-cover.webp","Dad, According to Leo","In Leo's own words"],"two-sides":[B+"two-sides/draw-cover.webp","Two Sides of Us","Marcus and Dana, ten years"],
+      "our-pet":[B+"our-pet/pet-cover.webp","All About Biscuit","Our dog, 6 years and counting"],"big-sibling":[B+"big-sibling/draw-cover.webp","Mia Is Going to Be a Big Sister","Starring Mia, age 3"],"the-year-you-were":[B+"the-year-you-were/draw-cover.webp","Ava at Five","Book 5 on Ava's shelf"],
+      "far-youve-come":[B+"far-youve-come/grad-cover.webp","Look How Far You've Come, Nia","Maple Street, class of 2027"],"fridge-gallery":[B+"fridge-gallery/art-rocket.webp","Maya's Year in Art","Kindergarten, by Maya, age 5"],
+      "grandpas-stories":[B+"grandpas-stories/draw-cover.webp","When Grandpa Walt Was Little","Six stories, told by Grandpa"],"from-all-of-us":[B+"from-all-of-us/draw-cover.webp","For Denise, From All of Us","22 years at Bright Path"],
+      "family-epic":[B+"family-epic/draw-cover.webp","The Parkers and the Caddo Lake Gator","A true family comic"],"welcome-baby":[B+"welcome-baby/draw-cover.webp","Welcome to the World, Theo","Before you, and the day you came"],
+      "in-loving-memory":[B+"in-loving-memory/draw-cover.webp","Remembering Grandma Rose","In all of our words"],"calendar":[B+"calendar/cover.webp","Maya's Art Calendar","Twelve months of her drawings"]};
+    const HAVE=new Set(["goodnight","in-my-words","two-sides","our-pet","big-sibling","the-year-you-were","far-youve-come","fridge-gallery"]);
     const COLORS=["#c94f2c","#1f2a4d","#6f9282","#e0a21b","#1d5550","#b4475f","#3d5a80","#8a5a3c"];
     const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     const items=window.HHGifts.map(g=>({id:g.id,name:g.name,href:"gifts/"+g.id+".html",start:"start.html?gift="+g.id,price:g.price,line:g.forLine||""}));
@@ -122,9 +130,9 @@ ready(()=>{
     const first=Math.max(0,items.findIndex(x=>x.id==="goodnight"));
     const n=items.length,step=360/n;
     const ring=document.createElement("div");ring.className="ring";
-    const books=items.map((it,i)=>{const cv=COVERS[it.id],img=cv?cv[0]:"assets/img/"+it.id+"-sm.webp",title=cv?cv[1]:it.name,cls=cv?cv[2]:"ink";
+    const books=items.map((it,i)=>{const cv=COVERS[it.id]||[null,it.name,""],img=HAVE.has(it.id)?cv[0]:"assets/img/"+it.id+"-sm.webp",title=cv[1],sub=cv[2];
       const el=document.createElement("div");el.className="rb";el.style.setProperty("--bk",COLORS[i%COLORS.length]);
-      el.innerHTML=`<div class="b3" aria-hidden="true"><div class="f front" style="background-image:url(${img})"><b class="${cls}">${esc(title)}</b></div><div class="f back"><span>${esc(it.name)}</span></div><div class="f spine"><span>${esc(it.name)}</span></div><div class="f edge"></div><div class="f top"></div><div class="f bottom"></div></div>`;
+      el.innerHTML=`<div class="b3" aria-hidden="true"><div class="f front cov"><b>${esc(title)}</b><i style="background-image:url(${img})"></i><small>${esc(sub)}</small><em>Hero House</em></div><div class="f back"><span>${esc(it.name)}</span></div><div class="f spine"><span>${esc(it.name)}</span></div><div class="f edge"></div><div class="f top"></div><div class="f bottom"></div></div>`;
       ring.appendChild(el);return el;});
     stage.prepend(ring);
     const info=document.createElement("div");info.className="ring-info";info.setAttribute("aria-live","polite");
@@ -132,17 +140,17 @@ ready(()=>{
     stage.after(info);
     const iT=info.querySelector(".ring-text"),iB=iT.querySelector("b"),iS=iT.querySelector("span"),iGo=iT.querySelector(".btn"),iSee=iT.querySelector(".ring-link");
     let ang=-first*step,target=ang,vel=0,drag=null,moved=0,raf=0,cur=-1,R=300,u=150,idleT=0,hover=false,t0=performance.now();
-    const size=()=>{const W=stage.clientWidth;u=Math.round(Math.max(84,Math.min(150,W*.17)));R=Math.round(Math.min(W*.47,u*3.1));stage.style.setProperty("--u",u+"px");stage.style.setProperty("--R",R+"px");};
+    const size=()=>{const W=stage.clientWidth;u=Math.round(Math.max(110,Math.min(215,W*.25)));R=Math.round(Math.min(W*.5,u*2.75));stage.style.setProperty("--u",u+"px");stage.style.setProperty("--R",R+"px");};
     const idx=a=>((Math.round(-a/step)%n)+n)%n;
     const showInfo=i=>{if(i===cur)return;cur=i;const it=items[i];iT.classList.remove("in");void iT.offsetWidth;
       iB.textContent=it.name;iS.textContent=it.line;iGo.textContent=it.id==="calendar"?`Make yours · $${it.price}`:`Personalize · $${it.price}`;iGo.href=it.start;iSee.href=it.href;iT.classList.add("in");
       books.forEach((b,k)=>b.classList.toggle("front",k===i));};
     const paint=now=>{const sway=reduce?0:Math.sin((now-t0)/1400)*6;
       books.forEach((b,i)=>{let th=(i*step+ang)%360;if(th>180)th-=360;if(th<-180)th+=360;const r=th*Math.PI/180;
-        const x=Math.sin(r)*R,z=(Math.cos(r)-1)*R*.9,y=(1-Math.cos(r))*-u*.42,near=Math.max(0,1-Math.abs(th)/step),s=1+near*.85;
+        const x=Math.sin(r)*R,z=(Math.cos(r)-1)*R*.9+Math.max(0,1-Math.abs(th)/step)*u*.5,y=(1-Math.cos(r))*-u*.42,near=Math.max(0,1-Math.abs(th)/step),s=1+near*.55;
         const ry=th*.8+(near>.6?sway:0);
         b.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) scale(${s.toFixed(3)})`;
-        b.style.zIndex=String(500+Math.round(z));b.style.opacity=String(Math.max(.25,1-Math.abs(th)/220));});
+        b.style.zIndex=String(500+Math.round(z));const at=Math.abs(th);b.style.opacity=String(at>100?0:at>70?1-(at-70)/30:1);b.style.visibility=at>100?"hidden":"visible";});
       showInfo(idx(ang));};
     const loop=now=>{if(!drag){if(Math.abs(vel)>.05){ang+=vel;vel*=.93;target=Math.round(ang/step)*step;}else{vel=0;ang+=(target-ang)*.12;}}
       paint(now);if(!drag&&Math.abs(vel)<.05&&Math.abs(target-ang)<.02&&reduce){raf=0;return;}raf=requestAnimationFrame(loop);};

@@ -216,8 +216,8 @@ const HEIR=69;
 const heirOk=g=>g.price===49;
 /* Grandparents' copy shipped to their own address: a second shipment, charged at the standard shipping rate (Jian, Dec 21: shipping is $12.90) */
 const SHIP2=12.90;
-/* Shipping is $12.90 an order (Jian, Dec 21). Free from $65: two $49 books ($73.50), My First Art Book and the Heirloom edition ship free. One $49 book pays $12.90. */
-const SHIP=12.90,FREE_AT=65;
+/* Shipping is $12.90 an order (Jian, Dec 21). Free from $69: two $49 books ($73.50), My First Art Book and the Heirloom edition ship free. One $49 book pays $12.90. */
+const SHIP=12.90,FREE_AT=69;
 const shipFee=sub=>sub>=FREE_AT?0:SHIP;
 function shipBarHtml(sub,g){const left=+(FREE_AT-sub).toFixed(2),pct=Math.min(100,sub/FREE_AT*100);
   return `<div class="shipbar${left<=0?" done":""}" role="status"><div class="sb-track" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></div><p>${left<=0?`<b>Free shipping.</b> Your order is ${money(sub)}.`:`<b>You're ${money(left)} away from free shipping.</b> ${g&&half(g)>=left?`Add a second book for ${money(half(g))} and the whole order ships free.`:`Shipping on this order is ${money(SHIP)}.`}`}</p></div>`;}
@@ -793,7 +793,7 @@ function chooser(){
       <div class="opts" role="group" aria-label="What you have">${C.have.map(([hk,hl])=>`<button type="button" aria-pressed="${has(hk)}" data-have="${hk}">${esc(hl)}</button>`).join("")}</div>`;}
     if(k==="names"){next="Next";body=`<h2>Tell us a little about them</h2><p class="notice">Only used to put their names in your preview. Nothing is saved. Skip anything you like.</p>
       <div class="fields">${namesFields().map(([fk,fl,ty])=>`<label class="fld"><span>${esc(fl)}</span><input data-a="${fk}" type="${ty}" ${ty==="number"?'inputmode="numeric" min="0" max="99"':'maxlength="40" autocomplete="off"'} value="${esc(ans[fk]||"")}"></label>`).join("")}</div>`;}
-    if(k==="budget")body=`<h2>What would you like to spend?</h2><p class="notice">A second book is always half off, orders of $65 or more ship free, and group gifts can be split.</p>${opts("budget",C.budgets)}`;
+    if(k==="budget")body=`<h2>What would you like to spend?</h2><p class="notice">A second book is always half off, orders of $69 or more ship free, and group gifts can be split.</p>${opts("budget",C.budgets)}`;
     if(k==="result")return result();
     host.innerHTML=`<div class="progress" aria-hidden="true"><span style="width:${Math.round(step/total*100)}%"></span></div><p class="notice">Question ${step+1} of ${total}</p>
       <div class="q">${body}</div>

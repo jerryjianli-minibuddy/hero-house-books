@@ -1359,3 +1359,22 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .flip-leaf{transform-style:preserve-3d;will-change:transform}
 .flip-shade{position:absolute;inset:0;pointer-events:none;opacity:0}
 .flip-cast{position:absolute;opacity:0;background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 70%);pointer-events:none}
+
+/* Ring v2 (Dec 21): bigger books, real printed covers */
+.rb .b3 .front.cov{background:var(--bk,#1d5550);display:flex;flex-direction:column;align-items:center;padding:7% 8% 5%;gap:4%;box-shadow:inset 7px 0 0 rgba(0,0,0,.25),inset 8px 0 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(0,0,0,.15)}
+.rb .b3 .front.cov::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,rgba(255,255,255,.16),transparent 35%,transparent 70%,rgba(0,0,0,.12));pointer-events:none}
+.rb .b3 .front.cov b{position:static;background:none;padding:0;text-shadow:none;color:#fff7e6;font:600 calc(var(--u)*.083)/1.08 var(--display);text-align:center;letter-spacing:-.01em;min-height:2.16em;display:flex;align-items:center}
+.rb .b3 .front.cov i{flex:1;width:100%;min-height:0;background:#fff center/cover;border-radius:2px;box-shadow:0 0 0 calc(var(--u)*.012) #fff7e6,0 3px 8px rgba(0,0,0,.3)}
+.rb .b3 .front.cov small{color:rgba(255,247,230,.85);font:500 calc(var(--u)*.048)/1.2 var(--body);text-align:center}
+.rb .b3 .front.cov em{font:italic 500 calc(var(--u)*.04) var(--display);color:rgba(255,247,230,.6);letter-spacing:.06em}
+.h-hero .h-float-stage{min-height:calc(var(--u,180px)*2.15);margin-top:16px}
+@media (min-width:861px){.h-hero{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}.h-hero .h-hero-copy{padding-right:12px}}
+.h-hero h1{font-size:clamp(36px,4.2vw,58px)}
+@media (max-width:860px){.h-hero .h-float-stage{min-height:calc(var(--u,110px)*2.3)}}
+
+/* Logo v2 (Dec 21) */
+.brand{gap:11px;font-size:23px;letter-spacing:-.02em;font-weight:650}
+.brand svg{width:38px;height:38px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.08))}
+.brand i{font-style:italic;font-weight:400;color:var(--brand)}
+.foot-brand .brand i{color:#f2d38a}
+@media (max-width:560px){.brand{font-size:20px}.brand svg{width:32px;height:32px}}

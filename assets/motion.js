@@ -119,11 +119,11 @@ ready(()=>{
       "our-pet":[B+"our-pet/pet-cover.webp","All About Biscuit","Our dog, 6 years and counting"],"big-sibling":[B+"big-sibling/draw-cover.webp","Mia Is Going to Be a Big Sister","Starring Mia, age 3"],"the-year-you-were":[B+"the-year-you-were/draw-cover.webp","Ava at Five","Book 5 on Ava's shelf"],
       "far-youve-come":[B+"far-youve-come/grad-cover.webp","Look How Far You've Come, Nia","Maple Street, class of 2027"],"fridge-gallery":[B+"fridge-gallery/art-rocket.webp","Maya's Year in Art","Kindergarten, by Maya, age 5"],
       "grandpas-stories":[B+"grandpas-stories/draw-cover.webp","When Grandpa Walt Was Little","Six stories, told by Grandpa"],"from-all-of-us":[B+"from-all-of-us/draw-cover.webp","For Denise, From All of Us","22 years at Bright Path"],
-      "family-epic":[B+"family-epic/draw-cover.webp","The Parkers and the Caddo Lake Gator","A true family comic"],"welcome-baby":[B+"welcome-baby/draw-cover.webp","Welcome to the World, Theo","Before you, and the day you came"],
+      "family-epic":[B+"family-epic/draw-cover.webp","The Parkers and the Caddo Lake Gator","A true family comic"],"welcome-baby":[B+"welcome-baby/draw-cover.webp","Welcome to the World, Luna","Before you, and the day you came"],
       "in-loving-memory":[B+"in-loving-memory/draw-cover.webp","Remembering Grandma Rose","In all of our words"],"calendar":[B+"calendar/cover.webp","Maya's Art Calendar","Twelve months of her drawings"]};
     /* trim shape of each printed book, width x height (8.5x8.5 square, story and comic books portrait, art book, group book and calendar landscape) */
     const SHAPE={"grandpas-stories":[.8,1.04],"family-epic":[.68,1.04],"two-sides":[.8,1],"fridge-gallery":[1.22,.95],"from-all-of-us":[1.22,.95],"calendar":[1.25,.97]};
-    const HAVE=new Set(["goodnight","in-my-words","two-sides","our-pet","big-sibling","the-year-you-were","far-youve-come","fridge-gallery"]);
+    const HAVE=new Set(["goodnight","grandpas-stories","from-all-of-us","family-epic","welcome-baby","in-loving-memory","in-my-words","two-sides","our-pet","big-sibling","the-year-you-were","far-youve-come","fridge-gallery"]);
     const COLORS=["#c94f2c","#1f2a4d","#6f9282","#e0a21b","#1d5550","#b4475f","#3d5a80","#8a5a3c"];
     const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     const items=window.HHGifts.map(g=>({id:g.id,name:g.name,href:"gifts/"+g.id+".html",start:"start.html?gift="+g.id,price:g.price,line:g.forLine||""}));

@@ -36,7 +36,8 @@ const doodle=(slot,o,set)=>{const ink=set==="ink",D=ink?INK:DOODLES;return `<svg
 function photoSrc(p,ctx){const u=ctx.photos&&ctx.photos[p.slot];return u?{src:u,mine:true}:{src:ctx.base+p.src+".webp",mine:false};}
 const T={
   cover(p,o,ctx){const d=ctx.drawing?ctx.drawing:ctx.base+p.art+".webp";
-    return `<div class="hb-cover"><h3 class="hb-booktitle">${fill(ctx.book.title,o)}</h3><div class="hb-window"><img src="${esc(d)}" alt="${ctx.drawing?"Your picture on the cover":esc(fill(p.alt||"A child's crayon drawing of Dad with the child on his shoulders",o))}"></div><p class="hb-by">${fill(p.by,o)}</p></div>`;},
+    const T=fill(ctx.book.title,o);
+    return `<div class="hb-cover${T.length>30?" long":""}"><h3 class="hb-booktitle">${T}</h3><div class="hb-window"><img src="${esc(d)}" alt="${ctx.drawing?"Your picture on the cover":esc(fill(p.alt||"A child's crayon drawing of Dad with the child on his shoulders",o))}"></div><p class="hb-by">${fill(p.by,o)}</p></div>`;},
   back(p,o){return `<div class="hb-back"><p class="hb-pull">${fill(p.quote,o)}</p><p class="hb-pullwho">${fill(p.who,o)}</p><p class="hb-mark">Hero House Books</p></div>`;},
   title(p,o,ctx){return `<div class="hb-center${ctx.ded?" has-ded":""}"><h3 class="hb-booktitle">${fill(ctx.book.title,o)}</h3><p class="hb-sub">${fill(p.sub,o)}</p>${ctx.ded?`<figure class="hb-ded"><img src="${esc(ctx.ded)}" alt="Your handwritten note"></figure>`:""}</div>`;},
   note(p,o){return `<div class="hb-center hb-note">${p.lines.map(l=>`<p>${fill(l,o)}</p>`).join("")}</div>`;},

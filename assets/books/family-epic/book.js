@@ -1,6 +1,7 @@
 /* The Family Epic: the finished example comic. The family, the dog, the heron and the gator here are made up. */
 (window.HHBooks=window.HHBooks||{})["family-epic"]={
  title:"The {Family} and the Gator of {Place}",
+ sampleSpreads:8,
  spreads:[
   [{t:"back",quote:"“Gators are 100 feet. This one was 99.”",who:"{Kid}, age {Age}, gator expert"},
    {t:"cover",art:"draw-cover",by:"Episode 1",alt:"A comic book cover of a family in a canoe on a misty cypress lake, a huge gator shape rising from the water behind them"}],

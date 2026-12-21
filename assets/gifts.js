@@ -216,7 +216,7 @@ window.HHGifts=[
  id:"goodnight", gcopy:true, sibIdx:1, sib:["Goodnight stories for {Kid}\u2019s brother, sister or cousin","Same five stories, their name, their buddy."], photo:"The book Goodnight, Nora on a nightstand beside a warm lamp and a plush bunny, with a copy open to a watercolor moon over a sleeping town", name:"Goodnight, Little Hero", short:"Goodnight, Nora",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 2 to 8", card:"kidSun",
  tagline:"Five short, calming bedtime stories, and your child is the hero of every one. A few taps for their name, their buddy and what they love, then see the whole book free.",
- price:59, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, five stories, free shipping at $69",
+ price:59, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, five stories, free shipping at $65",
  pair:[["A copy for {Copy}","The same stories, so bedtime at the grandparents' sounds like home."],["A book for a brother or sister","Same five stories, with their name and their own buddy."]],
  facts:[["Who buys it","Parents and grandparents"],["The moment","Birthdays, the holidays, a new big-kid bed"],["Best for kids aged","2 to 8"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["birthday","holidays","just","grandparent"],to:["child"],from:["me","family","mekids"],ages:[2,8]},

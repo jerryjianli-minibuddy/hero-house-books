@@ -119,6 +119,8 @@ function chrome(){
 }
 
 /* ---------- sample book ---------- */
+/* motion.js loads after this file: run f once it is there */
+function hhLater(f){if(window.HHMotion||document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);}
 function book(el,g,given){
   let i=0;const n=g.sample.spreads.length;
   el.innerHTML=`<div class="spread" aria-live="polite"></div><div class="pager"><button type="button" data-p="-1">${L("Back","Atrás")}</button><span></span><button type="button" data-p="1">${L("Next","Siguiente")}</button></div><p class="notice"></p>`;
@@ -129,8 +131,11 @@ function book(el,g,given){
   function show(){sp.innerHTML=g.sample.spreads[i].map(page).join("");lab.textContent=L(`Spread ${i+1} of ${n}`,`Páginas ${i+1} de ${n}`);b.disabled=i===0;f.disabled=i===n-1;
     note.innerHTML=fill(g.sample.caption,o)+(g.sample.link?` <a href="${root}${g.sample.link[1].replace("../","")}">${esc(g.sample.link[0])}</a>`:"");}
   /* a click turns the page: the new page swings in from the spine (keyboard arrows stay instant) */
-  el.onclick=e=>{const p=e.target.closest("[data-p]");if(!p)return;const j=Math.max(0,Math.min(n-1,i+ +p.dataset.p));if(j===i)return;const fwd=j>i;i=j;show();
-    if(window.HHMotion)HHMotion.turn(sp,fwd);};
+  /* a click, tap or swipe turns the page over like paper (keyboard arrows stay instant) */
+  const turn=d=>{const j=Math.max(0,Math.min(n-1,i+d));if(j===i)return;const old=[...sp.querySelectorAll(":scope > .page")].map(x=>x.cloneNode(true));i=j;show();
+    if(window.HHMotion&&!HHMotion.flip(sp,old,[...sp.querySelectorAll(":scope > .page")],d>0))HHMotion.turn(sp,d>0);};
+  el.onclick=e=>{const p=e.target.closest("[data-p]");if(p)turn(+p.dataset.p);};
+  hhLater(()=>{if(window.HHMotion){HHMotion.turnGestures(sp,turn);sp.style.cursor="pointer";}});
   el.onkeydown=e=>{if(e.key==="ArrowRight"){i=Math.min(n-1,i+1);show();}if(e.key==="ArrowLeft"){i=Math.max(0,i-1);show();}};
   show();
   return {update(ng){o=V(g,ng);show();},title:()=>fill(g.sample.title,o)};

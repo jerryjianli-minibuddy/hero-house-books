@@ -2,6 +2,7 @@
    One text for both editions: {Title}, {Sub}, {Intro}, {LastQ}, {LastA} and {LastNote} switch for the Forever edition. */
 (window.HHBooks=window.HHBooks||{})["our-pet"]={
  title:"{Title}",
+ sampleSpreads:8,
  spreads:[
   [{t:"back",quote:"“{Pet} is not allowed on the couch. {Pet} has never once been told.”",who:"The family"},
    {t:"cover",art:"pet-cover",by:"{Sub}",alt:"Cut-paper picture of a happy {kind} on a round red rug, with a yellow sun and a pink heart"}],

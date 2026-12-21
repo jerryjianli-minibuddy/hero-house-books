@@ -1,6 +1,7 @@
 /* The Year You Were Five: the finished example book. Ava, her family and every answer here are made up. */
 (window.HHBooks=window.HHBooks||{})["the-year-you-were"]={
  title:"{Kid} at {AgeWordCap}",
+ sampleSpreads:8,
  spreads:[
   [{t:"back",quote:"“The moon follows our car. Not other cars. Ours.”",who:"{Kid}, age {Age}"},
    {t:"cover",art:"draw-cover",by:"Book {Age} on {Kid}’s shelf",alt:"Cut-paper picture of a birthday cake with candles and a paper crown"}],

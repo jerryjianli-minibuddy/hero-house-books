@@ -1,6 +1,7 @@
 /* Big Sister, Big Brother: the finished example book. Mia, Theo, the family and every answer here are made up. */
 (window.HHBooks=window.HHBooks||{})["big-sibling"]={
  title:"{Kid} Is Going to Be a Big {Sib}",
+ sampleSpreads:8,
  spreads:[
   [{t:"back",quote:"“I’m going to teach {Baby} everything. Except where the cookies are.”",who:"{Kid}, age {Age}"},
    {t:"cover",art:"draw-cover",by:"Starring {Kid}, age {Age}",alt:"Cut-paper picture of a small child holding a baby bundle, with a red heart above them"}],

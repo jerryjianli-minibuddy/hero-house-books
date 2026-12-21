@@ -121,6 +121,8 @@ ready(()=>{
       "grandpas-stories":[B+"grandpas-stories/draw-cover.webp","When Grandpa Walt Was Little","Six stories, told by Grandpa"],"from-all-of-us":[B+"from-all-of-us/draw-cover.webp","For Denise, From All of Us","22 years at Bright Path"],
       "family-epic":[B+"family-epic/draw-cover.webp","The Parkers and the Caddo Lake Gator","A true family comic"],"welcome-baby":[B+"welcome-baby/draw-cover.webp","Welcome to the World, Theo","Before you, and the day you came"],
       "in-loving-memory":[B+"in-loving-memory/draw-cover.webp","Remembering Grandma Rose","In all of our words"],"calendar":[B+"calendar/cover.webp","Maya's Art Calendar","Twelve months of her drawings"]};
+    /* trim shape of each printed book, width x height (8.5x8.5 square, story and comic books portrait, art book, group book and calendar landscape) */
+    const SHAPE={"grandpas-stories":[.8,1.04],"family-epic":[.68,1.04],"two-sides":[.8,1],"fridge-gallery":[1.22,.95],"from-all-of-us":[1.22,.95],"calendar":[1.25,.97]};
     const HAVE=new Set(["goodnight","in-my-words","two-sides","our-pet","big-sibling","the-year-you-were","far-youve-come","fridge-gallery"]);
     const COLORS=["#c94f2c","#1f2a4d","#6f9282","#e0a21b","#1d5550","#b4475f","#3d5a80","#8a5a3c"];
     const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -131,7 +133,7 @@ ready(()=>{
     const n=items.length,step=360/n;
     const ring=document.createElement("div");ring.className="ring";
     const books=items.map((it,i)=>{const cv=COVERS[it.id]||[null,it.name,""],img=HAVE.has(it.id)?cv[0]:"assets/img/"+it.id+"-sm.webp",title=cv[1],sub=cv[2];
-      const el=document.createElement("div");el.className="rb";el.style.setProperty("--bk",COLORS[i%COLORS.length]);
+      const el=document.createElement("div");el.className="rb";const sh=SHAPE[it.id]||[1,1];el.style.setProperty("--bk",COLORS[i%COLORS.length]);el.style.setProperty("--aw",sh[0]);el.style.setProperty("--ah",sh[1]);
       el.innerHTML=`<div class="b3" aria-hidden="true"><div class="f front cov"><b>${esc(title)}</b><i style="background-image:url(${img})"></i><small>${esc(sub)}</small><em>Hero House</em></div><div class="f back"><span>${esc(it.name)}</span></div><div class="f spine"><span>${esc(it.name)}</span></div><div class="f edge"></div><div class="f top"></div><div class="f bottom"></div></div>`;
       ring.appendChild(el);return el;});
     stage.prepend(ring);
@@ -140,7 +142,7 @@ ready(()=>{
     stage.after(info);
     const iT=info.querySelector(".ring-text"),iB=iT.querySelector("b"),iS=iT.querySelector("span"),iGo=iT.querySelector(".btn"),iSee=iT.querySelector(".ring-link");
     let ang=-first*step,target=ang,vel=0,drag=null,moved=0,raf=0,cur=-1,R=300,u=150,idleT=0,hover=false,t0=performance.now();
-    const size=()=>{const W=stage.clientWidth;u=Math.round(Math.max(110,Math.min(215,W*.25)));R=Math.round(Math.min(W*.5,u*2.75));stage.style.setProperty("--u",u+"px");stage.style.setProperty("--R",R+"px");};
+    const size=()=>{const W=stage.clientWidth;u=Math.round(Math.max(132,Math.min(250,W*.27)));R=Math.round(Math.min(W*.52,u*2.6));stage.style.setProperty("--u",u+"px");stage.style.setProperty("--R",R+"px");};
     const idx=a=>((Math.round(-a/step)%n)+n)%n;
     const showInfo=i=>{if(i===cur)return;cur=i;const it=items[i];iT.classList.remove("in");void iT.offsetWidth;
       iB.textContent=it.name;iS.textContent=it.line;iGo.textContent=it.id==="calendar"?`Make yours · $${it.price}`:`Personalize · $${it.price}`;iGo.href=it.start;iSee.href=it.href;iT.classList.add("in");

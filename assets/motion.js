@@ -85,7 +85,7 @@ function flip1(box,oldPg,newPg,fwd){
    Readers can switch it off; the choice is remembered. */
 let actx=null,nbuf=null;
 const soundOn=()=>{try{return localStorage.getItem("hh-sound")!=="off";}catch(e){return true;}};
-function rustle(){
+function rustle(mood){
   if(!soundOn())return;
   try{
     const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
@@ -104,14 +104,79 @@ function rustle(){
     const lp=actx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=700;
     const g2=actx.createGain();const t2=t+0.36;g2.gain.setValueAtTime(0.0001,t2);g2.gain.exponentialRampToValueAtTime(0.22*v,t2+0.012);g2.gain.exponentialRampToValueAtTime(0.0001,t2+0.12);
     s2.connect(lp).connect(g2).connect(actx.destination);s2.start(t2,0.2);s2.stop(t2+0.14);
+    if(mood)music(mood);
   }catch(e){}
 }
+
+/* Music while the book is being flipped (Jian, Dec 21), on top of the page sound. Made in the browser with
+   Web Audio, so there are no music files and nothing to license. Each book gets a mood; the music starts on a
+   page turn, stays soft, and fades out about 14 seconds after the last turn. The speaker button mutes it too. */
+const MOOD={"goodnight":"lullaby","welcome-baby":"lullaby","big-sibling":"playful","our-pet":"playful","fridge-gallery":"playful",
+  "the-year-you-were":"playful","in-my-words":"playful","family-epic":"adventure","grandpas-stories":"warm","far-youve-come":"warm",
+  "two-sides":"warm","from-all-of-us":"warm","in-loving-memory":"tender"};
+const midi=m=>440*Math.pow(2,(m-69)/12);
+/* chords as MIDI notes (root position, middle octave); bpm; beats per bar */
+const SONGS={
+  lullaby:{bpm:68,beats:3,chords:[[53,57,60],[50,53,57],[46,50,53],[48,52,55]],arp:"box",mel:.35,bass:"soft"},
+  playful:{bpm:112,beats:4,chords:[[48,52,55],[43,47,50],[45,48,52],[41,45,48]],arp:"pluck",mel:.45,bass:"pluck"},
+  adventure:{bpm:128,beats:4,chords:[[50,53,57],[46,50,53],[48,52,55],[50,53,57]],arp:"pizz",mel:.3,bass:"pizz",drums:true},
+  warm:{bpm:76,beats:4,chords:[[48,52,55],[45,48,52],[41,45,48],[43,47,50]],arp:"keys",mel:.4,bass:"keys"},
+  tender:{bpm:60,beats:4,chords:[[41,45,48],[40,43,48],[38,41,45],[46,50,53]],arp:"keys",mel:.3,bass:"keys",pad:true}};
+const mus={on:false,mood:null,last:0,timer:null,master:null,verb:null,bar:0,step:0,next:0,prevMel:72};
+function verbOf(ctx){const len=ctx.sampleRate*1.8|0,b=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let k=0;k<len;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/len,2.6);}
+  const v=ctx.createConvolver();v.buffer=b;return v;}
+function note(kind,m,t,dur,vel){
+  const c=actx,out=c.createGain(),f=midi(m);out.connect(mus.master);out.connect(mus.verbIn);
+  const env=(a,d,peak)=>{out.gain.setValueAtTime(0.0001,t);out.gain.exponentialRampToValueAtTime(peak,t+a);out.gain.exponentialRampToValueAtTime(0.0001,t+a+d);};
+  const osc=(type,fr,g)=>{const o=c.createOscillator(),gg=c.createGain();o.type=type;o.frequency.value=fr;gg.gain.value=g;o.connect(gg).connect(out);o.start(t);o.stop(t+dur+0.1);return o;};
+  if(kind==="box"){env(0.005,dur,0.22*vel);osc("sine",f,1);osc("sine",f*3.01,0.18);osc("sine",f*5.4,0.05);}
+  else if(kind==="pluck"){env(0.004,dur*.8,0.26*vel);const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2600;out.disconnect();out.connect(lp);lp.connect(mus.master);lp.connect(mus.verbIn);osc("triangle",f,1);osc("sine",f*2,0.3);}
+  else if(kind==="pizz"){env(0.003,dur*.55,0.2*vel);const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.setValueAtTime(3200,t);lp.frequency.exponentialRampToValueAtTime(500,t+0.25);out.disconnect();out.connect(lp);lp.connect(mus.master);lp.connect(mus.verbIn);osc("sawtooth",f,0.6);osc("square",f*0.5,0.25);}
+  else if(kind==="keys"){env(0.008,dur*1.4,0.2*vel);osc("sine",f,1);osc("sine",f*2,0.28);osc("triangle",f*3,0.06);}
+  else if(kind==="pad"){out.gain.setValueAtTime(0.0001,t);out.gain.exponentialRampToValueAtTime(0.06*vel,t+dur*.4);out.gain.exponentialRampToValueAtTime(0.0001,t+dur);osc("triangle",f,1).detune.value=-6;osc("triangle",f,1).detune.value=7;}
+  else if(kind==="kick"){const o=c.createOscillator();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(42,t+0.18);o.connect(out);out.gain.setValueAtTime(0.0001,t);out.gain.exponentialRampToValueAtTime(0.5*vel,t+0.005);out.gain.exponentialRampToValueAtTime(0.0001,t+0.25);o.start(t);o.stop(t+0.3);}
+  else if(kind==="tom"){const s=c.createBufferSource();s.buffer=nbuf;const lp=c.createBiquadFilter();lp.type="bandpass";lp.frequency.value=320;s.connect(lp).connect(out);env(0.003,0.16,0.35*vel);s.start(t,0.1);s.stop(t+0.2);}
+}
+function schedule(){
+  if(!mus.on||!actx)return;
+  const S=SONGS[mus.mood],spb=60/S.bpm,now=actx.currentTime;
+  if(performance.now()-mus.last>14000||!soundOn()||document.hidden){stopMusic();return;}
+  while(mus.next<now+0.25){
+    const t=mus.next,b=mus.step%S.beats,ch=S.chords[mus.bar%S.chords.length],hi=ch.map(x=>x+12);
+    /* bass on the downbeat */
+    if(b===0){note(S.bass==="soft"?"keys":S.bass,ch[0]-12,t,spb*S.beats*.9,S.bass==="soft"?.6:.8);if(S.pad)ch.forEach(m=>note("pad",m+12,t,spb*S.beats*1.05,1));}
+    /* broken chord in eighths */
+    for(let h=0;h<2;h++){const tt=t+h*spb/2,k=(b*2+h)%4,m=[hi[0],hi[2],hi[1],hi[2]][k]+(S.arp==="box"?12:0);
+      if(S.arp==="keys"&&h===1&&Math.random()<.5)continue;note(S.arp,m,tt,S.arp==="box"?1.4:spb*1.1,.7+Math.random()*.2);}
+    /* a simple tune: chord tones and their neighbours, moving mostly by step */
+    if(Math.random()<S.mel){const pool=[...hi,...hi.map(x=>x+12)].concat(hi.map(x=>x+2)).filter(x=>x>=67&&x<=84);
+      pool.sort((a,c)=>Math.abs(a-mus.prevMel)-Math.abs(c-mus.prevMel));const m=pool[Math.random()<.7?0:Math.min(pool.length-1,1+(Math.random()*3|0))];
+      mus.prevMel=m;note(S.arp==="pizz"?"pluck":S.arp==="box"?"box":"keys",m+(S.arp==="box"?12:0),t,spb*1.6,.9);}
+    if(S.drums){if(b===0||b===2)note("kick",0,t,.3,.9);if(b===3)note("tom",0,t+spb/2,.2,.7);}
+    mus.step++;if(mus.step%S.beats===0)mus.bar++;mus.next+=spb;
+  }
+}
+function stopMusic(){if(!mus.on)return;mus.on=false;clearInterval(mus.timer);const m=mus.master,v=mus.verbOut,t=actx.currentTime;
+  [m,v].forEach(g=>{if(!g)return;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+1.8);});
+  setTimeout(()=>{try{m.disconnect();v&&v.disconnect();}catch(e){}},2200);}
+function music(mood){
+  mood=SONGS[mood]?mood:MOOD[mood];if(!mood||!actx||!soundOn())return;
+  mus.last=performance.now();
+  if(mus.on&&mus.mood===mood)return;
+  if(mus.on)stopMusic();
+  mus.mood=mood;mus.on=true;mus.bar=0;mus.step=0;mus.next=actx.currentTime+0.12;
+  mus.master=actx.createGain();mus.master.gain.setValueAtTime(0,actx.currentTime);mus.master.gain.linearRampToValueAtTime(0.32,actx.currentTime+1.2);const comp=actx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;mus.master.connect(comp).connect(actx.destination);
+  mus.verbIn=verbOf(actx);mus.verbOut=actx.createGain();mus.verbOut.gain.value=0.22;mus.verbIn.connect(mus.verbOut).connect(mus.master);
+  mus.timer=setInterval(schedule,90);schedule();
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopMusic();});
 /* a small speaker button that switches the page sound on and off */
 function soundButton(){
   const b=document.createElement("button");b.type="button";b.className="hb-sound";
-  const draw=()=>{const on=soundOn();b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Page sound on. Tap to mute":"Page sound off. Tap to turn on");
+  const draw=()=>{const on=soundOn();b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Page sound and music on. Tap to mute":"Page sound and music off. Tap to turn on");
     b.innerHTML=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${on?'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>':'<path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'}</svg>`;};
-  b.onclick=()=>{try{localStorage.setItem("hh-sound",soundOn()?"off":"on");}catch(e){}draw();document.querySelectorAll(".hb-sound").forEach(x=>x!==b&&x._draw&&x._draw());if(soundOn())rustle();};
+  b.onclick=()=>{try{localStorage.setItem("hh-sound",soundOn()?"off":"on");}catch(e){}draw();if(!soundOn())stopMusic();document.querySelectorAll(".hb-sound").forEach(x=>x!==b&&x._draw&&x._draw());if(soundOn())rustle();};
   b._draw=draw;draw();return b;
 }
 
@@ -160,7 +225,7 @@ function turnGestures(el,go){
     if(Math.abs(ax)>40&&Math.abs(ax)>Math.abs(ay)){go(ax<0?1:-1);return;}
     if(Math.abs(dx)<6&&Math.abs(dy)<6){const r=el.getBoundingClientRect();go(rot?(e.clientY>r.top+r.height/2?1:-1):(e.clientX>r.left+r.width/2?1:-1));}});
 }
-window.HHMotion={flip,flip1,rustle,soundButton,fullButton,turnGestures,
+window.HHMotion={flip,flip1,rustle,music,stopMusic,soundButton,fullButton,turnGestures,
   /* fallback slide when a flip can't run (phones, odd spreads) */
   turn(sp,fwd){if(reduce)return;sp.animate([{opacity:.4,transform:"translateX("+(fwd?"14px":"-14px")+")"},{opacity:1,transform:"none"}],{duration:320,easing:EASE});}};
 

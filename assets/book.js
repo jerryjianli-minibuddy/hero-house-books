@@ -95,7 +95,7 @@ function mount(el,opt){
     jump.forEach((b,k)=>b.setAttribute("aria-current",k===i?"true":"false"));if(opt.onShow)opt.onShow(i);}
   const pages=()=>{const sp=pg.querySelector(".hb-spread");return sp?[...sp.querySelectorAll(":scope > .hb-pg")]:[];};
   const anim=(old,fwd,instant)=>{if(instant||!window.HHMotion)return;const sp=pg.querySelector(".hb-spread");if(!sp)return;
-    const ok=one?HHMotion.flip1(sp,old[0],pages()[0],fwd):HHMotion.flip(sp,old,pages(),fwd);if(!ok)HHMotion.turn(pg,fwd);else if(HHMotion.rustle)HHMotion.rustle();};
+    const ok=one?HHMotion.flip1(sp,old[0],pages()[0],fwd):HHMotion.flip(sp,old,pages(),fwd);if(!ok)HHMotion.turn(pg,fwd);else if(HHMotion.rustle)HHMotion.rustle(opt.mood||((/books\/([^/]+)\//.exec(opt.base||"")||[])[1]));};
   /* go(k): to spread k (cover = 0). step(d): one page on phones, one spread elsewhere */
   const go=(k,instant)=>{k=Math.max(0,Math.min(n-1,k));if(k===i&&(!one||p===sp2p(k)))return;const fwd=one?sp2p(k)>p:k>i,old=pages().map(x=>x.cloneNode(true));i=k;p=sp2p(k);show();anim(old,fwd,instant);};
   const step=(d,instant)=>{if(!one)return go(i+d,instant);const q=Math.max(0,Math.min(P-1,p+d));if(q===p)return;const old=pages().map(x=>x.cloneNode(true));p=q;i=p2sp(q);show();anim(old,d>0,instant);};

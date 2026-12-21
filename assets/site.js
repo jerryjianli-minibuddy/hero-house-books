@@ -214,10 +214,10 @@ function fieldHtml(f,val,id){
 /* Heirloom edition: navy linen hardcover, gold foil on the spine, printed dust jacket, 8.5 x 11 in. Lulu: $22.15 vs $17.85 standard (Nov 23). */
 const HEIR=69;
 const heirOk=g=>g.price===49;
-/* Grandparents' copy shipped to their own address: a second Lulu shipment, Mail from $5.69 */
-const SHIP2=5.95;
-/* Free shipping from $69: two $49 books ($73.50), My First Art Book and the Heirloom edition ship free. One $49 book pays $5.95. */
-const SHIP=5.95,FREE_AT=69;
+/* Grandparents' copy shipped to their own address: a second shipment, charged at the standard shipping rate (Jian, Dec 21: shipping is $12.90) */
+const SHIP2=12.90;
+/* Shipping is $12.90 an order (Jian, Dec 21). Free from $69: two $49 books ($73.50), My First Art Book and the Heirloom edition ship free. One $49 book pays $12.90. */
+const SHIP=12.90,FREE_AT=69;
 const shipFee=sub=>sub>=FREE_AT?0:SHIP;
 function shipBarHtml(sub,g){const left=+(FREE_AT-sub).toFixed(2),pct=Math.min(100,sub/FREE_AT*100);
   return `<div class="shipbar${left<=0?" done":""}" role="status"><div class="sb-track" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></div><p>${left<=0?`<b>Free shipping.</b> Your order is ${money(sub)}.`:`<b>You're ${money(left)} away from free shipping.</b> ${g&&half(g)>=left?`Add a second book for ${money(half(g))} and the whole order ships free.`:`Shipping on this order is ${money(SHIP)}.`}`}</p></div>`;}

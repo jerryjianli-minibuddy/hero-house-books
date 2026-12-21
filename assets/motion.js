@@ -45,16 +45,85 @@ function flip(box,oldP,newP,fwd){
   const done=()=>{layer.remove();if(box._flip===a)box._flip=null;};a.onfinish=done;a.oncancel=done;box._flip=a;
   return true;
 }
+
+/* phones show one page at a time: flip1() turns that single page over from the spine (left edge),
+   like a book held in one hand. Forward: the old page lifts away and reveals the next one underneath.
+   Back: the earlier page swings back down on top. */
+function flip1(box,oldPg,newPg,fwd){
+  if(reduce||!box||!oldPg||!newPg)return false;
+  const r=newPg.getBoundingClientRect(),br=box.getBoundingClientRect();if(r.width<40)return false;
+  if(box._flip)box._flip.finish();
+  const clr=v=>!v||v==="transparent"||v==="rgba(0, 0, 0, 0)";
+  let cs=getComputedStyle(newPg);if(clr(cs.backgroundColor)&&(!cs.backgroundImage||cs.backgroundImage==="none"))cs=getComputedStyle(box);
+  const bg=clr(cs.backgroundColor)?"#fbf7ee":cs.backgroundColor,bgi=cs.backgroundImage,bgs=cs.backgroundSize;
+  const paper=`background-color:${bg};${bgi&&bgi!=="none"?`background-image:${bgi};background-size:${bgs};`:""}`;
+  if(getComputedStyle(box).position==="static")box.style.position="relative";
+  const place=el=>{el.style.cssText+=`;position:absolute;left:${r.left-br.left-box.clientLeft}px;top:${r.top-br.top-box.clientTop}px;width:${r.width}px;height:${r.height}px;margin:0`;};
+  const face=(src,back)=>{const w=document.createElement("div");w.className="flip-face";
+    w.style.cssText=`position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;${paper}${back?"transform:rotateY(180deg);":""}`;
+    if(src){const c=src.cloneNode(true);c.removeAttribute("id");c.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));c.style.cssText+=";position:absolute;inset:0;width:100%;height:100%;margin:0";w.append(c);}
+    return w;};
+  const layer=document.createElement("div");layer.className="flip-layer one";layer.setAttribute("aria-hidden","true");
+  const leaf=document.createElement("div");leaf.className="flip-leaf";place(leaf);leaf.style.transformOrigin="left center";
+  const front=face(fwd?oldPg:newPg),back=face(null,true);
+  const sh=document.createElement("i");sh.className="flip-shade";sh.style.background="linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.28))";front.append(sh);
+  const bsh=document.createElement("i");bsh.className="flip-shade back";bsh.style.cssText+=";opacity:1;background:linear-gradient(270deg,rgba(0,0,0,.22),transparent 60%)";back.append(bsh);
+  leaf.append(front,back);
+  const cast=document.createElement("i");cast.className="flip-cast";place(cast);
+  if(!fwd){const stay=document.createElement("div");stay.className="flip-stay";place(stay);stay.append(face(oldPg));layer.append(stay);}
+  layer.append(cast,leaf);box.append(layer);
+  const dur=Math.round(Math.min(820,Math.max(560,r.width*1.7)));
+  const from=fwd?0:-180,to=fwd?-180:0;
+  const a=leaf.animate([{transform:`rotateY(${from}deg)`},{transform:`rotateY(${(from+to)/2}deg) translateZ(18px)`,offset:.5},{transform:`rotateY(${to}deg)`}],{duration:dur,easing:FLIP_EASE,fill:"forwards"});
+  sh.animate(fwd?[{opacity:0},{opacity:1}]:[{opacity:1},{opacity:0}],{duration:dur*.55,delay:fwd?0:dur*.45,easing:"ease-in-out",fill:"both"});
+  cast.animate([{opacity:0},{opacity:.55,offset:.4},{opacity:0}],{duration:dur,easing:"linear",fill:"forwards"});
+  const done=()=>{layer.remove();if(box._flip===a)box._flip=null;};a.onfinish=done;a.oncancel=done;box._flip=a;
+  return true;
+}
+
+/* a soft paper page-turn sound, made in the browser (no audio file to load). Plays only on a turn the reader made.
+   Readers can switch it off; the choice is remembered. */
+let actx=null,nbuf=null;
+const soundOn=()=>{try{return localStorage.getItem("hh-sound")!=="off";}catch(e){return true;}};
+function rustle(){
+  if(!soundOn())return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    actx=actx||new AC();if(actx.state==="suspended")actx.resume();
+    const sr=actx.sampleRate;
+    if(!nbuf){nbuf=actx.createBuffer(1,sr*0.7|0,sr);const d=nbuf.getChannelData(0);let b=0;
+      for(let k=0;k<d.length;k++){const w=Math.random()*2-1;b=0.97*b+0.03*w;d[k]=(w*0.6+b*2.2)*(0.75+0.25*Math.sin(k/sr*2*Math.PI*(30+20*Math.random())));}}
+    const t=actx.currentTime+0.01,v=0.9+Math.random()*0.2;
+    /* the swish of the sheet moving through the air */
+    const s=actx.createBufferSource();s.buffer=nbuf;s.playbackRate.value=0.9+Math.random()*0.2;
+    const bp=actx.createBiquadFilter();bp.type="bandpass";bp.Q.value=0.8;bp.frequency.setValueAtTime(3200,t);bp.frequency.exponentialRampToValueAtTime(900,t+0.42);
+    const g=actx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.16*v,t+0.05);g.gain.setValueAtTime(0.14*v,t+0.2);g.gain.exponentialRampToValueAtTime(0.0001,t+0.48);
+    s.connect(bp).connect(g).connect(actx.destination);s.start(t);s.stop(t+0.5);
+    /* the soft slap as the page settles */
+    const s2=actx.createBufferSource();s2.buffer=nbuf;
+    const lp=actx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=700;
+    const g2=actx.createGain();const t2=t+0.36;g2.gain.setValueAtTime(0.0001,t2);g2.gain.exponentialRampToValueAtTime(0.22*v,t2+0.012);g2.gain.exponentialRampToValueAtTime(0.0001,t2+0.12);
+    s2.connect(lp).connect(g2).connect(actx.destination);s2.start(t2,0.2);s2.stop(t2+0.14);
+  }catch(e){}
+}
+/* a small speaker button that switches the page sound on and off */
+function soundButton(){
+  const b=document.createElement("button");b.type="button";b.className="hb-sound";
+  const draw=()=>{const on=soundOn();b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Page sound on. Tap to mute":"Page sound off. Tap to turn on");
+    b.innerHTML=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${on?'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>':'<path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'}</svg>`;};
+  b.onclick=()=>{try{localStorage.setItem("hh-sound",soundOn()?"off":"on");}catch(e){}draw();document.querySelectorAll(".hb-sound").forEach(x=>x!==b&&x._draw&&x._draw());if(soundOn())rustle();};
+  b._draw=draw;draw();return b;
+}
 /* swipe or tap on the book to turn: right side or swipe left goes forward */
 function turnGestures(el,go){
-  let sx=null,sy=0;
+  let sx=null,sy=0;el.style.touchAction="pan-y";
   el.addEventListener("pointerdown",e=>{if(e.button)return;sx=e.clientX;sy=e.clientY;});
   el.addEventListener("pointerup",e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
     if(e.target.closest("a,button,input,label,select,textarea"))return;
     if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){go(dx<0?1:-1);return;}
     if(Math.abs(dx)<6&&Math.abs(dy)<6){const r=el.getBoundingClientRect();go(e.clientX>r.left+r.width/2?1:-1);}});
 }
-window.HHMotion={flip,turnGestures,
+window.HHMotion={flip,flip1,rustle,soundButton,turnGestures,
   /* fallback slide when a flip can't run (phones, odd spreads) */
   turn(sp,fwd){if(reduce)return;sp.animate([{opacity:.4,transform:"translateX("+(fwd?"14px":"-14px")+")"},{opacity:1,transform:"none"}],{duration:320,easing:EASE});}};
 

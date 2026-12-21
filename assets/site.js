@@ -94,7 +94,7 @@ function chrome(){
   <nav class="nav" aria-label="Menú"><a href="${root}es.html#libros">Todos los libros</a><a class="nav-hide" href="${root}es.html#como">Cómo funciona</a><a class="lang-sw" href="${enUrl}" lang="en" hreflang="en">English</a></nav><a class="nav-cta" href="${root}es.html#libros">Empieza tu libro</a></div></header>`:`<div class="testbar">Test site.<span class="ob-more"> Every person, quote, drawing and photo here is made up, and nothing is for sale yet.</span><span class="ob-short"> Nothing is for sale yet.</span></div>
   <div class="offerbar"><b>${OFFER}.</b><span class="ob-more"> One for Mom, one for Grandma.</span> No code needed.</div>
   <header class="site-head"><div class="wrap"><a class="brand" href="${root}index.html">${logo}<span>Hero House <i>Books</i></span></a>
-  <nav class="nav" aria-label="Main"><a href="${root}index.html#gifts">All books</a><a href="${root}index.html?for=kids#gifts">For kids</a><a href="${root}index.html?for=grandparents#gifts">For grandparents</a><a href="${root}index.html#occasions">Occasions</a><a href="${root}index.html#how">How it works</a><a href="${root}index.html#faq">Questions</a></nav><a class="nav-cta" href="${root}choose.html">Start your book</a></div></header>`;
+  <nav class="nav" aria-label="Main"><a href="${root}index.html#gifts">All books</a><a href="${root}index.html?for=kids#gifts">For kids</a><a href="${root}index.html?for=grandparents#gifts">For grandparents</a><a href="${root}index.html#occasions">Occasions</a><a href="${root}index.html#how">How it works</a><a href="${root}index.html#faq">Questions</a></nav><a class="nav-cta" href="${root}choose.html">Start<span class="cta-more"> your book</span></a></div></header>`;
   document.body.prepend(...head.childNodes);
   const foot=document.createElement("footer");foot.className="site-foot";
   foot.innerHTML=ES?`<div class="wrap"><div class="foot-grid"><div class="foot-brand"><span class="brand">${logo}<span>Hero House <i>Books</i></span></span><p>Libros que tienen de protagonista a quien más quieres. Impresos en Estados Unidos.</p></div>
@@ -133,15 +133,22 @@ function book(el,g,given){
   let o=V(g,given);
   const page=p=>p.img?`<div class="page art-page img-page"><img src="${root}assets/books/${g.id}/${fill(p.img,o)}.webp" alt="" decoding="async"></div>`:p.art?`<div class="page art-page">${art(fill(p.art,o),p.arg?p.arg.replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m):undefined)}</div>`:`<div class="page">${fill(p.html,o)}</div>`;
   if(g.sample.night)el.classList.add("bedtime","night-book");
-  function show(){sp.innerHTML=g.sample.spreads[i].map(page).join("");lab.textContent=L(`Spread ${i+1} of ${n}`,`Páginas ${i+1} de ${n}`);b.disabled=i===0;f.disabled=i===n-1;
+  /* phones show one page at a time (q counts single pages), and the page turns over from its left edge */
+  const mq=matchMedia("(max-width:640px)");let one=mq.matches,q=0;const P=n*2;
+  function show(){const s=g.sample.spreads[i];sp.classList.toggle("one",one);sp.innerHTML=one?page(s[q%2]||s[0]):s.map(page).join("");
+    lab.textContent=one?L(`Page ${q+1} of ${P}`,`Página ${q+1} de ${P}`):L(`Spread ${i+1} of ${n}`,`Páginas ${i+1} de ${n}`);
+    b.disabled=one?q===0:i===0;f.disabled=one?q===P-1:i===n-1;
     note.innerHTML=fill(g.sample.caption,o)+(g.sample.link?` <a href="${root}${g.sample.link[1].replace("../","")}">${esc(g.sample.link[0])}</a>`:"");}
-  /* a click turns the page: the new page swings in from the spine (keyboard arrows stay instant) */
-  /* a click, tap or swipe turns the page over like paper (keyboard arrows stay instant) */
-  const turn=d=>{const j=Math.max(0,Math.min(n-1,i+d));if(j===i)return;const old=[...sp.querySelectorAll(":scope > .page")].map(x=>x.cloneNode(true));i=j;show();
-    if(window.HHMotion&&!HHMotion.flip(sp,old,[...sp.querySelectorAll(":scope > .page")],d>0))HHMotion.turn(sp,d>0);};
+  /* a click, tap or swipe turns the page over like paper, with a soft paper sound (keyboard arrows stay instant) */
+  const cur=()=>[...sp.querySelectorAll(":scope > .page")];
+  const turn=(d,instant)=>{let fwd=d>0;const old=cur().map(x=>x.cloneNode(true));
+    if(one){const r=Math.max(0,Math.min(P-1,q+d));if(r===q)return;q=r;i=q>>1;}else{const j=Math.max(0,Math.min(n-1,i+d));if(j===i)return;i=j;q=i*2;}
+    show();if(instant||!window.HHMotion)return;
+    const ok=one?HHMotion.flip1(sp,old[0],cur()[0],fwd):HHMotion.flip(sp,old,cur(),fwd);if(!ok)HHMotion.turn(sp,fwd);else HHMotion.rustle&&HHMotion.rustle();};
+  mq.addEventListener("change",()=>{one=mq.matches;q=i*2;show();});
   el.onclick=e=>{const p=e.target.closest("[data-p]");if(p)turn(+p.dataset.p);};
-  hhLater(()=>{if(window.HHMotion){HHMotion.turnGestures(sp,turn);sp.style.cursor="pointer";}});
-  el.onkeydown=e=>{if(e.key==="ArrowRight"){i=Math.min(n-1,i+1);show();}if(e.key==="ArrowLeft"){i=Math.max(0,i-1);show();}};
+  hhLater(()=>{if(window.HHMotion){HHMotion.turnGestures(sp,d=>turn(d));sp.style.cursor="pointer";if(HHMotion.soundButton&&!el.querySelector(".hb-sound"))el.querySelector(".pager").append(HHMotion.soundButton());}});
+  el.onkeydown=e=>{if(e.key==="ArrowRight")turn(1,true);if(e.key==="ArrowLeft")turn(-1,true);};
   show();
   return {update(ng){o=V(g,ng);show();},title:()=>fill(g.sample.title,o)};
 }
@@ -567,6 +574,20 @@ function ded(g,given,bk){
 }
 /* gift page v2: what every book comes with, right under the price */
 const PB_ICONS=[[`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`,"Every page free to preview before you pay"],[`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>`,"Your names and details on every page"],[`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>`,"Hardcover, printed in the USA"],[`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`,"One free round of changes"]];
+/* phones (Jian, Dec 21): the flip-through sample sits right under the book's name, so it's the first thing people see.
+   Books with their own sample move it up; the two "full" books get a sample of their first pages up there too. */
+function phoneSample(g,given,full){
+  const mq=matchMedia("(max-width:860px)"),h1=document.querySelector(".p-hero h1");if(!h1)return;
+  let el=full?null:document.getElementById("book"),home=el&&el.parentNode,next=el&&el.nextSibling;
+  if(full){const BK=window.HHBooks&&HHBooks[g.id];if(!BK||!window.HHBook)return;
+    const make=()=>{if(!mq.matches||el)return;el=document.createElement("div");el.className="book p-sample-top";el.setAttribute("aria-label","Sample book");
+      h1.after(el);HHBook.mount(el,{book:Object.assign({},BK,{spreads:BK.spreads.slice(0,BK.sampleSpreads||8)}),base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given)});};
+    make();mq.addEventListener("change",make);return;}
+  if(!el)return;
+  const place=()=>{if(mq.matches){if(el.previousElementSibling!==h1){h1.after(el);el.classList.add("p-sample-top");}}
+    else if(el.parentNode!==home){home.insertBefore(el,next&&next.parentNode===home?next:null);el.classList.remove("p-sample-top");}};
+  place();mq.addEventListener("change",place);
+}
 function gift(){
   const id=document.body.dataset.gift;if(!id)return;const g=G.find(x=>x.id===id);if(!g)return;
   document.title=`${g.name} | Hero House Books`;
@@ -602,6 +623,7 @@ function gift(){
   <section class="stack"><h2>Questions</h2><div class="faq">${g.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("")}</div></section>
   <section class="stack-lg"><h2>More gifts like this</h2><div class="cards">${others.map(card).join("")}</div></section></div>`;
   const bk=full?fullBook(g,given):book(document.getElementById("book"),g,given);
+  phoneSample(g,given,full);
   if(g.look&&!full)lookInside(g);
   const pairEl=document.getElementById("pair");const tw=parseInt(qs.get("two"),10);let pick=tw>=1&&tw<=g.pair.length?String(tw-1):"none";
   let sibName="",ed="classic",ship=false,note="",more=false,wall=false,bi=false,lang="es",copies=1;

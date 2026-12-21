@@ -2,6 +2,7 @@
    Nia, Maple Street and every line here are made up. Preschool, kindergarten and 8th grade editions use fewer year pages and more family pages. */
 (window.HHBooks=window.HHBooks||{})["far-youve-come"]={
  title:"Look How Far You’ve Come, {Kid}",
+ sampleSpreads:8,
  spreads:[
   [{t:"back",quote:"“I’m not nervous. My backpack is nervous.”",who:"{Kid}, first day of kindergarten"},
    {t:"cover",art:"grad-cover",by:"{Kid}, {Stage} graduate, {School}",alt:"Two photos side by side, a small child with a huge backpack and a graduate in a cap, with crayon stars between them"}],

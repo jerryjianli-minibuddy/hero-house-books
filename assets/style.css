@@ -1434,3 +1434,30 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 /* Covers with long titles: smaller title, smaller window, so the byline fits */
 .hb-cover.long .hb-booktitle{font-size:8cqw;line-height:1.05}
 .hb-cover.long .hb-window{width:62%}
+
+/* Phones (Jian, Dec 21): one page at a time that turns over from the spine, with a soft paper sound;
+   the sample sits right under the book's name; the top bar is always one row */
+.hb-spread.one{grid-template-columns:1fr}
+.spread.one{grid-template-columns:1fr;aspect-ratio:auto}
+.spread.one::after{display:none}
+.spread.one .page{aspect-ratio:1/1}
+.flip-layer.one{perspective:1500px}
+.hb-sound{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;flex:none;padding:0}
+.hb-sound[aria-pressed=false]{color:var(--muted)}
+.hb .look-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.p-sample-top{display:none}
+@media (max-width:860px){
+ .p-sample-top{display:block;margin:6px 0 4px}
+ .p-sample-top .hb-jump{display:none}
+}
+@media (max-width:900px){
+ .site-head .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ .site-head .brand{min-width:0;white-space:nowrap;overflow:hidden}
+ .site-head .nav{grid-column:1/-1}
+}
+@media (max-width:440px){
+ .site-head .brand{font-size:clamp(15px,4.6vw,19px)}
+ .site-head .brand svg{width:26px;height:26px}
+ .cta-more{display:none}
+}
+.pager .hb-sound{padding:0;width:34px;height:34px;margin-left:-4px}

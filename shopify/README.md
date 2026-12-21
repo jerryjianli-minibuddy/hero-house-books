@@ -20,7 +20,7 @@ Everything the real store needs lives here and on the `shopify-theme` branch, so
 3. **Products:** Products > Import > `products.csv`. This also makes the Books and Calendars collections.
 4. **Menus:** Main menu: Home, Books (`/collections/books`), Art Calendar (`/products/art-calendar`), Contact. Footer menu: Refund policy, Shipping policy, Privacy policy, Contact.
 5. **Policies:** Settings > Policies: paste `refund-policy.md` and `shipping-policy.md`; let Shopify make privacy and terms, then add `privacy-note.md` to privacy.
-6. **Shipping:** Settings > Shipping: US only; free shipping on orders $69 and up; a flat rate below that.
+6. **Shipping:** Settings > Shipping: US only; free shipping on orders $69 and up; a flat $12.90 rate below that (Jian, Dec 21).
 7. **Second book half off:** Discounts > Automatic > Buy X get Y: buy 1 from Books, get 1 from Books at 50% off.
 8. **Payments:** Settings > Payments > Shopify Payments (needs the owner's bank account and tax details).
 9. **Before opening:** place one test order with Shopify's test payment mode and check the names and taps show on the order.

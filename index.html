@@ -5,7 +5,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@500&family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <title>Hero House Books</title>
 <meta name="description" content="Test site: books about the people you love, in their own words.">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=12202330">
 </head>
 <body data-root="">
 <main id="app" class="home2">
@@ -17,7 +17,9 @@
   <div class="h-hero-ctas"><a class="btn light lg" href="choose.html">Find their book</a><a class="btn ghost lg" href="#best">See bestsellers</a></div>
   <ul class="h-hero-proof"><li>Every page free to preview</li><li>Printed in the USA</li><li>2nd book half off</li></ul>
  </div>
- <figure class="h-hero-photo" style="margin:0"><img src="assets/img/home-hero.webp" srcset="assets/img/home-hero-sm.webp 800w, assets/img/home-hero.webp 1291w" sizes="(max-width:860px) 100vw, 55vw" alt="A mother and daughter on the sofa, the girl pointing in delight at her own name in a picture book" fetchpriority="high"><figcaption>Sample photo</figcaption></figure>
+ <div class="h-float-stage" id="float-stage" aria-label="Every Hero House book. Drag one to spin it, tap to open it.">
+  <p class="h-float-hint" aria-hidden="true">Drag to spin</p>
+ </div>
 </section>
 
 <div class="h-wide"><div class="h-trust">
@@ -26,15 +28,6 @@
  <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#fff4d6"/><rect x="11" y="15" width="12" height="16" rx="1.5" fill="none" stroke="#1d5550" stroke-width="2"/><rect x="21" y="12" width="12" height="16" rx="1.5" fill="#fff4d6" stroke="#1d5550" stroke-width="2"/><text x="27" y="23.5" font-size="7" font-family="Inter,sans-serif" font-weight="700" fill="#1d5550" text-anchor="middle">½</text></svg><p><b>Second book half off</b><span>One for them, one for Grandma</span></p></div>
 </div></div>
 
-<section class="h-float" aria-labelledby="float-h"><div class="h-wide h-float-in">
- <div class="h-float-copy"><span class="eyebrow">Pick one up</span><h2 id="float-h">Give it a spin.</h2><p>Every book is a real hardcover with their name on the cover. Grab one with your mouse or finger and turn it around.</p><a class="btn" href="#best">See the books</a></div>
- <div class="h-float-stage" id="float-stage">
-  <div class="fb" data-href="gifts/in-my-words.html" style="--fx:6%;--fy:18%;--fs:.86;--fry:-28deg;--fd:0s"><div class="fb-bob"><div class="b3" aria-label="In My Words, sample cover"><div class="f front" style="background-image:url(assets/books/in-my-words/draw-cover.webp)"><b class="ink">Dad, According to Leo</b></div><div class="f back"><span>In My Words</span></div><div class="f spine"><span>Dad, According to Leo</span></div><div class="f edge"></div><div class="f top"></div><div class="f bottom"></div></div></div></div>
-  <div class="fb" data-href="gifts/goodnight.html" style="--fx:34%;--fy:2%;--fs:1;--fry:18deg;--fd:-1.6s"><div class="fb-bob"><div class="b3 night" aria-label="Goodnight, Little Hero, sample cover"><div class="f front" style="background-image:url(assets/books/goodnight/cover.webp)"><b>Goodnight, Nora</b></div><div class="f back"><span>Goodnight, Little Hero</span></div><div class="f spine"><span>Goodnight, Nora</span></div><div class="f edge"></div><div class="f top"></div><div class="f bottom"></div></div></div></div>
-  <div class="fb" data-href="gifts/two-sides.html" style="--fx:62%;--fy:28%;--fs:.8;--fry:-14deg;--fd:-3.1s"><div class="fb-bob"><div class="b3 sage" aria-label="Two Sides of Us, sample cover"><div class="f front" style="background-image:url(assets/books/two-sides/draw-cover.webp)"><b class="ink">Two Sides of Us</b></div><div class="f back"><span>Two Sides of Us</span></div><div class="f spine"><span>Two Sides of Us</span></div><div class="f edge"></div><div class="f top"></div><div class="f bottom"></div></div></div></div>
-  <p class="h-float-hint" aria-hidden="true">Drag to spin</p>
- </div>
-</div></section>
 
 <section class="h-sec h-wide" aria-labelledby="who-h">
  <div class="h-sec-head"><div><h2 id="who-h">Who are you making a book for?</h2></div></div>
@@ -161,5 +154,5 @@
  <form onsubmit="return false"><label class="sr-only" for="news-email">Email</label><input id="news-email" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" type="button" data-soon>Remind me</button></form>
 </div></section>
 </main>
-<script src="assets/art.js"></script><script src="assets/gifts.js"></script><script src="assets/site.js"></script><script src="assets/motion.js"></script>
+<script src="assets/art.js?v=12202330"></script><script src="assets/gifts.js?v=12202330"></script><script src="assets/site.js?v=12202330"></script><script src="assets/motion.js?v=12202330"></script>
 </body></html>

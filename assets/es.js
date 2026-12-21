@@ -5,7 +5,7 @@
 const ES={};
 const W=["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho"];
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const OPT={Bunny:"Conejito",Teddy:"Osito",Puppy:"Perrito",Dragon:"Dragoncito",Space:"El espacio","The ocean":"El mar",Dinosaurs:"Los dinosaurios","Mom and Dad":"Mamá y Papá",Dad:"Papá",Mom:"Mamá",Grandpa:"Abuelo",Grandma:"Abuela",Sister:"Hermana",Brother:"Hermano",Dog:"Perro",Cat:"Gato",Boy:"Macho",Girl:"Hembra","All About":"Todo sobre","Forever (in memory)":"Para siempre (en su memoria)",Preschool:"Preescolar",Kindergarten:"Kínder","8th grade":"8.º grado","High school":"Preparatoria","Coming soon":"Viene en camino","Already here":"Ya llegó"};
+const OPT={"My sock feels funny.":"Siento raro el calcetín.","I need some water.":"Necesito agua.","One more story?":"¿Otro cuento?","I forgot to tell you something.":"Se me olvidó decirte algo.","A kiss on the nose":"Un beso en la nariz","One quiet song":"Una canción bajita","Three hand squeezes":"Tres apretones de mano","A very long hug":"Un abrazo larguísimo",Bunny:"Conejito",Teddy:"Osito",Puppy:"Perrito",Dragon:"Dragoncito",Space:"El espacio","The ocean":"El mar",Dinosaurs:"Los dinosaurios","Mom and Dad":"Mamá y Papá",Dad:"Papá",Mom:"Mamá",Grandpa:"Abuelo",Grandma:"Abuela",Sister:"Hermana",Brother:"Hermano",Dog:"Perro",Cat:"Gato",Boy:"Macho",Girl:"Hembra","All About":"Todo sobre","Forever (in memory)":"Para siempre (en su memoria)",Preschool:"Preescolar",Kindergarten:"Kínder","8th grade":"8.º grado","High school":"Preparatoria","Coming soon":"Viene en camino","Already here":"Ya llegó"};
 ES.opt=v=>OPT[v]||v;
 ES.W=W;
 
@@ -22,20 +22,9 @@ ES.vars=function(g,o){
     x.YearTitle=a===0?"El año en que naciste":`El año en que cumpliste ${W[a]}`;
     x.Candles=a===0?"Todavía sin velitas. Un gorrito muy chiquito":(a===1?"Una velita":cap(W[a])+" velitas")+", unos dientes flojos, una bici nueva";
     x.Grade=a<5?"Pre-kínder":a===5?"Kínder":`${Math.min(12,a-5)}.º grado`;}
-  if(o.Buddy!==undefined&&o.Loves!==undefined){const K=o.Kid,B=OPT[o.Buddy]||o.Buddy,T=OPT[o.Tuck]||o.Tuck,aw=W[+o.Age||4]||"cuatro",S={
-    "Space":["La luna que no se podía dormir",
-      `Una noche, la luna no se podía dormir. Rodaba para un lado. Rodaba para el otro. "No tengo sueño", dijo la luna. Así que ${K} se puso las pantuflas, subió por una escalera de luz de estrellas y se sentó junto a ella.`,
-      `${K} le contó a la luna todo su día: el charco que casi era un lago, la galleta que se cayó al piso, la canción del oso dormilón. La luna escuchaba. La luna se puso pesadita. La luna se puso lenta.`,
-      `"Gracias", bostezó la luna, "por contarme cosas de ${aw} años." Luego cerró los ojos, todo el cielo se volvió suave y oscuro, y ${K} flotó de regreso a casa, justo a tiempo para dormir.`],
-    "The ocean":["La ballena que tarareaba buenas noches",
-      `Lejos, donde el agua es honda y azul, una ballena gris no podía dejar de tararear. Mmm, mmm, mmm. Los peces estaban cansados. Los cangrejos estaban cansados. Así que ${K} salió en un barquito de papel a ver qué pasaba.`,
-      `"Tarareo cuando me siento sola", dijo la ballena. Entonces ${K} también tarareó, lento y bajito, la canción de cuna que le enseñaron ${T}. Los peces dejaron de nadar. Las olas dejaron de moverse. Todo el mar escuchó.`,
-      `El tarareo de la ballena se hizo más bajito, y más bajito, hasta que solo quedó el mar, respirando despacio. "Buenas noches, ${K}", susurró la ballena. Y el barquito volvió a casa en una última ola suave.`],
-    "Dinosaurs":["La hora de dormir del dinosaurio más chiquito",
-      `Al final de un largo día de dinosaurios, el dinosaurio más chiquito no se quería dormir. "No tengo sueño", dijo, con un bostezo grande como una cueva. Así que ${K} llegó con una cobija del tamaño de una colina.`,
-      `Contaron a los dinosaurios grandes, que ya estaban dormidos. Un cuello largo, enroscado como resbaladilla. Dos colas con picos. Tres rugidos que se volvieron ronquidos. El dinosaurio chiquito parpadeó. Luego parpadeó otra vez, más lento.`,
-      `"A lo mejor sí tengo un poquito de sueño", dijo el dinosaurio más chiquito, y se enroscó la cola alrededor de las patas. ${K} le acarició la nariz, le dio las buenas noches y se fue de puntitas a casa, muy calladito, para no despertar a nadie.`]}[o.Loves]||["","","",""];
-    Object.assign(x,{Buddy:B,Tuck:T,S1T:S[0],S1a:S[1],S1b:S[2],S1c:S[3],Copy:"los abuelos",CopyShort:"los abuelos"});}
+  if(o.Buddy!==undefined&&o.Stall!==undefined){const st=OPT[o.Stall]||o.Stall,la=OPT[o.Last]||o.Last;
+    Object.assign(x,{Buddy:OPT[o.Buddy]||o.Buddy,Tuck:OPT[o.Tuck]||o.Tuck,Stall:st,StallSay:st.replace(/\.$/,""),last:la.charAt(0).toLowerCase()+la.slice(1),
+      DeLoves:{"Space":"del espacio","The ocean":"del mar","Dinosaurs":"de los dinosaurios"}[o.Loves]||"",Copy:"los abuelos",CopyShort:"los abuelos"});}
   if(o.Sib!==undefined){const f=o.Sib==="Sister";Object.assign(x,{sibEs:f?"hermana":"hermano",unaSib:f?"una hermana":"un hermano",unico:f?"la única niña":"el único niño"});}
   if(o.Pet!==undefined){const f=o.Sex==="Girl",dog=o.Kind!=="Cat",mem=/^Forever/.test(o.Ed||""),P=o.Pet,n=+o.Years||1;
     const kind=dog?(f?"perrita":"perro"):(f?"gatita":"gato"),our=f?"nuestra":"nuestro",yt=n===1?"1 año":n+" años";
@@ -141,17 +130,27 @@ g["in-loving-memory"]={name:"En su memoria",forLine:"Para una familia que extra�
   [{art:"grandmaGarden"},{html:"<p class=\"who\">Lo que más vamos a extrañar</p><p>Su risa apareció en nueve de las notas. La llamada de los domingos, en siete. Nadie se puso de acuerdo en cuál era su mejor receta, así que aquí están las cuatro.</p>"}],
   [{art:"kidHeart"},{html:"<p class=\"who\">Para los nietos que estaban muy chiquitos</p><p>Así era {Loved}. Pregúntale a cualquiera en este libro, y te va a contar más.</p>"}]]}};
 g["goodnight"]={name:"Buenas noches, pequeño héroe",forLine:"Para la hora de dormir, de 2 a 8 años",
- tagline:"Cinco cuentos cortos y tranquilos para dormir, y tu hijo es el héroe de todos. Unos toques para su nombre, su compañero de peluche y lo que le encanta, y ves el libro completo gratis.",
- f:{Kid:["Nombre del niño o la niña"],Age:["Edad"],Buddy:["Su peluche para dormir"],Loves:["Le encanta"],Tuck:["Quién lo arropa"]},
- pair:[["Una copia para {Copy}","Los mismos cuentos, para que dormir en casa de los abuelos suene a casa."],["Un libro para un hermano o una hermana","Los mismos cinco cuentos, con su nombre y su propio peluche."]],
- sample:{title:"Buenas noches, {Kid}",caption:"Libro de muestra. {Kid} y la familia son inventados. Toca otro peluche o lo que le encanta y los cuentos cambian.",night:true,spreads:[
-  [{img:"cover"},{html:"<h4>Buenas noches, {Kid}</h4><p class=\"small\">Cinco cuentos para dormir con {Kid} de héroe</p><ol class=\"toc\"><li>{S1T}</li><li>{Buddy} no se puede dormir</li><li>El último tren a Dormilandia</li><li>El jardín que cierra los ojos</li><li>Buenas noches, casa</li></ol>"}],
-  [{img:"{S1img}"},{html:"<p class=\"who\">1. {S1T}</p><p>{S1a}</p>"}],
-  [{html:"<p>{S1b}</p>"},{html:"<p>{S1c}</p><p class=\"end\">Fin</p>"}],
-  [{img:"buddy-{BuddyImg}"},{html:"<p class=\"who\">2. {Buddy} no se puede dormir</p><p>{Buddy} estaba bien despierto. \"Vamos a contar algo lento\", dijo {Kid}. \"Borregos saltando no. Algo más lento.\" Así que se asomaron por la ventana y contaron nubes. Una, flotando. Dos, flotando. Tres, sin moverse nada.</p>"}],
-  [{html:"<p class=\"who\">3. El último tren a Dormilandia</p><p>El último tren de la noche lleva un solo pasajero, y es {Kid}. En cada parada todo está un poquito más callado. Estación Bostezo. Colina Almohada. La estación donde las luces siempre están bajitas. Próxima parada: Dormilandia. ¡Todos a bordo!</p>"},{img:"train"}],
-  [{img:"garden"},{html:"<p class=\"who\">4. El jardín que cierra los ojos</p><p>Cuando se mete el sol, el jardín se prepara para dormir. Las margaritas cierran sus pétalos. El caracol guarda sus cuernitos. El búho dice un uh suavecito, y las luciérnagas prenden sus lucecitas para que {Kid} encuentre el camino a casa.</p>"}],
-  [{html:"<p class=\"who\">5. Buenas noches, casa</p><p class=\"gn\">Buenas noches, puerta.<br>Buenas noches, escalera.<br>Buenas noches, cocina, y la última galleta.<br>Buenas noches, {Buddy}.<br>Buenas noches, {Tuck}.</p><p class=\"gn-last\">Y buenas noches, {Kid}.</p><p class=\"small\">Que duermas bien. Mañana lo volvemos a leer.</p>"},{img:"house"}]]}};
+ tagline:"En todas las casas le dicen 'Ay, no' a la Hora de Dormir. Esta noche tu hijo le dice 'pásale' y la acuesta. Unos toques para su nombre, su peluche y su mejor pretexto, y ves el libro completo gratis.",
+ f:{Kid:["Nombre del niño o la niña"],Stall:["Lo que dice para no irse a dormir"],Buddy:["Su peluche para dormir"],Loves:["Le encanta"],Tuck:["Quién lo arropa"],Last:["Lo último antes de apagar la luz"],Far:["Alguien a quien quiere y que vive en otro lado","Abuelo Beto"],Place:["Dónde vive esa persona"]},
+ pair:[["Una copia para {Copy}","El mismo cuento, para que dormir en casa de los abuelos suene a casa."],["Un libro para un hermano o una hermana","El mismo cuento, con su nombre, su propio peluche y su propio pretexto."]],
+ sample:{title:"Buenas noches, {Kid}",caption:"Libro de muestra. {Kid} y la familia son inventados. Toca otro peluche u otro pretexto y el cuento cambia.",night:true,spreads:[
+  [{img:"cover"},{html:`<h4>Buenas noches, {Kid}</h4><p class="small">Un cuento para dormir con {Kid} de héroe</p>`}],
+  [{img:"p1"},{html:`<p>Todas las noches, a la misma hora, la Hora de Dormir llega a casa de {Kid}.</p><p>Y todas las noches, {Kid} le dice lo mismo.</p><p>"{Stall}"</p>`}],
+  [{img:"p2"},{html:`<p>La Hora de Dormir nunca discute. Se queda esperando en el pasillo.</p><p>A nadie se le ocurre asomarse.</p><p>Esta noche, {Kid} se asomó.</p>`}],
+  [{img:"p3"},{html:`<p>La Hora de Dormir estaba sentada en el piso, sin zapatos.</p><p>Era más chiquita de lo que uno piensa. Tenía un abrigo azul muy largo, los pies cansados y una bolsa llenísima.</p><p>"Tómate tu tiempo", dijo la Hora de Dormir. "Todos lo hacen."</p>`}],
+  [{img:"p4"},{html:`<p>"¿Quiénes son todos?", preguntó {Kid}.</p><p>"Todas las casas que hay", dijo la Hora de Dormir. "Toco. Abren la puerta. ¿Y sabes qué me dicen?"</p><p>{Kid} sí sabía.</p><p>"Me dicen: 'Ay, no.'"</p>`}],
+  [{img:"p5"},{html:`<p>"En una casa se esconden detrás del sillón. Les veo los pies. En otra, todos se ponen a cepillar al perro. Y en {Place} está {Far}, que me dice: 'Nomás estoy descansando los ojos.'"</p><p>"¡Yo conozco a {Far}!", dijo {Kid}.</p><p>"Entonces ya sabes", dijo la Hora de Dormir.</p>`}],
+  [{img:"p6"},{html:`<p>{Kid} pensó en todas esas puertas. El lunes, {Kid} había dicho "Ay, no". Y el martes, dos veces.</p><p>"¿Y a ti quién te acuesta?", preguntó {Kid}.</p><p>La Hora de Dormir buscó en un bolsillo del abrigo. Luego buscó en el otro.</p><p>"Creo que de eso no tengo", dijo.</p>`}],
+  [{img:"p7"},{html:`<p>"Bueno", dijo {Kid}, "pásale."</p><p>Nadie le había dicho eso nunca a la Hora de Dormir.</p><p>Se limpió los pies. Luego se los limpió otra vez, para que durara más.</p>`}],
+  [{img:"p8-{BuddyImg}"},{html:`<p>{Kid} levantó la cobija.</p><p>{Buddy} tenía pensado quedarse despierto hablando {DeLoves}. Pero {Buddy} miró a la Hora de Dormir y le hizo un lugar.</p>`}],
+  [{img:"p9"},{html:`<p>"Ahora cierra los ojos", dijo {Kid}.</p><p>La Hora de Dormir cerró un ojo.</p><p>"{StallSay}", dijo la Hora de Dormir.</p><p>{Kid} ya se sabía esa. {Kid} la había inventado.</p>`}],
+  [{img:"p10"},{html:`<p>"Ni sueño tengo", dijo la Hora de Dormir.</p><p>"No hace falta tener sueño", dijo {Kid}. "Nada más hay que acostarse."</p><p>Esa frase era de {Tuck}. Hasta esa noche no había tenido sentido.</p>`}],
+  [{img:"p11"},{html:`<p>"¿Qué traes en la bolsa?", preguntó {Kid}.</p><p>"El día de mañana", dijo la Hora de Dormir. "No lo puedo dejar hasta que todos se duerman."</p><p>{Kid} se acercó y olió la bolsa.</p><p>Olía a pan tostado.</p>`}],
+  [{img:"p12"},{html:`<p>"Falta una cosa", dijo {Kid}. "Es la última. Viene de {Tuck}, y funciona."</p><p>Y {Kid} le dio a la Hora de Dormir {last}.</p><p>"Ay", dijo la Hora de Dormir.</p><p>No "Ay, no". Solo "Ay".</p>`}],
+  [{img:"p13"},{html:`<p>La Hora de Dormir se durmió agarrada de la manga de {Kid}. Había pasado en vela todas las noches del mundo.</p><p>{Kid} se quedó sin moverse nada, nada, para no despertarla.</p>`}],
+  [{img:"p14"},{html:`<p>Y si alguna vez te quedaste sin moverte nada, nada, para no despertar a alguien, ya sabes lo que pasa después.</p><p>{Kid} cerró un ojo.</p><p>Luego el otro.</p>`}],
+  [{img:"p15"},{html:`<p>Ya muy noche, la Hora de Dormir se despertó y se puso los zapatos. Le subió la cobija a {Kid} hasta la barbilla.</p><p>Luego abrió la bolsa y dejó un día de mañana al pie de la cama.</p><p>Escogió uno bueno.</p>`}],
+  [{html:`<p class="gn-last">Buenas noches, {Kid}.</p><p>La Hora de Dormir vuelve mañana.</p><p>Ya sabes qué decirle.</p>`},{img:"p16"}]]}};
 g["welcome-baby"]={name:"Te damos la bienvenida al mundo",forLine:"Para un bebé, de parte de sus papás o de los invitados al baby shower",
  tagline:"El primer ultrasonido, el cuarto del bebé, las primeras fotos y una carta de mamá y papá, en el primer libro del bebé. En el baby shower, cada invitado puede escribir un deseo y cooperar.",
  f:{Baby:["Nombre o apodo del bebé"],Due:["El bebé"],From:["Carta de","Mamá y Papá"]},

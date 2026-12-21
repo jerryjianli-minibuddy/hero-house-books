@@ -54,21 +54,9 @@ function vars(g,given){
       MidLabel:little?"Age three":st==="8th grade"?"Fourth grade":"Seventh grade",
       MidLine:little?`The year of rain boots, every day, even in the sun. ${K}'s first word at preschool was a very loud no.`:st==="8th grade"?"The science fair volcano that worked a little too well, and the first chapter book read under the covers.":"The braces year, the band year, the year of very strong opinions. We kept every one of those opinions, and most of them were right.",
       Letter:little?`You walked in on the first day holding the door frame. You walk out holding hands with your best friends. ${S[1]} is lucky to get you.`:st==="8th grade"?"You were the smallest one in that first photo. Look at you now. High school is lucky to get you.":"Thirteen first days, and we took a photo every time, even when you rolled your eyes. We'd do every one of them again. Wherever you go next is lucky to get you."});}
-  if(o.Loves!==undefined&&o.Buddy!==undefined){const K=o.Kid,T=o.Tuck,S={
-    "Space":["The Moon Who Couldn't Sleep","s1-space",
-      `One night the moon was wide awake. It rolled to the left. It rolled to the right. "I can't sleep," said the moon. So ${K} put on slippers, climbed the stairs of starlight, and sat down right beside it.`,
-      `${K} told the moon all about the day: the puddle that was almost a lake, the snack that fell on the floor, the song about a sleepy bear. The moon listened. The moon got heavy. The moon got slow.`,
-      `"Thank you," the moon yawned, "for telling me about ${o.AgeWord}-year-old things." Then the moon closed its eyes, the whole sky went soft and dark, and ${K} floated home, just in time for bed.`],
-    "The ocean":["The Whale Who Hummed Goodnight","s1-ocean",
-      `Far out where the water is deep and blue, a big gray whale could not stop humming. Hmm, hmm, hmm. The fish were tired. The crabs were tired. So ${K} sailed out in a little paper boat to see what was wrong.`,
-      `"I hum when I'm lonely," said the whale. So ${K} hummed too, slow and low, the bedtime hum that ${K} learned from ${T}. The fish stopped swimming. The waves stopped rolling. The whole sea listened.`,
-      `The whale's hum got quieter, and quieter, and then it was just the sea, breathing in and out. "Goodnight, ${K}," the whale whispered. And the little boat floated home on one last gentle wave.`],
-    "Dinosaurs":["The Littlest Dinosaur's Bedtime","s1-dino",
-      `At the end of a long dinosaur day, the littlest dinosaur did not want to go to bed. "I'm not tired," it said, with a yawn as big as a cave. So ${K} came over with a blanket the size of a hill.`,
-      `They counted the big dinosaurs, already asleep. One long neck, curled up like a slide. Two spiky tails. Three roars, turned into snores. The littlest dinosaur blinked. Then it blinked again, slower.`,
-      `"Maybe I'm a little tired," said the littlest dinosaur, and it tucked its tail around its toes. ${K} patted its nose and whispered goodnight, then tiptoed home very quietly, so no one would wake up.`]}[o.Loves]||null;
-    const s1=S||["The Moon Who Couldn't Sleep","s1-space","","",""];
-    Object.assign(o,{BuddyImg:String(o.Buddy).toLowerCase(),S1T:s1[0],S1img:s1[1],S1a:s1[2],S1b:s1[3],S1c:s1[4],Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});}
+  if(o.Stall!==undefined&&o.Buddy!==undefined){const low=x=>x.charAt(0).toLowerCase()+x.slice(1);
+    /* StallSay is the same excuse in front of "said Bedtime": a full stop turns into a comma */
+    Object.assign(o,{BuddyImg:String(o.Buddy).toLowerCase(),StallSay:o.Stall.replace(/\.$/,","),loves:low(o.Loves),last:low(o.Last),Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});}
   return o;
 }
 const V=(g,given)=>ES?HHEs.vars(g,vars(g,given)):vars(g,given);
@@ -180,7 +168,7 @@ function tryIt(){
   const title=document.getElementById("try-title"),pg=document.getElementById("try-page"),go=document.getElementById("try-go"),bud=document.getElementById("try-buddy");
   let buddy="Bunny";
   const clean=v=>v.replace(/[^\p{L}\p{M}' .-]/gu,"").replace(/\s+/g," ").trim().slice(0,14);
-  const show=pop=>{const n=clean(nm.value)||"Nora";title.textContent=`Goodnight, ${n}`;(document.getElementById("try-book")||pg).querySelectorAll("[data-n]").forEach(x=>x.textContent=n);pg.querySelector("[data-b]").textContent=buddy;
+  const show=pop=>{const n=clean(nm.value)||"Nora";title.textContent=`Goodnight, ${n}`;(document.getElementById("try-book")||pg).querySelectorAll("[data-n]").forEach(x=>x.textContent=n);pg.querySelectorAll("[data-b]").forEach(x=>x.textContent=buddy);
     const q=new URLSearchParams({gift:"goodnight"});if(clean(nm.value))q.set("Kid",n);q.set("Buddy",buddy);go.href=`start.html?${q}`;go.textContent=clean(nm.value)?`See ${n}'s whole book`:"See the whole book";
     if(pop){[title,pg].forEach(el=>{el.classList.remove("h-pop");void el.offsetWidth;el.classList.add("h-pop");});}};
   nm.addEventListener("input",()=>show(false));nm.addEventListener("change",()=>show(true));

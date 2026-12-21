@@ -85,7 +85,8 @@ function mount(el,opt){
   const pg=el.querySelector(".hb-book"),cnt=el.querySelector(".hb-count"),jump=[...el.querySelectorAll(".hb-jump button")],stage=el.querySelector(".hb-stage");
   /* phones (and narrow columns) show one page at a time; the page turns over from the spine.
      p counts single pages: 0 = cover, then 2k-1 and 2k are the left and right pages of spread k. */
-  const mq=matchMedia("(max-width:640px)");let one=mq.matches,p=0;const P=1+2*(n-1);
+  /* Dec 21 (Jian): phones keep the open two-page book too, with a Full screen button; single-page mode stays off */
+  let one=false,p=0;const P=1+2*(n-1);
   const sp2p=k=>k===0?0:2*k-1,p2sp=q=>Math.ceil(q/2);
   function show(){pg.className=`hb-book hb-${style}`;
     if(one){const s=book.spreads[i],side=p===0?"r":(p%2?"l":"r");pg.innerHTML=`<div class="hb-spread one${p===0?" is-cover":""}">${pageHtml(p===0?s[1]:s[p%2?0:1],o,ctx,side)}</div>`;
@@ -98,11 +99,10 @@ function mount(el,opt){
   /* go(k): to spread k (cover = 0). step(d): one page on phones, one spread elsewhere */
   const go=(k,instant)=>{k=Math.max(0,Math.min(n-1,k));if(k===i&&(!one||p===sp2p(k)))return;const fwd=one?sp2p(k)>p:k>i,old=pages().map(x=>x.cloneNode(true));i=k;p=sp2p(k);show();anim(old,fwd,instant);};
   const step=(d,instant)=>{if(!one)return go(i+d,instant);const q=Math.max(0,Math.min(P-1,p+d));if(q===p)return;const old=pages().map(x=>x.cloneNode(true));p=q;i=p2sp(q);show();anim(old,d>0,instant);};
-  mq.addEventListener("change",()=>{one=mq.matches;p=sp2p(i);show();});
   el.querySelector(".prev").onclick=()=>step(-1);el.querySelector(".next").onclick=()=>step(1);
   jump.forEach(b=>b.onclick=()=>go(+b.dataset.i));
   stage.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){step(-1,true);e.preventDefault();}if(e.key==="ArrowRight"){step(1,true);e.preventDefault();}});
-  const hook=()=>{if(window.HHMotion){HHMotion.turnGestures(pg,d=>step(d));pg.style.cursor="pointer";if(HHMotion.soundButton&&!el.querySelector(".hb-sound"))el.querySelector(".look-bar").prepend(HHMotion.soundButton());}};if(window.HHMotion||document.readyState!=="loading")hook();else document.addEventListener("DOMContentLoaded",hook);
+  const hook=()=>{if(window.HHMotion){HHMotion.turnGestures(pg,d=>step(d));pg.style.cursor="pointer";if(HHMotion.soundButton&&!el.querySelector(".hb-sound"))el.querySelector(".look-bar").prepend(HHMotion.soundButton());if(HHMotion.fullButton&&!el.querySelector(".hb-full"))el.querySelector(".look-bar").prepend(HHMotion.fullButton(el));}};if(window.HHMotion||document.readyState!=="loading")hook();else document.addEventListener("DOMContentLoaded",hook);
   const slots=book.spreads.flat().filter(p=>p.t==="photo").sort((a,b)=>a.slot-b.slot);
   const firstSpread=slot=>book.spreads.findIndex(s=>s.some(p=>p.t==="photo"&&p.slot===slot));
   show();

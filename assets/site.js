@@ -134,7 +134,7 @@ function book(el,g,given){
   const page=p=>p.img?`<div class="page art-page img-page"><img src="${root}assets/books/${g.id}/${fill(p.img,o)}.webp" alt="" decoding="async"></div>`:p.art?`<div class="page art-page">${art(fill(p.art,o),p.arg?p.arg.replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m):undefined)}</div>`:`<div class="page">${fill(p.html,o)}</div>`;
   if(g.sample.night)el.classList.add("bedtime","night-book");
   /* phones show one page at a time (q counts single pages), and the page turns over from its left edge */
-  const mq=matchMedia("(max-width:640px)");let one=mq.matches,q=0;const P=n*2;
+  let one=false,q=0;const P=n*2;
   function show(){const s=g.sample.spreads[i];sp.classList.toggle("one",one);sp.innerHTML=one?page(s[q%2]||s[0]):s.map(page).join("");
     lab.textContent=one?L(`Page ${q+1} of ${P}`,`Página ${q+1} de ${P}`):L(`Spread ${i+1} of ${n}`,`Páginas ${i+1} de ${n}`);
     b.disabled=one?q===0:i===0;f.disabled=one?q===P-1:i===n-1;
@@ -145,9 +145,8 @@ function book(el,g,given){
     if(one){const r=Math.max(0,Math.min(P-1,q+d));if(r===q)return;q=r;i=q>>1;}else{const j=Math.max(0,Math.min(n-1,i+d));if(j===i)return;i=j;q=i*2;}
     show();if(instant||!window.HHMotion)return;
     const ok=one?HHMotion.flip1(sp,old[0],cur()[0],fwd):HHMotion.flip(sp,old,cur(),fwd);if(!ok)HHMotion.turn(sp,fwd);else HHMotion.rustle&&HHMotion.rustle();};
-  mq.addEventListener("change",()=>{one=mq.matches;q=i*2;show();});
   el.onclick=e=>{const p=e.target.closest("[data-p]");if(p)turn(+p.dataset.p);};
-  hhLater(()=>{if(window.HHMotion){HHMotion.turnGestures(sp,d=>turn(d));sp.style.cursor="pointer";if(HHMotion.soundButton&&!el.querySelector(".hb-sound"))el.querySelector(".pager").append(HHMotion.soundButton());}});
+  hhLater(()=>{if(window.HHMotion){HHMotion.turnGestures(sp,d=>turn(d));sp.style.cursor="pointer";if(HHMotion.soundButton&&!el.querySelector(".hb-sound"))el.querySelector(".pager").append(HHMotion.soundButton());if(HHMotion.fullButton&&!el.querySelector(".hb-full"))el.querySelector(".pager").append(HHMotion.fullButton(el));}});
   el.onkeydown=e=>{if(e.key==="ArrowRight")turn(1,true);if(e.key==="ArrowLeft")turn(-1,true);};
   show();
   return {update(ng){o=V(g,ng);show();},title:()=>fill(g.sample.title,o)};
@@ -584,9 +583,9 @@ function phoneSample(g,given,full){
       h1.after(el);HHBook.mount(el,{book:Object.assign({},BK,{spreads:BK.spreads.slice(0,BK.sampleSpreads||8)}),base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given)});};
     make();mq.addEventListener("change",make);return;}
   if(!el)return;
-  const place=()=>{if(mq.matches){if(el.previousElementSibling!==h1){h1.after(el);el.classList.add("p-sample-top");}}
+  const place=()=>{if(el.classList.contains("hb-fs"))return;if(mq.matches){if(el.previousElementSibling!==h1){h1.after(el);el.classList.add("p-sample-top");}}
     else if(el.parentNode!==home){home.insertBefore(el,next&&next.parentNode===home?next:null);el.classList.remove("p-sample-top");}};
-  place();mq.addEventListener("change",place);
+  place();mq.addEventListener("change",place);el.addEventListener("hb-fs-close",place);
 }
 function gift(){
   const id=document.body.dataset.gift;if(!id)return;const g=G.find(x=>x.id===id);if(!g)return;

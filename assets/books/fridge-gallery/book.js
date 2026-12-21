@@ -1,6 +1,7 @@
 /* My First Art Book: the finished example book. Maya, her teacher and every piece of art here are made up. */
 (window.HHBooks=window.HHBooks||{})["fridge-gallery"]={
  title:"{Kid}’s Year in Art",
+ sampleSpreads:8,
  spreads:[
   [{t:"back",quote:"“She is rainbow because she ate a rainbow.”",who:"{Kid}, age {Age}, about Rainbow Cat"},
    {t:"cover",art:"art-rocket",by:"{Grade}, by {Kid}, age {Age}",alt:"A child's painting of a red rocket with yellow flames and three stars"}],
@@ -12,7 +13,7 @@
    {t:"piece",src:"art-pumpkin",title:"Grumpy Pumpkin",note:"A rare portrait of a pumpkin with feelings. Visitors keep trying to cheer him up.",when:"October",said:"“He’s grumpy because it’s not Halloween yet.”"}],
   [{t:"photo",src:"photo-fridge",slot:0,cap:"The fridge in October",alt:"A kitchen fridge covered in children's drawings held up by magnets, with frame doodles drawn on the photo"},
    {t:"qa",big:true,q:"Why does {Kid} draw?",a:"“Because my hands want to.”"}],
-  [{t:"piece",src:"art-family",title:"My Family (and the Fish)",note:"Note the fish's arms, added so nobody would be left out. Scientists are thrilled.",when:"November",said:"“The fish is the most important one. He can’t draw himself.”",full:true},
+  [{t:"piece",src:"art-family",title:"My Family (and the Fish)",note:"Note the fish's arms, so nobody is left out.",when:"November",said:"“The fish is the most important one. He can’t draw himself.”",full:true},
    {t:"note",lines:["Room 12 drew their families in November.","{Kid} drew everyone holding hands, including the fish, who has arms just for this picture."]}],
   [{t:"piece",src:"art-snow",title:"Snow Day That Didn’t Happen",note:"Weather experts have studied this piece. They say it was very, very close.",when:"December",said:"“I drew it so it would come. It didn’t come.”"},
    {t:"piece",src:"art-handtree",title:"Handprint Tree",note:"The tallest tree in the collection, grown entirely from {Kid}'s hands.",when:"December",said:"“Those are my hands. Ten of them.”"}],

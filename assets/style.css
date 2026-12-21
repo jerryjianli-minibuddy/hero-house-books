@@ -98,7 +98,7 @@ section{padding-block:56px}
 .pager{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
 .pager button{font:600 14px var(--body);background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer}
 .pager button:disabled{opacity:.4;cursor:default}
-@media (max-width:560px){.spread{grid-template-columns:1fr;aspect-ratio:auto}.spread::after{display:none}.page{aspect-ratio:1/1}}
+@media (max-width:560px){.page{padding:6% 7%}}
 
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
 .how li{list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:6px;counter-increment:s}
@@ -272,10 +272,8 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .fill-demo img,.fill-demo .mini{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
 .fill-demo .mini{overflow:hidden;box-shadow:0 6px 16px rgba(20,24,48,.16)}
 @media (max-width:640px){
-  .hb-spread:not(.is-cover){grid-template-columns:1fr}
   .hb-spread.is-cover .hb-pg.l{display:none}
   .hb-spread.is-cover{grid-template-columns:1fr}
-  .hb-pg.l,.hb-pg.r{box-shadow:none}
   .fill-demo{grid-template-columns:1fr 1fr 1fr;gap:8px}
   .fill-demo li{font-size:12.5px}
 }
@@ -937,7 +935,7 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .night-book .page h4{font-size:1.5em}
 .night-book .page .gn{font-size:1.2em;line-height:1.22}
 .night-book .page .gn-last{font-size:1.55em}
-@media (max-width:560px){.night-book .page{font-size:clamp(12px,4.6cqi,17px)}}
+@media (max-width:560px){.night-book .page{font-size:2.75cqi}}
 
 /* ==========================================================================
    Brand look v2 (Jian, Dec 20): bookshop warmth at the polish of the biggest
@@ -1461,3 +1459,42 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
  .cta-more{display:none}
 }
 .pager .hb-sound{padding:0;width:34px;height:34px;margin-left:-4px}
+
+/* Dec 21 (Jian: "I want it to look like a book"): on phones the sample is an open two-page book, scaled to the screen,
+   with a hardcover rim, stacked page edges and a shadow in the fold. "Full screen" opens it big to read. */
+@media (max-width:640px){
+ .hb-book{padding:6px 7px 8px;background:linear-gradient(180deg,#2a4b47,#1d3633);border-radius:5px;filter:drop-shadow(0 12px 18px rgba(20,24,48,.25))}
+ .hb-spread:not(.is-cover){box-shadow:-1.5px 1.5px 0 #f7f2e8,-3px 3px 0 #e2dacb,1.5px 1.5px 0 #f7f2e8,3px 3px 0 #e2dacb}
+ .hb-spread:not(.is-cover)::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:22px;margin-left:-11px;pointer-events:none;z-index:2;background:linear-gradient(90deg,transparent,rgba(0,0,0,.10) 42%,rgba(0,0,0,.2) 50%,rgba(0,0,0,.10) 58%,transparent)}
+ .hb-spread{position:relative}
+ .hb-spread.is-cover{border-radius:2px 4px 4px 2px;box-shadow:inset 6px 0 8px -4px rgba(0,0,0,.35)}
+ .hb-book:has(.is-cover){width:72%;margin:0 auto}
+ .spread{border:6px solid #1d3633;border-bottom-width:8px;border-radius:6px;box-shadow:0 12px 22px -10px rgba(20,25,60,.5),-3px 3px 0 #e2dacb inset}
+ .spread::after{width:20px;margin-left:-10px}
+}
+.hb-full{display:none;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font:600 13px/1 var(--body);cursor:pointer;flex:none}
+.pager .hb-full{padding:0 12px}
+@media (max-width:900px){.hb-full{display:inline-flex}}
+/* full screen reader */
+.hb-fs-on,.hb-fs-on body{overflow:hidden}
+.hb-fs-back{position:fixed;inset:0;z-index:2147483000;background:radial-gradient(ellipse at center,#2b3a36,#121a18);touch-action:none}
+.hb-fs{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);margin:0!important;display:block!important;color:#f4efe4;z-index:1}
+.hb-fs.rot{transform:translate(-50%,-50%) rotate(90deg)}
+.hb-fs .hb-book,.hb-fs .spread{touch-action:none!important}
+.hb-fs .hb-book{padding:9px 10px 12px;background:linear-gradient(180deg,#2a4b47,#1d3633);border-radius:6px}
+.hb-fs .hb-book:has(.is-cover){width:50%;margin:0 auto}
+.hb-fs .hb-spread{position:relative}
+.hb-fs .hb-spread:not(.is-cover){display:grid;grid-template-columns:1fr 1fr;box-shadow:-2px 2px 0 #f7f2e8,-4px 4px 0 #e2dacb,2px 2px 0 #f7f2e8,4px 4px 0 #e2dacb}
+.hb-fs .hb-spread:not(.is-cover)::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:34px;margin-left:-17px;pointer-events:none;z-index:2;background:linear-gradient(90deg,transparent,rgba(0,0,0,.10) 42%,rgba(0,0,0,.2) 50%,rgba(0,0,0,.10) 58%,transparent)}
+.hb-fs .spread{grid-template-columns:1fr 1fr;aspect-ratio:2/1;border:9px solid #1d3633;border-bottom-width:12px}
+.hb-fs.night-book .page,.hb-fs .night-book .page{font-size:2.75cqi}
+.hb-fs .look-bar,.hb-fs .pager{margin-top:10px;color:#e8e2d4;justify-content:center}
+.hb-fs .look-bar span,.hb-fs .pager span{color:#e8e2d4}
+.hb-fs .hb-jump,.hb-fs .hb-full,.hb-fs .notice{display:none!important}
+.hb-fs .pager button{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.hb-fs .hb-sound{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.hb-fs-x{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:28px;line-height:1;cursor:pointer;z-index:2}
+.hb-full span{color:inherit!important;min-width:0!important;font-size:inherit!important}
+.pager span{white-space:nowrap}
+@media (max-width:640px){.pager{flex-wrap:wrap;gap:8px}.pager .hb-full{margin-left:auto}}
+.pager .hb-full{background:var(--ink);color:#fff;border-color:var(--ink)}

@@ -114,16 +114,53 @@ function soundButton(){
   b.onclick=()=>{try{localStorage.setItem("hh-sound",soundOn()?"off":"on");}catch(e){}draw();document.querySelectorAll(".hb-sound").forEach(x=>x!==b&&x._draw&&x._draw());if(soundOn())rustle();};
   b._draw=draw;draw();return b;
 }
+
+/* Full screen reading (Jian, Dec 21: "I want it to look like a book, but the phone screen is not big enough").
+   The open book fills the screen. If the phone stays upright, the book lies sideways so it uses the long side:
+   turn the phone to read it. Android also locks the screen sideways when it can. */
+function fullButton(el){
+  const b=document.createElement("button");b.type="button";b.className="hb-full";b.setAttribute("aria-label","Read full screen");
+  b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Full screen</span>';
+  b.onclick=()=>openFull(el);return b;
+}
+let fsOpen=null;
+function openFull(el){
+  if(fsOpen)return;
+  const ph=document.createElement("div");ph.className="hb-fs-ph";ph.style.height=el.offsetHeight+"px";el.before(ph);
+  const back=document.createElement("div");back.className="hb-fs-back";
+  const x=document.createElement("button");x.type="button";x.className="hb-fs-x";x.setAttribute("aria-label","Close full screen");x.innerHTML="&times;";
+  document.body.append(back);back.append(el);el.classList.add("hb-fs");back.append(x);
+  document.documentElement.classList.add("hb-fs-on");
+  const fit=()=>{const W=innerWidth,H=innerHeight,rot=H>W*1.15;back.classList.toggle("rot",rot);el.classList.toggle("rot",rot);
+    const lw=rot?H:W,lh=rot?W:H; /* the long and short sides as the reader sees them */
+    const w=Math.max(260,Math.min(lw-96,(lh-92)*2,1400));el.style.width=w+"px";};
+  fit();addEventListener("resize",fit);
+  const close=()=>{if(!fsOpen)return;fsOpen=null;removeEventListener("resize",fit);document.removeEventListener("keydown",key);document.removeEventListener("fullscreenchange",fsc);
+    el.classList.remove("hb-fs","rot");el.style.width="";ph.replaceWith(el);back.remove();el.dispatchEvent(new Event("hb-fs-close"));document.documentElement.classList.remove("hb-fs-on");
+    try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock();}catch(e){}
+    if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});};
+  const key=e=>{if(e.key==="Escape")close();};
+  const fsc=()=>{if(!document.fullscreenElement&&fsOpen)close();};
+  x.onclick=close;back.addEventListener("click",e=>{if(e.target===back)close();});
+  document.addEventListener("keydown",key);
+  fsOpen=close;
+  const de=document.documentElement;
+  if(de.requestFullscreen)de.requestFullscreen({navigationUI:"hide"}).then(()=>{document.addEventListener("fullscreenchange",fsc);
+    if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock("landscape").catch(()=>{});}).then(fit,()=>{}).catch(()=>{});
+  const st=el.querySelector(".hb-stage,.spread");if(st)st.focus&&st.focus({preventScroll:true});
+}
 /* swipe or tap on the book to turn: right side or swipe left goes forward */
 function turnGestures(el,go){
   let sx=null,sy=0;el.style.touchAction="pan-y";
   el.addEventListener("pointerdown",e=>{if(e.button)return;sx=e.clientX;sy=e.clientY;});
   el.addEventListener("pointerup",e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
     if(e.target.closest("a,button,input,label,select,textarea"))return;
-    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){go(dx<0?1:-1);return;}
-    if(Math.abs(dx)<6&&Math.abs(dy)<6){const r=el.getBoundingClientRect();go(e.clientX>r.left+r.width/2?1:-1);}});
+    /* when the book lies sideways (full screen on an upright phone), the reader's left-right is the screen's top-bottom */
+    const rot=!!el.closest(".hb-fs.rot"),ax=rot?dy:dx,ay=rot?dx:dy;
+    if(Math.abs(ax)>40&&Math.abs(ax)>Math.abs(ay)){go(ax<0?1:-1);return;}
+    if(Math.abs(dx)<6&&Math.abs(dy)<6){const r=el.getBoundingClientRect();go(rot?(e.clientY>r.top+r.height/2?1:-1):(e.clientX>r.left+r.width/2?1:-1));}});
 }
-window.HHMotion={flip,flip1,rustle,soundButton,turnGestures,
+window.HHMotion={flip,flip1,rustle,soundButton,fullButton,turnGestures,
   /* fallback slide when a flip can't run (phones, odd spreads) */
   turn(sp,fwd){if(reduce)return;sp.animate([{opacity:.4,transform:"translateX("+(fwd?"14px":"-14px")+")"},{opacity:1,transform:"none"}],{duration:320,easing:EASE});}};
 

@@ -1314,3 +1314,40 @@ html.motion-reduce .fb-bob,html.motion-reduce .fb::after{animation:none}
 .h-hero .h-hero-copy::after{display:none}
 .h-hero .h-float-stage{margin:48px clamp(12px,3vw,40px) 40px 0}
 @media (max-width:860px){.h-hero{grid-template-columns:1fr}.h-hero .h-float-stage{order:-1;margin:36px 12px 0;height:calc(var(--rows,5)*var(--u,104px)*1.22 + 20px)}.h-hero .h-float-hint{bottom:-6px}}
+
+/* Book carousel hero (Dec 21): every book on a ring, the front one big */
+.h-hero .h-float-stage{height:auto;aspect-ratio:auto;min-height:calc(var(--u,150px)*2.2);margin:40px clamp(12px,3vw,40px) 0 0;perspective:1300px;perspective-origin:50% 35%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.h-hero .h-float-stage:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:44%;width:0;height:0;transform-style:preserve-3d}
+.rb{position:absolute;width:var(--u);height:var(--u);margin:calc(var(--u)/-2) 0 0 calc(var(--u)/-2);transform-style:preserve-3d;will-change:transform}
+.rb .b3{--fs:1;--d:calc(var(--u)*.11);transform:rotateX(-6deg)}
+.rb .b3 .spine{transform:rotateY(-90deg) translateZ(calc(var(--u)/2))}
+.rb .b3 .edge{transform:rotateY(90deg) translateZ(calc(var(--u)/2 - 3px))}
+.rb .b3 .top{transform:rotateX(90deg) translateZ(calc(var(--u)/2 - 3px))}
+.rb .b3 .bottom{transform:rotateX(-90deg) translateZ(calc(var(--u)/2 - 3px))}
+.rb .b3 .front b{font-size:calc(var(--u)*.085)}
+.rb .b3 .front b.ink{font-size:calc(var(--u)*.075);padding:4px 6px;bottom:6%}
+.rb .b3 .back span{font-size:calc(var(--u)*.07);padding:0 10%;text-align:center}
+.rb .b3 .spine span{font-size:calc(var(--u)*.055)}
+.rb.front .b3 .front{box-shadow:inset 6px 0 0 rgba(0,0,0,.22),inset 0 0 0 1px rgba(0,0,0,.08),0 30px 50px -18px rgba(0,0,0,.55)}
+.ring-info{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 clamp(12px,3vw,40px) 40px 0;color:#fff;text-align:center}
+.ring-text{min-height:118px;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:420px}
+.ring-text b{font:500 clamp(22px,2.2vw,28px)/1.15 var(--display)}
+.ring-text span{color:#d9ebe7;font-size:15px}
+.ring-ctas{display:flex;gap:16px;align-items:center;margin-top:8px}
+.ring-link{color:#fff;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+html.motion-full .ring-text.in>*{animation:fadeUp .45s var(--ease-out) both}
+html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-text.in>.ring-ctas{animation-delay:.1s}
+.ring-arrow{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-size:26px;line-height:1;cursor:pointer;transition:transform .16s var(--ease-out),background-color .2s}
+.ring-arrow:active{transform:scale(.94)}
+@media (hover:hover) and (pointer:fine){.ring-arrow:hover{background:rgba(255,255,255,.14)}}
+.h-hero .h-float-hint{display:none}
+.h-hero{grid-template-rows:auto}
+.h-hero>.h-float-stage,.h-hero>.ring-info{grid-column:2}
+.h-hero>.h-hero-copy{grid-row:1 / span 2;grid-column:1}
+@media (max-width:860px){.h-hero>.h-float-stage,.h-hero>.ring-info,.h-hero>.h-hero-copy{grid-column:1;grid-row:auto}.h-hero .h-float-stage{order:-2;margin:28px 0 0;min-height:calc(var(--u,110px)*2.3)}.ring-info{order:-1;margin:0 12px 8px}.ring-text{min-height:110px}}
+.h-hero .h-float-stage{min-height:calc(var(--u,150px)*2.55);margin-top:24px}
+.ring{top:47%}
+.ring-text{min-height:0;padding-bottom:4px}
+.ring-ctas .btn{white-space:nowrap}
+@media (max-width:860px){.h-hero .h-float-stage{min-height:calc(var(--u,100px)*2.6)}.ring-arrow{width:40px;height:40px;font-size:22px}.ring-info{gap:8px}.ring-link{white-space:nowrap}}

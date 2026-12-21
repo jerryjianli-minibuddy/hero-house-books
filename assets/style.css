@@ -1351,3 +1351,11 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .ring-text{min-height:0;padding-bottom:4px}
 .ring-ctas .btn{white-space:nowrap}
 @media (max-width:860px){.h-hero .h-float-stage{min-height:calc(var(--u,100px)*2.6)}.ring-arrow{width:40px;height:40px;font-size:22px}.ring-info{gap:8px}.ring-link{white-space:nowrap}}
+
+/* Page flip (Dec 21): the turning page */
+.flip-layer{position:absolute;inset:0;pointer-events:none;z-index:6;perspective:2200px}
+.flip-stay,.flip-leaf{position:absolute;overflow:visible}
+.flip-stay>*,.flip-leaf>*{overflow:hidden}
+.flip-leaf{transform-style:preserve-3d;will-change:transform}
+.flip-shade{position:absolute;inset:0;pointer-events:none;opacity:0}
+.flip-cast{position:absolute;opacity:0;background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 70%);pointer-events:none}

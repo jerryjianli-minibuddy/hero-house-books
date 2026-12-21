@@ -84,10 +84,13 @@ function mount(el,opt){
   const pg=el.querySelector(".hb-book"),cnt=el.querySelector(".hb-count"),jump=[...el.querySelectorAll(".hb-jump button")],stage=el.querySelector(".hb-stage");
   function show(){pg.className=`hb-book hb-${style}`;pg.innerHTML=spreadHtml(book,i,o,ctx);cnt.textContent=i===0?label(0):`${label(i)} ${es()?"de":"of"} ${n*2-2}`;
     jump.forEach((b,k)=>b.setAttribute("aria-current",k===i?"true":"false"));if(opt.onShow)opt.onShow(i);}
-  const go=k=>{i=Math.max(0,Math.min(n-1,k));show();};
+  const pages=()=>{const sp=pg.querySelector(".hb-spread");return sp?[...sp.querySelectorAll(":scope > .hb-pg")]:[];};
+  const go=(k,instant)=>{k=Math.max(0,Math.min(n-1,k));if(k===i)return;const fwd=k>i,old=pages().map(x=>x.cloneNode(true));i=k;show();
+    if(!instant&&window.HHMotion){const sp=pg.querySelector(".hb-spread");if(sp&&!HHMotion.flip(sp,old,pages(),fwd))HHMotion.turn(pg,fwd);}};
   el.querySelector(".prev").onclick=()=>go(i-1);el.querySelector(".next").onclick=()=>go(i+1);
   jump.forEach(b=>b.onclick=()=>go(+b.dataset.i));
-  stage.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){go(i-1);e.preventDefault();}if(e.key==="ArrowRight"){go(i+1);e.preventDefault();}});
+  stage.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){go(i-1,true);e.preventDefault();}if(e.key==="ArrowRight"){go(i+1,true);e.preventDefault();}});
+  const hook=()=>{if(window.HHMotion){HHMotion.turnGestures(pg,d=>go(i+d));pg.style.cursor="pointer";}};if(window.HHMotion||document.readyState!=="loading")hook();else document.addEventListener("DOMContentLoaded",hook);
   let x0=null;stage.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});
   stage.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null;});
   const slots=book.spreads.flat().filter(p=>p.t==="photo").sort((a,b)=>a.slot-b.slot);

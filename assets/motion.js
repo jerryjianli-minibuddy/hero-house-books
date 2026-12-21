@@ -7,11 +7,56 @@ const fine=matchMedia("(hover: hover) and (pointer: fine)").matches;
 const EASE="cubic-bezier(0.23, 1, 0.32, 1)";
 document.documentElement.classList.add("motion",reduce?"motion-reduce":"motion-full");
 
-/* page turn for the sample book viewer, called from site.js */
-window.HHMotion={turn(sp,fwd){if(reduce)return;const pages=sp.querySelectorAll(".page");const el=fwd?pages[0]:pages[pages.length-1];if(!el||getComputedStyle(sp).gridTemplateColumns.split(" ").length<2){sp.animate([{opacity:.4,transform:"translateX("+(fwd?"14px":"-14px")+")"},{opacity:1,transform:"none"}],{duration:320,easing:EASE});return;}
-  el.style.transformOrigin=fwd?"right center":"left center";
-  el.animate([{transform:`perspective(1600px) rotateY(${fwd?88:-88}deg)`,filter:"brightness(.75)"},{transform:"perspective(1600px) rotateY(0deg)",filter:"brightness(1)"}],{duration:520,easing:EASE});
-  const other=fwd?pages[pages.length-1]:pages[0];if(other&&other!==el)other.animate([{opacity:0},{opacity:1}],{duration:260,delay:180,easing:"ease",fill:"backwards"});}};
+/* page turns for every sample book and the customer's preview.
+   flip(): the right page (or left, going back) lifts off at the spine and turns over like paper,
+   showing the next page on its back. Called after the new spread is drawn, with clones of the old pages. */
+const FLIP_EASE="cubic-bezier(0.645, 0.045, 0.355, 1)";
+function flip(box,oldP,newP,fwd){
+  if(reduce||!box||oldP.length!==2||newP.length!==2)return false;
+  const br=box.getBoundingClientRect(),r0=newP[0].getBoundingClientRect(),r1=newP[1].getBoundingClientRect();
+  if(Math.abs(r0.top-r1.top)>2||r0.width<40)return false;            /* one page per row on phones: no flip */
+  if(box._flip)box._flip.finish();
+  const cs=getComputedStyle(box),bg=cs.backgroundColor,bgi=cs.backgroundImage,bgs=cs.backgroundSize;
+  if(cs.position==="static")box.style.position="relative";
+  const pos=(el,r)=>{el.style.cssText+=`;position:absolute;left:${r.left-br.left-box.clientLeft}px;top:${r.top-br.top-box.clientTop}px;width:${r.width}px;height:${r.height}px;margin:0`;};
+  const clear=v=>!v||v==="transparent"||v==="rgba(0, 0, 0, 0)";
+  /* each face sits on the book's own paper, so pages without a background don't show through */
+  const face=(src,back)=>{const c=src.cloneNode(true);c.removeAttribute("id");c.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));
+    c.style.cssText+=";position:absolute;inset:0;width:100%;height:100%;margin:0";
+    const w=document.createElement("div");w.className="flip-face";
+    w.style.cssText=`position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;${clear(bg)?"":`background-color:${bg};`}${bgi!=="none"?`background-image:${bgi};background-size:${bgs};`:""}${back?"transform:rotateY(180deg);":""}`;
+    w.append(c);return w;};
+  const layer=document.createElement("div");layer.className="flip-layer";layer.setAttribute("aria-hidden","true");
+  /* the page that stays put until the turning page lands on it */
+  const stay=document.createElement("div");stay.className="flip-stay";pos(stay,fwd?r0:r1);stay.append(face(fwd?oldP[0]:oldP[1]));
+  const leaf=document.createElement("div");leaf.className="flip-leaf";pos(leaf,fwd?r1:r0);leaf.style.transformOrigin=fwd?"left center":"right center";
+  const front=face(fwd?oldP[1]:oldP[0]),back=face(fwd?newP[0]:newP[1],true);
+  const shF=document.createElement("i"),shB=document.createElement("i");shF.className="flip-shade";shB.className="flip-shade back";
+  shF.style.background=`linear-gradient(${fwd?"90deg":"270deg"},rgba(0,0,0,.18),transparent 40%)`;shB.style.background=`linear-gradient(${fwd?"270deg":"90deg"},rgba(0,0,0,.22),transparent 45%)`;
+  front.append(shF);back.append(shB);leaf.append(front,back);
+  /* a soft shadow the turning page casts on the page underneath */
+  const cast=document.createElement("i");cast.className="flip-cast";pos(cast,fwd?r1:r0);
+  layer.append(stay,cast,leaf);box.append(layer);
+  const dur=Math.round(Math.min(900,Math.max(620,r1.width*1.6)));
+  const a=leaf.animate([{transform:"rotateY(0deg)"},{transform:`rotateY(${fwd?-180:180}deg)`}],{duration:dur,easing:FLIP_EASE,fill:"forwards"});
+  shF.animate([{opacity:0},{opacity:1}],{duration:dur/2,easing:"ease-in",fill:"forwards"});
+  shB.animate([{opacity:1},{opacity:0}],{duration:dur/2,delay:dur/2,easing:"ease-out",fill:"both"});
+  cast.animate([{opacity:0},{opacity:.6,offset:.45},{opacity:0}],{duration:dur,easing:"linear",fill:"forwards"});
+  const done=()=>{layer.remove();if(box._flip===a)box._flip=null;};a.onfinish=done;a.oncancel=done;box._flip=a;
+  return true;
+}
+/* swipe or tap on the book to turn: right side or swipe left goes forward */
+function turnGestures(el,go){
+  let sx=null,sy=0;
+  el.addEventListener("pointerdown",e=>{if(e.button)return;sx=e.clientX;sy=e.clientY;});
+  el.addEventListener("pointerup",e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+    if(e.target.closest("a,button,input,label,select,textarea"))return;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){go(dx<0?1:-1);return;}
+    if(Math.abs(dx)<6&&Math.abs(dy)<6){const r=el.getBoundingClientRect();go(e.clientX>r.left+r.width/2?1:-1);}});
+}
+window.HHMotion={flip,turnGestures,
+  /* fallback slide when a flip can't run (phones, odd spreads) */
+  turn(sp,fwd){if(reduce)return;sp.animate([{opacity:.4,transform:"translateX("+(fwd?"14px":"-14px")+")"},{opacity:1,transform:"none"}],{duration:320,easing:EASE});}};
 
 const ready=f=>document.readyState==="loading"?document.addEventListener("DOMContentLoaded",f):f();
 ready(()=>{

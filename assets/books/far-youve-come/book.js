@@ -3,7 +3,7 @@
    earlier graduations use fewer year pages. Eleventh grade has no photo on purpose. Nia and every line here are made up. */
 (window.HHBooks=window.HHBooks||{})["far-youve-come"]={
  title:"Look How Far You’ve Come, {Kid}",
- sampleSpreads:15,
+ sampleSpreads:17,
  spreads:[
   [{t:"back",quote:"“I’m not nervous. My backpack is nervous.”",who:"{Kid}, first day of kindergarten"},
    {t:"cover",art:"grad-cover",by:"{Kid}, {Stage} graduate, {School}",alt:"Two photos side by side, a small child with a huge backpack and a graduate in a cap, with crayon stars between them"}],
@@ -25,8 +25,12 @@
    {t:"snap",src:"photo-10",slot:10,year:"Tenth grade",text:"The keys are real. Behind the camera, somebody’s right foot is pressing a brake that isn’t there.",alt:"A first-day photo by a front door holding car keys, with a crayon steering wheel doodled beside it"}],
   [{t:"frame",cap:"Eleventh grade"},
    {t:"tale",lines:["You got yourself up. You made your own lunch. You left early.","We came down with the camera and the house was quiet.","We took a picture of the door. We felt silly, so it isn’t here."]}],
+  [{t:"tale",lines:["We hardly ever took a picture on an ordinary day.","It turns out there were hundreds and hundreds of them, and they were the good part.","We went looking, and found one."]},
+   {t:"frame",slot:11,cap:"A Tuesday",sub:"Your photo"}],
+  [{t:"frame",slot:12,cap:"The last day of some year",sub:"Your photo"},
+   {t:"tale",lines:["We don’t have a good one of the last day of school, either.","You always came through that door too fast.","This time it was you who was blurry."]}],
   [{t:"tale",lines:["Twelfth grade.","You came and woke <i>us</i> up.","“It’s the last one,” you said. “Bring the camera.”"]},
-   {t:"tale",lines:["You stood there and let us take as many as we wanted.","You never looked at your phone. You never said, “Are we done?”","We were the ones who had to go inside for a minute."]}],
+   {t:"tale",lines:["You stood there and let us take as many as we wanted.","We kept waiting for you to say, “Are we done?”","You didn’t say it. In the end, we did."]}],
   [{t:"art",src:"photo-grad",portrait:true,alt:"The graduate at the same front door in a navy cap and gown, smiling"},
    {t:"tale",lines:["And this is today.","You turned around this time.","It’s the ninth picture we took. You know about the first eight."]}],
   [{t:"tale",lines:["Somebody is missing from all of these.","{N} first days, and the people who were proudest of you were always on the wrong side of the camera.","So here. You take this one. Stand where we stood. We’ll go and stand by the door."]},

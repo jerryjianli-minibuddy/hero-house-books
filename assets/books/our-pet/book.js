@@ -3,7 +3,7 @@
    {EndLines} switch for Forever. The family fills in the name, how many people the pet counts, the worst crime and the years. Biscuit is made up. */
 (window.HHBooks=window.HHBooks||{})["our-pet"]={
  title:"{Title}",
- sampleSpreads:13,
+ sampleSpreads:17,
  spreads:[
   [{t:"back",quote:"“{Pet} {Has} one job. Nobody gave it to {him}.”",who:"The family"},
    {t:"cover",art:"pet-cover",by:"{Sub}",alt:"A scruffy little {kind} on a round red rug, with a crayon sun and pink hearts drawn on the photo"}],
@@ -25,11 +25,19 @@
    {t:"tale",big:true,lines:["{CountLine}","All here.","And {he} lay down."]}],
   [{t:"tale",lines:["That was the job.","The spot on the couch was for keeping count.","The window was for when the number was wrong.","And this was for when it was right again."]},
    {t:"art",full:true,src:"draw-hello",alt:"Cut-paper picture of a front door opening and a very happy pet jumping, with little hearts"}],
+  [{t:"tale",lines:["After that, we saw it everywhere.","On the stairs, {he} waited for whoever was last.","When we had company, {he} counted them, too, and looked worried until they went home."]},
+   {t:"frame",slot:3,cap:"On duty",sub:"Your photo"}],
+  [{t:"frame",slot:4,cap:"One sock, borrowed",sub:"Your photo"},
+   {t:"tale",lines:["Once, one of us went away for a week.","{He} took a sock out of the laundry and slept with it.","We thought it was about the sock."]}],
+  [{t:"tale",lines:["{He} never counted the vacuum.","We asked {him} to be fair about it. {He} left the room."]},
+   {t:"frame",slot:5,cap:"Off duty",sub:"Your photo"}],
   [{t:"tale",img:"spot-face",lines:["{He} had counted on the first night, too, in the box in the kitchen.","{He} got as far as one.","That was why {he} cried."]},
    {t:"tale",img:"spot-ears",lines:["Then somebody lay down on the floor.","Two."]}],
   [{t:"tale",lines:["{Now1}","{Now2}"]},
    {t:"tale",big:true,lines:["{CountLine}","{EndLine}"]}],
-  [{t:"reply",title:"Everybody {Pet} counted",sub:"Sign your name. If you ever slept on the kitchen floor, say so."},
+  [{t:"frame",slot:6,cap:"Everybody {Pet} counted",sub:"Your photo"},
+   {t:"reply",title:"How we knew {he} liked us best",sub:"Everybody gets one line. Everybody will be sure it was them."}],
+  [{t:"reply",title:"Signed, the count",sub:"Sign your name. If you ever slept on the kitchen floor, say so."},
    {t:"end",lines:["{LastNote}"]}]
  ]
 };

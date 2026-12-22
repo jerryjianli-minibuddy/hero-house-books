@@ -46,9 +46,9 @@ const T={
   /* Story pages: read-aloud text, one thought to a line, with an optional small picture on top (img). big = a page that holds one moment.
      The lines are ours, not the customer's, so they may carry <i>; names go through fill() and are escaped there. */
   tale(p,o,ctx){return `<div class="hb-tale${p.big?" big":""}${p.img?" has-img":""}">${p.img?`<img class="${p.tallImg?"tall":""}" src="${ctx.base}${fill(p.img,o)}.webp" alt="" loading="lazy" decoding="async">`:""}${p.lines.map(l=>`<p>${fill(l,o)}</p>`).join("")}</div>`;},
-  /* Look How Far: one year on one page, the photo with a line under it; and an empty frame for a photo that comes later. */
+  /* Look How Far: one year on one page, the photo with a line under it; and an empty frame. With a slot it holds a photo the family sends; without one it stays empty on purpose. */
   snap(p,o,ctx){const s=photoSrc(p,ctx);return `<figure class="hb-snap"><img src="${esc(s.src)}" alt="${s.mine?"Your photo":esc(fill(p.alt,o))}" loading="lazy" decoding="async"><figcaption><b>${fill(p.year,o)}</b>${fill(p.text,o)}</figcaption></figure>`;},
-  frame(p,o){return `<figure class="hb-frame-empty"><div>${p.sub?`<span>${fill(p.sub,o)}</span>`:""}</div><figcaption>${fill(p.cap,o)}</figcaption></figure>`;},
+  frame(p,o,ctx){const u=p.slot!==undefined&&ctx.photos&&ctx.photos[p.slot];return `<figure class="hb-frame-empty"><div>${u?`<img src="${esc(u)}" alt="Your photo">`:p.sub?`<span>${fill(p.sub,o)}</span>`:""}</div><figcaption>${fill(p.cap,o)}</figcaption></figure>`;},
   photo(p,o,ctx){const s=photoSrc(p,ctx);return `<figure class="hb-photo${s.mine?" mine":""}"><img src="${esc(s.src)}" alt="${s.mine?(es()?"Tu foto":"Your photo"):esc(fill(p.alt,o))}" loading="lazy" decoding="async">${s.mine?doodle(p.slot,o,ctx.book.doodles):""}${p.cap?`<figcaption>${fill(p.cap,o)}</figcaption>`:""}</figure>`;},
   hand(p,o,ctx){return `<figure class="hb-hand"><img src="${ctx.base}${p.src}.webp" alt="A child's blue paint handprint" loading="lazy" decoding="async"><figcaption>${fill(p.cap,o)}</figcaption></figure>`;},
   reply(p,o){return `<div class="hb-reply"><h4>${fill(p.title,o)}</h4><p class="hb-sub">${fill(p.sub,o)}</p><div class="hb-lines"></div></div>`;},
@@ -94,7 +94,10 @@ function mount(el,opt){
   /* Dec 21 (Jian): phones keep the open two-page book too, with a Full screen button; single-page mode stays off */
   let one=false,p=0;const P=1+2*(n-1);
   const sp2p=k=>k===0?0:2*k-1,p2sp=q=>Math.ceil(q/2);
-  function show(){pg.className=`hb-book hb-${style}`;
+  /* opt.note: one line under the book when a choice (a cat, a brother) has words but no pictures yet */
+  const noteEl=document.createElement("p");noteEl.className="hb-artnote";noteEl.setAttribute("role","status");el.append(noteEl);
+  const setNote=()=>{const t=opt.note?opt.note():"";noteEl.textContent=t;noteEl.hidden=!t;};
+  function show(){setNote();pg.className=`hb-book hb-${style}`;
     if(one){const s=book.spreads[i],side=p===0?"r":(p%2?"l":"r");pg.innerHTML=`<div class="hb-spread one${p===0?" is-cover":""}">${pageHtml(p===0?s[1]:s[p%2?0:1],o,ctx,side)}</div>`;
       cnt.textContent=p===0?label(0):(es()?`Página ${p} de ${P-1}`:`Page ${p} of ${P-1}`);}
     else{pg.innerHTML=spreadHtml(book,i,o,ctx);cnt.textContent=i===0?label(0):`${label(i)} ${es()?"de":"of"} ${n*2-2}`;}
@@ -109,8 +112,8 @@ function mount(el,opt){
   jump.forEach(b=>b.onclick=()=>go(+b.dataset.i));
   stage.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){step(-1,true);e.preventDefault();}if(e.key==="ArrowRight"){step(1,true);e.preventDefault();}});
   const hook=()=>{if(window.HHMotion){HHMotion.turnGestures(pg,d=>step(d));pg.style.cursor="pointer";if(HHMotion.soundButton&&!el.querySelector(".hb-sound"))el.querySelector(".look-bar").prepend(HHMotion.soundButton());if(HHMotion.fullButton&&!el.querySelector(".hb-full"))el.querySelector(".look-bar").prepend(HHMotion.fullButton(el));}};if(window.HHMotion||document.readyState!=="loading")hook();else document.addEventListener("DOMContentLoaded",hook);
-  const slots=book.spreads.flat().filter(p=>p.t==="photo"||p.t==="snap").sort((a,b)=>a.slot-b.slot);
-  const firstSpread=slot=>book.spreads.findIndex(s=>s.some(p=>(p.t==="photo"||p.t==="snap")&&p.slot===slot));
+  const slots=book.spreads.flat().filter(p=>p.slot!==undefined).sort((a,b)=>a.slot-b.slot);
+  const firstSpread=slot=>book.spreads.findIndex(s=>s.some(p=>p.slot===slot));
   show();
   return {
     go,get index(){return i;},count:n,slots:slots.length,

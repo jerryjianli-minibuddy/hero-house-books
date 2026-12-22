@@ -130,11 +130,17 @@ function storyPage(g,o,p,base){const im=p.img?`<img src="${base}${fill(p.img,o)}
   return `<div class="page${p.cls?" "+p.cls:""}">${fill(p.html,o)}</div>`;}
 /* long names or a long answer: shrink a page's words a little so nothing is cut off; returns the smallest size used */
 function storyFit(rootEl){let least=1;rootEl.querySelectorAll(".page:not(.img-page)").forEach(x=>{for(let k=1;k>.6&&x.clientHeight&&x.firstElementChild&&x.firstElementChild.getBoundingClientRect().top<x.getBoundingClientRect().top+x.clientHeight*.045;){x.style.setProperty("--fit",k-=.04);least=Math.min(least,k);}});return least;}
+/* Choices the words can follow but the pictures can't yet (Dec 21). Take a line out when its pictures are made. */
+function artNote(g,o){
+  if(g.id==="our-pet"&&o.Kind==="Cat")return "You picked a cat. The words are right, but these pictures still show a dog. The cat pictures aren't ready, so we can't print this one yet.";
+  if(g.id==="big-sibling"&&o.Sib==="Brother")return "You picked Brother. The words are right, but the pictures of the big kid still show a girl. The brother pictures aren't ready, so we can't print this one yet.";
+  if(g.id==="far-youve-come"&&o.Stage!=="High school")return `This sample is the high school book. A ${String(o.Stage).toLowerCase()} book has fewer school years and more of your own photos.`;
+  return "";}
 function book(el,g,given){
   /* books whose finished layout has its pictures (assets/books/<id>/book.js, sampleSpreads set) show the first ~15 pages of it */
   const BKS=!ES&&window.HHBook&&window.HHBooks&&HHBooks[g.id],orig=(window.HHGifts||[]).find(x=>x.id===g.id);
   if(BKS&&BKS.sampleSpreads&&orig&&g.sample===orig.sample){let cur=given;el.classList.remove("bedtime","night-book");
-    const bk=HHBook.mount(el,{book:Object.assign({},BKS,{spreads:BKS.spreads.slice(0,BKS.sampleSpreads)}),base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,cur)});
+    const bk=HHBook.mount(el,{book:Object.assign({},BKS,{spreads:BKS.spreads.slice(0,BKS.sampleSpreads)}),base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,cur),note:()=>artNote(g,vars(g,cur))});
     return {update(ng){cur=ng;bk.update();},title:()=>fill(BKS.title,vars(g,cur))};}
   let i=0;const n=g.sample.spreads.length;
   el.innerHTML=`<div class="spread" aria-live="polite"></div><div class="pager"><button type="button" data-p="-1">${L("Back","Atrás")}</button><span></span><button type="button" data-p="1">${L("Next","Siguiente")}</button></div><p class="notice"></p>`;

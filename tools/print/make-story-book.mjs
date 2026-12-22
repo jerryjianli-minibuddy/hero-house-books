@@ -10,7 +10,7 @@ if(!orderPath||!out){console.error('usage: node make-story-book.mjs <order.json>
 const order=JSON.parse(fs.readFileSync(orderPath,'utf8'));
 if(order.img)order.img=pathToFileURL(path.resolve(path.dirname(path.resolve(orderPath)),order.img)).href+'/';
 const tool=pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)),'story-book.html')).href;
-const name=String(order.answers?.Kid||'order').replace(/[^\p{L}\p{N} '-]/gu,'').trim()||'order';
+const name=String(order.answers?.Kid||[1,2,3,4,5].map(i=>order.answers?.['Sib'+i]).filter(Boolean).join(' ')||'order').replace(/[^\p{L}\p{N} '-]/gu,'').trim()||'order';
 fs.mkdirSync(out,{recursive:true});
 let exe=process.env.CHROME,args=['--no-sandbox'];
 if(!exe){const c=(await import('@sparticuz/chromium')).default;exe=await c.executablePath();args=c.args;}

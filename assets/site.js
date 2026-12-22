@@ -105,10 +105,10 @@ function vars(g,given){
     Object.assign(o,{purse:P[0],purseOne:P[1],CallsYou:o.CallsYou.replace(/["\u201c\u201d]/g,"").replace(/[.,!\s]+$/,"")||"Peanut",Copy:o.Gran,CopyShort:o.Gran});}
   /* two voices: v-a is Sib1 (green), v-b is Sib2 (gold), v-ab is both */
   if(g.id==="crumbs-home"){const a=t=>`<p class="v-a">${t}</p>`,b=t=>`<p class="v-b">${t}</p>`,F={
-      "Whose turn it is":[a("Then there was the crooked tree, where it was my turn.")+b("It was <i>my</i> turn.")+a("You had a turn. You dropped it."),"Where it was my turn."],
-      "Who started it":[a("Then there was the crooked tree, where you started it.")+b("<i>You</i> started it.")+a("Well, I finished it."),"Where you started it."],
-      "Breathing too loudly":[a("Then there was the crooked tree, where you were breathing at me.")+b("I was just breathing.")+a("<i>At</i> me."),"Where I was just breathing."]}[o.Fight]||[a("Then there was the crooked tree, where I went first.")+b("<i>I</i> went first.")+a("You can't both go first.")+b("We did, though."),"Where I went first."];
-    Object.assign(o,{sweet:o.Sweet.charAt(0).toLowerCase()+o.Sweet.slice(1),FightText:F[0],BackText:a("And then I saw the crooked tree.")+b(F[1])+a("We'd <i>been</i> there!")+b("Birds can't eat that.")});}
+      "Whose turn it is":[a("Then there was the crooked tree, where it was my turn.")+b("It was <i>my</i> turn, {Sib1}.")+a("{Sib2} had a turn. {Sib2} dropped it."),"Where it was my turn."],
+      "Who started it":[a("Then there was the crooked tree, where {Sib2} started it.")+b("<i>{Sib1}</i> started it.")+a("Well, I finished it."),"Where {Sib1} started it."],
+      "Breathing too loudly":[a("Then there was the crooked tree, where {Sib2} was breathing at me.")+b("I was just breathing, {Sib1}.")+a("<i>At</i> me."),"Where I was just breathing."]}[o.Fight]||[a("Then there was the crooked tree, where I went first.")+b("<i>I</i> went first, {Sib1}.")+a("We can't both go first, {Sib2}.")+b("We did, though."),"Where I went first."];
+    Object.assign(o,{sweet:o.Sweet.charAt(0).toLowerCase()+o.Sweet.slice(1),FightText:F[0],BackText:a("And then I saw the crooked tree.")+b(F[1])+a("{Sib2}! We'd <i>been</i> there!")+b("Birds can't eat that.")});}
   if(g.id==="red-knew"||g.id==="crumbs-home")o.SkinKey={Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"";
   if(g.id==="three-houses")o.soup=o.Soup.toLowerCase();
   if(g.id==="never-bremen")o.shush=o.Shush.toLowerCase();

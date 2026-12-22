@@ -1142,6 +1142,62 @@
   }
  },
  {
+  "handle": "one-question",
+  "input": {
+   "title": "One Question",
+   "handle": "one-question",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "bedtime",
+    "book"
+   ],
+   "descriptionHtml": "<p>Every kid has one more question at bedtime. In this book the question is so good that the grown-up can&rsquo;t sleep, and comes back to ask for water. The last page is a question your child really asked.</p><p><strong>Hardcover, 8.5 × 8.5 in, 34 pages, for ages 5 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name, three people, and a question they really asked.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about seven minutes read aloud</li><li>A question your child really asked, on the last page</li><li>Every trick for staying up, used by a grown-up</li><li>No answer. We looked.</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do the grown-ups look like us?</strong><br>You see bathrobes, slippers and eyes in the dark, so they can be anybody.</p><p><strong>Does the child look like mine?</strong><br>You pick the skin tone. The shark pajamas cover the hair.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "seo": {
+    "title": "One Question | Hero House Books",
+    "description": "A funny personalized bedtime book for ages 5 to 8. Your child's question is so good that the grown-up can't sleep. Ends with a question they really asked."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/one-question.webp",
+     "alt": "The book Nora Has One Question on a nightstand beside a warm lamp",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "59.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "just-for-a-minute",
   "input": {
    "title": "Just for a Minute",

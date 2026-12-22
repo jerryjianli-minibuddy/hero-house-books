@@ -116,6 +116,7 @@ function siblingVars(g,o){const n=Math.max(2,Math.min(5,g.sibSize||parseInt(o.Si
   const clean=(t,d)=>String(t).replace(/["\u201c\u201d]/g,"").replace(/[.,\s]+$/,"").trim()||d,low=t=>/^(A|An|The|My|Our|His|Her|Their|Two|Three)\s/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t;
   Object.assign(o,{nn:String(n),n:WORDS[n],n1:WORDS[n+1],Kids:list(ks),Rest:list(ks.slice(1)),KL:ks[n-1],Kid:list(ks),Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa",
     SignLines:ks.map(k=>`<span><i></i>${esc(k)}</span>`).join(""),RemMid:n>2?`${esc(list(ks.slice(1,-1)))} remembered who threw up.`:"They both remembered who threw up."});
+  if(o.Skin!==undefined)o.SkinKey={Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"";
   if(o.Loud1!==undefined){[1,2,3,4,5].forEach(i=>{const t=clean(o["Loud"+i],"yelling");o["Loud"+i]=/^[A-Z][a-z]/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t;});o.LoudAll=list(ks.map((k,i)=>`${k} ${o["Loud"+(i+1)]}`));}
   if(o.Always!==undefined)o.always=clean(o.Always,"In a minute");
   if(o.Makes!==undefined)o.makes=low(clean(o.Makes,"pancakes"));

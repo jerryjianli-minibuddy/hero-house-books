@@ -3,7 +3,7 @@
    the pictures, how they told everyone, the wishes and the letter. Luna and the family are made up. */
 (window.HHBooks=window.HHBooks||{})["welcome-baby"]={
  title:"Welcome to the World, {Baby}",
- sampleSpreads:14,
+ sampleSpreads:17,
  spreads:[
   [{t:"back",quote:"“You missed the dinosaurs. Everybody did. Don’t feel bad.”",who:"{From}"},
    {t:"cover",art:"draw-cover",by:"A book for {Baby}, from {From}",alt:"Watercolor of a crescent moon over tiny footprints and soft stars"}],
@@ -13,8 +13,12 @@
    {t:"tale",lines:["First there were stars. That part took a long time.","Then there were dinosaurs. You missed the dinosaurs. Everybody did, so don’t feel bad."]}],
   [{t:"tale",lines:["After that, somebody invented the wheel, and somebody invented the sandwich, and somebody invented the nap.","You can catch up on naps. We’ve been saving you ours."]},
    {t:"art",full:true,src:"draw-moon",alt:"Watercolor of a sleeping baby curled on a crescent moon"}],
+  [{t:"tale",lines:["This next one is hard to believe.","Everybody you’re about to meet used to be a baby. Even Grandpa.","We didn’t believe it, either. There are pictures."]},
+   {t:"frame",slot:4,cap:"Grandpa, allegedly",sub:"Your photo"}],
+  [{t:"frame",slot:5,cap:"Us, before you",sub:"Your photo"},
+   {t:"tale",lines:["Then there was us.","We used to go to the movies. We used to sit down for dinner while it was hot.","It was fine. We don’t remember much about it."]}],
   [{t:"art",full:true,src:"draw-socks",alt:"Watercolor of a tiny pair of yellow baby socks in an open gift box with tissue paper"},
-   {t:"tale",lines:["Then, one day, we gave the family a box with these in it.","Grandma screamed.","Grandpa said thank you, but they looked a little small."]}],
+   {t:"tale",lines:["Then, one day, we gave the family a box with these in it.","Grandma had to sit down.","Grandpa said thank you, but they looked a little small."]}],
   [{t:"photo",src:"photo-scan",slot:0,cap:"You, the size of a lime",alt:"A black-and-white ultrasound print held up in front of a sunny kitchen window"},
    {t:"tale",lines:["You didn’t miss this. You were there.","You were the size of a lime and you would not hold still.","We showed this picture to everyone we know, and one man who was only here to read the meter."]}],
   [{t:"tale",lines:["You were there for this part, too, though it was dark and you may have been asleep.","We read you long lists of names. At one of them, you kicked.","We took that as a vote."]},
@@ -31,6 +35,8 @@
    {t:"art",full:true,src:"draw-cover",alt:"Watercolor of a crescent moon over tiny footprints and soft stars"}],
   [{t:"reply",title:"The day you came",sub:"The time, the weather, and who cried first. Nobody missed this one."},
    {t:"photo",src:"photo-first",slot:3,cap:"Hello, {Baby}",alt:"A newborn's tiny feet poking out of a knitted blanket"}],
+  [{t:"frame",slot:6,cap:"The first nap. Everybody’s.",sub:"Your photo"},
+   {t:"frame",slot:7,cap:"The first night. Nobody’s best.",sub:"Your photo"}],
   [{t:"reply",title:"Things you haven’t missed yet",sub:"First laugh, first word, first soup. Write each one down when it comes."},
    {t:"end",lines:["That’s the whole story up to now.","The rest has you in it."]}]
  ]

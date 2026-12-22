@@ -1559,3 +1559,4 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .hb-artnote[hidden],.hb-fs .hb-artnote{display:none}
 /* pictures that run off the edge of the page */
 .night-book.bleed-book .page.img-page{padding:0}
+@media (min-width:981px){.h-ages.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}}

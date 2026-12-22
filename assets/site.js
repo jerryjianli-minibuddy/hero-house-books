@@ -20,7 +20,7 @@ const WORDS=["zero","one","two","three","four","five","six","seven","eight","nin
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const ord=n=>n+(["th","st","nd","rd"][(n%100-20)%10]||["th","st","nd","rd"][n%100]||"th");
 function vars(g,given){
-  const o={};g.fields.forEach(f=>{const v=given&&given[f.k];o[f.k]=(v===undefined||v===null||String(v).trim()==="")?f.def:String(v).trim().slice(0,40);});
+  const o={};g.fields.forEach(f=>{const v=given&&given[f.k];o[f.k]=(v===undefined||v===null||String(v).trim()==="")?f.def:String(v).trim().slice(0,f.max||40);});
   const fem=/^(mom|grandma)$/i.test(o.Rel||"")||o.Role==="Grandma";
   Object.assign(o,{he:fem?"she":"he",He:fem?"She":"He",his:fem?"her":"his",His:fem?"Her":"His",rel:(o.Rel||"").toLowerCase(),spouse:o.Role==="Grandma"?"grandfather":"grandmother",Spouse:o.Role==="Grandma"?"Grandpa":"Grandma",
     Other:{Mom:"Grandma",Dad:"Grandpa",Grandma:"Mom",Grandpa:"Dad"}[o.Rel]||"Grandma",Copy:/^grand/i.test(o.Rel||"")?"Mom and Dad":"Grandma and Grandpa",CopyShort:/^grand/i.test(o.Rel||"")?"Mom & Dad":"Grandma & Grandpa"});
@@ -227,7 +227,7 @@ function fieldHtml(f,val,id){
   if(tv){const cur=String(v!==""?v:f.def);return `<div class="fld"><span id="${id}-l">${esc(f.label)}</span><div class="tapset${f.type==="number"?" num":""}" role="radiogroup" aria-labelledby="${id}-l"><input type="hidden" data-k="${f.k}" id="${id}" value="${esc(v)}">${tv.map(o=>`<button type="button" role="radio" aria-checked="${o===cur}" data-v="${esc(o)}">${esc(f.type==="select"&&ES?HHEs.opt(o):o)}</button>`).join("")}</div></div>`;}
   if(f.type==="select")return `<label class="fld"><span>${esc(f.label)}</span><select data-k="${f.k}" id="${id}">${f.opts.map(o=>`<option value="${esc(o)}"${o===(v||f.def)?" selected":""}>${esc(ES?HHEs.opt(o):o)}</option>`).join("")}</select></label>`;
   if(f.type==="number")return `<label class="fld"><span>${esc(f.label)}</span><input data-k="${f.k}" id="${id}" type="number" inputmode="numeric" min="${f.min}" max="${f.max}" placeholder="${f.def}" value="${esc(v)}"></label>`;
-  return `<label class="fld"><span>${esc(f.label)}</span><input data-k="${f.k}" id="${id}" type="text" maxlength="40" autocomplete="off" placeholder="${esc(f.def)}" value="${esc(v)}"></label>`;
+  return `<label class="fld"><span>${esc(f.label)}</span><input data-k="${f.k}" id="${id}" type="text" maxlength="${f.max||40}" autocomplete="off" placeholder="${esc(f.def)}" value="${esc(v)}"></label>`;
 }
 /* Heirloom edition: navy linen hardcover, gold foil on the spine, printed dust jacket, 8.5 x 11 in. Lulu: $22.15 vs $17.85 standard (Nov 23). */
 const HEIR=69;

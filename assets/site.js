@@ -16,7 +16,7 @@ const OFFER="Buy one, get the second book 50% off";
 const label=(list,k)=>(list.find(x=>x[0]===k)||[,""])[1];
 
 /* ---------- names in samples ---------- */
-const WORDS=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen"];
+const WORDS=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const ord=n=>n+(["th","st","nd","rd"][(n%100-20)%10]||["th","st","nd","rd"][n%100]||"th");
 function vars(g,given){
@@ -28,18 +28,24 @@ function vars(g,given){
   if(o.Age!==undefined){o.Age=String(age);o.AgeWord=WORDS[age];o.AgeWordCap=age===0?"Born":cap(WORDS[age]);
     o.Candles=age===0?"No candles yet. One very small hat":(age===1?"One candle":cap(WORDS[age])+" candles")+", a few loose teeth, one new bike";
     o.Grade=age<5?"Pre-K":age===5?"Kindergarten":ord(Math.min(12,age-5))+" grade";}
+  /* The Year You Were: this age writes notes to the next one */
+  if(o.AgeWord)Object.assign(o,{Me:cap(o.AgeWord),AgeWordLow:o.AgeWord,Next:cap(WORDS[age+1]),
+    PrevNote:age===0?"Nobody left me any notes. I had to find out about everything by myself.":`${cap(WORDS[age-1])} left me one note. It said HAND DRYER. I didn’t know what that meant. Then we went to the store.`,
+    MissLine:age===0?"You’re right that we’ll miss you. Hurry up and tell us who’s next.":`You’re right that we’ll miss you. We missed ${cap(WORDS[age-1])}, too. And then there you were.`});
   if(o.Years!==undefined)o.Years=String(Math.max(1,parseInt(o.Years,10)||1));
-  if(o.Sib!==undefined){o.sib=o.Sib.toLowerCase();o.Initial=(o.Kid||"M").charAt(0).toUpperCase();}
-  if(o.Pet!==undefined){const f=o.Sex==="Girl",dog=o.Kind!=="Cat",mem=/^Forever/.test(o.Ed||""),kind=dog?"dog":"cat",yt=o.Years==="1"?"1 year":o.Years+" years",P=o.Pet;
+  if(o.Sib!==undefined){o.sib=o.Sib.toLowerCase();o.Initial=(o.Kid||"M").charAt(0).toUpperCase();
+    Object.assign(o,{AgeYrs:age===1?"one whole year":`${WORDS[Math.max(1,age)]} whole years`,door:String(o.Door).toLowerCase(),DoorKey:String(o.Door).toLowerCase()});}
+  if(o.Pet!==undefined){const f=o.Sex==="Girl",dog=o.Kind!=="Cat",mem=/^Forever/.test(o.Ed||""),kind=dog?"dog":"cat",yt=o.Years==="1"?"1 year":o.Years+" years",P=o.Pet,num=Math.max(2,Math.min(9,parseInt(o.Count,10)||4)),he=f?"she":"he";
     Object.assign(o,{he:f?"she":"he",He:f?"She":"He",his:f?"her":"his",His:f?"Her":"His",kind,YearsTxt:yt,him:f?"her":"him",Kept:mem?"kept it for "+yt:"has kept it ever since",Hello:dog?"The back half wags first. Then the front half falls over.":"One slow blink from the top of the fridge, then a thump, then a lot of talking.",Copy:"another family member",CopyShort:"another family member",
       Title:mem?`Forever Our Good ${f?"Girl":"Boy"}`:`All About ${P}`,
       Sub:mem?`${P}, our ${kind}. ${+o.Years<=18?cap(WORDS[+o.Years]):o.Years} good year${o.Years==="1"?"":"s"}.`:`Our ${kind}, ${yt} and counting`,
-      Intro:mem?`This is a book about ${P}'s whole life, and most of it is funny.`:`Everyone at our house knows ${P}. This book is for everyone who doesn't yet.`,
-      Loves:dog?"The squeaky duck, the back seat with the window down, and whoever is holding the cheese.":"The sunny spot on the stairs, the box the new shoes came in, and knocking one thing off the table every morning.",
-      Worst:dog?"One whole birthday cake, off the counter, while everyone was singing in the other room.":"Sitting on the keyboard during a very important video call. Twice.",
-      LastQ:mem?"What we'll always remember":`How ${P} says hello`,
-      LastA:mem?(dog?`You waited at the window every afternoon, and you were never once late.`:`You always slept on whoever was saddest that day, and you always knew who it was.`):(dog?"The back half wags first. Then the front half falls over.":"One slow blink from the top of the fridge, then a thump, then a lot of talking."),
-      LastNote:mem?`Thank you for every year, ${P}. Love, your family.`:`Written by the family. Checked by the ${kind}.`});}
+      Has:mem?"had":"has",crime:String(o.Crime).charAt(0).toLowerCase()+String(o.Crime).slice(1),
+      CountLine:WORDS.slice(1,num+1).map(w=>cap(w)+".").join(" "),
+      Now1:mem?`${cap(he)} did it every night for ${yt}. ${cap(he)} never lost one of us.`:"Now that we know, we help.",
+      Now2:mem?"We do the counting now. Last thing at night, somebody stops at every door.":`Last thing at night, somebody goes down the hall and stops at every door, and ${P} comes along to check our work.`,
+      EndLine:mem?`And ${P}. Always ${P}.`:`And ${P}. That’s everybody.`,
+      Intro:`${P} ${mem?"had":"has"} a job. Nobody gave it to ${f?"her":"him"}. It took us a long time to find out what it was.`,
+      LastNote:mem?`Goodnight, ${P}. All here.`:`Counted by ${P}, every night.`});}
   if(o.Due!==undefined){const soon=o.Due!=="Already here",B=o.Baby;
     Object.assign(o,{Sub:soon?`A book for ${B}, before the very first hello`:`A book for ${B}, about the very first days`,
       Letter:soon?`We don't know yet what you'll look like, what will make you laugh or what your first word will be. We already know we love you. Welcome, ${B}.`:`You're here. Smaller than we thought, louder than we thought, and we love you more than we thought we could. Welcome, ${B}.`});}
@@ -53,7 +59,7 @@ function vars(g,given){
       FirstLine:little?`One candle, two teeth and cake in both ears. ${K} couldn't walk yet but clapped for everything.`:`A backpack bigger than ${K}, and a lunch that came home uneaten because there was too much to talk about.`,
       MidLabel:little?"Age three":st==="8th grade"?"Fourth grade":"Seventh grade",
       MidLine:little?`The year of rain boots, every day, even in the sun. ${K}'s first word at preschool was a very loud no.`:st==="8th grade"?"The science fair volcano that worked a little too well, and the first chapter book read under the covers.":"The braces year, the band year, the year of very strong opinions. We kept every one of those opinions, and most of them were right.",
-      Letter:little?`You walked in on the first day holding the door frame. You walk out holding hands with your best friends. ${S[1]} is lucky to get you.`:st==="8th grade"?"You were the smallest one in that first photo. Look at you now. High school is lucky to get you.":"Thirteen first days, and we took a photo every time, even when you rolled your eyes. We'd do every one of them again. Wherever you go next is lucky to get you."});}
+      Letter:little?`You walked in on the first day holding the door frame. You walk out holding hands with your best friends. ${S[1]} is lucky to get you.`:st==="8th grade"?"You were the smallest one in that first photo. Look at you now. High school is lucky to get you.":"Thirteen first days. We'd do every one of them again, the blurry ones too. Wherever you go next is lucky to get you."});}
   if(o.Stall!==undefined&&o.Buddy!==undefined){const low=x=>x.charAt(0).toLowerCase()+x.slice(1);
     /* StallSay is the same excuse in front of "said Bedtime": a full stop turns into a comma */
     Object.assign(o,{BuddyImg:String(o.Buddy).toLowerCase(),SkinKey:{Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"",HairKey:{Black:"black",Blond:"blond",Red:"red"}[o.Hair]||"brown",StallSay:o.Stall.replace(/\.$/,","),loves:low(o.Loves),last:low(o.Last),Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});}
@@ -1362,21 +1368,21 @@ const bedOk=g=>BED_OK.includes(g.id);
 const BED_HERO={"the-year-you-were":"Kid","big-sibling":"Kid","welcome-baby":"Baby","family-epic":"Kid"};
 const BED_EN={
  "the-year-you-were":[
-  [{art:"cake{Age}"},{html:"<h4>The Year You Were {AgeWordCap}</h4><p class=\"small\">Bedtime edition</p><p class=\"rhyme\">The cake is gone, the candles out,<br>the house is hushed, no need to shout.<br>Let's turn the pages, soft and slow,<br>through all the things you got to know.</p>"}],
-  [{html:"<p class=\"who\">At {AgeWord}, {Kid} says</p><p class=\"rhyme\">You liked your noodles plain and white,<br>the hand dryer gave you a fright,<br>a vet, a mermaid, both are true,<br>on different days, the whole year through.</p>"},{art:"kidCat"}],
-  [{art:"beach"},{html:"<p class=\"rhyme\">You learned to swim without the noodle,<br>to whistle, almost, and to doodle,<br>and every night, from the back of the car,<br>you watched the moon come near and far.</p>"}]],
+  [{art:"cake{Age}"},{html:"<h4>The Year You Were {AgeWordCap}</h4><p class=\"small\">Bedtime edition</p><p class=\"rhyme\">Dear {Next}, you'll be starting quite soon, so I wrote<br>the things you should know in a goodnight note.<br>The noodles are plain and they have to stay so.<br>The dryer's a dragon. I thought you should know.</p>"}],
+  [{html:"<p class=\"rhyme\">We're going to be a mermaid and vet,<br>on different days. I'm not finished yet<br>with whistling, or why, when we're out in the car,<br>the moon comes along with us, near and far.</p>"},{art:"kidCat"}],
+  [{art:"beach"},{html:"<p class=\"rhyme\">The water was scary. I stood there. I knew.<br>Then one day I jumped, so that's one less for you.<br>Be nice to the grown-ups. They'll miss me, I fear.<br>Goodnight from {Me}. It was a good year.</p>"}]],
  "big-sibling":[
-  [{art:"bigSib",arg:"{Sib}"},{html:"<h4>{Kid} Is Going to Be a Big {Sib}</h4><p class=\"small\">Bedtime edition</p><p class=\"rhyme\">A little someone's on the way,<br>a little closer every day.<br>But first, tonight, before you sleep,<br>here's something true for you to keep.</p>"}],
-  [{art:"kidBaby"},{html:"<p class=\"rhyme\">{Baby} will be very small,<br>won't walk or talk or catch a ball.<br>But {Baby} will know, right from the start,<br>your voice, your song, your great big heart.</p>"}],
-  [{art:"kidHeart"},{html:"<p class=\"rhyme\">Hearts don't split when babies come,<br>they just grow bigger, every one.<br>We loved you first, we love you still,<br>we always have, and always will.</p>"}]],
+  [{art:"bigSib",arg:"{Sib}"},{html:"<h4>{Kid} Is Going to Be a Big {Sib}</h4><p class=\"small\">Bedtime edition</p><p class=\"rhyme\">There's somebody coming who's never seen soup,<br>or stairs, or the moon, or a dog, or a hoop,<br>who's never once walked through a door in the night,<br>so {Kid} has explained it, and sung it goodnight.</p>"}],
+  [{art:"kidBaby"},{html:"<p class=\"rhyme\">Then {Baby} arrived, and the world was too tall,<br>too bright, and too loud, and unknown, wall to wall,<br>till somebody sang, and the crying was through,<br>for {Baby} knew one thing. And that thing was you.</p>"}],
+  [{art:"kidHeart"},{html:"<p class=\"rhyme\">Tomorrow there's soup, and the stairs, and the sun,<br>and you'll have to show {Baby} each single one.<br>But that's for the morning. There's no need for more.<br>The last thing tonight is to close the {door} door.</p>"}]],
  "welcome-baby":[
-  [{art:"kidBaby"},{html:"<h4>Welcome to the World, {Baby}</h4><p class=\"small\">Bedtime edition</p><p class=\"rhyme\">The moon is up, the lights are low,<br>here's something we want you to know:<br>before we ever saw your face,<br>we made for you a cozy place.</p>"}],
-  [{art:"kidHouse"},{html:"<p class=\"rhyme\">Yellow walls, one bunny, soft,<br>a rocking chair, a quilt aloft,<br>and someone up at three a.m.<br>to rock you back to sleep again.</p>"}],
-  [{art:"kidSun"},{html:"<p class=\"rhyme\">Your first picture, fuzzy and small,<br>is on the fridge, for one and all.<br>We showed it off to everyone:<br>our first look at our little one.</p>"}]],
+  [{art:"kidBaby"},{html:"<h4>Welcome to the World, {Baby}</h4><p class=\"small\">Bedtime edition</p><p class=\"rhyme\">You weren't here for the very first star,<br>or the wheel, or the sandwich, or the very first car,<br>and the dinosaurs left before you came through.<br>Don't worry about it. We missed them, too.</p>"}],
+  [{art:"kidHouse"},{html:"<p class=\"rhyme\">You missed us at three with a big bag of flour,<br>rocking it softly for nearly an hour.<br>It slept very well, and it never once cried.<br>We think you'll be harder. We're glad that we tried.</p>"}],
+  [{art:"kidSun"},{html:"<p class=\"rhyme\">So that's what you missed, and it's all understood:<br>the old part is over. The next part is good.<br>The stars are still up, and the lamp's burning low.<br>You're right on time, {Baby}. We just thought you'd like to know.</p>"}]],
  "family-epic":[
-  [{art:"lake"},{html:"<h4>The {Family} vs. the Gator of {Place}</h4><p class=\"small\">Bedtime edition</p><p class=\"rhyme\">The boat is tied, the lake is still,<br>the frogs are singing on the hill.<br>The great adventure's over now,<br>so let's remember it, and how.</p>"}],
-  [{art:"comic"},{html:"<p class=\"rhyme\">Dad steered the boat, Mom read the map,<br>and {Kid} kept watch from someone's lap.<br>A gator blinked! Or so they say.<br>(It was a log. It's there today.)</p>"}],
-  [{art:"kidDino"},{html:"<p class=\"rhyme\">The gator's sleeping in the reeds,<br>the log is resting in the weeds,<br>and every hero, big and small,<br>is tucked in bed now, one and all.</p>"}]]
+  [{art:"lake"},{html:"<h4>The {Family} vs. the Gator of {Place}</h4><p class=\"small\">Bedtime edition, by Dad</p><p class=\"rhyme\">The lake was calm, the sky was clear,<br>and I would know, for I could steer.<br>I steered us straight, I steered us true.<br>(We went in circles. Quite a few.)</p>"}],
+  [{art:"comic"},{html:"<p class=\"rhyme\">We met a bird. It shared our bread.<br>\"That was MY sandwich,\" {Kid} said.<br>We passed a log, both long and wide.<br>(It had two eyes. It had a side.)</p>"}],
+  [{art:"kidDino"},{html:"<p class=\"rhyme\">There are no gators, I maintain.<br>I'd tell you so, and tell you again.<br>So close your eyes, the lake is deep.<br>(The log has closed its eyes to sleep.)</p>"}]]
 };
 const GN_EN={word:"Goodnight",pet:p=>`Goodnight, ${p}, curled up on the rug.`,last:h=>`And goodnight, ${h}.`,sleep:"Sleep tight. We'll read it again tomorrow.",def:"Mom, Dad, Grandma"};
 const bedNames=s=>String(s||"").split(/[,\n]|\s+(?:and|y)\s+/i).map(x=>x.trim().slice(0,30)).filter(Boolean).slice(0,8);

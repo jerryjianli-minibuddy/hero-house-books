@@ -1,6 +1,7 @@
 // Makes the printer's files for one ready-made story book, with no hand layout, and says whether it can go to the printer.
 // node make-story-book.mjs <order.json> <out dir> [fonts.css]
 // order.json: {"book":"goat-reason","lang":"en","answers":{"Kid":"Nora","Tuck":"Mom",...},"img":"print-pictures/goat-reason"}
+// "photos" (optional): {"wall":{"src":"photos/1.jpg","crop":{"x":0,"y":0.1,"w":1,"h":0.6,"rot":0}}} and "ded", the words under the first photo. HHPhotos.order() on the site gives both.
 // "img" (optional) is a folder of print-size pictures with the same names as the web ones. Exit code 0 = ready, 2 = needs a person.
 // Needs puppeteer-core and @sparticuz/chromium; set CHROME=/path/to/chrome to use another headless Chrome.
 import puppeteer from 'puppeteer-core';
@@ -9,6 +10,8 @@ const [orderPath,out,fonts]=process.argv.slice(2);
 if(!orderPath||!out){console.error('usage: node make-story-book.mjs <order.json> <out dir> [fonts.css]');process.exit(1);}
 const order=JSON.parse(fs.readFileSync(orderPath,'utf8'));
 if(order.img)order.img=pathToFileURL(path.resolve(path.dirname(path.resolve(orderPath)),order.img)).href+'/';
+// the parent's photos: paths are read from the order's folder
+for(const v of Object.values(order.photos||{})){const f=path.resolve(path.dirname(path.resolve(orderPath)),v.src),t={'.png':'png','.webp':'webp'}[path.extname(f).toLowerCase()]||'jpeg';v.data=`data:image/${t};base64,${fs.readFileSync(f).toString('base64')}`;}
 const tool=pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)),'story-book.html')).href;
 const name=String(order.answers?.Kid||order.answers?.Sib1||'order').replace(/[^\p{L}\p{N} '-]/gu,'').trim()||'order';
 fs.mkdirSync(out,{recursive:true});

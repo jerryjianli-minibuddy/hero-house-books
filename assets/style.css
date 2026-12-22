@@ -1559,6 +1559,7 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .hb-artnote[hidden],.hb-fs .hb-artnote{display:none}
 /* pictures that run off the edge of the page */
 .night-book.bleed-book .page.img-page{padding:0}
+@media (min-width:981px){.h-ages.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}}
 
 /* Books that help with one hard thing (Dec 21): small drawings on a page of their own, "Meanwhile" lines, and the practice pages at the back */
 .night-book .page.spots{flex-direction:row;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;gap:1.4em 6%}

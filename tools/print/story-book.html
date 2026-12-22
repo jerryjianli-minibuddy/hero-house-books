@@ -6,7 +6,7 @@
      ?part=interior|cover [&lang=es] [&w=19&h=10.25&spine=.25] [&check=1 trim and safety lines] -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12220900">
+<link rel="stylesheet" href="../../assets/style.css?v=12221000">
 <style>
 @page{margin:0}
 /* the site hides everything but its gift card when printing */
@@ -44,14 +44,14 @@ body>:not(#out){display:none!important}
 .cv .sp span{writing-mode:vertical-rl;font:600 .13in/1 var(--display);white-space:nowrap}
 .check .cv .board{position:absolute;outline:1px dashed red}
 </style></head><body><div id="out"></div>
-<script src="../../assets/art.js?v=12220900"></script><script src="../../assets/gifts.js?v=12220900"></script><script src="../../assets/es.js?v=12220900"></script><script src="../../assets/site.js?v=12220900"></script>
+<script src="../../assets/art.js?v=12221000"></script><script src="../../assets/gifts.js?v=12221000"></script><script src="../../assets/es.js?v=12221000"></script><script src="../../assets/site.js?v=12221000"></script>
 <script>
 (async()=>{
 const q=new URLSearchParams(location.search),O=window.ORDER||{book:q.get("book")||"goat-reason",answers:{}},P=window.HHPrint,g0=P.gift(O.book),L=P.L;
 const problems=[],warnings=[],out=document.getElementById("out"),part=q.get("part")||"interior";
 const g=P.esGift(g0),given=O.answers||{},o=P.storyVars(g,given),base=O.img||`../../assets/books/${O.book}/`;
 /* a missing answer would print the sample's name, so it stops the order */
-if(window.ORDER)g0.fields.forEach(f=>{const v=String(given[f.k]??"").trim();if(!v)problems.push(`No answer for "${f.label}"`);else if(f.opts&&!f.opts.includes(v))problems.push(`"${v}" is not a choice for "${f.label}"`);else if(v.length>40)problems.push(`"${f.label}" is longer than 40 letters and would be cut`);});
+if(window.ORDER)g0.fields.forEach(f=>{const v=String(given[f.k]??"").trim();if(!v)problems.push(`No answer for "${f.label}"`);else if(f.opts&&!f.opts.includes(v))problems.push(`"${v}" is not a choice for "${f.label}"`);else if(v.length>(f.max||40))problems.push(`"${f.label}" is longer than ${f.max||40} letters and would be cut`);});
 const cls=`bedtime night-book${g0.sample.big?" big-words":""}${g0.sample.day?" day-book":""}${g0.sample.bleed?" bleed-book":""}`,S=g.sample.spreads;
 const esc=t=>P.fill("{x}",{x:t}),x=(c,h)=>`<div class="page ${c}">${h}</div>`;
 if(part==="interior"){
@@ -75,6 +75,8 @@ await document.fonts.ready;
 await Promise.all([...out.querySelectorAll("img")].map(i=>new Promise(r=>{i.loading="eager";if(i.complete)r();else i.onload=i.onerror=r;})));
 if(part==="interior"){const k=P.storyFit(out);if(k<.75)warnings.push(`A page's words were shrunk to ${Math.round(k*100)}% to fit; look at it`);
   out.querySelectorAll(".page:not(.img-page)").forEach((p,i)=>{const f=p.firstElementChild;if(f&&f.getBoundingClientRect().top<p.getBoundingClientRect().top+20||p.scrollWidth>p.clientWidth+2)problems.push(`Words don't fit on a page: "${p.textContent.trim().slice(0,40)}"`);});}
+/* the pictures keep the top of the cover clear for two full-size lines, so a longer title gets smaller letters instead of running over the art */
+if(part==="cover"){const h=out.querySelector(".front h1");let k=.82;while(h.getBoundingClientRect().height>1.78*96&&k>.4){k-=.02;h.style.fontSize=k+"in";}if(k<=.42)warnings.push("The cover title is very long; look at the cover");}
 let low=1e9;out.querySelectorAll("img").forEach(i=>{if(!i.naturalWidth)problems.push("Missing picture "+i.src.split("/").slice(-2).join("/"));else if(!i.classList.contains("lay"))low=Math.min(low,i.naturalWidth/(i.getBoundingClientRect().width/96));});
 if(low<150)problems.push(`Pictures are ${Math.round(low)} ppi where they print; the printer needs 150 or more (put larger ones in a folder and pass "img")`);else if(low<200)warnings.push(`Pictures are ${Math.round(low)} ppi`);
 window.__report={status:problems.length?"needs_you":"ready",pages:out.querySelectorAll(".ppg").length||1,ppi:Math.round(low),problems:[...new Set(problems)],warnings};

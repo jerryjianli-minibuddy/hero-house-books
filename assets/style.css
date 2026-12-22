@@ -1524,7 +1524,7 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .night-book .page.goat-qa{gap:.25em}
 .day-book .spread .page{background:#fff8e8;color:#2b2a3a}
 .day-book .spread .page.img-page{background:#fff8e8}
-.day-book .page h4,.day-book .page .gn-last{color:#c8321f}
+.day-book .page h4,.day-book .page .gn-last,.day-book .page:not(.has-wt) .snd{color:#c8321f}
 .day-book .page .small{color:#5c5668}
 .h-ages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .h-ages a{display:flex;flex-direction:column;gap:4px;color:var(--ink);text-decoration:none}

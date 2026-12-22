@@ -105,10 +105,10 @@ function vars(g,given){
     Object.assign(o,{purse:P[0],purseOne:P[1],CallsYou:o.CallsYou.replace(/["\u201c\u201d]/g,"").replace(/[.,!\s]+$/,"")||"Peanut",Copy:o.Gran,CopyShort:o.Gran});}
   /* two voices: v-a is Sib1 (green), v-b is Sib2 (gold), v-ab is both */
   if(g.id==="crumbs-home"){const a=t=>`<p class="v-a">${t}</p>`,b=t=>`<p class="v-b">${t}</p>`,F={
-      "Whose turn it is":[a("Then there was the crooked tree, where it was my turn.")+b("It was <i>my</i> turn.")+a("You had a turn. You dropped it."),"Where it was my turn."],
-      "Who started it":[a("Then there was the crooked tree, where you started it.")+b("<i>You</i> started it.")+a("Well, I finished it."),"Where you started it."],
-      "Breathing too loudly":[a("Then there was the crooked tree, where you were breathing at me.")+b("I was just breathing.")+a("<i>At</i> me."),"Where I was just breathing."]}[o.Fight]||[a("Then there was the crooked tree, where I went first.")+b("<i>I</i> went first.")+a("You can't both go first.")+b("We did, though."),"Where I went first."];
-    Object.assign(o,{sweet:o.Sweet.charAt(0).toLowerCase()+o.Sweet.slice(1),FightText:F[0],BackText:a("And then I saw the crooked tree.")+b(F[1])+a("We'd <i>been</i> there!")+b("Birds can't eat that.")});}
+      "Whose turn it is":[a("Then there was the crooked tree, where it was my turn.")+b("It was <i>my</i> turn, {Sib1}.")+a("{Sib2} had a turn. {Sib2} dropped it."),"Where it was my turn."],
+      "Who started it":[a("Then there was the crooked tree, where {Sib2} started it.")+b("<i>{Sib1}</i> started it.")+a("Well, I finished it."),"Where {Sib1} started it."],
+      "Breathing too loudly":[a("Then there was the crooked tree, where {Sib2} was breathing at me.")+b("I was just breathing, {Sib1}.")+a("<i>At</i> me."),"Where I was just breathing."]}[o.Fight]||[a("Then there was the crooked tree, where I went first.")+b("<i>I</i> went first, {Sib1}.")+a("We can't both go first, {Sib2}.")+b("We did, though."),"Where I went first."];
+    Object.assign(o,{sweet:o.Sweet.charAt(0).toLowerCase()+o.Sweet.slice(1),FightText:F[0],BackText:a("And then I saw the crooked tree.")+b(F[1])+a("{Sib2}! We'd <i>been</i> there!")+b("Birds can't eat that.")});}
   if(g.id==="red-knew"||g.id==="crumbs-home")o.SkinKey={Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"";
   if(g.id==="three-houses")o.soup=o.Soup.toLowerCase();
   if(g.id==="never-bremen")o.shush=o.Shush.toLowerCase();
@@ -119,7 +119,7 @@ function vars(g,given){
       humJob:fr?"Keeping the milk cold":"Washing the cups",creakJob:st?"Stretching":"Keeping toes warm",paneCap:tr?"The tree":"The cars",paneJob:tr?"Holding up the birds":"Driving the bakers to work",
       HumText:fr?`<p><i>Hummmm</i>, went the kitchen.</p><p>${K} pointed the flashlight.</p><p>"That's the fridge," said ${G}. "It keeps the milk cold all night. It hums so it won't get lonely."</p>`:`<p><i>Swish, swish</i>, went the kitchen.</p><p>${K} pointed the flashlight.</p><p>"That's the dishwasher," said ${G}. "It only works nights. It's doing your cup right now."</p>`,
       CreakText:st?`<p><i>Crick</i>, went the stairs.</p><p>"People walk on them all day," said ${G}. "At night they finally get to stretch."</p><p>${K} stretched, too, to see. Something went <i>crick</i>.</p>`:`<p><i>Tick, tick, clank</i>, went the radiator.</p><p>"It's keeping your toes warm," said ${G}.</p><p>"It isn't very quiet about it," said ${K}.</p><p>"No," said ${G}. "It's proud."</p>`,
-      PaneText:tr?`<p><i>Tap, tap</i>, went the window.</p><p>"That's the tree," said ${G}. "It has eleven birds asleep in it, and it's trying not to drop one."</p><p>They watched for a while. It didn't drop one.</p>`:`<p>A light slid all the way across the wall.</p><p>"That's a car," said ${G}. "Somebody's going to work at the bakery, so there's bread in the morning."</p><p>"At <i>night</i>?" said ${K}.</p><p>"That's when the bread is made."</p>`,
+      PaneText:tr?`<p><i>Tap, tap</i>, went the window.</p><p>"That's the tree," said ${G}. "It has nine birds asleep in it, and it's trying not to drop one."</p><p>${K} watched it for a whole minute. It didn't drop one.</p>`:`<p>A light slid all the way across the wall.</p><p>"That's a car," said ${G}. "Somebody's going to work at the bakery, so there's bread in the morning."</p><p>"At <i>night</i>?" said ${K}.</p><p>"That's when the bread is made."</p>`,
       Copy:/^Grand/.test(o.Grown)?"Mom and Dad":"Grandma and Grandpa",CopyShort:/^Grand/.test(o.Grown)?"Mom & Dad":"Grandma & Grandpa"});}
   if(g.siblings)siblingVars(g,o);
   return o;
@@ -128,7 +128,11 @@ function vars(g,given){
 function siblingVars(g,o){const n=Math.max(2,Math.min(5,g.sibSize||parseInt(o.SibCount,10)||3)),ks=[1,2,3,4,5].slice(0,n).map(i=>o["Sib"+i]),list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
   const clean=(t,d)=>String(t).replace(/["\u201c\u201d]/g,"").replace(/[.,\s]+$/,"").trim()||d,low=t=>/^(A|An|The|My|Our|His|Her|Their|Two|Three)\s/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t;
   Object.assign(o,{nn:String(n),n:WORDS[n],n1:WORDS[n+1],Kids:list(ks),Rest:list(ks.slice(1)),KL:ks[n-1],Kid:list(ks),Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa",
-    SignLines:ks.map(k=>`<span><i></i>${esc(k)}</span>`).join(""),RemMid:n>2?`${esc(list(ks.slice(1,-1)))} remembered who threw up.`:"They both remembered who threw up."});
+    SignLines:ks.map(k=>`<span><i></i>${esc(k)}</span>`).join(""),RemMid:n>2?esc([`${ks[1]} remembered who threw up.`,`${ks[2]} remembered whose hat blew away.`,`${ks[3]} remembered a bucket, and what it was for.`].slice(0,n-2).join(" ")):"They both remembered who threw up.",
+    /* the middle children share the lines out: P is the third child and Q the fourth, and in a smaller family both are the second. The last child (KL) never talks to P, Q or Sib2 on a page, because with two children they are the same one. */
+    P:n>3?ks[2]:ks[1],Q:n>4?ks[3]:ks[1],...(c=>({C1:c[0],C2:c[1],C3:c[2]}))(n>2?ks.slice(-3):[ks[1],ks[0],ks[1]]),
+    Jobs:(n<3?[["Pencil",0],["Lookout and flashlight",1]]:[["Pencil",0],["Lookout",1],...(n>3?[["Pillows",2]]:[]),...(n>4?[["Snacks",3]]:[]),["Flashlight",n-1]]).map(([j,i])=>`${j}: ${esc(ks[i])}.`).join("<br>"),
+    HandsSay:ks.slice(0,-1).join(", ")+", me",PointRest:n<3?ks[1]:ks.slice(1,-1).join(", and at ")+", and at "+ks[n-1],GoodNights:ks.map(k=>"Good night, "+k).join(". "),KLUp:ks[n-1].toUpperCase()});
   if(o.Skin!==undefined)o.SkinKey={Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"";
   if(o.Loud1!==undefined){[1,2,3,4,5].forEach(i=>{const t=clean(o["Loud"+i],"yelling");o["Loud"+i]=/^[A-Z][a-z]/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t;});o.LoudAll=list(ks.map((k,i)=>`${k} ${o["Loud"+(i+1)]}`));}
   if(o.Always!==undefined)o.always=clean(o.Always,"In a minute");
@@ -192,7 +196,7 @@ function hhLater(f){if(window.HHMotion||document.readyState!=="loading")f();else
    The hero's skin and hair are thin color layers over the same picture (assets/books/<id>/hero); light skin is the picture itself.
    Sibling books have one picture, and one layer, per family size: y11-3 and hero/sk-y11-3-tan. */
 function storyLays(g,o,p,base){const f0=fill(p.img||"",o),f=g.siblings?f0:f0.split("-")[0];return fill(p.lay||"",o).split("").map(c=>c==="w"?`wl-${f}-${o.LightKey}`:c==="t"?`ht-${f}-${o.CutKey}-${o.HairKey}`:c==="b"?`bd-${f}-${o.BuddyImg}`:c==="c"?`fr-${f}`:c==="n"?`nd-${f}-${o.PalKey}`:c==="v"?`fd-${f}-${o.FoodKey}`:c==="p"?`pt-${f}-${o.PetKey}`:c==="x"?`bg-${f}-${o.BandKey}`:c==="m"?`gh-${f}-${o.GrKey}`:c==="k"?`gm-${f}-${o.GameKey}`:c==="s"?o.SkinKey&&`sk-${f}-${o.SkinKey}`:`hr-${f}-${o.HairKey}`).filter(Boolean).map(x=>`${base}hero/${x}.webp`);}
-function storyHtml(g,o,h,base){return fill(h.replace(/\{(SparkText|HumText|CreakText|PaneText|LookText|SignLines|RemMid|FightText|BackText)\}/g,(m,k)=>o[k]||""),o).replace(/\{base\}/g,base);}
+function storyHtml(g,o,h,base){return fill(h.replace(/\{(SparkText|HumText|CreakText|PaneText|LookText|SignLines|Jobs|RemMid|FightText|BackText)\}/g,(m,k)=>o[k]||""),o).replace(/\{base\}/g,base);}
 /* A picture page can also carry words, and one 2:1 picture can run across both pages:
    left {img:"b16",wide:"l"}, right {img:"b16",wide:"r",html:"<p>...</p>",at:"tr",ink:"dark"}. at: tl t tr bl b br. ink: dark or light. Keep faces and words out of the middle 6%. */
 /* A name set on a blank surface inside a picture (a door sign, a cup): {img:"b3",tags:[{t:"{Kid}",x:62,y:30,w:18,h:6,r:-4,ink:"#3a3340",f:"hand"}]}.

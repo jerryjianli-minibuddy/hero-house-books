@@ -41,6 +41,7 @@ body>:not(#out){display:none!important}
 .cv .front,.cv .back,.cv .sp{position:absolute;top:0;bottom:0}
 .cv .front{right:0;overflow:hidden}
 .cv .front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cv .front svg.lay{position:absolute;inset:0;width:100%;height:100%}
 .cv .front h1{position:absolute;margin:0;text-align:center;font:600 .82in/1.06 var(--display);letter-spacing:-.01em;color:#fff7e0;text-shadow:0 .02in .12in rgba(5,10,30,.75);text-wrap:balance;overflow-wrap:anywhere}
 .cv.day .front h1{color:#c8321f;text-shadow:none}
 .cv .back{left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.3in}
@@ -76,7 +77,7 @@ if(part==="interior"){
   const W=+q.get("w")||19,H=+q.get("h")||10.25,sp=+q.get("spine")||.25,wrap=.75,fw=(W-sp)/2,t=P.fill(g.sample.title,o).replace(/[\w’']+-[\w’']+/g,'<span style="white-space:nowrap">$&</span>');
   document.head.insertAdjacentHTML("beforeend",`<style>@page{size:${W}in ${H}in}</style>`);
   out.innerHTML=`<div class="cv${g0.sample.day?" day":""}" style="width:${W}in;height:${H}in"><div class="back" style="width:${fw}in;padding:0 ${wrap+.3}in;box-sizing:border-box"><p>${P.fill((P.ES?g0.backEs:g0.back)||g.sample.title,o)}</p><p class="m">Hero House Books</p></div>
-   <div class="sp" style="left:${fw}in;width:${sp}in"><span>${t}</span></div><div class="front" style="width:${fw}in"><img src="${base}${P.fill(S[0][0].img,o)}.webp" alt="">${(S[0][0].lay||"").includes("s")||(S[0][0].lay||"").includes("h")?[...new DOMParser().parseFromString(P.storyPage(g,o,S[0][0],base),"text/html").querySelectorAll(".lay")].map(i=>i.outerHTML).join(""):""}<h1 style="left:.5in;right:${wrap+.5}in;top:${wrap+.55}in">${t}</h1></div>
+   <div class="sp" style="left:${fw}in;width:${sp}in"><span>${t}</span></div><div class="front" style="width:${fw}in"><img src="${base}${P.fill(S[0][0].img,o)}.webp" alt="">${(S[0][0].lay||"").includes("s")||(S[0][0].lay||"").includes("h")||S[0][0].tags?[...new DOMParser().parseFromString(P.storyPage(g,o,S[0][0],base),"text/html").querySelectorAll(".lay")].map(i=>i.outerHTML).join(""):""}<h1 style="left:.5in;right:${wrap+.5}in;top:${wrap+.55}in">${t}</h1></div>
    ${[0,fw+sp].map((l,i)=>`<div class="board" style="left:${i?l:wrap}in;top:${wrap}in;width:${fw-wrap}in;height:${H-2*wrap}in"></div>`).join("")}</div>`;
 }
 if(q.has("check"))document.body.classList.add("check");

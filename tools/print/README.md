@@ -68,3 +68,13 @@ In a story's `sample.spreads` (gifts.js) a picture page can carry words, and one
 ```
 
 `at` is `tl t tr bl b br`, `ink` is `dark` or `light`. Words get at most half the page's height and shrink a little if they need to. Color layers (`lay`) for a wide picture are 2:1 too, and both halves need the same `lay`. Keep faces and words out of the middle 6%. The print page adds the extra strip past the fold and stops an order if the two halves don't face each other.
+
+### The child's name inside a picture
+
+Pictures never contain letters. To put the name on a blank sign, cup or label, add `tags` to the page. The site and the print file set it as real type, so it fits any child:
+
+```js
+{img:"cover",tags:[{t:"{Kid}",x:32,y:83,w:12,h:8,r:-4,ink:"#3a3340",f:"hand"}]}
+```
+
+`x`,`y` = middle of the blank surface, `w`,`h` = its size, all in % of the picture. On a wide picture x and w run from 0 to 200, and both halves need the same `tags`. `r` tilts it. `f` is `hand` (default), `print` or `caps`. Long names shrink to fit `w`, so try a very long and a very short one.

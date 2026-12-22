@@ -828,7 +828,7 @@
    "files": [
     {
      "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/goodnight.webp",
-     "alt": "The book Goodnight, Nora on a nightstand beside a warm lamp and a plush bunny, with a copy open to a watercolor moon over a sleeping town",
+     "alt": "The book Goodnight, Nora on a nightstand beside a warm lamp and a plush bunny, with a copy open to Bedtime sitting up in bed with folded arms",
      "contentType": "IMAGE"
     }
    ],
@@ -866,7 +866,7 @@
   "input": {
    "title": "The Other Sock",
    "handle": "the-other-sock",
-   "status": "ACTIVE",
+   "status": "DRAFT",
    "vendor": "Hero House Books",
    "productType": "Personalized book",
    "tags": [
@@ -922,7 +922,7 @@
   "input": {
    "title": "Where Goodnight Goes",
    "handle": "where-goodnight-goes",
-   "status": "ACTIVE",
+   "status": "DRAFT",
    "vendor": "Hero House Books",
    "productType": "Personalized book",
    "tags": [
@@ -978,7 +978,7 @@
   "input": {
    "title": "The Goat Who Had a Reason",
    "handle": "the-goat-who-had-a-reason",
-   "status": "ACTIVE",
+   "status": "DRAFT",
    "vendor": "Hero House Books",
    "productType": "Personalized book",
    "tags": [

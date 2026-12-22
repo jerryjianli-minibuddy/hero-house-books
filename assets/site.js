@@ -592,7 +592,7 @@ function phoneSample(g,given,full){
   place();mq.addEventListener("change",place);el.addEventListener("hb-fs-close",place);
 }
 function gift(){
-  const id=document.body.dataset.gift;if(!id)return;const g=G.find(x=>x.id===id);if(!g)return;
+  const id=document.body.dataset.gift;if(!id)return;const g=G.find(x=>x.id===id);if(!g){location.replace(root+"index.html");return;}
   document.title=`${g.name} | Hero House Books`;
   const qs=new URLSearchParams(location.search),given={};g.fields.forEach(f=>{if(qs.has(f.k))given[f.k]=qs.get(f.k);});
   const need=null;

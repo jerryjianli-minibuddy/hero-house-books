@@ -1600,6 +1600,11 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .sib-lines span{display:flex;align-items:flex-end;gap:.5em;font-size:.8em;line-height:1.1}.sib-lines i{flex:1;order:2;min-width:35%;border-bottom:1.5px solid currentColor;opacity:.55}
 .pic-todo{display:flex;align-items:center;justify-content:center;text-align:center;opacity:.5}
 
+/* Fairy tales: two readers' voices (Hansel and Gretel) and letters from the band (Bremen) */
+.spread .page p.v-a{color:#2c6a45;padding-right:12%}
+.spread .page p.v-b{color:#925400;padding-left:12%;text-align:right}
+.spread .page p.v-ab{color:#c8321f;text-align:center;font:600 1.5em/1.2 var(--display)}
+.spread .page p.let{font:500 1.12em/1.3 var(--hand);color:#28406e}
 /* one picture across both pages, and words printed on a picture (storyPage in site.js: wide, at, ink) */
 .bedtime .spread .page.img-page.wide-l,.bedtime .spread .page.img-page.wide-r,.bedtime .spread .page.img-page.has-wt{position:relative;overflow:hidden;padding:0}
 .page.wide-l>img,.page.wide-r>img,.page.wide-l>.lay-box,.page.wide-r>.lay-box{position:absolute;top:0;left:0;width:200%;max-width:none;height:100%}

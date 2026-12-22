@@ -825,7 +825,7 @@ window.HHGifts=[
 {
  id:"boring-day", back:"{Kid} wants to know where {Grown} goes all day. {Grown} is going to say. It is very, very boring.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Their name, their teacher, their own way to say goodbye."], photo:"The book The Most Boring Day in the World on a wooden bench beside a child's green backpack, a lunch box and a small gray rock, with a copy open to the worm and the pickup", name:"The Most Boring Day in the World", short:"The Most Boring Day in the World",
  tags:["kids","parents","grandparents"], forLine:"For a hard school goodbye, ages 3 to 6", card:"kidSun",
- tagline:"Your child gets a tower, a worm and a girl in yellow boots. You get eleven emails. A funny book for kids who don't want you to go, with your real goodbye, their real teacher and your own very dull day.",
+ tagline:"Your child gets a tower, a worm and a girl in yellow boots. You get nineteen emails. A funny book for kids who don't want you to go, with your real goodbye, their real teacher and your own very dull day.",
  price:59, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, one story, free shipping at $69",
  pair:[["A copy for {Copy}","The same story, for the days somebody else does the drop-off."],["A book for a brother or sister","Their name, their teacher, their own way to say goodbye."]],
  facts:[["Who buys it","The person who does the drop-off"],["The moment","Starting preschool or kindergarten, a new teacher, the first day back"],["Best for kids aged","3 to 6"],["You see it first","Every page, with one free round of changes"]],

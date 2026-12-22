@@ -2,19 +2,10 @@
 // the nervous food has 4 kinds and the friend on the plate has 4 kinds; each is a see-through layer over the same picture.
 // Usage: node tools/story-art/nervous-food.mjs <out dir> [size] [pictures]   (952 for the site, 1900 for print)
 import { HAIR, SHAPES, SKIN, args, at, circ, dim, el, flatten, g, halo, kidHair, line, p, rect, render, rr, setSeed, wrap } from './kit.mjs';
+import { cut, face, feat, hand, point, skinHead } from './child.mjs';
 
-const INK = '#3a2430', FOODS = ['broccoli', 'carrot', 'tomato', 'pea'], PALS = ['noodles', 'rice', 'nuggets', 'bread'];
-const cut = 'filter="url(#cut2)"';
+const FOODS = ['broccoli', 'carrot', 'tomato', 'pea'], PALS = ['noodles', 'rice', 'nuggets', 'bread'];
 
-/* ---- faces: x,y is the middle of the eyes ---- */
-function face(x, y, k, o = {}) { const { look = [0, 0], mood = 'worry', shut, ink = INK } = o; let s = '';
-  for (const d of [-26, 26]) s += shut ? line(`M${d - 13} 2q13 ${shut === 'happy' ? -14 : 10} 26 0`, ink, 6) : el(d, 0, 18, 21, '#fff') + circ(d + look[0] * 8, look[1] * 9, 9.5, ink) + circ(d + look[0] * 8 + 3, look[1] * 9 - 4, 3, '#fff');
-  if (mood === 'worry' || mood === 'oh' || mood === 'grit') s += line('M-46 -26L-18 -36M46 -26L18 -36', ink, 6);
-  s += { worry: line('M-20 42q7 -11 13 0t13 0t13 0', ink, 5.5), oh: el(0, 42, 10, 13, '#7a2d2d'), smile: line('M-19 34Q0 54 19 34', ink, 6), grin: p('M-24 32H24Q20 62 0 62T-24 32z', '#7a2d2d') + p('M-15 54Q0 44 15 54Q8 62 0 62T-15 54z', '#e8745a'), flat: line('M-14 42H14', ink, 6),
-    grit: rect(-22, 32, 44, 18, '#fff', 6, `stroke="${ink}" stroke-width="5"`) + line('M-7 32v18M7 32v18', ink, 4) }[mood] || '';
-  if (o.sweat) s += p('M62 -44q-12 20 0 24q12 -4 0 -24zM-66 -30q-9 15 0 18q9 -3 0 -18z', '#8cc8ea');
-  if (o.blush) s += el(-46, 26, 12, 8, '#ff7f6b', 'opacity=".5"') + el(46, 26, 12, 8, '#ff7f6b', 'opacity=".5"');
-  return at(x, y, k, s); }
 /* little stick arms, from the sides at (±w, y) */
 const arms = (w, y, how, c) => ({ down: line(`M${-w} ${y}q-26 20 -18 56M${w} ${y}q26 20 18 56`, c, 9), up: line(`M${-w} ${y}q-34 -10 -40 -60M${w} ${y}q34 -10 40 -60`, c, 9), wave: line(`M${-w} ${y}q-26 20 -18 56M${w} ${y}q36 -4 44 -62`, c, 9) + circ(w + 44, y - 66, 10, c),
   cheeks: line(`M${-w} ${y}q-34 6 -16 -34M${w} ${y}q34 6 16 -34`, c, 9), hips: line(`M${-w} ${y}q-46 14 -6 46M${w} ${y}q46 14 6 46`, c, 9), point: line(`M${-w} ${y}q-26 20 -18 56M${w} ${y}h64`, c, 9) }[how] || '');
@@ -38,19 +29,9 @@ function pal(kind, o = {}) { const f = (x, y, k) => face(x, y, k, { mood: 'smile
   if (kind === 'bread') { const c = '#f3d9a4', d = '#bb7a35'; s = arms(104, -86, a, d) + p('M-104 0V-110Q-140 -186 -60 -190H60Q140 -186 104 -110V0Q0 10 -104 0z', d, cut) + p('M-88 -14V-112Q-118 -172 -54 -174H54Q118 -172 88 -112V-14Q0 -6 -88 -14z', c) + rect(28, -166, 40, 34, '#ffe27a', 5, 'transform="rotate(8 48 -150)"') + f(0, -94, 1.05); }
   return s; }
 
-/* ---- the child, from the front; origin = chin ---- */
-const skinHead = S => p('M-24 -24h48v52q-24 18 -48 0z', S[1]) + el(-92, -74, 17, 21, S[0]) + el(92, -74, 17, 21, S[0]) + p('M-92 -92C-92 -170 -54 -192 0 -192S92 -170 92 -92C92 -26 52 4 0 4S-92 -26 -92 -92z', S[0]);
-function feat(S, o = {}) { const { look = [0, 0], mouth = 'smile', shut, brow } = o, c = '#241a2c', dark = S[0] === SKIN.deep[0], M = dark ? '#260a0d' : '#6b2424', ML = dark ? '#260a0d' : '#5a2a2a'; let s = el(-56, -46, 17, 11, '#e8705f', 'opacity=".42"') + el(56, -46, 17, 11, '#e8705f', 'opacity=".42"') + line('M-4 -60q5 4 9 0', S[1], 4.5);
-  for (const d of [-37, 37]) s += shut ? line(`M${d - 13} -78q13 11 26 0`, c, 5.5) : el(d, -80, 15, o.wide ? 19 : 16, '#fff') + circ(d + look[0] * 6, -80 + look[1] * 6, 9.5, c) + circ(d + look[0] * 6 + 3, -83 + look[1] * 6, 3, '#fff');
-  if (brow) s += line({ worry: 'M-54 -104L-26 -112M54 -104L26 -112', up: 'M-54 -114Q-38 -124 -22 -116M54 -114Q38 -124 22 -116', down: 'M-54 -112L-24 -102M54 -112L24 -102' }[brow], dark ? '#150d14' : '#2a1f2f', 5, 'opacity=".8"');
-  return s + ({ smile: line('M-16 -36Q0 -22 16 -36', ML, 5), flat: line('M-13 -32H13', ML, 5), side: line('M-12 -30Q2 -36 16 -31', ML, 5), oh: el(0, -30, 9, 11, M), no: line('M-18 -26Q0 -40 18 -26', ML, 5.5), hello: p('M-12 -38H12Q10 -20 0 -20T-12 -38z', M), grin: p('M-26 -42H26Q22 -10 0 -10T-26 -42z', M) + p('M-15 -18Q0 -28 15 -18Q8 -10 0 -10T-15 -18z', '#e8745a'),
-    tongue: p('M-14 -36H14Q12 -24 0 -24T-14 -36z', M) + p('M-9 -32H9V-4Q9 6 0 6T-9 -4z', '#f07f78') + line('M0 -28V-8', '#c9545a', 3), chew: line('M-14 -30q7 -8 14 0t14 0', ML, 5) + el(60, -40, 24, 21, S[0]) + line('M44 -56q26 -6 36 12', S[1], 5, 'opacity=".7"') }[mouth] || ''); }
 const SW = '#3f6fb0', SW2 = '#335c94';
 const body = () => p('M-124 260Q-134 86 -74 46Q-34 24 0 24T74 46Q134 86 124 260z', SW, cut) + p('M-34 28Q0 56 34 28Q24 18 0 18T-34 28z', SW2) + [90, 130, 170, 210].map(y => line(`M-122 ${y}Q0 ${y + 14} 122 ${y}`, '#f6e6c4', 11, 'opacity=".9"')).join('');
 const arm = (d, w = 66) => line(d, SW, w, cut);
-const hand = (S, x, y, r = 0, k = 1, fist) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${(fist ? '' : [[-20, -30, -14], [-7, -38, -4], [8, -38, 5], [21, -30, 14]].map(([a, b, q]) => rect(a - 8, b - 6, 16, 40, S[0], 8, `transform="rotate(${q} ${a} ${b})"`)).join('')) + p('M-28 -14Q-30 -32 0 -32T28 -14Q32 26 0 28T-28 -14z', S[0]) + el(-30, 0, 9, 17, S[0], 'transform="rotate(24 -30 0)"') + (fist ? line('M-12 -28v14M2 -30v15M15 -27v13', S[1], 4) : '')}</g>`;
-const point = (S, x, y, r, k = 1) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${rect(-10, -92, 21, 84, S[0], 10) + p('M-9 -84h19v-4q-2 -5 -9 -5t-10 5z', '#fff', 'opacity=".35"') + p('M-30 -14Q-32 -34 0 -34T34 -14Q38 34 2 36T-30 -14z', S[0]) + line('M12 -28v20M24 -22v18', S[1], 4)}</g>`;
-
 /* ---- the kitchen ---- */
 const WALL = '#f7d58d', T = 640;
 function wall(o = {}) { let s = rect(0, 0, 1000, 1000, o.c || WALL); for (let x = 0; x < 10; x++) for (let y = 0; y < 8; y++) s += circ(50 + x * 100, 40 + y * 90 + (x % 2) * 45, 7, '#fff1cc', 'opacity=".55"');

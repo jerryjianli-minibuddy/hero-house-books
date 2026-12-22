@@ -73,7 +73,7 @@ function vars(g,given){
     Object.assign(o,{Ask:/[?!]$/.test(a)?a:a.replace(/[.,\s]+$/,"")+"?",SkinKey:{Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"",Copy:o.C,CopyShort:o.C});}
   if(o.Animal!==undefined)Object.assign(o,{SkinKey:{Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"",Copy:o.C,CopyShort:o.C});
   if(o.Extra!==undefined)Object.assign(o,{extra:o.Extra.charAt(0).toLowerCase()+o.Extra.slice(1),Copy:o.Far,CopyShort:o.Far});
-  if(o.Say!==undefined&&o.Lost!==undefined)Object.assign(o,{Say:o.Say.replace(/["\u201c\u201d]/g,"").replace(/[.\s]+$/,"")||"Sleep tight, bug",Lost:o.Lost.replace(/[.\s]+$/,"").replace(/^my\s+/i,""),Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"}),o.LostCap=cap(o.Lost);
+  if(g.id==="goat-reason")Object.assign(o,{Say:String(o.Say||"").replace(/["\u201c\u201d]/g,"").replace(/[.\s]+$/,"")||"Sleep tight, bug",Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});
   if(o.Street!==undefined&&o.Light!==undefined)Object.assign(o,{LightKey:o.Light.toLowerCase(),light:o.Light.toLowerCase(),buddy:o.Buddy.toLowerCase(),BuddyImg:o.Buddy.toLowerCase(),SkinKey:{Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"light",
     CutKey:{Long:"long",Curly:"curly","Two puffs":"puffs"}[o.HairCut]||"short",HairKey:{Black:"black",Blond:"blond",Red:"red"}[o.Hair]||"brown",Copy:/^grand/i.test(o.Far)?o.Far:"Grandma and Grandpa",CopyShort:/^grand/i.test(o.Far)?o.Far:"Grandma & Grandpa"});
   /* Books that help with one hard thing: ready-made lines for each tap, so the plot never changes. SparkText, HumText, CreakText, PaneText and LookText hold markup (names already escaped); storyPage puts them in as they are. */
@@ -109,7 +109,7 @@ function vars(g,given){
       "Who started it":[a("Then there was the crooked tree, where {Sib2} started it.")+b("<i>{Sib1}</i> started it.")+a("Well, I finished it."),"Where {Sib1} started it."],
       "Breathing too loudly":[a("Then there was the crooked tree, where {Sib2} was breathing at me.")+b("I was just breathing, {Sib1}.")+a("<i>At</i> me."),"Where I was just breathing."]}[o.Fight]||[a("Then there was the crooked tree, where I went first.")+b("<i>I</i> went first, {Sib1}.")+a("We can't both go first, {Sib2}.")+b("We did, though."),"Where I went first."];
     Object.assign(o,{sweet:o.Sweet.charAt(0).toLowerCase()+o.Sweet.slice(1),FightText:F[0],BackText:a("And then I saw the crooked tree.")+b(F[1])+a("{Sib2}! We'd <i>been</i> there!")+b("Birds can't eat that.")});}
-  if(g.id==="red-knew"||g.id==="crumbs-home"||g.id==="old-house")o.SkinKey={Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"";
+  if(g.id==="red-knew"||g.id==="crumbs-home"||g.id==="old-house"||g.id==="goat-reason")o.SkinKey={Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"";
   if(g.id==="three-houses")o.soup=o.Soup.toLowerCase();
   if(g.id==="never-bremen")o.shush=o.Shush.toLowerCase();
   if(g.id==="crumbs-home")Object.assign(o,{Copy:/^Grand/.test(o.Grown)?"Mom and Dad":"Grandma and Grandpa",CopyShort:/^Grand/.test(o.Grown)?"Mom & Dad":"Grandma & Grandpa"});

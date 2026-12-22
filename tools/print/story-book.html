@@ -6,7 +6,7 @@
      ?part=interior|cover [&lang=es] [&w=19&h=10.25&spine=.25] [&check=1 trim and safety lines] -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12221957">
+<link rel="stylesheet" href="../../assets/style.css?v=12222057">
 <style>
 @page{margin:0}
 /* the site hides everything but its gift card when printing */
@@ -50,7 +50,7 @@ body>:not(#out){display:none!important}
 .cv .sp span{writing-mode:vertical-rl;font:600 .13in/1 var(--display);white-space:nowrap}
 .check .cv .board{position:absolute;outline:1px dashed red}
 </style></head><body><div id="out"></div>
-<script src="../../assets/art.js?v=12221957"></script><script src="../../assets/gifts.js?v=12221957"></script><script src="../../assets/es.js?v=12221957"></script><script src="../../assets/site.js?v=12221957"></script>
+<script src="../../assets/art.js?v=12222057"></script><script src="../../assets/gifts.js?v=12222057"></script><script src="../../assets/es.js?v=12222057"></script><script src="../../assets/site.js?v=12222057"></script>
 <script>
 (async()=>{
 const q=new URLSearchParams(location.search),O=window.ORDER||{book:q.get("book")||"goat-reason",answers:{}},P=window.HHPrint,g0=P.gift(O.book),L=P.L;
@@ -87,7 +87,7 @@ if(part==="interior"){const k=P.storyFit(out);if(k<.75)warnings.push(`A page's w
   out.querySelectorAll(".page:not(.img-page)").forEach((p,i)=>{const f=p.firstElementChild;if(f&&f.getBoundingClientRect().top<p.getBoundingClientRect().top+20||p.scrollWidth>p.clientWidth+2)problems.push(`Words don't fit on a page: "${p.textContent.trim().slice(0,40)}"`);});
   out.querySelectorAll(".page.has-wt").forEach(p=>{const w=p.querySelector(".wt");if(w.offsetHeight>p.clientHeight*.52||w.scrollWidth>w.clientWidth+2)problems.push(`Words don't fit on a picture: "${w.textContent.trim().slice(0,40)}"`);});}
 /* the pictures keep the top of the cover clear for two full-size lines, so a longer title gets smaller letters instead of running over the art */
-if(part==="cover"){const h=out.querySelector(".front h1");let k=.82;while(h.getBoundingClientRect().height>1.78*96&&k>.4){k-=.02;h.style.fontSize=k+"in";}if(k<=.42)warnings.push("The cover title is very long; look at the cover");}
+if(part==="cover"){const h=out.querySelector(".front h1");let k=.82;const bx=g0.sample.coverBox;/* [width, height] in inches: a title set at the left, beside the art */if(bx){k=.7;Object.assign(h.style,{textAlign:"left",right:"auto",width:bx[0]+"in",fontSize:k+"in"});}while((h.getBoundingClientRect().height>(bx?bx[1]:1.78)*96||h.scrollWidth>h.clientWidth+1)&&k>(bx?.26:.4)){k-=.02;h.style.fontSize=k+"in";}if(k<=(bx?.28:.42))warnings.push("The cover title is very long; look at the cover");}
 let low=1e9;out.querySelectorAll("img").forEach(i=>{if(!i.naturalWidth)problems.push("Missing picture "+i.src.split("/").slice(-2).join("/"));else if(!i.classList.contains("lay"))low=Math.min(low,i.naturalWidth/(i.getBoundingClientRect().width/96));});
 if(low<150)problems.push(`Pictures are ${Math.round(low)} ppi where they print; the printer needs 150 or more (put larger ones in a folder and pass "img")`);else if(low<200)warnings.push(`Pictures are ${Math.round(low)} ppi`);
 window.__report={status:problems.length?"needs_you":"ready",pages:out.querySelectorAll(".ppg").length||1,ppi:Math.round(low),problems:[...new Set(problems)],warnings};

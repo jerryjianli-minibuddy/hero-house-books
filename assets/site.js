@@ -178,14 +178,21 @@ function hhLater(f){if(window.HHMotion||document.readyState!=="loading")f();else
    Letters in lay: s skin, h or t hair, b buddy, w light, c the table in front, n the friend on the plate, v the nervous food, p the pet, x the bandage, m the grown-up's hair, k the game.
    The hero's skin and hair are thin color layers over the same picture (assets/books/<id>/hero); light skin is the picture itself. */
 function storyLays(g,o,p,base){const f=fill(p.img||"",o).split("-")[0];return fill(p.lay||"",o).split("").map(c=>c==="w"?`wl-${f}-${o.LightKey}`:c==="t"?`ht-${f}-${o.CutKey}-${o.HairKey}`:c==="b"?`bd-${f}-${o.BuddyImg}`:c==="c"?`fr-${f}`:c==="n"?`nd-${f}-${o.PalKey}`:c==="v"?`fd-${f}-${o.FoodKey}`:c==="p"?`pt-${f}-${o.PetKey}`:c==="x"?`bg-${f}-${o.BandKey}`:c==="m"?`gh-${f}-${o.GrKey}`:c==="k"?`gm-${f}-${o.GameKey}`:c==="s"?o.SkinKey&&`sk-${f}-${o.SkinKey}`:`hr-${f}-${o.HairKey}`).filter(Boolean).map(x=>`${base}hero/${x}.webp`);}
-function storyPage(g,o,p,base){const im=p.img?`<img src="${base}${fill(p.img,o)}.webp" alt="" decoding="async">`:"";
-  if(g.draft&&p.img&&!window.ORDER)return `<div class="page pic-todo"><p>Picture to come</p></div>`;
-  if(p.lay)return `<div class="page art-page img-page"><div class="lay-box">${im}${storyLays(g,o,p,base).map(u=>`<img class="lay" src="${u}" alt="">`).join("")}</div></div>`;
-  if(p.img)return `<div class="page art-page img-page">${im}</div>`;
+function storyHtml(g,o,h,base){return fill(h.replace(/\{(SparkText|HumText|CreakText|PaneText|LookText|SignLines|RemMid)\}/g,(m,k)=>o[k]||""),o).replace(/\{base\}/g,base);}
+/* A picture page can also carry words, and one 2:1 picture can run across both pages:
+   left {img:"b16",wide:"l"}, right {img:"b16",wide:"r",html:"<p>...</p>",at:"tr",ink:"dark"}. at: tl t tr bl b br. ink: dark or light. Keep faces and words out of the middle 6%. */
+function storyPage(g,o,p,base){const im=p.img?`<img src="${base}${fill(p.img,o)}.webp" alt="" decoding="async">`:"",
+  words=p.img&&p.html?`<div class="wt at-${p.at||"t"}${p.ink==="light"?" lt":""}">${storyHtml(g,o,p.html,base)}</div>`:"",
+  cls=`page art-page img-page${p.wide?" wide-"+p.wide:""}${words?" has-wt":""}`;
+  if(g.draft&&p.img&&!window.ORDER)return `<div class="page pic-todo">${words?storyHtml(g,o,p.html,base):`<p>Picture to come</p>`}</div>`;
+  if(p.lay)return `<div class="${cls}"><div class="lay-box">${im}${storyLays(g,o,p,base).map(u=>`<img class="lay" src="${u}" alt="">`).join("")}</div>${words}</div>`;
+  if(p.img)return `<div class="${cls}">${im}${words}</div>`;
   if(p.art)return `<div class="page art-page">${art(fill(p.art,o),p.arg?p.arg.replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m):undefined)}</div>`;
-  return `<div class="page${p.cls?" "+p.cls:""}">${fill(p.html.replace(/\{(SparkText|HumText|CreakText|PaneText|LookText|SignLines|RemMid)\}/g,(m,k)=>o[k]||""),o).replace(/\{base\}/g,base)}</div>`;}
+  return `<div class="page${p.cls?" "+p.cls:""}">${storyHtml(g,o,p.html,base)}</div>`;}
 /* long names or a long answer: shrink a page's words a little so nothing is cut off; returns the smallest size used */
-function storyFit(rootEl){let least=1;rootEl.querySelectorAll(".page:not(.img-page)").forEach(x=>{x.style.removeProperty("--fit");for(let k=1;k>.6&&x.clientHeight&&x.firstElementChild&&x.firstElementChild.getBoundingClientRect().top<x.getBoundingClientRect().top+x.clientHeight*.045;){x.style.setProperty("--fit",k-=.04);least=Math.min(least,k);}});return least;}
+function storyFit(rootEl){let least=1;rootEl.querySelectorAll(".page:not(.img-page)").forEach(x=>{x.style.removeProperty("--fit");for(let k=1;k>.6&&x.clientHeight&&x.firstElementChild&&x.firstElementChild.getBoundingClientRect().top<x.getBoundingClientRect().top+x.clientHeight*.045;){x.style.setProperty("--fit",k-=.04);least=Math.min(least,k);}});
+  /* words on a picture stay in their own half of the page */
+  rootEl.querySelectorAll(".page.has-wt").forEach(x=>{const w=x.querySelector(".wt");x.style.removeProperty("--fit");for(let k=1;k>.6&&x.clientHeight&&(w.offsetHeight>x.clientHeight*.5||w.scrollWidth>w.clientWidth+1);){x.style.setProperty("--fit",k-=.04);least=Math.min(least,k);}});return least;}
 /* Choices the words can follow but the pictures can't yet (Dec 21). Take a line out when its pictures are made. */
 function artNote(g,o){
   if(g.id==="our-pet"&&o.Kind==="Cat")return "You picked a cat. The words are right, but these pictures still show a dog. The cat pictures aren't ready, so we can't print this one yet.";

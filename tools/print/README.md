@@ -57,3 +57,14 @@ Test it on made-up messy photos (tilted, folded, hands, shadows, run-off sheets,
 
     python3 tools/artfix/make-test-photos.py /tmp/afx 40 11
     npm i jpeg-js && node tools/artfix/run-test.cjs /tmp/afx
+
+## Pictures across both pages, and words on a picture
+
+In a story's `sample.spreads` (gifts.js) a picture page can carry words, and one 2:1 picture can fill a whole spread:
+
+```js
+[{img:"b16",wide:"l"},{img:"b16",wide:"r",html:"<p>And {Kid} lost again.</p>",at:"tr",ink:"dark"}]   // one 2:1 file, both pages
+[{img:"b9",html:"<p>...</p>",at:"b",ink:"light"},{html:"<p>...</p>"}]                                // words on a square picture
+```
+
+`at` is `tl t tr bl b br`, `ink` is `dark` or `light`. Words get at most half the page's height and shrink a little if they need to. Color layers (`lay`) for a wide picture are 2:1 too, and both halves need the same `lay`. Keep faces and words out of the middle 6%. The print page adds the extra strip past the fold and stops an order if the two halves don't face each other.

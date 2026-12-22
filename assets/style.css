@@ -1599,3 +1599,13 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .sib-lines{display:flex;flex-direction:column;gap:.55em;margin-top:1em}
 .sib-lines span{display:flex;align-items:flex-end;gap:.5em;font-size:.8em;line-height:1.1}.sib-lines i{flex:1;order:2;min-width:35%;border-bottom:1.5px solid currentColor;opacity:.55}
 .pic-todo{display:flex;align-items:center;justify-content:center;text-align:center;opacity:.5}
+
+/* one picture across both pages, and words printed on a picture (storyPage in site.js: wide, at, ink) */
+.bedtime .spread .page.img-page.wide-l,.bedtime .spread .page.img-page.wide-r,.bedtime .spread .page.img-page.has-wt{position:relative;overflow:hidden;padding:0}
+.page.wide-l>img,.page.wide-r>img,.page.wide-l>.lay-box,.page.wide-r>.lay-box{position:absolute;top:0;left:0;width:200%;max-width:none;height:100%}
+.page.wide-r>img,.page.wide-r>.lay-box{left:-100%}
+.wt{position:absolute;z-index:1;left:8%;right:8%;display:flex;flex-direction:column;gap:.45em;color:#2b2a3a}
+.night-book .spread .page .wt.lt,.night-book .spread .page .wt.lt p{color:#fdf3da}
+.wt.at-t,.wt.at-tl,.wt.at-tr{top:7%}.wt.at-b,.wt.at-bl,.wt.at-br{bottom:7%}
+.wt.at-tl,.wt.at-bl{right:38%}.wt.at-tr,.wt.at-br{left:38%}
+.wt.at-t,.wt.at-b{text-align:center;text-wrap:balance}

@@ -521,7 +521,7 @@ window.HHGifts=[
  inside:["One story, about seven minutes read aloud","Every kid speaks, and every kid votes","A last page with lines for the kids to sign","One cracker"],
  faq:[["How many kids can be in it?","Two to five. Each one has lines in the story or signs the last page."],["Do the kids look like mine?","The meeting is in the dark, under a tablecloth, so you see flashlights and shadows. Anybody can be under there."],["Can it be about Grandma, or a stepparent?","Yes. Type whatever the kids call them."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
  sample:{title:"{Kids} Voted to Keep {VoteFor}", caption:"Sample book. {Kids} are made up. Change the names above and hold your own meeting.", night:true, bleed:true, spreads:[
-  [{img:"cover"},{html:`<h4>{Kids} Voted to Keep {VoteFor}</h4><p class="small">The minutes of the meeting.</p>`}],
+  [{img:"cover-{nn}"},{html:`<h4>{Kids} Voted to Keep {VoteFor}</h4><p class="small">The minutes of the meeting.</p>`}],
   [{img:"v1"},{html:`<p>Place: under the kitchen table.</p><p>{Jobs}</p><p>Also here: one cracker, from before.</p>`}],
   [{img:"v2"},{html:`<p>First thing on the list: {VoteFor}.</p><p>Second thing on the list: there was no second thing.</p><p>"That's the whole list?" said {KL}.</p><p>"It's a big one," said {Sib1}.</p>`}],
   [{img:"v3"},{html:`<p>"We've had {VoteFor} for a long time," said {Sib1}, "and nobody has ever checked."</p><p>"Checked what?" said {P}.</p><p>"If we're keeping {VoteFor}."</p><p>There was a silence. It was written down.</p>`}],
@@ -533,7 +533,7 @@ window.HHGifts=[
   [{img:"v9"},{html:`<p>"{VoteFor} makes {makes}," said {KL}.</p><p>{Sib1} wrote it down.</p><p>"Write it twice," said {KL}.</p>`}],
   [{img:"v10"},{html:`<p>"{VoteFor} checks my room for spiders," said {Sib2}.</p><p>"{VoteFor} is <i>scared</i> of spiders," said {Sib1}.</p><p>"I know," said {Sib2}. "{VoteFor} checks anyway."</p>`}],
   [{img:"v11"},{html:`<p>{Sib1} stopped writing.</p><p>"When I was sick," said {Sib1}, "{VoteFor} slept on my floor, all night, with no pillow. In the morning {VoteFor} said it was very comfortable."</p>`}],
-  [{img:"v12"},{html:`<p>Then it was time to vote.</p><p>"If you want to keep {VoteFor}, put your hand up," said {Sib1}.</p><p>It was dark, so {KL} counted with the flashlight. "{HandsSay}."</p><p>There were {n} kids under the table.</p><p>There were {n1} hands.</p>`}],
+  [{img:"v12-{nn}"},{html:`<p>Then it was time to vote.</p><p>"If you want to keep {VoteFor}, put your hand up," said {Sib1}.</p><p>It was dark, so {KL} counted with the flashlight. "{HandsSay}."</p><p>There were {n} kids under the table.</p><p>There were {n1} hands.</p>`}],
   [{img:"v13"},{html:`<p>"How long have you been there?" said {Sib1}.</p><p>"Since the candy," said {VoteFor}. "{Sib2} moved over."</p><p>Everybody looked at {Sib2}, who was the lookout.</p><p>"You can't vote," said {Sib1}. "You're the list."</p><p>"I thought it might be close," said {VoteFor}.</p>`}],
   [{img:"v14"},{html:`<p>"It wasn't close," said {KL}.</p><p>"So I can stay?" said {VoteFor}. "For how long?"</p><p>They hadn't talked about that. They had to have a whole other meeting.</p><p>It took about one second.</p>`}],
   [{img:"v15"},{cls:"sib-sign",html:`<h4>What we decided</h4><p>1. We're keeping {VoteFor}.</p><p>2. Forever.</p><p>3. {VoteFor} owes us candy.</p><div class="sib-lines">{SignLines}</div>`}]

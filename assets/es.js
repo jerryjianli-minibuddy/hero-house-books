@@ -5,7 +5,7 @@
 const ES={};
 const W=["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho"];
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const OPT={"A roar":"Un rugido","A wiggle":"Un meneíto","A big stomp":"Un pisotón","A high five":"Un choca esos cinco","A dog":"Un perro","A cat":"Un gato","A teddy bear":"Un osito de peluche",Light:"Clara",Tan:"Trigueña",Brown:"Morena","Deep brown":"Morena oscura",Black:"Negro","Dark brown":"Castaño",Blond:"Rubio",Red:"Pelirrojo","My sock feels funny.":"Siento raro el calcetín.","I need some water.":"Necesito agua.","One more story?":"¿Otro cuento?","I forgot to tell you something.":"Se me olvidó decirte algo.","A kiss on the nose":"Un beso en la nariz","One quiet song":"Una canción bajita","Three hand squeezes":"Tres apretones de mano","A very long hug":"Un abrazo larguísimo",Bunny:"Conejito",Teddy:"Osito",Puppy:"Perrito",Dragon:"Dragoncito",Space:"El espacio","The ocean":"El mar",Dinosaurs:"Los dinosaurios","Mom and Dad":"Mamá y Papá",Dad:"Papá",Mom:"Mamá",Grandpa:"Abuelo",Grandma:"Abuela",Sister:"Hermana",Brother:"Hermano",Dog:"Perro",Cat:"Gato",Boy:"Macho",Girl:"Hembra","All About":"Todo sobre","Forever (in memory)":"Para siempre (en su memoria)",Preschool:"Preescolar",Kindergarten:"Kínder","8th grade":"8.º grado","High school":"Preparatoria","Coming soon":"Viene en camino","Already here":"Ya llegó"};
+const OPT={"A roar":"Un rugido","A wiggle":"Un meneíto","A big stomp":"Un pisotón","A high five":"Un choca esos cinco","A dog":"Un perro","A cat":"Un gato","A teddy bear":"Un osito de peluche",Light:"Clara",Tan:"Trigueña",Brown:"Morena","Deep brown":"Morena oscura",Black:"Negro","Dark brown":"Castaño",Blond:"Rubio",Red:"Pelirrojo","My sock feels funny.":"Siento raro el calcetín.","I need some water.":"Necesito agua.","One more story?":"¿Otro cuento?","I forgot to tell you something.":"Se me olvidó decirte algo.","A kiss on the nose":"Un beso en la nariz","One quiet song":"Una canción bajita","Three hand squeezes":"Tres apretones de mano","A very long hug":"Un abrazo larguísimo",Bunny:"Conejito",Teddy:"Osito",Puppy:"Perrito",Dinosaur:"Dinosaurio",Elephant:"Elefante",Green:"Verde",Blue:"Azul",Pink:"Rosa",Purple:"Morada",Short:"Corto",Long:"Largo",Curly:"Rizado","Two puffs":"Dos chonguitos",Dragon:"Dragoncito",Space:"El espacio","The ocean":"El mar",Dinosaurs:"Los dinosaurios","Mom and Dad":"Mamá y Papá",Dad:"Papá",Mom:"Mamá",Grandpa:"Abuelo",Grandma:"Abuela",Sister:"Hermana",Brother:"Hermano",Dog:"Perro",Cat:"Gato",Boy:"Macho",Girl:"Hembra","All About":"Todo sobre","Forever (in memory)":"Para siempre (en su memoria)",Preschool:"Preescolar",Kindergarten:"Kínder","8th grade":"8.º grado","High school":"Preparatoria","Coming soon":"Viene en camino","Already here":"Ya llegó"};
 ES.opt=v=>OPT[v]||v;
 ES.W=W;
 
@@ -25,6 +25,7 @@ ES.vars=function(g,o){
   if(o.Buddy!==undefined&&o.Stall!==undefined){const st=OPT[o.Stall]||o.Stall,la=OPT[o.Last]||o.Last;
     Object.assign(x,{Buddy:OPT[o.Buddy]||o.Buddy,Tuck:OPT[o.Tuck]||o.Tuck,Stall:st,StallSay:st.replace(/\.$/,""),last:la.charAt(0).toLowerCase()+la.slice(1),
       DeLoves:{"Space":"del espacio","The ocean":"del mar","Dinosaurs":"de los dinosaurios"}[o.Loves]||"",Copy:"los abuelos",CopyShort:"los abuelos"});}
+  if(o.Street!==undefined&&o.Light!==undefined)Object.assign(x,{light:(OPT[o.Light]||o.Light).toLowerCase(),buddy:(OPT[o.Buddy]||o.Buddy).toLowerCase(),Copy:"los abuelos",CopyShort:"los abuelos"});
   if(o.Extra!==undefined){const e=OPT[o.Extra]||o.Extra;x.extra=e.charAt(0).toLowerCase()+e.slice(1);x.Copy=x.CopyShort=o.Far;}
   if(o.Word!==undefined){x.Word=/!$/.test(o.Word)&&!/^¡/.test(o.Word)?"¡"+o.Word:o.Word;x.Copy=x.CopyShort="los abuelos";}
   if(o.Sib!==undefined){const f=o.Sib==="Sister";Object.assign(x,{sibEs:f?"hermana":"hermano",unaSib:f?"una hermana":"un hermano",unico:f?"la única niña":"el único niño"});}
@@ -170,6 +171,32 @@ g["other-sock"]={name:"El otro calcetín",forLine:"Para la hora de dormir, de 0 
   [{img:"b9",lay:"s"},{html:`<p>{Kid} fue a enseñárselo a {A}.</p><p>{A} abrió un ojo.<br>{A} abrió dos ojos.</p><p>"Aquí estás", dijo {A}.</p><p>Y no se lo decía al calcetín.</p>`}],
   [{img:"b10",lay:"s"},{html:`<p>Entonces le tocó a {Kid}.</p><p>{Kid} miró con dos ojos.<br>Con un ojo.<br>Con ningún ojo.</p><p>Shhh.</p>`}],
   [{html:`<p>Un calcetín sí.</p><p>Un calcetín no.</p><p class="gn-last">Buenas noches, {Kid}.</p>`},{img:"b11"}]]}};
+g["goes-first"]={name:"Alguien tiene que ir primero",forLine:"Para la hora de dormir, de 2 a 5 años",
+ tagline:"Toda la calle está despierta porque toda la calle está despierta. Nadie apaga su luz hasta que la apague alguien más. Tu hijo la apaga primero, y descubre lo que había detrás de las luces.",
+ f:{Kid:["Nombre del niño o la niña"],Light:["El color de su luz"],Skin:["Su piel"],HairCut:["Su peinado"],Hair:["Color del pelo"],Buddy:["Su peluche para dormir"],Street:["Su calle","la calle Maple"],Neighbor:["Un vecino que conozca","Don Beto"],Far:["Alguien que se desvelaría por él o ella","Abuela"],Tuck:["Quién se duerme al último en su casa","Mamá"]},
+ pair:[["Una copia para {Copy}","El mismo cuento, para las noches que duerme allá."],["Un libro para un hermano o una hermana","La misma calle, con su nombre y su propio color de luz en la ventana."]],
+ sample:{title:"Primero {Kid}",caption:"Libro de muestra. {Kid} y la calle son inventados. Toca otro color, otro peinado u otro peluche y los dibujos cambian.",night:true,big:true,bleed:true,spreads:[
+  [{img:"front",lay:"wstb"},{html:`<h4>Primero {Kid}</h4><p class="small">En este libro hay una luz {light}. Es la de {Kid}.</p><p class="small">Fíjate en lo que le pasa.</p>`}],
+  [{img:"b1",lay:"w"},{html:`<p>Ya era tarde en {Street}.</p><p>Era tardísimo.</p><p>Y todas las luces estaban prendidas.</p>`}],
+  [{img:"b2",lay:"wstb"},{html:`<p>A esa hora, {Kid} ya tenía que estar durmiendo. El {buddy} también.</p><p>"Pero mira", dijo {Kid}. "Todos siguen despiertos."</p><p>Así que {Kid} no se durmió.</p>`}],
+  [{img:"b3",lay:"w"},{html:`<p>Enfrente, {Neighbor} seguía sin dormir.</p><p>"Ya me iba a acostar", dijo {Neighbor}. "Pero mira. Esa lucecita {light} sigue prendida."</p><p>Así que {Neighbor} no se durmió.</p>`}],
+  [{img:"b4"},{html:`<p>El panadero seguía despierto.</p><p>"Ya me iba a acostar", dijo el panadero. "Pero mira. {Neighbor} todavía no se duerme."</p><p>Así que el panadero no se durmió, e hizo pan tostado.</p>`}],
+  [{img:"b5"},{html:`<p>El gato seguía despierto.</p><p>El gato no se iba a acostar.</p><p>El gato estaba despierto por el pan tostado.</p>`}],
+  [{img:"b6"},{html:`<p>Pasó el tren de la noche.</p><p>"Miren nada más", dijeron todos en el tren. "El pueblo entero sigue despierto."</p><p>Así que en el tren nadie se durmió.</p>`}],
+  [{img:"b7",lay:"w"},{html:`<p>Y allá arriba, en la loma, {Far} tampoco dormía.</p><p>"Ya me iba a acostar", dijo {Far}. "Pero algo ha de estar pasando allá abajo."</p><p>Así que {Far} se quedó mirando, a ver qué era.</p>`}],
+  [{img:"b8",lay:"w"},{html:`<p>No estaba pasando nada.</p><p>Todos estaban esperando a que alguien más se fuera a dormir.</p>`}],
+  [{img:"b9",lay:"wstb"},{html:`<p>{Kid} miró todas las luces un buen rato.</p><p>"Ah", dijo {Kid}. "Alguien tiene que ir primero."</p><p>El {buddy} miró al piso. El {buddy} no quería ir primero.</p>`}],
+  [{img:"b10",lay:"w"},{html:`<p>Así que {Kid} fue primero.</p><p>Tú puedes ayudar. Pon un dedo en la luz {light}.</p><p>¿Listos?</p><p class="gn-last">Clic.</p>`}],
+  [{img:"b11",lay:"stb"},{cls:"goat-dark",html:`<p>Todo quedó oscuro.</p><p>Por un ratito, no había nadie más que {Kid}.</p><p>Así se siente ir primero.</p>`}],
+  [{img:"b12"},{cls:"goat-dark",html:`<p>Entonces, enfrente:</p><p>"Ah, qué bueno", dijo {Neighbor}.</p><p>Clic.</p>`}],
+  [{img:"b13"},{cls:"goat-dark",html:`<p>"Ah, qué bueno", dijo el panadero. Clic.</p><p>Los gatos no hacen clic.</p><p>El gato cerró un ojo. Luego el gato cerró el otro.</p>`}],
+  [{img:"b14"},{cls:"goat-dark",html:`<p>El tren hizo clic,</p><p>clic,</p><p>clic,</p><p>clic,</p><p>hasta el último vagón.</p>`}],
+  [{img:"b14b"},{cls:"goat-dark",html:`<p>Y allá arriba, en la loma, {Far} dijo: "Ahí van."</p><p>Clic.</p>`}],
+  [{img:"b15"},{cls:"goat-dark",html:`<p>Ya no quedaba ni una luz prendida, en ningún lado.</p><p>{Kid} se asomó a ver cómo era eso.</p><p>Y entonces...</p>`}],
+  [{img:"b16a"},{img:"b16b"}],
+  [{img:"b17",lay:"stb"},{cls:"goat-dark",html:`<p>Las estrellas estaban prendidas.</p><p>Habían estado prendidas todo el tiempo.</p><p>Nada más que no se ven hasta que alguien va primero.</p>`}],
+  [{img:"b18"},{cls:"goat-dark",html:`<p>Queda una luz. Mira debajo de la puerta.</p><p>Esa es la de {Tuck}.</p><p>Alguien tiene que ir al final.</p>`}],
+  [{cls:"goat-dark",html:`<p class="gn-last">Buenas noches, {Kid}.</p><p>Tú fuiste primero.</p>`},{img:"b19",lay:"stb"}]]}};
 g["goodnight-goes"]={name:"A dónde van las buenas noches",forLine:"Para la hora de dormir, de 4 a 6 años",
  tagline:"Tu hijo dice buenas noches, y las buenas noches siguen su camino: al vecino, a un autobús, a una panadería, a un barco. Todos las oyen un poco mal, menos esa persona que vive lejos y que las reconocería donde fuera.",
  f:{Kid:["Nombre del niño o la niña"],Tuck:["A quién le da las buenas noches","Papá"],Extra:["Lo que viene con sus buenas noches"],Far:["Alguien a quien quiere y que vive lejos","Abuela Lu"],Place:["Dónde vive esa persona","Lisboa"]},

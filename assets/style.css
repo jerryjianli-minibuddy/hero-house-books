@@ -1557,3 +1557,5 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .hb-frame-empty div:has(img){padding:1.8cqw;border:0;background:#fff;box-shadow:0 1.2cqw 2.6cqw rgba(30,30,50,.2)}
 .hb-artnote{margin:10px 0 0;padding:10px 14px;border-left:4px solid #e0a21b;background:#fff6df;color:#3b2f10;font-size:15px;line-height:1.45}
 .hb-artnote[hidden],.hb-fs .hb-artnote{display:none}
+/* pictures that run off the edge of the page */
+.night-book.bleed-book .page.img-page{padding:0}

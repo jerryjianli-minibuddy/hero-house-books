@@ -38,6 +38,15 @@
         hidden.setAttribute('aria-hidden', 'true');
         hidden.setAttribute('form', form);
         var start = f.def != null ? String(f.def) : (f.opts ? f.opts[0] : '');
+        var note = document.createElement('p');
+        note.className = 'hh-pz__note';
+        note.style.marginTop = '.8rem';
+        note.setAttribute('role', 'status');
+        var showNote = function (c) {
+          note.textContent = (f.notes && f.notes[c]) || '';
+          note.hidden = !note.textContent;
+        };
+        showNote(start);
         choices.forEach(function (c) {
           var b = document.createElement('button');
           b.type = 'button';
@@ -49,12 +58,14 @@
             set.querySelectorAll('.hh-pz__tap').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
             b.setAttribute('aria-pressed', 'true');
             hidden.value = c;
+            showNote(c);
           });
           set.appendChild(b);
         });
         wrap.appendChild(lab);
         wrap.appendChild(set);
         wrap.appendChild(hidden);
+        if (f.notes) wrap.appendChild(note);
       } else {
         var l = document.createElement('label');
         l.className = 'hh-pz__label';

@@ -31,6 +31,17 @@ The same order fields turn on the free pages: `ac=1` name poem, `pat=<favorites>
 - `report.json` and the exit code: 0 means ready for the printer; 2 means a person is needed, with the reason (a photo under 150 ppi where it prints, a missing name, no art, a page count that doesn't add up). Under 200 ppi is a note, not a stop.
 - Check the calendar's page order and size against Lulu's calendar template before the first calendar order.
 
+## Ready-made stories (Goodnight Little Hero, The Other Sock, Where Goodnight Goes, The Goat Who Had a Reason)
+
+`make-story-book.mjs` turns one order's answers into the interior and cover PDFs with no hand layout, and says whether the order can go straight to the printer.
+
+    node make-story-book.mjs order.json <out dir> [fonts.css]
+
+- `order.json`: `{"book":"goat-reason","lang":"en","answers":{"Kid":"Nora","Tuck":"Mom"},"img":"print-pictures/goat-reason"}`. `answers` uses the same keys as the form (`fields` in `assets/gifts.js`). Every field needs an answer: a missing one stops the order, so a sample name can never print.
+- `story-book.html` draws each page with the site preview's own page function (`HHPrint.storyPage`). Order: name page, blank, title, the spreads, a page to write on when there is room, colophon. The page count matches the one on the product page.
+- `report.json` and the exit code work as they do for the art book: 0 is ready, 2 needs a person.
+- The web pictures (952 px) are about 130 ppi in the book and 102 ppi on the cover, so they stop the order. Pass `img`, a folder of larger pictures with the same names and the same `hero/` folder: 1,500 px or more for the pages and 1,900 px or more for the cover gives about 200 ppi.
+
 ## Art clean-up (`assets/artfix.js`)
 
 Each photo of a piece goes through the same steps in the buyer's preview and in the print files: find the sheet of paper (straight edges and the paper's color against the table, scored together), fit its four sides even when a hand or a fold hides a corner, undo the tilt and perspective, take out a hand reaching in from outside the sheet, even out shadows and fold shading, and make the paper white while keeping the crayon colors. When it isn't sure, the buyer sees "Check the corners" and can drag them; the print tool flags the piece for a person.

@@ -114,6 +114,16 @@ function chrome(){
 /* ---------- sample book ---------- */
 /* motion.js loads after this file: run f once it is there */
 function hhLater(f){if(window.HHMotion||document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);}
+/* one page of a ready-made story, shared by the site preview and tools/print/story-book.html.
+   The hero's skin and hair are thin color layers over the same picture (assets/books/<id>/hero); light skin is the picture itself. */
+function storyLays(g,o,p,base){const f=fill(p.img||"",o).split("-")[0];return (p.lay||"").split("").map(c=>c==="s"?o.SkinKey&&`sk-${f}-${o.SkinKey}`:`hr-${f}-${o.HairKey}`).filter(Boolean).map(x=>`${base}hero/${x}.webp`);}
+function storyPage(g,o,p,base){const im=p.img?`<img src="${base}${fill(p.img,o)}.webp" alt="" decoding="async">`:"";
+  if(p.lay)return `<div class="page art-page img-page"><div class="lay-box">${im}${storyLays(g,o,p,base).map(u=>`<img class="lay" src="${u}" alt="">`).join("")}</div></div>`;
+  if(p.img)return `<div class="page art-page img-page">${im}</div>`;
+  if(p.art)return `<div class="page art-page">${art(fill(p.art,o),p.arg?p.arg.replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m):undefined)}</div>`;
+  return `<div class="page${p.cls?" "+p.cls:""}">${fill(p.html,o)}</div>`;}
+/* long names or a long answer: shrink a page's words a little so nothing is cut off; returns the smallest size used */
+function storyFit(rootEl){let least=1;rootEl.querySelectorAll(".page:not(.img-page)").forEach(x=>{for(let k=1;k>.6&&x.clientHeight&&x.firstElementChild&&x.firstElementChild.getBoundingClientRect().top<x.getBoundingClientRect().top+x.clientHeight*.045;){x.style.setProperty("--fit",k-=.04);least=Math.min(least,k);}});return least;}
 function book(el,g,given){
   /* books whose finished layout has its pictures (assets/books/<id>/book.js, sampleSpreads set) show the first ~15 pages of it */
   const BKS=!ES&&window.HHBook&&window.HHBooks&&HHBooks[g.id],orig=(window.HHGifts||[]).find(x=>x.id===g.id);
@@ -124,15 +134,12 @@ function book(el,g,given){
   el.innerHTML=`<div class="spread" aria-live="polite"></div><div class="pager"><button type="button" data-p="-1">${L("Back","Atrás")}</button><span></span><button type="button" data-p="1">${L("Next","Siguiente")}</button></div><p class="notice"></p>`;
   const sp=el.querySelector(".spread"),lab=el.querySelector(".pager span"),[b,f]=el.querySelectorAll(".pager button"),note=el.querySelector(".notice");
   let o=V(g,given);
-  /* the hero's skin and hair are thin color layers over the same picture (assets/books/<id>/hero); light skin is the picture itself */
-  const lays=p=>{const f=fill(p.img||"",o).split("-")[0];return (p.lay||"").split("").map(c=>c==="s"?o.SkinKey&&`sk-${f}-${o.SkinKey}`:`hr-${f}-${o.HairKey}`).filter(Boolean).map(x=>`${root}assets/books/${g.id}/hero/${x}.webp`);};
-  const page=p=>p.lay?`<div class="page art-page img-page"><div class="lay-box"><img src="${root}assets/books/${g.id}/${fill(p.img,o)}.webp" alt="" decoding="async">${lays(p).map(u=>`<img class="lay" src="${u}" alt="">`).join("")}</div></div>`:p.img?`<div class="page art-page img-page"><img src="${root}assets/books/${g.id}/${fill(p.img,o)}.webp" alt="" decoding="async"></div>`:p.art?`<div class="page art-page">${art(fill(p.art,o),p.arg?p.arg.replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m):undefined)}</div>`:`<div class="page${p.cls?" "+p.cls:""}">${fill(p.html,o)}</div>`;
+  const lays=p=>storyLays(g,o,p,`${root}assets/books/${g.id}/`),page=p=>storyPage(g,o,p,`${root}assets/books/${g.id}/`);
   if(g.sample.night)el.classList.add("bedtime","night-book");el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);
   /* phones show one page at a time (q counts single pages), and the page turns over from its left edge */
   let one=false,q=0;const P=n*2;
   function show(){const s=g.sample.spreads[i];(g.sample.spreads[i+1]||[]).forEach(p=>lays(p).forEach(u=>{new Image().src=u;}));sp.classList.toggle("one",one);sp.innerHTML=one?page(s[q%2]||s[0]):s.map(page).join("");
-    /* long names or a long answer: shrink that page's words a little so nothing is cut off */
-    if(g.sample.night)sp.querySelectorAll(".page:not(.img-page)").forEach(x=>{for(let k=1;k>.6&&x.clientHeight&&x.firstElementChild&&x.firstElementChild.getBoundingClientRect().top<x.getBoundingClientRect().top+x.clientHeight*.045;)x.style.setProperty("--fit",k-=.04);});
+    if(g.sample.night)storyFit(sp);
     lab.textContent=one?L(`Page ${q+1} of ${P}`,`Página ${q+1} de ${P}`):L(`Spread ${i+1} of ${n}`,`Páginas ${i+1} de ${n}`);
     b.disabled=one?q===0:i===0;f.disabled=one?q===P-1:i===n-1;
     note.innerHTML=fill(g.sample.caption,o)+(g.sample.link?` <a href="${root}${g.sample.link[1].replace("../","")}">${esc(g.sample.link[0])}</a>`:"");}
@@ -1924,7 +1931,7 @@ function patPage(g,keys,pk,name,plate){const p=PAT_PAL[pk]||PAT_PAL.sky,id="pq"+
 /* The name poem as a full page: the name on top, one letter and line per row. */
 function acPage(word,letters,lines){const sug=acSug(letters),n=Math.max(4,letters.length);
   return `<div class="pr-ac" style="--n:${n}"><p class="pr-ac-h">${esc(word)}</p><ol>${letters.map((c,i)=>`<li><b>${esc(c)}</b><span>${esc((lines[i]||"").trim()||sug[i])}</span></li>`).join("")}</ol></div>`;}
-window.HHPrint={cleanCanvas,calGrid,monthName,vars,gift:id=>G.find(x=>x.id===id),ES,L,lnyAnyCover,lnyWishHtml,rhPageHtml,rhWho,rhMany,o18Html,O18_HERO,o18Ok,patPage,PAT_DEF,PAT_PAL_DEF,acPage,acWord,acLetters,AC_KEY,wdBook,wdOk};
+window.HHPrint={storyPage,storyFit,esGift,storyVars:V,fill,cleanCanvas,calGrid,monthName,vars,gift:id=>G.find(x=>x.id===id),ES,L,lnyAnyCover,lnyWishHtml,rhPageHtml,rhWho,rhMany,o18Html,O18_HERO,o18Ok,patPage,PAT_DEF,PAT_PAL_DEF,acPage,acWord,acLetters,AC_KEY,wdBook,wdOk};
 
 chrome();home();esHome();valentines();mothers();lunar();artbox();helper();teacher();farewell();reaction();paper();clients();thanks();reveal();gift();chooser();start();calendar();emails();
 })();

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Print files for the ready-made stories (Goodnight Little Hero, The Other Sock, Where Goodnight Goes, The Goat Who Had a Reason).
+     Uses the same page function as the site preview, so the book a buyer approves is the book that prints.
+     Interior pages are 8.75 x 8.75 in (8.5 in trim, 0.125 in bleed). make-story-book.mjs sets window.ORDER and calls this page.
+     ?part=interior|cover [&lang=es] [&w=19&h=10.25&spine=.25] [&check=1 trim and safety lines] -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css?v=12220200">
+<style>
+@page{margin:0}
+/* the site hides everything but its gift card when printing */
+@media print{body *{visibility:visible!important}}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+html,body{margin:0;background:#fff}
+body>:not(#out){display:none!important}
+.ppg{width:8.75in;height:8.75in;position:relative;overflow:hidden}
+.ppg+.ppg{break-before:page}
+/* The spread stays 17 in wide so the words are the same size against the page as in the preview; one page of it shows. */
+.ppg .spread{position:absolute;left:0;top:0;width:17in;height:8.75in;aspect-ratio:auto;display:block;border:0!important;border-radius:0;box-shadow:none}
+.ppg .spread .page{position:absolute;left:0;top:0;width:8.75in;height:8.75in;box-sizing:border-box;padding:.64in .72in;font-size:calc(.4675in*var(--fit,1))}
+.ppg .big-words .spread .page,.ppg .spread.big-words .page{font-size:calc(.595in*var(--fit,1))}
+.ppg .spread .page.goat-log{font-size:calc(.51in*var(--fit,1))}
+.ppg .spread .page::before{display:none}
+.x-mid{align-items:center;text-align:center}
+.ppg .spread .page.x-mid h4{font-size:.34in;font-weight:500;margin:0}
+.ppg .spread::before,.ppg .spread::after{display:none!important}
+.ppg .spread .page.x-mid .nm{font:700 .95in/1.1 var(--hand);margin:.1in 0 0!important;overflow-wrap:anywhere}
+.ppg .spread .page.x-colo p{font-size:.2in;opacity:.8}
+.ppg .spread .page.x-log{justify-content:flex-start}
+.ppg .spread .page.x-log h4{font-size:.42in;margin:0 0 .15in}
+.x-log i{display:block;border-bottom:1.5px solid currentColor;opacity:.4;height:.62in}
+.check .ppg::after{content:"";position:absolute;inset:.125in;outline:1px solid red;box-shadow:inset 0 0 0 .5in rgba(47,111,214,.14);pointer-events:none}
+.cv{position:relative;overflow:hidden;background:#1f2a4d;color:#f4ecd6}
+.cv.day{background:#fff8e8;color:#2b2a3a}
+.cv .front,.cv .back,.cv .sp{position:absolute;top:0;bottom:0}
+.cv .front{right:0;overflow:hidden}
+.cv .front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cv .front h1{position:absolute;margin:0;text-align:center;font:600 .82in/1.06 var(--display);letter-spacing:-.01em;color:#fff7e0;text-shadow:0 .02in .12in rgba(5,10,30,.75);text-wrap:balance;overflow-wrap:anywhere}
+.cv.day .front h1{color:#c8321f;text-shadow:none}
+.cv .back{left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.3in}
+.cv .back p{margin:0;max-width:5.6in;font:400 .27in/1.5 var(--story)}.cv .back p.m{font-size:.18in;opacity:.8}
+.cv .sp{display:flex;align-items:center;justify-content:center}
+.cv .sp span{writing-mode:vertical-rl;font:600 .13in/1 var(--display);white-space:nowrap}
+.check .cv .board{position:absolute;outline:1px dashed red}
+</style></head><body><div id="out"></div>
+<script src="../../assets/art.js?v=12220200"></script><script src="../../assets/gifts.js?v=12220200"></script><script src="../../assets/es.js?v=12220200"></script><script src="../../assets/site.js?v=12220200"></script>
+<script>
+(async()=>{
+const q=new URLSearchParams(location.search),O=window.ORDER||{book:q.get("book")||"goat-reason",answers:{}},P=window.HHPrint,g0=P.gift(O.book),L=P.L;
+const problems=[],warnings=[],out=document.getElementById("out"),part=q.get("part")||"interior";
+const g=P.esGift(g0),given=O.answers||{},o=P.storyVars(g,given),base=O.img||`../../assets/books/${O.book}/`;
+/* a missing answer would print the sample's name, so it stops the order */
+if(window.ORDER)g0.fields.forEach(f=>{const v=String(given[f.k]??"").trim();if(!v)problems.push(`No answer for "${f.label}"`);else if(f.opts&&!f.opts.includes(v))problems.push(`"${v}" is not a choice for "${f.label}"`);else if(v.length>40)problems.push(`"${f.label}" is longer than 40 letters and would be cut`);});
+const cls=`bedtime night-book${g0.sample.big?" big-words":""}${g0.sample.day?" day-book":""}`,S=g.sample.spreads;
+const esc=t=>P.fill("{x}",{x:t}),x=(c,h)=>`<div class="page ${c}">${h}</div>`;
+if(part==="interior"){
+  /* 1 name page, 2 blank, 3 title page, then every spread as designed (left pages even), then the colophon, a page to write on, and blanks up to the page count we sell */
+  const want=+(/(\d+) pages/.exec(g0.priceNote)||[,24])[1];
+  const pages=[x("x-mid",`<h4>${L("This book belongs to","Este libro es de")}</h4><p class="nm">${esc(o.Kid)}</p>`),x("",""),P.storyPage(g,o,S[0].find(p=>p.html),base),...S.slice(1).flat().map(p=>P.storyPage(g,o,p,base))];
+  const colo=x("x-mid x-colo",`<p>${L("Made for","Hecho para")} ${esc(o.Kid)}.</p><p>Hero House Books. ${L("Printed in the USA.","Impreso en Estados Unidos.")}</p>`),log=x("x-log",`<h4>${L("Nights we read this","Noches que lo leímos")}</h4>${"<i></i>".repeat(9)}`);
+  const left=want-pages.length;if(left>=2)pages.push(log);while(pages.length<want-1)pages.push(x("",""));pages.push(colo);
+  if(pages.length!==want)problems.push(`${pages.length} pages, but we sell ${want}`);if(pages.length%2)problems.push("Odd number of pages");if(pages.length<24)problems.push("Under the printer's 24 pages");
+  document.head.insertAdjacentHTML("beforeend","<style>@page{size:8.75in 8.75in}</style>");
+  out.innerHTML=pages.map(h=>`<div class="ppg book ${cls}"><div class="spread">${h}</div></div>`).join("");
+}else{
+  const W=+q.get("w")||19,H=+q.get("h")||10.25,sp=+q.get("spine")||.25,wrap=.75,fw=(W-sp)/2,t=P.fill(g.sample.title,o);
+  document.head.insertAdjacentHTML("beforeend",`<style>@page{size:${W}in ${H}in}</style>`);
+  out.innerHTML=`<div class="cv${g0.sample.day?" day":""}" style="width:${W}in;height:${H}in"><div class="back" style="width:${fw}in;padding:0 ${wrap+.3}in;box-sizing:border-box"><p>${P.fill((P.ES?g0.backEs:g0.back)||g.sample.title,o)}</p><p class="m">Hero House Books</p></div>
+   <div class="sp" style="left:${fw}in;width:${sp}in"><span>${t}</span></div><div class="front" style="width:${fw}in"><img src="${base}cover.webp" alt="">${(S[0][0].lay||"").includes("s")||(S[0][0].lay||"").includes("h")?[...new DOMParser().parseFromString(P.storyPage(g,o,S[0][0],base),"text/html").querySelectorAll(".lay")].map(i=>i.outerHTML).join(""):""}<h1 style="left:.5in;right:${wrap+.5}in;top:${wrap+.55}in">${t}</h1></div>
+   ${[0,fw+sp].map((l,i)=>`<div class="board" style="left:${i?l:wrap}in;top:${wrap}in;width:${fw-wrap}in;height:${H-2*wrap}in"></div>`).join("")}</div>`;
+}
+if(q.has("check"))document.body.classList.add("check");
+await document.fonts.ready;
+await Promise.all([...out.querySelectorAll("img")].map(i=>new Promise(r=>{i.loading="eager";if(i.complete)r();else i.onload=i.onerror=r;})));
+if(part==="interior"){const k=P.storyFit(out);if(k<.75)warnings.push(`A page's words were shrunk to ${Math.round(k*100)}% to fit; look at it`);
+  out.querySelectorAll(".page:not(.img-page)").forEach((p,i)=>{const f=p.firstElementChild;if(f&&f.getBoundingClientRect().top<p.getBoundingClientRect().top+20||p.scrollWidth>p.clientWidth+2)problems.push(`Words don't fit on a page: "${p.textContent.trim().slice(0,40)}"`);});}
+let low=1e9;out.querySelectorAll("img").forEach(i=>{if(!i.naturalWidth)problems.push("Missing picture "+i.src.split("/").slice(-2).join("/"));else if(!i.classList.contains("lay"))low=Math.min(low,i.naturalWidth/(i.getBoundingClientRect().width/96));});
+if(low<150)problems.push(`Pictures are ${Math.round(low)} ppi where they print; the printer needs 150 or more (put larger ones in a folder and pass "img")`);else if(low<200)warnings.push(`Pictures are ${Math.round(low)} ppi`);
+window.__report={status:problems.length?"needs_you":"ready",pages:out.querySelectorAll(".ppg").length||1,ppi:Math.round(low),problems:[...new Set(problems)],warnings};
+})().catch(e=>{window.__report={status:"needs_you",pages:0,problems:["Page error: "+e.message],warnings:[]};});
+</script></body></html>

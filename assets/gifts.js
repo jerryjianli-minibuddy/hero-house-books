@@ -213,7 +213,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"goodnight", gcopy:true, sibIdx:1, sib:["A Goodnight book for {Kid}\u2019s brother, sister or cousin","Same story, their name, their buddy, their own best excuse."], photo:"The book Goodnight, Nora on a nightstand beside a warm lamp and a plush bunny, with a copy open to a watercolor moon over a sleeping town", name:"Goodnight, Little Hero", short:"Goodnight, Nora",
+ id:"goodnight", back:"Every house there is says the same thing to Bedtime. {Kid} is about to say something else.", backEs:"En todas las casas le dicen lo mismo a la Hora de Dormir. {Kid} está a punto de decirle otra cosa.", gcopy:true, sibIdx:1, sib:["A Goodnight book for {Kid}\u2019s brother, sister or cousin","Same story, their name, their buddy, their own best excuse."], photo:"The book Goodnight, Nora on a nightstand beside a warm lamp and a plush bunny, with a copy open to a watercolor moon over a sleeping town", name:"Goodnight, Little Hero", short:"Goodnight, Nora",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 2 to 8", card:"kidSun",
  tagline:"Every house tells Bedtime \"Oh no.\" Tonight your child says \"Come in,\" and puts Bedtime to bed. A few taps for their name, their buddy and their best stalling line, then see the whole book free.",
  price:59, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, one story, free shipping at $69",
@@ -247,7 +247,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"other-sock", gcopy:true, sibIdx:1, sib:["A sock book for {Kid}\u2019s brother, sister or cousin","Same missing sock, their name, their word, their own people asleep in the laundry."], photo:"The book Nora's Other Sock on a nightstand beside a warm lamp and a plush bunny, with a copy open to a picture from the story", name:"The Other Sock", short:"Nora's Other Sock",
+ id:"other-sock", back:"Somebody knows where the sock is. Nobody is asking {Kid}.", backEs:"Alguien sabe dónde está el calcetín. Nadie le pregunta a {Kid}.", gcopy:true, sibIdx:1, sib:["A sock book for {Kid}\u2019s brother, sister or cousin","Same missing sock, their name, their word, their own people asleep in the laundry."], photo:"The book Nora's Other Sock on a nightstand beside a warm lamp and a plush bunny, with a copy open to a picture from the story", name:"The Other Sock", short:"Nora's Other Sock",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 0 to 2", card:"kidSun",
  tagline:"The whole family hunts for one missing sock, and one by one they fall asleep looking. The baby knows exactly where it is, and has been saying so all along.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 28 pages, one very short story, free shipping at $69",
@@ -276,7 +276,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"goodnight-goes", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Their name, their own goodnight, their own way around the world."], photo:"The book Where Nora's Goodnight Went on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"Where Goodnight Goes", short:"Where Nora's Goodnight Went",
+ id:"goodnight-goes", back:"{Kid} said it once, at bedtime. It was heard on a bus, in a bakery, on a ship and in {Place}.", backEs:"{Kid} lo dijo una vez, a la hora de dormir. Se oyó en un autobús, en una panadería, en un barco y en {Place}.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Their name, their own goodnight, their own way around the world."], photo:"The book Where Nora's Goodnight Went on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"Where Goodnight Goes", short:"Where Nora's Goodnight Went",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 4 to 6", card:"kidSun",
  tagline:"Your child says goodnight, and it keeps going: to the neighbor, the bus driver, the baker, a ship at sea. Everyone hears it a little wrong, except the one person far away who would know it anywhere.",
  price:59, priceNote:"Hardcover, 8.5 × 8.5 in, 34 pages, one story, free shipping at $69",
@@ -308,7 +308,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"goat-reason", gcopy:true, sibIdx:1, sib:["A goat book for {Kid}\u2019s brother, sister or cousin","Same goat, their name, their friend, their own lost thing."], photo:"The book Nora and the Goat Who Had a Reason on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"The Goat Who Had a Reason", short:"Nora and the Goat Who Had a Reason",
+ id:"goat-reason", back:"There is a goat on a ladder in {Kid}'s dream. The goat would like to explain.", backEs:"Hay una cabra en una escalera en el sueño de {Kid}. A la cabra le gustaría explicarlo.", gcopy:true, sibIdx:1, sib:["A goat book for {Kid}\u2019s brother, sister or cousin","Same goat, their name, their friend, their own lost thing."], photo:"The book Nora and the Goat Who Had a Reason on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"The Goat Who Had a Reason", short:"Nora and the Goat Who Had a Reason",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 6 to 8", card:"kidSun",
  tagline:"Dreams make perfect sense. You just keep getting there late and missing the beginning. Tonight a goat with hurt feelings comes to take your child to see it, on time, for once.",
  price:59, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, one story, free shipping at $69",

@@ -1086,6 +1086,62 @@
   }
  },
  {
+  "handle": "just-for-a-minute",
+  "input": {
+   "title": "Just for a Minute",
+   "handle": "just-for-a-minute",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "bedtime",
+    "book"
+   ],
+   "descriptionHtml": "<p>You lie down with your child just for a minute. You know what happens next. In this book it happens to the whole family, the neighbor and a person with a pizza, and your child is the only one left awake.</p><p><strong>Hardcover, 8.5 × 8.5 in, 34 pages, for ages 3 to 6</strong></p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name, who lies down with them, who comes looking, a pet, and somebody who drops by.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud, if you can stay awake</li><li>Your people, and what they were supposed to be doing</li><li>A full list of what is in the bed</li><li>Where your child ends up sleeping, which is a much better deal</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do the grown-ups look like us?</strong><br>You see their feet, a shape in the doorway and a lot of blanket, so they can be anybody.</p><p><strong>Does the child look like mine?</strong><br>You pick the skin tone. The dinosaur pajamas cover the hair.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "seo": {
+    "title": "Just for a Minute | Hero House Books",
+    "description": "A funny personalized bedtime book for ages 3 to 6. Everyone who lies down with your child falls asleep. Your child doesn't. See it free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/just-a-minute.webp",
+     "alt": "The book Everybody Is Asleep in Nora's Bed on a nightstand beside a warm lamp",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "59.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "grandmas-house-thinks-im-mom",
   "input": {
    "title": "Grandma's House Thinks I'm Mom",

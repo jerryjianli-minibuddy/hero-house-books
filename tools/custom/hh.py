@@ -12,6 +12,7 @@ Every order lives in its own folder under ORDERS (the project's private shared f
 Steps (python3 tools/custom/hh.py <step> ...):
   new      <book> Kid=Theo Pal=June ... [--photo a.jpg] [--contact who@example.com] [--note "..."]
   look     <order> "description of the child"      writes the look into the brief and deletes the photos
+  enlarge  <order> [names]                         free 4x enlarger for pictures too small to print (copies in pictures/big/)
   check    <order>                                 every picture there, right shape, big enough; contact sheet; test print
   preview  <order> [--publish]                     encrypted preview, private link, message to send
   change   <order> "what the parent asked"         logs a change request
@@ -179,15 +180,55 @@ def cmd_look(args):
 
 
 # ---------------------------------------------------------------- check
+ENLARGE = os.environ.get('HH_ENLARGE', os.path.join(PROJECT, 'pictures-daily', 'tools', 'enlarge.py'))
+MODELS = os.environ.get('HH_MODELS', os.path.expanduser('~/up/model/models'))
+
+
+def pic(d, n):
+    """The file to print for picture n: the enlarged copy when there is one, else the original."""
+    big = os.path.join(d, 'pictures', 'big', n + '.png')
+    return big if os.path.exists(big) else os.path.join(d, 'pictures', n + '.png')
+
+
+def cmd_enlarge(args):
+    """Free 4x enlarger (Real-ESRGAN on the CPU) for pictures too small to print. Originals stay; copies go to pictures/big/.
+    Setup once per machine: pip install ncnn pillow numpy, and the models folder of realesrgan-ncnn-vulkan-20220424-ubuntu.zip
+    (github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0) in ~/up/model/models. About 2 to 4 minutes a picture."""
+    from PIL import Image
+    o = load(args[0]); d = os.path.join(ORDERS, o['id'])
+    if not os.path.exists(ENLARGE): die('enlarger not found: ' + ENLARGE)
+    if not os.path.isdir(MODELS): die('enlarger models not found in ' + MODELS + ' (see the setup note in this command)')
+    os.makedirs(os.path.join(d, 'pictures', 'big'), exist_ok=True)
+    only = [a for a in args[1:] if not a.startswith('--')]
+    done = []
+    for f in sorted(glob.glob(os.path.join(d, 'pictures', '*.png'))):
+        n = os.path.splitext(os.path.basename(f))[0]
+        if n == 'sheet' or (only and n not in only): continue
+        w, h = Image.open(f).size
+        wide = w > h * 1.5
+        lo = MIN_COVER if n == 'cover' else MIN_SQ
+        if (w / (2 if wide else 1)) >= GOOD_SQ and not only: continue
+        out = os.path.join(d, 'pictures', 'big', n + '.png')
+        if os.path.exists(out) and os.path.getmtime(out) > os.path.getmtime(f) and not only: continue
+        t = time.time()
+        r = subprocess.run([sys.executable, ENLARGE, f, out, str(4096 if wide else 2048), '--models', MODELS], capture_output=True, text=True)
+        if r.returncode:
+            if os.path.exists(out): os.remove(out)
+            print(f' - {n}: {(r.stdout + r.stderr).strip()[-300:]}  (redraw it bigger instead)'); continue
+        done.append(n); print(f' . {n}: {w}x{h} -> {Image.open(out).size[0]} px wide, {time.time() - t:.0f}s')
+    save(o, f'enlarged {len(done)} picture(s)')
+    print(f'enlarged {len(done)}. Look at a few next to the originals (edges, faces, paper grain), then hh.py check ' + o['id'])
+
+
 def run_print(o, out, proof=True):
     """Runs tools/print/make-story-book.mjs on the order's pictures. Returns its report."""
     from PIL import Image
     d = os.path.join(ORDERS, o['id'])
     pp = os.path.join(d, 'check' if proof else 'print', 'pictures')
     os.makedirs(pp, exist_ok=True)
-    for f in glob.glob(os.path.join(d, 'pictures', '*.png')):
-        n = os.path.splitext(os.path.basename(f))[0]
+    for n in [os.path.splitext(os.path.basename(x))[0] for x in glob.glob(os.path.join(d, 'pictures', '*.png'))]:
         if n == 'sheet': continue
+        f = pic(d, n)
         dst = os.path.join(pp, n + '.webp')
         if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(f):
             im = Image.open(f).convert('RGB')
@@ -217,7 +258,7 @@ def cmd_check(args):
     if not o.get('look'): probs.append('no look written for the child (hh.py look)')
     info = book_info(o['book'])
     for p in info['pictures']:
-        f = os.path.join(d, 'pictures', p['name'] + '.png')
+        f = pic(d, p['name'])
         if not os.path.exists(f):
             probs.append(f'missing {p["name"]}.png'); continue
         w, h = Image.open(f).size; sizes[p['name']] = [w, h]
@@ -226,8 +267,8 @@ def cmd_check(args):
             probs.append(f'{p["name"]}.png is {w}x{h}; it must be {"2:1" if want == 2 else "square"} (crop it, keeping faces away from the cut edges)')
         side = w / want
         lo = MIN_COVER if p['name'] == 'cover' else MIN_SQ
-        if side < lo: probs.append(f'{p["name"]}.png is too small to print ({w}x{h}); needs {lo * want}x{lo} or more')
-        elif False: probs.append(f'{p["name"]}.png is too small to print ({w}x{h}); needs {MIN_SQ * want}x{MIN_SQ} or more')
+        if side < lo: probs.append(f'{p["name"]}.png is too small to print ({w}x{h}); needs {lo * want}x{lo} or more: run hh.py enlarge {o["id"]}')
+        elif f.endswith('/big/' + p['name'] + '.png'): notes.append(f'{p["name"]} uses the enlarged copy')
         elif side < GOOD_SQ: notes.append(f'{p["name"]}.png prints at about {round(side / 8.75)} ppi (fine, 200 is better)')
     if not os.path.exists(os.path.join(d, 'pictures', 'sheet.png')): notes.append('no sheet.png kept (keep it for redraws)')
     # contact sheet: every picture small, in book order, so the faces can be compared at a glance

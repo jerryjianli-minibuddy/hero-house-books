@@ -571,7 +571,7 @@ window.HHGifts=[
   [{img:"q9-{nn}",lay:"s"},{html:`<p>You could hear the car a long time before you could see it.</p><p>Then the door flew open, and there was {LoudAll}, all at once, and {KL} was wearing the cup.</p>`}],
   [{img:"q10"},{html:`<p>"What did you do all night without us?" said {Sib1}.</p><p>"Oh," said {First}, "nothing much. Just sat and listened to the refrigerator. {KL}, please get down from the</p>`}]
  ]}},
- {id:"oldest-quits", siblings:true, draft:true, back:"HELP WANTED. One oldest. Must know things.", gcopy:true, multi:true, name:"The Oldest Quits", short:"Nora Quits",
+ {id:"oldest-quits", siblings:true, photo:"The book Nora Quits on a bedroom table beside a warm lamp, with a copy open to a kind gray bear at a job interview, a blue whale hood on one ear", back:"HELP WANTED. One oldest. Must know things.", gcopy:true, multi:true, name:"The Oldest Quits", short:"Nora Quits",
  tags:["kids","parents","grandparents"], forLine:"For the oldest, and whoever is stuck with them, ages 4 to 8", card:"kidSun",
  tagline:"Being the oldest is a lot of work, so your oldest quits. The others put up a sign and start interviewing. There's a goose, a man in a very good suit, and a bear who's almost perfect.",
  price:59, priceNote:"Hardcover, 8.5 × 8.5 in, 34 pages, one story with every kid's name, free shipping at $69",

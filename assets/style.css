@@ -1582,3 +1582,7 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 @media (max-width:640px){.h-ages.three{grid-template-columns:1fr}}
 /* a noise in the story */
 .night-book .page .snd{font:700 1.7em/1.1 var(--hand);color:#f6d77a}
+
+/* Just for a Minute: the list of who is in the bed */
+.night-book .page.bed-list ol{gap:.22em;line-height:1.25}
+.night-book .page.bed-list ol+h4{margin-top:.7em}

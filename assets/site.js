@@ -130,7 +130,7 @@ function siblingVars(g,o){const n=Math.max(2,Math.min(5,g.sibSize||parseInt(o.Si
   Object.assign(o,{nn:String(n),n:WORDS[n],n1:WORDS[n+1],Kids:list(ks),Rest:list(ks.slice(1)),KL:ks[n-1],Kid:list(ks),Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa",
     SignLines:ks.map(k=>`<span><i></i>${esc(k)}</span>`).join(""),RemMid:n>2?esc([`${ks[1]} remembered who threw up.`,`${ks[2]} remembered whose hat blew away.`,`${ks[3]} remembered a bucket, and what it was for.`].slice(0,n-2).join(" ")):"They both remembered who threw up.",
     /* the middle children share the lines out: P is the third child and Q the fourth, and in a smaller family both are the second. The last child (KL) never talks to P, Q or Sib2 on a page, because with two children they are the same one. */
-    P:n>3?ks[2]:ks[1],PN:n>3?"3":"2",Q:n>4?ks[3]:ks[1],...(c=>({C1:c[0],C2:c[1],C3:c[2]}))(n>2?ks.slice(-3):[ks[1],ks[0],ks[1]]),
+    P:n>3?ks[2]:ks[1],PN:n>3?"3":"2",Q:n>4?ks[3]:ks[1],QN:n>4?"-4":"",...(c=>({C1:c[0],C2:c[1],C3:c[2]}))(n>2?ks.slice(-3):[ks[1],ks[0],ks[1]]),
     Jobs:(n<3?[["Pencil",0],["Lookout and flashlight",1]]:[["Pencil",0],["Lookout",1],...(n>3?[["Pillows",2]]:[]),...(n>4?[["Snacks",3]]:[]),["Flashlight",n-1]]).map(([j,i])=>`${j}: ${esc(ks[i])}.`).join("<br>"),
     HandsSay:ks.slice(0,-1).join(", ")+", me",PointRest:n<3?ks[1]:ks.slice(1,-1).join(", and at ")+", and at "+ks[n-1],GoodNights:ks.map(k=>"Good night, "+k).join(". "),KLUp:ks[n-1].toUpperCase()});
   if(o.Skin!==undefined)o.SkinKey={Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"";

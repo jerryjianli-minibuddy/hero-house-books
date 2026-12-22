@@ -39,6 +39,6 @@
   [{t:"reply",title:"What {Baby} thought of soup",sub:"This page can wait. Soup takes a few months."},
    {t:"frame",slot:5,cap:"{Baby}, meeting soup",sub:"Your photo"}],
   [{t:"note",lines:["Dear {Kid},","For {AgeYrs} you have been showing us things we had stopped looking at.","Now there’s somebody new to show. We can’t wait to hear how you explain soup.","Love, {Folks}"]},
-   {t:"end",lines:["{Kid} got here first.","It turned out to be a good idea."]}]
+   {t:"end",lines:["{Kid} got here first.","Good thing, too."]}]
  ]
 };

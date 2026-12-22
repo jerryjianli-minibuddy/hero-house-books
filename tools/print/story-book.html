@@ -6,7 +6,7 @@
      ?part=interior|cover [&lang=es] [&w=19&h=10.25&spine=.25] [&check=1 trim and safety lines] -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12220450">
+<link rel="stylesheet" href="../../assets/style.css?v=12220437">
 <style>
 @page{margin:0}
 /* the site hides everything but its gift card when printing */
@@ -22,6 +22,11 @@ body>:not(#out){display:none!important}
 .ppg .big-words .spread .page,.ppg .spread.big-words .page{font-size:calc(.595in*var(--fit,1))}
 .ppg .spread .page.goat-log{font-size:calc(.51in*var(--fit,1))}
 .ppg .spread .page::before{display:none}
+/* A picture across both pages prints a little past the fold on each side, so nothing is lost where the pages meet. */
+.ppg .spread .page.wide-l,.ppg .spread .page.wide-r{position:absolute;padding:0}
+.ppg .page.wide-l>img,.ppg .page.wide-r>img,.ppg .page.wide-l>.lay-box,.ppg .page.wide-r>.lay-box{width:17.25in}
+.ppg .page.wide-r>img,.ppg .page.wide-r>.lay-box{left:-8.5in}
+.ppg .wt.at-t,.ppg .wt.at-tl,.ppg .wt.at-tr{top:.72in}.ppg .wt.at-b,.ppg .wt.at-bl,.ppg .wt.at-br{bottom:.72in}
 .x-mid{align-items:center;text-align:center}
 .ppg .spread .page.x-mid h4{font-size:.34in;font-weight:500;margin:0}
 .ppg .spread::before,.ppg .spread::after{display:none!important}
@@ -44,7 +49,7 @@ body>:not(#out){display:none!important}
 .cv .sp span{writing-mode:vertical-rl;font:600 .13in/1 var(--display);white-space:nowrap}
 .check .cv .board{position:absolute;outline:1px dashed red}
 </style></head><body><div id="out"></div>
-<script src="../../assets/art.js?v=12220450"></script><script src="../../assets/gifts.js?v=12220450"></script><script src="../../assets/es.js?v=12220450"></script><script src="../../assets/site.js?v=12220450"></script>
+<script src="../../assets/art.js?v=12220437"></script><script src="../../assets/gifts.js?v=12220437"></script><script src="../../assets/es.js?v=12220437"></script><script src="../../assets/site.js?v=12220437"></script>
 <script>
 (async()=>{
 const q=new URLSearchParams(location.search),O=window.ORDER||{book:q.get("book")||"goat-reason",answers:{}},P=window.HHPrint,g0=P.gift(O.book),L=P.L;
@@ -62,6 +67,7 @@ if(part==="interior"){
   const colo=x("x-mid x-colo",`<p>${L("Made for","Hecho para")} ${esc(o.Kid)}.</p><p>Hero House Books. ${L("Printed in the USA.","Impreso en Estados Unidos.")}</p>`),log=x("x-log",`<h4>${L("Nights we read this","Noches que lo leímos")}</h4>${"<i></i>".repeat(9)}`);
   const left=want-pages.length;if(left>=2)pages.push(log);while(pages.length<want-1)pages.push(x("",""));pages.push(colo);
   if(pages.length!==want)problems.push(`${pages.length} pages, but we sell ${want}`);if(pages.length%2)problems.push("Odd number of pages");if(pages.length<24)problems.push("Under the printer's 24 pages");
+  pages.forEach((h,i)=>{const l=/ wide-l/.test(h),r=/ wide-r/.test(h);if((l&&(i%2===0||!/ wide-r/.test(pages[i+1]||"")))||(r&&!/ wide-l/.test(pages[i-1]||"")))problems.push(`Page ${i+1}: half of a picture across both pages is not next to its other half`);});
   document.head.insertAdjacentHTML("beforeend","<style>@page{size:8.75in 8.75in}</style>");
   out.innerHTML=pages.map(h=>`<div class="ppg book ${cls}"><div class="spread">${h}</div></div>`).join("");
 }else{
@@ -75,7 +81,8 @@ if(q.has("check"))document.body.classList.add("check");
 await document.fonts.ready;
 await Promise.all([...out.querySelectorAll("img")].map(i=>new Promise(r=>{i.loading="eager";if(i.complete)r();else i.onload=i.onerror=r;})));
 if(part==="interior"){const k=P.storyFit(out);if(k<.75)warnings.push(`A page's words were shrunk to ${Math.round(k*100)}% to fit; look at it`);
-  out.querySelectorAll(".page:not(.img-page)").forEach((p,i)=>{const f=p.firstElementChild;if(f&&f.getBoundingClientRect().top<p.getBoundingClientRect().top+20||p.scrollWidth>p.clientWidth+2)problems.push(`Words don't fit on a page: "${p.textContent.trim().slice(0,40)}"`);});}
+  out.querySelectorAll(".page:not(.img-page)").forEach((p,i)=>{const f=p.firstElementChild;if(f&&f.getBoundingClientRect().top<p.getBoundingClientRect().top+20||p.scrollWidth>p.clientWidth+2)problems.push(`Words don't fit on a page: "${p.textContent.trim().slice(0,40)}"`);});
+  out.querySelectorAll(".page.has-wt").forEach(p=>{const w=p.querySelector(".wt");if(w.offsetHeight>p.clientHeight*.52||w.scrollWidth>w.clientWidth+2)problems.push(`Words don't fit on a picture: "${w.textContent.trim().slice(0,40)}"`);});}
 /* the pictures keep the top of the cover clear for two full-size lines, so a longer title gets smaller letters instead of running over the art */
 if(part==="cover"){const h=out.querySelector(".front h1");let k=.82;while(h.getBoundingClientRect().height>1.78*96&&k>.4){k-=.02;h.style.fontSize=k+"in";}if(k<=.42)warnings.push("The cover title is very long; look at the cover");}
 let low=1e9;out.querySelectorAll("img").forEach(i=>{if(!i.naturalWidth)problems.push("Missing picture "+i.src.split("/").slice(-2).join("/"));else if(!i.classList.contains("lay"))low=Math.min(low,i.naturalWidth/(i.getBoundingClientRect().width/96));});

@@ -31,7 +31,7 @@ The same order fields turn on the free pages: `ac=1` name poem, `pat=<favorites>
 - `report.json` and the exit code: 0 means ready for the printer; 2 means a person is needed, with the reason (a photo under 150 ppi where it prints, a missing name, no art, a page count that doesn't add up). Under 200 ppi is a note, not a stop.
 - Check the calendar's page order and size against Lulu's calendar template before the first calendar order.
 
-## Ready-made stories (Goodnight Little Hero, The Other Sock, Where Goodnight Goes, The Goat Who Had a Reason)
+## Ready-made stories (the bedtime books and the books for one hard thing)
 
 `make-story-book.mjs` turns one order's answers into the interior and cover PDFs with no hand layout, and says whether the order can go straight to the printer.
 

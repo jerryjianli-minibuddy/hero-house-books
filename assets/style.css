@@ -1580,6 +1580,9 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .hb-fs.night-book .page.doing{font-size:calc(2.8cqi*var(--fit,1))}
 .h-ages.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:640px){.h-ages.three{grid-template-columns:1fr}}
+.night-book .page.doing .tick td:first-child{width:auto}
+.night-book .page.doing .tick td:last-child{width:34%;height:1.5em}
+.night-book .page.doing .tick tr+tr td:last-child::before{content:"";display:block;width:1.15em;height:1.15em;border:2px solid;border-radius:4px;opacity:.6}
 /* a noise in the story */
 .night-book .page .snd{font:700 1.7em/1.1 var(--hand);color:#f6d77a}
 

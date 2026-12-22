@@ -1514,11 +1514,6 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .night-book .page.goat-log .sig{text-align:right;color:#3b2f1c;font-size:1.1em}
 .night-book .goat-qa .q{color:#f6d77a;font-style:italic;margin-top:.5em}
 .night-book .goat-qa .q:first-child{margin-top:0}
-.night-book .page.goat-say{align-items:center;text-align:center;background:radial-gradient(circle at 50% 45%,#ffe9b0,#f1c469 75%)}
-.night-book .page.goat-say p{font:700 2.5em/1.15 var(--hand);color:#4a3210;text-wrap:balance;overflow-wrap:anywhere}
-.night-book .page.goat-dark{background:#05070f;color:#aab0c8}
-.night-book .page.goat-dark p{color:#aab0c8}
-.goat-dark .ey{display:block;width:34%;height:9%;margin:0 auto 1.4em;background:linear-gradient(#05070f,#05070f) 12% 50%/20% 22%,linear-gradient(#05070f,#05070f) 88% 50%/20% 22%,radial-gradient(ellipse 17% 48% at 18% 50%,#f0c75e 98%,transparent),radial-gradient(ellipse 17% 48% at 82% 50%,#f0c75e 98%,transparent);background-repeat:no-repeat}
 @media (max-width:560px){.big-words .page{font-size:calc(3.5cqi*var(--fit,1))}.night-book .page.goat-log{font-size:calc(3cqi*var(--fit,1))}}
 .hb-fs.big-words .page{font-size:calc(3.5cqi*var(--fit,1))}.hb-fs.night-book .page.goat-log{font-size:calc(3cqi*var(--fit,1))}
 .night-book .page.goat-qa{gap:.25em}

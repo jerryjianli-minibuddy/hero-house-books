@@ -107,7 +107,7 @@ g["big-sibling"]={name:"Hermana mayor, hermano mayor",forLine:"Para un niño o u
   [{html:"<p class=\"who\">Una cosa más, {Kid}</p><p class=\"said\">\"Los corazones no se parten cuando llega un bebé. Se hacen más grandes. Tú llegaste primero, y eso nunca va a cambiar.\"</p><p class=\"small\">Con amor, Mamá y Papá</p>"},{art:"kidHeart"}]]}};
 g["our-pet"]={name:"Todo sobre nuestra mascota",forLine:"Para el perro o el gato que la familia quiere, o uno que extrañan",
  tagline:"Mándanos fotos de tu perro o tu gato y unas cuantas respuestas. Hacemos un libro chistoso y real sobre él: su lugar favorito, su peor travesura, cómo saluda. La edición «Para siempre» recuerda con cariño a una mascota que ya no está.",
- f:{Pet:["Nombre de la mascota"],Kind:["Perro o gato"],Sex:["Macho o hembra"],Ed:["Edición"],Years:["Años con ustedes"]},
+ f:{Pet:["Nombre de la mascota"],Kind:["Perro o gato"],Sex:["Macho o hembra"],Ed:["Edición"],Years:["Años con ustedes"],Crew:["A quién cuida (nombres, con comas)"]},
  pair:[["Una copia para otro familiar","El mismo libro, para un hijo grande, un abuelo o quien cuidaba a {Pet} y también lo quería."],["Un libro para tu otra mascota","El compañero de casa de {Pet} tiene su propio libro."]],
  sample:{title:"{Title}",caption:"Libro de muestra. {Pet} y la familia son inventados.",spreads:[
   [{art:"pet",arg:"{Kind}"},{html:"<h4>{Title}</h4><p class=\"small\">{Sub}</p><p>{Intro}</p>"}],

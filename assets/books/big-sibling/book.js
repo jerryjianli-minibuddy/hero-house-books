@@ -25,7 +25,7 @@
   [{t:"tale",img:"spot-song",lines:["And every night, when {Kid} ran out of world, {Kid} sang “{Song}.”","The same song. Every night.","Nobody in there ever clapped. {Kid} sang it anyway."]},
    {t:"tale",big:true,lines:["Then one day, {Baby} came."]}],
   [{t:"art",full:true,src:"draw-cry",alt:"Cut-paper picture of a crying baby on a quilt, the cry coming out as loud colored music notes"},
-   {t:"tale",lines:["{Baby} came in through the {door} door and did not even look at it.","{Baby} cried at the light. {Baby} cried at the ceiling. {Baby} cried at a perfectly nice lamp.","It was all too big, and {Baby} had never met any of it."]}],
+   {t:"tale",lines:["{Baby} came in through the {door} door and did not even look at it. Or at {Kid}.","{Baby} cried at the light. {Baby} cried at the ceiling. {Baby} cried at a perfectly nice lamp.","It was all too big, and {Baby} had never met any of it."]}],
   [{t:"tale",lines:["The grown-ups tried rocking. They tried walking. They tried the other blanket.","“{Baby} doesn’t know anybody,” said {Kid}.","And {Kid} climbed up and sat down, the way you have to, and somebody helped with the head."]},
    {t:"tale",lines:["{Kid} leaned in close.","{Kid} did not explain anything.","{Kid} sang “{Song}.”"]}],
   [{t:"tale",big:true,lines:["And {Baby} stopped."]},
@@ -34,10 +34,10 @@
    {t:"tale",lines:["{Baby} opened one eye.","{Kid} looked around the room for somewhere to start.","“Okay,” said {Kid}. “<i>That</i> is a door.”"]}],
   [{t:"reply",title:"Things {Baby} has never seen",sub:"{Kid}’s list. Cross them off as you show {Baby}, one at a time."},
    {t:"reply",title:"{Kid} explains the moon",sub:"A grown-up writes it down, word for word."}],
-  [{t:"frame",slot:3,cap:"{Baby}, meeting the door",sub:"Your photo"},
+  [{t:"frame",slot:3,cap:"{Kid}, showing {Baby} the door",sub:"Your photo"},
    {t:"frame",slot:4,cap:"{Baby}, meeting the moon",sub:"Your photo"}],
   [{t:"reply",title:"What {Baby} thought of soup",sub:"This page can wait. Soup takes a few months."},
-   {t:"frame",slot:5,cap:"{Baby}, meeting soup",sub:"Your photo"}],
+   {t:"frame",slot:5,cap:"{Kid}, explaining soup to {Baby}",sub:"Your photo"}],
   [{t:"note",lines:["Dear {Kid},","For {AgeYrs} you have been showing us things we had stopped looking at.","Now there’s somebody new to show. We can’t wait to hear how you explain soup.","Love, {Folks}"]},
    {t:"end",lines:["{Kid} got here first.","Good thing, too."]}]
  ]

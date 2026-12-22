@@ -213,6 +213,9 @@ function storyPage(g,o,p,base){const im=p.img?`<img src="${base}${fill(p.img,o)}
   if(p.img)return `<div class="${cls}">${im}${words}</div>`;
   if(p.art)return `<div class="page art-page">${art(fill(p.art,o),p.arg?p.arg.replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m):undefined)}</div>`;
   return `<div class="page${p.cls?" "+p.cls:""}">${storyHtml(g,o,p.html,base)}</div>`;}
+/* A custom order (tools/custom): the same words, with pictures drawn for this one child. The skin and hair layers belong to the ready-made pictures, so they go.
+   Names set inside a picture stay only where the order gives their place again: order.tags = {"p17":[...]} (same form as tags). */
+function customGift(g,order){const T=order&&order.tags||{};return Object.assign({},g,{sample:Object.assign({},g.sample,{spreads:g.sample.spreads.map(s=>s.map(p=>{if(!p||!p.img)return p;const q=Object.assign({},p);delete q.lay;delete q.tags;const t=T[String(p.img).split("-")[0]]||T[p.img];if(t)q.tags=t;return q;}))})});}
 /* long names or a long answer: shrink a page's words a little so nothing is cut off; returns the smallest size used */
 function storyFit(rootEl){let least=1;rootEl.querySelectorAll(".page:not(.img-page)").forEach(x=>{x.style.removeProperty("--fit");for(let k=1;k>.6&&x.clientHeight&&x.firstElementChild&&x.firstElementChild.getBoundingClientRect().top<x.getBoundingClientRect().top+x.clientHeight*.045;){x.style.setProperty("--fit",k-=.04);least=Math.min(least,k);}});
   /* words on a picture stay in their own half of the page */
@@ -224,17 +227,18 @@ function artNote(g,o){
   if(g.id==="far-youve-come"&&o.Stage!=="High school")return `This sample is the high school book. A ${String(o.Stage).toLowerCase()} book has fewer school years and more of your own photos.`;
   if(g.id==="boring-day"&&/^(Dad|Papa|Grandpa)$/.test(o.Grown))return `The words say ${o.Grown}. The grown-up in these pictures wears a hat and a big coat and has brown hair to the shoulders.`;
   return "";}
-function book(el,g,given){
+/* opt (the private preview of one custom order, assets/preview.js): base = where the pictures are, map = turns each page's html (sets the order's own pictures) */
+function book(el,g,given,opt){
   /* books whose finished layout has its pictures (assets/books/<id>/book.js, sampleSpreads set) show the first ~15 pages of it */
-  const BKS=!ES&&window.HHBook&&window.HHBooks&&HHBooks[g.id],orig=(window.HHGifts||[]).find(x=>x.id===g.id);
-  if(BKS&&BKS.sampleSpreads&&orig&&g.sample===orig.sample){let cur=given;el.classList.remove("bedtime","night-book");
+  const BKS=!ES&&window.HHBook&&window.HHBooks&&HHBooks[g.id],orig=(window.HHGifts||[]).find(x=>x.id===g.id),B=opt&&opt.base!=null?opt.base:`${root}assets/books/${g.id}/`,M=opt&&opt.map||(h=>h);
+  if(!opt&&BKS&&BKS.sampleSpreads&&orig&&g.sample===orig.sample){let cur=given;el.classList.remove("bedtime","night-book");
     const bk=HHBook.mount(el,{book:Object.assign({},BKS,{spreads:BKS.spreads.slice(0,BKS.sampleSpreads)}),base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,cur),note:()=>artNote(g,vars(g,cur))});
     return {update(ng){cur=ng;bk.update();},title:()=>fill(BKS.title,vars(g,cur))};}
   let i=0,SP=storySpreads(g,V(g,given)),n=SP.length;
   el.innerHTML=`<div class="spread" aria-live="polite"></div><div class="pager"><button type="button" data-p="-1">${L("Back","Atrás")}</button><span></span><button type="button" data-p="1">${L("Next","Siguiente")}</button></div><p class="notice"></p>`;
   const sp=el.querySelector(".spread"),lab=el.querySelector(".pager span"),[b,f]=el.querySelectorAll(".pager button"),note=el.querySelector(".notice");
   let o=V(g,given);
-  const lays=p=>storyLays(g,o,p,`${root}assets/books/${g.id}/`),page=p=>storyPage(g,o,p,`${root}assets/books/${g.id}/`);
+  const lays=p=>storyLays(g,o,p,B),page=p=>M(storyPage(g,o,p,B));
   if(g.sample.night)el.classList.add("bedtime","night-book");el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);el.classList.toggle("bleed-book",!!g.sample.bleed);
   /* phones show one page at a time (q counts single pages), and the page turns over from its left edge */
   let one=false,q=0,P=n*2;
@@ -243,7 +247,7 @@ function book(el,g,given){
     if(g.sample.night){storyFit(sp);if(document.fonts)document.fonts.ready.then(()=>storyFit(sp));}
     lab.textContent=one?L(`Page ${q+1} of ${P}`,`Página ${q+1} de ${P}`):L(`Spread ${i+1} of ${n}`,`Páginas ${i+1} de ${n}`);
     b.disabled=one?q===0:i===0;f.disabled=one?q===P-1:i===n-1;
-    note.innerHTML=fill(g.sample.caption,o)+(artNote(g,o)?" "+esc(artNote(g,o)):"")+(g.sample.link?` <a href="${root}${g.sample.link[1].replace("../","")}">${esc(g.sample.link[0])}</a>`:"");}
+    note.innerHTML=opt?"":fill(g.sample.caption,o)+(artNote(g,o)?" "+esc(artNote(g,o)):"")+(g.sample.link?` <a href="${root}${g.sample.link[1].replace("../","")}">${esc(g.sample.link[0])}</a>`:"");}
   /* a click, tap or swipe turns the page over like paper, with a soft paper sound (keyboard arrows stay instant) */
   const cur=()=>[...sp.querySelectorAll(":scope > .page")];
   const turn=(d,instant)=>{let fwd=d>0;const old=cur().map(x=>x.cloneNode(true));
@@ -2038,7 +2042,7 @@ function patPage(g,keys,pk,name,plate){const p=PAT_PAL[pk]||PAT_PAL.sky,id="pq"+
 /* The name poem as a full page: the name on top, one letter and line per row. */
 function acPage(word,letters,lines){const sug=acSug(letters),n=Math.max(4,letters.length);
   return `<div class="pr-ac" style="--n:${n}"><p class="pr-ac-h">${esc(word)}</p><ol>${letters.map((c,i)=>`<li><b>${esc(c)}</b><span>${esc((lines[i]||"").trim()||sug[i])}</span></li>`).join("")}</ol></div>`;}
-window.HHPrint={storyPage,storySpreads,storyFit,esGift,storyVars:V,fill,cleanCanvas,calGrid,monthName,vars,gift:id=>G.find(x=>x.id===id),ES,L,lnyAnyCover,lnyWishHtml,rhPageHtml,rhWho,rhMany,o18Html,O18_HERO,o18Ok,patPage,PAT_DEF,PAT_PAL_DEF,acPage,acWord,acLetters,AC_KEY,wdBook,wdOk};
+window.HHPrint={book,customGift,storyPage,storySpreads,storyFit,esGift,storyVars:V,fill,cleanCanvas,calGrid,monthName,vars,gift:id=>G.find(x=>x.id===id),ES,L,lnyAnyCover,lnyWishHtml,rhPageHtml,rhWho,rhMany,o18Html,O18_HERO,o18Ok,patPage,PAT_DEF,PAT_PAL_DEF,acPage,acWord,acLetters,AC_KEY,wdBook,wdOk};
 
 chrome();home();esHome();valentines();mothers();lunar();artbox();helper();teacher();farewell();reaction();paper();clients();thanks();reveal();gift();chooser();start();calendar();emails();
 })();

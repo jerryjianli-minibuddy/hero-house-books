@@ -1619,3 +1619,10 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .wt.at-tl,.wt.at-bl{right:38%}.wt.at-tr,.wt.at-br{left:38%}
 .wt.at-t,.wt.at-b{text-align:center;text-wrap:balance}
 .wt p.let{text-align:left}
+/* Private preview of a custom book (p/index.html, assets/preview.js) */
+.pv-top{text-align:center;align-items:center}
+.pv-act{max-width:40rem;margin:0 auto;text-align:center;align-items:center}
+.pv-act textarea{width:100%;box-sizing:border-box;font:inherit;padding:.7rem;border:1.5px solid #c9c2b4;border-radius:8px;margin:.4rem 0 .8rem}
+.pv-act label{display:block;font-weight:600}
+.pv-msg{text-align:center;max-width:36rem;margin:4rem auto}
+body[data-page="preview"] .offerbar{display:none}

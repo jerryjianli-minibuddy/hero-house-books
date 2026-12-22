@@ -55,7 +55,8 @@ body>:not(#out){display:none!important}
 (async()=>{
 const q=new URLSearchParams(location.search),O=window.ORDER||{book:q.get("book")||"goat-reason",answers:{}},P=window.HHPrint,g0=P.gift(O.book),L=P.L;
 const problems=[],warnings=[],out=document.getElementById("out"),part=q.get("part")||"interior";
-const g=P.esGift(g0),given=O.answers||{},o=P.storyVars(g,given),base=O.img||`../../assets/books/${O.book}/`;
+/* custom:true = pictures drawn for this one order (tools/custom): no skin or hair layers, names on pictures only where the order places them */
+const g=O.custom?P.customGift(P.esGift(g0),O):P.esGift(g0),given=O.answers||{},o=P.storyVars(g,given),base=O.img||`../../assets/books/${O.book}/`;
 if(g0.draft)problems.push("This book is still a draft: its pictures aren't finished");
 /* a missing answer would print the sample's name, so it stops the order */
 if(window.ORDER)g0.fields.filter(f=>!f.sibling||!f.min||f.min<=+o.nn).forEach(f=>{const v=String(given[f.k]??"").trim();if(!v)problems.push(`No answer for "${f.label}"`);else if(f.opts&&!f.opts.includes(v))problems.push(`"${v}" is not a choice for "${f.label}"`);else if(v.length>(f.max||40))problems.push(`"${f.label}" is longer than ${f.max||40} letters and would be cut`);});

@@ -1648,5 +1648,62 @@
     }
    ]
   }
+ },
+ {
+  "handle": "the-best-loser-in-the-world",
+  "input": {
+   "title": "The Best Loser in the World",
+   "handle": "the-best-loser-in-the-world",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "losing at games",
+    "one hard thing",
+    "book"
+   ],
+   "descriptionHtml": "<p>Your child lost, and has moved under the table. Then a grown-up who has lost nine hundred and twelve times crawls in with some tips. A funny book about the worst part of any game.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 4 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tap the details.</strong> The game, who won, what your child says about it, and the best loser you know.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made in the USA.</li><li><strong>Then play something.</strong> The last pages have a place to keep score of the games you lost, and the three things the best losers do.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>Your child and your grown-up in the pictures, with their skin and hair</li><li>The game that really does it</li><li>What your child really yells</li><li>A race against a chicken, and a staring contest with a potato</li><li>A page to keep track of every game you lose</li><li>A short page for the grown-up</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do the pictures look like us?</strong><br>You pick the skin, the hair style and the hair color. The grown-up has the same skin as your child, and grandparents have gray hair. They&rsquo;re drawn pictures, not portraits.</p><p><strong>Does the child win in the end?</strong><br>No. The child loses again, and wants to play again. That&rsquo;s the ending we wanted.</p><p><strong>Can we use it for a brother and a sister?</strong><br>Yes. Put the one who won in the story by name. You only see them from behind, in a paper crown.</p><p><strong>Will this stop the meltdowns?</strong><br>No book can promise that. It gives you a joke, a noise and a handshake to use the next time.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It&rsquo;s the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "The Best Loser in the World | Hero House Books",
+    "description": "A funny personalized book for kids who hate losing, ages 4 to 8. Your child and the best loser you know, under the table together. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/best-loser.webp",
+     "alt": "The book The Best Loser in the World on a table beside a warm lamp, with a copy open to a picture from the story",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "59.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

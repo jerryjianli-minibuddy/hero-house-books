@@ -42,6 +42,7 @@ Pictures for "Somebody Has to Go First" are drawn by code, so make them at print
     node tools/story-art/goes-first.mjs <pictures dir> 1900
     node tools/story-art/nervous-food.mjs <pictures dir> 1900
     node tools/story-art/one-second-ouch.mjs <pictures dir> 1900
+    node tools/story-art/best-loser.mjs <pictures dir> 1900
 
 - `order.json`: `{"book":"goat-reason","lang":"en","answers":{"Kid":"Nora","Tuck":"Mom"},"img":"print-pictures/goat-reason"}`. `answers` uses the same keys as the form (`fields` in `assets/gifts.js`). Every field needs an answer: a missing one stops the order, so a sample name can never print.
 - `story-book.html` draws each page with the site preview's own page function (`HHPrint.storyPage`). Order: name page, blank, title, the spreads, a page to write on when there is room, colophon. The page count matches the one on the product page.

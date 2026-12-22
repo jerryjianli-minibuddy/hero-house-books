@@ -65,7 +65,7 @@ function vars(g,given){
     Object.assign(o,{BuddyImg:String(o.Buddy).toLowerCase(),SkinKey:{Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"",HairKey:{Black:"black",Blond:"blond",Red:"red"}[o.Hair]||"brown",StallSay:o.Stall.replace(/\.$/,","),loves:low(o.Loves),last:low(o.Last),Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});}
   if(o.Word!==undefined){const w=o.Word.replace(/["\u201c\u201d]/g,"").trim()||"Ba!";
     /* it is always spoken in front of "said": give it an end mark if they left it out */
-    Object.assign(o,{Word:/[!?,\u2026]$/.test(w)?w:w.replace(/\.$/,"")+"!",SkinKey:{Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"",PetImg:{"A cat":"cat","A teddy bear":"teddy"}[o.Fourth]||"dog",Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});}
+    Object.assign(o,{Word:/[!?,\u2026]$/.test(w)?w:w.replace(/\.$/,"")+"!",WORD:(/[!?]$/.test(w)?w:w.replace(/[.,\u2026]$/,"")+"!").toUpperCase(),SkinKey:{Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"",PetImg:{"A cat":"cat","A teddy bear":"teddy"}[o.Fourth]||"dog",Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});}
   if(o.Thing!==undefined){const t=o.Thing.replace(/[.\s]+$/,"")||"a banana in the mailbox",w=o.Night.replace(/["\u201c\u201d]/g,"").replace(/[.,!\s]+$/,"")||"Night-night";
     Object.assign(o,{thing:/^(A|An|The|My|Our|Two|Three|Un|Una|El|La|Los|Las|Mi|Dos|Tres)\s/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t,Night:w.charAt(0).toUpperCase()+w.slice(1),SkinKey:{Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"",Copy:o.A,CopyShort:o.A});}
   if(o.Ask!==undefined){const a=o.Ask.replace(/["\u201c\u201d]/g,"").trim()||"How does the moon know where we live?";

@@ -23,7 +23,7 @@ for p in json.load(open(os.path.join(H, 'products.json'))):
         if n == 0:
             r.update({'Title': i['title'], 'Description': i['descriptionHtml'], 'Vendor': i['vendor'],
                       'Type': i['productType'], 'Tags': ', '.join(i['tags']), 'Collection': coll,
-                      'Published on online store': 'TRUE', 'Status': 'Active',
+                      'Published on online store': 'TRUE' if i['status'] == 'ACTIVE' else 'FALSE', 'Status': i['status'].capitalize(),
                       'Product image URL': IMG.format(h), 'Image position': '1', 'Image alt text': i['files'][0]['alt'],
                       'Gift card': 'FALSE', 'SEO title': i['seo']['title'], 'SEO description': i['seo']['description']})
         rows.append(r)

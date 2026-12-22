@@ -828,7 +828,175 @@
    "files": [
     {
      "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/goodnight.webp",
-     "alt": "The book Goodnight, Nora on a nightstand beside a warm lamp and a plush bunny, with a copy open to a watercolor moon over a sleeping town",
+     "alt": "The book Goodnight, Nora on a nightstand beside a warm lamp and a plush bunny, with a copy open to Bedtime sitting up in bed with folded arms",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "59.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "the-other-sock",
+  "input": {
+   "title": "The Other Sock",
+   "handle": "the-other-sock",
+   "status": "DRAFT",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "bedtime",
+    "book"
+   ],
+   "descriptionHtml": "<p>The whole family hunts for one missing sock, and one by one they fall asleep looking. The baby knows exactly where it is, and has been saying so all along.</p><p><strong>Hardcover, 8.5 × 8.5 in, 28 pages, for ages 0 to 2</strong></p><h3>How it works</h3><ol><li><strong>Tell us their word.</strong> Their name, the sound they make all day, and who lives at your house.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about two minutes read aloud</li><li>The word or sound they say all day, which turns out to matter</li><li>Your own people, asleep on the job one after another</li><li>Your dog, your cat or a teddy bear, by name</li><li>A sock to point at, hiding in plain sight</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Is it a board book?</strong><br>No. It&rsquo;s a hardcover with paper pages, made for reading on a lap.</p><p><strong>Will the grown-ups look like us?</strong><br>You only see feet, socks, slippers and lumps under the laundry, so they can be anybody&rsquo;s family. You pick the baby&rsquo;s skin color.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "seo": {
+    "title": "The Other Sock | Hero House Books",
+    "description": "A missing sock, a sleepy family and a baby who knows where it is. Add their name and their word, and see the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/other-sock.webp",
+     "alt": "The book Nora's Other Sock on a nightstand beside a warm lamp and a plush bunny",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "where-goodnight-goes",
+  "input": {
+   "title": "Where Goodnight Goes",
+   "handle": "where-goodnight-goes",
+   "status": "DRAFT",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "bedtime",
+    "book"
+   ],
+   "descriptionHtml": "<p>Your child says goodnight, and it keeps going: to the neighbor, the bus driver, the baker, a ship at sea. Everyone hears it a little wrong, except the one person far away who would know it anywhere.</p><p><strong>Hardcover, 8.5 × 8.5 in, 34 pages, for ages 4 to 6</strong></p><h3>How it works</h3><ol><li><strong>Tell us five things.</strong> Their name, who they say goodnight to, what comes with it (a roar, a wiggle, a big stomp or a high five), and who is far away, and where.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud</li><li>Someone they love who lives far away, who knows it when they hear it</li><li>A goodnight that gets misheard all the way across the sea</li><li>A last page that only works in the morning</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do you show the faraway person?</strong><br>You see a window with the light on, not a face, so it can be anyone, anywhere.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "seo": {
+    "title": "Where Goodnight Goes | Hero House Books",
+    "description": "Your child’s goodnight travels around the world to someone they love far away. Add the names and see the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/goodnight-goes.webp",
+     "alt": "The book Where Nora's Goodnight Went on a nightstand beside a warm lamp",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "59.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "the-goat-who-had-a-reason",
+  "input": {
+   "title": "The Goat Who Had a Reason",
+   "handle": "the-goat-who-had-a-reason",
+   "status": "DRAFT",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "bedtime",
+    "book"
+   ],
+   "descriptionHtml": "<p>Dreams make perfect sense. You just keep getting there late and missing the beginning. Tonight a goat with hurt feelings comes to take your child to see it, on time, for once.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for ages 6 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tell us six small things.</strong> Their name, a friend, a teacher, something they lost, who looks in on them, and what that person says.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about seven minutes read aloud, or a good one to read alone</li><li>The goat&rsquo;s own record of how late they&rsquo;ve been, and why</li><li>Straight answers about dreams, including the pajamas</li><li>Their friend, their teacher and the thing they lost</li><li>The words you say at their door when you think they can&rsquo;t hear</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Is it scary?</strong><br>No. It gets dark once, for one page, and a goat takes care of it.</p><p><strong>Does the hero look like my child?</strong><br>The hero wears a yellow robe with the hood up and is seen from behind, so it can be any child.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "seo": {
+    "title": "The Goat Who Had a Reason | Hero House Books",
+    "description": "A funny bedtime book for ages 6 to 8 about a goat, a ladder and what happens after they fall asleep. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/goat-reason.webp",
+     "alt": "The book Nora and the Goat Who Had a Reason on a nightstand beside a warm lamp",
      "contentType": "IMAGE"
     }
    ],

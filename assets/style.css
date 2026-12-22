@@ -1589,3 +1589,6 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 /* Just for a Minute: the list of who is in the bed */
 .night-book .page.bed-list ol{gap:.22em;line-height:1.25}
 .night-book .page.bed-list ol+h4{margin-top:.7em}
+
+/* eight bedtime books, two rows of four */
+@media (min-width:641px){.h-ages.eight{row-gap:34px}}

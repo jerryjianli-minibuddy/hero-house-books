@@ -1590,5 +1590,6 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .night-book .page.bed-list ol{gap:.22em;line-height:1.25}
 .night-book .page.bed-list ol+h4{margin-top:.7em}
 
-/* eight bedtime books, two rows of four */
-@media (min-width:641px){.h-ages.eight{row-gap:34px}}
+/* nine bedtime books */
+@media (min-width:641px){.h-ages.nine{row-gap:34px;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:981px){.h-ages.nine{grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 18px}}

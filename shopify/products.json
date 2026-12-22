@@ -918,6 +918,62 @@
   }
  },
  {
+  "handle": "somebody-has-to-go-first",
+  "input": {
+   "title": "Somebody Has to Go First",
+   "handle": "somebody-has-to-go-first",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "bedtime",
+    "book"
+   ],
+   "descriptionHtml": "<p>The whole street is awake, because the whole street is awake. Nobody will turn their light off until somebody else does. Your child goes first, and finds out what was behind the lights all along.</p><p><strong>Hardcover, 8.5 × 8.5 in, 44 pages, for ages 2 to 5</strong></p><h3>How it works</h3><ol><li><strong>Tap a few things.</strong> Their hair, their skin, their bedtime buddy and the color of their light. Then your street, a neighbor and who goes to bed last.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>Your child in the window, with their own hair and skin</li><li>One light in their color, to find in the pictures</li><li>A page where they turn the light off themselves</li><li>Your street, your neighbor and someone who would stay up for them</li><li>A big two-page sky with no words on it</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does the hero look like my child?</strong><br>You pick the skin, the hair style, the hair color and the bedtime buddy. It&rsquo;s a drawn picture, not a portrait.</p><p><strong>Will this help with fear of the dark?</strong><br>It was written as a good bedtime story, not a treatment. The dark in it is where the stars are, and somebody they love stays up on the other side of the door.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "seo": {
+    "title": "Somebody Has to Go First | Hero House Books",
+    "description": "A bedtime book for ages 2 to 5 where your child turns off their light first, and the whole town follows. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/goes-first.webp",
+     "alt": "The book Nora Goes First on a nightstand beside a warm lamp",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "59.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "where-goodnight-goes",
   "input": {
    "title": "Where Goodnight Goes",

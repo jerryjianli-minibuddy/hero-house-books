@@ -1580,3 +1580,5 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .hb-fs.night-book .page.doing{font-size:calc(2.8cqi*var(--fit,1))}
 .h-ages.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:640px){.h-ages.three{grid-template-columns:1fr}}
+/* a noise in the story */
+.night-book .page .snd{font:700 1.7em/1.1 var(--hand);color:#f6d77a}

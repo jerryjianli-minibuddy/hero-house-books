@@ -1500,3 +1500,25 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .pager span{white-space:nowrap}
 @media (max-width:640px){.pager{flex-wrap:wrap;gap:8px}.pager .hb-full{margin-left:auto}}
 .pager .hb-full{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* Story pages in the finished books: read-aloud text, full-page pictures, one year to a page, an empty photo frame */
+.hb-tale{position:absolute;inset:0;padding:10cqw 11cqw;display:flex;flex-direction:column;justify-content:center;gap:3.6cqw;font-family:var(--story)}
+.hb-tale p{font-size:5.4cqw;line-height:1.36;text-wrap:pretty}
+.hb-tale.big{text-align:center;gap:4.6cqw}
+.hb-tale.big p{font-size:7.4cqw;line-height:1.26;text-wrap:balance}
+.hb-tale img{align-self:center;max-width:52cqw;max-height:26cqw;border-radius:2.4cqw;margin-bottom:2cqw}
+.hb-tale img.tall{max-height:36cqw}
+.hb-tale.has-img{padding-block:7cqw;gap:3cqw}
+.hb-tale.has-img p{font-size:5.1cqw}
+.hb-art.full img{width:100%;height:100%;padding:0;box-shadow:none}
+.hb-art.portrait img{width:auto;height:82cqw;aspect-ratio:auto}
+.hb-face{overflow:hidden;width:38%}.hb-face img{width:100%;height:100%;object-fit:cover;display:block}
+.hb-cast ul{gap:2.6cqw 4cqw}.hb-cast li{gap:1cqw}
+.hb-snap{position:absolute;inset:0;margin:0;padding:7cqw 9cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw}
+.hb-snap img{width:56cqw;aspect-ratio:1;object-fit:cover;background:#fff;padding:1.8cqw;box-shadow:0 1.2cqw 2.6cqw rgba(30,30,50,.2)}
+.hb-snap figcaption{font-family:var(--story);font-size:4.5cqw;line-height:1.34;text-wrap:pretty}
+.hb-snap b{display:block;font-family:var(--hand);font-size:7cqw;line-height:1.1}
+.hb-frame-empty{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw}
+.hb-frame-empty div{width:66cqw;aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:8cqw;box-sizing:border-box;border:.5cqw dashed rgba(28,35,64,.4);background:rgba(255,255,255,.6)}
+.hb-frame-empty span{font-family:var(--story);font-size:4.2cqw;opacity:.7}
+.hb-frame-empty figcaption{font-family:var(--hand);font-size:7cqw;line-height:1}

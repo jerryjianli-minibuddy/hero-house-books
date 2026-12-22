@@ -42,7 +42,13 @@ const T={
   title(p,o,ctx){return `<div class="hb-center${ctx.ded?" has-ded":""}"><h3 class="hb-booktitle">${fill(ctx.book.title,o)}</h3><p class="hb-sub">${fill(p.sub,o)}</p>${ctx.ded?`<figure class="hb-ded"><img src="${esc(ctx.ded)}" alt="Your handwritten note"></figure>`:""}</div>`;},
   note(p,o){return `<div class="hb-center hb-note">${p.lines.map(l=>`<p>${fill(l,o)}</p>`).join("")}</div>`;},
   qa(p,o){return `<div class="hb-qa${p.big?" big":""}"><p class="hb-q">${fill(p.q,o)}</p><p class="hb-a">${fill(p.a,o)}</p>${p.two?`<p class="hb-q">${fill(p.two.q,o)}</p><p class="hb-a">${fill(p.two.a,o)}</p>`:""}</div>`;},
-  art(p,o,ctx){return `<figure class="hb-art${p.tilt?" tilt-"+p.tilt:""}"><img src="${ctx.base}${p.src}.webp" alt="${esc(fill(p.alt,o))}" loading="lazy" decoding="async"></figure>`;},
+  art(p,o,ctx){return `<figure class="hb-art${p.full?" full":""}${p.portrait?" portrait":""}${p.tilt?" tilt-"+p.tilt:""}"><img src="${ctx.base}${fill(p.src,o)}.webp" alt="${esc(fill(p.alt,o))}" loading="lazy" decoding="async"></figure>`;},
+  /* Story pages: read-aloud text, one thought to a line, with an optional small picture on top (img). big = a page that holds one moment.
+     The lines are ours, not the customer's, so they may carry <i>; names go through fill() and are escaped there. */
+  tale(p,o,ctx){return `<div class="hb-tale${p.big?" big":""}${p.img?" has-img":""}">${p.img?`<img class="${p.tallImg?"tall":""}" src="${ctx.base}${fill(p.img,o)}.webp" alt="" loading="lazy" decoding="async">`:""}${p.lines.map(l=>`<p>${fill(l,o)}</p>`).join("")}</div>`;},
+  /* Look How Far: one year on one page, the photo with a line under it; and an empty frame for a photo that comes later. */
+  snap(p,o,ctx){const s=photoSrc(p,ctx);return `<figure class="hb-snap"><img src="${esc(s.src)}" alt="${s.mine?"Your photo":esc(fill(p.alt,o))}" loading="lazy" decoding="async"><figcaption><b>${fill(p.year,o)}</b>${fill(p.text,o)}</figcaption></figure>`;},
+  frame(p,o){return `<figure class="hb-frame-empty"><div>${p.sub?`<span>${fill(p.sub,o)}</span>`:""}</div><figcaption>${fill(p.cap,o)}</figcaption></figure>`;},
   photo(p,o,ctx){const s=photoSrc(p,ctx);return `<figure class="hb-photo${s.mine?" mine":""}"><img src="${esc(s.src)}" alt="${s.mine?(es()?"Tu foto":"Your photo"):esc(fill(p.alt,o))}" loading="lazy" decoding="async">${s.mine?doodle(p.slot,o,ctx.book.doodles):""}${p.cap?`<figcaption>${fill(p.cap,o)}</figcaption>`:""}</figure>`;},
   hand(p,o,ctx){return `<figure class="hb-hand"><img src="${ctx.base}${p.src}.webp" alt="A child's blue paint handprint" loading="lazy" decoding="async"><figcaption>${fill(p.cap,o)}</figcaption></figure>`;},
   reply(p,o){return `<div class="hb-reply"><h4>${fill(p.title,o)}</h4><p class="hb-sub">${fill(p.sub,o)}</p><div class="hb-lines"></div></div>`;},
@@ -66,7 +72,7 @@ const T={
   sigs(p,o){return `<div class="hb-sigs"><h4>${fill(p.title,o)}</h4><ul>${p.names.map((n,i)=>`<li class="s${i%5}">${fill(n,o)}</li>`).join("")}</ul></div>`;},
   /* Family Epic: a comic page of 1 to 4 panels (caption box, speech bubbles, sound effect) and a cast page. */
   panels(p,o,ctx){return `<div class="hb-panels n${p.items.length}">${p.items.map(x=>`<div class="hb-panel${x.wide?" wide":""}${x.tall?" tall":""}"><img src="${ctx.base}${x.src}.webp" alt="" loading="lazy" decoding="async">${x.cap?`<p class="hb-cap">${fill(x.cap,o)}</p>`:""}${(x.say||[]).map((s,i)=>`<p class="hb-bub b${i}"><b>${fill(s[0],o)}</b>${fill(s[1],o)}</p>`).join("")}${x.sfx?`<span class="hb-sfx">${fill(x.sfx,o)}</span>`:""}</div>`).join("")}</div>`;},
-  cast(p,o){return `<div class="hb-cast"><h4>${fill(p.title,o)}</h4><ul>${p.items.map(x=>`<li><span class="hb-face" aria-hidden="true"></span><div><b>${fill(x[0],o)}</b><em>${fill(x[1],o)}</em><small>${fill(x[2],o)}</small></div></li>`).join("")}</ul></div>`;},
+  cast(p,o,ctx){return `<div class="hb-cast"><h4>${fill(p.title,o)}</h4><ul>${p.items.map(x=>`<li><span class="hb-face" aria-hidden="true">${x[3]?`<img src="${ctx.base}${x[3]}.webp" alt="">`:""}</span><div><b>${fill(x[0],o)}</b><em>${fill(x[1],o)}</em><small>${fill(x[2],o)}</small></div></li>`).join("")}</ul></div>`;},
   end(p,o){return `<div class="hb-center hb-end">${p.lines.map(l=>`<p>${fill(l,o)}</p>`).join("")}<p class="hb-mark">Hero House Books</p></div>`;}
 };
 function pageHtml(p,o,ctx,side){return `<div class="hb-pg ${side} t-${p.t}">${(T[p.t]||T.note)(p,o,ctx)}</div>`;}
@@ -103,8 +109,8 @@ function mount(el,opt){
   jump.forEach(b=>b.onclick=()=>go(+b.dataset.i));
   stage.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){step(-1,true);e.preventDefault();}if(e.key==="ArrowRight"){step(1,true);e.preventDefault();}});
   const hook=()=>{if(window.HHMotion){HHMotion.turnGestures(pg,d=>step(d));pg.style.cursor="pointer";if(HHMotion.soundButton&&!el.querySelector(".hb-sound"))el.querySelector(".look-bar").prepend(HHMotion.soundButton());if(HHMotion.fullButton&&!el.querySelector(".hb-full"))el.querySelector(".look-bar").prepend(HHMotion.fullButton(el));}};if(window.HHMotion||document.readyState!=="loading")hook();else document.addEventListener("DOMContentLoaded",hook);
-  const slots=book.spreads.flat().filter(p=>p.t==="photo").sort((a,b)=>a.slot-b.slot);
-  const firstSpread=slot=>book.spreads.findIndex(s=>s.some(p=>p.t==="photo"&&p.slot===slot));
+  const slots=book.spreads.flat().filter(p=>p.t==="photo"||p.t==="snap").sort((a,b)=>a.slot-b.slot);
+  const firstSpread=slot=>book.spreads.findIndex(s=>s.some(p=>(p.t==="photo"||p.t==="snap")&&p.slot===slot));
   show();
   return {
     go,get index(){return i;},count:n,slots:slots.length,

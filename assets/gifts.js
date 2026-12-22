@@ -86,88 +86,87 @@ window.HHGifts=[
  ]}
 },
 {
- id:"the-year-you-were", gcopy:true, series:true, sibIdx:1, sib:["Same book starring {Kid}\u2019s brother, sister or cousin","Their own year, with the same look and keepsake pages."], look:4, photo:"The book Ava at Five on a party table with balloons and cake, with a copy open to a number five made of balloons", name:"The Year You Were Five", short:"Ava at Five",
+ id:"the-year-you-were", gcopy:true, series:true, sibIdx:1, sib:["Same book starring {Kid}\u2019s brother, sister or cousin","Their own year, with the same look and keepsake pages."], photo:"The book Ava at Five on a party table with balloons and cake, with a copy open to a number five made of balloons", name:"The Year You Were Five", short:"Ava at Five",
  tags:["kids"], forLine:"For a child's birthday, from parents or grandparents", card:"cake",
- tagline:"One small book every birthday: what they said, loved and feared that year, and a letter from you. By eighteen it's a shelf of who they were.",
+ tagline:"\"Dear Six, you start on our birthday.\" One book every birthday, in which the age they are leaves notes for the age that takes over: the food to defend, the hand dryer to avoid, the thing they were scared of and did anyway. In their own words.",
  price:49, priceNote:"Hardcover, 32 pages, free shipping on two books",
  pair:[["A copy for the grandparents","The same book of {Kid} at {AgeWord}, for Grandma and Grandpa."],["One for a brother or sister","Each kid gets their own year."]],
  facts:[["Who buys it","Parents, and grandparents who want to start the shelf"],["The moment","Every birthday, from the first to the eighteenth"],["Ages","0 to 18, one book a year"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["birthday","baby"],to:["child"],from:["me","family"],ages:[0,18]},
- time:{collect:5,make:3,needs:"their answers to a few questions for their age, a few photos or drawings, and a letter from you"},
+ time:{collect:5,make:3,needs:"their answers to a few questions for their age, and a few photos"},
  fields:[{k:"Kid",label:"Child's name",def:"Ava"},{k:"Age",label:"Age this birthday",type:"number",min:0,max:18,def:5}],
- why:"Parents swear they'll remember the funny things. They don't. One book a year, same size, numbered on the spine, becomes the most important shelf in the house. No subscription: we just send a reminder a month before the birthday.",
- how:[["We send a reminder","A month before the birthday, with this year's questions for their age."],["Fill it in over a week","Their answers, a few photos or drawings, and a letter from you."],["We design that year","Same layout every year so the books match, with that year's colors."],["Add it to the shelf","The spine shows their name and age."]],
- inside:["\"At five, Ava says\": best food, scariest thing, what I'll be","Things they learned this year","Their drawing of themselves at that age","A letter from you, to read when they're grown"],
+ why:"Parents swear they'll remember the funny things. They don't. Ask a child \"What's your favorite food?\" and you get one word. Ask what Six needs to know about food and you get the whole child. Every book ends with a note that opens the next one, so the shelf reads as one long letter. No subscription: we just send a reminder a month before the birthday.",
+ how:[["We send a reminder","A month before the birthday, with this year's questions for their age."],["Ask over a week","What should the next age know? What didn't you finish? Write it down exactly as they say it, and add a few photos."],["We lay out the notes","The same shape every year, so the books belong together."],["Add it to the shelf","The last note in this book is the first page of the next."]],
+ inside:["Notes from this age to the next, in your child's own words","The food, the scary thing, the job when they grow up","What they're leaving behind, and what they didn't finish","The hard thing they did, so the next age doesn't have to","A short answer from the grown-ups","One last note, to open next year's book"],
  faq:[["Is this a subscription?","No. You order each year if you want to. We only send a reminder."],["Can I start at 7 and go back?","Yes. You can make earlier years from what you remember and your photos."],["What about a new baby?","Book zero, The Year You Were Born, is filled in by you: the day they arrived, the first weeks, a letter."]],
  sample:{title:"{Kid} at {AgeWord}", caption:"Sample book. {Kid} and the family are made up.", spreads:[
-  [{art:"cake{Age}"},{html:`<h4>The Year You Were {AgeWordCap}</h4><p class="small">{Kid}, book {Age} of the shelf</p><p>{Candles}.</p>`}],
-  [{html:`<p class="who">At {AgeWord}, {Kid} says</p><p><b>Best food:</b> "Noodles with nothing on them."</p><p><b>Scariest thing:</b> "The hand dryer at the store."</p><p><b>When I grow up:</b> "A vet and a mermaid, on different days."</p>`},{art:"kidCat"}],
-  [{art:"beach"},{html:`<p class="who">Things {Kid} learned this year</p><p>To swim without the noodle. To whistle, almost. That the moon follows the car.</p>`}],
-  [{html:`<p class="who">Dear {Kid}</p><p>"This was the year you started reading signs out loud, every sign, everywhere. Please never stop. Love, Mom and Dad."</p>`},{art:"kidSun"}]
+  [{art:"cake{Age}"},{html:`<h4>{Kid} at {AgeWordCap}</h4><p>Dear {Next},</p><p>You start on our birthday. I've been {Me} for a whole year and I know how everything works, so I'm leaving you notes.</p>`}],
+  [{html:`<p>The best food is noodles with nothing on them. It took me all year to get them to stop adding the green stuff.</p><p>I worked hard on this, {Next}. Don't let them start again.</p>`},{art:"kidCat"}],
+  [{art:"beach"},{html:`<p>I stood on the side for a lot of days. Then one day I went.</p><p>So you don't have to be scared of the water, {Next}. I did that part for you.</p>`}],
+  [{html:`<p>Be extra nice to the grown-ups on your first day. I think they're going to miss me.</p><p>Love, {Me}</p>`},{art:"kidSun"}]
  ]}
 },
 {
- id:"big-sibling", gcopy:true, sibIdx:1, sib:["A book for another big kid","Each big brother or sister gets their own book, with their own photos and jobs."], photo:"The book Mia Is Going to Be a Big Sister on a nursery dresser, next to a mint baby blanket and a stuffed bunny", name:"Big Sister, Big Brother", short:"Mia Is Going to Be a Big Sister",
+ id:"big-sibling", gcopy:true, sibIdx:1, sib:["A book for another big kid","Same story, with their own name, age and song."], photo:"The book Mia Is Going to Be a Big Sister on a nursery dresser, next to a mint baby blanket and a stuffed bunny", name:"Big Sister, Big Brother", short:"Mia Is Going to Be a Big Sister",
  tags:["kids","grandparents"], forLine:"For a child about to become a big sister or brother", card:"bigSib",
- tagline:"A book that stars your child, not a cartoon family: their photos, their room, the new baby's real name and the jobs only a big sister or brother can do. Read it together before the baby comes.",
+ tagline:"Somebody is coming to your house who has never seen a door. Lucky for the baby, your child has seen all of them. A funny, tender story about the one voice a new baby already knows, with their name, the baby's name, your front door and the song they sing.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 32 pages, free shipping on two books",
- pair:[["A copy for {Copy}","The same book, so {Kid} can read it at Grandma and Grandpa's too."],["A book for another big kid","Each big brother or sister gets their own book, with their own photos and jobs."]],
+ pair:[["A copy for {Copy}","The same book, so {Kid} can read it at Grandma and Grandpa's too."],["A book for another big kid","Same story, with their own name, age and song."]],
  facts:[["Who buys it","Parents, and grandparents getting ready too"],["The moment","The months before a new baby, any time of year"],["Best for kids aged","1 to 8"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["baby","just"],to:["child"],from:["me","family"],ages:[1,8]},
- time:{collect:2,make:3,needs:"8 to 12 photos of your child, the baby's name or nickname, and a photo of the baby's room or a sonogram if you like"},
- fields:[{k:"Kid",label:"Big kid's name",def:"Mia"},{k:"Sib",label:"Becoming a big",type:"select",opts:["Sister","Brother"],def:"Sister"},{k:"Baby",label:"Baby's name or nickname",def:"Theo"},{k:"Age",label:"Big kid's age",type:"number",min:1,max:10,def:3}],
- why:"A new baby is the biggest change in a small child's life, and most books about it star somebody else's family. This one shows your child in your house, uses the baby's real name and gives them a job. Grandparents usually want a copy to read at their house too.",
- how:[["Send photos","8 to 12 of your child, and the baby's room or a sonogram if you like. Tell us the baby's name, or a nickname for now."],["Pick their jobs","Choose the big sister or brother jobs that fit your child: singing the song, finding the pacifier, showing the baby how to laugh."],["We make the book","Your photos, with crayon doodles drawn on them, and your family's own words for Mom, Dad or Grandma."],["See it first","You get every page to check and one free round of changes before we print."]],
- inside:["A cover with your child holding the baby, from your photo","What your house is like now, with them in it","What babies are like: tiny, loud, no teeth","The jobs only a big sister or brother can do","\"Our hearts don't split, they get bigger\"","A page for them to draw the baby's first picture"],
- faq:[["We haven't picked a name yet.","Use a nickname or just \"the baby\". You can send the real name before we print."],["The baby is already here.","Even better. We use photos of the two of them together."],["We call each other different names.","Tell us. Mama, Papa, two moms, a grandma who lives with you: the book uses your family's words."],["Do you use AI to write it?","No. A person on our team writes it around your child and your family, and you check every page."]],
+ time:{collect:0,make:3,needs:"both names and a few taps; photos of your child and the baby's bed if you like"},
+ fields:[{k:"Kid",label:"Big kid's name",def:"Mia"},{k:"Sib",label:"Becoming a big",type:"select",opts:["Sister","Brother"],def:"Sister"},{k:"Baby",label:"Baby's name or nickname",def:"Theo"},{k:"Age",label:"Big kid's age",type:"number",min:1,max:10,def:3},{k:"Door",label:"Your front door",type:"select",opts:["Blue","Red","Green","Yellow","White","Brown","Black"],def:"Blue"},{k:"Song",label:"A song they can sing to the baby",type:"select",opts:["Twinkle, Twinkle, Little Star","The Wheels on the Bus","The ABCs","Old MacDonald"],def:"Twinkle, Twinkle, Little Star"},{k:"Folks",label:"Who signs the letter",type:"select",opts:["Mom and Dad","Mom","Dad","Mommy and Mama","Daddy and Papa"],def:"Mom and Dad"}],
+ why:"Most new-baby books tell a child how to behave. This one tells them what they are: the expert. They have been in the world for years and the baby has not even seen soup. By the last page they have a job only they can do, and they start it with your own front door.",
+ how:[["Tap a few things","Both names, their age, the color of your front door and the song they can sing to the baby."],["Read the whole story","Every page, free, right away."],["Add your photos","Your child, the baby's empty bed. We draw crayon doodles on them."],["See it first","You get every page to check and one free round of changes before we print."]],
+ inside:["One story, about four minutes read aloud","Your own front door, in your color, from the first page to the last","Your child explaining the world to a belly, every night","The song that turns out to matter","A list to fill in together: things the baby has never seen","A short letter from you, last"],
+ faq:[["We haven't picked a name yet.","Use a nickname or just \"the baby\". You can send the real name before we print."],["The baby is already here.","It still works. The second half is about the first days home, and the photos can be of the two of them together."],["We call each other different names.","Pick who signs the letter, or tell us the names you use. The rest of the story only says \"the grown-ups\"."],["Do you use AI to write it?","Yes, as a tool, and we say so. The story is one we wrote and edited with AI's help, the details are your family's, and you check every page before it prints."]],
  sample:{title:"{Kid} Is Going to Be a Big {Sib}", caption:"Sample book. {Kid}, {Baby} and the family are made up.", spreads:[
-  [{art:"bigSib",arg:"{Sib}"},{html:`<h4>{Kid} Is Going to Be a Big {Sib}</h4><p class="small">Starring {Kid}, age {Age}. Coming soon: {Baby}.</p><p>This is a true story about our family, and it's mostly about {Kid}.</p>`}],
-  [{art:"kidHouse"},{html:`<p class="who">Right now</p><p>{Kid} is the only kid at our house. {Kid} likes the big slide, dinosaurs and pancakes shaped like the letter {Initial}.</p><p>Soon, a very small person is moving in.</p>`}],
-  [{html:`<p class="who">What babies are like</p><p>{Baby} will be tiny. {Baby} won't walk, talk or eat pancakes. {Baby} will cry sometimes, because that's how babies talk.</p><p>{Baby} will already love {Kid}'s voice.</p>`},{art:"kidBaby"}],
-  [{art:"kidSun"},{html:`<p class="who">Jobs only a big {sib} can do</p><p>Sing the song that makes {Baby} stop crying. Find the lost sock. Show {Baby} how to laugh. Hold {Baby} with a grown-up, very gently.</p>`}],
-  [{html:`<p class="who">One more thing, {Kid}</p><p class="said">"Hearts don't split when a baby comes. They get bigger. We loved you first, and that never changes."</p><p class="small">Love, Mom and Dad</p>`},{art:"kidHeart"}]
+  [{art:"bigSib",arg:"{Sib}"},{html:`<h4>{Kid} Is Going to Be a Big {Sib}</h4><p>Somebody is coming to live at {Kid}'s house.</p><p>Somebody who has never seen a door.</p>`}],
+  [{art:"kidHouse"},{html:`<p>So every night, {Kid} leaned in close to the belly and explained the world. The moon. Dogs, with the noises. Stairs.</p><p>And every night, {Kid} sang "{Song}."</p>`}],
+  [{html:`<p>Then {Baby} came, and cried at the light, and the ceiling, and a perfectly nice lamp.</p><p>{Kid} leaned in close and sang.</p><p>And {Baby} stopped.</p>`},{art:"kidBaby"}],
+  [{art:"kidHeart"},{html:`<p>There was one thing in the whole world that {Baby} already knew.</p><p>It was {Kid}.</p><p>"Okay," said {Kid}. "<i>That</i> is a door."</p>`}]
  ]}
 },
 {
  id:"our-pet", photo:"The book All About Biscuit on a living room rug, with a copy open to drawings of a golden puppy, next to a dog toy and leash", name:"All About Our Pet", short:"All About Biscuit",
  tags:["parents","kids"], forLine:"For a dog or cat the family loves, or one you're missing", card:"pet",
- tagline:"Send photos of your dog or cat and a few answers. We make a funny, true book about them: the favorite spot, the worst crime, the way they say hello. A gentle Forever edition remembers a pet you've lost.",
+ tagline:"The crying on the first night. The odd end of the couch. The window. It turns out your dog or cat has had a job this whole time, and nobody gave it to them. A funny, true-to-life story with your photos and your family in it. A gentle Forever edition remembers a pet you've lost.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 32 pages, free shipping on two books",
  pair:[["A copy for another family member","The same book, for a grown kid, a grandparent or the pet sitter who loved {Pet} too."],["A book for your other pet","{Pet}'s housemate gets a book of their own."]],
  facts:[["Who buys it","Pet families, and friends of someone who just lost a pet"],["The moment","A gotcha day, the holidays, or saying goodbye"],["Works for","Dogs and cats, any age"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["pet","birthday","holidays","just"],to:["family","child","friend","partner","parents","mom","dad"],from:["me","mekids","kids","family","group"]},
- time:{collect:2,make:3,needs:"10 to 20 photos of your pet and a few answers about them"},
- fields:[{k:"Pet",label:"Pet's name",def:"Biscuit"},{k:"Kind",label:"Dog or cat",type:"select",opts:["Dog","Cat"],def:"Dog"},{k:"Sex",label:"Boy or girl",type:"select",opts:["Boy","Girl"],def:"Boy"},{k:"Ed",label:"Edition",type:"select",opts:["All About","Forever (in memory)"],def:"All About"},{k:"Years",label:"Years with you",type:"number",min:1,max:25,def:9}],
- why:"Most families have hundreds of pet photos and nowhere to put them but a phone. This puts the best ones on a shelf, with the stories that go with them. And when a pet dies, the Forever edition gives the family something to hold that isn't another sympathy card.",
- how:[["Send photos","10 to 20 of your pet, the silly ones too."],["Answer a few questions","Favorite spot, worst crime, how they say hello, the nickname only your house uses."],["We make the book","A person on our team writes it around your answers, with crayon doodles drawn on your photos."],["See it first","You get every page to check and one free round of changes before we print."]],
- inside:["A cover with your pet, from your photo","The day they came home","Favorite spot, favorite toy, worst crime","How they say hello","A page of the family's best photos","In the Forever edition, a gentle last page and room for everyone to write a memory"],
- faq:[["Is the Forever edition sad?","Mostly it's happy, because it's about their whole life. Only the last page says goodbye, gently, in your family's words."],["Can I send it to a friend who lost a pet?","Yes. A few photos and the pet's name are enough. Leave the questions you can't answer blank, and we keep the book to what you know."],["What about other animals?","Dogs and cats first. Tell us about your rabbit and we'll see."],["Do you use AI to write it?","No. A person on our team writes it from your answers, and you check every page."]],
+ time:{collect:2,make:3,needs:"their name, a few taps and 3 or 4 photos of your pet"},
+ fields:[{k:"Pet",label:"Pet's name",def:"Biscuit"},{k:"Kind",label:"Dog or cat",type:"select",opts:["Dog","Cat"],def:"Dog"},{k:"Sex",label:"Boy or girl",type:"select",opts:["Boy","Girl"],def:"Boy"},{k:"Ed",label:"Edition",type:"select",opts:["All About","Forever (in memory)"],def:"All About"},{k:"Years",label:"Years with you",type:"number",min:1,max:25,def:9},{k:"Count",label:"How many people they keep track of",type:"number",min:2,max:9,def:4},{k:"Crime",label:"Worst crime",type:"select",opts:["The birthday cake","A whole stick of butter","Half a pizza","The holiday ham"],def:"The birthday cake"}],
+ why:"Most pet books list the cute things. This one explains them. Why the first night was so hard, why that end of the couch, why the door is such an event: it was all one job, and you were it. And when a pet dies, the Forever edition gives the family something to hold that isn't another sympathy card.",
+ how:[["Tap a few things","Their name, the years you've had, how many people they keep track of, and the worst crime."],["Read the whole story","Every page, free, right away."],["Add your photos","The first days, the favorite spot, the window. We draw crayon doodles on them."],["See it first","You get every page to check and one free round of changes before we print."]],
+ inside:["One story, about four minutes read aloud","The first night, and why it was so loud","The spot, the window and the worst crime, all explained","Your whole family, counted","A page for everyone who got counted to sign","In the Forever edition, a gentle ending where you do the counting"],
+ faq:[["Is the Forever edition sad?","Mostly it's happy, because it's about their whole life. Only the last pages say goodbye, gently."],["Can I send it to a friend who lost a pet?","Yes. The pet's name, a photo or two and how many people are in the family are enough."],["What about other animals?","Dogs and cats first. Tell us about your rabbit and we'll see."],["Do you use AI to write it?","Yes, as a tool, and we say so. The story is one we wrote and edited with AI's help, the details are your family's, and you check every page before it prints."]],
  sample:{title:"{Title}", caption:"Sample book. {Pet} and the family are made up.", spreads:[
   [{art:"pet",arg:"{Kind}"},{html:`<h4>{Title}</h4><p class="small">{Sub}</p><p>{Intro}</p>`}],
-  [{art:"kidHouse"},{html:`<p class="who">The day {he} came home</p><p>{Pet} was smaller than a shoebox and cried the whole way home. By bedtime {he} had picked a spot on the couch, and {he} has kept it for {YearsTxt}.</p>`}],
-  [{html:`<p class="who">Things {Pet} loves</p><p>{Loves}</p><p class="who">Worst crime</p><p>{Worst}</p>`},{art:"kidHeart"}],
-  [{art:"pet",arg:"{Kind}"},{html:`<p class="who">{LastQ}</p><p class="said">"{LastA}"</p><p class="small">{LastNote}</p>`}]
+  [{art:"kidHouse"},{html:`<p>Every day, we left. School. Work. The store.</p><p>Every day, {he} climbed up and looked out the window until we came back.</p><p>We told people {he} liked the birds.</p>`}],
+  [{html:`<p>Then one night somebody saw {him} come down the hall in the dark. {He} stopped at a door and looked in. Then {he} went to the next one.</p><p>{He} wasn't lost. {He} was counting.</p>`},{art:"kidHeart"}],
+  [{art:"pet",arg:"{Kind}"},{html:`<p>{Now1} {Now2}</p><p>{CountLine}</p><p>{EndLine}</p>`}]
  ]}
 },
 {
  id:"far-youve-come", gcopy:true, photo:"The book Look How Far You've Come, Nia on a desk with a graduation cap and flowers, with a copy open to watercolors of a girl walking to school", name:"Look How Far You've Come", short:"Look How Far You've Come, Nia",
  tags:["kids","parents"], forLine:"For a graduate, from preschool to high school", card:"grad",
- tagline:"One photo from every year, from the very first to the last, with a line about who they were that year. It ends with a letter from you. For preschool, kindergarten, 8th grade and high school graduations.",
+ tagline:"One photo from every year, and what was going on behind the camera when you took it: the blurry ones, the brake that wasn't there, the minute somebody went inside. It ends with an empty frame, so your graduate can finally take a picture of you.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 32 pages, free shipping on two books",
  pair:[["A copy for {Copy}","The same book, so {Copy} can see every year too."],["A book for a classmate","A best friend graduating the same day. Same book, their photos."]],
  facts:[["Who buys it","Parents, and grandparents who kept every school photo"],["The moment","Graduation day, and the summer before the next school"],["Works for","Preschool, kindergarten, 8th grade and high school"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["graduation","schoolyear"],to:["child"],from:["me","mekids","family"],ages:[4,18]},
  time:{collect:2,make:3,needs:"one photo from each year (the school picture is fine) and a short letter from you"},
  fields:[{k:"Kid",label:"Graduate's name",def:"Nia"},{k:"Stage",label:"Graduating from",type:"select",opts:["Preschool","Kindergarten","8th grade","High school"],def:"High school"},{k:"School",label:"School",def:"Maple Street"},{k:"From",label:"Letter from",def:"Mom and Dad"}],
- why:"Most families take a first-day photo every year and never see them side by side. Put in a row, they tell the story better than any speech: the missing teeth, the haircut year, the sudden height. The letter at the end is the part they keep.",
- how:[["Send one photo a year","The first-day photo, the school picture, or any photo from that year."],["Add a line for each year","What they loved, what they said, who the teacher was. Skip any year you like."],["Write the letter","A few lines or a page. We send a few questions if you're stuck, and your answers become the letter."],["See it first","You get every page to check and one free round of changes before we print."]],
- inside:["A cover with their photo from the first year and the last","One page for every year, with your line about it","A height chart drawn across the years","A page for friends and teachers to sign","Your letter, last"],
- faq:[["How many photos do I need?","One for each year: about 5 for preschool, 6 for kindergarten, 9 for 8th grade and 13 for high school. A missing year gets a drawing instead."],["What if I'm not good at writing letters?","We send a few questions, like what you hoped for on the first day and what surprised you most. Your answers become the letter, in your words."],["Can grandparents give it?","Yes. Anyone with the photos can make it, and a copy for the grandparents is half off."]],
+ why:"They've seen the first-day photos. They have no idea what was happening on the other side of them. This book tells them, one line a year, and then hands them the camera. The last frame is for the picture they take of you on graduation day.",
+ how:[["Send one photo a year","The first-day photo, the school picture, or any photo from that year."],["Tell us what the picture didn't show","One line a year: who was crying, who was late, what you said. We send a question for each year if you're stuck."],["Write the letter","A few lines or a page. We send a few questions if you're stuck, and your answers become the letter."],["See it first","You get every page to check and one free round of changes before we print."]],
+ inside:["A cover with their photo from the first year and the last","Every first-day photo, with what was happening behind the camera","A page for the year nobody got a picture","Pages for friends and teachers to sign","Your letter","An empty frame, for the picture they take of you"],
+ faq:[["How many photos do I need?","One for each year: about 5 for preschool, 6 for kindergarten, 9 for 8th grade and 13 for high school. A missing year gets its own page, and it's often the best one."],["What if I'm not good at writing letters?","We send a few questions, like what you hoped for on the first day and what surprised you most. Your answers become the letter, in your words."],["Can grandparents give it?","Yes. Anyone with the photos can make it, and a copy for the grandparents is half off."]],
  sample:{title:"Look How Far You've Come", caption:"Sample book. {Kid} and {School} are made up.", spreads:[
-  [{art:"grad",arg:"{Kid}"},{html:`<h4>Look How Far You've Come</h4><p class="small">{Kid}, {Stage} graduate, {School}</p><p>{N} years, one photo for each. This is the whole way here.</p>`}],
-  [{art:"kidSun"},{html:`<p class="who">{FirstLabel}</p><p>{FirstLine}</p>`}],
-  [{html:`<p class="who">{MidLabel}</p><p>{MidLine}</p>`},{art:"kidRocket"}],
-  [{art:"kidHeart"},{html:`<p class="who">A letter from {From}</p><p>{Letter}</p><p class="small">Love, {From}</p>`}]
+  [{art:"grad",arg:"{Kid}"},{html:`<h4>Look How Far You've Come</h4><p class="small">{Kid}, {Stage} graduate, {School}</p><p>You've seen the pictures. This book is about the side you couldn't see.</p>`}],
+  [{art:"kidSun"},{html:`<p class="who">{FirstLabel}</p><p>This is the ninth picture we took. The first eight are blurry. It wasn't the camera.</p>`}],
+  [{html:`<p class="who">{MidLabel}</p><p>"Can we do this fast?" you said. We did it fast. Then in the hall, where nobody could see, you leaned on us for one second. There's no picture of that one.</p>`},{art:"kidRocket"}],
+  [{art:"kidHeart"},{html:`<p>So here. You take this one. Stand where we stood. We'll go and stand by the door.</p><p class="small">Love, {From}</p>`}]
  ]}
 },
 {
@@ -194,22 +193,22 @@ window.HHGifts=[
 {
  id:"welcome-baby", gcopy:true, photo:"The book Welcome to the World, Luna on a nursery armchair, with a copy open to a watercolor moon and tiny footprints, next to a knit baby hat", name:"Welcome to the World", short:"Welcome to the World, Luna",
  tags:["kids","parents"], forLine:"For a new baby, from the parents or the shower guests", card:"kidBaby",
- tagline:"The first ultrasound, the nursery, the first photos and a letter from Mom and Dad, made into the baby's very first book. Shower guests can each add a wish and chip in together.",
+ tagline:"A letter that catches the baby up on everything that happened before they came. The stars. The dinosaurs. The socks in the box. The bag of flour you practiced on. With your ultrasound, your nursery and a line from everyone who's waiting.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 32 pages, free shipping on two books",
  pair:[["A copy for {Copy}","The same book, so the grandparents have the first pictures too."],["A Big Sister, Big Brother book","For the older child, so the new baby isn't the only one with a book."]],
  facts:[["Who buys it","Parents-to-be, and shower guests who want a gift that isn't on the registry"],["The moment","A baby shower, or the first weeks home"],["Works for","Before the birth or after"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["baby"],to:["family","parents","friend","child","mom","dad"],from:["me","group","family","mekids"]},
  time:{collect:2,make:3,needs:"the ultrasound or first photos, a photo of the nursery, and a short letter from the parents"},
  fields:[{k:"Baby",label:"Baby's name or nickname",def:"Luna"},{k:"Due",label:"The baby is",type:"select",opts:["Coming soon","Already here"],def:"Coming soon"},{k:"From",label:"Letter from",def:"Mom and Dad"}],
- why:"Baby gifts get outgrown in a month. This one gets read for years, and it holds the parts nobody else saves: the fuzzy first picture, the room before anyone slept in it, what the parents hoped for before they'd met. Guests at a shower can each write a wish and chip in, so it comes from all of them.",
+ why:"Baby gifts get outgrown in a month. This one gets read for years, and it holds the parts nobody else saves: the fuzzy first picture, the room before anyone slept in it, what the parents hoped for before they'd met. Guests at a shower can each add one thing the baby missed and chip in, so it comes from all of them.",
  how:[["Send the first pictures","The ultrasound, the nursery, the bump, or the first photos if the baby is here."],["Write the letter","A few lines or a page. We send a few questions if you're stuck, and your answers become the letter."],["Guests add a wish","Share one link at the shower. Each guest writes one line and can chip in toward the book."],["See it first","You get every page to check and one free round of changes before we print."]],
- inside:["A cover with the first picture","The ultrasound, the bump and the nursery","Who's waiting to meet them","A page of wishes from family and friends","The letter from Mom and Dad, last"],
+ inside:["The whole story so far, starting with the stars","The ultrasound, the bump and the nursery","How you told everyone","A page of what family and friends say the baby missed","Your letter","A page for the day they came"],
  faq:[["We haven't picked a name.","Use a nickname or just \"Baby\". You can send the real name before we print."],["Can shower guests give it together?","Yes. One person starts it, shares one link, and each guest writes a wish and adds what they like toward it."],["The baby is already here.","Even better. Pick Already here and we use the first photos alongside the ultrasound."]],
  sample:{title:"Welcome to the World, {Baby}", caption:"Sample book. {Baby} and the family are made up.", spreads:[
-  [{art:"kidBaby"},{html:`<h4>Welcome to the World, {Baby}</h4><p class="small">{Sub}</p><p>Before we ever saw you, we were already getting ready for you.</p>`}],
-  [{html:`<p class="who">The first picture of you</p><p>Fuzzy, black and white, and about the size of a lime. We put it on the fridge anyway, and we showed everyone.</p>`},{art:"kidSun"}],
-  [{art:"kidHouse"},{html:`<p class="who">Your room</p><p>Yellow walls, one very soft rabbit, and a chair by the window where somebody will rock you at three in the morning. We already practiced.</p>`}],
-  [{art:"kidHeart"},{html:`<p class="who">A letter from {From}</p><p>{Letter}</p>`}]
+  [{art:"kidBaby"},{html:`<h4>Welcome to the World, {Baby}</h4><p class="small">{Sub}</p><p>You're new, so you'll have some catching up to do.</p>`}],
+  [{html:`<p>First there were stars. That part took a long time.</p><p>Then there were dinosaurs. You missed the dinosaurs. Everybody did, so don't feel bad.</p>`},{art:"kidSun"}],
+  [{art:"kidHouse"},{html:`<p>You missed us practicing. We rocked a bag of flour at three in the morning.</p><p>The flour slept beautifully. We're told that you may be different.</p>`}],
+  [{art:"kidHeart"},{html:`<p>You missed almost everything, {Baby}.</p><p>You're just in time for the good part.</p><p class="small">Love, {From}</p>`}]
  ]}
 },
 {
@@ -267,23 +266,23 @@ window.HHGifts=[
  ]}
 },
 {
- id:"family-epic", gcopy:true, look:3, photo:"The comic book The Parkers and the Gator of Caddo Lake on a lake dock, with a copy open to comic panels of a family canoe trip", name:"The Family Epic", short:"The Parkers and the Gator of Caddo Lake",
+ id:"family-epic", gcopy:true, photo:"The comic book The Parkers and the Gator of Caddo Lake on a lake dock, with a copy open to comic panels of a family canoe trip", name:"The Family Epic", short:"The Parkers and the Gator of Caddo Lake",
  tags:["kids","parents"], forLine:"For the whole family, about a trip you took", card:"lake",
- tagline:"Send photos and the story of a real family trip. We turn it into a comic book where your family are the heroes, and the dramatic parts get more dramatic.",
+ tagline:"Your real family trip as a comic book. One person tells it, very proudly, and the pictures show what actually happened. The captions say you steered in a straight line. The pictures saw everything.",
  price:49, priceNote:"Comic book hardcover, 32 pages, free shipping on two books",
  pair:[["A copy for the grandparents","The same adventure, for the house the kids visit most."],["An epic for the cousins","Their family gets their own adventure."]],
  facts:[["Who buys it","Parents, after a trip the kids still talk about"],["The moment","Holidays, a birthday, the end of summer"],["Best for kids aged","4 to 14"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["holidays","birthday","just","schoolyear"],to:["child","family"],from:["me","family","mekids"],ages:[4,14]},
  time:{collect:3,make:7,needs:"the story of the trip in a few sentences, and clear photos of each person"},
  fields:[{k:"Family",label:"Family name",def:"Parkers"},{k:"Place",label:"Where you went",def:"Caddo Lake"},{k:"Kid",label:"A child's name",def:"Junie"},{k:"Age",label:"Their age",type:"number",min:2,max:17,def:7}],
- why:"Kids retell the trip for years, getting the gator bigger each time. This makes it official. It's the one we're least sure of: drawing the same faces right on every page is hard, so we'd test it before selling it.",
- how:[["Tell us the trip","Where you went, who was there and the one moment everyone retells."],["Send photos","A few clear photos of each person and some from the trip."],["We draw the episode","A person on our team writes and draws it in our comic style."],["See it first","Every page, with one round of changes."]],
- inside:["A cover where you're the heroes","The real trip, told as an adventure","Each person's character page","A \"true story, mostly\" page with your real photos"],
+ why:"Every family has two versions of the trip: the one the driver tells, and the one everybody else tells. This prints both at once, and the reader is in on it. It's the one we're least sure of: drawing the same faces right on every page is hard, so we'd test it before selling it.",
+ how:[["Pick who tells it","Whoever is surest that everything went fine."],["Tell us the trip","Where you went, who was there and what really happened."],["Send photos","A few clear photos of each person and some from the trip."],["See it first","Every page, with one round of changes."]],
+ inside:["A cover where you're the heroes","The official version, in the captions","The true version, in the pictures","Each person's character page","A correction from your child","A page where everybody else writes what really happened"],
  faq:[["Will the faces look like us?","That's the risk. We'd only sell it once our test books look right."],["Can we pick the style?","One house comic style at first."]],
  sample:{title:"The {Family} and the Gator of {Place}", caption:"Sample book. The {Family} are made up.", spreads:[
-  [{art:"lake"},{html:`<h4>The {Family} vs. the Gator of {Place}</h4><p class="small">Episode 1</p><p>Starring Dad (captain), Mom (navigator) and {Kid}, age {Age} (gator expert).</p>`}],
-  [{art:"comic"},{html:`<p class="who">Based on a true story. Mostly.</p><p>The gator was a log. {Kid} still says it blinked.</p>`}],
-  [{html:`<p class="who">{Kid}'s field notes</p><p class="said">"Gators are 100 feet. This one was 99."</p>`},{art:"kidDino"}]
+  [{art:"lake"},{html:`<h4>The {Family} and the Gator of {Place}</h4><p class="small">Episode 1</p><p>Written by Dad. Drawn by somebody who was there.</p>`}],
+  [{art:"comic"},{html:`<p>I steered in a straight line. At one point we passed a log.</p>`}],
+  [{html:`<p class="who">A correction from {Kid}, age {Age}</p><p class="said">"Page 11. That was not a log."</p>`},{art:"kidDino"}]
  ]}
 }
 ];

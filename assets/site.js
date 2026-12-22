@@ -130,7 +130,7 @@ function siblingVars(g,o){const n=Math.max(2,Math.min(5,g.sibSize||parseInt(o.Si
   Object.assign(o,{nn:String(n),n:WORDS[n],n1:WORDS[n+1],Kids:list(ks),Rest:list(ks.slice(1)),KL:ks[n-1],Kid:list(ks),Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa",
     SignLines:ks.map(k=>`<span><i></i>${esc(k)}</span>`).join(""),RemMid:n>2?esc([`${ks[1]} remembered who threw up.`,`${ks[2]} remembered whose hat blew away.`,`${ks[3]} remembered a bucket, and what it was for.`].slice(0,n-2).join(" ")):"They both remembered who threw up.",
     /* the middle children share the lines out: P is the third child and Q the fourth, and in a smaller family both are the second. The last child (KL) never talks to P, Q or Sib2 on a page, because with two children they are the same one. */
-    P:n>3?ks[2]:ks[1],Q:n>4?ks[3]:ks[1],...(c=>({C1:c[0],C2:c[1],C3:c[2]}))(n>2?ks.slice(-3):[ks[1],ks[0],ks[1]]),
+    P:n>3?ks[2]:ks[1],PN:n>3?"3":"2",Q:n>4?ks[3]:ks[1],...(c=>({C1:c[0],C2:c[1],C3:c[2]}))(n>2?ks.slice(-3):[ks[1],ks[0],ks[1]]),
     Jobs:(n<3?[["Pencil",0],["Lookout and flashlight",1]]:[["Pencil",0],["Lookout",1],...(n>3?[["Pillows",2]]:[]),...(n>4?[["Snacks",3]]:[]),["Flashlight",n-1]]).map(([j,i])=>`${j}: ${esc(ks[i])}.`).join("<br>"),
     HandsSay:ks.slice(0,-1).join(", ")+", me",PointRest:n<3?ks[1]:ks.slice(1,-1).join(", and at ")+", and at "+ks[n-1],GoodNights:ks.map(k=>"Good night, "+k).join(". "),KLUp:ks[n-1].toUpperCase()});
   if(o.Skin!==undefined)o.SkinKey={Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"";
@@ -200,10 +200,12 @@ function storyHtml(g,o,h,base){return fill(h.replace(/\{(SparkText|HumText|Creak
 /* A picture page can also carry words, and one 2:1 picture can run across both pages:
    left {img:"b16",wide:"l"}, right {img:"b16",wide:"r",html:"<p>...</p>",at:"tr",ink:"dark"}. at: tl t tr bl b br. ink: dark or light. Keep faces and words out of the middle 6%. */
 /* A name set on a blank surface inside a picture (a door sign, a cup): {img:"b3",tags:[{t:"{Kid}",x:62,y:30,w:18,h:6,r:-4,ink:"#3a3340",f:"hand"}]}.
-   x and y are the middle of the surface, w and h its size, all in % of the picture (on a wide picture x and w run 0 to 200). Long names shrink to fit w; a very long double name uses its first part. f: hand, print or caps. */
+   x and y are the middle of the surface, w and h its size, all in % of the picture (on a wide picture x and w run 0 to 200). Long names shrink to fit w; a very long double name uses its first part. f: hand, print or caps. n:[4,5] shows it only for that many children. */
 const TAGF={hand:'"Caveat","Segoe Print",cursive',print:'"Fraunces",Georgia,serif',caps:'"Fraunces",Georgia,serif'};
 function storyTags(o,p){if(!p.tags||!p.tags.length)return "";const W=p.wide?200:100;
-  return `<svg class="lay name-tags" viewBox="0 0 ${W} 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${p.tags.map(u=>{const kid=String(o.Kid||""),raw=fill(u.t||"{Kid}",[...kid].length>12&&/[\s-]/.test(kid)?Object.assign({},o,{Kid:kid.split(/[\s-]/)[0]}):o),t=u.f==="caps"?raw.toUpperCase():raw,n=Math.max(1,[...t.replace(/&[^;]+;/gi,"x")].length),s=Math.min(u.h||8,(u.w||20)/(n*(u.f==="hand"||!u.f?.46:u.f==="caps"?.74:.58)));
+  /* one child of several: the first part of a very long double name */
+  if(o.Sib1&&o.nn){o=Object.assign({},o);[1,2,3,4,5].forEach(i=>{const s=String(o["Sib"+i]||"");if([...s].length>12&&/[\s-]/.test(s))o["Sib"+i]=s.split(/[\s-]/)[0];});}
+  return `<svg class="lay name-tags" viewBox="0 0 ${W} 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${p.tags.filter(u=>!u.n||u.n.includes(+o.nn)).map(u=>{const kid=String(o.Kid||""),raw=fill(u.t||"{Kid}",[...kid].length>12&&/[\s-]/.test(kid)?Object.assign({},o,{Kid:kid.split(/[\s-]/)[0]}):o),t=u.f==="caps"?raw.toUpperCase():raw,n=Math.max(1,[...t.replace(/&[^;]+;/gi,"x")].length),s=Math.min(u.h||8,(u.w||20)/(n*(u.f==="hand"||!u.f?.46:u.f==="caps"?.74:.58)));
     return `<text x="${u.x}" y="${u.y}" font-size="${s.toFixed(2)}" text-anchor="middle" dominant-baseline="central" fill="${u.ink||"#3a3340"}"${u.r?` transform="rotate(${u.r} ${u.x} ${u.y})"`:""} style="font-family:${TAGF[u.f]?TAGF[u.f].replace(/"/g,"'"):TAGF.hand.replace(/"/g,"'")};font-weight:500">${t}</text>`;}).join("")}</svg>`;}
 function storyPage(g,o,p,base){const im=p.img?`<img src="${base}${fill(p.img,o)}.webp" alt="" decoding="async">`:"",
   words=p.img&&p.html?`<div class="wt at-${p.at||"t"}${p.ink==="light"?" lt":""}">${storyHtml(g,o,p.html,base)}</div>`:"",

@@ -1479,5 +1479,62 @@
     }
    ]
   }
+ },
+ {
+  "handle": "the-one-second-ouch",
+  "input": {
+   "title": "The One-Second Ouch",
+   "handle": "the-one-second-ouch",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "doctor visits",
+    "one hard thing",
+    "book"
+   ],
+   "descriptionHtml": "<p>\"Will it hurt?\" \"Yes. For about one second.\" A funny, honest book for the days before a shot, starring your child, who is dressed as a bee at the time.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 3 to 7</strong></p><h3>How it works</h3><ol><li><strong>Tap the details.</strong> Who takes them, where they&rsquo;d like to look, which bandage, and a pet who can sneeze.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made in the USA.</li><li><strong>Read it before the visit.</strong> Then look for one-second things together, and fill in the plan at the back.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>Your child as the bee, with their own skin and hair</li><li>A pet you know, sneezing for science</li><li>The nurse&rsquo;s real name, if you know it</li><li>Three different middles, for kids who look, kids who look away, and kids who like a ceiling</li><li>A shot plan to fill in and take along</li><li>A short page for the grown-up</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does the child look like mine?</strong><br>You pick the skin, the hair style and the hair color. It&rsquo;s a drawn picture, not a portrait. The bee costume comes with the book.</p><p><strong>Do you show the needle?</strong><br>Only if you tap \"At the shot.\" Then it&rsquo;s one small drawing, on a tray. In the other two versions you never see it.</p><p><strong>Will this stop my child from being scared?</strong><br>No book can promise that. It gives you honest words, and a few things to do while you wait.</p><p><strong>What if they&rsquo;re terrified of needles?</strong><br>Call the doctor&rsquo;s office before you go. They have ways to help, like numbing cream. This is a story, not a treatment.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It&rsquo;s the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "The One-Second Ouch | Hero House Books",
+    "description": "A funny, honest personalized book for kids getting a shot, ages 3 to 7. Yes, it hurts, for about one second. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/one-second-ouch.webp",
+     "alt": "The book The One-Second Ouch on a table beside a warm lamp, with a copy open to a picture from the story",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "59.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

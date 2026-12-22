@@ -64,7 +64,7 @@ if(part==="interior"){
   document.head.insertAdjacentHTML("beforeend","<style>@page{size:8.75in 8.75in}</style>");
   out.innerHTML=pages.map(h=>`<div class="ppg book ${cls}"><div class="spread">${h}</div></div>`).join("");
 }else{
-  const W=+q.get("w")||19,H=+q.get("h")||10.25,sp=+q.get("spine")||.25,wrap=.75,fw=(W-sp)/2,t=P.fill(g.sample.title,o);
+  const W=+q.get("w")||19,H=+q.get("h")||10.25,sp=+q.get("spine")||.25,wrap=.75,fw=(W-sp)/2,t=P.fill(g.sample.title,o).replace(/[\w’']+-[\w’']+/g,'<span style="white-space:nowrap">$&</span>');
   document.head.insertAdjacentHTML("beforeend",`<style>@page{size:${W}in ${H}in}</style>`);
   out.innerHTML=`<div class="cv${g0.sample.day?" day":""}" style="width:${W}in;height:${H}in"><div class="back" style="width:${fw}in;padding:0 ${wrap+.3}in;box-sizing:border-box"><p>${P.fill((P.ES?g0.backEs:g0.back)||g.sample.title,o)}</p><p class="m">Hero House Books</p></div>
    <div class="sp" style="left:${fw}in;width:${sp}in"><span>${t}</span></div><div class="front" style="width:${fw}in"><img src="${base}${S[0][0].img}.webp" alt="">${(S[0][0].lay||"").includes("s")||(S[0][0].lay||"").includes("h")?[...new DOMParser().parseFromString(P.storyPage(g,o,S[0][0],base),"text/html").querySelectorAll(".lay")].map(i=>i.outerHTML).join(""):""}<h1 style="left:.5in;right:${wrap+.5}in;top:${wrap+.55}in">${t}</h1></div>

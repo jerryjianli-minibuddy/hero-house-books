@@ -56,7 +56,7 @@ function vars(g,given){
       Letter:little?`You walked in on the first day holding the door frame. You walk out holding hands with your best friends. ${S[1]} is lucky to get you.`:st==="8th grade"?"You were the smallest one in that first photo. Look at you now. High school is lucky to get you.":"Thirteen first days, and we took a photo every time, even when you rolled your eyes. We'd do every one of them again. Wherever you go next is lucky to get you."});}
   if(o.Stall!==undefined&&o.Buddy!==undefined){const low=x=>x.charAt(0).toLowerCase()+x.slice(1);
     /* StallSay is the same excuse in front of "said Bedtime": a full stop turns into a comma */
-    Object.assign(o,{BuddyImg:String(o.Buddy).toLowerCase(),StallSay:o.Stall.replace(/\.$/,","),loves:low(o.Loves),last:low(o.Last),Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});}
+    Object.assign(o,{BuddyImg:String(o.Buddy).toLowerCase(),SkinKey:{Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"",HairKey:{Black:"black",Blond:"blond",Red:"red"}[o.Hair]||"brown",StallSay:o.Stall.replace(/\.$/,","),loves:low(o.Loves),last:low(o.Last),Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});}
   return o;
 }
 const V=(g,given)=>ES?HHEs.vars(g,vars(g,given)):vars(g,given);
@@ -119,11 +119,13 @@ function book(el,g,given){
   el.innerHTML=`<div class="spread" aria-live="polite"></div><div class="pager"><button type="button" data-p="-1">${L("Back","Atrás")}</button><span></span><button type="button" data-p="1">${L("Next","Siguiente")}</button></div><p class="notice"></p>`;
   const sp=el.querySelector(".spread"),lab=el.querySelector(".pager span"),[b,f]=el.querySelectorAll(".pager button"),note=el.querySelector(".notice");
   let o=V(g,given);
-  const page=p=>p.img?`<div class="page art-page img-page"><img src="${root}assets/books/${g.id}/${fill(p.img,o)}.webp" alt="" decoding="async"></div>`:p.art?`<div class="page art-page">${art(fill(p.art,o),p.arg?p.arg.replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m):undefined)}</div>`:`<div class="page">${fill(p.html,o)}</div>`;
+  /* the hero's skin and hair are thin color layers over the same picture (assets/books/<id>/hero); light skin is the picture itself */
+  const lays=p=>{const f=fill(p.img||"",o).split("-")[0];return (p.lay||"").split("").map(c=>c==="s"?o.SkinKey&&`sk-${f}-${o.SkinKey}`:`hr-${f}-${o.HairKey}`).filter(Boolean).map(x=>`${root}assets/books/${g.id}/hero/${x}.webp`);};
+  const page=p=>p.lay?`<div class="page art-page img-page"><div class="lay-box"><img src="${root}assets/books/${g.id}/${fill(p.img,o)}.webp" alt="" decoding="async">${lays(p).map(u=>`<img class="lay" src="${u}" alt="">`).join("")}</div></div>`:p.img?`<div class="page art-page img-page"><img src="${root}assets/books/${g.id}/${fill(p.img,o)}.webp" alt="" decoding="async"></div>`:p.art?`<div class="page art-page">${art(fill(p.art,o),p.arg?p.arg.replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m):undefined)}</div>`:`<div class="page">${fill(p.html,o)}</div>`;
   if(g.sample.night)el.classList.add("bedtime","night-book");
   /* phones show one page at a time (q counts single pages), and the page turns over from its left edge */
   let one=false,q=0;const P=n*2;
-  function show(){const s=g.sample.spreads[i];sp.classList.toggle("one",one);sp.innerHTML=one?page(s[q%2]||s[0]):s.map(page).join("");
+  function show(){const s=g.sample.spreads[i];(g.sample.spreads[i+1]||[]).forEach(p=>lays(p).forEach(u=>{new Image().src=u;}));sp.classList.toggle("one",one);sp.innerHTML=one?page(s[q%2]||s[0]):s.map(page).join("");
     lab.textContent=one?L(`Page ${q+1} of ${P}`,`Página ${q+1} de ${P}`):L(`Spread ${i+1} of ${n}`,`Páginas ${i+1} de ${n}`);
     b.disabled=one?q===0:i===0;f.disabled=one?q===P-1:i===n-1;
     note.innerHTML=fill(g.sample.caption,o)+(g.sample.link?` <a href="${root}${g.sample.link[1].replace("../","")}">${esc(g.sample.link[0])}</a>`:"");}

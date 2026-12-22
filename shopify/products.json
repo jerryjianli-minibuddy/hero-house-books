@@ -866,7 +866,7 @@
   "input": {
    "title": "The Other Sock",
    "handle": "the-other-sock",
-   "status": "DRAFT",
+   "status": "ACTIVE",
    "vendor": "Hero House Books",
    "productType": "Personalized book",
    "tags": [
@@ -1164,7 +1164,7 @@
    "files": [
     {
      "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/boring-day.webp",
-     "alt": "The book The Most Boring Day in the World on a small table by a window with a child's backpack and a gray rock, with a copy open to a picture from the story",
+     "alt": "The book The Most Boring Day in the World on a wooden bench beside a child's green backpack, a lunch box and a small gray rock, with a copy open to the worm and the pickup",
      "contentType": "IMAGE"
     }
    ],
@@ -1221,7 +1221,7 @@
    "files": [
     {
      "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/loudest-no.webp",
-     "alt": "The book The Loudest No on Maple Street on a kitchen table beside a plate of toast, with a copy open to a picture from the story",
+     "alt": "The book The Loudest No on Maple Street on porch steps with fallen leaves and yellow boots, with a copy open to the bus stop bench",
      "contentType": "IMAGE"
     }
    ],
@@ -1278,7 +1278,7 @@
    "files": [
     {
      "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/night-shift.webp",
-     "alt": "The book The Night Shift on a bedside table with a flashlight and a metal colander, with a copy open to a picture from the story",
+     "alt": "The book The Night Shift on a bedside table with a lamp, a flashlight and a metal colander, with a copy open to the fridge and the dishwasher at work",
      "contentType": "IMAGE"
     }
    ],

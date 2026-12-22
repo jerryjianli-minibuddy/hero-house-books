@@ -246,7 +246,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"other-sock", draft:true, back:"Somebody knows where the sock is. Nobody is asking {Kid}.", backEs:"Alguien sabe dónde está el calcetín. Nadie le pregunta a {Kid}.", gcopy:true, sibIdx:1, sib:["A sock book for {Kid}\u2019s brother, sister or cousin","Same missing sock, their name, their word, their own people asleep in the laundry."], photo:"The book Nora's Other Sock on a nightstand beside a warm lamp and a plush bunny, with a copy open to a picture from the story", name:"The Other Sock", short:"Nora's Other Sock",
+ id:"other-sock", back:"Somebody knows where the sock is. Nobody is asking {Kid}.", backEs:"Alguien sabe dónde está el calcetín. Nadie le pregunta a {Kid}.", gcopy:true, sibIdx:1, sib:["A sock book for {Kid}\u2019s brother, sister or cousin","Same missing sock, their name, their word, their own people asleep in the laundry."], photo:"The book Nora's Other Sock on a nightstand beside a warm lamp and a plush bunny, with a copy open to a picture from the story", name:"The Other Sock", short:"Nora's Other Sock",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 0 to 2", card:"kidSun",
  tagline:"The whole family hunts for one missing sock, and one by one they fall asleep looking. The baby knows exactly where it is, and has been saying so all along.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 28 pages, one very short story, free shipping at $69",
@@ -259,7 +259,7 @@ window.HHGifts=[
  how:[["Tell us their word","Their name, the sound they make all day, and who lives at your house."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made in the USA."]],
  inside:["One story, about two minutes read aloud","The word or sound they say all day, which turns out to matter","Your own people, asleep on the job one after another","Your dog, your cat or a teddy bear, by name","A sock to point at, hiding in plain sight","A small note for whoever is reading, on how to use your eyes"],
  faq:[["Is it a board book?","No. It's a hardcover with paper pages, made for reading on a lap. Keep it out of reach of anyone who eats paper."],["Will the grown-ups look like us?","You only see feet, socks, slippers and lumps under the laundry, so they can be anybody's family. You pick the baby's skin color."],["What if we don't have a pet?","Pick the teddy bear. The teddy bear is no help either."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
- sample:{title:"{Kid}'s Other Sock", caption:"Sample book. {Kid} and the family are made up. Change the word or the names above and the story changes.", night:true, big:true, day:true, spreads:[
+ sample:{title:"{Kid}'s Other Sock", caption:"Sample book. {Kid} and the family are made up. Change the word or the names above and the story changes.", night:true, big:true, day:true, bleed:true, spreads:[
   [{img:"cover",lay:"s"},{html:`<h4>{Kid}'s Other Sock</h4><p class="small">For whoever is reading: when the book says two eyes, open yours wide. One eye, close one. No eyes, close them both and wait.</p><p class="small">When {Kid} says "{Word}", nobody listens. That part is important.</p>`}],
   [{img:"b1",lay:"s"},{html:`<p>One sock on.</p><p>One sock off.</p><p>"Uh-oh," said {A}. "Where is {Kid}'s other sock?"</p><p>"{Word}" said {Kid}.</p>`}],
   [{img:"b2",lay:"s"},{html:`<p>{A} looked under the couch.</p><p>"{Word}" said {Kid}.</p><p>{A} looked with two eyes.<br>One eye.<br>No eyes.</p><p>Shhh.</p>`}],
@@ -271,7 +271,7 @@ window.HHGifts=[
   [{img:"b8",lay:"s"},{html:`<p>The other sock!</p><p>"{Word}" said {Kid}, who had been saying so all along.</p><p>{Kid} put it on.</p><p>It went on a hand. That counts.</p>`}],
   [{img:"b9",lay:"s"},{html:`<p>{Kid} went to show {A}.</p><p>{A} opened one eye.<br>{A} opened two eyes.</p><p>"There you are," said {A}.</p><p>And {A} didn't mean the sock.</p>`}],
   [{img:"b10",lay:"s"},{html:`<p>Then it was {Kid}'s turn.</p><p>{Kid} looked with two eyes.<br>One eye.<br>No eyes.</p><p>Shhh.</p>`}],
-  [{html:`<p>One sock on.</p><p>One sock off.</p><p class="gn-last">Goodnight, {Kid}.</p>`},{img:"b11"}]
+  [{html:`<p>One sock on.</p><p>One sock off.</p><p class="gn-last">Goodnight, {Kid}.</p>`},{img:"b11",lay:"s"}]
  ]}
 },
 {

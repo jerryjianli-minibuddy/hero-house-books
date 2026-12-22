@@ -158,7 +158,7 @@ g["other-sock"]={name:"El otro calcetín",forLine:"Para la hora de dormir, de 0 
  tagline:"Toda la familia busca un calcetín perdido y, uno por uno, se van quedando dormidos. El bebé sabe perfectamente dónde está, y lleva todo el cuento diciéndolo.",
  f:{Kid:["Nombre del bebé"],Skin:["Su piel"],Word:["La palabra o el sonido que dice todo el día","¡Ba!"],A:["Quién lo acuesta","Mamá"],B:["Quién más ayudaría a buscar","Papá"],C:["Quién se sienta en el sillón grande","Abuela"],Fourth:["Quién más vive en tu casa"],D:["Cómo se llama","Canelo"]},
  pair:[["Una copia para {Copy}","El mismo cuento, para el sillón grande de casa de los abuelos."],["Un libro para un hermano o una hermana","El mismo calcetín perdido, con su nombre y su propia palabra."]],
- sample:{title:"El otro calcetín de {Kid}",caption:"Libro de muestra. {Kid} y la familia son inventados. Cambia la palabra o los nombres y el cuento cambia.",night:true,big:true,day:true,spreads:[
+ sample:{title:"El otro calcetín de {Kid}",caption:"Libro de muestra. {Kid} y la familia son inventados. Cambia la palabra o los nombres y el cuento cambia.",night:true,big:true,day:true,bleed:true,spreads:[
   [{img:"cover",lay:"s"},{html:`<h4>El otro calcetín de {Kid}</h4><p class="small">Para quien lee: cuando el libro diga dos ojos, ábrelos mucho. Un ojo, cierra uno. Ningún ojo, cierra los dos y espera.</p><p class="small">Cuando {Kid} dice "{Word}", nadie hace caso. Eso es importante.</p>`}],
   [{img:"b1",lay:"s"},{html:`<p>Un calcetín sí.</p><p>Un calcetín no.</p><p>"Ay", dijo {A}. "¿Dónde está el otro calcetín de {Kid}?"</p><p>"{Word}", dijo {Kid}.</p>`}],
   [{img:"b2",lay:"s"},{html:`<p>{A} buscó debajo del sofá.</p><p>"{Word}", dijo {Kid}.</p><p>{A} buscó con dos ojos.<br>Con un ojo.<br>Con ningún ojo.</p><p>Shhh.</p>`}],
@@ -170,7 +170,7 @@ g["other-sock"]={name:"El otro calcetín",forLine:"Para la hora de dormir, de 0 
   [{img:"b8",lay:"s"},{html:`<p>¡El otro calcetín!</p><p>"{Word}", dijo {Kid}, que lo había dicho desde el principio.</p><p>{Kid} se lo puso.</p><p>En una mano. También cuenta.</p>`}],
   [{img:"b9",lay:"s"},{html:`<p>{Kid} fue a enseñárselo a {A}.</p><p>{A} abrió un ojo.<br>{A} abrió dos ojos.</p><p>"Aquí estás", dijo {A}.</p><p>Y no se lo decía al calcetín.</p>`}],
   [{img:"b10",lay:"s"},{html:`<p>Entonces le tocó a {Kid}.</p><p>{Kid} miró con dos ojos.<br>Con un ojo.<br>Con ningún ojo.</p><p>Shhh.</p>`}],
-  [{html:`<p>Un calcetín sí.</p><p>Un calcetín no.</p><p class="gn-last">Buenas noches, {Kid}.</p>`},{img:"b11"}]]}};
+  [{html:`<p>Un calcetín sí.</p><p>Un calcetín no.</p><p class="gn-last">Buenas noches, {Kid}.</p>`},{img:"b11",lay:"s"}]]}};
 g["goes-first"]={name:"Alguien tiene que ir primero",forLine:"Para la hora de dormir, de 2 a 5 años",
  tagline:"Toda la calle está despierta porque toda la calle está despierta. Nadie apaga su luz hasta que la apague alguien más. Tu hijo la apaga primero, y descubre lo que había detrás de las luces.",
  f:{Kid:["Nombre del niño o la niña"],Light:["El color de su luz"],Skin:["Su piel"],HairCut:["Su peinado"],Hair:["Color del pelo"],Buddy:["Su peluche para dormir"],Street:["Su calle","la calle Maple"],Neighbor:["Un vecino que conozca","Don Beto"],Far:["Alguien que se desvelaría por él o ella","Abuela"],Tuck:["Quién se duerme al último en su casa","Mamá"]},

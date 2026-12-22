@@ -35,12 +35,12 @@ function vars(g,given){
   if(o.Years!==undefined)o.Years=String(Math.max(1,parseInt(o.Years,10)||1));
   if(o.Sib!==undefined){o.sib=o.Sib.toLowerCase();o.Initial=(o.Kid||"M").charAt(0).toUpperCase();
     Object.assign(o,{AgeYrs:age===1?"one whole year":`${WORDS[Math.max(1,age)]} whole years`,door:String(o.Door).toLowerCase(),DoorKey:String(o.Door).toLowerCase()});}
-  if(o.Pet!==undefined){const f=o.Sex==="Girl",dog=o.Kind!=="Cat",mem=/^Forever/.test(o.Ed||""),kind=dog?"dog":"cat",yt=o.Years==="1"?"1 year":o.Years+" years",P=o.Pet,num=Math.max(2,Math.min(9,parseInt(o.Count,10)||4)),he=f?"she":"he";
+  if(o.Pet!==undefined){const f=o.Sex==="Girl",dog=o.Kind!=="Cat",mem=/^Forever/.test(o.Ed||""),kind=dog?"dog":"cat",yt=o.Years==="1"?"1 year":o.Years+" years",P=o.Pet,crew=String(o.Crew||"").split(/\s*(?:,|&|\band\b|\by\b)\s*/i).filter(Boolean).slice(0,9),num=Math.max(2,Math.min(9,parseInt(o.Count,10)||4)),he=f?"she":"he";
     Object.assign(o,{he:f?"she":"he",He:f?"She":"He",his:f?"her":"his",His:f?"Her":"His",kind,YearsTxt:yt,him:f?"her":"him",Kept:mem?"kept it for "+yt:"has kept it ever since",Hello:dog?"The back half wags first. Then the front half falls over.":"One slow blink from the top of the fridge, then a thump, then a lot of talking.",Copy:"another family member",CopyShort:"another family member",
       Title:mem?`Forever Our Good ${f?"Girl":"Boy"}`:`All About ${P}`,
       Sub:mem?`${P}, our ${kind}. ${+o.Years<=18?cap(WORDS[+o.Years]):o.Years} good year${o.Years==="1"?"":"s"}.`:`Our ${kind}, ${yt} and counting`,
       Has:mem?"had":"has",crime:String(o.Crime).charAt(0).toLowerCase()+String(o.Crime).slice(1),
-      CountLine:WORDS.slice(1,num+1).map(w=>cap(w)+".").join(" "),
+      CountLine:crew.length>1?crew.map(n=>n.replace(/\.$/,"")+".").join(" "):WORDS.slice(1,num+1).map(w=>cap(w)+".").join(" "),
       Now1:mem?`${cap(he)} did it every night for ${yt}. ${cap(he)} never lost one of us.`:"Now that we know, we help.",
       Now2:mem?"We do the counting now. Last thing at night, somebody stops at every door.":`Last thing at night, somebody goes down the hall and stops at every door, and ${P} comes along to check our work.`,
       EndLine:mem?`And ${P}. Always ${P}.`:`And ${P}. That’s everybody.`,
@@ -199,11 +199,17 @@ function storyLays(g,o,p,base){const f0=fill(p.img||"",o),f=g.siblings?f0:f0.spl
 function storyHtml(g,o,h,base){return fill(h.replace(/\{(SparkText|HumText|CreakText|PaneText|LookText|SignLines|Jobs|RemMid|FightText|BackText)\}/g,(m,k)=>o[k]||""),o).replace(/\{base\}/g,base);}
 /* A picture page can also carry words, and one 2:1 picture can run across both pages:
    left {img:"b16",wide:"l"}, right {img:"b16",wide:"r",html:"<p>...</p>",at:"tr",ink:"dark"}. at: tl t tr bl b br. ink: dark or light. Keep faces and words out of the middle 6%. */
+/* A name set on a blank surface inside a picture (a door sign, a cup): {img:"b3",tags:[{t:"{Kid}",x:62,y:30,w:18,h:6,r:-4,ink:"#3a3340",f:"hand"}]}.
+   x and y are the middle of the surface, w and h its size, all in % of the picture (on a wide picture x and w run 0 to 200). Long names shrink to fit w; a very long double name uses its first part. f: hand, print or caps. */
+const TAGF={hand:'"Caveat","Segoe Print",cursive',print:'"Fraunces",Georgia,serif',caps:'"Fraunces",Georgia,serif'};
+function storyTags(o,p){if(!p.tags||!p.tags.length)return "";const W=p.wide?200:100;
+  return `<svg class="lay name-tags" viewBox="0 0 ${W} 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${p.tags.map(u=>{const kid=String(o.Kid||""),raw=fill(u.t||"{Kid}",[...kid].length>12&&/[\s-]/.test(kid)?Object.assign({},o,{Kid:kid.split(/[\s-]/)[0]}):o),t=u.f==="caps"?raw.toUpperCase():raw,n=Math.max(1,[...t.replace(/&[^;]+;/gi,"x")].length),s=Math.min(u.h||8,(u.w||20)/(n*(u.f==="hand"||!u.f?.46:u.f==="caps"?.74:.58)));
+    return `<text x="${u.x}" y="${u.y}" font-size="${s.toFixed(2)}" text-anchor="middle" dominant-baseline="central" fill="${u.ink||"#3a3340"}"${u.r?` transform="rotate(${u.r} ${u.x} ${u.y})"`:""} style="font-family:${TAGF[u.f]?TAGF[u.f].replace(/"/g,"'"):TAGF.hand.replace(/"/g,"'")};font-weight:500">${t}</text>`;}).join("")}</svg>`;}
 function storyPage(g,o,p,base){const im=p.img?`<img src="${base}${fill(p.img,o)}.webp" alt="" decoding="async">`:"",
   words=p.img&&p.html?`<div class="wt at-${p.at||"t"}${p.ink==="light"?" lt":""}">${storyHtml(g,o,p.html,base)}</div>`:"",
   cls=`page art-page img-page${p.wide?" wide-"+p.wide:""}${words?" has-wt":""}`;
   if(g.draft&&p.img&&!window.ORDER)return `<div class="page pic-todo">${words?storyHtml(g,o,p.html,base):`<p>Picture to come</p>`}</div>`;
-  if(p.lay)return `<div class="${cls}"><div class="lay-box">${im}${storyLays(g,o,p,base).map(u=>`<img class="lay" src="${u}" alt="">`).join("")}</div>${words}</div>`;
+  if(p.lay||p.tags)return `<div class="${cls}"><div class="lay-box">${im}${p.lay?storyLays(g,o,p,base).map(u=>`<img class="lay" src="${u}" alt="">`).join(""):""}${storyTags(o,p)}</div>${words}</div>`;
   if(p.img)return `<div class="${cls}">${im}${words}</div>`;
   if(p.art)return `<div class="page art-page">${art(fill(p.art,o),p.arg?p.arg.replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m):undefined)}</div>`;
   return `<div class="page${p.cls?" "+p.cls:""}">${storyHtml(g,o,p.html,base)}</div>`;}

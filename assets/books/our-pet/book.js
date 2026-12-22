@@ -11,7 +11,7 @@
    {t:"tale",big:true,lines:["{Pet} {Has} a job.","We didn’t give it to {him}. It took us a long time to find out what it was."]}],
   [{t:"photo",src:"photo-first",slot:0,cap:"The first night",alt:"A small {kind} asleep in a cardboard box lined with a blanket, with crayon doodles of stars on the photo"},
    {t:"tale",lines:["The first night, {he} was smaller than a shoebox, and {he} cried.","We thought {he} was cold, so we brought a blanket. {He} cried.","We thought {he} was hungry. {He} ate everything. Then {he} cried."]}],
-  [{t:"tale",lines:["So somebody lay down on the kitchen floor, next to the box.","One ear came up. Then the other.","{Pet} looked over the edge for a long time, as if {he} were checking something.","Then {he} went to sleep."]},
+  [{t:"tale",lines:["So somebody lay down on the kitchen floor, next to the box.","One ear came up. Then the other.","{Pet} looked over the edge, and looked again, as if {he} were checking something.","Then {he} went to sleep."]},
    {t:"art",full:true,src:"draw-box",alt:"Cut-paper picture of a cardboard box with two little ears poking out of the top"}],
   [{t:"art",full:true,src:"draw-name",alt:"Cut-paper picture of a list of names on paper, all crossed out except one, circled in red"},
    {t:"tale",lines:["We made a list of names and read them out loud.","{He} didn’t answer. {He} was busy. {He} was looking at us, one at a time.","Then somebody said “{Pet},” and one ear went up, and that was that."]}],

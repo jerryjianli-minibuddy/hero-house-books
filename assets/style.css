@@ -1590,6 +1590,12 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .night-book .page.bed-list ol{gap:.22em;line-height:1.25}
 .night-book .page.bed-list ol+h4{margin-top:.7em}
 
-/* ten bedtime books */
-@media (min-width:641px){.h-ages.ten{row-gap:34px}}
-@media (min-width:981px){.h-ages.ten{grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 18px}}
+/* nine bedtime books */
+@media (min-width:641px){.h-ages.nine{row-gap:34px;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:981px){.h-ages.nine{grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 18px}}
+
+/* sibling books: lines to sign, and the stand-in page while a book is a draft */
+.fld[hidden]{display:none!important}
+.sib-lines{display:flex;flex-direction:column;gap:.55em;margin-top:1em}
+.sib-lines span{display:flex;align-items:flex-end;gap:.5em;font-size:.8em;line-height:1.1}.sib-lines i{flex:1;order:2;min-width:35%;border-bottom:1.5px solid currentColor;opacity:.55}
+.pic-todo{display:flex;align-items:center;justify-content:center;text-align:center;opacity:.5}

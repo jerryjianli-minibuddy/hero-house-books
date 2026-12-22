@@ -1198,62 +1198,6 @@
   }
  },
  {
-  "handle": "pretending-to-be-asleep",
-  "input": {
-   "title": "Pretending to Be Asleep",
-   "handle": "pretending-to-be-asleep",
-   "status": "ACTIVE",
-   "vendor": "Hero House Books",
-   "productType": "Personalized book",
-   "tags": [
-    "kids",
-    "parents",
-    "grandparents",
-    "bedtime",
-    "book"
-   ],
-   "descriptionHtml": "<p>Two kids hear the stairs creak and pretend to be asleep. They aren&rsquo;t very good at it, so they practice. Heavy arms, slow breathing, nothing on your face. Do it well enough and there&rsquo;s no difference.</p><p><strong>Hardcover, 8.5 × 8.5 in, 34 pages, for ages 3 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Both names, who says good night, who else is in the house, and what the snoring sounds like.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about six minutes read aloud</li><li>Two kids, and both of them are the main one</li><li>Three lessons in pretending, which also work</li><li>Pancakes</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do they look like my kids?</strong><br>You pick a skin tone for each. One wears owl pajamas and one wears lion pajamas, which cover the hair.</p><p><strong>Do the grown-ups look like us?</strong><br>You see a shape in the doorway and eyes in the dark, so they can be anybody.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
-   "seo": {
-    "title": "Pretending to Be Asleep | Hero House Books",
-    "description": "A funny personalized bedtime book for two kids who share a room, ages 3 to 8. They practice pretending to be asleep until it works."
-   },
-   "files": [
-    {
-     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/pretending.webp",
-     "alt": "The book Nora and Sam Are Pretending to Be Asleep on a nightstand beside a warm lamp",
-     "contentType": "IMAGE"
-    }
-   ],
-   "productOptions": [
-    {
-     "name": "Edition",
-     "values": [
-      {
-       "name": "Classic hardcover"
-      }
-     ]
-    }
-   ],
-   "variants": [
-    {
-     "optionValues": [
-      {
-       "optionName": "Edition",
-       "name": "Classic hardcover"
-      }
-     ],
-     "price": "59.00",
-     "inventoryPolicy": "CONTINUE",
-     "taxable": true,
-     "inventoryItem": {
-      "tracked": false,
-      "requiresShipping": true
-     }
-    }
-   ]
-  }
- },
- {
   "handle": "just-for-a-minute",
   "input": {
    "title": "Just for a Minute",
@@ -1268,7 +1212,7 @@
     "bedtime",
     "book"
    ],
-   "descriptionHtml": "<p>You lie down with your child just for a minute. You know what happens next. In this book it happens to the whole family, the neighbor and a person with a pizza, and your child is the only one left awake.</p><p><strong>Hardcover, 8.5 × 8.5 in, 34 pages, for ages 3 to 6</strong></p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name, who lies down with them, who comes looking, a pet, and somebody who drops by.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud, if you can stay awake</li><li>Your people, and what they were supposed to be doing</li><li>A full list of what is in the bed</li><li>Where your child ends up sleeping, which is a much better deal</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do the grown-ups look like us?</strong><br>You see their feet, a shape in the doorway and a lot of blanket, so they can be anybody.</p><p><strong>Does the child look like mine?</strong><br>You pick the skin tone. The dinosaur pajamas cover the hair.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "descriptionHtml": "<p>You lie down with your child just for a minute. You know what happens next. In this book it happens to the whole family and a very large dog nobody knows, and your child is the only one left awake.</p><p><strong>Hardcover, 8.5 × 8.5 in, 34 pages, for ages 3 to 6</strong></p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name, who lies down with them, who comes looking, a pet, and somebody who drops by.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud, if you can stay awake</li><li>Your people, and what they were supposed to be doing</li><li>A full list of what is in the bed</li><li>Where your child ends up sleeping, which is a much better deal</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do the grown-ups look like us?</strong><br>You see their feet, a shape in the doorway and a lot of blanket, so they can be anybody.</p><p><strong>Does the child look like mine?</strong><br>You pick the skin tone. The dinosaur pajamas cover the hair.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
    "seo": {
     "title": "Just for a Minute | Hero House Books",
     "description": "A funny personalized bedtime book for ages 3 to 6. Everyone who lies down with your child falls asleep. Your child doesn't. See it free."

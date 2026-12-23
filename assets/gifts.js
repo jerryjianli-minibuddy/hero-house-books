@@ -1068,7 +1068,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 }
 ,
 {
- id:"not-a-hat", back:"A box came for {Kid}. It's not a hat.", gcopy:true, sibIdx:1, sib:["A book for the next one","Their name on the box, and their own bunny."], photo:"The book That's Not a Hat on a table beside a warm lamp, with a copy open to a picture from the story", name:"That's Not a Hat", short:"That's Not a Hat",
+ id:"not-a-hat", back:"A box came for {Kid}. It's not a hat.", gcopy:true, sibIdx:1, sib:["A book for the next one","Their name on the box, and their own bunny."], photo:"The book The Potty Went to the Bank on a table beside a warm lamp, with a copy open to a picture from the story", name:"The Potty Went to the Bank", short:"The Potty Went to the Bank",
  tags:["kids","parents","grandparents"], forLine:"For learning the potty, ages 2 to 4", card:"kidSun",
  tagline:"Your child gets a potty and uses it for everything. It's a hat, a drum, a car and a soup bowl. A very silly book about finding out what it's for.",
  price:59, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 42 pages, one story, free shipping at $69",
@@ -1081,8 +1081,8 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  how:[["Tap the details","Your child's name, who's helping, and what the bunny is called."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made in the USA."],["Read it on the potty","It's the right length. There's a page of plinks to color in at the end."]],
  inside:["One story, about three minutes read aloud","Your child's name from the first page to the last line, and on the box and the hook in the pictures","A bunny who goes first and is no help","An old photo of you, with a pot on your head","Something on somebody's head on every page, for sharp eyes","A page of plinks to color in","A short page for the grown-up"],
  faq:[["Does the child look like mine?","You pick the skin, and it's the same for the grown-up. The child wears a yellow duck towel with the hood up in every picture, so any hair fits under it. They're drawn pictures, not portraits."],["Is it only for number one?","It says plink. We left it there."],["Will this potty train my child?","No book can promise that. It makes the potty funny and friendly, and it makes an accident no big deal."],["When should we start?","When your child starts to notice, stays dry for a couple of hours, or wants to be changed. If you're not sure, ask their doctor."],["Who writes the stories?","We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
- sample:{title:"That's Not a Hat", caption:"Sample book. {Kid} and the family are made up. Change a name or the skin above and the book changes.", night:true, big:true, day:true, bleed:true, spreads:[
-  [{img:"cover",lay:"s"},{html:`<h4>That's Not a Hat</h4><p class="small">Starring {Kid}, with {Bud} the bunny.</p>`}],
+ sample:{title:"The Potty Went to the Bank", caption:"Sample book. {Kid} and the family are made up. Change a name or the skin above and the book changes.", night:true, big:true, day:true, bleed:true, coverMax:.62, spreads:[
+  [{img:"cover",lay:"s"},{html:`<h4>The Potty Went to the Bank</h4><p class="small">Starring {Kid}, with {Bud} the bunny.</p>`}],
   [{img:"c1",lay:"s",tags:[{t:"{Kid}",x:41.8,y:78,w:15,h:9,r:12}]},{html:`<p>On Monday, a box came for {Kid}.</p><p>{Grown} was very excited about it. {Grown} isn't usually that excited about a box.</p>`}],
   [{img:"c2",lay:"s"},{html:`<p>{Kid} put it on.</p><p>"That's not a hat," said {Grown}.</p>`}],
   [{img:"c3",lay:"s"},{html:`<p>On Tuesday, {Kid} played it.</p><p class="gn-last">BONG! BONG! BONG!</p><p>"That's not a drum," said {Grown}.</p>`}],

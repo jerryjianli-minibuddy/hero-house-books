@@ -128,3 +128,10 @@ All About Our Pet, Big Sister, Big Brother and Welcome to the World have `plot:t
 ### Paper for The Illustrator Ran Away
 
 The child draws in this book, so the inside pages have to be **uncoated**. Pencil and crayon don't hold on glossy or silk-coated paper. Ask the printer for an uncoated sheet of about 80 lb text or heavier, order one copy, and draw in it with a pencil and a crayon before the book goes on sale.
+
+### Books that come in several lengths, and books made of notes
+
+- `plan:{"Preschool":[0,3,…],…}` in book.js (Look How Far You've Come) lists the spreads for each choice of `Stage`. Spots on a page that is left out are neither shown nor needed.
+- `t:"snap"` is one year on one page: a photo and a question. `yours:[…]` on a story page is what a real family gets in place of our example lines. `needs:"why"` on the cover means the book can't be ordered without a cover photo.
+- `memory:true` with `trim:true` (From All of Us) takes up to `most:` signed `unit:"Note"`s and leaves out the note pages it doesn't need, down to 26 pages. `crowd:true` in gifts.js changes the wording from memories of somebody to notes for somebody.
+- If the page breaks while printing, make-story-book.mjs now stops and says why, instead of waiting four minutes.

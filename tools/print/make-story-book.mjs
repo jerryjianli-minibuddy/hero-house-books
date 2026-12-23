@@ -1,7 +1,7 @@
 // Makes the printer's files for one ready-made story book, with no hand layout, and says whether it can go to the printer.
 // node make-story-book.mjs <order.json> <out dir> [fonts.css]
 // order.json: {"book":"goat-reason","lang":"en","answers":{"Kid":"Nora","Tuck":"Mom",...},"img":"print-pictures/goat-reason"}
-// "photos" (optional): {"wall":{"src":"photos/1.jpg","crop":{"x":0,"y":0.1,"w":1,"h":0.6,"rot":0}}} and "ded", the words under the first photo. HHPhotos.order() on the site gives both.
+// "photos" (optional): {"wall":{"src":"photos/1.jpg","crop":{"x":0,"y":0.1,"w":1,"h":0.6,"rot":0}}} and "words": {"ded":"For Nora..."}. HHPhotos.order() on the site gives both.
 // "img" (optional) is a folder of print-size pictures with the same names as the web ones. Exit code 0 = ready, 2 = needs a person.
 // Needs puppeteer-core and @sparticuz/chromium; set CHROME=/path/to/chrome to use another headless Chrome.
 import puppeteer from 'puppeteer-core';

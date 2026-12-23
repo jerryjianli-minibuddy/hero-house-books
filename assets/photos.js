@@ -1,20 +1,20 @@
-/* Photo spots in a ready-made book (Jian, Dec 22): the parent adds a photo, moves it with a finger, pinches to zoom, and it drops into the page.
+/* Photo and word spots in a ready-made book (Jian, Dec 22): the parent adds a photo, moves it with a finger, pinches to zoom, and it drops into the page.
    Photos never leave the device here: they sit in this browser for a day so they survive going from the book's page to the order page.
-   A spot is {k, ratio (width / height), inch (printed width), ...}. A crop is {x,y,w,h,rot}: fractions of the photo after turning it by rot degrees.
+   A photo spot is {k, ratio (width / height), inch (printed width), ...}; a word spot is {k, max (letters), def, ...}. A crop is {x,y,w,h,rot}: fractions of the photo after turning it by rot degrees.
    The print tool (tools/print/story-book.html) crops the original with the same function, so the book prints what the parent saw. */
 (function(){
 const ES=()=>new URLSearchParams(location.search).get("lang")==="es"||document.documentElement.lang==="es",L=(a,b)=>ES()?b:a;
-const S={book:"",pics:{},words:""},DAY=864e5,tell=()=>document.dispatchEvent(new CustomEvent("hh-photo"));
+const S={book:"",pics:{},words:{}},DAY=864e5,tell=()=>document.dispatchEvent(new CustomEvent("hh-photo"));
 /* ---- kept in this browser for a day ---- */
 const db=()=>new Promise((ok,no)=>{const r=indexedDB.open("hh-photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});
 async function tx(mode,f){try{const d=await db();return await new Promise((ok,no)=>{const t=d.transaction("p",mode),q=f(t.objectStore("p"));t.oncomplete=()=>{d.close();ok(q&&q.result);};t.onerror=t.onabort=()=>{d.close();no(t.error);};});}catch(e){return undefined;}}
 let wait=null;
-const save=()=>{const book=S.book;if(!book)return;clearTimeout(wait);const v={t:Date.now(),words:S.words,pics:Object.fromEntries(Object.entries(S.pics).map(([k,p])=>[k,{file:p.file,name:p.name,crop:p.crop}]))};
-  wait=setTimeout(()=>tx("readwrite",s=>Object.keys(v.pics).length||v.words?s.put(v,book):s.delete(book)),50);};
+const save=()=>{const book=S.book;if(!book)return;clearTimeout(wait);const v={t:Date.now(),words:Object.assign({},S.words),pics:Object.fromEntries(Object.entries(S.pics).map(([k,p])=>[k,{file:p.file,name:p.name,crop:p.crop}]))};
+  wait=setTimeout(()=>tx("readwrite",s=>Object.keys(v.pics).length||Object.keys(v.words).length?s.put(v,book):s.delete(book)),50);};
 async function use(book,slots){S.book=book;
   await tx("readwrite",s=>{const c=s.openCursor();c.onsuccess=()=>{const x=c.result;if(!x)return;if(!x.value||Date.now()-x.value.t>DAY)x.delete();x.continue();};});
   const v=await tx("readonly",s=>s.get(book));if(!v)return;
-  if(!S.words)S.words=v.words||"";
+  S.words=Object.assign(typeof v.words==="string"?(v.words?{ded:v.words}:{}):v.words||{},S.words);
   for(const k in v.pics){if(S.pics[k])continue;try{const p=v.pics[k],im=await load(p.file);if(!S.pics[k])S.pics[k]={file:p.file,name:p.name,crop:p.crop,url:await cut(im,p.crop),src:im.src};
       const s=(slots||[]).find(x=>x.k===k);if(s){const v=check(im,p.crop,s);Object.assign(S.pics[k],{level:v.level,text:v.text});}}catch(e){}}
   tell();}
@@ -86,15 +86,29 @@ async function open(slot,file,crop,done){
     else if(a==="ok"&&im&&!busy){busy=true;okb.disabled=true;const c=rect();try{const v=check(im,c,slot),url=await cut(im,c);shut();done({file:mine,name:mine.name||"",crop:c,url,src:im.src,level:v.level,text:v.text});}catch(x){busy=false;okb.disabled=false;say.dataset.level=2;say.textContent=L("That didn't work. Try another photo.","No funcionó. Prueba con otra foto.");}}});
   fit();await take(file,crop);
 }
+/* ---- the box to write your own words, opened by tapping them on the page ---- */
+function write(slot,now,done){if(dlg)return;const d=dlg=document.createElement("dialog"),old=S.words[slot.k]||"";d.className="ph-dlg ws-dlg";d.setAttribute("aria-label",L("Your own words","Tus propias palabras"));
+  d.innerHTML=`<form method="dialog" class="ph-in"><header><b></b><button type="button" class="ph-x" data-a="close" aria-label="${L("Cancel","Cancelar")}">×</button></header><p class="ph-help"></p><textarea rows="3" maxlength="${slot.max}"></textarea><p class="ws-n" aria-live="off"></p>
+   <footer><button type="button" class="btn ghost" data-a="ours">${L("Use ours","Usar las nuestras")}</button><button type="button" class="btn" data-a="ok">${L("Put it in the book","Ponerlo en el libro")}</button></footer></form>`;
+  const t=d.querySelector("textarea"),n=d.querySelector(".ws-n"),count=()=>{n.textContent=L(`${slot.max-t.value.length} letters left`,`Quedan ${slot.max-t.value.length} letras`);};
+  d.querySelector("header b").textContent=L(slot.name,slot.nameEs);d.querySelector(".ph-help").textContent=L(slot.note,slot.noteEs);t.setAttribute("aria-label",L(slot.name,slot.nameEs));t.value=old||now;count();
+  document.body.append(d);d.showModal();t.focus();t.select();
+  const shut=()=>{if(dlg!==d)return;dlg=null;if(d.open)d.close();d.remove();},ok=()=>{const v=t.value.trim();shut();done(v===now.trim()&&!old?"":v);};
+  t.addEventListener("input",count);t.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ok();}});
+  d.addEventListener("close",shut);d.addEventListener("submit",e=>e.preventDefault());
+  d.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;if(b.dataset.a==="ok")ok();else{shut();if(b.dataset.a==="ours")done("");}});}
 /* ---- a book's spots ---- */
 const put=k=>p=>{const o=S.pics[k];if(o)URL.revokeObjectURL(o.url);S.pics[k]=p;save();tell();};
 window.HHPhotos={use,cropCanvas,check,load,
-  get:k=>S.pics[k],words:()=>S.words,setWords(t){S.words=String(t).slice(0,120);save();tell();},
+  get:k=>S.pics[k],words:k=>S.words[k]||"",
+  setWords(slot,t){t=String(t).replace(/\s+/g," ").slice(0,slot.max);if(t.trim())S.words[slot.k]=t;else delete S.words[slot.k];save();tell();},
+  /* now: the words the page shows when the parent hasn't written any */
+  write(slot,now){write(slot,now,t=>this.setWords(slot,t));},
   /* tap on a spot: a new photo, or the same one opened again to move it */
   tap(slot){const p=S.pics[slot.k];p?open(slot,p.file,p.crop,put(slot.k)):pick(slot,put(slot.k));},
   change(slot){pick(slot,put(slot.k));},
   remove(k){const p=S.pics[k];if(!p)return;URL.revokeObjectURL(p.url);delete S.pics[k];save();tell();},
   fit:(slot,file,done)=>open(slot,file,null,done),
   /* what an order needs so the print file matches: the original's file name and its crop */
-  order:()=>({photos:Object.fromEntries(Object.entries(S.pics).map(([k,p])=>[k,{src:p.name,crop:p.crop}])),ded:S.words})};
+  order:()=>({photos:Object.fromEntries(Object.entries(S.pics).map(([k,p])=>[k,{src:p.name,crop:p.crop}])),words:Object.fromEntries(Object.entries(S.words).map(([k,t])=>[k,t.trim()]))})};
 })();

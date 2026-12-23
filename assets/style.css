@@ -1854,3 +1854,29 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .ink-book .page.corr-big p:first-child{font-size:1.9em;line-height:1.2}
 .night-book .spread .page.ph-below .ph-in-page{position:static;width:34%;aspect-ratio:1;margin:.7em auto 0;transform:rotate(-2deg)}
 .night-book .spread .page.hand-page{justify-content:flex-start}
+
+/* The six bedtime books added Dec 23: each has its own paper, ink and accent; one rule set for all */
+.bk-everybodys-nose{--bb-bg:#f9f0dc;--bb-ink:#2c3a4a;--bb-hot:#b23a26}
+.bk-wave{--bb-bg:#fffdf8;--bb-ink:#1d4668;--bb-hot:#c9452f;--bd-dark:#1c4d78}
+.bk-good-dad{--bb-bg:#f8dfe0;--bb-ink:#1f1c1d;--bb-hot:#35732c}
+.bk-disappear{--bb-bg:#f7ecd3;--bb-ink:#123f4f;--bb-hot:#bc3820;--bd-dark:#0f4a5f}
+.bk-carry{--bb-bg:#dcbd94;--bb-ink:#2a1c10;--bb-hot:#9a3d08}
+.bk-eight-oh-one{--bb-bg:#fbfaf3;--bb-ink:#22367c;--bb-hot:#22367c}
+:is(.bk-everybodys-nose,.bk-wave,.bk-good-dad,.bk-disappear,.bk-carry,.bk-eight-oh-one).day-book{& .spread .page{background:var(--bb-bg);color:var(--bb-ink)}
+ & .page h4,& .page:not(.has-wt) .snd,& .page .wt:not(.lt) .snd{color:var(--bb-hot)}
+ & .page .snd.bd-soft{font-size:.95em;opacity:.8}
+ & .spread .page.bd-dark{background:var(--bd-dark);color:#fff3dc}
+ & .page.bd-dark .snd{color:#fff3dc}
+ & .page.bd-one{align-items:center;text-align:center}
+ & .page.bd-one p{font-size:1.7em;line-height:1.2;color:var(--bb-hot)}
+ & .page.bd-dark.bd-one p{color:#fff3dc}
+ & .page.ph-page p{font-size:1.3em}
+ & .page.ph-page{align-items:center;text-align:center}}
+:is(.bk-everybodys-nose,.bk-wave,.bk-good-dad).big-words .page{font-size:calc(5.2cqi*var(--fit,1))}
+:is(.bk-everybodys-nose,.bk-wave,.bk-good-dad).big-words .page p{line-height:1.28}
+.bk-disappear.day-book .page.bd-dark .snd.bd-soft{font-size:2.3em;opacity:1;line-height:1.05}
+.bk-disappear.day-book .page.bd-dark.bd-one .snd.bd-soft{font-size:4em}
+.bk-eight-oh-one.day-book .page:not(.has-wt) p{font-family:var(--hand);font-size:1.16em;line-height:1.28}
+.bk-eight-oh-one.day-book .page p i{text-decoration:underline;text-underline-offset:.12em}
+.bk-eight-oh-one.day-book .page.ph-page p,.bk-eight-oh-one.day-book .page.os-ded p{font-size:1.2em}
+.bk-eight-oh-one.day-book .spread .page:not(.img-page){background-image:linear-gradient(#cfdcf0 1px,transparent 1px),linear-gradient(90deg,#cfdcf0 1px,transparent 1px);background-size:4cqi 4cqi}

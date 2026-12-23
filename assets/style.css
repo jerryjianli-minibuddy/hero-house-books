@@ -1986,3 +1986,9 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .night-book .page.dic.d1{background:#f3b8a4;--dc:#7a2413}.night-book .page.dic.d2{background:#1d5550;color:#fdf6e6;--dc:#f6d9cf}.night-book .page.dic.dy{background:#f9cf4a;--dc:#5a3500}
 .night-book .page.dic.front h4{font-size:3em;line-height:.98;hyphens:auto}.night-book .page.dic p.lab{font-style:italic;color:var(--dc);margin:0 0 auto}
 .night-book .page.dic.big h4{font-size:4em}.night-book .page.dic p.huge{font-family:var(--serif2,"Fraunces",serif);font-weight:600;font-size:11em;line-height:.8;color:#5a3500;margin:0}
+/* You Don't Have to Call Back: only type. Light pages are the message, dark pages are what got recorded after "Bye." */
+.night-book .page.vm{justify-content:center;background:#f4ecdf;color:#231f2b}.night-book .page.vm p{font-size:1.2em;line-height:1.4;margin:0 0 .6em}
+.night-book .page.vm p.when{font-family:var(--body,"Inter",sans-serif);font-size:.72em;letter-spacing:.02em;color:#a3331d;margin:0 0 auto}.night-book .page.vm:has(p.when)::after{content:"";margin:auto 0 0}
+.night-book .page.vm.aft{background:#2a2140;color:#fbeedd}.night-book .page.vm.aft p.snd{font-family:var(--hand);font-size:1.25em;line-height:1.1;color:#f2a65a}
+.night-book .page.vm.front h4{font-size:3em;line-height:1;color:#fbeedd;margin:0}.night-book .page.vm.front p.when{color:#f2a65a;font-size:.9em}
+.night-book .page.vm.hot{background:#e2562f;color:#fff4e4}.night-book .page.vm.hot p.huge{font-family:"Fraunces",serif;font-weight:600;font-size:4.6em;line-height:1;margin:0}

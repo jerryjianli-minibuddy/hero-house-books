@@ -609,6 +609,78 @@
   }
  },
  {
+  "handle": "coach-rules",
+  "input": {
+   "title": "Coach's Rules",
+   "handle": "coach-rules",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "coworkers",
+    "coach",
+    "book"
+   ],
+   "descriptionHtml": "<p>Every player writes down one rule they learned from the coach. Hardly any of them are about the sport.</p><p><strong>Hardcover, 8.5 × 8.5 in, a rule from every player. Copies for the families from $32</strong></p><h3>How it works</h3><ol><li><strong>Ask the team.</strong> We write the message for your team chat. Each family sends back one rule and how their kid learned it.</li><li><strong>Put in what comes back.</strong> Paste the list of names, then fill in a card for each player. A photo is a bonus, not a must.</li><li><strong>Add the rest.</strong> What the coach said most, the rules you're still working on, and the ones the parents learned.</li><li><strong>See every page.</strong> Check it with one free round of changes. Then order the coach's copy and one for each family who wants it.</li></ol><h3>Copies for the families</h3><p>1 to 4 copies: $39.50 each. 5 to 9: $35 each. 10 or more: $32 each. The same book, shipped free in one box.</p>",
+   "seo": {
+    "title": "Coach's Rules | Hero House Books",
+    "description": "Every player writes down one rule they learned from the coach. Hardly any of them are about the sport."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/coach-rules.webp",
+     "alt": "The book Coach Dan's Rules leaning on a wooden bleacher next to a baseball glove, with a copy open to two of the rules",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Copy",
+     "values": [
+      {
+       "name": "Coach's copy"
+      },
+      {
+       "name": "Family copy"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Copy",
+       "name": "Coach's copy"
+      }
+     ],
+     "price": "79.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    },
+    {
+     "optionValues": [
+      {
+       "optionName": "Copy",
+       "name": "Family copy"
+      }
+     ],
+     "price": "39.50",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "in-loving-memory",
   "input": {
    "title": "In Loving Memory",

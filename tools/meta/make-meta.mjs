@@ -25,6 +25,6 @@ for(const g of w.HHGifts){const f=`gifts/${g.id}.html`;if(!fs.existsSync(path.jo
   put(f,{title:`${g.name}, a personalized book | ${SHOP}`,desc:cut(g.tagline),url:SITE+f,img:photo(g.id),product:true});}
 put('index.html',{title:`Personalized hardcover books for the people you love | ${SHOP}`,desc:'Finished stories with their name, your words and your own photos in them. For kids, parents, grandparents and couples. See every page before you pay.',url:SITE,img:SITE+'assets/img/home-grandma.webp'});
 put('help.html',{title:`Shipping, changes and your photos | ${SHOP}`,desc:"What shipping costs, what you can change, when you get your money back, and what happens to your family's photos.",url:SITE+'help.html',img:SITE+'assets/img/home-grandma.webp'});
-put('choose.html',{title:`Find the right book in six taps | ${SHOP}`,desc:"Tell us who it's for and the occasion. We pick the book and show you every page with their names in it before you pay.",url:SITE+'choose.html',img:SITE+'assets/img/chooser.webp'});
+put('choose.html',{title:`Find the right book for them | ${SHOP}`,desc:"Answer a few quick questions, add a photo if you like, and see the books that fit, with their name in them.",url:SITE+'choose.html',img:SITE+'assets/img/chooser.webp'});
 console.log(`${n} books checked, ${stale.length} page${stale.length===1?'':'s'} ${check?'out of date':'updated'}`);
 if(check&&stale.length){console.log(stale.join('\n'));process.exit(1);}

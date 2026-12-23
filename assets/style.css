@@ -2203,3 +2203,7 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .bk-step-over .page h4{color:#2b2a29}
 .bk-step-over .page:not(.doing):not(.ph-below):not(.x-mid):not(.x-log):not(.img-page) p:not([class]){font-size:1.14em}.bk-step-over .page .wt p:not([class]){font-size:1.14em}.bk-step-over .page .wt.at-tr p:not([class]){font-size:1.36em}
 .bk-step-over .wt.at-bl,.bk-step-over .wt.at-br{left:7%;right:7%;bottom:5.5%}.bk-step-over .wt.at-bl{right:36%}.bk-step-over .wt.at-br{text-align:right}
+/* home page ring: the menu category under the mouse. The dimming sits on the faces, because a filter on the book itself would flatten it. */
+.rb .f{transition:filter .3s var(--ease-out)}
+.lit .rb:not(.on) .f{filter:brightness(.62)}
+@media (prefers-reduced-motion:reduce){.rb .f{transition:none}}

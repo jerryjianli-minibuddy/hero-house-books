@@ -445,7 +445,7 @@ const pic=g=>g.photo?img(g.id,g.photo,"",true):fillSvg(art(g.card));
 /* Ready-made books are our own finished stories with the family's names and choices in them; the rest are made from the family's own words, drawings and photos.
    "Add your photos" shows by itself on any ready-made book that has photo spots, and on a made-for-you book with own:true. */
 const isReady=g=>!!(g.sample&&g.sample.night),takesPhotos=g=>isReady(g)?photoSpots(g).length>0:!!g.own,photoTag=g=>takesPhotos(g)?`<span class="badge">Add your photos</span>`:"";
-window.HHReady={isReady,takesPhotos};
+window.HHReady={isReady,takesPhotos,shelf:id=>{const s=SHELVES.find(x=>x.id===id);return s?onShelf(s).map(g=>g.id):[];}};
 function card(g){return `<a class="card" href="${root}gifts/${g.id}.html" data-tags="${g.tags.join(" ")} ${isReady(g)?"ready":"made"}"><div class="art">${photoTag(g)}${pic(g)}</div><div class="body"><span class="for">${esc(g.forLine)}</span><h3>${esc(g.name)}</h3><p>${esc(g.tagline)}</p><span class="price">$${g.price} <small>${g.bulk?`family copies from ${money(g.bulk[g.bulk.length-1][1])}`:"2nd book half off"}</small></span><span class="card-cta">Personalize</span></div></a>`;}
 /* Different books for the same person or moment (Jian, Dec 23: "there needs to be a couple books for each product"). Books with the same set in gifts.js show each other on their pages,
    each with its cover photo and its pick line, which says how it differs. The names already typed go along. Add the heading here. */

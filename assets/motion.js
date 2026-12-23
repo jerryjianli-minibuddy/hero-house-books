@@ -111,7 +111,7 @@ function rustle(mood){
 /* Music while the book is being flipped (Jian, Dec 21), on top of the page sound. Made in the browser with
    Web Audio, so there are no music files and nothing to license. Each book gets a mood; the music starts on a
    page turn, stays soft, and fades out about 14 seconds after the last turn. The speaker button mutes it too. */
-const MOOD={"voted-to-keep":"playful","used-to-be-quiet":"playful","oldest-quits":"playful","very-old":"warm","goodnight":"lullaby","other-sock":"lullaby","goodnight-goes":"lullaby","goes-first":"lullaby","goat-reason":"lullaby","keys-asleep":"lullaby","one-question":"playful","just-a-minute":"playful","old-house":"lullaby","night-shift":"lullaby","nervous-food":"playful","one-second-ouch":"playful","best-loser":"playful","red-knew":"playful","crumbs-home":"adventure","three-houses":"playful","never-bremen":"adventure","boring-day":"playful","loudest-no":"playful","welcome-baby":"lullaby","big-sibling":"playful","our-pet":"playful","fridge-gallery":"playful",
+const MOOD={"voted-to-keep":"playful","used-to-be-quiet":"playful","oldest-quits":"playful","very-old":"warm","goodnight":"lullaby","other-sock":"lullaby","goodnight-goes":"lullaby","goes-first":"lullaby","goat-reason":"lullaby","keys-asleep":"lullaby","one-question":"playful","just-a-minute":"playful","old-house":"lullaby","night-shift":"lullaby","nervous-food":"playful","one-second-ouch":"playful","best-loser":"playful","not-a-hat":"playful","red-knew":"playful","crumbs-home":"adventure","three-houses":"playful","never-bremen":"adventure","boring-day":"playful","loudest-no":"playful","welcome-baby":"lullaby","big-sibling":"playful","our-pet":"playful","fridge-gallery":"playful",
   "the-year-you-were":"playful","in-my-words":"playful","family-epic":"adventure","grandpas-stories":"warm","far-youve-come":"warm",
   "two-sides":"warm","from-all-of-us":"warm","in-loving-memory":"tender"};
 const midi=m=>440*Math.pow(2,(m-69)/12);
@@ -219,7 +219,7 @@ function turnGestures(el,go){
   let sx=null,sy=0;el.style.touchAction="pan-y";
   el.addEventListener("pointerdown",e=>{if(e.button)return;sx=e.clientX;sy=e.clientY;});
   el.addEventListener("pointerup",e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
-    if(e.target.closest("a,button,input,label,select,textarea"))return;
+    if(e.target.closest("a,button,input,label,select,textarea,[role=button]"))return;
     /* when the book lies sideways (full screen on an upright phone), the reader's left-right is the screen's top-bottom */
     const rot=!!el.closest(".hb-fs.rot"),ax=rot?dy:dx,ay=rot?dx:dy;
     if(Math.abs(ax)>40&&Math.abs(ax)>Math.abs(ay)){go(ax<0?1:-1);return;}
@@ -263,30 +263,15 @@ ready(()=>{
     if(img){let t=0;const par=()=>{t=0;const y=Math.min(scrollY,900);img.style.transform=`translate3d(0,${y*0.12}px,0) scale(1.06)`;};addEventListener("scroll",()=>{if(!t)t=requestAnimationFrame(par);},{passive:true});par();}
   }
 
-  /* home "try it" book: opens in 3D when it scrolls into view, closes to show the cover while they type, then opens again */
-  const bk=document.getElementById("try-book");
-  if(bk){
-    const open=v=>bk.classList.toggle("open",v);
-    const bio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>open(true),reduce?0:500);bio.disconnect();}}),{threshold:.45});bio.observe(bk);
-    let idle=null;const nm=document.getElementById("try-name");
-    if(nm)nm.addEventListener("input",()=>{open(false);bk.classList.remove("shine");void bk.offsetWidth;bk.classList.add("shine");clearTimeout(idle);idle=setTimeout(()=>open(true),1300);});
-    bk.addEventListener("click",()=>open(!bk.classList.contains("open")));
-    /* tilt toward the mouse, eased so it lags a touch behind like a real object */
-    if(fine&&!reduce){let tx=0,ty=0,cx=0,cy=0,raf=0;const tilt=bk.querySelector(".bk-tilt");
-      const step=()=>{cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;tilt.style.transform=`rotateX(${cy}deg) rotateY(${cx}deg)`;raf=Math.abs(tx-cx)+Math.abs(ty-cy)>.02?requestAnimationFrame(step):0;};
-      bk.addEventListener("pointermove",e=>{const r=bk.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*14;ty=-((e.clientY-r.top)/r.height-.5)*10;if(!raf)raf=requestAnimationFrame(step);});
-      bk.addEventListener("pointerleave",()=>{tx=0;ty=0;if(!raf)raf=requestAnimationFrame(step);});}
-  }
-
   /* product cards lean toward the mouse a little */
   if(fine&&!reduce){document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card .art");document.querySelectorAll(".card .art.tilting").forEach(a=>{if(a!==c){a.classList.remove("tilting");a.style.transform="";}});if(!c)return;const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add("tilting");c.style.transform=`perspective(900px) rotateX(${-y*5}deg) rotateY(${x*7}deg) translateY(-4px)`;},{passive:true});}
 
-  /* book carousel (home hero): every product on a ring in 3D space. The one in front is big; drag or use the arrows to bring another round. */
+  /* book carousel (home hero): every ready-made book on a ring in 3D space. The one in front is big; drag or use the arrows to bring another round. */
   const stage=document.getElementById("float-stage");
   if(stage&&window.HHGifts&&!stage.querySelector(".ring")){
     /* real book covers: [cover art, title on the cover, small line]. A book with no cover art yet falls back to its product photo. */
     const B="assets/books/";
-    const COVERS={"voted-to-keep":[B+"voted-to-keep/cover.webp","Nora, Sam and June Voted to Keep Dad","From all the kids"],"used-to-be-quiet":[B+"used-to-be-quiet/cover.webp","It Was Quiet Until Nora, Sam and June","For loud families"],"oldest-quits":[B+"oldest-quits/cover.webp","Nora Quits","For the oldest"],"very-old":[B+"very-old/cover-3.webp","Nora, Sam and June Are Very, Very Old","For brothers and sisters"],"goodnight":[B+"goodnight/cover.webp","Goodnight, Nora","A bedtime story"],"other-sock":[B+"other-sock/cover.webp","Nora's Other Sock","For bedtime, ages 0 to 2"],"goes-first":[B+"goes-first/cover.webp","Nora Goes First","For bedtime, ages 2 to 5"],"goodnight-goes":[B+"goodnight-goes/cover.webp","Where Nora's Goodnight Went","For bedtime, ages 4 to 6"],"goat-reason":[B+"goat-reason/cover.webp","Nora and the Goat Who Had a Reason","For bedtime, ages 6 to 8"],"keys-asleep":[B+"keys-asleep/cover.webp","Nora Put the Keys to Bed","For bedtime, ages 1 to 4"],"one-question":[B+"one-question/cover.webp","Nora Has One Question","For bedtime, ages 5 to 8"],"just-a-minute":[B+"just-a-minute/cover.webp","Everybody Is Asleep in Nora's Bed","For bedtime, ages 3 to 6"],"old-house":[B+"old-house/cover.webp","Grandma's House Thinks Nora Is Mom","For a sleepover, ages 4 to 7"],"boring-day":[B+"boring-day/cover.webp","The Most Boring Day in the World","For a hard school goodbye"],"loudest-no":[B+"loudest-no/cover.webp","The Loudest No on Maple Street","For big, loud feelings"],"night-shift":[B+"night-shift/cover.webp","The Night Shift","For kids scared of the dark"],"nervous-food":[B+"nervous-food/cover.webp","The Very Nervous Broccoli","For picky eaters"],"one-second-ouch":[B+"one-second-ouch/cover.webp","The One-Second Ouch","For getting a shot"],"best-loser":[B+"best-loser/cover.webp","The Best Loser in the World","For kids who hate losing"],"red-knew":[B+"red-knew/cover.webp","Nell Knew the Whole Time","A fairy tale for one"],"crumbs-home":[B+"crumbs-home/cover.webp","Ivy and Hugo Argued the Whole Way","A fairy tale for two"],"three-houses":[B+"three-houses/cover.webp","Three Little Pigs Named Max, Lucy and Ben","A fairy tale for three"],"never-bremen":[B+"never-bremen/cover.webp","Theo, Rosa, Finn and Birdie Will Be Here Any Minute","A fairy tale for four"],"in-my-words":[B+"in-my-words/draw-cover.webp","Dad, According to Leo","In Leo's own words"],"two-sides":[B+"two-sides/draw-cover.webp","Two Sides of Us","Marcus and Dana, ten years"],
+    const COVERS={"voted-to-keep":[B+"voted-to-keep/cover-3.webp","Nora, Sam and June Voted to Keep Dad","From all the kids"],"used-to-be-quiet":[B+"used-to-be-quiet/cover.webp","It Was Quiet Until Nora, Sam and June","For loud families"],"oldest-quits":[B+"oldest-quits/cover.webp","Nora Quits","For the oldest"],"very-old":[B+"very-old/cover-3.webp","Nora, Sam and June Are Very, Very Old","For brothers and sisters"],"goodnight":[B+"goodnight/cover.webp","Goodnight, Nora","A bedtime story"],"other-sock":[B+"other-sock/cover.webp","Nora's Other Sock","For bedtime, ages 0 to 2"],"goes-first":[B+"goes-first/cover.webp","Nora Goes First","For bedtime, ages 2 to 5"],"goodnight-goes":[B+"goodnight-goes/cover.webp","Where Nora's Goodnight Went","For bedtime, ages 4 to 6"],"goat-reason":[B+"goat-reason/cover.webp","Nora and the Goat Who Had a Reason","For bedtime, ages 6 to 8"],"keys-asleep":[B+"keys-asleep/cover.webp","Nora Put the Keys to Bed","For bedtime, ages 1 to 4"],"one-question":[B+"one-question/cover.webp","Nora Has One Question","For bedtime, ages 5 to 8"],"just-a-minute":[B+"just-a-minute/cover.webp","Everybody Is Asleep in Nora's Bed","For bedtime, ages 3 to 6"],"old-house":[B+"old-house/cover.webp","Grandma's House Thinks Nora Is Mom","For a sleepover, ages 4 to 7"],"boring-day":[B+"boring-day/cover.webp","The Most Boring Day in the World","For a hard school goodbye"],"loudest-no":[B+"loudest-no/cover.webp","The Loudest No on Maple Street","For big, loud feelings"],"night-shift":[B+"night-shift/cover.webp","The Night Shift","For kids scared of the dark"],"nervous-food":[B+"nervous-food/cover.webp","The Very Nervous Broccoli","For picky eaters"],"one-second-ouch":[B+"one-second-ouch/cover.webp","The One-Second Ouch","For getting a shot"],"best-loser":[B+"best-loser/cover.webp","The Best Loser in the World","For kids who hate losing"],"not-a-hat":[B+"not-a-hat/cover.webp","That's Not a Hat","For learning the potty"],"red-knew":[B+"red-knew/cover.webp","Nell Knew the Whole Time","A fairy tale for one"],"crumbs-home":[B+"crumbs-home/cover.webp","Ivy and Hugo Argued the Whole Way","A fairy tale for two"],"three-houses":[B+"three-houses/cover.webp","Three Little Pigs Named Max, Lucy and Ben","A fairy tale for three"],"never-bremen":[B+"never-bremen/cover.webp","Theo, Rosa, Finn and Birdie Will Be Here Any Minute","A fairy tale for four"],"in-my-words":[B+"in-my-words/draw-cover.webp","Dad, According to Leo","In Leo's own words"],"two-sides":[B+"two-sides/draw-cover.webp","Two Sides of Us","Marcus and Dana, ten years"],
       "our-pet":[B+"our-pet/pet-cover.webp","All About Biscuit","Our dog, 6 years and counting"],"big-sibling":[B+"big-sibling/draw-cover.webp","Mia Is Going to Be a Big Sister","Starring Mia, age 3"],"the-year-you-were":[B+"the-year-you-were/draw-cover.webp","Ava at Five","Book 5 on Ava's shelf"],
       "far-youve-come":[B+"far-youve-come/grad-cover.webp","Look How Far You've Come, Nia","Maple Street, class of 2027"],"fridge-gallery":[B+"fridge-gallery/art-rocket.webp","Maya's Year in Art","Kindergarten, by Maya, age 5"],
       "grandpas-stories":[B+"grandpas-stories/draw-cover.webp","When Grandpa Walt Was Little","Six stories, told by Grandpa"],"from-all-of-us":[B+"from-all-of-us/draw-cover.webp","For Denise, From All of Us","22 years at Bright Path"],
@@ -294,13 +279,13 @@ ready(()=>{
       "in-loving-memory":[B+"in-loving-memory/draw-cover.webp","Remembering Grandma Rose","In all of our words"],"calendar":[B+"calendar/cover.webp","Maya's Art Calendar","Twelve months of her drawings"]};
     /* trim shape of each printed book, width x height (8.5x8.5 square, story and comic books portrait, art book, group book and calendar landscape) */
     const SHAPE={"grandpas-stories":[.8,1.04],"family-epic":[.68,1.04],"two-sides":[.8,1],"fridge-gallery":[1.22,.95],"from-all-of-us":[1.22,.95],"calendar":[1.25,.97]};
-    const HAVE=new Set(["voted-to-keep","used-to-be-quiet","oldest-quits","very-old","goodnight","goes-first","other-sock","goodnight-goes","goat-reason","keys-asleep","one-question","just-a-minute","old-house","boring-day","loudest-no","night-shift","nervous-food","one-second-ouch","best-loser","grandpas-stories","from-all-of-us","family-epic","welcome-baby","in-loving-memory","in-my-words","two-sides","our-pet","big-sibling","the-year-you-were","far-youve-come","fridge-gallery"]);
+    const HAVE=new Set(["voted-to-keep","used-to-be-quiet","oldest-quits","very-old","goodnight","goes-first","other-sock","goodnight-goes","goat-reason","keys-asleep","one-question","just-a-minute","old-house","boring-day","loudest-no","night-shift","nervous-food","one-second-ouch","best-loser","not-a-hat","grandpas-stories","from-all-of-us","family-epic","welcome-baby","in-loving-memory","in-my-words","two-sides","our-pet","big-sibling","the-year-you-were","far-youve-come","fridge-gallery"]);
     const COLORS=["#c94f2c","#1f2a4d","#6f9282","#e0a21b","#1d5550","#b4475f","#3d5a80","#8a5a3c"];
     const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-    const items=window.HHGifts.map(g=>({id:g.id,name:g.name,href:"gifts/"+g.id+".html",start:"start.html?gift="+g.id,price:g.price,line:g.forLine||""}));
-    items.push({id:"calendar",name:"Art Calendar",href:"calendar.html",start:"calendar.html",price:39,line:"Twelve of their drawings, one for every month"});
-    /* open on the bedtime book, the one with the best cover */
-    const first=Math.max(0,items.findIndex(x=>x.id==="goodnight"));
+    /* ready-made books only (HHReady is in site.js); it opens on the first one that takes photos */
+    const ready=window.HHGifts.filter(HHReady.isReady);
+    const items=ready.map(g=>({id:g.id,name:g.name,href:"gifts/"+g.id+".html",start:"start.html?gift="+g.id,price:g.price,line:(g.forLine||"")+(HHReady.takesPhotos(g)?" · Add your photos":"")}));
+    const first=Math.max(0,ready.findIndex(HHReady.takesPhotos));
     const n=items.length,step=360/n;
     const ring=document.createElement("div");ring.className="ring";
     const books=items.map((it,i)=>{const cv=COVERS[it.id]||[null,it.name,""],img=HAVE.has(it.id)?cv[0]:"assets/img/"+it.id+"-sm.webp",title=cv[1],sub=cv[2];
@@ -316,7 +301,7 @@ ready(()=>{
     const size=()=>{const W=stage.clientWidth;u=Math.round(Math.max(132,Math.min(250,W*.27)));R=Math.round(Math.min(W*.52,u*2.6));stage.style.setProperty("--u",u+"px");stage.style.setProperty("--R",R+"px");};
     const idx=a=>((Math.round(-a/step)%n)+n)%n;
     const showInfo=i=>{if(i===cur)return;cur=i;const it=items[i];iT.classList.remove("in");void iT.offsetWidth;
-      iB.textContent=it.name;iS.textContent=it.line;iGo.textContent=it.id==="calendar"?`Make yours · $${it.price}`:`Personalize · $${it.price}`;iGo.href=it.start;iSee.href=it.href;iT.classList.add("in");
+      iB.textContent=it.name;iS.textContent=it.line;iGo.textContent=`Personalize · $${it.price}`;iGo.href=it.start;iSee.href=it.href;iT.classList.add("in");
       books.forEach((b,k)=>b.classList.toggle("front",k===i));};
     const paint=now=>{const sway=reduce?0:Math.sin((now-t0)/1400)*6;
       books.forEach((b,i)=>{let th=(i*step+ang)%360;if(th>180)th-=360;if(th<-180)th+=360;const r=th*Math.PI/180;

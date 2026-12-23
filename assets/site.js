@@ -275,20 +275,25 @@ function book(el,g,given){
 }
 const img=(n,alt,cls,sm)=>`<img${cls?` class="${cls}"`:""} src="${root}assets/img/${n}${sm?"-sm":""}.webp" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 const pic=g=>g.photo?img(g.id,g.photo,"",true):fillSvg(art(g.card));
-function card(g){return `<a class="card" href="${root}gifts/${g.id}.html" data-tags="${g.tags.join(" ")}"><div class="art">${pic(g)}</div><div class="body"><span class="for">${esc(g.forLine)}</span><h3>${esc(g.name)}</h3><p>${esc(g.tagline)}</p><span class="price">$${g.price} <small>2nd book half off</small></span><span class="card-cta">Personalize</span></div></a>`;}
+/* Ready-made books are our own finished stories with the family's names and choices in them; the rest are made from the family's own words, drawings and photos.
+   "Add your photos" shows by itself on any ready-made book that has photo spots. */
+const isReady=g=>!!(g.sample&&g.sample.night),takesPhotos=g=>isReady(g)&&!!(g.photos&&g.photos.length),photoTag=g=>takesPhotos(g)?`<span class="badge">Add your photos</span>`:"";
+window.HHReady={isReady,takesPhotos};
+function card(g){return `<a class="card" href="${root}gifts/${g.id}.html" data-tags="${g.tags.join(" ")} ${isReady(g)?"ready":"made"}"><div class="art">${photoTag(g)}${pic(g)}</div><div class="body"><span class="for">${esc(g.forLine)}</span><h3>${esc(g.name)}</h3><p>${esc(g.tagline)}</p><span class="price">$${g.price} <small>2nd book half off</small></span><span class="card-cta">Personalize</span></div></a>`;}
 const giftUrl=(g,given,need)=>{const q=new URLSearchParams();g.fields.forEach(f=>{if(given&&given[f.k]!==undefined&&String(given[f.k]).trim()!=="")q.set(f.k,given[f.k]);});if(need)q.set("need",iso(need));const s=q.toString();return `${root}gifts/${g.id}.html${s?"?"+s:""}`;};
 
 /* ---------- home ---------- */
 function home(){
   const grid=document.getElementById("grid");if(!grid)return;
-  grid.innerHTML=G.map(card).join("");
-  /* bestsellers row (home v2): a badge on each, same card as the catalog */
+  /* ready-made books first, the ones that take photos ahead of the rest */
+  const rank=g=>takesPhotos(g)?0:isReady(g)?1:2;
+  grid.innerHTML=[...G].sort((a,b)=>rank(a)-rank(b)).map(card).join("");
   /* books with every sibling's name: all finished ones with a line for the card (sibCard:[who it's for, one sentence]); the section shows from three books on */
   const sibs=document.getElementById("sib-cards"),SB=G.filter(g=>g.sibCard);
   if(sibs&&SB.length>2){sibs.innerHTML=SB.map(g=>`<a href="${root}gifts/${g.id}.html"><img src="${root}assets/books/${g.id}/${g.sample.spreads[0][0].img.replace("{nn}","3")}.webp" alt="" loading="lazy"><b>${g.sibCard[0]}</b><span>${g.name}</span><small>${g.sibCard[1]}</small></a>`).join("");sibs.closest("section").hidden=false;}
-  const best=document.getElementById("best-grid");
-  if(best){const B=[["fridge-gallery","Bestseller"],["goodnight","New"],["in-my-words","Most gifted"],["the-year-you-were",""]];
-    best.innerHTML=B.map(([id,b])=>{const g=G.find(x=>x.id===id);return g?card(g).replace('<div class="art">',`<div class="art">${b?`<span class="badge">${b}</span>`:""}`):"";}).join("");}
+  const made=document.getElementById("made-grid");
+  if(made)made.innerHTML=["in-my-words","our-pet","two-sides","fridge-gallery"].map(id=>G.find(g=>g.id===id)).filter(Boolean).map(card).join("");
+  document.querySelectorAll('.h-ages a[href^="gifts/"]').forEach(a=>{const g=G.find(x=>`gifts/${x.id}.html`===a.getAttribute("href"));if(g&&takesPhotos(g))a.insertAdjacentHTML("beforeend",`<em class="h-photo-tag">Add your photos</em>`);});
   const q=document.getElementById("quote-art");if(q)q.innerHTML=img("fridge-gallery","A fridge covered in children's drawings, with an open hardcover book of the same drawings on the counter below");
   const chips=document.querySelectorAll("#gifts .chips button");
   const filter=t=>{chips.forEach(x=>x.setAttribute("aria-pressed",x.dataset.tag===t));grid.querySelectorAll(".card").forEach(k=>k.hidden=!(t==="all"||k.dataset.tags.split(" ").includes(t)));};
@@ -299,18 +304,19 @@ function home(){
   document.querySelectorAll('a[href^="?for="]').forEach(a=>a.addEventListener("click",e=>{const t=new URLSearchParams(a.getAttribute("href").split("#")[0].slice(1)).get("for");if(!t)return;e.preventDefault();filter(t);history.replaceState(null,"",`?for=${t}#gifts`);document.getElementById("gifts").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}));
   tryIt();
 }
-/* "Type a name. Watch it become a book." on the home page: the Goodnight cover and last page update as they type */
+/* "Put your photo in the story" on the home page: real pages of a book that takes photos. Tapping a frame opens the same photo box as on the book's own page,
+   and the photos, name and choices carry over to the order page. */
 function tryIt(){
-  const nm=document.getElementById("try-name");if(!nm)return;
-  const title=document.getElementById("try-title"),pg=document.getElementById("try-page"),go=document.getElementById("try-go"),bud=document.getElementById("try-buddy");
-  let buddy="Bunny";
-  const clean=v=>v.replace(/[^\p{L}\p{M}' .-]/gu,"").replace(/\s+/g," ").trim().slice(0,14);
-  const show=pop=>{const n=clean(nm.value)||"Nora";title.textContent=`Goodnight, ${n}`;(document.getElementById("try-book")||pg).querySelectorAll("[data-n]").forEach(x=>x.textContent=n);pg.querySelectorAll("[data-b]").forEach(x=>x.textContent=buddy);
-    const q=new URLSearchParams({gift:"goodnight"});if(clean(nm.value))q.set("Kid",n);q.set("Buddy",buddy);go.href=`start.html?${q}`;go.textContent=clean(nm.value)?`See ${n}'s whole book`:"See the whole book";
-    if(pop){[title,pg].forEach(el=>{el.classList.remove("h-pop");void el.offsetWidth;el.classList.add("h-pop");});}};
-  nm.addEventListener("input",()=>show(false));nm.addEventListener("change",()=>show(true));
-  bud.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;buddy=b.dataset.v;bud.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));show(true);});
-  show(false);
+  const el=document.getElementById("try-book"),g=el&&G.find(x=>x.id===el.dataset.book);if(!g||!g.photos||!window.HHPhotos)return;
+  const box=document.getElementById("try-fields"),go=document.getElementById("try-go"),base=`${root}assets/books/${g.id}/`,given={};
+  el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);el.classList.toggle("bleed-book",!!g.sample.bleed);
+  box.innerHTML=g.fields.filter(f=>["Kid","Skin","Paj"].includes(f.k)).map((f,i)=>fieldHtml(f,undefined,"try"+i)).join("");
+  const show=()=>{const o=V(g,given),pair=previewSpreads(g,o).filter(s=>s.some(p=>p.ph||p.ded)).sort((a,b)=>a.some(p=>p.ded)-b.some(p=>p.ded));
+    el.innerHTML=pair.map(s=>`<div class="spread">${s.map(p=>storyPage(g,o,p,base)).join("")}</div>`).join("");
+    storyFit(el);if(document.fonts)document.fonts.ready.then(()=>storyFit(el));
+    go.href=startUrl(g,given);const n=String(given.Kid||"").trim();go.textContent=n?`See ${n}'s whole book`:"See the whole book";};
+  box.addEventListener("input",e=>{const k=e.target.dataset.k;if(k){given[k]=e.target.value;show();}});
+  document.addEventListener("hh-photo",show);HHPhotos.book=g.id;show();HHPhotos.use(g.id,g.photos);
 }
 
 /* ---------- Spanish home (es.html): every book, written in Spanish, at the same price ---------- */

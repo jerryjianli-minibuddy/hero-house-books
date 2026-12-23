@@ -24,6 +24,8 @@ function vars(g,given){
   const fem=/^(mom|grandma)$/i.test(o.Rel||"")||o.Role==="Grandma";
   Object.assign(o,{he:fem?"she":"he",He:fem?"She":"He",his:fem?"her":"his",His:fem?"Her":"His",rel:(o.Rel||"").toLowerCase(),spouse:o.Role==="Grandma"?"grandfather":"grandmother",Spouse:o.Role==="Grandma"?"Grandpa":"Grandma",
     Other:{Mom:"Grandma",Dad:"Grandpa",Grandma:"Mom",Grandpa:"Dad"}[o.Rel]||"Grandma",Copy:/^grand/i.test(o.Rel||"")?"Mom and Dad":"Grandma and Grandpa",CopyShort:/^grand/i.test(o.Rel||"")?"Mom & Dad":"Grandma & Grandpa"});
+  /* Mama, Papi, Nana: the name the child uses goes in the book; RelIs keeps which grown-up it is */
+  if(g.id==="in-my-words"){o.RelIs=o.Rel;if(o.Call)Object.assign(o,{Rel:o.Call,rel:o.Call.toLowerCase()});o.BookTitle=o.Ttl==="All About"?`All About ${o.Rel}`:`${o.Rel}, According to ${o.Kid}`;}
   const age=Math.max(0,Math.min(18,parseInt(o.Age,10)||0));
   if(o.Age!==undefined){o.Age=String(age);o.AgeWord=WORDS[age];o.AgeWordCap=age===0?"Born":cap(WORDS[age]);
     o.Candles=age===0?"No candles yet. One very small hat":(age===1?"One candle":cap(WORDS[age])+" candles")+", a few loose teeth, one new bike";
@@ -216,9 +218,9 @@ function storyTags(o,p){if(!p.tags||!p.tags.length)return "";const W=p.wide?200:
     return `<text x="${u.x}" y="${u.y}" font-size="${s.toFixed(2)}" text-anchor="middle" dominant-baseline="central" fill="${u.ink||"#3a3340"}"${u.r?` transform="rotate(${u.r} ${u.x} ${u.y})"`:""} style="font-family:${TAGF[u.f]?TAGF[u.f].replace(/"/g,"'"):TAGF.hand.replace(/"/g,"'")};font-weight:500">${t}</text>`;}).join("")}</svg>`;}
 /* The parent's own words and photos inside a page's text:
    {w:night} the words of spot "night" (ours until they write their own; on the site a tap opens the box), {ph:id} a small photo, {if:tree|A photograph.} words that show only once photo "tree" is there. */
-const ownWords=(g,o,k)=>{const s=wordSpot(g,k),P=window.HHPhotos;let t=P?(P.words(k)||(s.from?P.words(s.from):"")).trim():"";if(!t)return s.wrap?`\u201c${fill(L(s.def,s.defEs),o)}\u201d`:fill(L(s.def,s.defEs),o);if(s.wrap)return `\u201c${esc(t.replace(/^["\u201c]|["\u201d]$/g,"")).replace(/\{/g,"&#123;")}\u201d`;if(s.stop&&!/[.!?\u2026]["\u201d]?$/.test(t))t+=".";return esc(t).replace(/\{/g,"&#123;");};
+const ownWords=(g,o,k)=>{const s=wordSpot(g,k),P=window.HHPhotos;if(s.qk&&P&&P.words(s.qk).trim()&&!P.words(k).trim())return L("Their answer goes here.","Aquí va su respuesta.");let t=P?(P.words(k)||(s.from?P.words(s.from):"")).trim():"";if(!t)return s.wrap?`\u201c${fill(L(s.def,s.defEs),o)}\u201d`:fill(L(s.def,s.defEs),o);if(s.wrap)return `\u201c${esc(t.replace(/^["\u201c]|["\u201d]$/g,"")).replace(/\{/g,"&#123;")}\u201d`;if(s.stop&&!/[.!?\u2026]["\u201d]?$/.test(t))t+=".";return esc(t).replace(/\{/g,"&#123;");};
 const plain=h=>{const d=document.createElement("i");d.innerHTML=h;return d.textContent;};
-function wordsHtml(g,o,k){const t=ownWords(g,o,k);return window.HHPrintRun||!window.HHPhotos?t:`<span class="ws${wordSpot(g,k).wrap&&!HHPhotos.words(k)&&!HHPhotos.words(wordSpot(g,k).from||"")?" eg":""}" role="button" tabindex="0" data-ws="${k}" data-name="${esc(plain(fill(L(wordSpot(g,k).name,wordSpot(g,k).nameEs),o)))}" data-now="${esc(plain(fill(L(wordSpot(g,k).def,wordSpot(g,k).defEs),o)))}" title="${esc(L("Tap to write your own","Toca para escribir lo tuyo"))}">${t}</span>`;}
+function wordsHtml(g,o,k){const t=ownWords(g,o,k);return window.HHPrintRun||!window.HHPhotos?t:`<span class="ws${wordSpot(g,k).wrap&&!HHPhotos.words(k)&&!HHPhotos.words(wordSpot(g,k).from||"")?" eg":""}" role="button" tabindex="0" data-ws="${k}" data-name="${esc(spotName(wordSpot(g,k),o))}" data-note="${esc(plain(fill(L(wordSpot(g,k).note,wordSpot(g,k).noteEs),o)))}" data-now="${esc(plain(fill(L(wordSpot(g,k).def,wordSpot(g,k).defEs),o)))}" title="${esc(L("Tap to write your own","Toca para escribir lo tuyo"))}">${t}</span>`;}
 const ownBits=(g,o,h,base)=>!g.spots?h:h.replace(/\{if:(\w+)\|([^}]*)\}/g,(m,k,t)=>window.HHPhotos&&HHPhotos.get(k)?t:"").replace(/\{w:(\w+)\}/g,(m,k)=>wordsHtml(g,o,k)).replace(/\{ph:(\w+)\}/g,(m,k)=>{const f=photoFrame(g,k,base,"");return f&&`<div class="ph-in-page">${f}</div>`;});
 /* The parent's own photo in a frame. On the site an empty spot is a button that opens the photo picker; in the print file an empty spot is left out.
    In a picture: {img:"s5",ph:[{k:"wall",x:56.5,y:5,w:38.6,h:30}]}, in % of the picture (x and w run 0 to 200 on a wide one). The spot itself is in the book's spots list. A spot with no frame fills its page to the edges. */
@@ -229,8 +231,11 @@ function photoFrame(g,k,base,style){const s=photoSpot(g,k),P=window.HHPhotos,p=P
 const photoLay=(g,p,base)=>!p.ph||!g.spots?"":p.ph.filter(u=>!p.wide||(u.x>=100)===(p.wide==="r")).map(u=>{const W=p.wide?2:1;return photoFrame(g,u.k,base,`left:${u.x/W}%;top:${u.y}%;width:${u.w/W}%;height:${u.h}%${u.r?`;transform:rotate(${u.r}deg)`:""}`);}).join("");
 /* a book made of the customer's own answers (own:true): its spots come from its pages (HHBook.spots), and this is how those pages show them */
 const ownSpots=()=>G.forEach(g=>{const BK=g.own&&window.HHBook&&window.HHBooks&&HHBooks[g.id];if(BK&&!g.spots)g.spots=HHBook.spots(BK,window.HHEs&&HHEs.books&&HHEs.books[g.id]);});ownSpots();
-const ownPages=g=>!g.own||!g.spots||!window.HHPhotos?null:{url:k=>{const p=HHPhotos.get(k);return p?p.url:"";},words:(k,o)=>wordsHtml(g,o,k),
-  photo:(k,h)=>{const s=photoSpot(g,k),p=HHPhotos.get(k);return window.HHPrintRun?h:`<button type="button" class="ph-own" data-ph="${k}" aria-label="${esc(p?L("Move or change your photo","Mover o cambiar tu foto"):L("Add your photo","Agregar tu foto"))}: ${esc(L(s.name,s.nameEs))}">${h}${p?"":`<span class="ph-chip">+ ${L("Your photo","Tu foto")}</span>`}</button>`;}};
+const ownPages=g=>!g.own||!g.spots||!window.HHPhotos?null:{url:k=>{const p=HHPhotos.get(k);return p?p.url:"";},words:(k,o)=>wordsHtml(g,o,k),has:k=>HHPhotos.words(k).trim(),real:!!window.HHPrintRun||document.body.dataset.page==="start",
+  photo:(k,h,o)=>{const s=photoSpot(g,k),p=HHPhotos.get(k);return window.HHPrintRun?h:`<button type="button" class="ph-own" data-ph="${k}" aria-label="${esc(p?L("Move or change your photo","Mover o cambiar tu foto"):L("Add your photo","Agregar tu foto"))}: ${esc(spotName(s,o))}">${h}${p?"":`<span class="ph-chip">+ ${phChip(s)}</span>`}</button>`;}};
+/* a spot is often named after the question beside it, which the family may have changed */
+const spotName=(s,o)=>{const v=Object.assign({},o),W=k=>k&&window.HHPhotos?HHPhotos.words(k).trim():"";if(s.nq)v.NQ=W(s.nq)||plain(fill(L(s.q,s.qe),v));return W(s.qk)||plain(fill(L(s.name,s.nameEs),v));};
+const phChip=s=>s.chip?L(s.chip,s.chipEs):L("Your photo","Tu foto");
 /* the photo page across from the title: the photo and a few words under it */
 function dedPage(g,o,base){const P=window.HHPhotos,own=P&&P.words("ded").trim(),pr=!!window.HHPrintRun,has=P&&P.get("ded");if(pr&&!has&&!own)return `<div class="page"></div>`;
   return `<div class="page os-ded">${photoFrame(g,"ded",base,"")}<p>${wordsHtml(g,o,"ded")}</p></div>`;}
@@ -255,6 +260,7 @@ function storyFit(rootEl){let least=1;rootEl.querySelectorAll(".page:not(.img-pa
   rootEl.querySelectorAll(".page.has-wt").forEach(x=>{const w=x.querySelector(".wt");x.style.removeProperty("--fit");for(let k=1;k>.6&&x.clientHeight&&(w.offsetHeight>x.clientHeight*.5||w.scrollWidth>w.clientWidth+1);){x.style.setProperty("--fit",k-=.04);least=Math.min(least,k);}});return least;}
 /* Choices the words can follow but the pictures can't yet (Dec 21). Take a line out when its pictures are made. */
 function artNote(g,o){
+  if(g.id==="in-my-words"&&(o.RelIs||o.Rel)!=="Dad"&&document.body.dataset.page!=="start")return L("The photos and drawings in this example are of a dad. Yours will be your own.","Las fotos y los dibujos de este ejemplo son de un papá. Los tuyos serán los de ustedes.");
   if(g.id==="our-pet"&&o.Kind==="Cat")return "You picked a cat. The words are right, but these pictures still show a dog. The cat pictures aren't ready, so we can't print this one yet.";
   if(g.id==="big-sibling"&&o.Sib==="Brother")return "You picked Brother. The words are right, but the pictures of the big kid still show a girl. The brother pictures aren't ready, so we can't print this one yet.";
   if(g.id==="far-youve-come"&&o.Stage!=="High school")return `This sample is the high school book. A ${String(o.Stage).toLowerCase()} book has fewer school years and more of your own photos.`;
@@ -363,7 +369,7 @@ function fieldHtml(f,val,id){const h=fieldHtml0(f,val,id);return f.sibling&&f.mi
 function fieldHtml0(f,val,id){
   const v=val!==undefined?val:"";
   const tv=tapVals(f);
-  if(tv){const cur=String(v!==""?v:f.def);return `<div class="fld"><span id="${id}-l">${esc(f.label)}</span><div class="tapset${f.type==="number"?" num":""}" role="radiogroup" aria-labelledby="${id}-l"><input type="hidden" data-k="${f.k}" id="${id}" value="${esc(v)}">${tv.map(o=>`<button type="button" role="radio" aria-checked="${o===cur}" data-v="${esc(o)}"${f.sw?` class="sw"`:""}>${f.sw?`<i style="background:${f.sw[o]}"></i>`:""}${esc(f.type==="select"&&ES?(f.optEs&&f.optEs[o])||HHEs.opt(o):o)}</button>`).join("")}</div></div>`;}
+  if(tv){const cur=String(v!==""?v:f.def);return `<div class="fld"><span id="${id}-l">${esc(f.label)}</span><div class="tapset${f.type==="number"?" num":""}" role="radiogroup" aria-labelledby="${id}-l"><input type="hidden" data-k="${f.k}" id="${id}" value="${esc(v)}">${tv.map(o=>`<button type="button" role="radio" aria-checked="${o===cur}" data-v="${esc(o)}"${f.sw?` class="sw"`:""}>${f.sw?`<i style="background:${f.sw[o]}"></i>`:""}${esc(f.type==="select"&&ES?(f.optEs&&f.optEs[o])||HHEs.opt(o):f.optEn&&f.optEn[o]||o)}</button>`).join("")}</div></div>`;}
   if(f.type==="select")return `<label class="fld"><span>${esc(f.label)}</span><select data-k="${f.k}" id="${id}">${f.opts.map(o=>`<option value="${esc(o)}"${o===(v||f.def)?" selected":""}>${esc(ES?HHEs.opt(o):o)}</option>`).join("")}</select></label>`;
   if(f.type==="number")return `<label class="fld"><span>${esc(f.label)}</span><input data-k="${f.k}" id="${id}" type="number" inputmode="numeric" min="${f.min}" max="${f.max}" placeholder="${f.def}" value="${esc(v)}"></label>`;
   return `<label class="fld"><span>${esc(f.label)}</span><input data-k="${f.k}" id="${id}" type="text" maxlength="${f.max||40}" autocomplete="off" placeholder="${esc(f.def)}" value="${esc(v)}"></label>`;
@@ -472,7 +478,7 @@ const PUZZLE=35;
 const CAL=29,CAL_SOLO=39;
 const puzzleThumb=g=>`<span class="pz-thumb" aria-hidden="true">${wallPic(g)}<svg viewBox="0 0 60 60" preserveAspectRatio="none"><path d="M20 0v60M40 0v60M0 20h60M0 40h60" stroke="#fff" stroke-width="1.2" stroke-opacity=".85" fill="none"/><circle cx="20" cy="10" r="3" fill="none" stroke="#fff" stroke-opacity=".85"/><circle cx="40" cy="30" r="3" fill="none" stroke="#fff" stroke-opacity=".85"/><circle cx="10" cy="40" r="3" fill="none" stroke="#fff" stroke-opacity=".85"/><circle cx="50" cy="20" r="3" fill="none" stroke="#fff" stroke-opacity=".85"/></svg></span>`;
 /* Big print (Jian, Dec 6): free; larger type and fewer words a page. On by default when the book goes to a grandparent or a couple together 30+ years. */
-const bigDefault=(g,o)=>g.id==="grandpas-stories"||(g.id==="in-my-words"&&/^Grand/.test(o.Rel||""))||(g.id==="two-sides"&&+o.Years>=30);
+const bigDefault=(g,o)=>g.id==="grandpas-stories"||(g.id==="in-my-words"&&/^Grand/.test(o.RelIs||o.Rel||""))||(g.id==="two-sides"&&+o.Years>=30);
 const LANGS=[["es","Español","Spanish"],["zh-Hans","简体中文","Chinese (simplified)"],["zh-Hant","繁體中文","Chinese (traditional)"]];
 const BI_SAMPLE={en:"He sits on the floor by my bed until I'm asleep. He thinks I don't know he's there, but I know.",
   es:"Se sienta en el suelo junto a mi cama hasta que me duermo. Cree que no sé que está ahí, pero yo lo sé.",
@@ -718,26 +724,29 @@ function dedHtml(){return `<div class="panel stack ded" id="ded"><h3>Add a handw
   <p class="notice" id="ded-note" aria-live="polite">Your photo stays on this device. Nothing is uploaded.</p></div>`;}
 /* The photo spots of a book, one card each: add, move, change or take out. The same spots are buttons on the pages themselves. */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ph],[data-phx],[data-ws]");if(!b||!window.HHPhotos)return;const g=G.find(x=>x.spots&&x.id===HHPhotos.book);if(!g)return;e.preventDefault();
-  if(b.dataset.ws){const s=wordSpot(g,b.dataset.ws),n=b.dataset.name||s.name;HHPhotos.write(Object.assign({},s,{name:n,nameEs:n}),b.dataset.now);return;}
+  if(b.dataset.ws){const s=wordSpot(g,b.dataset.ws),n=b.dataset.name||s.name,m=b.dataset.note||"";HHPhotos.write(Object.assign({},s,{name:n,nameEs:n,note:m,noteEs:m}),b.dataset.now);return;}
   const s=photoSpot(g,b.dataset.ph||b.dataset.k);if(!s)return;if(b.dataset.ph)HHPhotos.tap(s);else if(b.dataset.phx==="new")HHPhotos.change(s);else HHPhotos.remove(s.k);});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.ws){e.preventDefault();e.target.click();}});
-function photoCard(g,s){const base=`${root}assets/books/${g.id}/`,p=HHPhotos.get(s.k);return `<div class="ph-card-pic" style="aspect-ratio:${s.box||1}">${s.src&&!p?`<button type="button" class="ph-own" data-ph="${s.k}" aria-label="${esc(L("Add your photo","Agregar tu foto"))}: ${esc(L(s.name,s.nameEs))}"><img src="${base}${s.src}.webp" alt="" loading="lazy"><span class="ph-chip">+ ${L("Your photo","Tu foto")}</span></button>`:photoFrame(g,s.k,base,"")}</div><div><b>${esc(L(s.name,s.nameEs))}</b><small>${esc(L(s.note,s.noteEs))}</small>${p&&p.level?`<small class="ph-say" data-level="${p.level}">${esc(p.text)}</small>`:""}</div>
+function photoCard(g,s,o){const say=(a,b)=>esc(plain(fill(L(a,b),o||{}))),base=`${root}assets/books/${g.id}/`,p=HHPhotos.get(s.k);return `<div class="ph-card-pic" style="aspect-ratio:${s.box||1}">${s.src&&!p?`<button type="button" class="ph-own" data-ph="${s.k}" aria-label="${esc(L("Add your photo","Agregar tu foto"))}: ${esc(spotName(s,o))}"><img src="${base}${s.src}.webp" alt="" loading="lazy"><span class="ph-chip">+ ${phChip(s)}</span></button>`:photoFrame(g,s.k,base,"")}</div><div><b>${esc(spotName(s,o))}</b><small>${say(s.note,s.noteEs)}</small>${p&&p.level?`<small class="ph-say" data-level="${p.level}">${esc(p.text)}</small>`:""}</div>
    <div class="ph-acts">${p?`<button type="button" class="btn ghost" data-ph="${s.k}">${L("Move or zoom","Mover o acercar")}</button><button type="button" class="btn ghost" data-phx="new" data-k="${s.k}">${L("Change","Cambiar")}</button><button type="button" class="btn ghost" data-phx="out" data-k="${s.k}">${L("Take out","Quitar")}</button>`:`<button type="button" class="btn ghost" data-ph="${s.k}">${L("Add a photo","Agregar una foto")}</button>`}</div>`;}
 function photoPanel(el,g,given){HHPhotos.book=g.id;
   /* every spot in story order: photos as cards, words as boxes to type in, with ours showing until they write their own */
-  const li=s=>s.ratio?`<li data-card="${s.k}"></li>`:`<li class="ws-card"><label class="fld"><span><b>${esc(L(s.name,s.nameEs))}</b><small>${esc(L(s.note,s.noteEs))}</small></span><textarea id="ws-${s.k}" data-wk="${s.k}" rows="2" maxlength="${s.max}"></textarea></label></li>`;
+  const li=s=>s.ratio?`<li data-card="${s.k}"></li>`:`<li class="ws-card"><label class="fld"><span><b>${esc(L(s.name,s.nameEs))}</b><small>${esc(L(s.note,s.noteEs))}</small></span><textarea id="ws-${s.k}" data-wk="${s.k}" rows="2" maxlength="${s.max}"></textarea></label>${s.qk?`<details class="ws-q"><summary>${L("Change the question","Cambiar la pregunta")}</summary><input type="text" data-wk="${s.qk}" maxlength="80" autocomplete="off" aria-label="${L("Your question","Tu pregunta")}"><div class="ws-more"></div></details>`:""}</li>`;
   /* a book of answers has too many spots for one list, so they open in groups */
-  const GR={cover:L("The cover","La portada"),pics:L("Your photos","Tus fotos"),a:L("{A}'s answers","Las respuestas de {A}"),b:L("{B}'s answers","Las respuestas de {B}")},
-    GN={a:L("Until you write one, the page shows our example.","Hasta que escribas una, la página muestra nuestro ejemplo."),b:L("Want to be surprised? Leave these. In a real order {B} gets a private link, and you read the answers when the book opens.","¿Quieres que sea sorpresa? Déjalas así. En un pedido de verdad, {B} recibe un enlace privado, y tú lees sus respuestas al abrir el libro.")},grp=[...new Set(g.spots.map(s=>s.grp).filter(Boolean))];
-  el.innerHTML=grp.length?grp.map((k,i)=>`<details class="ws-grp" data-grp="${k}"${i===1?" open":""}><summary><b></b><small></small></summary>${GN[k]?`<p class="notice"></p>`:""}<ul class="ph-cards">${g.spots.filter(s=>s.grp===k).map(li).join("")}</ul></details>`).join("")+`<p class="notice">${L("Your photos and words stay on this device. Nothing is uploaded. Our example answers are only there to show you the page. They are never printed.","Tus fotos y tus palabras se quedan en este dispositivo. No se sube nada. Nuestras respuestas de ejemplo solo están para mostrarte la página. Nunca se imprimen.")}</p>`
+  const kid=g.spots.some(s=>s.grp==="draw"),GR={draw:L("{Kid}'s drawings","Los dibujos de {Kid}"),cover:L("The cover","La portada"),pics:L("Your photos","Tus fotos"),a:kid?L("{Kid}'s answers","Las respuestas de {Kid}"):L("{A}'s answers","Las respuestas de {A}"),b:L("{B}'s answers","Las respuestas de {B}")},
+    GN={draw:L("Lay the paper flat near a window and take a photo from straight above.","Pon el papel plano cerca de una ventana y toma la foto desde arriba."),a:kid?L("Type it exactly the way {Kid} said it, mistakes and all. Until you write one, the page shows our example.","Escríbelo tal como {Kid} lo dijo, con todo y errores. Hasta que escribas una, la página muestra nuestro ejemplo."):L("Until you write one, the page shows our example.","Hasta que escribas una, la página muestra nuestro ejemplo."),b:L("Want to be surprised? Leave these. In a real order {B} gets a private link, and you read the answers when the book opens.","¿Quieres que sea sorpresa? Déjalas así. En un pedido de verdad, {B} recibe un enlace privado, y tú lees sus respuestas al abrir el libro.")},grp=[...new Set(g.spots.map(s=>s.grp).filter(Boolean))];
+  el.innerHTML=grp.length?grp.map((k,i)=>`<details class="ws-grp" data-grp="${k}"${i===1?" open":""}><summary><b></b><small></small></summary>${GN[k]?`<p class="notice"></p>`:""}<ul class="ph-cards">${g.spots.filter(s=>s.grp===k).map(li).join("")}</ul></details>`).join("")+`<p class="notice">${L("Your photos and words stay on this device. Nothing is uploaded. Our examples are only there to show you the page. They are never printed.","Tus fotos y tus palabras se quedan en este dispositivo. No se sube nada. Nuestros ejemplos solo están para mostrarte la página. Nunca se imprimen.")}</p>`
    :`<ul class="ph-cards">${g.spots.map(li).join("")}</ul><p class="notice">${L("Your photos and words stay on this device. Nothing is uploaded. A photo spot you leave empty is left out of the book, and words you leave empty stay ours.","Tus fotos y tus palabras se quedan en este dispositivo. No se sube nada. Si dejas vacío el lugar de una foto, no sale en el libro. Si no escribes nada, se quedan nuestras palabras.")}</p>`;
-  const ul=el,ws=[...el.querySelectorAll("textarea")],draw=()=>{ul.querySelectorAll("[data-card]").forEach(c=>{const h=photoCard(g,photoSpot(g,c.dataset.card));if(c._h!==h){c._h=h;c.innerHTML=h;}});ws.forEach(w=>{if(document.activeElement!==w)w.value=HHPhotos.words(w.dataset.wk);});
+  const ul=el,ws=[...el.querySelectorAll("[data-wk]")],draw=()=>{ul.querySelectorAll("[data-card]").forEach(c=>{const h=photoCard(g,photoSpot(g,c.dataset.card),V(g,given));if(c._h!==h){c._h=h;c.innerHTML=h;}});ws.forEach(w=>{if(document.activeElement!==w)w.value=HHPhotos.words(w.dataset.wk);});
     el.querySelectorAll(".ws-grp").forEach(d=>{const k=d.dataset.grp,o=V(g,given),l=g.spots.filter(s=>s.grp===k&&(k==="pics"?s.ratio:true)),n=l.filter(s=>s.ratio?HHPhotos.get(s.k):HHPhotos.words(s.k)).length;
       d.querySelector("summary b").textContent=plain(fill(GR[k],o));d.querySelector("summary small").textContent=L(`${n} of ${l.length}`,`${n} de ${l.length}`);const m=d.querySelector(":scope>.notice");if(m)m.textContent=plain(fill(GN[k],o));
-      d.querySelectorAll(".ws-card b").forEach(b=>{const s=wordSpot(g,b.closest("li").querySelector("textarea").dataset.wk);b.textContent=plain(fill(L(s.name,s.nameEs),o));});});};
-  const hint=()=>ws.forEach(w=>{const s=wordSpot(g,w.dataset.wk);w.placeholder=plain(fill(L(s.def,s.defEs),V(g,given)));});draw();hint();if(g.own)document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.k&&el.isConnected){hint();draw();}});
+      d.querySelectorAll(".ws-card b").forEach(b=>{const s=wordSpot(g,b.closest("li").querySelector("textarea").dataset.wk);b.textContent=spotName(s,o);b.parentNode.querySelector("small").textContent=plain(fill(L(s.note,s.noteEs),o));});});};
+  const hint=()=>ws.forEach(w=>{const s=wordSpot(g,w.dataset.wk);w.placeholder=s.qk&&HHPhotos.words(s.qk)?L("What did they say?","¿Qué dijo?"):plain(fill(L(s.def,s.defEs),V(g,given)));});draw();hint();if(g.own)document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.k&&el.isConnected){hint();draw();}});
+  /* other questions to ask, made when the box is opened so they use the names typed so far */
+  el.addEventListener("toggle",e=>{const d=e.target;if(!d.open||!d.matches||!d.matches(".ws-q"))return;const o=V(g,given);d.querySelector(".ws-more").innerHTML=moreQ(o).map(q=>`<button type="button" class="btn ghost" data-q>${fill(q,o)}</button>`).join("");},true);
+  el.addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;const i=b.closest(".ws-q").querySelector("input");i.value=b.textContent;HHPhotos.setWords(wordSpot(g,i.dataset.wk),i.value);b.closest(".ws-q").open=false;b.closest(".ws-card").querySelector("textarea").focus();});
   el.addEventListener("input",e=>{if(e.target.dataset.wk)HHPhotos.setWords(wordSpot(g,e.target.dataset.wk),e.target.value);});
-  const on=()=>{if(!ul.isConnected){document.removeEventListener("hh-photo",on);return;}draw();};document.addEventListener("hh-photo",on);
+  const on=()=>{if(!ul.isConnected){document.removeEventListener("hh-photo",on);return;}draw();hint();};document.addEventListener("hh-photo",on);
   return {names:hint};}
 let dedUrl=null;
 function dedSample(g,given){const el=document.getElementById("ded-page");if(!el||dedUrl)return;const to=REVEAL_TO[g.id](vars(g,given));
@@ -862,7 +871,7 @@ function fullBookHtml(g,given){
   </section>`;
 }
 function fullBook(g,given){
-  const bk=HHBook.mount(document.getElementById("hbook"),{book:HHBooks[g.id],base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),own:ownPages(g)});
+  const bk=HHBook.mount(document.getElementById("hbook"),{book:HHBooks[g.id],base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),note:()=>artNote(g,vars(g,given)),own:ownPages(g)});
   const mini=document.getElementById("fill-mini");
   const renderMini=()=>{if(!mini)return;const pg=HHBooks[g.id].spreads.flat().find(p=>p.t==="photo"&&p.slot===0);
     if(pg)mini.innerHTML=HHBook.pageHtml(pg,vars(g,given),{book:HHBooks[g.id],base:`${root}assets/books/${g.id}/`},"r");};renderMini();
@@ -1096,44 +1105,27 @@ const MOM_Q=[["What is {Rel} really good at?","“Finding my shoes. And braids. 
  ["How old is {Rel}?","“Twenty-five. Or forty. One of those.”"],["What makes {Rel} laugh?","“When Dad sings in the car. Not the good kind of singing.”"],
  ["What would you give {Rel} if you could give her anything?","“A whole day where nobody needs anything.”"],["How much do you love {Rel}?","“More than all the tulips in the world. And the dirt.”"]];
 const MOM_MORE=["What is {Rel}'s job?","What does {Rel} do when you're asleep?","Where is {Rel}'s favorite place?","What is {Rel} scared of?","What's the best thing {Rel} ever made?","What do you and {Rel} do on rainy days?","What would {Rel} be in a superhero movie?","What do you want to tell {Rel} right now?"];
-function momCover(o){return `<svg class="md-cover" viewBox="0 0 400 400" role="img" aria-label="A spring book cover titled All About ${esc(o.Rel)}, by ${esc(o.Kid)}, age ${esc(o.Age)}, with crayon tulips along the bottom">
- <rect width="400" height="400" fill="#fdf1f4"/><circle cx="330" cy="70" r="34" fill="#ffd447"/>
- <g stroke="#f2a900" stroke-width="5" stroke-linecap="round">${[0,1,2,3,4,5,6,7].map(i=>{const a=Math.PI/4*i;return `<path d="M${(330+Math.cos(a)*44).toFixed(0)} ${(70+Math.sin(a)*44).toFixed(0)}L${(330+Math.cos(a)*58).toFixed(0)} ${(70+Math.sin(a)*58).toFixed(0)}"/>`;}).join("")}</g>
- <path d="M0 330Q100 300 200 322T400 318V400H0Z" fill="#9fd89a"/>
- ${[[40,"#e5432d"],[92,"#e8589e"],[150,"#f07b1d"],[250,"#e8589e"],[305,"#e5432d"],[360,"#a066d6"]].map(([x,c],i)=>`<g transform="translate(${x} ${300+(i%2)*14})"><path d="M0 0V64" stroke="#2fa84f" stroke-width="5"/><path d="M0 40Q-18 30 -20 14Q-4 22 0 40" fill="#2fa84f"/><path d="M-14 -22Q-16 4 0 6Q16 4 14 -22L7 -12L0 -26L-7 -12Z" fill="${c}"/></g>`).join("")}
- <g fill="#e8589e"><path d="M70 92c-10-12 6-20 10-8c4-12 20-4 10 8l-10 10z"/><path d="M300 210c-7-9 4-14 7-6c3-8 14-3 7 6l-7 7z"/></g>
- <text x="200" y="150" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="46" fill="#1c2340">All About</text>
- <text x="200" y="208" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="62" fill="#e5432d">${esc(o.Rel)}</text>
- <text x="200" y="252" text-anchor="middle" font-family="Caveat,cursive" font-size="28" fill="#1c2340">by ${esc(o.Kid)}, age ${esc(o.Age)}</text></svg>`;}
+/* the cover as it starts out: their title, and an empty window for the child's drawing */
+const bareCover=o=>`<div class="hb-book hb-crayon md-book"><div class="hb-spread one">${HHBook.pageHtml({t:"cover",pk:"cover",by:"Words and drawings by {Kid}, age {Age}"},o,{book:{kidArt:true,title:"All About {Rel}"},base:"",own:{real:true,url:()=>"",has:()=>"",photo:(k,h)=>h}},"r")}</div></div>`;
 /* ---------- All About Dad: the Father's Day edition of In My Words ---------- */
 const DAD_Q=[["What is {Rel} really good at?","“Fixing stuff. Finding the remote. Piggyback rides, but only three.”"],["What does {Rel} say the most?","“Five more minutes.” And “Who wants pancakes?”"],
  ["If {Rel} were an animal, what would he be?","“A bear. The sleepy kind, on the couch.”"],["What is {Rel}'s favorite food?","“Hot sauce. On everything. Even eggs.”"],
  ["How old is {Rel}?","“Like a hundred. No, thirty-nine.”"],["What makes {Rel} laugh?","“His own jokes. Every single time.”"],
  ["What would you give {Rel} if you could give him anything?","“A nap that nobody wakes him up from.”"],["How much do you love {Rel}?","“To the moon and back, and then around the moon one more time.”"]];
 const DAD_MORE=["What is {Rel}'s job?","What does {Rel} do on Saturdays?","What is {Rel}'s favorite song?","What is {Rel} scared of?","What's the best thing {Rel} ever fixed?","What do you and {Rel} do outside?","What would {Rel} be in a superhero movie?","What do you want to tell {Rel} right now?"];
-function dadCover(o){return `<svg class="md-cover" viewBox="0 0 400 400" role="img" aria-label="A summer book cover titled All About ${esc(o.Rel)}, by ${esc(o.Kid)}, age ${esc(o.Age)}, with a crayon kite and a tree">
- <rect width="400" height="400" fill="#e6f1fb"/><circle cx="70" cy="70" r="32" fill="#ffd447"/>
- <g stroke="#f2a900" stroke-width="5" stroke-linecap="round">${[0,1,2,3,4,5,6,7].map(i=>{const a=Math.PI/4*i;return `<path d="M${(70+Math.cos(a)*42).toFixed(0)} ${(70+Math.sin(a)*42).toFixed(0)}L${(70+Math.cos(a)*56).toFixed(0)} ${(70+Math.sin(a)*56).toFixed(0)}"/>`;}).join("")}</g>
- <g transform="translate(340 60) rotate(12)"><path d="M0 -34L26 0L0 34L-26 0Z" fill="#e5432d"/><path d="M0 -34V34M-26 0H26" stroke="#fffdf7" stroke-width="3"/></g>
- <path d="M340 94Q372 150 356 210T376 300" stroke="#1c2340" stroke-width="2" fill="none" stroke-dasharray="4 5"/>
- <g fill="#2f6fdb"><path d="M356 128l-10 6l10 4z"/><path d="M364 172l-10 6l10 4z"/></g>
- <path d="M0 326Q110 298 210 318T400 312V400H0Z" fill="#7cc576"/>
- <g transform="translate(64 300)"><rect x="-7" y="-10" width="14" height="70" fill="#8a5a33"/><circle cx="0" cy="-36" r="38" fill="#2fa84f"/><circle cx="-24" cy="-14" r="22" fill="#2fa84f"/><circle cx="24" cy="-14" r="22" fill="#2fa84f"/></g>
- ${[[150,"#f5c518"],[250,"#e8589e"],[350,"#f07b1d"]].map(([x,c])=>`<g transform="translate(${x} 352)"><path d="M0 0V22" stroke="#2fa84f" stroke-width="4"/><circle r="8" fill="${c}"/><circle r="3" fill="#8a5a33"/></g>`).join("")}
- <text x="200" y="160" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="46" fill="#1c2340">All About</text>
- <text x="200" y="218" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="62" fill="#2f6fdb">${esc(o.Rel)}</text>
- <text x="200" y="262" text-anchor="middle" font-family="Caveat,cursive" font-size="28" fill="#1c2340">by ${esc(o.Kid)}, age ${esc(o.Age)}</text></svg>`;}
+/* other questions a family can swap in ("Change the question") */
+const moreQ=o=>ES?["¿En qué trabaja {Rel}?","¿Qué hace {Rel} mientras duermes?","¿Cuál es la comida favorita de {Rel}?","¿A qué le tiene miedo {Rel}?","¿Qué es lo mejor que ha hecho {Rel}?","¿Qué hacen juntos cuando llueve?","Si {Rel} tuviera superpoderes, ¿cuáles serían?","¿Qué le regalarías a {Rel} si pudieras darle cualquier cosa?"]:(o.he==="she"?MOM_MORE:DAD_MORE).slice(0,7).concat(["What is {Rel}'s favorite food?",`What would you give {Rel} if you could give ${o.he==="she"?"her":"him"} anything?`]);
 const PARENT_PAGES={
- mothers:{who:"Mom",rels:["Mom","Grandma"],kid:"Ava",Q:()=>MOM_Q,MORE:()=>MOM_MORE,cover:o=>momCover(o),eyebrow:"Mother's Day, Sunday, May 9",h1:"All About Mom",
-  lede:"The Mother's Day edition of In My Words. Your kids answer twenty questions about her, and every answer goes in the book exactly as they said it, next to their own drawings. With a spring cover.",
+ mothers:{who:"Mom",rels:["Mom","Grandma"],kid:"Ava",Q:()=>MOM_Q,MORE:()=>MOM_MORE,eyebrow:"Mother's Day, Sunday, May 9",h1:"All About Mom",
+  lede:"The Mother's Day edition of In My Words. Your kids answer twelve questions about her. Every answer goes in the book exactly as they said it, next to their own drawings and your photos. Ask our questions or your own.",
   two:"one for Mom, one for Grandma",her:"her",helper:true},
- fathers:{who:"Dad",rels:["Dad","Grandpa"],kid:"Leo",Q:()=>DAD_Q,MORE:()=>DAD_MORE,cover:o=>dadCover(o),eyebrow:"Father's Day, Sunday, June 20",h1:"All About Dad",
-  lede:"The Father's Day edition of In My Words. Your kids answer twenty questions about him, and every answer goes in the book exactly as they said it, next to their own drawings. With a summer cover.",
+ fathers:{who:"Dad",rels:["Dad","Grandpa"],kid:"Leo",Q:()=>DAD_Q,MORE:()=>DAD_MORE,eyebrow:"Father's Day, Sunday, June 20",h1:"All About Dad",
+  lede:"The Father's Day edition of In My Words. Your kids answer twelve questions about him. Every answer goes in the book exactly as they said it, next to their own drawings and your photos. Ask our questions or your own.",
   two:"one for Dad, one for Grandpa",her:"him",helper:false}};
 function mothers(){
   const P=PARENT_PAGES[document.body.dataset.page];if(!P)return;
   const g=G.find(x=>x.id==="in-my-words");
-  const given={Rel:P.who,Kid:P.kid,Age:"6"};const Q=P.Q();
+  const given={Rel:P.who,Kid:P.kid,Age:"6",Ttl:"All About"};const Q=P.Q();
   const bookObj={title:"All About {Rel}",spreads:[[],[{t:"qa",q:Q[0][0],a:Q[0][1]},{t:"qa",q:Q[1][0],a:Q[1][1]}],[{t:"qa",big:true,q:Q[2][0],a:Q[2][1]},{t:"qa",big:true,q:Q[3][0],a:Q[3][1]}],
     [{t:"qa",big:true,q:Q[4][0],a:Q[4][1]},{t:"qa",q:Q[5][0],a:Q[5][1]}],[{t:"qa",q:Q[6][0],a:Q[6][1]},{t:"qa",big:true,q:Q[7][0],a:Q[7][1]}]]};
   const ctx={book:bookObj,base:"",photos:[]};
@@ -1153,7 +1145,7 @@ function mothers(){
    <div class="stack"><h3>More of the questions</h3><ul class="md-more" id="md-more"></ul></div></section>
   <section class="stack"><h2>Start early</h2><p>The kids need a few days to answer, then we make it, print it and mail it. The sooner you start, the less you'll worry.</p>
    <p class="notice">Every order comes with a free printable <a href="${root}reveal.html?gift=in-my-words&amp;Rel=${P.who}">"on its way" card</a> to give on the day.</p></section></div>`;
-  const show=()=>{const o=vars(g,given);document.getElementById("md-fig").innerHTML=P.cover(o);
+  const show=()=>{const o=vars(g,given);document.getElementById("md-fig").innerHTML=bareCover(o);
     document.getElementById("md-spreads").innerHTML=[1,2,3,4].map(i=>`<div class="hb-book hb-crayon md-book">${HHBook.spreadHtml(bookObj,i,o,ctx)}</div>`).join("");
     document.getElementById("md-more").innerHTML=P.MORE().map(q=>`<li>${fill(q,o)}</li>`).join("");
     document.getElementById("md-start").href=giftUrl(g,given,null);};show();
@@ -1182,7 +1174,7 @@ function lunar(){
   if(document.body.dataset.page!=="lunar")return;
   const g=G.find(x=>x.id==="in-my-words");
   const given={Rel:"Grandma",Kid:"Mia",Age:"6",Call:"Nai Nai"};let lang="zh-Hans";
-  const o=()=>{const v=vars(g,given);v.Call=String(given.Call||"").trim().slice(0,24)||v.Rel;v.zh=/^(mom|grandma)$/i.test(v.Rel)?"她":"他";return v;};
+  const o=()=>{const v=vars(g,given);v.Call=String(given.Call||"").trim().slice(0,24)||v.Rel;v.zh=/^(mom|grandma)$/i.test(v.RelIs||v.Rel)?"她":"他";return v;};
   const Q=LNY_Q;
   const bookObj={title:"New Year with {Call}",spreads:[[],[{t:"qa",q:Q[0][0],a:Q[0][1]},{t:"qa",q:Q[1][0],a:Q[1][1]}],[{t:"qa",big:true,q:Q[2][0],a:Q[2][1]},{t:"qa",big:true,q:Q[3][0],a:Q[3][1]}],
     [{t:"qa",big:true,q:Q[4][0],a:Q[4][1]},{t:"qa",q:Q[5][0],a:Q[5][1]}],[{t:"qa",q:Q[6][0],a:Q[6][1]},{t:"qa",big:true,q:Q[7][0],a:Q[7][1]}]]};
@@ -1257,7 +1249,7 @@ function helper(){
   <section class="panel hp-two"><div class="stack"><h2>Two for ${money(pairTotal(g))}: one for Mom, one for Grandma</h2>
    <p id="hp-two-line"></p></div>
    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="hp-both" href="#">Start both in secret</a><a class="btn ghost" id="hp-one" href="#">Just Mom's book</a><a class="btn ghost" href="${root}mothers-day.html">See All About Mom</a></div></section></div>`;
-  const show=()=>{const o=vars(g,given);document.getElementById("hp-cover").innerHTML=momCover(o);
+  const show=()=>{const o=vars(g,given);document.getElementById("hp-cover").innerHTML=bareCover(o);
     document.getElementById("hp-two-line").textContent=`${o.Kid} answers questions about ${o.Rel}, then a second set about ${o.Other}. The second book is half off, both ship free, and every email still goes to you.`;
     document.getElementById("hp-both").href=url("&two=2");document.getElementById("hp-one").href=url("");};show();
   const form=document.getElementById("hp-form");
@@ -1437,7 +1429,7 @@ const HERO_WHO={Kid:"a brother, sister or cousin",Pet:"your other pet",Grandkid:
 const startUrl=(g,given,extra)=>{const q=new URLSearchParams({gift:g.id});g.fields.forEach(f=>{const v=given&&given[f.k];if(v!==undefined&&v!==null&&String(v).trim()!=="")q.set(f.k,v);});if(extra)Object.entries(extra).forEach(([k,v])=>{if(v!==undefined&&v!==null&&v!=="")q.set(k,v);});return `${root}start.html?${q}`;};
 const FLIP={Dad:"Mom",Mom:"Dad",Grandpa:"Grandma",Grandma:"Grandpa"};
 const NEXT={
- "in-my-words":(o,gv)=>({g:"in-my-words",given:Object.assign({},gv,{Rel:FLIP[o.Rel]||"Mom"}),title:`In My Words, about ${FLIP[o.Rel]||"Mom"}`,line:"Same questions, about the other parent. Kids love answering twice, and the two books sit side by side."}),
+ "in-my-words":(o,gv)=>({g:"in-my-words",given:Object.assign({},gv,{Rel:FLIP[o.RelIs||o.Rel]||"Mom",Call:""}),title:`In My Words, about ${FLIP[o.RelIs||o.Rel]||"Mom"}`,line:"Same questions, about the other parent. Kids love answering twice, and the two books sit side by side."}),
  "the-year-you-were":o=>{const a=(parseInt(o.Age,10)||0)+1;return a>18?null:{g:"the-year-you-were",given:{Kid:o.Kid,Age:String(a)},title:`The Year You Were ${cap(WORDS[a])}`,line:"Next birthday's book. It goes on the shelf right next to this one, with the next piece of the picture on the spine."};},
  "fridge-gallery":o=>({url:`${root}art-box.html`,title:`Next year's gallery for ${o.Kid}`,line:"Save the drawings as they come home in the free Art Box, and next year's book is half made."}),
  "big-sibling":o=>({g:"welcome-baby",given:{Baby:o.Baby},title:`Welcome to the World, ${o.Baby}`,line:`The baby's own first book, with a page that ${o.Kid} fills in.`}),
@@ -2114,7 +2106,7 @@ function patPage(g,keys,pk,name,plate){const p=PAT_PAL[pk]||PAT_PAL.sky,id="pq"+
 /* The name poem as a full page: the name on top, one letter and line per row. */
 function acPage(word,letters,lines){const sug=acSug(letters),n=Math.max(4,letters.length);
   return `<div class="pr-ac" style="--n:${n}"><p class="pr-ac-h">${esc(word)}</p><ol>${letters.map((c,i)=>`<li><b>${esc(c)}</b><span>${esc((lines[i]||"").trim()||sug[i])}</span></li>`).join("")}</ol></div>`;}
-window.HHPrint={ownPages,ownSpots,book,customGift,storyPage,endUsed,ageLine,storySpreads,storyFit,esGift,storyVars:V,fill,cleanCanvas,calGrid,monthName,vars,gift:id=>G.find(x=>x.id===id),ES,L,lnyAnyCover,lnyWishHtml,rhPageHtml,rhWho,rhMany,o18Html,O18_HERO,o18Ok,patPage,PAT_DEF,PAT_PAL_DEF,acPage,acWord,acLetters,AC_KEY,wdBook,wdOk};
+window.HHPrint={spotName,ownPages,ownSpots,book,customGift,storyPage,endUsed,ageLine,storySpreads,storyFit,esGift,storyVars:V,fill,cleanCanvas,calGrid,monthName,vars,gift:id=>G.find(x=>x.id===id),ES,L,lnyAnyCover,lnyWishHtml,rhPageHtml,rhWho,rhMany,o18Html,O18_HERO,o18Ok,patPage,PAT_DEF,PAT_PAL_DEF,acPage,acWord,acLetters,AC_KEY,wdBook,wdOk};
 
 chrome();home();esHome();valentines();mothers();lunar();artbox();helper();teacher();farewell();reaction();paper();clients();thanks();reveal();gift();chooser();start();calendar();emails();
 })();

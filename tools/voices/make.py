@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 book, raw, model = sys.argv[1:4]
 plan = json.load(open(f"{HERE}/{book}/pages.json"))
 out = f"{HERE}/../../assets/voices/{book}"
-norm = lambda w: re.sub(r"[^a-z']", "", w.lower())
+norm = lambda w: re.sub(r"[^a-z']", "", w.lower()).strip("'")
 words = lambda t: [w for w in map(norm, re.sub(r"<[^>]+>", " ", t).replace("-", " ").split()) if w]
 rec = sherpa_onnx.OfflineRecognizer.from_transducer(f"{model}/encoder.int8.onnx", f"{model}/decoder.int8.onnx", f"{model}/joiner.int8.onnx",
                                                     f"{model}/tokens.txt", num_threads=4, model_type="nemo_transducer")
@@ -25,15 +25,15 @@ def heard(x, sr):
 def level(x, sr):
     h = int(sr * .02); return h, np.sqrt((x[:len(x) // h * h].reshape(-1, h) ** 2).mean(1))
 
-def longest_quiet(q):
-    best, k = (0, 0), 0
+def quiets(q):
+    """stretches of quiet: (length, start), longest first"""
+    r, k = [], 0
     while k < len(q):
-        if q[k]:
-            z = k
-            while z < len(q) and q[z]: z += 1
-            best = max(best, (z - k, k)); k = z
-        else: k += 1
-    return best
+        z = k
+        while z < len(q) and q[z]: z += 1
+        if z > k: r.append((z - k, k))
+        k = max(z, k + 1)
+    return sorted(r, reverse=True)
 
 os.makedirs(out, exist_ok=True); first = 0
 for take, last in enumerate(plan["takes"], 1):
@@ -44,11 +44,16 @@ for take, last in enumerate(plan["takes"], 1):
         if tag != "equal": print(f"CHECK {book} {take}: book {[r[0] for r in ref[a0:a1]]} heard {[w[0] for w in W[b0:b1]]}")
         for k in range(min(a1 - a0, b1 - b0)): m[a0 + k] = W[b0 + k]
     h, e = level(x, sr); cuts = [0.]
+    gaps = {}  # a noise the listener can't spell (Waaah!) shares its gap with the next page
     for i in ids[1:]:
         p = next(k for k, r in enumerate(ref) if r[1] == i)
         a = next(m[k] for k in range(p - 1, -1, -1) if m[k])[1]; b = next(m[k] for k in range(p, len(ref)) if m[k])[1] + .1
-        lo = int(a / .02); n, k = longest_quiet(e[lo:int(b / .02) + 1] < .008); cuts.append((lo + k + n / 2) * .02)
-        if n * .02 < .4: print(f"CHECK {book} {take}: only {n * .02:.2f} s of quiet before pages {i:02d}")
+        gaps.setdefault((a, b), []).append(i)
+    for (a, b), pp in gaps.items():
+        lo = int(a / .02)
+        for i, (n, k) in zip(pp, sorted(quiets(e[lo:int(b / .02) + 1] < .008)[:len(pp)], key=lambda g: g[1])):
+            cuts.append((lo + k + n / 2) * .02)
+            if n * .02 < .4 or len(pp) > 1: print(f"CHECK {book} {take}: {n * .02:.2f} s of quiet before pages {i:02d}" + (", listen to this one" if len(pp) > 1 else ""))
     cuts.append(len(x) / sr)
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", f"{raw}/{take}.wav", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
     gain = -19 - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])  # every take equally loud

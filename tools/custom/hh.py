@@ -220,6 +220,13 @@ def cmd_enlarge(args):
     print(f'enlarged {len(done)}. Look at a few next to the originals (edges, faces, paper grain), then hh.py check ' + o['id'])
 
 
+def listen_key(o):
+    """The key in the read-aloud code on page 1. Made once and kept in order.json, so a reprint carries the same code."""
+    if not (o.get('listen') or {}).get('key'):
+        o['listen'] = {'key': b64u(secrets.token_bytes(16))}; save(o)
+    return o['listen']['key']
+
+
 def run_print(o, out, proof=True):
     """Runs tools/print/make-story-book.mjs on the order's pictures. Returns its report."""
     from PIL import Image
@@ -236,7 +243,7 @@ def run_print(o, out, proof=True):
                 im.thumbnail((1400, 1400) if im.width <= im.height * 1.2 else (2800, 1400))
             im.save(dst, 'WEBP', quality=94 if not proof else 80, method=4)
     order = {'book': o['book'], 'lang': o.get('lang', 'en'), 'answers': o['answers'], 'img': os.path.relpath(pp, out),
-             'custom': True, 'tags': o.get('tags') or {}}
+             'custom': True, 'tags': o.get('tags') or {}, 'say': o.get('say') or {}, 'listen': {'key': listen_key(o)}}
     op = os.path.join(out, 'order-print.json')
     json.dump(order, open(op, 'w'), ensure_ascii=False)
     env = dict(os.environ)
@@ -422,6 +429,9 @@ def cmd_print(args):
     o = load(args[0]); d = os.path.join(ORDERS, o['id'])
     if o['status'] not in ('approved', 'printed') and '--force' not in args:
         die(f'the parent has not approved yet (status "{o["status"]}")')
+    lc = json.load(open(os.path.join(REPO, 'tools', 'listen', 'config.json')))
+    if not lc['base_is_permanent'] and not o.get('test') and '--force' not in args:
+        die('the read-aloud code still uses the test address, and a printed code can\'t be changed: set the permanent one in tools/listen/config.json first')
     rep = run_print(o, os.path.join(d, 'print'), proof=False)
     o['print'] = {'at': now(), 'status': rep['status'], 'problems': rep.get('problems', []), 'warnings': rep.get('warnings', []),
                   'files': [p['file'] for p in rep.get('parts', {}).values()]}
@@ -431,7 +441,7 @@ def cmd_print(args):
     for p in rep.get('problems', []): print(' - ' + p)
     for w in rep.get('warnings', []): print(' . ' + w)
     for f in o['print']['files']: print('file: ' + os.path.join(d, 'print', f))
-    if rep['status'] == 'ready': print('next: upload to the printer, then hh.py finish ' + o['id'])
+    if rep['status'] == 'ready': print('next: python3 tools/listen/listen.py make ' + os.path.join(d, 'print') + ', hear the names, publish it, then upload to the printer, then hh.py finish ' + o['id'])
     sys.exit(0 if rep['status'] == 'ready' else 2)
 
 
@@ -439,6 +449,9 @@ def cmd_finish(args):
     o = load(args[0]); d = os.path.join(ORDERS, o['id'])
     if o['status'] != 'printed' and '--force' not in args:
         die('finish comes after the print files are made')
+    rj = os.path.join(d, 'print', 'reading.json')
+    if '--force' not in args and not (os.path.exists(rj) and json.load(open(rj)).get('published')):
+        die('the code on page 1 plays nothing yet: listen.py make and publish first (tools/listen/README.md)')
     for sub in ('photos', 'pictures', 'check', 'preview'):
         shutil.rmtree(os.path.join(d, sub), ignore_errors=True)
     shutil.rmtree(os.path.join(d, 'print', 'pictures'), ignore_errors=True)
@@ -455,7 +468,7 @@ def cmd_finish(args):
 
 NEXT = {'new': 'write the look (hh.py look)', 'drawing': 'draw the pictures in BRIEF.md, then hh.py check', 'checked': 'look at the contact sheet, then hh.py preview --publish',
         'preview_sent': 'wait for the parent', 'change_requested': 'redraw what they asked, check, preview', 'approved': 'hh.py print',
-        'printed': 'upload to the printer, then hh.py finish', 'done': '-'}
+        'printed': 'listen.py make and publish, upload to the printer, then hh.py finish', 'done': '-'}
 
 
 def cmd_status(args):

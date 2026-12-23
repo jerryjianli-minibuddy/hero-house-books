@@ -2207,3 +2207,5 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .rb .f{transition:filter .3s var(--ease-out)}
 .lit .rb:not(.on) .f{filter:brightness(.62)}
 @media (prefers-reduced-motion:reduce){.rb .f{transition:none}}
+/* the read-aloud code on a gift's page */
+.hear-it{display:flex;gap:28px;align-items:center;max-width:760px}.hear-it figure{margin:0;flex:0 0 168px;text-align:center}.hear-it figure svg{display:block;width:168px;height:168px;border:1px solid var(--line)}.hear-it figcaption{font-size:13px;color:var(--muted);margin-top:8px}

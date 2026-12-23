@@ -3,7 +3,7 @@
 A sample with recordings gets a "Read to me" button. Each book has one voice, picked for its story, and there is nothing to choose (Jian, Dec 23: "every book only needs one voice, half female voice, half male"). The code is `reader()` in `assets/motion.js`; the recordings are `assets/voices/<book>/NN.mp3`, one per open pair of pages. They say the sample's own names.
 
 ## Who reads what
-Keep it about half and half when a book is added.
+Keep it about half and half when a book is added. `tools/listen/listen.py` reads these four lines too, so a printed book has the same kind of reader as its sample: keep their shape.
 
 - Mom (Sulafat): keys-asleep, other-sock, wave, boring-day, one-second-ouch, night-shift, heard-half, eight-oh-one, our-words, oldest-quits, used-to-be-quiet, shh
 - Grandma (Gacrux): goes-first, goodnight-goes, old-house, very-old, call-back

@@ -10,6 +10,10 @@
 
 `render.mjs` writes the interior, the cover and both check copies with headless Chrome.
 
+## The read-aloud code
+
+Every interior has a code on page 1 that plays the book read aloud. It is added by `listen.js` and `listen.mjs`; the reading has to be made and put online before the PDFs go to the printer. See `tools/listen/README.md`. `make-*.mjs` writes a `listen.key` into `order.json`: keep it for reprints.
+
 ## Free pages
 
 The same order fields turn on the free pages: `ac=1` name poem, `pat=<favorites>&pal=<palette>` pattern pages, `lny=1` Lunar New Year cover and lucky wishes page, `rh=1&rhimg=<photo>` the real hero page, `o18=1` the Open when you're 18 letter, `wd=YYYY-MM-DD` the wedding date on the Two Sides cover, `lang=es` Spanish, `np=1&why=<why this name>` what the name means (two facing pages). Ready-made stories take the same fields: print the story with `make-story-book.mjs`, the free pages here with `book=<id>`, then merge.

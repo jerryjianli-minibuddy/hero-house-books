@@ -1020,6 +1020,16 @@ function phoneSample(g,given,full){
     else if(el.parentNode!==home){home.insertBefore(el,next&&next.parentNode===home?next:null);el.classList.remove("p-sample-top");}};
   place();mq.addEventListener("change",place);el.addEventListener("hb-fs-close",place);
 }
+/* the read-aloud code: a sample that has recordings gets a real code to scan, and a button on a phone, which can't scan its own screen */
+function hearTry(g){
+  const go=()=>{const el=document.getElementById("hear-try"),v=window.HHMotion&&HHMotion.VOICES&&HHMotion.VOICES[g.id];if(!el||!v)return;
+    const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
+    el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
+    if(!matchMedia("(min-width:861px)").matches)return;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12240031`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+      document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
+  if(document.readyState==="complete")go();else addEventListener("load",go);
+}
 function gift(){
   const id=document.body.dataset.gift;if(!id)return;const g=G.find(x=>x.id===id);if(!g){location.replace(root+"index.html");return;}
   document.title=`${g.name} | Hero House Books`;
@@ -1059,8 +1069,10 @@ function gift(){
   <section class="stack" style="padding-top:20px"><h2>Why we made it</h2><p class="why">${esc(g.why)}</p></section>
   <section class="stack-lg" id="how"><h2>How it's made</h2><ol class="how">${g.how.map(h=>`<li><b>${esc(h[0])}</b><span>${esc(h[1])}</span></li>`).join("")}</ol><p class="notice">What we'll need from you: ${esc(g.time.needs)}.</p></section>
   <section class="stack"><h2>What's inside</h2><ul>${g.inside.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>
+  ${ES?"":`<section class="hear-it" id="hear"><div class="stack"><h2>It can read itself</h2><p>There's a code on the first page. Scan it with any phone and an AI voice reads your whole book aloud, with your own names in it. You hear paper when it's time to turn the page. No app, and only someone holding the book has the code.</p><p id="hear-try" hidden></p></div></section>`}
   <section class="stack"><h2>Questions</h2><div class="faq">${g.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}${f[2]?` <a href="${root}${f[2][1]}">${esc(f[2][0])}</a>`:""}</p></details>`).join("")}</div></section>
   <section class="stack-lg"><h2>You might also like</h2><div class="cards">${others.map(card).join("")}</div></section></div>`;
+  hearTry(g);
   /* a link to something inside a folded box opens the box first */
   const unfold=h=>{const t=/^#[\w-]+$/.test(h||"")&&document.querySelector(h),d=t&&t.closest("details.p-fold");if(d&&!d.open)d.open=true;return t;};
   main.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a)unfold(a.getAttribute("href"));},true);{const t=unfold(location.hash);if(t)setTimeout(()=>t.scrollIntoView(),60);}

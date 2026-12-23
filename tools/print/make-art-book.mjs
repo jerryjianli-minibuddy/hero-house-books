@@ -6,14 +6,15 @@
 // Needs puppeteer-core and @sparticuz/chromium (any headless Chrome works).
 import chromium from '@sparticuz/chromium'; import puppeteer from 'puppeteer-core';
 import fs from 'fs'; import path from 'path'; import {pathToFileURL,fileURLToPath} from 'url';
+import {addCode,saveWords,codeNotes} from './listen.mjs';
 const [orderPath,out,fonts]=process.argv.slice(2);
 if(!orderPath||!out){console.error('usage: node make-art-book.mjs <order.json> <out dir> [fonts.css]');process.exit(1);}
-const order=JSON.parse(fs.readFileSync(orderPath,'utf8')),dir=path.dirname(path.resolve(orderPath));
+const order=JSON.parse(fs.readFileSync(orderPath,'utf8')),dir=path.dirname(path.resolve(orderPath));addCode(order,orderPath);
 order.pieces=(order.pieces||[]).map(p=>Object.assign({},p,{src:pathToFileURL(path.resolve(dir,p.src)).href}));
 const tool=pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)),'art-book.html')).href;
 const safeName=String(order.kid||'order').replace(/[^\p{L}\p{N} '-]/gu,'').trim()||'order';
 fs.mkdirSync(out,{recursive:true});
-const b=await puppeteer.launch({args:[...chromium.args,'--allow-file-access-from-files'],executablePath:await chromium.executablePath(),headless:true});
+const b=await puppeteer.launch({args:[...chromium.args,'--allow-file-access-from-files'],executablePath:process.env.CHROME||await chromium.executablePath(),headless:true});
 const parts=['interior','cover',...(order.cal?['calendar']:[])],reports={};
 for(const part of parts){
   const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
@@ -25,10 +26,11 @@ for(const part of parts){
   const file=`${safeName} - Year in Art - ${part}.pdf`;
   await p.pdf({path:path.join(out,file),preferCSSPageSize:true,printBackground:true});
   const r=await p.evaluate(()=>window.__report);if(errs.length){r.status='needs_you';r.problems.push(...errs.map(e=>'Page error: '+e));}
+  if(part==='interior')await saveWords(p,order,out,'fridge-gallery',await p.evaluate(()=>window.__title||''));
   reports[part]=Object.assign({file},r);console.log(part,r.status,r.pages,'pages');await p.close();
 }
 await b.close();
-const problems=Object.values(reports).flatMap(r=>r.problems),warnings=[...new Set(Object.values(reports).flatMap(r=>r.warnings))];
+const problems=Object.values(reports).flatMap(r=>r.problems),warnings=[...new Set([...Object.values(reports).flatMap(r=>r.warnings),...codeNotes])];
 const status=problems.length?'needs_you':'ready';
 fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({status,kid:order.kid,problems,warnings,parts:reports},null,1));
 console.log(status==='ready'?'READY for the printer':'NEEDS A PERSON:\n- '+problems.join('\n- '));if(warnings.length)console.log('Notes:\n- '+warnings.join('\n- '));

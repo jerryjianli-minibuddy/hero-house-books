@@ -609,6 +609,78 @@
   }
  },
  {
+  "handle": "how-we-got-coach",
+  "input": {
+   "title": "How We Got Coach",
+   "handle": "how-we-got-coach",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "coworkers",
+    "coach",
+    "book"
+   ],
+   "descriptionHtml": "<p>A drawn storybook about the night nobody wanted to coach, and one hand went up. All you need is the kids' names.</p><p><strong>Hardcover, 8.5 × 8.5 in, a picture story with every player's name. Copies for the families from $25</strong></p><h3>How it works</h3><ol><li><strong>Type the names.</strong> Paste the whole list at once. Every kid gets a line in the story.</li><li><strong>Pick the color.</strong> Only what the coach wears is in color, and it's your team's.</li><li><strong>Add two photos.</strong> The team, and the coach. The coach's face shows up for the first time at the very end.</li><li><strong>See every page.</strong> Check it with one free round of changes. Then order the coach's copy and one for each family who wants it.</li></ol><h3>Copies for the families</h3><p>1 to 4 copies: $29.50 each. 5 to 9: $27 each. 10 or more: $25 each. The same book, shipped free in one box.</p>",
+   "seo": {
+    "title": "How We Got Coach | Hero House Books",
+    "description": "A drawn storybook about the night nobody wanted to coach, and one hand went up. All you need is the kids' names."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/how-we-got-coach.webp",
+     "alt": "The book How We Got Coach Dan, one blue sleeve raised over rows of bowed heads on its cover, next to an open copy with children crowding around their coach",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Copy",
+     "values": [
+      {
+       "name": "Coach's copy"
+      },
+      {
+       "name": "Family copy"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Copy",
+       "name": "Coach's copy"
+      }
+     ],
+     "price": "59.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    },
+    {
+     "optionValues": [
+      {
+       "optionName": "Copy",
+       "name": "Family copy"
+      }
+     ],
+     "price": "29.50",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "again",
   "input": {
    "title": "Again, Miss Kate",

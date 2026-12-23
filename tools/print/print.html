@@ -34,6 +34,7 @@ html,body{margin:0;background:#fff}
 .cv{position:relative;overflow:hidden}
 .cv .cvp{position:absolute;width:8.5in;height:8.5in}
 .cv .hb-pg{width:8.5in;height:8.5in;background:none!important;box-shadow:none}
+.cv .cv-full,.cv .cv-full .hb-pg{overflow:visible}.cv .tm-hband{left:-2cqw;right:-12cqw;bottom:-12cqw;padding-left:10cqw;padding-right:20cqw;padding-bottom:19cqw}
 .check .cv .board{position:absolute;outline:1px dashed red}
 .check .cv .safe{position:absolute;outline:1px solid rgba(47,111,214,.7)}
 /* The site's header and footer are not part of the book. */
@@ -113,6 +114,8 @@ async function go(){
    <div class="cvp" style="left:${frontX}in;top:${y}in">${face(s0[1],"r")}</div>
    <div class="board" style="left:${wrap}in;top:${wrap}in;width:${bw}in;height:${bh}in"></div><div class="board" style="left:${wrap+bw+sp}in;top:${wrap}in;width:${bw}in;height:${bh}in"></div>
    <div class="safe" style="left:${wrap+.5}in;top:${wrap+.5}in;width:${bw-1}in;height:${bh-1}in"></div><div class="safe" style="left:${wrap+bw+sp+.5}in;top:${wrap+.5}in;width:${bw-1}in;height:${bh-1}in"></div></div>`);
+  /* a cover picture that fills the whole front also has to run around the edge of the board: mirrored copies of it do that, so nothing on the front is cut or zoomed */
+  const full=out.querySelector(".cvp .tm-hcover,.cvp .tm-art");if(full){full.closest(".cvp").classList.add("cv-full");[[0,-1],[0,1],[1,0],[1,-1],[1,1]].forEach(([x,y])=>{const m=full.cloneNode(true);m.setAttribute("aria-hidden","true");m.style.transform=`translate(${x*100}%,${y*100}%) scale(${x?-1:1},${y?-1:1})`;full.after(m);});}
  }else{
   document.head.insertAdjacentHTML("beforeend",`<style>@page{size:8.75in 8.75in}</style>`);
   /* Page 1 is a right-hand page on its own, so a short "For" page goes first to keep each designed spread facing.

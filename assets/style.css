@@ -1998,6 +1998,14 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .night-book .page.vm.aft{background:#2a2140;color:#fbeedd}.night-book .page.vm.aft p.snd{font-family:var(--hand);font-size:1.25em;line-height:1.1;color:#f2a65a}
 .night-book .page.vm.front h4{font-size:3em;line-height:1;color:#fbeedd;margin:0}.night-book .page.vm.front p.when{color:#f2a65a;font-size:.9em}
 .night-book .page.vm.hot{background:#e2562f;color:#fff4e4}.night-book .page.vm.hot p.huge{font-family:"Fraunces",serif;font-weight:600;font-size:4.6em;line-height:1;margin:0}
+
+/* Again, Miss Kate (assets/team.js, kind again). All type */
+.tm-acover{position:absolute;inset:9cqw 10cqw;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.tm .tm-acover .hb-booktitle{text-align:left;color:var(--ti);font-size:calc(16cqw*var(--k,1));line-height:1;text-wrap:initial}.tm-acover .hb-booktitle span{display:block}.tm-acover .hb-booktitle span:nth-child(1){opacity:.3}.tm-acover .hb-booktitle span:nth-child(2){opacity:.5}.tm-acover .hb-booktitle span:nth-child(3){opacity:.72}.tm .tm-acover .hb-by{text-align:left;margin:0;padding-bottom:1cqw}
+.tm.k-again.t-player.r{background:color-mix(in srgb,var(--tc) 13%,#fff)}
+.tm-again{position:absolute;inset:7cqw 10cqw 8cqw;box-sizing:border-box;padding-bottom:2cqw;display:flex;flex-direction:column;overflow:hidden}
+.tm-try{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.04em;font-size:calc(37cqw*var(--k,1));line-height:.95;color:var(--tc);display:flex;align-items:baseline;gap:2cqw}.tm-try small{font-size:.17em;letter-spacing:0;color:var(--td)}.tm-try.w{font-size:calc(17cqw*var(--k,1));letter-spacing:-.02em;padding:calc(6cqw*var(--k,1)) 0 calc(4cqw*var(--k,1))}
+.tm .tm-again h4{font-size:calc(8.6cqw*var(--k,1));margin-top:calc(2cqw*var(--k,1));color:var(--ink2)}.tm-again .tm-q{font-size:calc(6.8cqw*var(--k,1));margin-top:calc(2.4cqw*var(--k,1))!important}.tm-again .tm-name{margin-top:auto!important;padding-top:calc(3cqw*var(--k,1))}
+.tm-chorus{position:absolute;inset:10cqw;display:flex;align-items:center;overflow:hidden}.tm-chorus ul{list-style:none;margin:0;padding:0;width:100%}.tm-chorus li{font-family:var(--story);font-size:calc(5cqw*var(--k,1));line-height:1.36}.tm-chorus li{display:flex;justify-content:space-between;gap:3cqw;border-bottom:.25cqw solid color-mix(in srgb,var(--td) 25%,transparent)}.tm.k-again .hb-sub{text-wrap:balance}.tm-chorus.many ul{columns:2;column-gap:5cqw}.tm-chorus.many li{font-size:calc(4cqw*var(--k,1));break-inside:avoid}.tm-chorus b{font-family:"Bricolage Grotesque",sans-serif;color:var(--td)}
 /* a photo as the fourth thing on a page of small drawings (The Most Boring Day) */
 .night-book .page.spots .ph-in-page{position:static;width:36%;aspect-ratio:1;transform:rotate(2deg)}
 .night-book .page.spots .ph-in-page img{width:100%;height:100%;max-height:none;object-fit:cover;mix-blend-mode:normal}

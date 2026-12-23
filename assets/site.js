@@ -131,7 +131,7 @@ function vars(g,given){
       Copy:/^Grand/.test(o.Grown)?"Mom and Dad":"Grandma and Grandpa",CopyShort:/^Grand/.test(o.Grown)?"Mom & Dad":"Grandma & Grandpa"});}
   /* the gift books of December 2026: one idea each, see /mnt/project-files/gifts */
   const yrs=n=>`${WORDS[+n]||n} year${+n===1?"":"s"}`,gp=()=>({Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});
-  if(g.id==="same-age")Object.assign(o,gp(),{next:WORDS[age+1],KIDUP:o.Kid.toUpperCase()});
+  if(g.id==="same-age")Object.assign(o,gp(),{next:WORDS[age+1],KIDUP:o.Kid.toUpperCase(),Owner:o.Elder||o.Grown||o.Parent});
   if(g.id==="except"||g.id==="two-mints")Object.assign(o,gp(),{Copy:"another grandparent",CopyShort:"another grandparent"});
   if(g.id==="you-were-right")Object.assign(o,{Kid:o.B,YearsTxt:yrs(o.Years)});
   if(g.id==="found-a-hand"){const f=o.Food.replace(/[.\s]+$/,"")||"Peas",w=o.Word.replace(/["\u201c\u201d]/g,"").replace(/[.,!\s]+$/,"")||"Ba";Object.assign(o,gp(),{Kid:o.Baby,food:f.charAt(0).toLowerCase()+f.slice(1),Word:w});}
@@ -149,9 +149,9 @@ function vars(g,given){
     const h=Math.ceil(l.length/2),t=(a,k)=>`<table class="drawer inline${l.length>16?" tight":""}">${a.map((n,i)=>`<tr><td>${esc(n)}</td><td>${BABY_GAVE[i+k]}</td></tr>`).join("")}</table>`;Object.assign(o,gp(),{Kid:o.Baby,L1:l[0],L2:l[1],L3:l[2],L4:l[3],DrawText:t(l.slice(0,h),0),Draw2Text:t(l.slice(h),h)});}
   if(g.id==="spell-it")o.KID=[...o.Kid.toUpperCase().replace(/[^\p{L} ]/gu,"")].join("-").replace(/-? -?/g," ");
   if(g.id==="im-fine"){const f=o.Food.trim().replace(/[.!\s]+$/,"")||"Toast";Object.assign(o,{Kid:o.B,dish:o.Dish.toLowerCase(),alt:o.Dish==="Pizza"?"tacos":"pizza",food:f.charAt(0).toLowerCase()+f.slice(1),Copy:"your oldest friends",CopyShort:"your oldest friends"});}
-  if(g.id==="call-back")o.KidL=[...o.Kid.toUpperCase().replace(/[^\p{L}]/gu,"")].join(", ");
+  if(g.id==="call-back")o.Owner=o.Caller,o.KidL=[...o.Kid.toUpperCase().replace(/[^\p{L}]/gu,"")].join(", ");
   if(g.id==="our-words")Object.assign(o,gp(),{Kid:o.Fam,Us:o.Fam.trim().replace(/^The /,"the ")});
-  if(g.id==="stay-there")o.E1=(o.Elder.trim().charAt(0)||"M").toUpperCase();
+  if(g.id==="stay-there")o.Owner=o.Elder,o.E1=(o.Elder.trim().charAt(0)||"M").toUpperCase();
   if(g.id==="we-forgot")o.place=o.Place.trim().replace(/[.!\s]+$/,"").replace(/^(The|A|My|Our) /,x=>x.toLowerCase());
   if(g.id==="your-wish"){Object.assign(o,{old:WORDS[+o.Old]||o.Old,wish:wishText(o.Wish),Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});}
   if(g.id==="two-stars")Object.assign(o,{But:o.When==="The night we got home"?"But the night we got home":"But on the last night",Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});
@@ -213,7 +213,7 @@ function siblingVars(g,o){const n=Math.max(2,Math.min(5,g.sibSize||parseInt(o.Si
   if(o.Went!==undefined)o.went=low(clean(o.Went,"the lake"));}
 /* the spreads of a ready-made story for this family (a spread marked n is only for that many children) */
 /* the preview of a book with photo spots shows its first pages as they print: the name page, then the photo page across from the title */
-const previewSpreads=(g,o)=>{const S=storySpreads(g,o);return !g.spots?S:[[S[0][0],{cls:"os-name",html:`<p>${L("This book belongs to","Este libro es de")}</p><p class="nm">{Kid}</p>${ageLine(o)}`}],[{ded:1},S[0][1]],...S.slice(1),...(g.end?[[{end:"photo"},{end:"words"}]]:[])];};
+const previewSpreads=(g,o)=>{const S=storySpreads(g,o);return !g.spots?S:[[S[0][0],{cls:"os-name",html:`<p>${L("This book belongs to","Este libro es de")}</p><p class="nm">${o.Owner?"{Owner}":"{Kid}"}</p>${ageLine(o)}`}],[{ded:1},S[0][1]],...S.slice(1),...(g.end?[[{end:"photo"},{end:"words"}]]:[])];};
 const ageLine=o=>o.Old?`<p class="yr">${L(`Age ${esc(o.Old)}`,`${esc(o.Old)} año${+o.Old===1?"":"s"}`)}</p>`:"";
 const storySpreads=(g,o)=>g.siblings?g.sample.spreads.filter(s=>!s[0].n||s[0].n.includes(+o.nn)):g.sample.spreads;
 const V=(g,given)=>ES?HHEs.vars(g,vars(g,given)):vars(g,given);

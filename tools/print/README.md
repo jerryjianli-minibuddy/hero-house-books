@@ -41,10 +41,9 @@ Pictures for "Somebody Has to Go First" are drawn by code, so make them at print
 
     node tools/story-art/goes-first.mjs <pictures dir> 1900
     node tools/story-art/nervous-food.mjs <pictures dir> 1900
-    node tools/story-art/one-second-ouch.mjs <pictures dir> 1900
 
 - `order.json`: `{"book":"goat-reason","lang":"en","answers":{"Kid":"Nora","Tuck":"Mom"},"img":"print-pictures/goat-reason"}`. `answers` uses the same keys as the form (`fields` in `assets/gifts.js`). Every field needs an answer: a missing one stops the order, so a sample name can never print.
-- `story-book.html` draws each page with the site preview's own page function (`HHPrint.storyPage`). Order: name page, blank, title, the spreads, a page to write on when there is room, colophon. The page count matches the one on the product page.
+- `story-book.html` draws each page with the site preview's own page function (`HHPrint.storyPage`). Order: name page, blank, title, the spreads, a page to write on when there is room, colophon. The page count matches the one on the product page. `coverBy:"Starring {Kid}, a bee"` in a book's `sample` puts a small line with the name under the cover title, and `log:["title","column",...]` replaces "Nights we read this" on the page to write on.
 - Books with photo and word spots (`spots` in `assets/gifts.js`: The Other Sock, The Goat Who Had a Reason, The Best Loser and others) also take `"photos":{"wall":{"src":"photos/1.jpg","crop":{"x":0,"y":0.1,"w":1,"h":0.6,"rot":0}}}` and `"words":{"ded":"For Nora..."}`, exactly what `HHPhotos.order()` gives on the site. The crop is in fractions of the photo after turning it by `rot`, and it is cut from the original at 300 ppi. An empty photo spot is left out, and empty words stay ours. A photo that is too small or blurry, or words that are too long, stop the order.
 - `report.json` and the exit code work as they do for the art book: 0 is ready, 2 needs a person.
 - The web pictures (952 px) are about 130 ppi in the book and 102 ppi on the cover, so they stop the order. Pass `img`, a folder of larger pictures with the same names and the same `hero/` folder: 1,500 px or more for the pages and 1,900 px or more for the cover gives about 200 ppi.

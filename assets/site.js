@@ -1105,174 +1105,47 @@ function lookInside(g){
   go(0);
 }
 
-/* ---------- guided order: six quick taps to the right book and the extras that fit, then straight into the preview ---------- */
-/* No delivery or arrive-by date anywhere in this flow (Jian, Nov 27). */
-function chooser(){
-  const host=document.getElementById("chooser");if(!host)return;
-  const ans={have:[]};let step=0;
-  const STEPS=["to","from","occ","have","names","budget","result"];
-  const role={mom:"Mom",dad:"Dad",grandma:"Grandma",grandpa:"Grandpa"};
-  const OCC={birthday:"a birthday",anniversary:"an anniversary",mothers:"Mother's Day",fathers:"Father's Day",valentines:"Valentine's Day",lunar:"Lunar New Year",holidays:"the holidays",grandparent:"Grandparents Day",schoolyear:"the end of the school year",graduation:"a graduation",retirement:"a retirement or farewell",teacher:"thanking a teacher or coach",baby:"a new baby",pet:"a pet",memorial:"remembering someone",just:"any day"};
-  const TO={mom:"Mom",dad:"Dad",grandma:"Grandma",grandpa:"Grandpa",partner:"your partner",parents:"your parents",child:"a child",family:"the whole family",coworker:"a coworker",teacher:"a teacher or coach",friend:"a friend"};
-  const FROM={me:"you",mekids:"you and the kids",kids:"the kids",family:"your family",group:"a group"};
-  /* what the buyer already has, and the books that are built from it */
-  const HAVE_FIT={kids:["in-my-words","big-sibling"],drawings:["in-my-words","fridge-gallery","the-year-you-were","family-epic"],photos:["thank-you-coach","the-year-you-were","far-youve-come","welcome-baby","our-pet","family-epic","in-loving-memory"],stories:["grandpas-stories","two-sides","in-loving-memory"],group:["from-all-of-us","in-loving-memory","thank-you-coach"]};
-  const HAVE_WHY={kids:"the kids' own answers",drawings:"their drawings",photos:"your photos",stories:"the stories",group:"everyone's notes"};
-  const has=k=>ans.have.includes(k);
-  const kidGiving=()=>ans.from==="kids"||ans.from==="mekids";
-  function namesFields(){
-    const f=[];const t=ans.to;
-    const nameLabel={mom:"What do you call her? (Mom, Mama, Mommy)",dad:"What do you call him? (Dad, Papa, Daddy)",grandma:"What do the grandkids call her? (Grandma Rose, Nai Nai)",grandpa:"What do the grandkids call him? (Grandpa Walt, Ye Ye)",
-      partner:"Your partner's first name",parents:"Your parents' names (Mom and Dad, Lily and Sam)",child:"The child's first name",family:"Your family name (the Parkers)",coworker:"Their first name",teacher:"Their name (Ms. Rivera, Coach Dan)",friend:"Their first name"}[t]||"Their name";
-    f.push(["name",nameLabel,"text"]);
-    if(t==="child")f.push(["age","How old will they be?","number"]);
-    if(t==="partner")f.push(["giver","Your first name","text"],["years","Years together","number"]);
-    if(t==="coworker"||t==="teacher")f.push(["years","Years they've been there","number"],["org","Team, school or company","text"]);
-    if(kidGiving()&&t!=="child")f.push(["kid","Your child's first name (the one giving)","text"],["kidAge","Their age","number"]);
-    else if(t==="grandma"||t==="grandpa")f.push(["kid","A grandchild's first name","text"]);
-    if(t==="family"||(t==="child"&&ans.from!=="group"))f.push(["place","A trip or place the family loves (optional)","text"]);
-    return f;
+/* ---------- the book helper (choose.html) lives in assets/advisor.js ---------- */
+/* What a shopper told the helper, as one book's own fields. A new book with a name in it needs a line here. No delivery or arrive-by date anywhere in that flow (Jian, Nov 27). */
+function mapTo(g,ans){
+  const v={},r={mom:"Mom",dad:"Dad",grandma:"Grandma",grandpa:"Grandpa"}[ans.to],kidName=ans.to==="child"?ans.name:ans.kid,kidAge=ans.to==="child"?ans.age:ans.kidAge;
+  if(g.siblings)Object.assign(v,{Sib1:kidName},g.id==="voted-to-keep"?{VoteFor:r}:{});
+  switch(g.id){
+    case"in-my-words":Object.assign(v,{Rel:r||"Mom",Kid:ans.kid,Age:ans.kidAge});break;
+    case"illustrator":case"fridge-gallery":case"the-year-you-were":case"big-sibling":case"goodnight":case"other-sock":case"goodnight-goes":case"goes-first":case"goat-reason":case"big-bedtime":case"first-big-bedtime":case"everybodys-nose":case"wave":case"good-dad":case"disappear":case"carry":case"eight-oh-one":case"goodnight-warm":case"pretending":case"keys-asleep":case"heard-half":case"one-question":case"just-a-minute":case"old-house":case"boring-day":case"loudest-no":case"night-shift":case"nervous-food":case"one-second-ouch":case"best-loser":case"not-a-hat":case"red-knew":case"same-age":case"except":case"two-mints":Object.assign(v,{Kid:kidName,Age:kidAge});break;
+    case"you-were-right":Object.assign(v,{A:ans.giver,B:ans.name,Years:ans.years});break;
+    case"found-a-hand":Object.assign(v,{Baby:kidName});break;
+    case"some-left":Object.assign(v,{Kid:kidName,Next:kidAge});break;
+    case"not-that-much":Object.assign(v,{Loved:ans.name});break;
+    case"hold-you":Object.assign(v,{Baby:kidName});break;
+    case"spell-it":Object.assign(v,{Kid:kidName});break;
+    case"im-fine":Object.assign(v,{A:ans.name,B:ans.giver});break;
+    case"stay-there":Object.assign(v,{Elder:ans.name});break;
+    case"we-forgot":Object.assign(v,{Kid:kidName,Place:ans.place});break;
+    case"call-back":Object.assign(v,{Caller:ans.name});break;
+    case"you-asleep":Object.assign(v,{B:ans.name});break;
+    case"clang":Object.assign(v,{Baby:ans.to==="child"?ans.name:undefined});break;
+    case"a-pear":Object.assign(v,ans.to==="child"?{Kid:ans.name}:{Grand:ans.name});break;
+    case"socks":Object.assign(v,{You:ans.name});break;
+    case"shh":Object.assign(v,{Name:ans.name});break;
+    case"our-words":Object.assign(v,{Fam:ans.to==="family"?ans.name:undefined});break;
+    case"your-wish":Object.assign(v,{Kid:kidName,Old:kidAge});break;
+    case"two-stars":Object.assign(v,{Kid:kidName,Place:ans.place});break;
+    case"your-room":case"has-feet":case"picked-us":Object.assign(v,{Kid:kidName});break;
+    case"older-than":Object.assign(v,{Name:ans.name});break;
+    case"older-now":Object.assign(v,{Giver:ans.giver});break;
+    case"our-bed":Object.assign(v,{A:ans.name,B:ans.giver,Years:ans.years});break;
+    case"bottom-drawer":Object.assign(v,{Teacher:ans.name});break;
+    case"not-monday":Object.assign(v,{Honoree:ans.name,Years:ans.years});break;
+    case"two-sides":Object.assign(v,{A:ans.giver,B:ans.name,Years:ans.years});break;
+    case"grandpas-stories":Object.assign(v,{Elder:ans.name||r,Role:(ans.to==="grandma"||ans.to==="mom")?"Grandma":"Grandpa",Grandkid:ans.kid});break;
+    case"far-youve-come":{const n=+kidAge;Object.assign(v,{Kid:kidName,Stage:kidAge===undefined||kidAge===""?undefined:n<=5?"Preschool":n<=7?"Kindergarten":n<=15?"8th grade":"High school"});break;}
+    case"everybodys-here":case"tell-you-something":case"again":Object.assign(v,{Coach:ans.name,Team:ans.org});break;
+    case"thank-you-coach":case"coach-rules":case"coach-at-home":case"how-we-got-coach":Object.assign(v,{Coach:/coach/i.test(ans.name||"")?ans.name:ans.name&&"Coach "+ans.name,Team:ans.org});break;
+    case"from-all-of-us":Object.assign(v,{Honoree:ans.name,Years:ans.years,Org:ans.org});break;
+    case"family-epic":Object.assign(v,{Family:ans.to==="family"?String(ans.name||"").replace(/^the\s+/i,""):undefined,Kid:kidName,Age:kidAge,Place:ans.place});break;
   }
-  function mapTo(g){
-    const v={},r=role[ans.to],kidName=ans.to==="child"?ans.name:ans.kid,kidAge=ans.to==="child"?ans.age:ans.kidAge;
-    if(g.siblings)Object.assign(v,{Sib1:kidName},g.id==="voted-to-keep"?{VoteFor:r}:{});
-    switch(g.id){
-      case"in-my-words":Object.assign(v,{Rel:r||"Mom",Kid:ans.kid,Age:ans.kidAge});break;
-      case"illustrator":case"fridge-gallery":case"the-year-you-were":case"big-sibling":case"goodnight":case"other-sock":case"goodnight-goes":case"goes-first":case"goat-reason":case"big-bedtime":case"first-big-bedtime":case"everybodys-nose":case"wave":case"good-dad":case"disappear":case"carry":case"eight-oh-one":case"goodnight-warm":case"pretending":case"keys-asleep":case"heard-half":case"one-question":case"just-a-minute":case"old-house":case"boring-day":case"loudest-no":case"night-shift":case"nervous-food":case"one-second-ouch":case"best-loser":case"not-a-hat":case"red-knew":case"same-age":case"except":case"two-mints":Object.assign(v,{Kid:kidName,Age:kidAge});break;
-      case"you-were-right":Object.assign(v,{A:ans.giver,B:ans.name,Years:ans.years});break;
-      case"found-a-hand":Object.assign(v,{Baby:kidName});break;
-      case"some-left":Object.assign(v,{Kid:kidName,Next:kidAge});break;
-      case"not-that-much":Object.assign(v,{Loved:ans.name});break;
-      case"hold-you":Object.assign(v,{Baby:kidName});break;
-      case"spell-it":Object.assign(v,{Kid:kidName});break;
-      case"im-fine":Object.assign(v,{A:ans.name,B:ans.giver});break;
-      case"stay-there":Object.assign(v,{Elder:ans.name});break;
-      case"we-forgot":Object.assign(v,{Kid:kidName,Place:ans.place});break;
-      case"call-back":Object.assign(v,{Caller:ans.name});break;
-      case"you-asleep":Object.assign(v,{B:ans.name});break;
-      case"clang":Object.assign(v,{Baby:ans.to==="child"?ans.name:undefined});break;
-      case"a-pear":Object.assign(v,ans.to==="child"?{Kid:ans.name}:{Grand:ans.name});break;
-      case"socks":Object.assign(v,{You:ans.name});break;
-      case"shh":Object.assign(v,{Name:ans.name});break;
-      case"our-words":Object.assign(v,{Fam:ans.to==="family"?ans.name:undefined});break;
-      case"your-wish":Object.assign(v,{Kid:kidName,Old:kidAge});break;
-      case"two-stars":Object.assign(v,{Kid:kidName,Place:ans.place});break;
-      case"your-room":case"has-feet":case"picked-us":Object.assign(v,{Kid:kidName});break;
-      case"older-than":Object.assign(v,{Name:ans.name});break;
-      case"older-now":Object.assign(v,{Giver:ans.giver});break;
-      case"our-bed":Object.assign(v,{A:ans.name,B:ans.giver,Years:ans.years});break;
-      case"bottom-drawer":Object.assign(v,{Teacher:ans.name});break;
-      case"not-monday":Object.assign(v,{Honoree:ans.name,Years:ans.years});break;
-      case"two-sides":Object.assign(v,{A:ans.giver,B:ans.name,Years:ans.years});break;
-      case"grandpas-stories":Object.assign(v,{Elder:ans.name||r,Role:(ans.to==="grandma"||ans.to==="mom")?"Grandma":"Grandpa",Grandkid:ans.kid});break;
-      case"far-youve-come":{const n=+kidAge;Object.assign(v,{Kid:kidName,Stage:kidAge===undefined||kidAge===""?undefined:n<=5?"Preschool":n<=7?"Kindergarten":n<=15?"8th grade":"High school"});break;}
-      case"everybodys-here":case"tell-you-something":case"again":Object.assign(v,{Coach:ans.name,Team:ans.org});break;
-      case"thank-you-coach":case"coach-rules":case"coach-at-home":case"how-we-got-coach":Object.assign(v,{Coach:/coach/i.test(ans.name||"")?ans.name:ans.name&&"Coach "+ans.name,Team:ans.org});break;
-      case"from-all-of-us":Object.assign(v,{Honoree:ans.name,Years:ans.years,Org:ans.org});break;
-      case"family-epic":Object.assign(v,{Family:ans.to==="family"?String(ans.name||"").replace(/^the\s+/i,""):undefined,Kid:kidName,Age:kidAge,Place:ans.place});break;
-    }
-    Object.keys(v).forEach(k=>{if(v[k]===undefined||String(v[k]).trim()==="")delete v[k];});return v;
-  }
-  function rank(){
-    return G.map(g=>{let s=0;const why=[],warn=[];
-      if(ans.to){if(g.fit.to.includes(ans.to)){s+=4;why.push(`Right for ${TO[ans.to]}${ans.from?`, from ${FROM[ans.from]}`:""}`);}else s-=4;}
-      if(ans.occ){if(g.fit.occ.includes(ans.occ)){s+=3;why.push(ans.occ==="lunar"&&g.id==="in-my-words"?"Comes as a Lunar New Year edition, red and gold":`Made for ${OCC[ans.occ]}`);}else s-=2;}
-      if(ans.from){if(g.fit.from.includes(ans.from))s+=2;else s-=1;}
-      const used=ans.have.filter(k=>HAVE_FIT[k]&&HAVE_FIT[k].includes(g.id));
-      if(used.length){s+=2*used.length;why.push(`Built from ${used.map(k=>HAVE_WHY[k]).join(" and ").replace(/ and (?=.* and )/g,", ")}`);}
-      const a=ans.to==="child"?ans.age:kidGiving()?ans.kidAge:"";
-      if(g.fit.ages&&a!==""&&a!==undefined){const n=+a;if(n<g.fit.ages[0]||n>g.fit.ages[1]){s-=3;warn.push(`Best for ages ${g.fit.ages[0]} to ${g.fit.ages[1]}`);}else{s+=1;why.push(`Works well at age ${n}`);}}
-      if(ans.budget&&ans.budget!=="any"){if(g.price>+ans.budget){s-=3;warn.push(`Over your budget at $${g.price}`);}else{s+=1;why.push(`Fits your budget at $${g.price}`);}}
-      return {g,s,why,warn};}).sort((x,y)=>y.s-x.s);
-  }
-  /* the extras that fit their answers; only ones their answers clearly point to start ticked */
-  let ex=[],lang="zh-Hans";
-  function extrasFor(g,v){
-    const x=[],b=ans.budget,tight=b==="50",o=vars(g,v);
-    if(ans.occ==="lunar"&&g.id==="in-my-words")x.push({k:"edn",label:"Lunar New Year edition",sub:"Red-and-gold cover, Year of the Goat, and a red-envelope wish page from the kids.",price:0,on:true,why:"For Lunar New Year"});
-    if(biOk(g)&&ans.occ==="lunar"&&g.id==="in-my-words")x.push({k:"bi",label:"Make it bilingual",sub:"Every page in English with Chinese or Spanish beside it, translated by a person, in every copy.",price:BI,on:false,why:"Grandparents can read it in their own language"});
-    if(g.gcopy&&!tight&&(/^(mom|dad)$/.test(ans.to||"")||/^(grandma|grandpa)$/.test(ans.to||"")))x.push({k:"two",v:"copy",label:`A copy for ${o.CopyShort||"Grandma & Grandpa"}`,sub:"The same book, so they get their own. Half off.",price:half(g),on:b==="80"||b==="100"||b==="any"});
-    if(voiceOk(g)&&(has("voices")||/^(grandma|grandpa)$/.test(ans.to||"")))x.push({k:"voice",label:"Add their voice",sub:"A code in the book plays the recording, so you hear them say it.",price:VOICE,on:has("voices"),why:"You have voices to keep"});
-    if(heirOk(g)&&b==="any")x.push({k:"ed",label:"Heirloom edition",sub:"Navy linen cover, the name in gold foil on the spine, larger 8.5 × 11 in pages.",price:HEIR-g.price,on:false});
-    if(has("stories")&&MORE_WHAT[g.id]||has("photos")&&has("drawings"))x.push({k:"more",label:"Add 8 more pages",sub:MORE_WHAT[g.id]||"Room for about 8 more drawings or photos.",price:MORE,on:false});
-    if(has("drawings")&&!tight)x.push({k:"wall",label:"A matching wall print",sub:"The cover, 11 × 14 in on thick matte paper, shipped rolled.",price:WALL,on:false});
-    const out=x.slice(0,5);
-    /* never start over their budget: tick only what still fits, in this order */
-    if(b&&b!=="any"){let t=g.price;out.forEach(e=>{if(!e.on||e.k==="edn")return;if(t+e.price>+b)e.on=false;else t+=e.price;});}
-    return out;
-  }
-  const base=g=>ex.some(e=>e.k==="ed"&&e.on)?HEIR:g.price;
-  const subTotal=g=>base(g)+ex.filter(e=>e.on&&e.k!=="ed").reduce((s,e)=>s+e.price,0);
-  function startParams(){const p={};ex.filter(e=>e.on).forEach(e=>{if(e.k==="edn")p.edn="lunar";if(e.k==="bi")p.bi=lang;if(e.k==="two")p.two=e.v;if(e.k==="voice")p.voice="1";if(e.k==="ed")p.ed="heirloom";if(e.k==="more")p.more="1";if(e.k==="wall")p.wall="1";});return p;}
-  const opts=(key,list,sub)=>`<div class="opts" role="radiogroup">${list.map(([k,l])=>`<button type="button" role="radio" aria-checked="${ans[key]===k}" data-set="${key}" data-v="${k}">${esc(l)}</button>`).join("")}</div>${sub||""}`;
-  const occList=()=>C.occasions.filter(([k])=>k==="just"||!ans.to||G.some(g=>g.fit.to.includes(ans.to)&&g.fit.occ.includes(k)));
-  function render(){
-    const k=STEPS[step],total=STEPS.length-1;
-    let body="",next="Skip";
-    if(k==="to")body=`<h2>Who is the book for?</h2>${opts("to",C.recipients)}`;
-    if(k==="from")body=`<h2>Who is it from?</h2>${opts("from",C.givers)}`;
-    if(k==="occ")body=`<h2>What's the occasion?</h2>${opts("occ",occList())}`;
-    if(k==="have"){next="Next";body=`<h2>What do you have to put in it?</h2><p class="notice">Tap all that fit. Not sure? Skip it. Most books need about 15 minutes from you.</p>
-      <div class="opts" role="group" aria-label="What you have">${C.have.map(([hk,hl])=>`<button type="button" aria-pressed="${has(hk)}" data-have="${hk}">${esc(hl)}</button>`).join("")}</div>`;}
-    if(k==="names"){next="Next";body=`<h2>Tell us a little about them</h2><p class="notice">Only used to put their names in your preview. Nothing is saved. Skip anything you like.</p>
-      <div class="fields">${namesFields().map(([fk,fl,ty])=>`<label class="fld"><span>${esc(fl)}</span><input data-a="${fk}" type="${ty}" ${ty==="number"?'inputmode="numeric" min="0" max="99"':'maxlength="40" autocomplete="off"'} value="${esc(ans[fk]||"")}"></label>`).join("")}</div>`;}
-    if(k==="budget")body=`<h2>What would you like to spend?</h2><p class="notice">A second book is always half off, orders of $69 or more ship free, and group gifts can be split.</p>${opts("budget",C.budgets)}`;
-    if(k==="result")return result();
-    host.innerHTML=`<div class="progress" aria-hidden="true"><span style="width:${Math.round(step/total*100)}%"></span></div><p class="notice">Question ${step+1} of ${total}</p>
-      <div class="q">${body}</div>
-      <div class="pager"><button type="button" data-nav="-1" ${step===0?"disabled":""}>Back</button><button type="button" data-nav="1"${next==="Next"?' class="go"':""}>${next}</button></div>`;
-    const first=host.querySelector(".q button,.q input");if(first&&step>0)first.focus({preventScroll:true});
-  }
-  function orderHtml(g,v){const sub=subTotal(g),f=shipFee(sub),b=ans.budget,over=b&&b!=="any"&&sub>+b;
-    return `<fieldset class="pair go-order"><legend>Your order</legend>
-      <div class="go-line"><span><b>${esc(g.name)}${ex.some(e=>e.k==="edn"&&e.on)?", Lunar New Year edition":""}</b><small>${esc(ex.some(e=>e.k==="ed"&&e.on)?"Heirloom, navy linen, 8.5 × 11 in":g.priceNote)}</small></span><em>${money(base(g))}</em></div>
-      ${ex.filter(e=>e.k!=="edn").map((e,i)=>`<label class="pair-opt${e.on?" on":""}"><input type="checkbox" data-ex="${ex.indexOf(e)}"${e.on?" checked":""}><span><b>${esc(e.label)}</b><small>${esc(e.sub)}${e.why&&e.on?` <i>${esc(e.why)}.</i>`:""}</small>${e.k==="bi"&&e.on?`<span class="seg go-lang" role="group" aria-label="Second language">${LANGS.map(l=>`<button type="button" data-lang="${l[0]}" aria-pressed="${l[0]===lang}" lang="${l[0]}">${l[1]}</button>`).join("")}</span>`:""}</span><em>+${money(e.price)}</em></label>`).join("")}
-      <dl class="facts st-sum"><div><dt>Shipping</dt><dd>${f?money(f):"Free"}</dd></div><div class="st-total"><dt>Total</dt><dd>${money(sub+f)}</dd></div></dl>
-      ${over?`<p class="notice w">That's over your budget of $${b}. Untick an extra to bring it down.</p>`:""}</fieldset>`;}
-  function result(){
-    const r=rank(),best=r[0],alts=r.slice(1,3),v=mapTo(best.g);
-    ex=extrasFor(best.g,v);
-    const draw=()=>{document.getElementById("go-order").innerHTML=orderHtml(best.g,v);document.getElementById("go-start").href=startUrl(best.g,v,startParams());};
-    host.innerHTML=`<div class="progress"><span style="width:100%"></span></div>
-    <div class="result">
-     <div class="stack-lg"><div class="stack"><span class="eyebrow">The right book for you</span><h2>${esc(best.g.name)} <span class="muted">$${best.g.price}</span></h2><p class="lede">${esc(best.g.tagline)}</p></div>
-      <ul class="ticks">${best.why.map(w=>`<li>${esc(w)}</li>`).join("")}${best.warn.map(w=>`<li class="w">${esc(w)}</li>`).join("")}</ul>
-      <div id="go-order"></div>
-      <p><b>What we'll need from you:</b> ${esc(best.g.time.needs)}.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="go-start" href="#">See my book with these names</a><a class="btn ghost" href="${giftUrl(best.g,v,null)}">Read more about it</a></div>
-      <p class="notice">Next you see every page with your names in it, before any payment. Change anything once for free.</p></div>
-     <div class="book" id="rbook" tabindex="0" aria-label="Sample book with your names"></div></div>
-    <section class="panel stack-lg fpack" id="fpack"><div class="stack"><span class="eyebrow">Family Pack</span><h3>Pick any three books. Three $49 books are ${money(packTotal([{price:49},{price:49},{price:49}]))}.</h3><p class="notice">One for each person on your list. The priciest book is full price, the other two are half off, and the whole order ships free. We picked three that fit your answers. Swap any of them.</p></div>
-     <div class="fp-list" role="group" aria-label="Choose three books">${r.filter(a=>a.g.id!=="from-all-of-us").slice(0,6).map((a,i)=>`<label class="fp-opt${i<PACK_N?" on":""}"><input type="checkbox" value="${a.g.id}"${i<PACK_N?" checked":""}><span class="fp-art" aria-hidden="true">${pic(a.g)}</span><span><b>${esc(a.g.name)}</b><small>${esc(a.g.forLine)}</small></span><em>$${a.g.price}</em></label>`).join("")}</div>
-     <div id="fp-sum" aria-live="polite"></div></section>
-    <section class="stack-lg"><h3>Also good</h3><div class="cards">${alts.map(a=>`<a class="card" href="${giftUrl(a.g,mapTo(a.g),null)}"><div class="art">${pic(a.g)}</div><div class="body"><h3>${esc(a.g.name)}</h3><p>${esc(a.why[0]||a.g.forLine)}${a.warn.length?". "+esc(a.warn[0]):""}</p><span class="price">$${a.g.price} <small>2nd book half off</small></span></div></a>`).join("")}</div>
-     <p><button type="button" class="linkish" data-restart>Start over</button> or <a href="${root}index.html#gifts">see all the gifts</a></p></section>`;
-    if(ex.some(e=>e.k==="edn")){const lv=vars(best.g,v);lv.Call=ans.name||lv.Rel;const rb=document.getElementById("rbook");rb.className="md-fig";rb.removeAttribute("tabindex");rb.setAttribute("aria-label","The Lunar New Year cover with your names");rb.innerHTML=lnyCover(lv);}
-    else book(document.getElementById("rbook"),best.g,v);draw();
-    const go=document.getElementById("go-order");
-    go.addEventListener("change",e=>{const i=e.target.dataset.ex;if(i!==undefined){ex[+i].on=e.target.checked;draw();}});
-    go.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(b){e.preventDefault();lang=b.dataset.lang;draw();}});
-    const fp=document.getElementById("fpack");
-    const fpSum=()=>{const boxes=[...fp.querySelectorAll("input[type=checkbox]")],on=boxes.filter(b=>b.checked),gs=on.map(b=>G.find(x=>x.id===b.value));
-      boxes.forEach(b=>{b.disabled=!b.checked&&on.length>=PACK_N;b.closest(".fp-opt").classList.toggle("on",b.checked);});
-      const el=document.getElementById("fp-sum");
-      if(gs.length<PACK_N){el.innerHTML=`<p class="fp-total">Pick ${PACK_N-gs.length} more.</p>`;return;}
-      const full=gs.reduce((s,g)=>s+g.price,0),t=packTotal(gs),q="pack="+gs.map(g=>g.id).join(",");
-      el.innerHTML=`<p class="fp-total"><b>${money(t)} for all three.</b> You save ${money(full-t)}, and shipping is free.</p>
-       <div style="display:flex;gap:10px;flex-wrap:wrap">${gs.map((g,i)=>{const u=giftUrl(g,mapTo(g),null);return `<a class="btn${i?" ghost":""}" href="${u}${u.includes("?")?"&":"?"}${q}">${i?"":"Start with "}${esc(g.name)}</a>`;}).join("")}</div>`;};
-    fp.addEventListener("change",fpSum);fpSum();
-    host.scrollIntoView({behavior:"smooth",block:"start"});
-  }
-  host.addEventListener("click",e=>{
-    const s=e.target.closest("[data-set]");if(s){ans[s.dataset.set]=s.dataset.v;if(s.dataset.set==="to"&&ans.occ&&!occList().some(o=>o[0]===ans.occ))delete ans.occ;step++;render();return;}
-    const h=e.target.closest("[data-have]");if(h){const k=h.dataset.have;ans.have=has(k)?ans.have.filter(x=>x!==k):ans.have.concat(k);h.setAttribute("aria-pressed",has(k));return;}
-    const n=e.target.closest("[data-nav]");if(n){step=Math.max(0,step+ +n.dataset.nav);render();return;}
-    if(e.target.closest("[data-restart]")){Object.keys(ans).forEach(k=>delete ans[k]);ans.have=[];step=0;render();}
-  });
-  host.addEventListener("input",e=>{const a=e.target.dataset.a;if(a)ans[a]=e.target.value;});
-  host.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("input")){e.preventDefault();step++;render();}});
-  const qs0=new URLSearchParams(location.search),pre=qs0.get("occ");if(pre&&C.occasions.some(o=>o[0]===pre))ans.occ=pre;
-  render();
+  Object.keys(v).forEach(k=>{if(v[k]===undefined||String(v[k]).trim()==="")delete v[k];});return v;
 }
 /* ---------- Sample order confirmation, with "Give $10, get $10" ---------- */
 function thanks(){
@@ -2365,7 +2238,7 @@ function patPage(g,keys,pk,name,plate){const p=PAT_PAL[pk]||PAT_PAL.sky,id="pq"+
 /* The name poem as a full page: the name on top, one letter and line per row. */
 function acPage(word,letters,lines){const sug=acSug(letters),n=Math.max(4,letters.length);
   return `<div class="pr-ac" style="--n:${n}"><p class="pr-ac-h">${esc(word)}</p><ol>${letters.map((c,i)=>`<li><b>${esc(c)}</b><span>${esc((lines[i]||"").trim()||sug[i])}</span></li>`).join("")}</ol></div>`;}
-window.HHPrint={artNote,npOk,namePageHtml,curly,spotName,ownPages,ownSpots,book,customGift,storyPage,storyCls,endUsed,endKept,ageLine,storySpreads,storyFit,esGift,storyVars:V,fill,cleanCanvas,calGrid,monthName,vars,gift:id=>G.find(x=>x.id===id),ES,L,lnyAnyCover,lnyWishHtml,rhPageHtml,rhWho,rhMany,o18Html,O18_HERO,o18Ok,patPage,PAT_DEF,PAT_PAL_DEF,acPage,acWord,acLetters,AC_KEY,wdBook,wdOk};
+window.HHPrint={ready:isReady,title:(g,given)=>plain(fill(isReady(g)?g.sample.title:g.name,V(g,given))),last:given=>{LAST_GIVEN=given;},site:{open:(el,g,given)=>{const k=window.HHBook&&window.HHBooks&&HHBooks[g.id];return k&&!isReady(g)?HHBook.mount(el,{book:k.sampleSpreads?Object.assign({},k,{spreads:k.spreads.slice(0,k.sampleSpreads)}):k,base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),note:()=>artNote(g,vars(g,given)),own:ownPages(g)}):book(el,g,given);},G,root,esc,money,mapTo,giftUrl,startUrl,packTotal},artNote,npOk,namePageHtml,curly,spotName,ownPages,ownSpots,book,customGift,storyPage,storyCls,endUsed,endKept,ageLine,storySpreads,storyFit,esGift,storyVars:V,fill,cleanCanvas,calGrid,monthName,vars,gift:id=>G.find(x=>x.id===id),ES,L,lnyAnyCover,lnyWishHtml,rhPageHtml,rhWho,rhMany,o18Html,O18_HERO,o18Ok,patPage,PAT_DEF,PAT_PAL_DEF,acPage,acWord,acLetters,AC_KEY,wdBook,wdOk};
 
-chrome();home();esHome();valentines();mothers();lunar();artbox();helper();teacher();farewell();reaction();paper();clients();thanks();reveal();gift();chooser();start();calendar();emails();
+chrome();home();esHome();valentines();mothers();lunar();artbox();helper();teacher();farewell();reaction();paper();clients();thanks();reveal();gift();start();calendar();emails();
 })();

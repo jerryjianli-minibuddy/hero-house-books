@@ -10,15 +10,24 @@ const S={book:"",pics:{},words:{},sealed:{}},KEEP=14*864e5,tell=()=>document.dis
 const db=()=>new Promise((ok,no)=>{const r=indexedDB.open("hh-photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});
 async function tx(mode,f){try{const d=await db();return await new Promise((ok,no)=>{const t=d.transaction("p",mode),q=f(t.objectStore("p"));t.oncomplete=()=>{d.close();ok(q&&q.result);};t.onerror=t.onabort=()=>{d.close();no(t.error);};});}catch(e){return undefined;}}
 let wait=null;
-const save=()=>{const book=S.book;if(!book)return;clearTimeout(wait);const v={t:Date.now(),words:Object.assign({},S.words),sealed:Object.assign({},S.sealed),pics:Object.fromEntries(Object.entries(S.pics).map(([k,p])=>[k,{file:p.file,name:p.name,crop:p.crop}]))};
-  wait=setTimeout(()=>tx("readwrite",s=>Object.keys(v.pics).length||Object.keys(v.words).length||Object.keys(v.sealed).length?s.put(v,book):s.delete(book)),50);};
+const save=()=>{const book=S.book;if(!book)return;clearTimeout(wait);const v={t:Date.now(),words:Object.assign({},S.words),sealed:Object.assign({},S.sealed),pics:Object.fromEntries(Object.entries(S.pics).map(([k,p])=>[k,{file:p.file,name:p.name,crop:p.crop,helper:p.helper}]))};
+  wait=setTimeout(()=>{wait=null;tx("readwrite",s=>Object.keys(v.pics).length||Object.keys(v.words).length||Object.keys(v.sealed).length?s.put(v,book):s.delete(book));},50);};
 async function use(book,slots){S.book=book;
   await tx("readwrite",s=>{const c=s.openCursor();c.onsuccess=()=>{const x=c.result;if(!x)return;if(!x.value||Date.now()-x.value.t>KEEP)x.delete();x.continue();};});
-  const v=await tx("readonly",s=>s.get(book));if(!v)return;
+  const v=await tx("readonly",s=>s.get(book));if(!v||S.book!==book)return;
   S.words=Object.assign(typeof v.words==="string"?(v.words?{ded:v.words}:{}):v.words||{},S.words);S.sealed=Object.assign({},v.sealed,S.sealed);
-  for(const k in v.pics){if(S.pics[k])continue;try{const p=v.pics[k],im=await load(p.file);if(!S.pics[k])S.pics[k]={file:p.file,name:p.name,crop:p.crop,url:await cut(im,p.crop),src:im.src};
+  for(const k in v.pics){if(S.pics[k])continue;try{const p=v.pics[k],im=await load(p.file),url=await cut(im,p.crop);if(S.book!==book)return;if(!S.pics[k])S.pics[k]={file:p.file,name:p.name,crop:p.crop,helper:p.helper,url,src:im.src};
       const s=(slots||[]).find(x=>x.k===k);if(s){const v=check(im,p.crop,s);Object.assign(S.pics[k],{level:v.level,text:v.text});}}catch(e){}}
   tell();}
+/* ---- the book helper (assets/advisor.js) shows many books on one page ---- */
+/* put this book's photos and words down and pick up another's */
+async function swap(book,slots){if(wait)await new Promise(r=>setTimeout(r,80));S.pics={};S.words={};S.sealed={};await use(book,slots);}
+/* the same photo in another book's spot, around the same middle. A photo the parent put there themselves stays. */
+async function stash(book,slot,p){const im=await load(p.file).catch(()=>null);if(!im)return;const [W,H]=turned(im,p.crop.rot||0),c=p.crop,px=Math.max(c.w*W,c.h*H*slot.ratio),bw=Math.min(px,W,H*slot.ratio),w=bw/W,h=bw/slot.ratio/H,mid=(m,s)=>Math.max(0,Math.min(1-s,m-s/2));
+  const old=await tx("readonly",s=>s.get(book))||{words:{},sealed:{},pics:{}};if(old.pics[slot.k]&&!old.pics[slot.k].helper)return;
+  old.pics[slot.k]={file:p.file,name:p.name,helper:true,crop:{x:mid(c.x+c.w/2,w),y:mid(c.y+c.h/2,h),w,h,rot:c.rot||0}};old.t=Date.now();await tx("readwrite",s=>s.put(old,book));}
+/* take the helper's photo back out of every book */
+async function unstash(){S.pics={};await tx("readwrite",s=>{const c=s.openCursor();c.onsuccess=()=>{const x=c.result;if(!x)return;const v=x.value,k=v&&v.pics?Object.keys(v.pics).filter(k=>v.pics[k].helper):[];if(k.length){k.forEach(y=>delete v.pics[y]);if(Object.keys(v.pics).length||Object.keys(v.words||{}).length||Object.keys(v.sealed||{}).length)x.update(v);else x.delete();}x.continue();};});}
 /* ---- pictures ---- */
 const load=src=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>im.naturalWidth?ok(im):no(new Error("empty"));im.onerror=()=>no(new Error("unreadable"));im.src=typeof src==="string"?src:URL.createObjectURL(src);});
 const turned=(im,rot)=>rot%180?[im.naturalHeight,im.naturalWidth]:[im.naturalWidth,im.naturalHeight];
@@ -101,7 +110,7 @@ function write(slot,now,done){if(dlg)return;const d=dlg=document.createElement("
   d.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;if(b.dataset.a==="ok")ok();else{shut();if(b.dataset.a==="ours")done("");}});}
 /* ---- a book's spots ---- */
 const put=k=>p=>{const o=S.pics[k];if(o)URL.revokeObjectURL(o.url);S.pics[k]=p;save();tell();};
-window.HHPhotos={use,cropCanvas,check,load,
+window.HHPhotos={use,swap,stash,unstash,pick,cropCanvas,check,load,
   get:k=>S.pics[k],words:k=>S.words[k]||"",sealed:k=>!!S.sealed[k],
   seal(o){Object.assign(S.sealed,o);save();tell();},
   unseal(keys){keys.forEach(k=>{if(S.sealed[k]){S.words[k]=S.sealed[k];delete S.sealed[k];}});save();tell();},

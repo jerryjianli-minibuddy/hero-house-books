@@ -42,7 +42,8 @@ Pictures for "Somebody Has to Go First" are drawn by code, so make them at print
     node tools/story-art/goes-first.mjs <pictures dir> 1900
 
 - `order.json`: `{"book":"goat-reason","lang":"en","answers":{"Kid":"Nora","Tuck":"Mom"},"img":"print-pictures/goat-reason"}`. `answers` uses the same keys as the form (`fields` in `assets/gifts.js`). Every field needs an answer: a missing one stops the order, so a sample name can never print.
-- `story-book.html` draws each page with the site preview's own page function (`HHPrint.storyPage`). Order: name page, blank, title, the spreads, a page to write on when there is room, colophon. The page count matches the one on the product page.
+- `story-book.html` draws each page with the site preview's own page function (`HHPrint.storyPage`). Order: name page, blank, title, the spreads, a page to write on when there is room, colophon. The page count matches the one on the product page. `coverBy:"Starring {Kid}, a bee"` in a book's `sample` puts a small line with the name under the cover title, and `log:["title","column",...]` replaces "Nights we read this" on the page to write on.
+- Books with photo and word spots (`spots` in `assets/gifts.js`: The Other Sock, The Goat Who Had a Reason, The Best Loser and others) also take `"photos":{"wall":{"src":"photos/1.jpg","crop":{"x":0,"y":0.1,"w":1,"h":0.6,"rot":0}}}` and `"words":{"ded":"For Nora..."}`, exactly what `HHPhotos.order()` gives on the site. The crop is in fractions of the photo after turning it by `rot`, and it is cut from the original at 300 ppi. An empty photo spot is left out, and empty words stay ours. A photo that is too small or blurry, or words that are too long, stop the order.
 - `report.json` and the exit code work as they do for the art book: 0 is ready, 2 needs a person.
 - The web pictures (952 px) are about 130 ppi in the book and 102 ppi on the cover, so they stop the order. Pass `img`, a folder of larger pictures with the same names and the same `hero/` folder: 1,500 px or more for the pages and 1,900 px or more for the cover gives about 200 ppi.
 
@@ -54,3 +55,64 @@ Test it on made-up messy photos (tilted, folded, hands, shadows, run-off sheets,
 
     python3 tools/artfix/make-test-photos.py /tmp/afx 40 11
     npm i jpeg-js && node tools/artfix/run-test.cjs /tmp/afx
+
+## Pictures across both pages, and words on a picture
+
+In a story's `sample.spreads` (gifts.js) a picture page can carry words, and one 2:1 picture can fill a whole spread:
+
+```js
+[{img:"b16",wide:"l"},{img:"b16",wide:"r",html:"<p>And {Kid} lost again.</p>",at:"tr",ink:"dark"}]   // one 2:1 file, both pages
+[{img:"b9",html:"<p>...</p>",at:"b",ink:"light"},{html:"<p>...</p>"}]                                // words on a square picture
+```
+
+`at` is `tl t tr bl b br`, `ink` is `dark` or `light`. Words get at most half the page's height and shrink a little if they need to. Color layers (`lay`) for a wide picture are 2:1 too, and both halves need the same `lay`. Keep faces and words out of the middle 6%. The print page adds the extra strip past the fold and stops an order if the two halves don't face each other.
+
+### The child's name inside a picture
+
+Pictures never contain letters. To put the name on a blank sign, cup or label, add `tags` to the page. The site and the print file set it as real type, so it fits any child:
+
+```js
+{img:"cover",tags:[{t:"{Kid}",x:32,y:83,w:12,h:8,r:-4,ink:"#3a3340",f:"hand"}]}
+```
+
+`x`,`y` = middle of the blank surface, `w`,`h` = its size, all in % of the picture. On a wide picture x and w run from 0 to 200, and both halves need the same `tags`. `r` tilts it. `f` is `hand` (default), `print`, `caps` or `story` (the book's own text letters). Long names shrink to fit `w`, so try a very long and a very short one. Add `fit:true` (with `f` `hand` or `story`) to size the words by their real letter widths, so a long name fills its card.
+
+## Adding the parent's own photos, words and colors to a ready-made book
+
+Read the story first and put a spot only where it makes the story better: a photo that belongs in the scene, words somebody in the book would really say. Everything is data in the book's entry in `assets/gifts.js` (the Spanish text lives beside it as `...Es`), plus tokens in the page text. The Goat Who Had a Reason uses all of it.
+
+1. `spots:[...]`, in story order. A photo: `{k:"tree",ratio:1,inch:1.6,frame:"frame-tree",win:[l,t,w,h],name,nameEs,note,noteEs}` (`inch` is its printed width, `win` the opening in the frame picture in %; no `frame` means it fills its place to the edges; `round:true` cuts the photo round, for a pot or a plate; `box:"640/800"` is the frame picture's shape if it isn't square). Words: `{k:"night",max:110,stop:true,name,nameEs,note,noteEs,def,defEs}` (`def` is our own line, used until they write theirs; `stop` adds a missing period). Add `over:true` when the photo goes on something already painted in the picture (the torn pieces in Very, Very Old): an empty spot then leaves the painting alone and shows only a small button on the site.
+2. Where they go:
+   - `k:"ded"` photo and words: the first page, across from the title. Nothing else to add.
+   - In a picture: `ph:[{k:"tree",x:40,y:7,w:20,h:20}]` (add `r:4` to tilt it) on that page, in % of the picture (x and w run 0 to 200 on a wide one).
+   - In a page's text: `{w:night}` for words, `{ph:id}` for a small photo (put it last in the page; it sits at the top right), and `{if:tree|A photograph. }` for words that appear only with the photo. Add the same tokens in `assets/es.js`.
+   - `end:{k:"sleep",title,titleEs}`: a photo that fills the last left page with their words across from it. The book needs two pages to spare before the colophon.
+3. Colors: give a field `lay:"j:pj"`, `opts` and `sw`, and put `j` in the `lay` of the pages that have that layer. The first option is the color already in the picture; the others are `hero/pj-<picture>-<color>.webp`. Letters already taken by `storyLays` in `assets/site.js`: s h t b w c n v p x m k.
+4. `peek:0` shows that spread's picture beside the questions. Load `assets/photos.js` before `site.js` in `gifts/<id>.html`.
+5. Frames are cut from the book's own pictures, never drawn by code.
+
+The site, the order steps, the checkout list and the print file pick all of this up by themselves. Test with every spot full, every spot empty, and very long names and words.
+
+### A book for a whole team (`team:true`)
+
+Thank You, Coach has a page for every player, so its length follows the team size (5 to 24). Its layouts, spots, roster cards, title ideas and team prices are all in `assets/team.js`; the example is in `assets/books/thank-you-coach/book.js`. In an order, `answers` holds Coach, Team, Sport, Season, Size and Color, and the `words` for player 3 are `n3` (name), `t3` (title), `y3` (how they earned it) and `q3` (what they tell the coach), with the photo in `f3`. A page nobody filled in is left out and a page to sign closes any gap, so the file always has at least 24 pages. The order can't print without a name and a title for each player, a title for the coach, the cover photo and the team picture.
+
+The other coach books share all of that and differ by `kind` in their book.js (`KINDS` in `assets/team.js`): `rules` (Coach's Rules: `t3` is the rule, `y3` how they learned it, `title` the last rule, no photo needed on the cover), `home` (`t3` is what happens at home, `y3` who tells it, `f3` an 8:5 photo) and `story` (a drawn story that needs only the names; `t3` changes a name's line on the list). In the drawn story each gray picture `s3.webp` has a mask `s3-c.webp`; the masked part prints in the team color.
+
+### Several books for one person or moment (`set`, `pick`)
+
+Give the books the same `set` in `gifts.js`, and each a `pick` line that says how it differs. Every book's page then shows the others near the top, with the names already typed carried along. The heading for each set is in `SETS` in `assets/site.js`. `draft:true` keeps a book off the whole site until its pictures are in; `?draft=1` shows it.
+
+### Books made of the customer's own answers (`own:true`)
+
+Two Sides of Us works differently: its questions, example answers and pictures live in `assets/books/two-sides/book.js` (Spanish in `assets/es.js`), and `HHBook.spots` in `assets/book.js` turns every answer, caption, photo page and drawing into a spot. There is no `spots` list to write. To give another answers book the same, add `own:true` in `gifts.js` and load `photos.js` before `site.js` on its page; a page type other than `side`, `pair`, `photo`, `art`, `cover` and `back` first needs a line in `HHBook.spots`.
+
+In Two Sides either partner can answer through a private link (`sideBox`, `sidePage` in `site.js`). Nothing is stored: the link that comes back carries the answers after the `#`. They stay sealed on screen, but `HHPhotos.order()` puts them in the order's `words`, so whoever checks the print file does see them.
+
+In My Words (All About Mom, All About Dad) is a child's book about a grown-up: `kidArt:true` in its book.js sends it to `kidSpots` instead. There the questions can be changed too (`q...` keys), a crayon word can go on each photo, and an empty drawing page or handprint page prints as a frame for the child to draw in, never our sample drawing. `opt` spots are left out when empty, `keep` spots keep our words, `must` stops the order. The cover drawing, the answers and the four photos are needed.
+
+Tell Me When You Were Little (Grandpa's Stories) is `tales:true` in its book.js and in `gifts.js` (`taleSpots`). Each chapter is one long text (`s1` to `s6`, up to 1,700 letters, line breaks kept) that `flow()` lays over the chapter's three pages, cutting only between sentences. `t1` is the chapter's title or question, `l1` the line on its own page (empty = the end of the story), `a1` and `p1` the photos, `c1` the words under the second one. Everything may stay empty: a chapter with no story prints its question and lines to write on, a missing opening photo prints the chapter's number, a missing last photo prints lines. Fewer than 3 stories stops the order for a person. `sampleSpreads` pages are shown on the gift page; the start page shows all of them.
+
+In Loving Memory: `memory:true` in its book.js (and `mem:true` in gifts.js) sends it to `memorySpots`. Up to 20 memories (`m1`..`m20`) with their writers (`n1`..`n20`) are dealt out in order over the pages of type `notes`, about two to a page and never more than three. Empty photo pages print as a place to glue in a print, empty words as lines, and fewer than 3 memories stops the order. The count on the first page and the list of names at the back come from the memories themselves. The playful free pages (patterns, name poem, real hero, Lunar New Year cover) are left out for it (`quiet` in site.js).
+
+Print it with the same command, `node make-story-book.mjs order.json out`. The order's `words` and `photos` use the spots' keys (`HHPhotos.order()` on the site gives them), plus `"style":"sketch"` or `"classic"`. Our example answers never print: an answer, caption or photo page left empty stops the order and is listed by name. A drawing or the cover picture may stay.

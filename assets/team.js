@@ -67,7 +67,7 @@ const P={
   last(p,o){return P.note(p,o);},
   section(p,o){return `<div class="hb-center tm-sec"><h4>${fill(p.title,o)}</h4><p>${fill(p.sub,o)}</p></div>`;},
   qa(p,o,c){return `<div class="hb-qa tm-fit${p.big?" big":""}"><p class="hb-q">${head(p,o,c)}</p><p class="hb-a">${words(p.wk,p.a,o,c,p.said)}</p></div>`;},
-  photo(p,o,c){const cap=words(p.wk,p.cap,o,c);return `<figure class="hb-photo">${shot(p.pk,p.src,p.alt,o,c)}${cap&&(p.cap||c.own.has(p.wk)||left(c))?`<figcaption>${cap}</figcaption>`:""}</figure>`;},
+  photo(p,o,c){const cap=words(p.wk,p.cap,o,c);return `<figure class="hb-photo">${shot(p.pk,p.src,p.alt,o,c)}${cap&&(p.cap||c.own.has(p.wk)||left(c))?`<figcaption${p.up?' class="up"':""}>${cap}</figcaption>`:""}</figure>`;},
   stats(p,o,c){const R=p.rows.map((r,i)=>[c.own.tap(p.qs[i],c.own.has(p.qs[i])?esc(c.own.has(p.qs[i])):fill(r[0],o),o),words(p.ks[i],r[1],o,c)]).filter(r=>r[1]);return `<div class="tm-stats tm-fit"><h4>${fill(p.title,o)}</h4><dl>${R.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl></div>`;},
   grid(p,o,c){const ks=p.pks.map((k,i)=>[k,p.src[i]]).filter(x=>!c.own.print||c.own.url(x[0]));return `<div class="tm-grid n${ks.length}">${ks.map(x=>`<div>${shot(x[0],x[1],p.alt,o,c)}</div>`).join("")}</div>`;},
   player(p,o,c){const n=p.n,d=c.own.real?["","","",""]:p.d,nm=c.own.has("n"+n)||d[0],u=c.own.url("f"+n),A=(k,def,ask)=>{const t=c.own.has(k+n);return t?c.own.tap(k+n,esc(t),o):c.own.print?"":c.own.tap(k+n,def?esc(def):ask,o,true);};

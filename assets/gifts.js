@@ -675,7 +675,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"y15"},{html:`<p>So good night, {Kids}.</p><p class="snd">Blink.</p><p>And from {KL}'s side of the dark:</p><p class="snd">Blink, blink.</p>`}]
  ]}},
 {
- id:"thank-you-coach", team:true, own:true, book:true, bulk:[[1,39.5],[5,35],[10,32]], bookNote:"The coach, the team and everything they say are made up.", name:"Thank You, Coach", short:"Thank You, Coach Dan",
+ id:"thank-you-coach", team:true, own:true, book:true, bulk:[[1,39.5],[5,35],[10,32]], photo:"The book Thank You, Coach Dan standing on a wooden bleacher by a ball field, with a copy open to two players' pages and a glove holding a ball", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"Thank You, Coach", short:"Thank You, Coach Dan",
  tags:["coworkers","coach"], forLine:"For a coach, from the whole team", card:"office",
  tagline:"Every player gets a page with a photo and a title they earned this season. The last title in the book goes to the coach.",
  price:79, priceNote:"Hardcover, 8.5 × 8.5 in, a page for every player. Copies for the families from $32",

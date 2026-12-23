@@ -1733,3 +1733,9 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .side-page ol.ph-cards{padding:0;margin:0;list-style:none}
 .ws-seal{opacity:.55;font-style:italic}
 .ph-cards[hidden]{display:none}
+
+/* A grandparent's stories: lines to write on where a story or photo is missing, and a chapter number where there's no picture */
+.hb-lined{justify-content:flex-start}.hb-lined .hb-lines{flex:1;min-height:20cqw}
+.hb-num{height:100%}.hb-num span{font-family:var(--display);font-size:46cqw;line-height:1;opacity:.16}
+.t-art .hb-blank.wide,.t-photo .hb-blank.wide{padding:4cqw 14cqw}
+.tale-tip{background:var(--accent-soft,#eef4f1);border-radius:10px;padding:12px 14px;margin:0 0 12px}

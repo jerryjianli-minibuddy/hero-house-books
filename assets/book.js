@@ -44,7 +44,7 @@ const doodle=(slot,o,set,w)=>{const ink=set==="ink",D=ink?INK:w!==undefined?MINE
    For a gift with own:true every answer, caption and photo page is a spot people can fill themselves (see "spots" in tools/print/README.md).
    spots(book, spanish book) names each spot on the pages of both and returns the list, so the questions live in one place: the book itself. */
 const unq=t=>String(t||"").replace(/^[\u201c"]|[\u201d"]$/g,"");
-function spots(book,sp){if(book.kidArt)return kidSpots(book,sp);const S={cover:[],pics:[],a:[],b:[]},E=(i,j)=>sp&&sp.spreads[i]&&sp.spreads[i][j]||{},key=(p,e,f,k)=>{p[f]=k;e[f]=k;return k;};
+function spots(book,sp){if(book.kidArt)return kidSpots(book,sp);if(book.tales)return taleSpots(book,sp);const S={cover:[],pics:[],a:[],b:[]},E=(i,j)=>sp&&sp.spreads[i]&&sp.spreads[i][j]||{},key=(p,e,f,k)=>{p[f]=k;e[f]=k;return k;};
   const ask=(who,k,q,qe,a,ae,max)=>S[/\{A\}/.test(who)?"a":"b"].push({k,max,who,wrap:true,name:q,nameEs:qe,note:"",noteEs:"",def:unq(a),defEs:unq(ae)});
   book.spreads.forEach((s,i)=>s.forEach((p,j)=>{const e=E(i,j),id=`${i}${"lr"[j]}`;
     if(p.t==="cover")S.cover.push({k:key(p,e,"pk","cover"),src:p.art,ratio:1,inch:6,name:"A photo on the cover",nameEs:"Una foto en la portada",note:"The two of you. Leave it out and the drawing stays.",noteEs:"Ustedes dos. Si la dejas vacía, se queda el dibujo."});
@@ -77,10 +77,39 @@ function kidSpots(book,sp){const S={cover:[],a:[],draw:[],pics:[]},Q=[],E=(i,j)=
     if(p.t==="end"&&p.when)S.a.push({k:key(p,e,"wk","when"),max:70,opt:true,name:"Last page: where and when they told you",nameEs:"Última página: dónde y cuándo te lo dijo",note:"Leave it empty and the line is left out.",noteEs:"Si la dejas vacía, no sale.",def:p.when,defEs:e.when});}));
   const back=S.cover.find(x=>x.k==="back"),tell=back&&S.a.find(x=>x.def===back.def);if(tell)back.from=tell.k;
   return Object.entries(S).flatMap(([grp,l])=>l.map(x=>Object.assign(x,{grp}))).concat(Q);}
+/* A grandparent's stories (tales): one long box per chapter, which flow() lays over the chapter's three pages.
+   Nothing here is required. An empty chapter prints its question and lines to write on, a missing line comes from the end of the story, and a missing photo leaves the chapter's number or more lines. */
+function taleSpots(book,sp){const E=(i,j)=>sp&&sp.spreads[i]&&sp.spreads[i][j]||{},key=(p,e,f,k)=>{p[f]=k;e[f]=k;return k;},cover=[],chs=[];let c=null;
+  const P={chip:"Your photo",chipEs:"Tu foto"};
+  const paras=(b,i,j)=>b?[b.spreads[i][j],...b.spreads[i+1]].flatMap(p=>p.paras||[]).join("\n\n"):"";
+  book.spreads.forEach((s,i)=>s.forEach((p,j)=>{const e=E(i,j);
+    if(p.t==="cover")cover.push({k:key(p,e,"pk","cover"),src:p.art,ratio:1,inch:6,art:true,name:"A photo on the cover",nameEs:"Una foto en la portada",note:"{Elder} as a kid is hard to beat. Leave it out and the porch drawing stays.",noteEs:"{Elder} de niño o de niña es difícil de superar. Si la dejas vacía, se queda el dibujo del porche."});
+    if(p.t==="back")cover.push({k:key(p,e,"wk","back"),max:120,opt:true,wrap:true,name:"The line on the back cover",nameEs:"La frase de la contraportada",note:"Something {Elder} always says. Leave it empty and we use a line from the first story.",noteEs:"Algo que {Elder} siempre dice. Si la dejas vacía, usamos una línea de la primera historia.",def:unq(p.quote),defEs:unq(e.quote)});
+    if(p.t==="art"&&s[1].t==="chapter"){const n=chs.length+1,ch=s[1],ec=E(i,1);c={n,grp:"c"+n,l:[]};chs.push(c);
+      const sk="s"+n,tk="t"+n;[[ch,ec,0],[book.spreads[i+1][0],E(i+1,0),1],[book.spreads[i+1][1],E(i+1,1),2]].forEach(([a,b,part])=>[a,b].forEach(x=>{x.wk=sk;x.qk=tk;x.part=part;}));
+      c.l.push({k:sk,qk:tk,max:1700,multi:true,tale:true,opt:true,name:ch.ask,nameEs:ec.ask,note:ch.help,noteEs:ec.help,def:paras(book,i,1),defEs:paras(sp,i,1)},{k:tk,max:60,opt:true,name:"The chapter\u2019s title",nameEs:"El título del capítulo",note:"The question, or a title of your own.",noteEs:"La pregunta, o un título tuyo.",def:ch.ask,defEs:ec.ask,hide:true});
+      p.num=e.num=n;c.l.push({k:key(p,e,"pk","a"+n),ratio:1,inch:7.2,art:true,src:null,...P,name:"The picture that opens this chapter",nameEs:"La imagen que abre este capítulo",note:"An old photo, or a photo of a thing from the story. Leave it out and the page has the chapter\u2019s number.",noteEs:"Una foto vieja, o de un objeto de la historia. Si la dejas vacía, la página lleva el número del capítulo."});}
+    else if(p.t==="qa")c.l.push({k:key(p,e,"wk","l"+c.n),max:140,opt:true,wrap:true,name:"One line that gets its own page",nameEs:"Una frase con su propia página",note:"The line people will repeat. Leave it empty and we use the end of the story.",noteEs:"La frase que todos van a repetir. Si la dejas vacía, usamos el final de la historia.",def:unq(p.a),defEs:unq(e.a)}),[p,e].forEach(x=>{x.sk="s"+c.n;x.qk="t"+c.n;});
+    else if(p.t==="photo"||p.t==="art"){p.more=e.more=true;c.l.push({k:key(p,e,"pk","p"+c.n),ratio:1,inch:8.75,art:true,src:null,...P,name:"A photo that fills the last page",nameEs:"Una foto que llena la última página",note:"Leave it out and the page has lines, for what {Elder} remembers later.",noteEs:"Si la dejas vacía, la página lleva renglones para lo que {Elder} recuerde después."});
+      c.l.push({k:key(p,e,"wk","c"+c.n),max:34,opt:true,name:"The words under that photo",nameEs:"Las palabras debajo de esa foto",note:"A place and a year are enough.",noteEs:"Con un lugar y un año basta.",def:p.cap||book.cap,defEs:e.cap||sp&&sp.cap});}}));
+  return [...cover.map(x=>Object.assign(x,{grp:"cover"})),...chs.flatMap(h=>h.l.map(x=>Object.assign(x,{grp:h.grp,ch:h.n})))];}
+const sents=t=>(t.match(/[^.!?\u2026]+(?:[.!?\u2026]+["\u201d\u2019')]*|$)\s*/g)||[t]).filter(x=>x.trim());
+/* one story over three pages: a short opening under the title, then two even pages, cut only between sentences */
+function flow(t){const u=[];String(t).split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach((p,i)=>sents(p).forEach(s=>u.push([i,s])));const all=u.reduce((n,x)=>n+x[1].length,0),out=[[],[],[]];let k=0,n=0;
+  const put=(w,x)=>{const l=out[w],e=l[l.length-1];if(e&&e[0]===x[0])e[1]+=x[1];else l.push([...x]);};
+  while(k<u.length&&(k===0||all<=330||n+u[k][1].length<=260)){n+=u[k][1].length;put(0,u[k++]);}
+  const rest=all-n;let m=0;while(k<u.length){const w=rest<=240||m+u[k][1].length/2<=rest/2?1:2;m+=u[k][1].length;put(w,u[k++]);}
+  return out.map(l=>l.map(x=>x[1].trim()));}
+/* the end of a story, when nobody picked a line from it */
+function lastLine(t){const s=sents(String(t).replace(/\s+/g," ").trim());let l=(s.pop()||"").trim();while(s.length&&l.length<28&&l.length+s[s.length-1].length<140)l=s.pop().trim()+" "+l;return l.length>170?l.slice(0,l.lastIndexOf(" ",160))+"\u2026":l;}
+const lined=(cls,h)=>`<div class="hb-${cls} hb-lined">${h}<div class="hb-lines"></div></div>`;
+const later=(o)=>`<h4>${es()?"Y otra cosa":"One more thing"}</h4><p class="hb-sub">${fill(es()?"Para lo que {Elder} recuerde después.":"For what {Elder} remembers later.",o)}</p>`;
+const taleOn=ctx=>!!(ctx.own&&ctx.book.tales),printing=()=>!!window.HHPrintRun;
+const taleTitle=(p,o,ctx)=>{const w=ctx.own,t=w.has(p.qk),s=w.has(p.wk);return w.tap(p.qk,t?esc(t):s||printing()?w.def(p.qk,o):fill(p.title,o),o,!t&&!s);};
 const say=(ctx,k,t,o)=>ctx.own&&k?ctx.own.words(k,o):fill(t,o);
 /* long answers (or big print) shrink until the page has room for them; returns the smallest size used, 1 = full size */
-function fit(root){let least=1;root.querySelectorAll(".hb-qa,.hb-back").forEach(q=>{const pg=q.closest(".hb-pg").getBoundingClientRect(),as=[...q.querySelectorAll(".hb-a,.hb-pull")];if(!as.length||!pg.height)return;
-  const m=q.closest(".hb-classic")&&q.matches(".hb-qa")?.115:.055,kids=[...q.children].filter(x=>x.offsetHeight),over=()=>kids[0].getBoundingClientRect().top<pg.top+pg.height*m||kids[kids.length-1].getBoundingClientRect().bottom>pg.bottom-pg.height*m;
+function fit(root){let least=1;root.querySelectorAll(".hb-qa,.hb-back,.hb-story,.hb-chapter").forEach(q=>{const pg=q.closest(".hb-pg").getBoundingClientRect(),as=[...q.querySelectorAll(q.matches(".hb-story,.hb-chapter")?"p:not(.hb-chn)":".hb-a,.hb-pull")];if(!as.length||!pg.height)return;
+  const m=q.closest(".hb-classic")&&q.matches(".hb-qa")?.115:.055,mk=[...q.children].find(x=>x.matches(".hb-mark")&&getComputedStyle(x).position==="absolute"),kids=[...q.children].filter(x=>x.offsetHeight&&x!==mk),end=mk?mk.getBoundingClientRect().top-pg.height*.02:pg.bottom-pg.height*m,over=()=>kids[0].getBoundingClientRect().top<pg.top+pg.height*m||kids[kids.length-1].getBoundingClientRect().bottom>end;
   as.forEach(a=>a.style.fontSize="");const px=as.map(a=>parseFloat(getComputedStyle(a).fontSize));let k=1;while(k>.45&&over()){k-=.04;as.forEach((a,i)=>a.style.fontSize=(px[i]*k/pg.width*100).toFixed(3)+"cqw");}least=Math.min(least,k);});return least;}
 const pic=(ctx,k,h,o)=>ctx.own&&k?ctx.own.photo(k,h,o):h;
 /* own.real: this is the customer's book, not our finished example, so an empty spot in a child's book shows as empty */
@@ -93,11 +122,16 @@ const T={
   cover(p,o,ctx){const own=ctx.own&&p.pk&&ctx.own.url(p.pk),d=own?own:ctx.drawing?ctx.drawing:ctx.base+p.art+".webp";
     const T=fill(ctx.book.title,o),no=bare(ctx,p.pk);
     return `<div class="hb-cover${T.length>30?" long":""}"><h3 class="hb-booktitle">${T}</h3><div class="hb-window">${pic(ctx,p.pk,no?blank("",es()?`Aquí va el dibujo de ${fill("{Kid}",o)}`:`${fill("{Kid}",o)}\u2019s drawing goes here`):`<img src="${esc(d)}" alt="${own||ctx.drawing?"Your picture on the cover":esc(fill(p.alt||"A child's crayon drawing of Dad with the child on his shoulders",o))}">`,o)}</div><p class="hb-by">${fill(p.by,o)}</p></div>`;},
-  back(p,o,ctx){return `<div class="hb-back"><p class="hb-pull">${say(ctx,p.wk,p.quote,o)}</p><p class="hb-pullwho">${fill(p.who,o)}</p><p class="hb-mark">Hero House Books</p></div>`;},
+  back(p,o,ctx){const t1=taleOn(ctx)&&!ctx.own.has(p.wk)&&[1,2,3,4,5,6].map(n=>ctx.own.has("s"+n)).find(Boolean);
+    return `<div class="hb-back"><p class="hb-pull">${t1?ctx.own.tap(p.wk,`\u201c${esc(lastLine(t1))}\u201d`,o):say(ctx,p.wk,p.quote,o)}</p><p class="hb-pullwho">${fill(p.who,o)}</p><p class="hb-mark">Hero House Books</p></div>`;},
   title(p,o,ctx){return `<div class="hb-center${ctx.ded?" has-ded":""}"><h3 class="hb-booktitle">${fill(ctx.book.title,o)}</h3><p class="hb-sub">${fill(p.sub,o)}</p>${ctx.ded?`<figure class="hb-ded"><img src="${esc(ctx.ded)}" alt="Your handwritten note"></figure>`:""}</div>`;},
   note(p,o){return `<div class="hb-center hb-note">${p.lines.map(l=>`<p>${fill(l,o)}</p>`).join("")}</div>`;},
-  qa(p,o,ctx){return `<div class="hb-qa${p.big?" big":""}"><p class="hb-q">${say(ctx,p.qk,p.q,o)}</p><p class="hb-a">${say(ctx,p.wk,p.a,o)}</p>${p.two?`<p class="hb-q">${fill(p.two.q,o)}</p><p class="hb-a">${fill(p.two.a,o)}</p>`:""}</div>`;},
-  art(p,o,ctx){const u=ctx.own&&p.pk&&ctx.own.url(p.pk);if(p.blank&&bare(ctx,p.pk))return `<figure class="hb-art">${pic(ctx,p.pk,blank("",es()?`${fill("{Kid}",o)}, dibuja aquí.`:`${fill("{Kid}",o)}, draw it here.`),o)}</figure>`;
+  qa(p,o,ctx){if(taleOn(ctx)&&p.sk){const w=ctx.own,s=w.has(p.sk),mine=w.has(p.wk);if(printing()&&!s&&!mine)return lined("story","");
+      if(s||mine)return `<div class="hb-qa big"><p class="hb-q">${w.has(p.qk)?esc(w.has(p.qk)):w.def(p.qk,o)}</p><p class="hb-a">${mine?say(ctx,p.wk,p.a,o):w.tap(p.wk,`\u201c${esc(lastLine(s))}\u201d`,o)}</p></div>`;}
+    return `<div class="hb-qa${p.big?" big":""}"><p class="hb-q">${p.sk?fill(p.q,o):say(ctx,p.qk,p.q,o)}</p><p class="hb-a">${say(ctx,p.wk,p.a,o)}</p>${p.two?`<p class="hb-q">${fill(p.two.q,o)}</p><p class="hb-a">${fill(p.two.a,o)}</p>`:""}</div>`;},
+  /* a page of the stories book with no photo yet */
+  noPic(p,o,ctx){return printing()?p.num?`<div class="hb-center hb-num"><span>${p.num}</span></div>`:lined("story",later(o)):`<figure class="hb-photo">${pic(ctx,p.pk,blank("wide",p.num?(es()?"Aquí va tu foto, o el número del capítulo":"Your photo goes here, or the chapter\u2019s number"):(es()?"Aquí va tu foto, o renglones para escribir":"Your photo goes here, or lines to write on")),o)}</figure>`;},
+  art(p,o,ctx){const u=ctx.own&&p.pk&&ctx.own.url(p.pk);if(taleOn(ctx)&&!u&&ctx.own.real)return T.noPic(p,o,ctx);if(taleOn(ctx)&&u&&p.more)return T.photo(p,o,ctx);if(p.blank&&bare(ctx,p.pk))return `<figure class="hb-art">${pic(ctx,p.pk,blank("",es()?`${fill("{Kid}",o)}, dibuja aquí.`:`${fill("{Kid}",o)}, draw it here.`),o)}</figure>`;
     return `<figure class="hb-art${u?" mine":""}${p.full?" full":""}${p.portrait?" portrait":""}${p.tilt?" tilt-"+p.tilt:""}">${pic(ctx,p.pk,`<img src="${u?esc(u):ctx.base+fill(p.src,o)+".webp"}" alt="${u?(es()?"Tu foto":"Your photo"):esc(fill(p.alt,o))}" loading="lazy" decoding="async">`,o)}</figure>`;},
   /* Story pages: read-aloud text, one thought to a line, with an optional small picture on top (img). big = a page that holds one moment.
      The lines are ours, not the customer's, so they may carry <i>; names go through fill() and are escaped there. */
@@ -105,7 +139,7 @@ const T={
   /* Look How Far: one year on one page, the photo with a line under it; and an empty frame. With a slot it holds a photo the family sends; without one it stays empty on purpose. */
   snap(p,o,ctx){const s=photoSrc(p,ctx);return `<figure class="hb-snap"><img src="${esc(s.src)}" alt="${s.mine?"Your photo":esc(fill(p.alt,o))}" loading="lazy" decoding="async"><figcaption><b>${fill(p.year,o)}</b>${fill(p.text,o)}</figcaption></figure>`;},
   frame(p,o,ctx){const u=p.slot!==undefined&&ctx.photos&&ctx.photos[p.slot];return `<figure class="hb-frame-empty"><div>${u?`<img src="${esc(u)}" alt="Your photo">`:p.sub?`<span>${fill(p.sub,o)}</span>`:""}</div><figcaption>${fill(p.cap,o)}</figcaption></figure>`;},
-  photo(p,o,ctx){const s=photoSrc(p,ctx),no=!s.mine&&bare(ctx,p.pk);return `<figure class="hb-photo${s.mine?" mine":""}">${pic(ctx,p.pk,no?blank("wide",es()?"Aquí va tu foto":"Your photo goes here"):`<img src="${esc(s.src)}" alt="${s.mine?(es()?"Tu foto":"Your photo"):esc(fill(p.alt,o))}" loading="lazy" decoding="async">`,o)}${s.mine?doodle(p.slot,o,ctx.book.doodles,ctx.own&&p.dk?ctx.own.has(p.dk):undefined):""}${p.cap?`<figcaption>${say(ctx,p.wk,p.cap,o)}</figcaption>`:""}</figure>`;},
+  photo(p,o,ctx){if(taleOn(ctx)&&ctx.own.real&&!ctx.own.url(p.pk))return T.noPic(p,o,ctx);const s=photoSrc(p,ctx),tl=taleOn(ctx),cap=tl&&printing()&&!ctx.own.has(p.wk)?"":p.cap||(tl?ctx.book.cap:""),no=!s.mine&&bare(ctx,p.pk);return `<figure class="hb-photo${s.mine?" mine":""}">${pic(ctx,p.pk,no?blank("wide",es()?"Aquí va tu foto":"Your photo goes here"):`<img src="${esc(s.src)}" alt="${s.mine?(es()?"Tu foto":"Your photo"):esc(fill(p.alt,o))}" loading="lazy" decoding="async">`,o)}${s.mine&&!ctx.book.tales?doodle(p.slot,o,ctx.book.doodles,ctx.own&&p.dk?ctx.own.has(p.dk):undefined):""}${cap?`<figcaption>${tl&&!ctx.own.has(p.wk)?ctx.own.tap(p.wk,fill(cap,o),o,true):say(ctx,p.wk,cap,o)}</figcaption>`:""}</figure>`;},
   hand(p,o,ctx){const u=ctx.own&&p.pk&&ctx.own.url(p.pk);return `<figure class="hb-hand">${pic(ctx,p.pk,p.blank&&bare(ctx,p.pk)?blank("",es()?`${fill("{Kid}",o)}, pon tu mano aquí y traza el contorno.`:`${fill("{Kid}",o)}, put your hand here and trace around it.`):`<img src="${u?esc(u):ctx.base+p.src+".webp"}" alt="${u?(es()?"Tu foto":"Your photo"):"A child's blue paint handprint"}" loading="lazy" decoding="async">`,o)}<figcaption>${fill(p.cap,o)}</figcaption></figure>`;},
   reply(p,o){return `<div class="hb-reply"><h4>${fill(p.title,o)}</h4><p class="hb-sub">${fill(p.sub,o)}</p><div class="hb-lines"></div></div>`;},
   /* Two Sides: one partner's answer on a page, the other's on the facing page. */
@@ -114,9 +148,11 @@ const T={
   pair(p,o,ctx){return `<div class="hb-qa hb-pair"><p class="hb-q">${fill(p.q,o)}</p>${p.ans.map(x=>`<p class="hb-who">${fill(x[0],o)}</p><p class="hb-a">${say(ctx,x[2],x[1],o)}</p>`).join("")}</div>`;},
   /* Year You Were: a keepsake card of that year's facts (height, teeth, best friend). */
   stats(p,o){return `<div class="hb-stats"><h4>${fill(p.title,o)}</h4><dl>${p.rows.map(r=>`<dt>${fill(r[0],o)}</dt><dd>${fill(r[1],o)}</dd>`).join("")}</dl></div>`;},
-  /* Grandpa's Stories: a chapter opener with a voice code, and plain story pages. */
-  chapter(p,o){return `<div class="hb-chapter"><p class="hb-chn">${fill(p.n,o)}</p><h4>${fill(p.title,o)}</h4>${(p.paras||[]).map(x=>`<p>${fill(x,o)}</p>`).join("")}<div class="hb-voice"><span class="hb-qr" aria-hidden="true"></span><span>${es()?"Escanea para oírlo":"Scan to hear it told"}</span></div></div>`;},
-  story(p,o){return `<div class="hb-story">${p.paras.map(x=>`<p>${fill(x,o)}</p>`).join("")}</div>`;},
+  /* Grandpa's Stories: a chapter opener and plain story pages. The family's own story is one text that flows over all three. */
+  chapter(p,o,ctx){const w=taleOn(ctx)&&ctx.own,s=w&&w.has(p.wk),h=`<p class="hb-chn">${fill(p.n,o)}</p><h4>${w?taleTitle(p,o,ctx):fill(p.title,o)}</h4>`;if(w&&!s&&printing())return lined("chapter",h);
+    return `<div class="hb-chapter">${h}${s?flow(s)[0].map(x=>`<p>${w.tap(p.wk,esc(x),o)}</p>`).join(""):(p.paras||[]).map(x=>`<p>${w?w.tap(p.wk,fill(x,o),o,true):fill(x,o)}</p>`).join("")}</div>`;},
+  story(p,o,ctx){const w=taleOn(ctx)&&ctx.own,s=w&&w.has(p.wk),l=s?flow(s)[p.part]:null;if(w&&(s?!l.length:printing()))return lined("story",s&&(p.part===1||flow(s)[1].length)?later(o):"");
+    return `<div class="hb-story">${s?l.map(x=>`<p>${w.tap(p.wk,esc(x),o)}</p>`).join(""):p.paras.map(x=>`<p>${w?w.tap(p.wk,fill(x,o),o,true):fill(x,o)}</p>`).join("")}</div>`;},
   family(p,o){return `<div class="hb-family"><h4>${fill(p.title,o)}</h4><p class="hb-sub">${fill(p.sub,o)}</p><div class="hb-tree"><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="hb-lines"></div></div>`;},
   /* My First Art Book: one framed piece with its title, month and the artist's words; and a back-of-book index. */
   piece(p,o,ctx){return `<figure class="hb-piece${p.full?" full":""}"><div class="hb-frame"><img src="${ctx.base}${p.src}.webp" alt="${esc(fill(p.title,o))}, a child's artwork" loading="lazy" decoding="async"></div><figcaption><b>${fill(p.title,o)}</b><span>${fill(p.when,o)}</span><em>${fill(p.said,o)}</em>${p.note?`<small class="hb-note">${fill(p.note,o)}</small>`:""}</figcaption></figure>`;},

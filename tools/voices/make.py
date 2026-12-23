@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 book, raw, model = sys.argv[1:4]
 plan = json.load(open(f"{HERE}/{book}/pages.json"))
 out = f"{HERE}/../../assets/voices/{book}"
-norm = lambda w: re.sub(r"[^a-z']", "", w.lower())
+norm = lambda w: re.sub(r"[^a-z']", "", w.lower()).strip("'")
 words = lambda t: [w for w in map(norm, re.sub(r"<[^>]+>", " ", t).replace("-", " ").split()) if w]
 rec = sherpa_onnx.OfflineRecognizer.from_transducer(f"{model}/encoder.int8.onnx", f"{model}/decoder.int8.onnx", f"{model}/joiner.int8.onnx",
                                                     f"{model}/tokens.txt", num_threads=4, model_type="nemo_transducer")

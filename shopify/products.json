@@ -1278,6 +1278,62 @@
   }
  },
  {
+  "handle": "nora-heard-half",
+  "input": {
+   "title": "Nora Heard Half",
+   "handle": "nora-heard-half",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "bedtime",
+    "book"
+   ],
+   "descriptionHtml": "<p>Your child’s name comes through the wall at night, seven times, and not much else. So they creep closer. The words they can’t hear yet are really there, printed in the dark, and a reader who tilts the book will know before they do.</p><p><strong>Hardcover, 8.5 × 8.5 in, 54 pages, for ages 7 to 10</strong></p><p>A child who hears half will make up the rest, and it’s never the nice version. In this one somebody walks all the way to the kitchen and asks.</p><h3>How it works</h3><ol><li><strong>Tell us four small things.</strong> Their name, two grown-ups, and one thing they hope nobody found out.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about eight minutes read aloud</li><li>The same talk in the kitchen, five times, with more words each time</li><li>Words printed in the dark for a reader who looks closely</li><li>A line of your own, hidden near the end</li><li>A photo at the start and one at the end, if you like</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Are there pictures?</strong><br>Only your own photos. It’s a story about hearing, so it’s told in words, size and color.</p><p><strong>Can they really read the dark words?</strong><br>With a lamp, up close, yes. That’s the fun of it. Later in the story every one of them is printed plainly.</p><p><strong>Is it scary?</strong><br>It’s worried for a few pages. Nobody is being sent away, and it ends in bed with somebody holding a foot.</p><p><strong>There’s one grown-up in our house.</strong><br>The other voice can be a grandparent, an aunt or a friend who came over.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "seo": {
+    "title": "Nora Heard Half | Hero House Books",
+    "description": "A personalized bedtime story for ages 7 to 10 told in type and color. Your child hears their name through the wall and creeps closer to hear the rest."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/heard-half.webp",
+     "alt": "The book Nora Heard Half on a nightstand beside a warm lamp, with a copy open to the talk in the kitchen",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "59.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "the-first-big-bedtime-book",
   "input": {
    "title": "The First Big Bedtime Book",

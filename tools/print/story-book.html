@@ -62,6 +62,7 @@ body>:not(#out){display:none!important}
 /* a book with no pictures: a flat color and a big title set low on the left, like its first page */
 .cv.type{background:#f9cf4a;color:#5a3500}.cv.type .front h1{top:auto!important;bottom:1.35in;left:.95in!important;text-align:left;text-wrap:wrap;line-height:.98;color:#5a3500}
 .cv.type.bk-call-back{background:#2a2140;color:#fbeedd}.cv.type.bk-call-back .front h1{color:#fbeedd}
+.cv.type.bk-heard-half{background:#141a35;color:#f3ead6}.cv.type.bk-heard-half .front h1{color:#f3ead6;text-shadow:none;font-size:1.3in}.cv .dim{color:#56639f;white-space:nowrap}.cv .cvtalk{position:absolute;left:.95in;right:1.2in;top:1.35in}.cv .cvtalk p{margin:0 0 .17in;font:400 .33in/1.25 var(--story)}.cv .cvtalk i{font-style:normal;color:#44518c}.cv .cvtalk b{color:#ffd569;font-weight:600}
 .cv .front h1 small{display:block;margin-top:.16in;font:600 .3in/1.2 var(--display);letter-spacing:0}
 .cv .back{left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.3in}
 .cv .back p{margin:0;max-width:5.6in;font:400 .27in/1.5 var(--story)}.cv .back p.m{font-size:.18in;opacity:.8}
@@ -100,7 +101,7 @@ if(part==="interior"){
   const sp=+q.get("spine")||g0.sample.spine||.25,W=+q.get("w")||18.75+sp,H=+q.get("h")||10.25,wrap=.75,fw=(W-sp)/2,t=P.curly(P.fill(g.sample.title,o)).replace(/[\w’']+-[\w’']+/g,'<span style="white-space:nowrap">$&</span>');
   document.head.insertAdjacentHTML("beforeend",`<style>@page{size:${W}in ${H}in}</style>`);
   out.innerHTML=`<div class="cv${S[0][0].img?"":" type"}${g0.sample.day&&g0.sample.coverInk!=="light"?" day":""}${g0.sample.look?" "+g0.sample.look:""}${g0.sample.look==="pen"?" pen":""} bk-${g0.id}" style="width:${W}in;height:${H}in"><div class="back" style="width:${fw}in;padding:0 ${wrap+.3}in;box-sizing:border-box"><p>${P.fill((P.ES?g0.backEs:g0.back)||g.sample.title,o)}</p><p class="m">Hero House Books</p></div>
-   <div class="sp" style="left:${fw}in;width:${sp}in"><span>${t}</span></div><div class="front" style="width:${fw}in">${S[0][0].img?`<img src="${base}${P.fill(S[0][0].img,o)}.webp" alt="">`:""}${S[0][0].lay||S[0][0].tags?[...new DOMParser().parseFromString(P.storyPage(g,o,S[0][0],base),"text/html").querySelectorAll(".lay")].map(i=>i.outerHTML).join(""):""}<h1 style="left:.5in;right:${wrap+.5}in;top:${wrap+(g0.sample.coverBy?.38:.55)}in">${t}${g0.sample.coverBy?`<small>${P.fill(g0.sample.coverBy,o)}</small>`:""}</h1></div>
+   <div class="sp" style="left:${fw}in;width:${sp}in"><span>${t}</span></div><div class="front" style="width:${fw}in">${S[0][0].img?`<img src="${base}${P.fill(S[0][0].img,o)}.webp" alt="">`:""}${g.sample.coverHtml?P.curly(P.fill(g.sample.coverHtml,o)):""}${S[0][0].lay||S[0][0].tags?[...new DOMParser().parseFromString(P.storyPage(g,o,S[0][0],base),"text/html").querySelectorAll(".lay")].map(i=>i.outerHTML).join(""):""}<h1 style="left:.5in;right:${wrap+.5}in;top:${wrap+(g0.sample.coverBy?.38:.55)}in">${g.sample.dim?t.replace(g.sample.dim,`<span class="dim">${g.sample.dim}</span>`):t}${g0.sample.coverBy?`<small>${P.fill(g0.sample.coverBy,o)}</small>`:""}</h1></div>
    ${[0,fw+sp].map((l,i)=>`<div class="board" style="left:${i?l:wrap}in;top:${wrap}in;width:${fw-wrap}in;height:${H-2*wrap}in"></div>`).join("")}</div>`;
 }
 if(q.has("check"))document.body.classList.add("check");

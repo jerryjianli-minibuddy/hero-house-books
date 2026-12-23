@@ -1694,3 +1694,19 @@ button.ph-slot:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .pv-msg{text-align:center;max-width:36rem;margin:4rem auto}
 body[data-page="preview"] .offerbar{display:none}
 .h-try + .h-wide{margin-top:64px}
+/* Books made of the customer's own answers (Two Sides of Us): every answer and photo can be tapped */
+body[data-page="start"] .hb .ws.eg{opacity:.62}
+.ph-card-pic{container-type:inline-size}.ph-card-pic .ph-own img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px}
+@media (max-width:600px){.hb .look-nav{width:26px;height:52px;font-size:20px;border-radius:13px;background:rgba(255,255,255,.8)}.hb .look-nav.prev{left:-7px}.hb .look-nav.next{right:-7px}}
+.ph-own{appearance:none;border:0;padding:0;margin:0;background:none;display:block;position:relative;width:100%;height:100%;cursor:pointer;font:inherit;color:inherit}
+.ph-own:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.ph-chip{position:absolute;right:4cqw;top:4cqw;padding:1.4cqw 3cqw;border-radius:99px;background:rgba(255,255,255,.94);color:#1d4f7c;font:600 max(11px,3cqw)/1.2 var(--body);box-shadow:0 .4cqw 1.4cqw rgba(0,0,0,.22)}
+.hb-photo .hb-doodle{pointer-events:none}
+.hb-art .ph-own{display:flex;align-items:center;justify-content:center}
+.hb-sketch .hb-art.mine img{width:72%;aspect-ratio:1;object-fit:cover;mix-blend-mode:normal;background:#fff;padding:2.2cqw;box-shadow:0 1cqw 2.6cqw rgba(30,40,50,.2)}
+.ws-grp{border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--surface)}
+.ws-grp+.ws-grp{margin-top:10px}.ws-grp[open]{padding-bottom:14px}
+.ws-grp>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;cursor:pointer;list-style:none}.ws-grp>summary::-webkit-details-marker{display:none}
+.ws-grp>summary::after{content:"+";font-size:24px;line-height:1;color:var(--muted,#5c5668)}.ws-grp[open]>summary::after{content:"\2212"}
+.ws-grp>summary b{flex:1;font-family:var(--display);font-size:18px}.ws-grp>summary small{color:var(--muted,#5c5668)}
+.ws-grp>.notice{margin:0 0 12px}.ws-card small:empty{display:none}

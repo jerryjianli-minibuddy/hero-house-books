@@ -404,7 +404,7 @@ ES.books["two-sides"]={
   [{t:"back",quote:"“Todavía guardo la multa de estacionamiento en mi cartera.”",who:"{A}, año {Years}"},
    {t:"cover",art:"draw-cover",by:"{A} y {B}, {Years} años",alt:"Dibujo en acuarela de dos tazas de café en una ventana, con el vapor formando un corazón"}],
   [{t:"title",sub:"{A} y {B}, con sus propias palabras"},
-   {t:"note",lines:["Les hicimos a {A} y a {B} las mismas quince preguntas, a cada quien por su lado, con una semana de diferencia.","Ninguno ha visto las respuestas del otro.","Hasta hoy."]}],
+   {t:"note",lines:["Les hicimos a {A} y a {B} las mismas doce preguntas, a cada quien por su lado, con una semana de diferencia.","Ninguno ha visto las respuestas del otro.","Hasta hoy."]}],
   [{t:"side",who:"{A}",q:"¿Cómo se conocieron?",a:"“En una carnita asada de un amigo. {B} le estaba explicando a toda la mesa por qué la cátsup va en el refri. No estuve de acuerdo a propósito, para seguir platicando.”"},
    {t:"side",who:"{B}",q:"¿Cómo se conocieron?",a:"“En la carnita asada de Jo. {A} perdió una discusión sobre la cátsup conmigo y luego me pidió mi número, como buen perdedor.”"}],
   [{t:"photo",src:"photo-early",slot:0,cap:"Los primeros días",alt:"Una pareja joven riéndose en una banca del parque al atardecer"},
@@ -434,7 +434,7 @@ ES.books["two-sides"]={
   [{t:"side",who:"{A}",q:"¿Cómo esperas que sean los próximos {Years} años?",a:"“Iguales, pero con un carro que sí arranque.”"},
    {t:"side",who:"{B}",q:"¿Cómo esperas que sean los próximos {Years} años?",a:"“Más domingos. Menos peleas por el termostato. Bueno, las mismas peleas por el termostato.”"}],
   [{t:"reply",title:"El siguiente capítulo",sub:"Escríbanlo juntos, el día que abran este libro."},
-   {t:"end",lines:["{A} y {B} contestaron quince preguntas, cada quien por su lado.","Abrieron este libro juntos.","{Years} años, y contando."]}]
+   {t:"end",lines:["{A} y {B} contestaron doce preguntas, cada quien por su lado.","Abrieron este libro juntos.","{Years} años, y contando."]}]
  ]};
 
 /* Bedtime edition (Jian, Dec 7): the same story in calm rhyme, then goodnight to the real family and pet. Spanish rhymes. */

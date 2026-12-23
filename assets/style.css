@@ -1521,6 +1521,16 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .day-book .spread .page.img-page{background:#fff8e8}
 .day-book .page h4,.day-book .page .gn-last,.day-book .page:not(.has-wt) .snd{color:#c8321f}
 .day-book .page .small{color:#5c5668}
+/* The Keys Are Asleep: the noises, one page of them, then everything goes quiet */
+.day-book .page.ka-noise{align-items:center;gap:.7em}
+.big-words .page.ka-noise .snd{font-size:2.3em;line-height:1;transform:rotate(-7deg)}
+.big-words .page.ka-noise .snd:nth-child(2){font-size:2.1em;transform:rotate(5deg);color:#2f7f86}
+.big-words .page.ka-noise .snd:nth-child(3){font-size:3.3em;transform:rotate(-3deg)}
+.big-words .spread .page .wt p.ka-oh{font-size:2.3em;line-height:1}
+.big-words .spread .page .wt p.ka-z{font-size:.77em;line-height:1.36}
+.day-book .page.ka-last{align-items:center;text-align:center}
+.big-words .page.ka-last .snd{font-size:3em;line-height:1.1}
+.day-book .page .wt:not(.lt) .snd{color:#c8321f}
 /* The Other Sock: very few, very large words (ages 0 to 2) */
 .big-words .page.os-big{font-size:calc(5cqi*var(--fit,1))}
 .big-words .page.os-big p{line-height:1.24}

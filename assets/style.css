@@ -1806,3 +1806,15 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .pen-book .spread .page,.pen-book .spread .page.img-page{background:#fff;color:#1d1d1d}
 .pen-book .page.art-page svg{filter:none}
 .pen-book .page h4,.pen-book .page:not(.has-wt) .gn-last{color:#1d1d1d}
+
+/* torn and painted paper (The Very Nervous Broccoli): cream paper pages, midnight blue words, tomato red for the loud ones */
+.paper-book .spread .page,.paper-book .spread .page.img-page,.night-book.paper-book .spread .page.os-ded{background:#f6efdf;color:#16335a}
+.paper-book .page.art-page svg{filter:none}
+.paper-book .name-tags text{font-variation-settings:"opsz" 28}
+.paper-book .page h4,.paper-book .page .gn-last{color:#cf3527}
+.paper-book.big-words .spread .page .nb-crunch{font-size:2em;line-height:1.1;margin-top:.35em}
+/* these words share the wall with the broccoli: smaller on screen, where letters are larger against the page than in print */
+.paper-book.big-words .spread .page .wt .nb-hello{font-size:.56em}.paper-book.big-words .spread .page .wt .nb-all{font-size:.54em;position:relative;top:-.75em}
+.ppg.paper-book .spread .page .wt .nb-hello{font-size:.72em}.ppg.paper-book .spread .page .wt .nb-all{font-size:.66em;top:0}
+.paper-book .spread .page.nb-draw{justify-content:flex-start}
+.ph-win.round{border-radius:50%}

@@ -1608,63 +1608,6 @@
   }
  },
  {
-  "handle": "the-very-nervous-broccoli",
-  "input": {
-   "title": "The Very Nervous Broccoli",
-   "handle": "the-very-nervous-broccoli",
-   "status": "ACTIVE",
-   "vendor": "Hero House Books",
-   "productType": "Personalized book",
-   "tags": [
-    "kids",
-    "parents",
-    "grandparents",
-    "picky eating",
-    "one hard thing",
-    "book"
-   ],
-   "descriptionHtml": "<p>Broccoli is coming to dinner, and Broccoli has heard about your child. A funny book about meeting a new food, told by the food. Nobody has to take a bite. They only have to say hello.</p><p><strong>Hardcover, 8.5 × 8.5 in, 38 pages, for ages 2 to 6</strong></p><h3>How it works</h3><ol><li><strong>Tap the food.</strong> The one they won&rsquo;t eat, the one they always eat, and what they say. Then their skin and hair.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made in the USA.</li><li><strong>Say hello first.</strong> The last pages have a chart for the next new food, and a short note for the grown-up.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>Your child in the pictures, with their own skin and hair</li><li>The food they won&rsquo;t eat, as the nervous one</li><li>The food they always eat, as its very relaxed friend</li><li>What your child really says at the table</li><li>Eleven dinners on one page, to count</li><li>A chart for the next new food</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does the child look like mine?</strong><br>You pick the skin, the hair style and the hair color. It&rsquo;s a drawn picture, not a portrait.</p><p><strong>Will this get my child to eat broccoli?</strong><br>No book can promise that. It gives you a slow, friendly way to try, and a joke to share at the table.</p><p><strong>What if they eat almost nothing?</strong><br>Talk to their doctor if they&rsquo;re losing weight, gag or choke often, or only eat a few foods. This is a story, not a treatment.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It&rsquo;s the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
-   "seo": {
-    "title": "The Very Nervous Broccoli | Hero House Books",
-    "description": "A funny personalized book for picky eaters, ages 2 to 6. The broccoli is the one who's scared, and your child says hello first. See the whole book free."
-   },
-   "files": [
-    {
-     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/nervous-food.webp",
-     "alt": "The book The Very Nervous Broccoli on a table beside a warm lamp, with a copy open to a picture from the story",
-     "contentType": "IMAGE"
-    }
-   ],
-   "productOptions": [
-    {
-     "name": "Edition",
-     "values": [
-      {
-       "name": "Classic hardcover"
-      }
-     ]
-    }
-   ],
-   "variants": [
-    {
-     "optionValues": [
-      {
-       "optionName": "Edition",
-       "name": "Classic hardcover"
-      }
-     ],
-     "price": "59.00",
-     "inventoryPolicy": "CONTINUE",
-     "taxable": true,
-     "inventoryItem": {
-      "tracked": false,
-      "requiresShipping": true
-     }
-    }
-   ]
-  }
- },
- {
   "handle": "the-best-loser-in-the-world",
   "input": {
    "title": "The Best Loser in the World",
@@ -1803,6 +1746,63 @@
     {
      "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/one-second-ouch.webp",
      "alt": "The book The One-Second Ouch on a table beside a warm lamp, with a copy open to a picture from the story",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "59.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "the-very-nervous-broccoli",
+  "input": {
+   "title": "The Very Nervous Broccoli",
+   "handle": "the-very-nervous-broccoli",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "picky eating",
+    "one hard thing",
+    "book"
+   ],
+   "descriptionHtml": "<p>Broccoli is coming to dinner, and Broccoli has heard about your child. A funny book about meeting a new food, told by the food. Nobody has to take a bite. They only have to say hello.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 2 to 6</strong></p><h3>How it works</h3><ol><li><strong>Tap the details.</strong> What they say at the table, who makes dinner, and the color of their hat. Add your own photos and words if you like.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made in the USA.</li><li><strong>Say hello first.</strong> The last pages have a chart for the next new food, and a short note for the grown-up.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>Your child in the pictures, by name on the place card and on the chair, too</li><li>A bobble hat in your child&rsquo;s favorite color, the one thing they won&rsquo;t take off at dinner</li><li>Up to three of your own photos: in the pot on the first page, on the dining room wall, and one that fills a page at the end</li><li>Your own words in four places, even what broccoli smells like, according to your child</li><li>What your child really says at the table</li><li>Nine dinners on one page, to count</li><li>One pea, on its way out. Look for it on every page</li><li>A chart for the next new food, and a page to draw it on</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does the child look like mine?</strong><br>You pick the skin. The hat stays on in every picture, so any hair fits under it. They&rsquo;re painted paper pictures, not portraits. Your real faces can go in as photos, in up to three places.</p><p><strong>Do I have to add photos?</strong><br>No. If you leave a photo out, the book closes up around it and still reads right.</p><p><strong>What if it isn&rsquo;t broccoli they won&rsquo;t eat?</strong><br>The story works for any food that&rsquo;s new. The chart and the drawing page at the end are for theirs, whatever it is.</p><p><strong>Will this get my child to eat broccoli?</strong><br>No book can promise that. It gives you a slow, friendly way to try, and a joke to share at the table.</p><p><strong>What if they eat almost nothing?</strong><br>Talk to their doctor if they&rsquo;re losing weight, gag or choke often, or only eat a few foods. This is a story, not a treatment.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It&rsquo;s the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "The Very Nervous Broccoli | Hero House Books",
+    "description": "A funny personalized book for picky eaters, ages 2 to 6. The broccoli is the one who's scared, and your child says hello first. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/nervous-food.webp",
+     "alt": "The book The Very Nervous Broccoli on a table beside a warm lamp, with a copy open to a picture from the story",
      "contentType": "IMAGE"
     }
    ],

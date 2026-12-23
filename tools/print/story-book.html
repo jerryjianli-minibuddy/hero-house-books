@@ -6,7 +6,7 @@
      ?part=interior|cover [&lang=es] [&w=19&h=10.25&spine=.25] [&check=1 trim and safety lines] -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12232045">
+<link rel="stylesheet" href="../../assets/style.css?v=12231902">
 <style>
 @page{margin:0}
 /* the site hides everything but its gift card when printing */
@@ -61,6 +61,8 @@ body>:not(#out){display:none!important}
 .cv.pen .front h1{color:#1d1d1d}
 /* a book with no pictures: a flat color and a big title set low on the left, like its first page */
 .cv.type{background:#f9cf4a;color:#5a3500}.cv.type .front h1{top:auto!important;bottom:1.35in;left:.95in!important;text-align:left;text-wrap:wrap;line-height:.98;color:#5a3500}
+.b-illustrator .ppg .spread .page h4{color:#1d2433!important}
+.cv.type.bk-illustrator{background:#ffc928;color:#1d2433}.cv.type.bk-illustrator .front h1{color:#1d2433}
 .cv.type.bk-call-back{background:#2a2140;color:#fbeedd}.cv.type.bk-call-back .front h1{color:#fbeedd}
 .cv .front h1 small{display:block;margin-top:.16in;font:600 .3in/1.2 var(--display);letter-spacing:0}
 .cv .back{left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.3in}
@@ -69,7 +71,7 @@ body>:not(#out){display:none!important}
 .cv .sp span{writing-mode:vertical-rl;font:600 .13in/1 var(--display);white-space:nowrap}
 .check .cv .board{position:absolute;outline:1px dashed red}
 </style></head><body><div id="out"></div>
-<script src="../../assets/art.js?v=12232045"></script><script src="../../assets/gifts.js?v=12232045"></script><script src="../../assets/es.js?v=12232045"></script><script src="../../assets/photos.js?v=12232045"></script><script src="order.js"></script><script src="../../assets/site.js?v=12232045"></script>
+<script src="../../assets/art.js?v=12231902"></script><script src="../../assets/gifts.js?v=12231902"></script><script src="../../assets/es.js?v=12231902"></script><script src="../../assets/photos.js?v=12231902"></script><script src="order.js"></script><script src="../../assets/site.js?v=12231902"></script>
 <script>
 (async()=>{
 const q=new URLSearchParams(location.search),O=window.ORDER||{book:q.get("book")||"goat-reason",answers:{}},P=window.HHPrint,g0=P.gift(O.book),L=P.L;
@@ -87,7 +89,7 @@ if(part==="interior"){
   const want=(g0.pagesBy&&g0.pagesBy[o.nn])||+(/(\d+) pages/.exec(g0.priceNote)||[,24])[1];
   /* three names or more go on lines of their own */
   const sibs=g.siblings?[1,2,3,4,5].slice(0,+o.nn).map(i=>o["Sib"+i]).filter(Boolean):[],owner=sibs.length>2?sibs.map(esc).join("<br>"):esc(o.Owner||o.Kid);
-  const pages=[x("x-mid",`<h4>${L("This book belongs to","Este libro es de")}</h4><p class="nm">${owner}</p>${P.ageLine(o)}`),g.spots?P.storyPage(g,o,{ded:1},base):x("",""),P.storyPage(g,o,S[0].find(p=>p.html),base),...S.slice(1).flat().map(p=>P.storyPage(g,o,p,base))];
+  const pages=[x("x-mid",`<h4>${L("This book belongs to","Este libro es de")}</h4><p class="nm">${owner}</p>${P.ageLine(o)}`),g.spots?P.storyPage(g,o,{ded:1},base):x("",""),P.storyPage(g,o,S[0].find(p=>p.html),base),...S.slice(1).flat().map(p=>P.storyPage(g,o,p,base))],look=["","","",...S.slice(1).flat().map(p=>g.parts?P.storyCls(g,p):"")];
   const colo=x("x-mid x-colo",`<p>${L("Made for","Hecho para")} ${esc(o.Kid)}.</p><p>Hero House Books</p>`),log=g0.sample.log?x("x-log",`<h4>${g0.sample.log[0]}</h4><div class="cols">${g0.sample.log.slice(1).map(c=>`<div><b>${c}</b>${"<i></i>".repeat(8)}</div>`).join("")}</div>`):x("x-log",`<h4>${L("Nights we read this","Noches que lo leímos")}</h4>${"<i></i>".repeat(9)}`);
   if(P.endUsed(g))pages.push(P.storyPage(g,o,{end:"photo"},base),P.storyPage(g,o,{end:"words"},base));else if(P.endKept(g))pages.push(P.storyPage(g,o,{end:"words"},base));
   const left=want-pages.length;if(left>=2)pages.push(log);while(pages.length<want-1)pages.push(x("",""));pages.push(colo);
@@ -97,15 +99,16 @@ if(part==="interior"){
   if(pages.length!==want)problems.push(`${pages.length} pages, but we sell ${want}`);if(pages.length%2)problems.push("Odd number of pages");if(pages.length<24)problems.push("Under the printer's 24 pages");
   pages.forEach((h,i)=>{const l=/ wide-l/.test(h),r=/ wide-r/.test(h);if((l&&(i%2===0||!/ wide-r/.test(pages[i+1]||"")))||(r&&!/ wide-l/.test(pages[i-1]||"")))problems.push(`Page ${i+1}: half of a picture across both pages is not next to its other half`);});
   document.head.insertAdjacentHTML("beforeend","<style>@page{size:8.75in 8.75in}</style>");
-  out.innerHTML=pages.map(h=>`<div class="ppg book ${cls}"><div class="spread">${h}</div></div>`).join("");
+  out.innerHTML=pages.map((h,i)=>`<div class="ppg book ${look[i]||cls}"><div class="spread">${h}</div></div>`).join("");
 }else{
-  const W=+q.get("w")||19,H=+q.get("h")||10.25,sp=+q.get("spine")||.25,wrap=.75,fw=(W-sp)/2,t=P.curly(P.fill(g.sample.title,o)).replace(/[\w’']+-[\w’']+/g,'<span style="white-space:nowrap">$&</span>');
+  /* a thick book has a wider spine and a wider cover sheet */
+  const sp=+q.get("spine")||g0.sample.spine||.25,W=+q.get("w")||18.75+sp,H=+q.get("h")||10.25,wrap=.75,fw=(W-sp)/2,t=P.curly(P.fill(g.sample.title,o)).replace(/[\w’']+-[\w’']+/g,'<span style="white-space:nowrap">$&</span>');
   document.head.insertAdjacentHTML("beforeend",`<style>@page{size:${W}in ${H}in}</style>`);
   out.innerHTML=`<div class="cv${S[0][0].img?"":" type"}${g0.sample.day&&g0.sample.coverInk!=="light"?" day":""}${g0.sample.look?" "+g0.sample.look:""}${g0.sample.look==="pen"?" pen":""} bk-${g0.id}" style="width:${W}in;height:${H}in"><div class="back" style="width:${fw}in;padding:0 ${wrap+.3}in;box-sizing:border-box"><p>${P.fill((P.ES?g0.backEs:g0.back)||g.sample.title,o)}</p><p class="m">Hero House Books</p></div>
    <div class="sp" style="left:${fw}in;width:${sp}in"><span>${t}</span></div><div class="front" style="width:${fw}in">${S[0][0].img?`<img src="${base}${P.fill(S[0][0].img,o)}.webp" alt="">`:""}${S[0][0].lay||S[0][0].tags?[...new DOMParser().parseFromString(P.storyPage(g,o,S[0][0],base),"text/html").querySelectorAll(".lay")].map(i=>i.outerHTML).join(""):""}<h1 style="left:.5in;right:${wrap+.5}in;top:${wrap+(g0.sample.coverBy?.38:.55)}in">${t}${g0.sample.coverBy?`<small>${P.fill(g0.sample.coverBy,o)}</small>`:""}</h1></div>
    ${[0,fw+sp].map((l,i)=>`<div class="board" style="left:${i?l:wrap}in;top:${wrap}in;width:${fw-wrap}in;height:${H-2*wrap}in"></div>`).join("")}</div>`;
 }
-if(q.has("check"))document.body.classList.add("check");
+if(q.has("check"))document.body.classList.add("check");document.body.classList.add("b-"+g0.id);
 await document.fonts.ready;
 await Promise.all([...out.querySelectorAll("img")].map(i=>new Promise(r=>{i.loading="eager";if(i.complete)r();else i.onload=i.onerror=r;})));
 if(part==="interior"){const k=P.storyFit(out);if(k<.75)warnings.push(`A page's words were shrunk to ${Math.round(k*100)}% to fit; look at it`);

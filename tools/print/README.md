@@ -99,7 +99,7 @@ Thank You, Coach has a page for every player, so its length follows the team siz
 
 The other coach books share all of that and differ by `kind` in their book.js (`KINDS` in `assets/team.js`): `rules` (Coach's Rules: `t3` is the rule, `y3` how they learned it, `title` the last rule, no photo needed on the cover), `home` (`t3` is what happens at home, `y3` who tells it, `f3` an 8:5 photo) and `story` (a drawn story that needs only the names; `t3` changes a name's line on the list). In the drawn story each gray picture `s3.webp` has a mask `s3-c.webp`; the masked part prints in the team color.
 
-Two class books for a teacher use the same code, for 5 to 30 children: `here` (Everybody's Here: `t3` finishes "I was here when", `y3` is how they answer the roll, and the page says "Here." without it) and `tell` (Can I Tell You Something?: `t3` is what they'd raise a hand to say, `y3` what comes after "Also,"). In an order the teacher's name is still `Coach`, the class is `Team` and the school year is `Season`. No picture is required. The class picture and up to three photos (`p1` to `p3`) get their pages only when they're there, and the last page prints our words if nobody changes them.
+Three class books for a teacher use the same code, for 5 to 30 children: `here` (Everybody's Here: `t3` finishes "I was here when", `y3` is how they answer the roll, and the page says "Here." without it) and `tell` (Can I Tell You Something?: `t3` is what they'd raise a hand to say, `y3` what comes after "Also,") and `again` (Again, Miss Kate: `t3` is what they worked on, `y3` how many tries, `q3` how it went). In an order the teacher's name is still `Coach`, the class is `Team` and the school year is `Season`. No picture is required. The class picture and up to three photos (`p1` to `p3`) get their pages only when they're there, and the last page prints our words if nobody changes them.
 
 ### Several books for one person or moment (`set`, `pick`)
 
@@ -124,3 +124,7 @@ A sibling book with a page for every child changes length with the family: `page
 ## Made-for-you stories with the family's own photos and words
 
 All About Our Pet, Big Sister, Big Brother and Welcome to the World have `plot:true` in their book.js. `plotSpots` in book.js then makes the spots from the book's own pages: a photo and caption for every photo page (`p<page>`, `c<page>`), the words of every story page (`w<page>`), the cover, and three notes from guests where the book has them (`m1`, `n1` and so on). Words left empty print as our story. A photo left empty prints as an empty frame that says "A place for a photo", so the pages never shift. Page numbers in the keys are spread and side, so do not reorder `sampleSpreads` once orders exist. Books without a way in (`own` or `plot`) are reported as "empty pages" by story-book.html and are not ready to sell.
+
+### Paper for The Illustrator Ran Away
+
+The child draws in this book, so the inside pages have to be **uncoated**. Pencil and crayon don't hold on glossy or silk-coated paper. Ask the printer for an uncoated sheet of about 80 lb text or heavier, order one copy, and draw in it with a pencil and a crayon before the book goes on sale.

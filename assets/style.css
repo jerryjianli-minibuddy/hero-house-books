@@ -1898,8 +1898,20 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
  & .page.ph-page .ph-in-page{position:relative;right:auto;top:auto;width:64%;aspect-ratio:1;transform:rotate(-1.5deg);flex:none;margin:0 auto .6em}}
 :is(.bk-everybodys-nose,.bk-wave,.bk-good-dad).big-words .page{font-size:calc(5.2cqi*var(--fit,1))}
 :is(.bk-everybodys-nose,.bk-wave,.bk-good-dad).big-words .page p{line-height:1.28}
-.bk-disappear.day-book .page.bd-dark .snd.bd-soft{font-size:2.3em;opacity:1;line-height:1.05}
-.bk-disappear.day-book .page.bd-dark.bd-one .snd.bd-soft{font-size:4em}
+/* For two to four year olds: big text, and "Gone." and "back!" answer each other in the same brush letters. The wide pictures of the house keep the smaller text. */
+.bk-disappear.big-words .page:not(.has-wt):not(.ph-page){font-size:calc(4.6cqi*var(--fit,1))}
+.bk-disappear.big-words .page:not(.has-wt) p{line-height:1.3}
+.bk-disappear.day-book .page .snd.bd-soft{font-size:2em;opacity:1;line-height:1.05}
+.bk-disappear.day-book .page.bd-one p{font-size:1.4em}
+.bk-disappear.day-book .page.bd-dark.bd-one .snd.bd-soft{font-size:3.2em}
+.bk-disappear.day-book .page.bd-one:not(.bd-dark) .snd{font-size:3.7em;line-height:1.05}
+.bk-disappear.day-book .page.bd-one:not(.bd-dark) .snd.bd-two{font-size:2.7em}
+.bk-disappear .page .bd-back{font:700 2em/.8 var(--hand);color:var(--bb-hot);margin-right:.12em}
+.bk-disappear .page .wt .bd-back{font-size:1.75em;color:inherit}
+.bk-disappear.big-words .page .wt.at-tl p{font-size:1.35em}
+.bk-disappear.day-book .page.ph-page p{font-size:1.6em}
+.bk-disappear .wt.at-t{top:4%}.big-words.bk-disappear:not(.ppg) .page .wt.at-t{top:3.5%;left:4%;right:4%;font-size:.86em;gap:.2em}.bk-disappear.big-words .spread .page .wt.at-t p{line-height:1.3}
+@media (max-width:560px){.big-words.bk-disappear:not(.ppg) .page .wt.at-t{left:2%;right:2%;font-size:.8em}}
 .bk-eight-oh-one.day-book .page:not(.has-wt) p{font-family:var(--hand);font-size:1.16em;line-height:1.28}
 .bk-eight-oh-one.day-book .page p i{text-decoration:underline;text-underline-offset:.12em}
 .bk-eight-oh-one.day-book .page.ph-page p,.bk-eight-oh-one.day-book .page.os-ded p{font-size:1.2em}
@@ -1999,6 +2011,9 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .night-book .page.vm.front h4{font-size:3em;line-height:1;color:#fbeedd;margin:0}.night-book .page.vm.front p.when{color:#f2a65a;font-size:.9em}
 .night-book .page.vm.hot{background:#e2562f;color:#fff4e4}.night-book .page.vm.hot p.huge{font-family:"Fraunces",serif;font-weight:600;font-size:4.6em;line-height:1;margin:0}
 
+/* a story with a fixed plot (plot): any line can be changed, so only the pointer shows it, not an underline on every page */
+.hb-tale .ws,.hb-note .ws{text-decoration:none}.hb-tale .ws:hover,.hb-note .ws:hover{text-decoration:underline dotted 1.5px}
+.hb-frame-empty.own div:has(.ph-own){padding:0}.hb-frame-empty.own .ph-own>span:first-child{display:grid;place-items:center;height:100%;padding:8cqw;box-sizing:border-box}.hb-frame-empty.own div:has(img){padding:1.8cqw}
 /* Again, Miss Kate (assets/team.js, kind again). All type */
 .tm-acover{position:absolute;inset:9cqw 10cqw;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.tm .tm-acover .hb-booktitle{text-align:left;color:var(--ti);font-size:calc(16cqw*var(--k,1));line-height:1;text-wrap:initial}.tm-acover .hb-booktitle span{display:block}.tm-acover .hb-booktitle span:nth-child(1){opacity:.3}.tm-acover .hb-booktitle span:nth-child(2){opacity:.5}.tm-acover .hb-booktitle span:nth-child(3){opacity:.72}.tm .tm-acover .hb-by{text-align:left;margin:0;padding-bottom:1cqw}
 .tm.k-again.t-player.r{background:color-mix(in srgb,var(--tc) 13%,#fff)}
@@ -2009,6 +2024,25 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 /* a photo as the fourth thing on a page of small drawings (The Most Boring Day) */
 .night-book .page.spots .ph-in-page{position:static;width:36%;aspect-ratio:1;transform:rotate(2deg)}
 .night-book .page.spots .ph-in-page img{width:100%;height:100%;max-height:none;object-fit:cover;mix-blend-mode:normal}
+/* The Illustrator Ran Away: only type, and frames the child draws in */
+.night-book .page.dm{position:relative;justify-content:center;background:#f7f3ea;color:#1d2433}.night-book .page.dm p{font-size:1.32em;line-height:1.38;margin:0 0 .6em}
+.night-book .page.dm.fr{background:#fff}.night-book .page.dm .draw{position:absolute;inset:5% 5.5% 13%;border:3px solid #1d2433;border-radius:14px 9px 16px 8px}.night-book .page.dm p.lab{position:absolute;left:5%;right:5%;bottom:3.5%;font-family:var(--hand);font-size:1.05em;line-height:1;margin:0;text-align:center;white-space:nowrap}
+.night-book .page.dm.wl .draw{right:0;border-right:0;border-radius:14px 0 0 8px}.night-book .page.dm.wr .draw{left:0;border-left:0;border-radius:0 9px 16px 0}.gift-illustrator .page h4,[data-gift="illustrator"] .night-book .page h4{color:#1d2433}
+.night-book .page.dm.hot{background:#ffc928;color:#1d2433}.night-book .page.dm p.huge{font-family:"Fraunces",serif;font-weight:600;font-size:3.6em;line-height:1;margin:0}.night-book .page.dm p.huge.boo{font-size:6.4em}
+.night-book .page.dm.front h4{font-size:3em;line-height:1;color:#1d2433;margin:0 0 .5em}.night-book .page.dm.said p{font-size:1.8em}
+.night-book .page.dm.dark{background:#0c0f18;color:#c9cfdd}.night-book .page.dm.low{justify-content:flex-end}.night-book .page.dm.low p{font-size:.95em}
+/* Nora Heard Half: only type. The talk in the kitchen is always the same page; words not heard yet (.u) are almost as dark as the paper. The nearer the kitchen, the warmer the page. */
+.night-book .page.hh{--p:#141a35;--u:#44518c;--t:#f3ead6;--h:#ffd569;justify-content:center;background:var(--p);color:var(--t)}
+.night-book .page.hh p{font-size:1.32em;line-height:1.36;margin:0 0 .6em;text-wrap:pretty}.night-book .page.hh p b{color:var(--h);font-weight:600}
+.night-book .page.hh.d1{--p:#262452;--u:#5a58a4}.night-book .page.hh.d2{--p:#4a2f5c;--u:#8765a4}.night-book .page.hh.d3{--p:#7a3b4a;--u:#b87283}
+.night-book .page.hh.d4{--p:#ffd569;--t:#2b1d10;--h:#2b1d10}.night-book .page.hh.crack{--p:#e2562f;--t:#fff4e4}
+.night-book .page.hh.talk p{font-size:1.16em;line-height:1.27;margin:0 0 .42em;text-wrap:initial}.night-book .page.hh i.u{font-style:normal;color:var(--u)}.night-book .page.hh.last .ws{color:var(--u);text-decoration-color:var(--u)}
+.night-book .page.hh.big p{font-size:2.1em;line-height:1.12;font-family:"Fraunces",serif;text-wrap:balance}.night-book .page.hh.tiny p{font-size:.72em}
+.night-book .page.hh.front h4{font-size:3.5em;line-height:1;color:#f3ead6;margin:0;overflow-wrap:anywhere}.night-book .page.hh.front h4 i.u{color:#56639f;white-space:nowrap}.night-book .page.hh.front p.small{font-size:1em;margin-top:1.4em;color:#c9c3d6}
+.night-book .page.hh p.huge{font-family:"Fraunces",serif;font-weight:600;font-size:3.6em;line-height:1;margin:0;overflow-wrap:anywhere;color:var(--h)}
+.night-book .page.hh.front h4.long,.night-book .page.hh p.huge.long{font-size:2.35em}.night-book .page.hh.front .cvtalk{margin:0 0 auto}.night-book .page.hh.front .cvtalk p{font-size:.86em;line-height:1.25;margin:0 0 .5em}
+.night-book .page.hh.crack{overflow:hidden}.night-book .page.hh.crack p.huge{font-size:7.8em;color:var(--t);white-space:nowrap;overflow-wrap:normal}.night-book .page.hh.crack.l{align-items:flex-end;padding-right:0}.night-book .page.hh.crack.r{align-items:flex-start;padding-left:0}
+/*end hh*/
 /* Are You Asleep?: only type, in the dark. The one who asks is yellow, on the left; the other one is blue, on the right; two moments have the light on. */
 .night-book .page.nt{justify-content:center;background:#0b1226;color:#f4c65d}.night-book .page.nt p{font-weight:500;font-size:1.45em;line-height:1.3;margin:0 0 .6em}.night-book .page.nt.b{color:#9cc4f2;text-align:right}
 .night-book .page.nt p.hr{font-family:var(--body,"Inter",sans-serif);font-variant-numeric:tabular-nums;font-size:.8em;color:#e8503a;margin:0 0 auto}.night-book .page.nt:has(p.hr)::after{content:"";margin:auto 0 0}

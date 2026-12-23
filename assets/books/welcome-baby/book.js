@@ -3,6 +3,7 @@
    the pictures, how they told everyone, the wishes and the letter. Luna and the family are made up. */
 (window.HHBooks=window.HHBooks||{})["welcome-baby"]={
  title:"Welcome to the World, {Baby}",
+ plot:true, forLine:"For {Baby}", madeBy:"{From}", /* photos and words are the family's: HHBook plotSpots */
  sampleSpreads:17,
  spreads:[
   [{t:"back",quote:"“You missed the dinosaurs. Everybody did. Don’t feel bad.”",who:"{From}"},

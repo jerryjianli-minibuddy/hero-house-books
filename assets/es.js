@@ -400,6 +400,53 @@ ES.books["in-my-words"]={
   [{t:"reply",title:"Ahora te toca a ti, {Rel}",sub:"Escríbele a {Kid} aquí. Algún día tendrá edad para leerlo."},
    {t:"end",lines:["Este libro lo hizo {Kid}, a los {Age} años,","con un poquito de ayuda de los grandes."],when:"Grabado en la mesa de la cocina, abril de 2027."}]
  ]};
+ES.books["in-loving-memory"]={
+ title:"Recordando a {Loved}",
+ memory:true,styles:[["classic","Clásico"],["crayon","Alegre"]],forLine:"Para la familia {Family}",madeBy:"la familia {Family}",
+ mems:[
+  ["Me enseñó a manejar en el estacionamiento de la iglesia y solo gritó una vez.","Marco, hijo"],
+  ["Cada tarjeta de cumpleaños traía dos dólares y un chiste. Todas, sin falta.","Lily, nieta"],
+  ["Una vez fui a devolver una escalera y regresé a mi casa con sopa.","Señora Okafor, vecina"],
+  ["Guardó todos los dibujos que le hice. Estaban en una caja de zapatos debajo de la cama.","Sam, nieto, 9 años"],
+  ["La llamada del domingo empezaba con el clima y terminaba una hora después. Cuando llueve todavía agarro el teléfono.","Teresa, hermana"],
+  ["Nadie se puso de acuerdo en cuál era su mejor receta, así que busqué la que juraba que era secreta. Venía atrás de la caja.","Ana, hija"],
+  ["Rompí la ventana de la cocina con una pelota. Barrió los vidrios, miró el hueco y dijo: bueno, ahora se oyen los pájaros.","Diego, nieto"],
+  ["Cuando murió mi papá, no dijo nada. Vino a la casa y lavó los platos.","Graciela, amiga"],
+  ["La primera vez que fui a cenar me preguntó en qué trabajaba. Antes de que contestara me dijo: no importa, ¿comes cebolla?","Tomás, yerno"],
+  ["Me dejaba mover la olla.","Nico, nieto, 5 años"],
+  ["Cantaba todos los himnos medio compás antes. Todos aprendimos a seguirle el paso.","Padre Jaime"],
+  ["Se sabía los nombres de mis hijos. En julio siempre había un vaso de agua fría en el barandal, con una servilleta encima por las moscas.","Ray, cartero"],
+  ["Me cortó el pelo en la mesa de la cocina la noche antes de mi boda. Quedó chueco. Nunca me ha gustado más un corte.","Rosa, sobrina"],
+  ["Apuntaba los cumpleaños de todos adentro de la puerta de la alacena. Cuando se vendió la casa, nos llevamos la puerta.","Carmen, ahijada"]],
+ spreads:[
+  [{t:"back",quote:"“{Saying}”",who:"{Loved}"},
+   {t:"cover",art:"draw-cover",by:"Con los recuerdos de la familia {Family}",alt:"Acuarela de rosas en un frasco junto a unos lentes y una taza de té"}],
+  [{t:"title",sub:"Con los recuerdos de la familia {Family}",years:"1938 a 2024"},
+   {t:"note",many:"{Count} personas escribieron algo.",one:"Alguien escribió algo.",none:"Aquí hay lugar para las palabras de todos.",lines:["No le cambiamos las palabras a nadie.","Esto es lo que {Loved} fue para todos nosotros."]}],
+  [{t:"photo",src:"photo-house",slot:0,cap:"La casa de la calle Maple",alt:"Foto a color de los años setenta de una casita blanca con puerta roja y rosales en el porche"},
+   {t:"qa",q:"La casa de {Loved}",a:"La puerta nunca tenía llave, siempre había café, y siempre cabía una silla más."}],
+  [{t:"qa",big:true,said:true,q:"Lo que {Loved} siempre decía",a:"“{Saying}”"},
+   {t:"art",src:"draw-kitchen",tilt:"r",alt:"Acuarela de una cocina vieja con sol, una olla en la estufa y la mesa puesta para muchos"}],
+  [{t:"stats",title:"Las cosas chiquitas",rows:[["En el radio","El béisbol, hasta en el autolavado"],["En los bolsillos","Mentas y una lista doblada"],["Su café","Negro, y nunca se lo acababa"],["Nos decía","Mi cielo. A todos."],["No aguantaba","Una llave que gotea"],["Nunca salía de la casa sin","Un suéter para alguien más"]]},
+   {t:"photo",src:"photo-table",slot:1,cap:"La cena del domingo, como en 1985",alt:"Foto antigua de una mesa larga llena de platos y de familia riéndose"}],
+  [{t:"section",title:"En palabras de todos",sub:"Recuerdos de {Loved}, tal como los escribieron"},{t:"notes"}],
+  [{t:"notes"},{t:"notes"}],
+  [{t:"art",src:"draw-garden",tilt:"l",alt:"Acuarela de un jardín con tomates, una regadera y una silla plegable al sol"},{t:"notes"}],
+  [{t:"notes"},{t:"notes"}],
+  [{t:"photo",src:"photo-hands",slot:2,cap:"Haciendo los tamales de Navidad",alt:"Foto antigua de unas manos mayores y unas manos de niño untando masa en hojas de maíz"},
+   {t:"qa",q:"Lo que aprendimos de {Loved}",a:"La sopa arregla más de lo que uno cree. Lleva suéter. Llama antes de que alguien te necesite."}],
+  [{t:"notes"},{t:"photo",slot:3,cap:"Todos juntos, el último verano"}],
+  [{t:"qa",big:true,q:"Lo que hacía reír a {Loved}",a:"Sus propios chistes, casi siempre. Se reía antes de llegar al final."},
+   {t:"art",src:"draw-chair",tilt:"r",alt:"Acuarela de un sillón junto a la ventana con una cobija tejida en el brazo"}],
+  [{t:"long",title:"La que todos piden",a:"Primero la cebolla. Más de la que crees.\nLo que haya quedado del domingo.\nAgua hasta la segunda raya de la olla.\nPonle la tapa, siéntate y llama a alguien.\nYa está cuando se empaña la ventana."},
+   {t:"photo",slot:5,cap:"Con su letra",tip:"Una receta, una carta o una tarjeta de cumpleaños con su letra. Llena toda la página."}],
+  [{t:"photo",slot:4,cap:"Con los más chiquitos"},
+   {t:"qa",q:"Para los que estaban muy chiquitos para acordarse",a:"Así era {Loved}. Pregúntale a cualquiera en este libro, y te va a contar más."}],
+  [{t:"sigs",title:"Todos los que escribieron sobre {Loved}"},
+   {t:"reply",title:"Tu recuerdo",sub:"Siempre hay lugar para uno más."}],
+  [{t:"letter",title:"Una carta para {Loved}",a:"Le dimos los rosales a la señora Okafor. Les platica, igual que tú.\n\nLa llamada del domingo ahora es a las seis. Somos todos al mismo tiempo y nadie oye nada. No la soportarías. Te quedarías hasta el final.\n\nLily está aprendiendo a manejar. Marco la llevó al estacionamiento de la iglesia."},
+   {t:"end",bye:"Te extrañamos todos los días. Vamos a seguir haciendo café.",lines:["Con amor, la familia {Family}"]}]
+ ]};
 ES.books["grandpas-stories"]={
  title:"Las historias de {Elder}",tales:true,styles:[["classic","Clásico"],["crayon","Alegre"]],forLine:"Para {Grandkid}",madeBy:"{Elder}",cap:"{Elder}, hace tiempo",
  spreads:[

@@ -1,0 +1,62 @@
+/* The trip comics: a family's own photos as comic pages (assets/trip.js). Sizes are in cqw, so a page looks the same on a phone and in print. */
+.tc-wrap{padding-top:34px;padding-bottom:60px}
+.tc-hero-top{text-align:center;max-width:680px;margin:0 auto 26px}.tc-hero-top h1{font-size:clamp(34px,6vw,58px);line-height:1.04;margin:0 0 12px;text-wrap:balance}.tc-hero-top .lede{margin:0 auto 18px;max-width:56ch}
+.tc-go{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0}.tc-go span{font-size:14px;color:var(--muted)}
+#tc-say{min-height:1.6em;margin-top:12px;font-size:15px}#tc-say progress{display:block;width:min(320px,80%);margin:8px auto 0;accent-color:var(--accent)}
+.tc-book{max-width:980px;margin:0 auto}.tc-eg{text-align:center;font-size:14px;color:var(--muted);margin:0 0 8px}.tc-mine .tc-eg{display:none}
+.tc-foot{display:none;gap:12px;justify-content:center;margin:24px 0 0}.tc-mine .tc-foot{display:flex}
+/* pages */
+.tc-page{position:absolute;inset:0;overflow:hidden;background:#fffdf6;color:var(--ink);font-family:"Patrick Hand SC","Bricolage Grotesque",sans-serif}
+.hb-pg :where(.tc-page) :where(p,h3,h4,ul){margin:0;padding:0}.tc-page p,.tc-page h3,.tc-page h4,.tc-page ul{margin:0}.tc-page ul{padding:0}
+.tc-panel{position:absolute}.tc-ink,.tc-pic{position:absolute;inset:0}.tc-ink{background:var(--ink)}.tc-pic{overflow:hidden;background:#d8dbe2}
+.tc-pic img{position:absolute;max-width:none;display:block;user-select:none;-webkit-user-drag:none}
+.tc-cap{position:absolute;z-index:2;max-width:min(84%,58cqw);width:max-content;padding:1.1cqw 1.9cqw 1.2cqw;background:var(--box);border:.5cqw solid var(--ink);font-size:3.55cqw;line-height:1.12;text-wrap:balance}
+.tc-cap{left:var(--l,auto);right:var(--r,auto);top:var(--t,auto);bottom:var(--b,auto)}
+.tc-wide .tc-cap{--r:3.6cqw}.tc-wide .tc-cap.br{--b:3.6cqw}.tc-wide .tc-cap.tr{--t:3.6cqw}
+.tc-sfx{position:absolute;z-index:1;font:900 10cqw/.9 "Londrina Solid",sans-serif;color:var(--hot);-webkit-text-stroke:1.1cqw var(--ink);paint-order:stroke fill;letter-spacing:.02em;transform:rotate(-9deg);white-space:nowrap;pointer-events:none}
+.tc-sfx.small{font-size:7.4cqw}.tc-sfx.tl{left:3%;top:7%}.tc-sfx.tr{right:4%;top:7%;transform:rotate(7deg)}.tc-sfx.bl{left:4%;bottom:7%;transform:rotate(6deg)}.tc-sfx.br{right:5%;bottom:7%}
+.tc-bub{position:absolute;z-index:3;width:0;height:0}.tc-bub em{position:absolute;bottom:3cqw;left:0;transform:translateX(var(--s));width:max-content;max-width:36cqw;font-style:normal;font-size:3.6cqw;line-height:1.05;text-align:center;background:#fff;border:.5cqw solid var(--ink);border-radius:4.4cqw;padding:1.2cqw 2.4cqw 1.4cqw;text-wrap:balance}
+.tc-bub i{position:absolute;left:-1.5cqw;bottom:-.4cqw;width:3cqw;height:4.1cqw;background:var(--ink);clip-path:polygon(0 0,100% 0,42% 100%);z-index:1}.tc-bub i::after{content:"";position:absolute;inset:0 .6cqw 1.1cqw .6cqw;background:#fff;clip-path:polygon(0 0,100% 0,42% 100%)}
+.tc-bub.low em{bottom:auto;top:3cqw}.tc-bub.low i{bottom:auto;top:-.4cqw;clip-path:polygon(42% 0,100% 100%,0 100%)}.tc-bub.low i::after{inset:1.1cqw .6cqw 0 .6cqw;clip-path:polygon(42% 0,100% 100%,0 100%)}
+/* word pages: a sunburst or dots in the trip's own colors, big letters */
+.tc-text{display:grid;place-items:center;text-align:center;background:var(--deep);color:#fff}
+.tc-text>div{width:82%;display:grid;gap:calc(3.4cqw*var(--k,1));font-size:calc(6.6cqw*var(--k,1));line-height:1.1;position:relative}
+.tc-text p{text-wrap:balance}.tc-text .tc-last{font:900 calc(11cqw*var(--k,1))/.98 "Londrina Solid",sans-serif;color:var(--box)}
+.tc-text.night::before,.tc-text.foe::before{content:"";position:absolute;inset:0;opacity:.16;background:repeating-conic-gradient(from 0deg at 50% 112%,#fff 0 5deg,transparent 5deg 10deg)}
+.tc-text.dark{background:#0d0f1c}.tc-text.home{background:var(--box);color:var(--ink)}
+.tc-text.home::before{content:"";position:absolute;inset:0;opacity:.5;background:radial-gradient(circle,var(--hot) 22%,transparent 24%) 0 0/3cqw 3cqw;-webkit-mask:linear-gradient(200deg,#000,transparent 42%);mask:linear-gradient(200deg,#000,transparent 42%)}
+.tc-text .tc-end{font:900 calc(7cqw*var(--k,1))/1 "Londrina Solid",sans-serif;margin-top:3cqw}
+.tc-mark{position:absolute;left:0;right:0;bottom:5cqw;font:600 2.4cqw/1 var(--body,Inter,sans-serif);opacity:.8}
+.tc-small{font-size:calc(5cqw*var(--k,1))}
+.tc-title{display:grid;justify-items:center;gap:.05em;font:900 21cqw/.82 "Londrina Solid",sans-serif;text-transform:uppercase;text-align:center;letter-spacing:.005em}
+.tc-title span{display:block;width:max-content;max-width:none;margin:0 auto;white-space:nowrap;font-size:calc(1em*var(--k,1))}.tc-title i{display:block;width:max-content;margin:.02em 0;font-style:normal;font-size:.42em;line-height:1;text-transform:none;color:var(--ink);background:var(--hot);padding:.06em .35em .12em;transform:rotate(-5deg);-webkit-text-stroke:0}
+.tc-cover{background:var(--deep)}.tc-cover::before{content:"";position:absolute;inset:0;opacity:.16;background:repeating-conic-gradient(from 0deg at 50% 60%,#fff 0 5deg,transparent 5deg 10deg)}
+.tc-cover .tc-pic{inset:35% 0 0;clip-path:polygon(0 4%,100% 0,100% 100%,0 100%)}.tc-cover .tc-edge{position:absolute;left:0;right:0;top:33.4%;height:12%;background:var(--ink);clip-path:polygon(0 24%,100% 0,100% 60%,0 60%)}
+.tc-cover .tc-title{position:absolute;left:0;right:0;top:3.6cqw;font-size:17.5cqw;color:var(--box);-webkit-text-stroke:1.5cqw var(--ink);paint-order:stroke fill}.tc-cover .tc-title i{position:relative;z-index:1;font-size:.36em;margin:-.1em 0 0}
+.tc-cover::after{content:"";position:absolute;inset:0;border:1.6cqw solid var(--ink);pointer-events:none}
+.tc-cover .tc-based{position:absolute;left:50%;bottom:5cqw;transform:translateX(-50%) rotate(-1.5deg);width:max-content;background:var(--hot);border:.6cqw solid var(--ink);padding:1cqw 3cqw 1.2cqw;font-size:4.4cqw;line-height:1.1}
+.tc-text .tc-title{position:relative;color:var(--box);font-size:18cqw}
+.tc-cast{padding:8cqw 9cqw;background:var(--box);display:flex;flex-direction:column;justify-content:center}.tc-cast h4,.tc-oath h4{font:400 5cqw/1.1 "Patrick Hand SC",sans-serif;text-align:center;margin-bottom:4cqw!important}
+.tc-cast ul{list-style:none;display:grid;gap:calc(3.4cqw*var(--k,1));text-align:center}.tc-cast b{display:block;font:900 calc(12cqw*var(--k,1))/.92 "Londrina Solid",sans-serif;text-transform:uppercase;color:var(--deep)}.tc-cast span{font-size:calc(5cqw*var(--k,1));line-height:1.05}
+.tc-these,.tc-name{position:absolute;z-index:2;font-family:"Londrina Solid",sans-serif;font-weight:900;color:#fff;-webkit-text-stroke:1.5cqw var(--ink);paint-order:stroke fill;white-space:nowrap;line-height:.9}
+.tc-these{right:4cqw;font-size:12.5cqw}.tc-name{left:4cqw;width:max-content;font-size:calc(min(27cqw,175cqw/var(--n))*var(--k,1));text-transform:uppercase;color:var(--hot)}
+.tc-wide.top .tc-these{top:9cqw}.tc-wide.top .tc-name{top:5cqw}.tc-wide.low .tc-these{bottom:7cqw}.tc-wide.low .tc-name{bottom:5cqw}
+.tc-oath{padding:9cqw 10cqw;display:flex;flex-direction:column;justify-content:center}.tc-oath h4{font-size:7cqw;color:var(--deep)}.tc-oath ul{list-style:none;display:grid;gap:calc(2.6cqw*var(--k,1))}.tc-oath i{display:block;height:calc(8cqw*var(--k,1));border-bottom:.45cqw solid var(--ink)}.tc-oath span{font-size:calc(3.4cqw*(.4 + .6*var(--k,1)))}
+.tc-next i{display:block;height:9cqw;border-bottom:.7cqw solid var(--box);width:74%;margin:0 auto}
+/* changing a panel */
+.tc-pen{position:absolute;z-index:4;right:2%;top:2%;width:clamp(26px,7cqw,40px);height:clamp(26px,7cqw,40px);padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#14172b;box-shadow:0 1px 5px rgba(0,0,0,.4);cursor:pointer;display:grid;place-items:center}.tc-pen svg{width:58%}.tc-pen.tl,.tc-pen.bl{right:auto;left:2%}.tc-pen.bl,.tc-pen.br{top:auto;bottom:2%}.tc-pen::after{content:"";position:absolute;inset:-7px}
+.hb-fs .tc-pen{display:none}
+#tc-strip{margin:34px 0 0}.tc-strip-h{text-align:center}.tc-strip-h h2{margin:0;font-size:clamp(24px,3.4vw,32px)}.tc-strip-h p{margin:4px 0 14px;color:var(--muted)}
+.tc-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}.tc-thumbs button{padding:0;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);cursor:pointer;font:600 13.5px/1.2 var(--body);color:var(--ink);text-align:left}.tc-thumbs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.tc-thumbs span{display:block;padding:9px 10px}.tc-thumbs .todo{border-style:dashed;border-color:var(--muted)}.tc-thumbs .todo span{font-weight:400;color:var(--muted)}
+#tc-form{margin-top:30px;display:grid;gap:26px 34px;grid-template-columns:1fr}@media (min-width:900px){#tc-form{grid-template-columns:1fr 1.5fr 1fr}}.tc-wrap section{padding-top:0;padding-bottom:0}#tc-form fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:12px}#tc-form legend{font:500 21px/1.2 var(--display);padding:0;margin-bottom:12px}
+.tc-chips{display:flex;flex-wrap:wrap;gap:8px}.tc-chips button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;min-height:42px;font:500 14.5px/1.1 var(--body);cursor:pointer}.tc-chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tc-hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) 36px;gap:8px;margin-bottom:8px}.tc-hero input,.tc-hero select,#tc-form select,#tc-form input,.tc-body input[type=text],.tc-body textarea{font:16px/1.3 var(--body);padding:10px 11px;border:1.5px solid var(--line);border-radius:9px;width:100%;min-width:0;background:var(--surface);color:var(--ink);box-sizing:border-box}.tc-x{border:0;background:none;font-size:24px;cursor:pointer;color:var(--muted)}
+.tc-more{align-self:flex-start;padding:9px 16px}
+.tc-dlg .ph-in{max-height:calc(100dvh - 18px)}.tc-body{overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:9px;padding:2px}.tc-body h3{margin:10px 0 0;font-size:18px}
+.tc-stage{position:relative;overflow:hidden;margin:0 auto;border:3px solid #14172b;touch-action:none;cursor:grab;container-type:inline-size;font-family:"Patrick Hand SC",sans-serif;--ink:#14172b;color:#14172b;flex:none}.tc-stage .tc-bub{cursor:move}.tc-stage .tc-bub em{font-size:clamp(14px,5.6cqw,20px);max-width:60cqw}
+.tc-row{display:flex;align-items:center;gap:14px}.tc-row input{flex:1;accent-color:#1d5550;height:34px}.tc-hint{font-size:14px;color:var(--muted);margin:0}.tc-check{display:flex;gap:10px;align-items:center;margin-top:8px}.tc-check input{width:20px;height:20px;accent-color:#1d5550}
+@media (max-width:640px){.tc-wrap{padding-top:22px}.tc-thumbs{grid-template-columns:repeat(3,1fr);gap:8px}.tc-thumbs button{font-size:12.5px}.tc-thumbs span{padding:7px 8px}}
+.tc-page li{display:grid;margin:0;padding:0}.tc-page li span{line-height:1.1}
+@media (max-width:640px){.hb-stage .tc-pen{display:none}}
+.tc-body>*{flex:none}.tc-body .tc-hint{align-self:flex-start}
+body:not(.tc-mine) .tc-book.wait{display:none}

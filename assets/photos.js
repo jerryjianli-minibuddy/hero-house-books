@@ -89,12 +89,13 @@ async function open(slot,file,crop,done){
 }
 /* ---- the box to write your own words, opened by tapping them on the page ---- */
 function write(slot,now,done){if(dlg)return;const d=dlg=document.createElement("dialog"),old=S.words[slot.k]||"";d.className="ph-dlg ws-dlg";d.setAttribute("aria-label",L("Your own words","Tus propias palabras"));
-  d.innerHTML=`<form method="dialog" class="ph-in"><header><b></b><button type="button" class="ph-x" data-a="close" aria-label="${L("Cancel","Cancelar")}">×</button></header><p class="ph-help"></p><textarea rows="${slot.multi?10:3}" maxlength="${slot.max}"></textarea><p class="ws-n" aria-live="off"></p>
+  d.innerHTML=`<form method="dialog" class="ph-in"><header><b></b><button type="button" class="ph-x" data-a="close" aria-label="${L("Cancel","Cancelar")}">×</button></header><p class="ph-help"></p><textarea rows="${slot.multi?10:3}" maxlength="${slot.max}"></textarea><p class="ws-n" aria-live="off"></p>${slot.ready?`<div class="ws-alts"></div>`:""}
    <footer><button type="button" class="btn ghost" data-a="ours">${slot.tale||slot.open?L("Clear it","Borrar"):L("Use ours","Usar las nuestras")}</button><button type="button" class="btn" data-a="ok">${L("Put it in the book","Ponerlo en el libro")}</button></footer></form>`;
   const t=d.querySelector("textarea"),n=d.querySelector(".ws-n"),count=()=>{n.textContent=L(`${slot.max-t.value.length} letters left`,`Quedan ${slot.max-t.value.length} letras`);};
   d.querySelector("header b").textContent=L(slot.name,slot.nameEs);d.querySelector(".ph-help").textContent=L(slot.note,slot.noteEs);t.setAttribute("aria-label",L(slot.name,slot.nameEs));t.value=old||(slot.tale||slot.open?"":now);if(slot.open)t.placeholder=now;if(slot.tale)t.placeholder=L("Start anywhere.","Empieza por donde quieras.");count();
   document.body.append(d);d.showModal();t.focus();t.select();
-  const shut=()=>{if(dlg!==d)return;dlg=null;if(d.open)d.close();d.remove();},ok=()=>{const v=t.value.trim();shut();done(v===now.trim()&&!old?"":v);};
+  const shut=()=>{if(dlg!==d)return;dlg=null;if(d.open)d.close();d.remove();},ok=()=>{const v=t.value.trim();shut();done(v===now.trim()&&!old&&!slot.pick?"":v);};
+  if(slot.ready)slot.ready.forEach(r=>{const b=document.createElement("button");b.type="button";b.textContent=r;b.onclick=()=>{t.value=r;count();t.focus();};d.querySelector(".ws-alts").append(b);});
   t.addEventListener("input",count);t.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!slot.multi){e.preventDefault();ok();}});
   d.addEventListener("close",shut);d.addEventListener("submit",e=>e.preventDefault());
   d.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;if(b.dataset.a==="ok")ok();else{shut();if(b.dataset.a==="ours")done("");}});}

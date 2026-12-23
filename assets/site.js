@@ -301,9 +301,9 @@ const giftUrl=(g,given,need)=>{const q=new URLSearchParams();g.fields.forEach(f=
 /* ---------- home ---------- */
 function home(){
   const grid=document.getElementById("grid");if(!grid)return;
-  /* ready-made books first, the ones that take photos ahead of the rest */
+  /* ready-made books first, the ones that take photos ahead of the rest, older kids before babies */
   const rank=g=>takesPhotos(g)?0:isReady(g)?1:2;
-  grid.innerHTML=[...G].sort((a,b)=>rank(a)-rank(b)).map(card).join("");
+  grid.innerHTML=[...G].sort((a,b)=>rank(a)-rank(b)||(isReady(a)?b.fit.ages[1]-a.fit.ages[1]:0)).map(card).join("");
   /* books with every sibling's name: all finished ones with a line for the card (sibCard:[who it's for, one sentence]); the section shows from three books on */
   const sibs=document.getElementById("sib-cards"),SB=G.filter(g=>g.sibCard);
   if(sibs&&SB.length>2){sibs.innerHTML=SB.map(g=>`<a href="${root}gifts/${g.id}.html"><img src="${root}assets/books/${g.id}/${g.sample.spreads[0][0].img.replace("{nn}","3")}.webp" alt="" loading="lazy"><b>${g.sibCard[0]}</b><span>${g.name}</span><small>${g.sibCard[1]}</small></a>`).join("");sibs.closest("section").hidden=false;}
@@ -326,8 +326,8 @@ function tryIt(){
   const el=document.getElementById("try-book"),g=el&&G.find(x=>x.id===el.dataset.book);if(!g||!g.spots||!window.HHPhotos)return;
   const box=document.getElementById("try-fields"),go=document.getElementById("try-go"),base=`${root}assets/books/${g.id}/`,given={};
   el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);el.classList.toggle("bleed-book",!!g.sample.bleed);
-  box.innerHTML=g.fields.filter(f=>["Kid","Skin","Paj"].includes(f.k)).map((f,i)=>fieldHtml(f,undefined,"try"+i)).join("");
-  const show=()=>{const o=V(g,given),pair=previewSpreads(g,o).filter(s=>s.some(p=>p.ph||p.ded)).sort((a,b)=>a.some(p=>p.ded)-b.some(p=>p.ded));
+  box.innerHTML=g.fields.filter(f=>(el.dataset.fields||"Kid").split(",").includes(f.k)).map((f,i)=>fieldHtml(f,undefined,"try"+i)).join("");
+  const show=()=>{const o=V(g,given),S=previewSpreads(g,o),pair=[S.find(s=>s.some(p=>p.ph)),S.find(s=>s.some(p=>p.ded))].filter(Boolean);
     el.innerHTML=pair.map(s=>`<div class="spread">${s.map(p=>storyPage(g,o,p,base)).join("")}</div>`).join("");
     storyFit(el);if(document.fonts)document.fonts.ready.then(()=>storyFit(el));
     go.href=startUrl(g,given);const n=String(given.Kid||"").trim();go.textContent=n?`See ${n}'s whole book`:"See the whole book";};

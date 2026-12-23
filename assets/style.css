@@ -2062,3 +2062,12 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .night-book .page.wr p.bg{font-family:"Fraunces",serif;font-weight:600;font-size:3em;line-height:1.02;letter-spacing:-.01em;margin:0}
 .night-book .page.wr.g1{background:#c9d64b;color:#2d3a08}.night-book .page.wr.g2{background:#f3a6bd;color:#5c1230}.night-book .page.wr.g3{background:#7fc4cf;color:#0c3540}
 .night-book .page.wr.front h4{font-size:3.7em;line-height:.98;color:#2d3a08;margin:.2em 0 0}.night-book .page.wr.front p.ti{color:#2d3a08;text-decoration:line-through}
+/* Biscuit Can Explain the Socks: only type, in the colors a dog sees. A smell is printed as strong as it is; y1 to y6 is the person, fading through the day. */
+.night-book .page.sn{position:relative;justify-content:center;background:#f7f5ec;color:#2a2f3a}.night-book .page.sn p{font-size:1.45em;line-height:1.35;margin:0 0 .6em}
+.night-book .page.sn p[class^=s]{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;line-height:1;margin:0;letter-spacing:-.02em;color:#c79a10}
+.night-book .page.sn p.s1{font-size:1em;color:#8a8f99;font-weight:600;letter-spacing:0}.night-book .page.sn p.s2{font-size:2.6em;color:#7d8696}.night-book .page.sn p.s3{font-size:4.4em}.night-book .page.sn p.s4{font-size:5em;color:#2a2f3a}
+.night-book .page.sn svg{overflow:visible}.night-book .page.sn svg text{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:700;fill:#1f4fb0;text-transform:uppercase}
+.night-book .page.sn svg.big{position:absolute;top:9%;height:82%;width:84%}.night-book .page.sn.rt svg.big{right:8%}.night-book .page.sn svg.pile{position:absolute;inset:8%;width:84%;height:84%}
+.night-book .page.sn.y2 text{fill:#5277c4}.night-book .page.sn.y3 text{fill:#8ba4d8}.night-book .page.sn.y4 text{fill:#b4c4e3}.night-book .page.sn.y5 text{fill:#d3dcea}.night-book .page.sn.y6 text{fill:#e8ebee}
+.night-book .page.sn.home{background:#ffd640}
+.night-book .page.sn.front{background:#ffd640;color:#1f4fb0}.night-book .page.sn.front h4{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:3.1em;line-height:1;letter-spacing:-.03em;color:#1f4fb0;margin:0}.night-book .page.dg h4{color:#1f4fb0}

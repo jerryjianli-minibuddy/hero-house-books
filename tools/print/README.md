@@ -99,6 +99,8 @@ Thank You, Coach has a page for every player, so its length follows the team siz
 
 The other coach books share all of that and differ by `kind` in their book.js (`KINDS` in `assets/team.js`): `rules` (Coach's Rules: `t3` is the rule, `y3` how they learned it, `title` the last rule, no photo needed on the cover), `home` (`t3` is what happens at home, `y3` who tells it, `f3` an 8:5 photo) and `story` (a drawn story that needs only the names; `t3` changes a name's line on the list). In the drawn story each gray picture `s3.webp` has a mask `s3-c.webp`; the masked part prints in the team color.
 
+Two class books for a teacher use the same code, for 5 to 30 children: `here` (Everybody's Here: `t3` finishes "I was here when", `y3` is how they answer the roll, and the page says "Here." without it) and `tell` (Can I Tell You Something?: `t3` is what they'd raise a hand to say, `y3` what comes after "Also,"). In an order the teacher's name is still `Coach`, the class is `Team` and the school year is `Season`. No picture is required. The class picture and up to three photos (`p1` to `p3`) get their pages only when they're there, and the last page prints our words if nobody changes them.
+
 ### Several books for one person or moment (`set`, `pick`)
 
 Give the books the same `set` in `gifts.js`, and each a `pick` line that says how it differs. Every book's page then shows the others near the top, with the names already typed carried along. The heading for each set is in `SETS` in `assets/site.js`. `draft:true` keeps a book off the whole site until its pictures are in; `?draft=1` shows it.
@@ -116,3 +118,5 @@ Tell Me When You Were Little (Grandpa's Stories) is `tales:true` in its book.js 
 In Loving Memory: `memory:true` in its book.js (and `mem:true` in gifts.js) sends it to `memorySpots`. Up to 20 memories (`m1`..`m20`) with their writers (`n1`..`n20`) are dealt out in order over the pages of type `notes`, about two to a page and never more than three. Empty photo pages print as a place to glue in a print, empty words as lines, and fewer than 3 memories stops the order. The count on the first page and the list of names at the back come from the memories themselves. The playful free pages (patterns, name poem, real hero, Lunar New Year cover) are left out for it (`quiet` in site.js).
 
 Print it with the same command, `node make-story-book.mjs order.json out`. The order's `words` and `photos` use the spots' keys (`HHPhotos.order()` on the site gives them), plus `"style":"sketch"` or `"classic"`. Our example answers never print: an answer, caption or photo page left empty stops the order and is listed by name. A drawing or the cover picture may stay.
+
+A sibling book with a page for every child changes length with the family: `pagesBy:{2:42,3:46,4:46,5:48}` in `gifts.js` gives the printed page count for each number of children. Without it the count comes from `priceNote`.

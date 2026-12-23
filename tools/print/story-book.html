@@ -6,7 +6,7 @@
      ?part=interior|cover [&lang=es] [&w=19&h=10.25&spine=.25] [&check=1 trim and safety lines] -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12231830">
+<link rel="stylesheet" href="../../assets/style.css?v=12231836">
 <style>
 @page{margin:0}
 /* the site hides everything but its gift card when printing */
@@ -59,6 +59,8 @@ body>:not(#out){display:none!important}
 .cv.paper{background:#12365c;color:#fdf3da}
 .cv.paper .front h1{color:#fdf3da;text-shadow:none}
 .cv.pen .front h1{color:#1d1d1d}
+/* a book with no pictures: a flat color and a big title set low on the left, like its first page */
+.cv.type{background:#f9cf4a;color:#5a3500}.cv.type .front h1{top:auto!important;bottom:1.35in;left:.95in!important;text-align:left;text-wrap:wrap;line-height:.98;color:#5a3500}
 .cv .front h1 small{display:block;margin-top:.16in;font:600 .3in/1.2 var(--display);letter-spacing:0}
 .cv .back{left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.3in}
 .cv .back p{margin:0;max-width:5.6in;font:400 .27in/1.5 var(--story)}.cv .back p.m{font-size:.18in;opacity:.8}
@@ -66,7 +68,7 @@ body>:not(#out){display:none!important}
 .cv .sp span{writing-mode:vertical-rl;font:600 .13in/1 var(--display);white-space:nowrap}
 .check .cv .board{position:absolute;outline:1px dashed red}
 </style></head><body><div id="out"></div>
-<script src="../../assets/art.js?v=12231830"></script><script src="../../assets/gifts.js?v=12231830"></script><script src="../../assets/es.js?v=12231830"></script><script src="../../assets/photos.js?v=12231830"></script><script src="order.js"></script><script src="../../assets/site.js?v=12231830"></script>
+<script src="../../assets/art.js?v=12231836"></script><script src="../../assets/gifts.js?v=12231836"></script><script src="../../assets/es.js?v=12231836"></script><script src="../../assets/photos.js?v=12231836"></script><script src="order.js"></script><script src="../../assets/site.js?v=12231836"></script>
 <script>
 (async()=>{
 const q=new URLSearchParams(location.search),O=window.ORDER||{book:q.get("book")||"goat-reason",answers:{}},P=window.HHPrint,g0=P.gift(O.book),L=P.L;
@@ -81,7 +83,7 @@ const cls=`bedtime night-book${g0.sample.big?" big-words":""}${g0.sample.day?" d
 const esc=t=>P.fill("{x}",{x:t}),x=(c,h)=>`<div class="page ${c}">${h}</div>`;
 if(part==="interior"){
   /* 1 name page, 2 blank, 3 title page, then every spread as designed (left pages even), then the colophon, a page to write on, and blanks up to the page count we sell */
-  const want=+(/(\d+) pages/.exec(g0.priceNote)||[,24])[1];
+  const want=(g0.pagesBy&&g0.pagesBy[o.nn])||+(/(\d+) pages/.exec(g0.priceNote)||[,24])[1];
   /* three names or more go on lines of their own */
   const sibs=g.siblings?[1,2,3,4,5].slice(0,+o.nn).map(i=>o["Sib"+i]).filter(Boolean):[],owner=sibs.length>2?sibs.map(esc).join("<br>"):esc(o.Kid);
   const pages=[x("x-mid",`<h4>${L("This book belongs to","Este libro es de")}</h4><p class="nm">${owner}</p>${P.ageLine(o)}`),g.spots?P.storyPage(g,o,{ded:1},base):x("",""),P.storyPage(g,o,S[0].find(p=>p.html),base),...S.slice(1).flat().map(p=>P.storyPage(g,o,p,base))];
@@ -95,8 +97,8 @@ if(part==="interior"){
 }else{
   const W=+q.get("w")||19,H=+q.get("h")||10.25,sp=+q.get("spine")||.25,wrap=.75,fw=(W-sp)/2,t=P.curly(P.fill(g.sample.title,o)).replace(/[\w’']+-[\w’']+/g,'<span style="white-space:nowrap">$&</span>');
   document.head.insertAdjacentHTML("beforeend",`<style>@page{size:${W}in ${H}in}</style>`);
-  out.innerHTML=`<div class="cv${g0.sample.day&&g0.sample.coverInk!=="light"?" day":""}${g0.sample.look?" "+g0.sample.look:""}${g0.sample.look==="pen"?" pen":""} bk-${g0.id}" style="width:${W}in;height:${H}in"><div class="back" style="width:${fw}in;padding:0 ${wrap+.3}in;box-sizing:border-box"><p>${P.fill((P.ES?g0.backEs:g0.back)||g.sample.title,o)}</p><p class="m">Hero House Books</p></div>
-   <div class="sp" style="left:${fw}in;width:${sp}in"><span>${t}</span></div><div class="front" style="width:${fw}in"><img src="${base}${P.fill(S[0][0].img,o)}.webp" alt="">${S[0][0].lay||S[0][0].tags?[...new DOMParser().parseFromString(P.storyPage(g,o,S[0][0],base),"text/html").querySelectorAll(".lay")].map(i=>i.outerHTML).join(""):""}<h1 style="left:.5in;right:${wrap+.5}in;top:${wrap+(g0.sample.coverBy?.38:.55)}in">${t}${g0.sample.coverBy?`<small>${P.fill(g0.sample.coverBy,o)}</small>`:""}</h1></div>
+  out.innerHTML=`<div class="cv${S[0][0].img?"":" type"}${g0.sample.day&&g0.sample.coverInk!=="light"?" day":""}${g0.sample.look?" "+g0.sample.look:""}${g0.sample.look==="pen"?" pen":""} bk-${g0.id}" style="width:${W}in;height:${H}in"><div class="back" style="width:${fw}in;padding:0 ${wrap+.3}in;box-sizing:border-box"><p>${P.fill((P.ES?g0.backEs:g0.back)||g.sample.title,o)}</p><p class="m">Hero House Books</p></div>
+   <div class="sp" style="left:${fw}in;width:${sp}in"><span>${t}</span></div><div class="front" style="width:${fw}in">${S[0][0].img?`<img src="${base}${P.fill(S[0][0].img,o)}.webp" alt="">`:""}${S[0][0].lay||S[0][0].tags?[...new DOMParser().parseFromString(P.storyPage(g,o,S[0][0],base),"text/html").querySelectorAll(".lay")].map(i=>i.outerHTML).join(""):""}<h1 style="left:.5in;right:${wrap+.5}in;top:${wrap+(g0.sample.coverBy?.38:.55)}in">${t}${g0.sample.coverBy?`<small>${P.fill(g0.sample.coverBy,o)}</small>`:""}</h1></div>
    ${[0,fw+sp].map((l,i)=>`<div class="board" style="left:${i?l:wrap}in;top:${wrap}in;width:${fw-wrap}in;height:${H-2*wrap}in"></div>`).join("")}</div>`;
 }
 if(q.has("check"))document.body.classList.add("check");
@@ -106,9 +108,9 @@ if(part==="interior"){const k=P.storyFit(out);if(k<.75)warnings.push(`A page's w
   out.querySelectorAll(".page:not(.img-page):not(.ph-full)").forEach((p,i)=>{const f=p.firstElementChild;if(f&&f.getBoundingClientRect().top<p.getBoundingClientRect().top+20||p.scrollWidth>p.clientWidth+2)problems.push(`Words don't fit on a page: "${p.textContent.trim().slice(0,40)}"`);});
   out.querySelectorAll(".page.has-wt").forEach(p=>{const w=p.querySelector(".wt");if(w.offsetHeight>p.clientHeight*.52||w.scrollWidth>w.clientWidth+2)problems.push(`Words don't fit on a picture: "${w.textContent.trim().slice(0,40)}"`);});}
 /* the pictures keep the top of the cover clear for two full-size lines, so a longer title gets smaller letters instead of running over the art */
-if(part==="cover"){const h=out.querySelector(".front h1");let k=g0.sample.coverSize||.82;h.style.fontSize=k+"in";const bx=g0.sample.coverBox;/* [width, height] in inches: a title set at the left, beside the art */if(bx){k=.7;Object.assign(h.style,{textAlign:"left",right:"auto",width:bx[0]+"in",fontSize:k+"in"});}while((h.getBoundingClientRect().height>(bx?bx[1]:g0.sample.coverMax||1.78)*96||h.scrollWidth>h.clientWidth+1)&&k>(bx?.26:.4)){k-=.02;h.style.fontSize=k+"in";}if(k<=(bx?.28:.42))warnings.push("The cover title is very long; look at the cover");}
+if(part==="cover"){const h=out.querySelector(".front h1");const type=!S[0][0].img;let k=g0.sample.coverSize||(type?1.3:.82);h.style.fontSize=k+"in";const bx=g0.sample.coverBox;/* [width, height] in inches: a title set at the left, beside the art */if(bx){k=.7;Object.assign(h.style,{textAlign:"left",right:"auto",width:bx[0]+"in",fontSize:k+"in"});}while((h.getBoundingClientRect().height>(bx?bx[1]:g0.sample.coverMax||(type?6:1.78))*96||h.scrollWidth>h.clientWidth+1)&&k>(bx?.26:.4)){k-=.02;h.style.fontSize=k+"in";}if(k<=(bx?.28:.42))warnings.push("The cover title is very long; look at the cover");}
 let low=1e9;out.querySelectorAll("img").forEach(i=>{if(!i.naturalWidth)problems.push("Missing picture "+i.src.split("/").slice(-2).join("/"));else if(!i.classList.contains("lay"))low=Math.min(low,i.naturalWidth/(i.getBoundingClientRect().width/96));});
 if(low<150)problems.push(`Pictures are ${Math.round(low)} ppi where they print; the printer needs 150 or more (put larger ones in a folder and pass "img")`);else if(low<200)warnings.push(`Pictures are ${Math.round(low)} ppi`);
-window.__report={status:problems.length?"needs_you":"ready",pages:out.querySelectorAll(".ppg").length||1,ppi:Math.round(low),problems:[...new Set(problems)],warnings};
+window.__report={status:problems.length?"needs_you":"ready",pages:out.querySelectorAll(".ppg").length||1,ppi:low<1e9?Math.round(low):0,problems:[...new Set(problems)],warnings};
 })().catch(e=>{window.__report={status:"needs_you",pages:0,problems:["Page error: "+e.message],warnings:[]};});
 </script></body></html>

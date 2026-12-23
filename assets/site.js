@@ -244,7 +244,10 @@ function hhLater(f){if(window.HHMotion||document.readyState!=="loading")f();else
    The hero's skin and hair are thin color layers over the same picture (assets/books/<id>/hero); light skin is the picture itself.
    Sibling books have one picture, and one layer, per family size: y11-3 and hero/sk-y11-3-tan. */
 function storyLays(g,o,p,base){const f0=fill(p.img||"",o),f=g.siblings?f0:f0.split("-")[0];return fill(p.lay||"",o).split("").map(c=>c==="w"?`wl-${f}-${o.LightKey}`:c==="t"?`ht-${f}-${o.CutKey}-${o.HairKey}`:c==="b"?`bd-${f}-${o.BuddyImg}`:c==="c"?`fr-${f}`:c==="n"?`nd-${f}-${o.PalKey}`:c==="v"?`fd-${f}-${o.FoodKey}`:c==="p"?`pt-${f}-${o.PetKey}`:c==="x"?`bg-${f}-${o.BandKey}`:c==="m"?`gh-${f}-${o.GrKey}`:c==="k"?`gm-${f}-${o.GameKey}`:o.Lays&&o.Lays[c]?o.Lays[c][1]&&`${o.Lays[c][0]}-${f}-${o.Lays[c][1]}`:c==="s"?o.SkinKey&&`sk-${f}-${o.SkinKey}`:`hr-${f}-${o.HairKey}`).filter(Boolean).map(x=>`${base}hero/${x}.webp`);}
-function storyHtml(g,o,h,base){return fill(ownBits(g,o,h,base).replace(/\{(SparkText|HumText|CreakText|PaneText|LookText|SignLines|Jobs|RemMid|FightText|BackText|BirdsText|SpecsText|MidText|DrawText|Draw2Text|PetText|Job1Text|Job2Text|Job3Text)\}/g,(m,k)=>o[k]||""),o).replace(/\{base\}/g,base);}
+/* printer's quotes: straight " and ' in a story become curly ones, also in names and in the parents' own words */
+function curly(h){let last="";return String(h).split(/(<[^>]*>)/).map((x,i)=>{if(i%2){if(!/^<\/?(i|b|em|strong|span|small|u)\b/i.test(x))last="";return x;}
+  return x.replace(/&quot;|&#34;/g,'"').replace(/&#0?39;/g,"'").replace(/["']|[^"']+/g,m=>{const open=!last||/[\s(\[\u2014\u2013\u201c\u2018\u00bf\u00a1]/.test(last);if(m==='"')m=open?"\u201c":"\u201d";else if(m==="'")m=open?"\u2018":"\u2019";last=m.slice(-1);return m;});}).join("");}
+function storyHtml(g,o,h,base){return curly(fill(ownBits(g,o,h,base).replace(/\{(SparkText|HumText|CreakText|PaneText|LookText|SignLines|Jobs|RemMid|FightText|BackText|BirdsText|SpecsText|MidText|DrawText|Draw2Text|PetText|Job1Text|Job2Text|Job3Text)\}/g,(m,k)=>o[k]||""),o)).replace(/\{base\}/g,base);}
 /* A picture page can also carry words, and one 2:1 picture can run across both pages:
    left {img:"b16",wide:"l"}, right {img:"b16",wide:"r",html:"<p>...</p>",at:"tr",ink:"dark"}. at: tl t tr bl b br. ink: dark or light. Keep faces and words out of the middle 6%. */
 /* A name set on a blank surface inside a picture (a door sign, a cup): {img:"b3",tags:[{t:"{Kid}",x:62,y:30,w:18,h:6,r:-4,ink:"#3a3340",f:"hand"}]}.
@@ -287,10 +290,10 @@ const spotName=(s,o)=>{const v=Object.assign({},o),W=k=>k&&window.HHPhotos?HHPho
 const phChip=s=>s.chip?L(s.chip,s.chipEs):L("Your photo","Tu foto");
 /* the photo page across from the title: the photo and a few words under it */
 function dedPage(g,o,base){const P=window.HHPhotos,own=P&&P.words("ded").trim(),pr=!!window.HHPrintRun,has=P&&P.get("ded");if(pr&&!has&&!own)return `<div class="page"></div>`;
-  return `<div class="page os-ded">${photoFrame(g,"ded",base,(x=>x&&x.box?`aspect-ratio:${x.box};width:74%`:"")(photoSpot(g,"ded")))}<p>${wordsHtml(g,o,"ded")}</p></div>`;}
+  return `<div class="page os-ded">${photoFrame(g,"ded",base,(x=>x&&x.box?`aspect-ratio:${x.box};width:74%`:"")(photoSpot(g,"ded")))}<p>${curly(wordsHtml(g,o,"ded"))}</p></div>`;}
 /* the last two pages: a photo that fills the left one, and the parent's words on the right. Left out of the print file when the parent gave neither. */
 const endUsed=g=>!!(g.end&&window.HHPhotos&&(HHPhotos.get(g.end.k)||HHPhotos.words(g.end.k).trim()));
-const endPage=(g,o,p,base)=>p.end==="photo"?`<div class="page ph-full">${photoFrame(g,g.end.k,base,"")}</div>`:`<div class="page end-note"><h4>${fill(L(g.end.title,g.end.titleEs),o)}</h4><p>${wordsHtml(g,o,g.end.k)}</p></div>`;
+const endPage=(g,o,p,base)=>p.end==="photo"?`<div class="page ph-full">${photoFrame(g,g.end.k,base,"")}</div>`:`<div class="page end-note"><h4>${curly(fill(L(g.end.title,g.end.titleEs),o))}</h4><p>${curly(wordsHtml(g,o,g.end.k))}</p></div>`;
 function storyPage(g,o,p,base){if(p.ded)return dedPage(g,o,base);if(p.end)return endPage(g,o,p,base);
   const im=p.img?`<img src="${base}${fill(p.img,o)}.webp" alt="" decoding="async">`:"",
   words=p.img&&p.html?`<div class="wt at-${p.at||"t"}${p.ink==="light"?" lt":""}">${storyHtml(g,o,p.html,base)}</div>`:"",
@@ -2254,7 +2257,7 @@ function patPage(g,keys,pk,name,plate){const p=PAT_PAL[pk]||PAT_PAL.sky,id="pq"+
 /* The name poem as a full page: the name on top, one letter and line per row. */
 function acPage(word,letters,lines){const sug=acSug(letters),n=Math.max(4,letters.length);
   return `<div class="pr-ac" style="--n:${n}"><p class="pr-ac-h">${esc(word)}</p><ol>${letters.map((c,i)=>`<li><b>${esc(c)}</b><span>${esc((lines[i]||"").trim()||sug[i])}</span></li>`).join("")}</ol></div>`;}
-window.HHPrint={spotName,ownPages,ownSpots,book,customGift,storyPage,endUsed,ageLine,storySpreads,storyFit,esGift,storyVars:V,fill,cleanCanvas,calGrid,monthName,vars,gift:id=>G.find(x=>x.id===id),ES,L,lnyAnyCover,lnyWishHtml,rhPageHtml,rhWho,rhMany,o18Html,O18_HERO,o18Ok,patPage,PAT_DEF,PAT_PAL_DEF,acPage,acWord,acLetters,AC_KEY,wdBook,wdOk};
+window.HHPrint={curly,spotName,ownPages,ownSpots,book,customGift,storyPage,endUsed,ageLine,storySpreads,storyFit,esGift,storyVars:V,fill,cleanCanvas,calGrid,monthName,vars,gift:id=>G.find(x=>x.id===id),ES,L,lnyAnyCover,lnyWishHtml,rhPageHtml,rhWho,rhMany,o18Html,O18_HERO,o18Ok,patPage,PAT_DEF,PAT_PAL_DEF,acPage,acWord,acLetters,AC_KEY,wdBook,wdOk};
 
 chrome();home();esHome();valentines();mothers();lunar();artbox();helper();teacher();farewell();reaction();paper();clients();thanks();reveal();gift();chooser();start();calendar();emails();
 })();

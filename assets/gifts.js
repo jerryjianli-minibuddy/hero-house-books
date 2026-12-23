@@ -453,7 +453,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  how:[["Tell us a few things","Their name, who goes home after a visit, and how you say good night. Add your own photo and words if you like."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made in the USA."]],
  inside:["One story, about two minutes read aloud","Four goodbyes to wave at, each one a little too late","The grandparent who goes home in the first pages and is still waving on the last","Your own way of saying good night","Their name above the towel hook and on the crib","A photo and your own words on the first page"],
  faq:[["Do I have to add photos?","No. A spot you leave empty is left out, and the story reads fine without it."],["Is it a board book?","No. It's a hardcover with paper pages, made for reading on a lap."],["Will the grown-ups look like us?","You only see a coat, a hat, sleeves and hands, so they can be anybody's family. You pick the baby's skin color, and the baby is bald, so there's no hair to match."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
- sample:{title:"Wave, {Kid}!", caption:"Sample book. {Kid} and the family are made up. Change the names above and somebody else goes home.", night:true, day:true, big:true, bleed:true, coverMax:1.12, spreads:[
+ sample:{title:"Wave, {Kid}!", caption:"Sample book. {Kid} and the family are made up. Change the names above and somebody else goes home.", night:true, day:true, big:true, bleed:true, coverMax:1.62, coverSize:1.36, spreads:[
   [{img:"cover",lay:"s"},{html:`<h4>Wave, {Kid}!</h4><p class="small">For whoever is reading: ask for the wave. Then turn the page and wait.</p>`}],
   [{img:"w1",lay:"s"},{html:`<p>{C} was going home.</p><p>"Bye-bye, {Kid}! Wave!"</p><p>{Kid} looked at {C}'s hat.</p>`}],
   [{img:"w1b",lay:"s"},{html:`<p><i>Click,</i> went the door.</p><p>And {Kid} waved.</p>`}],
@@ -465,7 +465,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{cls:"bd-dark",html:`<p><i>Click,</i> went the light.</p>`},{cls:"bd-dark",html:`<p>{A} went to the door.</p><p>And {A} stopped.</p>`}],
   [{img:"w6",lay:"s",wide:"l"},{img:"w6",lay:"s",wide:"r"}],
   [{img:"w7",lay:"s"},{cls:"bd-dark",html:`<p>And {A} waved back.</p>`}],
-  [{img:"w8",lay:"s",tags:[{t:"{Kid}",x:17.3,y:37.2,w:16,h:9,ink:"#1d4668",f:"print"}]},{cls:"bd-dark",html:`<p>{Night}, {Kid}.</p>`}]
+  [{img:"w8",lay:"s",tags:[{t:"{Kid}",x:17.6,y:37.4,w:12.5,h:7,ink:"#1d4668",f:"print"}]},{cls:"bd-dark",html:`<p>{Night}, {Kid}.</p>`}]
  ]}},
  {id:"good-dad", draft:true, bed:true, back:"It isn't dropping. It's training.", backEs:"No se le cae. Está entrenando a alguien.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same story, with their name in it."], photo:"The book Good Dad! on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"Good Dad!", short:"Good Dad!",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 0 to 2", card:"kidSun",

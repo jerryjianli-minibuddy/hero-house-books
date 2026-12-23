@@ -3119,7 +3119,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"shh", draft:true, set:"birthday", pick:"For any age: a surprise party, told with the lights off", back:"Everybody is hiding. Nobody can see a thing. Somebody is standing on {C}.", gcopy:true, name:"Shh, Here Comes Sam", short:"Shh, Here Comes Sam",
+ id:"shh", set:"birthday", pick:"For any age: a surprise party, told with the lights off", back:"Everybody is hiding. Nobody can see a thing. Somebody is standing on {C}.", gcopy:true, name:"Shh, Here Comes Sam", short:"Shh, Here Comes Sam",
  tags:["kids","parents","grandparents","couples"],
  forLine:"For any birthday from 6 to 106",
  tagline:"The lights are off, three people who love you are hiding, and somebody has an elbow in the cake. A funny birthday book that happens entirely in the dark, until it doesn't.",
@@ -3136,10 +3136,10 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  end:{k:"end", title:"With the lights on"},
  why:"Read it out loud, one person for each color. Whoever has the birthday reads the white words. Don't say why.",
  how:[["Tell us four names","The birthday, and three people who would hide for it."],["Write one true thing each","What each of the three would say about them in the dark. We have a few to start from."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order."]],
- inside:["One party, from lights off to lights on","Each person has a color, and a place to hide on the page","Three lines in your own words, said in the dark","A fourth voice. Nobody asks who it is until it's too late","The word you've been waiting to yell, across two whole pages","Six pages at the end for everybody at the party to write on","Up to two of your own photos"],
+ inside:["One party, from lights off to lights on","Each person has a color, a voice you can see, and a place to hide on the page","Three lines in your own words, said in the dark","A fourth voice. Nobody asks who it is until it's too late","The word you've been waiting to yell, across two whole pages","Six pages at the end for everybody at the party to write on","Up to two of your own photos"],
  faq:[["Are there pictures?","No, only your own photos. The lights are off, because that's how you hide."],["Does there have to be a party?","No. It works at a kitchen table with two people. The party is in the book."],["We're more than three.","Three hide in the story. Everybody else gets the pages at the end, which are light enough to write on."],["Is it for a child or a grown-up?","Both. There's nothing in it that a child can't hear, and most of it is about what grown-ups don't say."],["What if I don't know what they would say?","Tap one of ours that's true, or ask them. Asking is the good part."],["Who writes the stories?","We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every birthday, with your details in it."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
  sample:{title:"Shh, Here Comes {Name}", caption:"Sample book. {Name}, {A}, {B} and {C} are made up. Change a name above, or tap the words to write your own.", night:true, day:true, coverSize:1.45, spreads:[
-  [{cls:"hd front", html:"<h4>Shh, Here Comes {Name}</h4>"},{html:"<h4>Shh, Here Comes {Name}</h4><p class=\"small\">A birthday, with the lights off</p>"}],
+  [{cls:"hd front", html:"<h4>Shh, Here Comes {Name}</h4><p class=\"how\">Read it out loud, one person for each color. Whoever has the birthday reads the white words. Don’t say why.</p>"},{html:"<h4>Shh, Here Comes {Name}</h4><p class=\"small\">A birthday, with the lights off</p>"}],
   [{cls:"hd lit", html:"<p>“Is everybody hiding?” said {A}. “Okay. Lights.”</p>"},{cls:"hd ", html:"&nbsp;"}],
   [{cls:"hd ", html:"<p class=\"v va\">{B}? Where are you?</p>"},{cls:"hd ", html:"<p class=\"v vb\">Behind the couch.</p>"}],
   [{cls:"hd ", html:"<p class=\"v va\">I'm behind the couch.</p>"},{cls:"hd ", html:"<p class=\"v vb\">I know. Hello, {A}.</p>"}],
@@ -3155,7 +3155,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{cls:"hd ", html:"<p class=\"v vx\">Really?</p>"},{cls:"hd ", html:"<p class=\"v vc\">{w:sayc}</p>"}],
   [{cls:"hd ", html:"<p class=\"v vx\">Are you sure?</p>"},{cls:"hd ", html:"<p class=\"v va\">{w:saya}</p>"}],
   [{cls:"hd ", html:"<p class=\"v vx\">I didn't know any of this.</p>"},{cls:"hd ", html:"<p class=\"v vb\">Well, nobody <i>tells</i> {Name}. That's why there's a cake.</p>"}],
-  [{cls:"hd ", html:"&nbsp;"},{cls:"hd ", html:"<p class=\"v va\">Who said that?</p>"}],
+  [{cls:"hd ", html:"<p class=\"v va\">Who said that?</p>"},{cls:"hd ", html:"&nbsp;"}],
   [{cls:"hd ", html:"<p class=\"v vb\">Not me.</p>"},{cls:"hd ", html:"<p class=\"v vc\">Not me.</p>"}],
   [{cls:"hd ", html:"<p class=\"v vx\">The back door was open.</p>"},{cls:"hd ", html:"&nbsp;"}],
   [{cls:"hd ", html:"<p class=\"v va\">{Name}? How long have you been here?</p>"},{cls:"hd ", html:"<p class=\"v vx\">Since the foot. Sorry, {C}.</p>"}],

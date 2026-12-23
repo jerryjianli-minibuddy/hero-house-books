@@ -3127,5 +3127,60 @@
     }
    ]
   }
+ },
+ {
+  "handle": "shh-here-comes-sam",
+  "input": {
+   "title": "Shh, Here Comes Sam",
+   "handle": "shh-here-comes-sam",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "birthday",
+    "birthday gift",
+    "kids",
+    "book"
+   ],
+   "descriptionHtml": "<p>The lights are off, three people who love you are hiding, and somebody has an elbow in the cake. A funny birthday book that happens entirely in the dark, until it doesn't.</p><p><strong>Hardcover, 8.5 × 8.5 in, 58 pages, for ages 6 to 106</strong></p><h3>How it works</h3><ol><li><strong>Tell us four names.</strong> The birthday, and three people who would hide for it.</li><li><strong>Write one true thing each.</strong> What each of the three would say about them in the dark. We have a few to start from.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One party, from lights off to lights on</li><li>Each person has a color, a voice you can see, and a place to hide on the page</li><li>Three lines in your own words, said in the dark</li><li>A fourth voice. Nobody asks who it is until it's too late</li><li>The word you've been waiting to yell, across two whole pages</li><li>Six pages at the end for everybody at the party to write on</li><li>Up to two of your own photos</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Are there pictures?</strong><br>No, only your own photos. The lights are off, because that's how you hide.</p><p><strong>Does there have to be a party?</strong><br>No. It works at a kitchen table with two people. The party is in the book.</p><p><strong>We're more than three.</strong><br>Three hide in the story. Everybody else gets the pages at the end, which are light enough to write on.</p><p><strong>Is it for a child or a grown-up?</strong><br>Both. There's nothing in it that a child can't hear, and most of it is about what grown-ups don't say.</p><p><strong>What if I don't know what they would say?</strong><br>Tap one of ours that's true, or ask them. Asking is the good part.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every birthday, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Shh, Here Comes Sam | Hero House Books",
+    "description": "A funny personalized birthday book told with the lights off. Three people hide, a fourth voice asks questions. Add four names and see the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/shh.webp",
+     "alt": "The book Shh, Here Comes Sam on a nightstand under a lamp, with a copy open to two dark pages and a voice from the floor",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

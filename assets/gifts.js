@@ -1024,7 +1024,24 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"h15"},{html:`<p>They sat on it together. Outside, a car was already warming up.</p><p>{Host} stopped humming.</p>`}],
   [{img:"h16"},{html:`<p>Then {KL} pulled out the shoe and put it on. It was the wrong foot, but it was on.</p><p>And {KL} took off one mitten, and pushed it down deep, where the shoe had been.</p><p>"I'll have to come back for that," said {KL}.</p>`}],
   [{img:"h17"},{html:`<p>{Host} waved from the porch until the last car was very small.</p><p>"Good-bye, {KL}!" yelled {Host}. "Good-bye, {Elders}!"</p><p>Then it was quiet, and {Host} went in to make some toast.</p>`}],
-  [{img:"h18-{nn}"},{html:`<p>{LeftThings}</p><p>{KL}'s mitten was in the big chair.</p><p>{Host} left everything right where it was, for {Kids}.</p>`}]
+  [{img:"h18-{nn}"},{html:`<p>{LeftThings}</p><p>{KL}'s mitten was in the big chair.</p><p>{Host} left everything right where it was.</p>`}]
+ ]}},
+ {id:"each-other", siblings:true, draft:true, book:true, own:true, sibCard:["In their own words","You ask 13 questions. They answer about each other, one at a time, with the door closed."], gcopy:true, multi:true, bookNote:"The kids and their answers are made up.", name:"According to Each Other", short:"Nora, Sam and June, According to Each Other",
+ tags:["kids","parents","grandparents"], forLine:"By brothers and sisters or cousins, ages 3 to 14", card:"kidSun",
+ tagline:"Ask your kids about each other, one at a time. Every answer goes in the book exactly as they said it, next to the drawings they made to prove it.",
+ price:49, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 28 pages, free shipping on two books",
+ pair:[["A copy for {Copy}","The same book, so {Copy} can keep one, too."],["Do it again in two years","Same questions, taller people."]],
+ facts:[["Who buys it","Parents, and grandparents with a rainy afternoon"],["The moment","Holidays, a long drive, the last summer before somebody moves out"],["Best for kids aged","3 to 14, two to five of them"],["You see it first","Every page, with one free round of changes"]],
+ fit:{occ:["birthday","holidays","grandparent","just"],to:["child","grandma","grandpa"],from:["me","family","mekids"],ages:[3,14]},
+ time:{collect:3,make:3,needs:"15 minutes of questions, up to 6 of their drawings and 3 photos"},
+ fields:["SIB"],
+ why:"Ask a kid about their brother with the brother in the room, and you get one answer. Ask with the door closed and you get this book.",
+ how:[["Ask 13 questions","They're already in the book, with the names dealt out so everybody answers and everybody gets talked about. Change any question you like."],["Type what they say","Word for word. Don't fix a thing."],["Add drawings and photos","Take a photo of each drawing and crop it with your finger. A drawing page you leave out becomes an empty frame for them to draw in."],["See it first","You get every page to check and one free round of changes before we print."]],
+ inside:["A cover with their own drawing on it","Thirteen answers, word for word","Up to five of their drawings, never redrawn","Three of your own photos, with crayon stars and hearts around them","A page for everybody's hands","A page for the grown-ups to write what they know"],
+ faq:[["Does every kid get the same number of questions?","As close as we can. With two or three kids everybody answers at least four, with five kids at least two. You can change who a question is for by changing its words."],["What if somebody says something mean?","You type it in, so you decide. Funny is good. Keep it kind enough to read out loud in ten years."],["What if one of them is a baby?","Put the baby in, and let the others answer for the baby. Change the question's words to match."],["Do you use AI to write it?","No. Every word is your kids', typed in by you, and every drawing is theirs."]],
+ sample:{title:"{Kids}, According to Each Other", caption:"Sample book. {Kids} and their answers are made up.", spreads:[
+  [{art:"kidSun"},{html:`<h4>{Kids}, According to Each Other</h4><p class="small">Everything in this book is exactly what they said.</p>`}],
+  [{html:`<p class="who">{X2}, what is {Y2} bad at?</p><p class="said">"Whispering."</p>`},{html:`<p class="who">{X12}, what do you want to tell {Y12}?</p><p class="said">"You can use the blue marker. Until Friday."</p>`}]
  ]}},
  {id:"voted-to-keep", siblings:true, photo:"The book Nora, Sam and June Voted to Keep Dad on a bedroom table beside a warm lamp, with a copy open to four hands raised in the flashlight under the table", sibCard:["From all the kids, to one grown-up","A secret meeting under the kitchen table. There's one thing on the list, and it's you."], back:"The meeting was held under the kitchen table. {VoteFor} was not invited.", gcopy:true, multi:true, name:"We Voted to Keep You", short:"Nora, Sam and June Voted to Keep Dad",
  tags:["kids","parents"], forLine:"From all the kids to one grown-up, ages 4 to 9", card:"kidSun",

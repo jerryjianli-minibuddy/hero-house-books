@@ -21,7 +21,7 @@ Everything the real store needs lives here and on the `shopify-theme` branch, so
 4. **Menus:** Main menu: Home, Books (`/collections/books`), Art Calendar (`/products/art-calendar`), Contact. Footer menu: Refund policy, Shipping policy, Privacy policy, Contact.
 5. **Policies:** Settings > Policies: paste `refund-policy.md` and `shipping-policy.md`; let Shopify make privacy and terms, then add `privacy-note.md` to privacy.
 6. **Shipping:** Settings > Shipping: US only; free shipping on orders $69 and up; a flat $12.90 rate below that (Jian, Dec 21).
-7. **Second book half off:** Discounts > Automatic > Buy X get Y: buy 1 from Books, get 1 from Books at 50% off. Leave the coach books and the three class books for a teacher (Thank You, Coach, Coach's Rules, Everybody's Here, Can I Tell You Something? and Again, Miss Kate) out of this one, or their team price is taken off twice. Each gets its own automatic discounts on the "Family copy" variant: $39.50 each for 1 to 4, $35 each for 5 to 9, $32 each for 10 or more.
+7. **Second book half off:** Discounts > Automatic > Buy X get Y: buy 1 from Books, get 1 from Books at 50% off. Leave the coach books and the three class books for a teacher (Thank You, Coach, Coach's Rules, How We Got Coach, Everybody's Here, Can I Tell You Something? and Again, Miss Kate) out of this one, or their team price is taken off twice. Each gets its own automatic discounts on the "Family copy" variant: $39.50 each for 1 to 4, $35 each for 5 to 9, $32 each for 10 or more.
 8. **Payments:** Settings > Payments > Shopify Payments (needs the owner's bank account and tax details).
 9. **Before opening:** place one test order with Shopify's test payment mode and check the names and taps show on the order.
 

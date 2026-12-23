@@ -228,7 +228,7 @@ function turnGestures(el,go){
 /* Read to me (Jian, Dec 23): a recorded voice reads the sample and the pages turn by themselves. The reader picks who reads.
    Recordings: assets/voices/<book>/<voice>/NN.mp3, one file for each open pair of pages, counted from 00. They say the sample's own names.
    VOICES: n = pairs of pages in the sample, quiet = pairs with a picture and no words. How to record another book: tools/voices/README.md */
-const VOICES={"keys-asleep":{n:19,quiet:[11]}};
+const VOICES={"keys-asleep":{n:19,quiet:[11]},"clang":{n:25,quiet:[]},"other-sock":{n:12,quiet:[]}};
 let readStop=null; /* only one book reads at a time */
 /* o: base = folder of the recordings, at() = pair of pages now open, total() = how many there are, go(d) = turn, named() = are the names still the sample's */
 function reader(el,id,o){

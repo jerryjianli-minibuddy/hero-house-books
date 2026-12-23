@@ -1992,3 +1992,6 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .night-book .page.vm.aft{background:#2a2140;color:#fbeedd}.night-book .page.vm.aft p.snd{font-family:var(--hand);font-size:1.25em;line-height:1.1;color:#f2a65a}
 .night-book .page.vm.front h4{font-size:3em;line-height:1;color:#fbeedd;margin:0}.night-book .page.vm.front p.when{color:#f2a65a;font-size:.9em}
 .night-book .page.vm.hot{background:#e2562f;color:#fff4e4}.night-book .page.vm.hot p.huge{font-family:"Fraunces",serif;font-weight:600;font-size:4.6em;line-height:1;margin:0}
+/* a photo as the fourth thing on a page of small drawings (The Most Boring Day) */
+.night-book .page.spots .ph-in-page{position:static;width:36%;aspect-ratio:1;transform:rotate(2deg)}
+.night-book .page.spots .ph-in-page img{width:100%;height:100%;max-height:none;object-fit:cover;mix-blend-mode:normal}

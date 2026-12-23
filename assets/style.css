@@ -1815,3 +1815,15 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .paper-book.big-words .spread .page .nb-crunch{font-size:2em;line-height:1.1;margin-top:.35em}
 .paper-book .spread .page.nb-draw{justify-content:flex-start}
 .ph-win.round{border-radius:50%}
+
+/* gift books of December 2026: rules with pencil on them, corrections, months */
+.night-book .page .rule{font-family:var(--display);font-weight:600;line-height:1.3}
+.night-book .page .pcl{font-family:var(--hand);font-weight:500;font-size:1.28em;line-height:1.1;color:#6a665f}
+.night-book .page .kidpen{font-family:var(--hand);font-weight:700;font-size:1.42em;line-height:1.1;color:#2f66b8}
+.night-book .page .lt .pcl{color:#f3e6c4}
+.night-book .page .mo{font-family:var(--display);font-weight:600;font-size:.72em;letter-spacing:.02em;opacity:.7}
+.ink-book .page.corr h4{border-top:2px solid;border-bottom:1px solid;padding:.35em 0;margin-bottom:.5em}
+.ink-book .page.corr .small{font-style:italic}
+.ink-book .page.corr-big p:first-child{font-size:1.9em;line-height:1.2}
+.night-book .spread .page.ph-below .ph-in-page{position:static;width:34%;aspect-ratio:1;margin:.7em auto 0;transform:rotate(-2deg)}
+.night-book .spread .page.hand-page{justify-content:flex-start}

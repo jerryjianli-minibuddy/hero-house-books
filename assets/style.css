@@ -1884,7 +1884,7 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .bk-carry{--bb-bg:#dcbd94;--bb-ink:#2a1c10;--bb-hot:#9a3d08}
 .bk-goodnight-warm{--bb-bg:#f7f0e1;--bb-ink:#22335a;--bb-hot:#a86a00}
 .bk-pretending{--bb-bg:#f8efdc;--bb-ink:#1f2c50;--bb-hot:#c2560f}
-.bk-eight-oh-one{--bb-bg:#fbfaf3;--bb-ink:#22367c;--bb-hot:#22367c}
+.bk-eight-oh-one{--bb-bg:#f6f7f1;--bb-ink:#22367c;--bb-hot:#22367c}
 :is(.bk-everybodys-nose,.bk-wave,.bk-good-dad,.bk-disappear,.bk-carry,.bk-eight-oh-one,.bk-goodnight-warm,.bk-pretending).day-book{& .spread .page{background:var(--bb-bg);color:var(--bb-ink)}
  & .page h4,& .page:not(.has-wt) .snd,& .page .wt:not(.lt) .snd{color:var(--bb-hot)}
  & .page .snd.bd-soft{font-size:.95em;opacity:.8}
@@ -1912,10 +1912,10 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .bk-disappear.day-book .page.ph-page p{font-size:1.6em}
 .bk-disappear .wt.at-t{top:4%}.big-words.bk-disappear:not(.ppg) .page .wt.at-t{top:3.5%;left:4%;right:4%;font-size:.86em;gap:.2em}.bk-disappear.big-words .spread .page .wt.at-t p{line-height:1.3}
 @media (max-width:560px){.big-words.bk-disappear:not(.ppg) .page .wt.at-t{left:2%;right:2%;font-size:.8em}}
-.bk-eight-oh-one.day-book .page:not(.has-wt) p{font-family:var(--hand);font-size:1.16em;line-height:1.28}
+.bk-eight-oh-one.day-book .page:not(.has-wt) p{font-family:var(--hand);font-size:1.36em;line-height:1.2}
 .bk-eight-oh-one.day-book .page p i{text-decoration:underline;text-underline-offset:.12em}
-.bk-eight-oh-one.day-book .page.ph-page p,.bk-eight-oh-one.day-book .page.os-ded p{font-size:1.2em}
-.bk-eight-oh-one.day-book .spread .page:not(.img-page){background-image:linear-gradient(#cfdcf0 1px,transparent 1px),linear-gradient(90deg,#cfdcf0 1px,transparent 1px);background-size:4cqi 4cqi}
+.bk-eight-oh-one.day-book .page.ph-page p{font-size:1.5em}.bk-eight-oh-one.day-book .page.os-ded p{font-size:1.2em}
+.bk-eight-oh-one.day-book .spread .page:not(.img-page){background-image:linear-gradient(#d3dce6 1px,transparent 1px),linear-gradient(90deg,#d3dce6 1px,transparent 1px);background-size:2.6cqi 2.6cqi}
 .day-book .bd-big{font-size:1.9em}
 .fld-warn{display:block;margin-top:6px;padding:8px 10px;border-left:3px solid var(--accent);font-size:14px;line-height:1.4}.fld-warn[hidden]{display:none}
 /* Two Stars and the Wish Office */

@@ -297,8 +297,8 @@ function book(el,g,given,opt){
 const img=(n,alt,cls,sm)=>`<img${cls?` class="${cls}"`:""} src="${root}assets/img/${n}${sm?"-sm":""}.webp" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 const pic=g=>g.photo?img(g.id,g.photo,"",true):fillSvg(art(g.card));
 /* Ready-made books are our own finished stories with the family's names and choices in them; the rest are made from the family's own words, drawings and photos.
-   "Add your photos" shows by itself on any ready-made book that has photo spots. */
-const isReady=g=>!!(g.sample&&g.sample.night),takesPhotos=g=>isReady(g)&&photoSpots(g).length>0,photoTag=g=>takesPhotos(g)?`<span class="badge">Add your photos</span>`:"";
+   "Add your photos" shows by itself on any ready-made book that has photo spots, and on a made-for-you book with own:true. */
+const isReady=g=>!!(g.sample&&g.sample.night),takesPhotos=g=>isReady(g)?photoSpots(g).length>0:!!g.own,photoTag=g=>takesPhotos(g)?`<span class="badge">Add your photos</span>`:"";
 window.HHReady={isReady,takesPhotos};
 function card(g){return `<a class="card" href="${root}gifts/${g.id}.html" data-tags="${g.tags.join(" ")} ${isReady(g)?"ready":"made"}"><div class="art">${photoTag(g)}${pic(g)}</div><div class="body"><span class="for">${esc(g.forLine)}</span><h3>${esc(g.name)}</h3><p>${esc(g.tagline)}</p><span class="price">$${g.price} <small>2nd book half off</small></span><span class="card-cta">Personalize</span></div></a>`;}
 const giftUrl=(g,given,need)=>{const q=new URLSearchParams();g.fields.forEach(f=>{if(given&&given[f.k]!==undefined&&String(given[f.k]).trim()!=="")q.set(f.k,given[f.k]);});if(need)q.set("need",iso(need));const s=q.toString();return `${root}gifts/${g.id}.html${s?"?"+s:""}`;};
@@ -307,7 +307,7 @@ const giftUrl=(g,given,need)=>{const q=new URLSearchParams();g.fields.forEach(f=
 function home(){
   const grid=document.getElementById("grid");if(!grid)return;
   /* ready-made books first, the ones that take photos ahead of the rest, older kids before babies */
-  const rank=g=>takesPhotos(g)?0:isReady(g)?1:2;
+  const rank=g=>isReady(g)?(takesPhotos(g)?0:1):2;
   grid.innerHTML=[...G].sort((a,b)=>rank(a)-rank(b)||(isReady(a)?b.fit.ages[1]-a.fit.ages[1]:0)).map(card).join("");
   /* books with every sibling's name: all finished ones with a line for the card (sibCard:[who it's for, one sentence]); the section shows from three books on */
   const sibs=document.getElementById("sib-cards"),SB=G.filter(g=>g.sibCard);

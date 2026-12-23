@@ -225,7 +225,45 @@ function turnGestures(el,go){
     if(Math.abs(ax)>40&&Math.abs(ax)>Math.abs(ay)){go(ax<0?1:-1);return;}
     if(Math.abs(dx)<6&&Math.abs(dy)<6){const r=el.getBoundingClientRect();go(rot?(e.clientY>r.top+r.height/2?1:-1):(e.clientX>r.left+r.width/2?1:-1));}});
 }
-window.HHMotion={flip,flip1,rustle,music,stopMusic,soundButton,fullButton,turnGestures,
+/* Read to me (Jian, Dec 23): a recorded voice reads the sample and the pages turn by themselves. The reader picks who reads.
+   Recordings: assets/voices/<book>/<voice>/NN.mp3, one file for each open pair of pages, counted from 00. They say the sample's own names.
+   VOICES: n = pairs of pages in the sample, quiet = pairs with a picture and no words. How to record another book: tools/voices/README.md */
+const VOICES={"keys-asleep":{n:19,quiet:[11]}};
+const READERS=[["mom","Mom"],["dad","Dad"],["grandma","Grandma"],["grandpa","Grandpa"]];
+let readStop=null; /* only one book reads at a time */
+/* o: base = folder of the recordings, at() = pair of pages now open, total() = how many there are, go(d) = turn, named() = are the names still the sample's */
+function reader(el,id,o){
+  const B=VOICES[id];if(!B||!window.Audio||o.total()!==B.n)return null;
+  let who="mom",on=false,timer=null,mine=false,clip="";
+  try{const w=localStorage.getItem("hh-reader");if(READERS.some(r=>r[0]===w))who=w;}catch(e){}
+  const a=new Audio(),nxt=new Audio();a.preload=nxt.preload="none";
+  const src=i=>`${o.base}${id}/${who}/${String(i).padStart(2,"0")}.mp3`;
+  const btn=document.createElement("button");btn.type="button";btn.className="hb-read";
+  const bar=document.createElement("div");bar.className="hb-readers";bar.setAttribute("role","group");bar.setAttribute("aria-label","Who reads");
+  bar.innerHTML=`${READERS.map(r=>`<button type="button" data-who="${r[0]}">${r[1]}</button>`).join("")}<em></em>`;
+  const say=bar.querySelector("em");
+  const draw=()=>{btn.setAttribute("aria-pressed",on?"true":"false");
+    btn.innerHTML=`<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="${on?"M6 5h4v14H6zM14 5h4v14h-4z":"M7 4.5v15l12-7.5z"}" fill="currentColor"/></svg><b>${on?"Pause":"Read to me"}</b>`;
+    bar.querySelectorAll("[data-who]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.who===who?"true":"false"));
+    say.textContent=o.named()?"AI voices":"AI voices. They read the sample's names.";};
+  const stop=()=>{on=false;clearTimeout(timer);a.pause();if(readStop===stop)readStop=null;draw();};
+  const next=wait=>{clearTimeout(timer);timer=setTimeout(()=>{if(!on)return;if(o.at()>=B.n-1){stop();return;}mine=true;o.go(1);mine=false;page(700);},wait);};
+  /* the voice waits for the paper to settle */
+  const page=wait=>{clearTimeout(timer);a.pause();const i=o.at();
+    if(i+1<B.n&&!B.quiet.includes(i+1)){nxt.preload="auto";nxt.src=src(i+1);}
+    if(B.quiet.includes(i)){next(3200);return;}
+    a.src=clip=src(i);const play=()=>{if(on)a.play().catch(e=>{if(e.name!=="AbortError")stop();});};
+    if(wait)timer=setTimeout(play,wait);else play();};
+  a.onended=()=>next(650);a.onerror=()=>{if(on)stop();};
+  const start=()=>{if(readStop)readStop();readStop=stop;on=true;stopMusic();draw();if(o.at()>=B.n-1){mine=true;o.go(1-B.n);mine=false;}page(0);};
+  /* paused in the middle of a page: carry on from the same word */
+  btn.onclick=()=>{if(on){stop();return;}if(clip===src(o.at())&&a.currentTime>0&&!a.ended){if(readStop)readStop();readStop=stop;on=true;stopMusic();draw();a.play().catch(stop);}else start();};
+  bar.onclick=e=>{const b=e.target.closest("[data-who]");if(!b)return;who=b.dataset.who;try{localStorage.setItem("hh-reader",who);}catch(x){}start();};
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&on)stop();});
+  draw();
+  return {btn,bar,draw,reading:()=>on,turned(){if(on&&!mine)page(700);}};
+}
+window.HHMotion={flip,flip1,rustle,music,stopMusic,soundButton,fullButton,turnGestures,reader,
   /* fallback slide when a flip can't run (phones, odd spreads) */
   turn(sp,fwd){if(reduce)return;sp.animate([{opacity:.4,transform:"translateX("+(fwd?"14px":"-14px")+")"},{opacity:1,transform:"none"}],{duration:320,easing:EASE});}};
 

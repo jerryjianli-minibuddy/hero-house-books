@@ -1900,6 +1900,8 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 :is(.bk-everybodys-nose,.bk-wave,.bk-good-dad).big-words .page p{line-height:1.28}
 .bk-disappear.day-book .page.bd-dark .snd.bd-soft{font-size:2.3em;opacity:1;line-height:1.05}
 .bk-disappear.day-book .page.bd-dark.bd-one .snd.bd-soft{font-size:4em}
+.bk-disappear .wt.at-t{top:4%}.bk-disappear.big-words .spread .page .wt.at-t p{line-height:1.3}
+.bk-disappear.day-book .page.bd-one:not(.bd-dark) .snd{font-size:3.6em;line-height:1.05}
 .bk-eight-oh-one.day-book .page:not(.has-wt) p{font-family:var(--hand);font-size:1.16em;line-height:1.28}
 .bk-eight-oh-one.day-book .page p i{text-decoration:underline;text-underline-offset:.12em}
 .bk-eight-oh-one.day-book .page.ph-page p,.bk-eight-oh-one.day-book .page.os-ded p{font-size:1.2em}

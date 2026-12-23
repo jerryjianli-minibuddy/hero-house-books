@@ -570,9 +570,9 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  how:[["Tell us a few things","Their name and age, two grown-ups, and who sleeps at the foot of the bed. Add your own photo and words if you like."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order."]],
  inside:["One story, about four minutes read aloud","A trick to do together: one hand, one eye, two hands, two eyes","An assistant who doesn't say who they are until the end","Pages with nothing on them but voices","Their name on the poster and over the bed","Your photos and words on the first and last pages"],
  faq:[["Do I have to add photos?","No. A spot you leave empty is left out, and the story reads fine without it."],["Is the dark page scary?","It's flat blue with a friendly voice in it. Everybody answers when your child calls."],["Does the child look like mine?","You pick the skin tone. A hooded towel fresh from the bath covers the hair."],["What if we don't have a dog?","Use the name of a stuffed one. It makes a very good assistant."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
- sample:{title:"{Kid} Can Make Anything Disappear", caption:"Sample book. {Kid} and the family are made up. Change the names above and somebody else disappears.", night:true, day:true, big:true, bleed:true, coverMax:1.12, spreads:[
+ sample:{title:"{Kid} Can Make Anything Disappear", caption:"Sample book. {Kid} and the family are made up. Change the names above and somebody else disappears.", night:true, day:true, big:true, bleed:true,coverInk:"light", coverMax:1.3, spreads:[
   [{img:"cover",lay:"s"},{html:`<h4>{Kid} Can Make Anything Disappear</h4><p class="small">Tonight only, and every night.</p>`}],
-  [{img:"d1",lay:"s",tags:[{t:"{Kid}",x:70,y:45,w:22,h:12,ink:"#b8321f",f:"caps"}]},{html:`<p>Good evening. I'm only the assistant. I hold the towel.</p><p>The one you came to see is {Kid}.</p>`}],
+  [{img:"d1",lay:"s",tags:[{t:"{Kid}",x:79.6,y:41,w:20,h:12,ink:"#b8321f",f:"caps"}]},{html:`<p>Good evening. I'm only the assistant. I hold the towel.</p><p>The one you came to see is {Kid}.</p>`}],
   [{img:"d2",lay:"s"},{html:`<p>{Kid} can make anything disappear. No wand. No hat. Only two hands.</p><p>First, a toothbrush.</p><p>One hand, one eye.<br>Two hands, two eyes.</p>`}],
   [{img:"d2b",lay:"s"},{cls:"bd-dark",html:`<p class="snd bd-soft">Gone.</p><p>"Open wide, {Kid}," said nothing at all.</p>`}],
   [{img:"d4",lay:"s"},{html:`<p>And... <b>back!</b></p><p>I've seen it every night, and I still don't know how {Kid} does it.</p><p>Last week we did {w:gone}. I'm still looking under the table.</p>`}],
@@ -582,14 +582,14 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"d8",lay:"s",wide:"l",html:`<p>And now the big one. I get nervous before the big one.</p>`,at:"t",ink:"light"},{img:"d8",lay:"s",wide:"r",html:`<p>The stairs. The bathtub. {B}. The whole house, please, {Kid}.</p>`,at:"t",ink:"light"}],
   [{cls:"bd-dark",html:`<p>One hand, one eye.<br>Two hands, two eyes.</p><p class="snd bd-soft">Gone.</p>`},{cls:"bd-dark",html:`<p>"Has anybody seen {Kid}?" said nobody.</p><p>"{Kid} was right here," said nobody else.</p>`}],
   [{img:"d10",lay:"s",wide:"l",html:`<p>And... <b>back!</b> All of it! Even the toothbrush.</p>`,at:"t",ink:"light"},{img:"d10",lay:"s",wide:"r",html:`<p>Bow, {Kid}.</p>`,at:"t",ink:"light"}],
-  [{img:"d11",lay:"s",tags:[{t:"{Kid}",x:50,y:22,w:30,h:10,ink:"#b8321f",f:"print"}]},{html:`<p>That was the end of the show.</p><p>{A} turned off the light.</p>`}],
+  [{img:"d11",lay:"s",tags:[{t:"{Kid}",x:23,y:25,w:28,h:12,ink:"#b8321f",f:"print"}]},{html:`<p>That was the end of the show.</p><p>{A} turned off the light.</p>`}],
   [{img:"d12",lay:"s"},{cls:"bd-dark",html:`<p class="snd bd-soft">Gone.</p><p>That wasn't {Kid}.</p><p>I was watching {Kid}'s hands the whole time.</p>`}],
   [{img:"d13",lay:"s"},{cls:"bd-dark",html:`<p>One hand, one eye.<br>Two hands, two eyes.</p><p>Nothing came back.</p><p>I don't have a page for this.</p>`}],
   [{cls:"bd-dark",html:`<p>"{A}?" said {Kid}.</p>`},{cls:"bd-dark",html:`<p>"Here, {Kid}," said {A}.</p><p>"{B}?"</p><p>"Here, {Kid}," said {B}.</p>`}],
   [{img:"d15",lay:"s",wide:"l",html:`<p>"{D}?"</p><p><i>Thump, thump.</i></p><p>That was me.</p>`,at:"tl",ink:"light"},{img:"d15",lay:"s",wide:"r"}],
   [{img:"d16",lay:"s"},{html:`<p>And then {Kid} did the hardest trick there is.</p><p>It has never been done by anybody awake.</p><p>No hands.</p><p>One eye.<br>Two eyes.</p>`}],
   [{cls:"bd-dark bd-one",html:`<p class="snd bd-soft">Gone.</p>`},{cls:"bd-dark",html:`<p>I stayed right here.</p><p>Assistants do.</p>`}],
-  [{img:"d18",lay:"s",wide:"l"},{img:"d18",lay:"s",wide:"r",html:`<p>And...</p><p class="snd">BACK!</p>`,at:"t",ink:"dark"}],
+  [{img:"d18",lay:"s"},{cls:"bd-one",html:`<p>And...</p><p class="snd">BACK!</p>`}],
   [{cls:"bd-one",html:`<p>Good morning, {Kid}.</p>`},{cls:"ph-page",html:`{ph:morning}<p>{w:morning}</p>`}]
  ]}},
  {id:"carry", draft:true, bed:true, back:"Lift with your knees.", backEs:"Doblen bien las rodillas.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same story, with their name in it."], photo:"The book Somebody Carry Nora on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"Somebody Carry Nora", short:"Somebody Carry Nora",

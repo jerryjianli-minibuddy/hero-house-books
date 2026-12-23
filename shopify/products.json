@@ -2738,5 +2738,61 @@
     }
    ]
   }
+ },
+ {
+  "handle": "it-was-quiet-until",
+  "input": {
+   "title": "It Was Quiet Until",
+   "handle": "it-was-quiet-until",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "siblings",
+    "book"
+   ],
+   "descriptionHtml": "<p>There was a time when you could hear the refrigerator. Then your kids came, one at a time. This is what happened to the house, and what happened on the one night it was quiet again.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for ages 3 to 7, two to five kids</strong></p><p>Every parent has wished for one quiet night. Then you get it, and you stand in the door of an empty bedroom. This is a book about that door, and it&rsquo;s funny most of the way there.</p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Each kid&rsquo;s name and the loudest thing they do, who was there first, and where they sleep over.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about six minutes read aloud</li><li>Every kid arrives on their own page, in order, with their own noise</li><li>A lot of sentences nobody gets to finish</li><li>A refrigerator</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>How many kids can be in it?</strong><br>Two to five. Each one gets their own page, oldest first.</p><p><strong>We had twins.</strong><br>Put them in the order they were born. They probably know it.</p><p><strong>What if the kids came to us another way?</strong><br>The book says each one came, and that the house was never the same. It doesn&rsquo;t say how.</p><p><strong>Can we add a page when there&rsquo;s a new baby?</strong><br>Not to a printed book. You can order a new one with one more name, and it will be louder.</p>",
+   "seo": {
+    "title": "It Was Quiet Until | Hero House Books",
+    "description": "A funny personalized book for siblings: every kid makes the house a little louder, and then comes one quiet night."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/used-to-be-quiet.webp",
+     "alt": "The book It Was Quiet Until Nora, Sam and June on a bedroom table beside a warm lamp, with a copy open to children in raincoats bursting through a door",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "59.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

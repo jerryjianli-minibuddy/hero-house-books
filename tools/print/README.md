@@ -83,7 +83,7 @@ Read the story first and put a spot only where it makes the story better: a phot
 
 1. `spots:[...]`, in story order. A photo: `{k:"tree",ratio:1,inch:1.6,frame:"frame-tree",win:[l,t,w,h],name,nameEs,note,noteEs}` (`inch` is its printed width, `win` the opening in the frame picture in %; no `frame` means it fills its place to the edges; `round:true` cuts the photo round, for a pot or a plate; `box:"640/800"` is the frame picture's shape if it isn't square). Words: `{k:"night",max:110,stop:true,name,nameEs,note,noteEs,def,defEs}` (`def` is our own line, used until they write theirs; `stop` adds a missing period). Add `over:true` when the photo goes on something already painted in the picture (the torn pieces in Very, Very Old): an empty spot then leaves the painting alone and shows only a small button on the site.
 2. Where they go:
-   - `k:"ded"` photo and words: the first page, across from the title. Nothing else to add.
+   - `k:"ded"` photo and words: the first page, across from the title. Nothing else to add. With `keep:true` on a `ded` or `end` word spot our words print there when the parent leaves it empty, also without a photo.
    - In a picture: `ph:[{k:"tree",x:40,y:7,w:20,h:20}]` (add `r:4` to tilt it) on that page, in % of the picture (x and w run 0 to 200 on a wide one).
    - In a page's text: `{w:night}` for words, `{ph:id}` for a small photo (put it last in the page; it sits at the top right), and `{if:tree|A photograph. }` for words that appear only with the photo. Add the same tokens in `assets/es.js`.
    - `end:{k:"sleep",title,titleEs}`: a photo that fills the last left page with their words across from it. The book needs two pages to spare before the colophon.

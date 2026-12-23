@@ -1592,6 +1592,7 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .chalk-book .spread .page.sib-sign{background:#f6eedb;color:#2b2a26}.chalk-book .page.sib-sign h4{color:#a8352a}
 /* pen on white paper: the word pages take the white of the pictures */
 .ink-book .spread,.ink-book .spread .page{background:#fdfdf8;color:#262521}
+.ink-book .page.art-page svg.name-tags{filter:none}
 .ink-book .page h4{color:#23334d}.ink-book .page .small{color:#6a675e}.ink-book .page .snd{color:#8b887d}
 .pic-todo{display:flex;align-items:center;justify-content:center;text-align:center;opacity:.5}
 

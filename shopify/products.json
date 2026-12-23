@@ -1062,6 +1062,62 @@
   }
  },
  {
+  "handle": "wave-nora",
+  "input": {
+   "title": "Wave, Nora!",
+   "handle": "wave-nora",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "bedtime",
+    "book"
+   ],
+   "descriptionHtml": "<p>Everybody asks the baby to wave goodbye, and the baby always does, as soon as they have gone. Then somebody waits at the door.</p><p><strong>Hardcover, 8.5 × 8.5 in, 28 pages, for ages 0 to 2</strong></p><p>Every baby who learns to wave does it too late. This book knows, and by the third goodbye your baby knows it, too, and waves before you turn the page.</p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name, who goes home after a visit, and how you say good night. Add your own photo and words if you like.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about two minutes read aloud</li><li>Four goodbyes to wave at, each one a little too late</li><li>The grandparent who goes home in the first pages and is still waving on the last</li><li>Your own way of saying good night</li><li>Their name above the towel hook and on the crib</li><li>A photo and your own words on the first page</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and the story reads fine without it.</p><p><strong>Is it a board book?</strong><br>No. It&rsquo;s a hardcover with paper pages, made for reading on a lap.</p><p><strong>Will the grown-ups look like us?</strong><br>You only see a coat, a hat, sleeves and hands, so they can be anybody&rsquo;s family. You pick the baby&rsquo;s skin color, and the baby is bald, so there&rsquo;s no hair to match.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "seo": {
+    "title": "Wave, Nora! | Hero House Books",
+    "description": "Everybody asks the baby to wave goodbye. The baby always does, one page too late, until somebody waits at the door."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/wave.webp",
+     "alt": "The book Wave, Nora! on a nightstand beside a warm lamp, with a copy open to the baby waving from the crib",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "somebody-has-to-go-first",
   "input": {
    "title": "Somebody Has to Go First",

@@ -435,7 +435,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"n9",lay:"s"},{html:`<p>"Here, {Kid}," said {A}.</p><p class="snd bd-soft">Bop.</p>`}],
   [{img:"n10",lay:"s"},{html:`<p><i>Snore,</i> went {A}.<br><i>Snore,</i> went {C}.<br><i>Snore,</i> went {D}.</p><p>Goodnight, {Kid}'s nose.</p>`}]
  ]}},
- {id:"wave", draft:true, bed:true, back:"{Kid} always waves goodbye. Just not yet.", backEs:"{Kid} siempre dice adiós. Pero todavía no.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same story, with their name in it."], photo:"The book Wave, Nora! on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"Wave, Nora!", short:"Wave, Nora!",
+ {id:"wave", bed:true, back:"{Kid} always waves goodbye. Just not yet.", backEs:"{Kid} siempre dice adiós. Pero todavía no.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same story, with their name in it."], photo:"The book Wave, Nora! on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"Wave, Nora!", short:"Wave, Nora!",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 0 to 2", card:"kidSun",
  tagline:"Everybody asks the baby to wave goodbye, and the baby always does, as soon as they have gone. Then somebody waits at the door.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 28 pages, one very short story, free shipping at $69",
@@ -457,7 +457,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"cover",lay:"s"},{html:`<h4>Wave, {Kid}!</h4><p class="small">For whoever is reading: ask for the wave. Then turn the page and wait.</p>`}],
   [{img:"w1",lay:"s"},{html:`<p>{C} was going home.</p><p>"Bye-bye, {Kid}! Wave!"</p><p>{Kid} looked at {C}'s hat.</p>`}],
   [{img:"w1b",lay:"s"},{html:`<p><i>Click,</i> went the door.</p><p>And {Kid} waved.</p>`}],
-  [{img:"w2",lay:"s"},{html:`<p>The bath was going home.</p><p>"Bye-bye, bath! Wave, {Kid}!"</p><p>{Kid} looked at a bubble.</p>`}],
+  [{img:"w2",lay:"s",tags:[{t:"{Kid}",x:25,y:21.6,w:30,h:18,ink:"#1d4668",f:"print"}]},{html:`<p>The bath was going home.</p><p>"Bye-bye, bath! Wave, {Kid}!"</p><p>{Kid} looked at a bubble.</p>`}],
   [{img:"w2b",lay:"s"},{html:`<p><i>Glug,</i> went the bath.</p><p>And {Kid} waved.</p>`}],
   [{img:"w3",lay:"s"},{html:`<p>The sun was going home.</p><p>"Bye-bye, sun! Wave, {Kid}!"</p><p>{Kid} looked at a spoon.</p>`}],
   [{img:"w3b",lay:"s"},{html:`<p><i>Pop,</i> went the streetlight.</p><p>And {Kid} waved.</p>`}],
@@ -465,7 +465,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{cls:"bd-dark",html:`<p><i>Click,</i> went the light.</p>`},{cls:"bd-dark",html:`<p>{A} went to the door.</p><p>And {A} stopped.</p>`}],
   [{img:"w6",lay:"s",wide:"l"},{img:"w6",lay:"s",wide:"r"}],
   [{img:"w7",lay:"s"},{cls:"bd-dark",html:`<p>And {A} waved back.</p>`}],
-  [{img:"w8",lay:"s"},{cls:"bd-dark",html:`<p>{Night}, {Kid}.</p>`}]
+  [{img:"w8",lay:"s",tags:[{t:"{Kid}",x:17.3,y:37.2,w:16,h:9,ink:"#1d4668",f:"print"}]},{cls:"bd-dark",html:`<p>{Night}, {Kid}.</p>`}]
  ]}},
  {id:"good-dad", draft:true, bed:true, back:"It isn't dropping. It's training.", backEs:"No se le cae. Está entrenando a alguien.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same story, with their name in it."], photo:"The book Good Dad! on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"Good Dad!", short:"Good Dad!",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 0 to 2", card:"kidSun",

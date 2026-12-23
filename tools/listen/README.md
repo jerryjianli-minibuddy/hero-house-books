@@ -30,4 +30,4 @@ Setup once per machine: `pip install sherpa-onnx soundfile numpy cryptography`, 
 - The file is encrypted (AES-GCM) and sits on the public `listen` branch. The key is only in the printed code, after `#`, which browsers never send. The file's name comes from the key by a one-way sum. Without the book it is random bytes with no name on it.
 - Anyone who holds the book, or gets a photo of the code, can listen. That's the same as reading the book.
 - `listen.py remove` takes a reading off. The branch's history keeps the locked bytes.
-- The first real publish needs the branch: `gh api repos/<repo>/git/refs -f ref=refs/heads/listen -f sha=<any commit>`. Not made yet.
+- The `listen` branch is made by the first `publish`. It does not exist yet.

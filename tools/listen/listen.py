@@ -7,14 +7,13 @@
 
 read.json is written by tools/print/make-story-book.mjs and make-art-book.mjs: the words that print are the words that are read.
 """
-import base64, difflib, hashlib, json, os, re, secrets, struct, subprocess, sys, tempfile
+import base64, difflib, hashlib, json, os, re, secrets, struct, subprocess, sys, tempfile, time
 from concurrent.futures import ProcessPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(f'{HERE}/config.json'))
 BRANCH = os.environ.get('HH_LISTEN_BRANCH', CFG['branch'])
 MODELS = os.environ.get('HH_VOICE_MODELS', os.path.expanduser('~/voice-models'))
-REPO = 'jerryjianli-minibuddy/hero-house-books'
 SR = 24000
 
 
@@ -181,30 +180,42 @@ def lock(d, r, marks):
 
 
 # ---------------------------------------------------------------- online
-def api(method, path, body=None):
-    with tempfile.NamedTemporaryFile('w', suffix='.json') as f:
-        json.dump(body or {}, f); f.flush()
-        r = subprocess.run(['gh', 'api', '-X', method, f'repos/{REPO}/contents/{path}' + (f'?ref={BRANCH}' if method == 'GET' else '')] + (['--input', f.name] if body else []), capture_output=True, text=True)
-    return json.loads(r.stdout) if r.returncode == 0 and r.stdout else None, r.stderr.strip()
+def git(d, *a, ok=False, text=None):
+    r = subprocess.run(['git', '-C', d, '-c', 'user.name=Hero House Books', '-c', 'user.email=noreply@anthropic.com', *a], input=text, capture_output=True, text=True)
+    if r.returncode and not ok: die(f'git {a[0]}: ' + r.stderr.strip()[-300:])
+    return r.stdout.strip() if not r.returncode else None
+
+
+def change(name, f):
+    """Puts file f on the readings' branch as <name>, or takes <name> off when f is None. Only the list of files is fetched, not the other readings."""
+    url = git(HERE, 'remote', 'get-url', 'origin')
+    for n in range(4):
+        with tempfile.TemporaryDirectory() as t:
+            git(t, 'init', '-q'); git(t, 'remote', 'add', 'origin', url)
+            there = git(t, 'ls-remote', '--heads', 'origin', f'refs/heads/{BRANCH}'); tip = None
+            if there:
+                git(t, 'fetch', '-q', '--depth', '1', '--filter=blob:none', 'origin', BRANCH); tip = git(t, 'rev-parse', 'FETCH_HEAD'); git(t, 'read-tree', tip)
+            if f is None:
+                if not git(t, 'ls-files', name): return False
+                git(t, 'update-index', '--force-remove', name)
+            else: git(t, 'update-index', '--add', '--cacheinfo', f'100644,{git(t, "hash-object", "-w", os.path.abspath(f))},{name}')
+            c = git(t, 'commit-tree', git(t, 'write-tree', '--missing-ok'), *(['-p', tip] if tip else []), text='Readings\n')
+            if git(t, 'push', '-q', 'origin', f'{c}:refs/heads/{BRANCH}', ok=True) is not None: return True
+        time.sleep(2 ** (n + 1))  # somebody else published in between, or the network
+    die(f'could not push to the "{BRANCH}" branch')
 
 
 def cmd_publish(d, args):
-    r = json.load(open(f'{d}/read.json')); name = names(r['key'])[1]; f = f'{d}/{name}.bin'
-    if not os.path.exists(f): die('make the reading first')
-    old, _ = api('GET', name + '.bin')
-    body = {'message': 'A reading', 'branch': BRANCH, 'content': base64.b64encode(open(f, 'rb').read()).decode()}
-    if old: body['sha'] = old['sha']
-    ok, err = api('PUT', name + '.bin', body)
-    if not ok: die(f'could not put it on the "{BRANCH}" branch: {err[-300:]}')
+    r = json.load(open(f'{d}/read.json')); name = names(r['key'])[1] + '.bin'
+    if not os.path.exists(f'{d}/{name}'): die('make the reading first')
+    change(name, f'{d}/{name}')
     j = json.load(open(f'{d}/reading.json')); j['published'] = True; json.dump(j, open(f'{d}/reading.json', 'w'), indent=1)
     print(f'ONLINE. The code on page 1 plays it: {r["url"]}')
 
 
 def cmd_remove(d, args):
-    r = json.load(open(f'{d}/read.json')); name = names(r['key'])[1]; old, _ = api('GET', name + '.bin')
-    if not old: print('nothing online for this book'); return
-    ok, err = api('DELETE', name + '.bin', {'message': 'Take a reading off', 'branch': BRANCH, 'sha': old['sha']})
-    print('taken off' if ok else 'STOP: ' + err[-300:])
+    r = json.load(open(f'{d}/read.json'))
+    print('taken off' if change(names(r['key'])[1] + '.bin', None) else 'nothing online for this book')
 
 
 if __name__ == '__main__':

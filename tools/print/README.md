@@ -94,3 +94,9 @@ Read the story first and put a spot only where it makes the story better: a phot
 5. Frames are cut from the book's own pictures, never drawn by code.
 
 The site, the order steps, the checkout list and the print file pick all of this up by themselves. Test with every spot full, every spot empty, and very long names and words.
+
+### Books made of the customer's own answers (`own:true`)
+
+Two Sides of Us works differently: its questions, example answers and pictures live in `assets/books/two-sides/book.js` (Spanish in `assets/es.js`), and `HHBook.spots` in `assets/book.js` turns every answer, caption, photo page and drawing into a spot. There is no `spots` list to write. To give another answers book the same, add `own:true` in `gifts.js` and load `photos.js` before `site.js` on its page; a page type other than `side`, `pair`, `photo`, `art`, `cover` and `back` first needs a line in `HHBook.spots`.
+
+Print it with the same command, `node make-story-book.mjs order.json out`. The order's `words` and `photos` use the spots' keys (`HHPhotos.order()` on the site gives them), plus `"style":"sketch"` or `"classic"`. Our example answers never print: an answer, caption or photo page left empty stops the order and is listed by name. A drawing or the cover picture may stay.

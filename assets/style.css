@@ -1710,3 +1710,16 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .ws-grp>summary::after{content:"+";font-size:24px;line-height:1;color:var(--muted,#5c5668)}.ws-grp[open]>summary::after{content:"\2212"}
 .ws-grp>summary b{flex:1;font-family:var(--display);font-size:18px}.ws-grp>summary small{color:var(--muted,#5c5668)}
 .ws-grp>.notice{margin:0 0 12px}.ws-card small:empty{display:none}
+
+/* a child's book (kidArt): an empty spot is a frame to draw in, on the site and in print */
+.hb-blank{display:grid;place-items:end center;box-sizing:border-box;width:76%;aspect-ratio:1;border:.5cqw dashed #b9b3a6;border-radius:2cqw;background:#fffdf8;color:#6d675c;padding:4cqw}
+.hb-blank em{font-family:var(--hand);font-style:normal;font-size:5cqw;line-height:1.15;text-align:center}
+.hb-blank.wide{width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;background:#f1ece1;place-items:center}
+.ws-q{margin-top:8px}.ws-q summary{cursor:pointer;font-size:14px;color:var(--accent)}.ws-q input{width:100%;box-sizing:border-box;margin:8px 0;font:16px/1.4 var(--body);padding:10px 12px;border:1.5px solid var(--line);border-radius:10px}.ws-more{display:flex;flex-wrap:wrap;gap:6px}.ws-more .btn{font-size:14px;padding:8px 12px;min-height:40px;text-align:left}
+.hb-q .ws{text-decoration:none;border-bottom:0}
+.md-fig .hb-book{width:100%}
+.hb-window .hb-blank{width:100%;height:100%;border:0;border-radius:0;place-items:center}
+.hb-hand .hb-blank{width:66%}
+.hb-art .ph-own .hb-blank{width:76%}
+.hb-hand .ph-own{width:100%;height:auto;display:flex;justify-content:center}
+.hb-classic .hb-blank em{font-family:var(--story);font-style:italic}

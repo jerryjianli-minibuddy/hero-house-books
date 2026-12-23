@@ -12,12 +12,13 @@ ES.W=W;
 /* Spanish tokens, added on top of the English ones from vars(). English keys that art uses (Kind, Sib) stay English. */
 ES.vars=function(g,o){
   const x=Object.assign({},o);
-  const fem=/^(Mom|Grandma)$/.test(o.Rel||"")||o.Role==="Grandma";
+  const kin=o.RelIs||o.Rel||"",fem=/^(Mom|Grandma)$/.test(kin)||o.Role==="Grandma";
   if(o.Rel!==undefined){x.Rel=OPT[o.Rel]||o.Rel;x.rel=x.Rel.toLowerCase();}
   Object.assign(x,{He:fem?"Ella":"Él",he:fem?"ella":"él",oa:fem?"a":"o",Este:fem?"Esta":"Este",elMejor:fem?"la mejor":"el mejor",
     spouse:o.Role==="Grandma"?"abuelo":"abuela",Spouse:o.Role==="Grandma"?"Abuelo":"Abuela",peq:o.Role==="Grandma"?"pequeña":"pequeño",
-    Other:{Mom:"Abuela",Dad:"Abuelo",Grandma:"Mamá",Grandpa:"Papá"}[o.Rel]||"Abuela",
-    Copy:/^grand/i.test(o.Rel||"")?"Mamá y Papá":"los abuelos",CopyShort:/^grand/i.test(o.Rel||"")?"Mamá y Papá":"los abuelos"});
+    Other:{Mom:"Abuela",Dad:"Abuelo",Grandma:"Mamá",Grandpa:"Papá"}[kin]||"Abuela",
+    Copy:/^grand/i.test(kin)?"Mamá y Papá":"los abuelos",CopyShort:/^grand/i.test(kin)?"Mamá y Papá":"los abuelos"});
+  if(o.Ttl!==undefined)x.BookTitle=o.Ttl==="All About"?`Todo sobre ${x.Rel}`:`${x.Rel}, según ${o.Kid}`;
   if(o.Age!==undefined){const a=+o.Age||0;x.AgeWord=W[a];x.AgeWordCap=cap(W[a]);
     x.YearTitle=a===0?"El año en que naciste":`El año en que cumpliste ${W[a]}`;
     x.Candles=a===0?"Todavía sin velitas. Un gorrito muy chiquito":(a===1?"Una velita":cap(W[a])+" velitas")+", unos dientes flojos, una bici nueva";
@@ -63,7 +64,7 @@ ES.vars=function(g,o){
 const g={};
 g["in-my-words"]={name:"En sus propias palabras",forLine:"Para mamá, papá o un abuelo, de parte de los niños",
  tagline:"Tu hijo describe a mamá, a papá o a un abuelo con sus propias palabras. Cada respuesta va en el libro tal como la dijo, junto a sus propios dibujos.",
- f:{Rel:["El libro es sobre"],Kid:["Nombre del niño o la niña"],Age:["Edad"]},
+ f:{Rel:["El libro es sobre"],Call:["Cómo le dice, si es otro nombre, como Mami o Tata (opcional)"],Ttl:["El título"],Kid:["Nombre del niño o la niña"],Age:["Edad"]},
  pair:[["Una copia para {Copy}","El mismo libro, para que {Copy} también tengan uno."],["Un segundo libro sobre {Other}","{Kid} contesta otras preguntas sobre {Other}. Otros 15 minutos, un libro nuevo."]],
  sample:{title:"{Rel}, según {Kid}",caption:"Libro de muestra. {Kid}, {Rel} y los dibujos son inventados.",spreads:[]}};
 g["fridge-gallery"]={name:"Mi primer libro de arte",forLine:"Para el artista, y para los abuelos que quieren copia",
@@ -367,28 +368,29 @@ ES.names={leo:["latín","león"],maya:["griego y sánscrito","en griego, Maia qu
 /* The two finished example books, word for word in Spanish. Same pictures, same pages. */
 ES.books={};
 ES.books["in-my-words"]={
- title:"{Rel}, según {Kid}",forLine:"Para {Rel}, de {Kid}",
+ kidArt:true,
+ title:"{BookTitle}",forLine:"Para {Rel}, de {Kid}",
  spreads:[
   [{t:"back",quote:"“Hasta la luna y de regreso. Y otra vez a la luna. Y luego a casa de la abuela.”",who:"{Kid}, {Age} años"},
    {t:"cover",art:"draw-cover",by:"Palabras y dibujos de {Kid}, {Age} años",alt:"Dibujo en crayón de {Rel} con {Kid} en los hombros"}],
   [{t:"title",sub:"Palabras y dibujos de {Kid}, {Age} años"},
-   {t:"note",lines:["Cada palabra de este libro es de {Kid}.","Le hicimos veinte preguntas en la mesa de la cocina, una semana de abril. Aquí están sus respuestas favoritas, tal como las dijo.","Los dibujos también son de {Kid}."]}],
-  [{t:"photo",src:"photo-steps",slot:0,cap:"{Este} es mi {rel}.",alt:"Un papá y su hijo en los escalones de atrás, con dibujos en crayón de una corona, una capa, un sol y un dinosaurio"},
+   {t:"note",lines:["Cada palabra de este libro es de {Kid}.","Los grandes hicieron las preguntas. {Kid} contestó, y lo escribimos tal como lo dijo.","Los dibujos también son de {Kid}."]}],
+  [{t:"photo",src:"photo-steps",word:"MI HÉROE",slot:0,cap:"{Este} es mi {rel}.",alt:"Un papá y su hijo en los escalones de atrás, con dibujos en crayón de una corona, una capa, un sol y un dinosaurio"},
    {t:"qa",q:"¿Quién es tu {rel}?",a:"“Es mi {rel}. Es muy alt{oa} y sus abrazos son de los apachurrados.”"}],
   [{t:"qa",q:"¿Qué hace {Rel} todo el día?",a:"“Se va a trabajar, escribe en la computadora y toma café. Luego vuelve a casa y otra vez es mi {rel}.”"},
    {t:"art",src:"draw-work",tilt:"r",alt:"Dibujo en crayón de papá en la computadora con una taza de café"}],
-  [{t:"photo",src:"photo-kitchen",slot:1,alt:"Papá e hijo volteando hot cakes, con un gorro de chef en crayón dibujado en la foto"},
+  [{t:"photo",src:"photo-kitchen",word:"¡ÑAM!",slot:1,alt:"Papá e hijo volteando hot cakes, con un gorro de chef en crayón dibujado en la foto"},
    {t:"qa",q:"¿En qué es muy buen{oa} {Rel}?",a:"“En los hot cakes. Y en encontrar cosas. Y en estornudar súper fuerte.”"}],
   [{t:"qa",q:"¿En qué es mal{oa} {Rel}?",a:"“En las escondidas. Se le ven los pies.”"},
    {t:"art",src:"draw-hideseek",tilt:"l",alt:"Dibujo en crayón de unos pies asomándose debajo de una cortina"}],
   [{t:"art",src:"draw-chicken",tilt:"r",alt:"Dibujo en crayón de un papá y un niño bailando el baile del pollito"},
    {t:"qa",q:"¿Qué hace reír a {Rel}?",a:"“Cuando bailo el baile del pollito. Siempre. Hasta la vez número cien.”"}],
   [{t:"qa",big:true,q:"¿Cuántos años tiene {Rel}?",a:"“Treinta y algo. O a lo mejor cien.”"},
-   {t:"qa",big:true,q:"¿Qué es lo que más dice {Rel}?",a:"“Cinco minutitos más.” Y “¿Dónde están mis llaves?”"}],
-  [{t:"photo",src:"photo-lake",slot:2,alt:"Papá e hijo haciendo rebotar piedras en un lago, con dibujos en crayón de un pez y un pato"},
+   {t:"qa",big:true,q:"¿Qué es lo que más dice {Rel}?",a:"“‘Cinco minutitos más.’ Y ‘¿Dónde están mis llaves?’”"}],
+  [{t:"photo",src:"photo-lake",word:"¡SPLASH!",slot:2,alt:"Papá e hijo haciendo rebotar piedras en un lago, con dibujos en crayón de un pez y un pato"},
    {t:"qa",q:"¿Qué es lo que más te gusta hacer con {Rel}?",a:"“Ir al lago a aventar piedras. Sus piedras rebotan cuatro veces. Las mías se hunden.”"}],
   [{t:"qa",q:"¿Qué hace {Rel} cuando tienes miedo?",a:"“Se sienta en el piso junto a mi cama hasta que me duermo. Cree que no sé que está ahí, pero sí sé.”"},
-   {t:"photo",src:"photo-bedtime",slot:3,alt:"Papá sentado en el piso junto a la cama de su hijo dormido, con una luna en crayón dibujada en la foto"}],
+   {t:"photo",src:"photo-bedtime",word:"Zzz",slot:3,alt:"Papá sentado en el piso junto a la cama de su hijo dormido, con una luna en crayón dibujada en la foto"}],
   [{t:"art",src:"draw-bear",tilt:"l",alt:"Dibujo en crayón de un oso grande y amigable abrazando a un niño"},
    {t:"qa",q:"Si {Rel} fuera un animal, ¿qué sería?",a:"“Un oso. Uno bueno. Gruñe en las mañanas, pero da los mejores abrazos.”"}],
   [{t:"qa",q:"¿Cuánto quieres a {Rel}?",a:"“Hasta la luna y de regreso. Y otra vez a la luna. Y luego a casa de la abuela.”"},
@@ -396,7 +398,7 @@ ES.books["in-my-words"]={
   [{t:"hand",src:"handprint",cap:"La mano de {Kid}, a los {Age} años"},
    {t:"qa",big:true,q:"¿Qué le quieres decir a {Rel}?",a:"“Gracias por los hot cakes. Eres {elMejor} {rel} de todo el mundo y también de América.”"}],
   [{t:"reply",title:"Ahora te toca a ti, {Rel}",sub:"Escríbele a {Kid} aquí. Algún día tendrá edad para leerlo."},
-   {t:"end",lines:["Este libro lo hizo {Kid}, a los {Age} años,","con un poquito de ayuda de los grandes.","Grabado en la mesa de la cocina, abril de 2027."]}]
+   {t:"end",lines:["Este libro lo hizo {Kid}, a los {Age} años,","con un poquito de ayuda de los grandes."],when:"Grabado en la mesa de la cocina, abril de 2027."}]
  ]};
 ES.books["two-sides"]={
  title:"Dos versiones de nosotros",styles:[["sketch","Acuarela"],["classic","Clásico"]],doodles:"ink",forLine:"Para nosotros dos",madeBy:"{A} y {B}",

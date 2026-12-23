@@ -1062,6 +1062,118 @@
   }
  },
  {
+  "handle": "the-first-big-bedtime-book",
+  "input": {
+   "title": "The First Big Bedtime Book",
+   "handle": "the-first-big-bedtime-book",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "bedtime",
+    "book"
+   ],
+   "descriptionHtml": "<p>Three whole stories in one book: The Other Sock, The Keys Are Asleep, and Wave. For the child who says \"book\" when the book is over.</p><p><strong>Hardcover, 8.5 × 8.5 in, 98 pages, for ages 1 to 4</strong></p><p>At this age the end is only the place where you start again. Between the stories somebody says \"The end,\" and somebody else says \"Book.\" You know who wins.</p><h3>How it works</h3><ol><li><strong>Tell us a few things once.</strong> Their name, their people, their colors. Every story uses the same ones.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A thick hardcover, printed in the USA.</li></ol><h3>Inside the book</h3><ul><li>The Other Sock: everybody looks for it, and the baby knows where it is</li><li>The Keys Are Asleep: they were tired, and somebody had to put them to bed</li><li>Wave: a goodbye that always comes a little too late</li><li>One small argument about the words \"The end\"</li><li>The same names, faces and pajamas all the way through</li><li>Up to six of your own photos, two of them on the wall and the refrigerator, and your own words</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and the stories read fine without it.</p><p><strong>We already have one of these stories.</strong><br>Then this may not be the one for you. The stories are the same as in the single books, with your names in them.</p><p><strong>Is it a board book?</strong><br>No. It&rsquo;s a hardcover with paper pages, made for reading on a lap.</p><p><strong>Do the stories look alike?</strong><br>No, and that&rsquo;s on purpose. One is cut paper, one is colored pencil and one is print.</p><p><strong>Is it cheaper than three books?</strong><br>Yes. The three stories cost less together than two of them apart.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "seo": {
+    "title": "The First Big Bedtime Book | Hero House Books",
+    "description": "Three whole personalized bedtime stories in one thick hardcover for ages 1 to 4, with your child in all of them."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/first-big-bedtime.webp",
+     "alt": "The First Big Bedtime Book on a nightstand beside a warm lamp",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "79.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "the-big-bedtime-book",
+  "input": {
+   "title": "The Big Bedtime Book",
+   "handle": "the-big-bedtime-book",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "bedtime",
+    "book"
+   ],
+   "descriptionHtml": "<p>Three whole stories in one book: The Goat Who Had a Reason, Grandma&rsquo;s House Thinks I&rsquo;m Mom, and Goodnight, Little Hero. For the child who says \"one more.\"</p><p><strong>Hardcover, 8.5 × 8.5 in, 124 pages, for ages 4 to 8</strong></p><p>There&rsquo;s always one more. This book knows it. Between the stories somebody asks for another one, and wins. By the end, it isn&rsquo;t the child who&rsquo;s asking.</p><h3>How it works</h3><ol><li><strong>Tell us a few things once.</strong> Their name, their people, their colors. Every story uses the same ones.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A thick hardcover, printed in the USA.</li></ol><h3>Inside the book</h3><ul><li>The Goat Who Had a Reason: a dream, from the beginning for once</li><li>Grandma&rsquo;s House Thinks I&rsquo;m Mom: the noises are looking for somebody else</li><li>Goodnight, Little Hero: somebody has to put Bedtime to bed</li><li>One argument about one more story, all the way through the book</li><li>The same names, faces and favorite color in all three</li><li>Up to nine of your own photos, and your own words in every story</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and the stories read fine without it.</p><p><strong>We already have one of these stories.</strong><br>Then this may not be the one for you. The stories are the same as in the single books, with your names in them.</p><p><strong>Do the stories look alike?</strong><br>No, and that&rsquo;s on purpose. One is ink, one is pencil and one is watercolor. Your child is in all of them.</p><p><strong>Is it cheaper than three books?</strong><br>Yes. The three stories cost less together than two of them apart.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "seo": {
+    "title": "The Big Bedtime Book | Hero House Books",
+    "description": "Three whole personalized bedtime stories in one thick hardcover for ages 4 to 8, with your child in all of them."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/big-bedtime.webp",
+     "alt": "The Big Bedtime Book on a nightstand beside a warm lamp",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "89.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "wave-nora",
   "input": {
    "title": "Wave, Nora!",

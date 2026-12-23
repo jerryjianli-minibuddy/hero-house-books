@@ -1801,4 +1801,5 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 
 /* pen and flat color on white paper (The One-Second Ouch): white pages, black headings; red is kept for the one word */
 .pen-book .spread .page,.pen-book .spread .page.img-page{background:#fff;color:#1d1d1d}
+.pen-book .page.art-page svg{filter:none}
 .pen-book .page h4,.pen-book .page:not(.has-wt) .gn-last{color:#1d1d1d}

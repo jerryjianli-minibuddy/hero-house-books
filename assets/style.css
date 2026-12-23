@@ -1854,3 +1854,14 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .ink-book .page.corr-big p:first-child{font-size:1.9em;line-height:1.2}
 .night-book .spread .page.ph-below .ph-in-page{position:static;width:34%;aspect-ratio:1;margin:.7em auto 0;transform:rotate(-2deg)}
 .night-book .spread .page.hand-page{justify-content:flex-start}
+/* more ready words to tap */
+.ws-alts{display:grid;gap:6px;margin-top:8px}.ws-alts button{text-align:left;font:15px/1.4 var(--body);padding:10px 12px;border:1px solid var(--line,#cfc8b8);border-radius:10px;background:none;color:inherit;cursor:pointer}
+.ws-alts button:hover,.ws-alts button:focus-visible{border-color:var(--accent)}.ws-alts button[aria-pressed=true]{border:2px solid var(--accent);padding:9px 11px}
+/* second set of gift books: a very big word, reports, lists and a class list */
+.night-book .page .feet{font-family:var(--display);font-weight:700;font-size:3.6em;line-height:1}
+.night-book .page.report .said{font-family:var(--hand);font-weight:600;font-size:1.7em;line-height:1.12;color:#1e2a5a;margin-bottom:.5em}
+.night-book .page .und{font-family:var(--display);font-style:italic;font-size:.86em;opacity:.75}
+.night-book .page .lst{padding-left:1.3em;display:grid;gap:.6em}
+.night-book .page .drawer td{padding:.1em .3em;border-bottom:1px solid #0002;font-size:.92em}.night-book .page .drawer td:first-child{width:36%;font-family:var(--hand);font-weight:700;font-size:1.15em;white-space:nowrap}
+.night-book .page .ln{display:inline-block;width:11em;border-bottom:1.5px solid currentColor;opacity:.4}
+.night-book .page .drawer.tight td{padding:0 .3em;line-height:1.15}.night-book .page .drawer.tight td:first-child{font-size:1em}

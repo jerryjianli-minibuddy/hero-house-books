@@ -1723,3 +1723,13 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .hb-art .ph-own .hb-blank{width:76%}
 .hb-hand .ph-own{width:100%;height:auto;display:flex;justify-content:center}
 .hb-classic .hb-blank em{font-family:var(--story);font-style:italic}
+
+/* a private link for the partner's side */
+.side-box{display:grid;gap:10px;margin:0 0 14px;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.side-box p{margin:0}.side-box .side-msg:empty,.side-box .side-in:empty{display:none}
+.side-acts{display:flex;flex-wrap:wrap;gap:8px}
+.side-msg input{width:100%;box-sizing:border-box;font:16px/1.4 var(--body);padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;margin-top:6px}
+.side-in-note{margin:0;padding:12px 14px;border-radius:10px;background:#e4efeb;color:#17423e;font-weight:600}
+.side-page ol.ph-cards{padding:0;margin:0;list-style:none}
+.ws-seal{opacity:.55;font-style:italic}
+.ph-cards[hidden]{display:none}

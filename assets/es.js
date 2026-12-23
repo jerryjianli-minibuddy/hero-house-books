@@ -406,7 +406,7 @@ ES.books["two-sides"]={
   [{t:"back",quote:"“Todavía guardo la multa de estacionamiento en mi cartera.”",who:"{A}, año {Years}"},
    {t:"cover",art:"draw-cover",by:"{A} y {B}, {Years} años",alt:"Dibujo en acuarela de dos tazas de café en una ventana, con el vapor formando un corazón"}],
   [{t:"title",sub:"{A} y {B}, con sus propias palabras"},
-   {t:"note",lines:["Les hicimos a {A} y a {B} las mismas doce preguntas, a cada quien por su lado, con una semana de diferencia.","Ninguno ha visto las respuestas del otro.","Hasta hoy."]}],
+   {t:"note",lines:["Les hicimos a {A} y a {B} las mismas doce preguntas, por separado.","Ninguno ha visto las respuestas del otro.","Hasta hoy."]}],
   [{t:"side",who:"{A}",q:"¿Cómo se conocieron?",a:"“En una carnita asada de un amigo. {B} le estaba explicando a toda la mesa por qué la cátsup va en el refri. No estuve de acuerdo a propósito, para seguir platicando.”"},
    {t:"side",who:"{B}",q:"¿Cómo se conocieron?",a:"“En la carnita asada de Jo. {A} perdió una discusión sobre la cátsup conmigo y luego me pidió mi número, como buen perdedor.”"}],
   [{t:"photo",src:"photo-early",slot:0,cap:"Los primeros días",alt:"Una pareja joven riéndose en una banca del parque al atardecer"},

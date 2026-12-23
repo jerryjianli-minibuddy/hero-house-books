@@ -9,7 +9,7 @@
   [{t:"back",quote:"“I still keep the parking ticket in my wallet.”",who:"{A}, year {Years}"},
    {t:"cover",art:"draw-cover",by:"{A} and {B}, {Years} years",alt:"Watercolor sketch of two coffee mugs on a windowsill, their steam curling into one heart"}],
   [{t:"title",sub:"{A} and {B}, in their own words"},
-   {t:"note",lines:["We asked {A} and {B} the same twelve questions, one at a time, a week apart.","Neither one has seen the other’s answers.","Until now."]}],
+   {t:"note",lines:["We asked {A} and {B} the same twelve questions, separately.","Neither one has seen the other’s answers.","Until now."]}],
   [{t:"side",who:"{A}",q:"How did you two meet?",a:"“A friend’s barbecue. {B} was explaining to a whole table why ketchup belongs in the fridge. I disagreed on purpose so we’d keep talking.”"},
    {t:"side",who:"{B}",q:"How did you two meet?",a:"“At Jo’s barbecue. {A} lost an argument about ketchup to me and then asked for my number like a good loser.”"}],
   [{t:"photo",src:"photo-early",slot:0,cap:"The early days",alt:"A young couple laughing together on a park bench in late afternoon light, with small white ink doodles of a heart and leaves"},

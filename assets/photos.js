@@ -1,20 +1,21 @@
 /* Photo and word spots in a ready-made book (Jian, Dec 22): the parent adds a photo, moves it with a finger, pinches to zoom, and it drops into the page.
-   Photos never leave the device here: they sit in this browser for a day so they survive going from the book's page to the order page.
+   Photos never leave the device here: they sit in this browser for up to 14 days, long enough for a partner to answer their questions, and survive going from the book's page to the order page.
+   sealed = a partner's answers that came back in a link: kept and printed, but not shown until somebody opens them.
    A photo spot is {k, ratio (width / height), inch (printed width), ...}; a word spot is {k, max (letters), def, ...}. A crop is {x,y,w,h,rot}: fractions of the photo after turning it by rot degrees.
    The print tool (tools/print/story-book.html) crops the original with the same function, so the book prints what the parent saw. */
 (function(){
 const ES=()=>new URLSearchParams(location.search).get("lang")==="es"||document.documentElement.lang==="es",L=(a,b)=>ES()?b:a;
-const S={book:"",pics:{},words:{}},DAY=864e5,tell=()=>document.dispatchEvent(new CustomEvent("hh-photo"));
-/* ---- kept in this browser for a day ---- */
+const S={book:"",pics:{},words:{},sealed:{}},KEEP=14*864e5,tell=()=>document.dispatchEvent(new CustomEvent("hh-photo"));
+/* ---- kept in this browser ---- */
 const db=()=>new Promise((ok,no)=>{const r=indexedDB.open("hh-photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});
 async function tx(mode,f){try{const d=await db();return await new Promise((ok,no)=>{const t=d.transaction("p",mode),q=f(t.objectStore("p"));t.oncomplete=()=>{d.close();ok(q&&q.result);};t.onerror=t.onabort=()=>{d.close();no(t.error);};});}catch(e){return undefined;}}
 let wait=null;
-const save=()=>{const book=S.book;if(!book)return;clearTimeout(wait);const v={t:Date.now(),words:Object.assign({},S.words),pics:Object.fromEntries(Object.entries(S.pics).map(([k,p])=>[k,{file:p.file,name:p.name,crop:p.crop}]))};
-  wait=setTimeout(()=>tx("readwrite",s=>Object.keys(v.pics).length||Object.keys(v.words).length?s.put(v,book):s.delete(book)),50);};
+const save=()=>{const book=S.book;if(!book)return;clearTimeout(wait);const v={t:Date.now(),words:Object.assign({},S.words),sealed:Object.assign({},S.sealed),pics:Object.fromEntries(Object.entries(S.pics).map(([k,p])=>[k,{file:p.file,name:p.name,crop:p.crop}]))};
+  wait=setTimeout(()=>tx("readwrite",s=>Object.keys(v.pics).length||Object.keys(v.words).length||Object.keys(v.sealed).length?s.put(v,book):s.delete(book)),50);};
 async function use(book,slots){S.book=book;
-  await tx("readwrite",s=>{const c=s.openCursor();c.onsuccess=()=>{const x=c.result;if(!x)return;if(!x.value||Date.now()-x.value.t>DAY)x.delete();x.continue();};});
+  await tx("readwrite",s=>{const c=s.openCursor();c.onsuccess=()=>{const x=c.result;if(!x)return;if(!x.value||Date.now()-x.value.t>KEEP)x.delete();x.continue();};});
   const v=await tx("readonly",s=>s.get(book));if(!v)return;
-  S.words=Object.assign(typeof v.words==="string"?(v.words?{ded:v.words}:{}):v.words||{},S.words);
+  S.words=Object.assign(typeof v.words==="string"?(v.words?{ded:v.words}:{}):v.words||{},S.words);S.sealed=Object.assign({},v.sealed,S.sealed);
   for(const k in v.pics){if(S.pics[k])continue;try{const p=v.pics[k],im=await load(p.file);if(!S.pics[k])S.pics[k]={file:p.file,name:p.name,crop:p.crop,url:await cut(im,p.crop),src:im.src};
       const s=(slots||[]).find(x=>x.k===k);if(s){const v=check(im,p.crop,s);Object.assign(S.pics[k],{level:v.level,text:v.text});}}catch(e){}}
   tell();}
@@ -100,7 +101,9 @@ function write(slot,now,done){if(dlg)return;const d=dlg=document.createElement("
 /* ---- a book's spots ---- */
 const put=k=>p=>{const o=S.pics[k];if(o)URL.revokeObjectURL(o.url);S.pics[k]=p;save();tell();};
 window.HHPhotos={use,cropCanvas,check,load,
-  get:k=>S.pics[k],words:k=>S.words[k]||"",
+  get:k=>S.pics[k],words:k=>S.words[k]||"",sealed:k=>!!S.sealed[k],
+  seal(o){Object.assign(S.sealed,o);save();tell();},
+  unseal(keys){keys.forEach(k=>{if(S.sealed[k]){S.words[k]=S.sealed[k];delete S.sealed[k];}});save();tell();},
   setWords(slot,t){t=String(t).replace(/\s+/g," ").slice(0,slot.max);if(t.trim())S.words[slot.k]=t;else delete S.words[slot.k];save();tell();},
   /* now: the words the page shows when the parent hasn't written any */
   write(slot,now){write(slot,now,t=>this.setWords(slot,t));},
@@ -110,5 +113,5 @@ window.HHPhotos={use,cropCanvas,check,load,
   remove(k){const p=S.pics[k];if(!p)return;URL.revokeObjectURL(p.url);delete S.pics[k];save();tell();},
   fit:(slot,file,done)=>open(slot,file,null,done),
   /* what an order needs so the print file matches: the original's file name and its crop */
-  order:()=>({photos:Object.fromEntries(Object.entries(S.pics).map(([k,p])=>[k,{src:p.name,crop:p.crop}])),words:Object.fromEntries(Object.entries(S.words).map(([k,t])=>[k,t.trim()]))})};
+  order:()=>({photos:Object.fromEntries(Object.entries(S.pics).map(([k,p])=>[k,{src:p.name,crop:p.crop}])),words:Object.fromEntries(Object.entries(Object.assign({},S.words,S.sealed)).map(([k,t])=>[k,t.trim()]))})};
 })();

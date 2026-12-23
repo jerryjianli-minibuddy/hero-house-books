@@ -26,6 +26,7 @@ ES.vars=function(g,o){
     Object.assign(x,{Buddy:OPT[o.Buddy]||o.Buddy,Tuck:OPT[o.Tuck]||o.Tuck,Stall:st,StallSay:st.replace(/\.$/,""),last:la.charAt(0).toLowerCase()+la.slice(1),
       DeLoves:{"Space":"del espacio","The ocean":"del mar","Dinosaurs":"de los dinosaurios"}[o.Loves]||"",Copy:"los abuelos",CopyShort:"los abuelos"});}
   if(o.Street!==undefined&&o.Light!==undefined)Object.assign(x,{light:(OPT[o.Light]||o.Light).toLowerCase(),buddy:(OPT[o.Buddy]||o.Buddy).toLowerCase(),Copy:"los abuelos",CopyShort:"los abuelos"});
+  if(o.Old!==undefined)x.old=+o.Old===1?"un año":`${W[+o.Old]||o.Old} años`;
   if(o.Fav!==undefined)x.fav={Green:"verde",Blue:"azul",Red:"rojo",Pink:"rosa",Purple:"morado",Yellow:"amarillo"}[o.Fav]||"verde";
   if(o.Extra!==undefined){const e=OPT[o.Extra]||o.Extra;x.extra=e.charAt(0).toLowerCase()+e.slice(1);x.Copy=x.CopyShort=o.Far;}
   if(o.Word!==undefined){x.Word=/!$/.test(o.Word)&&!/^¡/.test(o.Word)?"¡"+o.Word:o.Word;x.Copy=x.CopyShort="los abuelos";}
@@ -240,27 +241,27 @@ g["goat-reason"]={name:"La cabra que sí tenía un motivo",forLine:"Para la hora
   [{html:`<p>Esa noche, a las ocho y diez, {Kid} ya estaba en la cama.</p><p>Abajo, una cuchara hizo <i>clin.</i></p><p>{Kid} la oyó, y cerró los dos ojos.</p><p>Y a las ocho y media, muy despacito, se abrió la puerta. Apenas.</p><p>La cabra lo anotó.</p><p class="snd">Viernes. A tiempo: {Kid}.</p>`},{img:"g13",lay:"sju"}]]}};
 g["keys-asleep"]={name:"Las llaves están dormidas",forLine:"Para la hora de dormir, de 1 a 4 años",
  tagline:"Las llaves están en un zapato. El control está entre el pan. En tu casa nadie anda perdiendo cosas. Tuvieron un día muy largo, nadie las había acostado, y alguien tenía que hacerlo.",
- f:{Kid:["Nombre del niño o la niña"],Skin:["Su piel"],Night:["Cómo dice buenas noches","A mimir"],A:["Quién siempre anda buscando las llaves","Papá"],B:["Quién más vive ahí","Mamá"],Thing:["Algo que de verdad encontraron en un lugar raro","un plátano en el buzón"]},
+ f:{Kid:["Nombre del niño o la niña"],Old:["Cuántos años tiene"],Paj:["Su color favorito, para la pijama",null,{Purple:"Morado"}],Skin:["Su piel"],Night:["Cómo dice buenas noches","A mimir"],A:["Quién siempre anda buscando las llaves","Papá"],B:["Quién más vive ahí","Mamá"],Thing:["Algo que de verdad encontraron en un lugar raro","un plátano en el buzón"]},
  pair:[["Una copia para {Copy}","Para la próxima vez que no aparezcan las llaves."],["Un libro para un hermano o una hermana","Las mismas llaves cansadas, con su nombre."]],
  sample:{title:"{Kid} acostó a las llaves",caption:"Libro de muestra. {Kid} y la familia son inventados. Cambia los nombres y alguien más pierde las llaves.",night:true,big:true,day:true,bleed:true,spreads:[
-  [{img:"cover",lay:"s"},{html:`<h4>{Kid} acostó a las llaves</h4><p class="small">Este se lee bajito, por favor. Ya verás por qué.</p>`}],
-  [{img:"k1",lay:"s"},{html:`<p>{A} no encontraba las llaves.</p><p>En el gancho, no. En el abrigo, no. En el <i>otro</i> abrigo, tampoco.</p><p>"¿{Kid}? ¿Has visto las llaves?"</p>`}],
-  [{img:"k2",lay:"s"},{html:`<p>Las llaves estaban en un zapato, debajo de un calcetín.</p><p>"Shh", dijo {Kid}.</p>`}],
-  [{img:"k3",lay:"s"},{html:`<p>"¡Aquí están!", dijo {A}.</p><p class="snd">¡Tilín tilín TILÍN!</p><p>{Kid} <i>apenas</i> las había dormido.</p>`}],
-  [{img:"k4",lay:"s"},{html:`<p>{B} no encontraba el control de la tele.</p><p>Debajo del cojín, no. Debajo del <i>otro</i> cojín, tampoco.</p><p>Ya no había más cojines.</p><p>{Kid} no dijo ni una palabra.</p>`}],
-  [{img:"k5",lay:"s"},{html:`<p>El control estaba en la caja del pan, entre dos rebanadas.</p><p>"Shh", dijo {Kid}.</p><p>"¡Lo encontré!", dijo {B}.</p><p class="snd">¡Bla bla bla BLA!</p>`}],
-  [{img:"k6",lay:"s"},{html:`<p>Nadie encontraba la cuchara grande.</p><p>{A} movió la sopa con una regla.</p><p>La sopa medía doce centímetros.</p>`}],
-  [{img:"k7",lay:"s"},{html:`<p>La cuchara estaba en un guante. Le quedaba bien.</p><p>"<i>¡Shh!</i>", dijo {Kid}.</p><p class="snd">¡CLANG!</p><p>hizo la cuchara.</p>`}],
-  [{img:"k8",lay:"s",tags:[{t:"{Kid}",x:65.6,y:54.6,w:13,h:8,ink:"#a8402f",f:"hand"}]},{html:`<p>"{Kid}", dijo {A}. "¿Por qué hay una papa en mi gorro?"</p><p>La semana pasada fue {thing}.</p><p>{Kid} se llevó la papa.</p>`}],
-  [{cls:"ka-noise",html:`<p class="snd">¡Tilín tilín!</p><p class="snd">¡Bla bla BLA!</p><p class="snd">¡CLANG!</p>`},{html:`<p>Ya todos estaban despiertos. Y era tardísimo.</p><p>Las llaves habían ido hasta el trabajo, y luego otra vez hasta la casa.</p><p>El control llevaba hablando desde las seis.</p><p>Y {Kid} solo tenía dos manos.</p>`}],
-  [{img:"k9",lay:"s",wide:"l"},{img:"k9",lay:"s",wide:"r"}],
-  [{img:"k10",lay:"s"},{html:`<p>Así que {Kid} lo hizo todo otra vez.</p><p>Las llaves, al zapato. <i>Pat, pat.</i></p><p>El control, al pan. <i>Pat, pat.</i></p><p>La cuchara, al guante. <i>Pat, pat.</i></p><p>La papa. <i>Pat, pat, pat.</i></p>`}],
-  [{img:"k11",lay:"s",wide:"l"},{img:"k11",lay:"s",wide:"r",html:`<p class="ka-oh">"Ah",</p><p>dijo {A}.</p>`,at:"tl",ink:"dark"}],
-  [{img:"k12",lay:"s"},{html:`<p>Y {A} se sentó ahí mismo, en el piso de la cocina.</p><p>{A} también había ido hasta el trabajo, y luego otra vez hasta la casa.</p>`}],
-  [{img:"k13",lay:"s"},{html:`<p>Algo suavecito cayó sobre las rodillas de {A}.</p><p>Era un trapo de cocina. {Kid} lo estiró bien.</p><p><i>Pat, pat.</i></p><p>"{Night}, {A}", dijo {Kid}.</p>`}],
-  [{img:"k14",lay:"s",tags:[{t:"{Kid}",x:38,y:23,w:44,h:10,r:-3,ink:"#7a4a24",f:"print"}]},{html:`<p>Luego {B} acostó a {Kid}. La cobija, bien estirada.</p><p><i>Pat, pat.</i></p><p>"Shh", dijo {B}.</p>`}],
-  [{img:"k15",wide:"l",html:`<p class="ka-z">Las llaves ya dormían. El control ya dormía. La cuchara, la papa y {A} ya dormían.</p>`,at:"tl",ink:"dark"},{img:"k15",wide:"r",html:`<p class="ka-z">Todos menos<br>el teléfono.</p>`,at:"tl",ink:"dark"}],
-  [{html:`<p>Estaba en el refrigerador, debajo de la lechuga, y nadie lo encontraba.</p>`},{cls:"ka-last",html:`<p class="snd">Shh, {Kid}.</p>`}]]}};
+  [{img:"cover",lay:"sj"},{html:`<h4>{Kid} acostó a las llaves</h4><p class="small">Este se lee bajito, por favor. Ya verás por qué.</p>`}],
+  [{img:"k1",lay:"sj"},{html:`<p>{A} no encontraba las llaves.</p><p>En el gancho, no. En el abrigo, no. En el <i>otro</i> abrigo, tampoco.</p><p>"¿{Kid}? ¿Has visto las llaves?"</p>`}],
+  [{img:"k2",lay:"sj"},{html:`<p>Las llaves estaban en un zapato, debajo de un calcetín.</p><p>"Shh", dijo {Kid}.</p>`}],
+  [{img:"k3",lay:"sj"},{html:`<p>"¡Aquí están!", dijo {A}.</p><p class="snd">¡Tilín tilín TILÍN!</p><p>{Kid} <i>apenas</i> las había dormido.</p>`}],
+  [{img:"k4",lay:"sj"},{html:`<p>{B} no encontraba el control de la tele.</p><p>Debajo del cojín, no. Debajo del <i>otro</i> cojín, tampoco.</p><p>Ya no había más cojines.</p><p>{Kid} no dijo ni una palabra.</p>`}],
+  [{img:"k5",lay:"sj"},{html:`<p>El control estaba en la caja del pan, entre dos rebanadas.</p><p>"Shh", dijo {Kid}.</p><p>"¡Lo encontré!", dijo {B}.</p><p class="snd">¡Bla bla bla BLA!</p>`}],
+  [{img:"k6",lay:"sj"},{html:`<p>Nadie encontraba la cuchara grande.</p><p>{A} movió la sopa con una regla.</p><p>La sopa medía doce centímetros.</p>`}],
+  [{img:"k7",lay:"sj"},{html:`<p>La cuchara estaba en un guante. Le quedaba bien.</p><p>"<i>¡Shh!</i>", dijo {Kid}.</p><p class="snd">¡CLANG!</p><p>hizo la cuchara.</p>`}],
+  [{img:"k8",lay:"sj",ph:[{k:"proof",x:61,y:5,w:26,h:32.5,r:4}],tags:[{t:"{Kid}",x:65.6,y:54.6,w:13,h:8,ink:"#a8402f",f:"hand"}]},{html:`<p>"{Kid}", dijo {A}. "¿Por qué hay una papa en mi gorro?"</p><p>La semana pasada fue {thing}.{if:proof| Había una foto.}</p><p>{Kid} se llevó la papa.</p>`}],
+  [{cls:"ka-noise",html:`<p class="snd">¡Tilín tilín!</p><p class="snd">¡Bla bla BLA!</p><p class="snd">¡CLANG!</p>`},{html:`<p>Ya todos estaban despiertos. Y era tardísimo.</p><p>Las llaves habían ido hasta el trabajo, y luego otra vez hasta la casa.</p><p>El control llevaba hablando desde las seis.</p><p>Y {Kid} tenía {old}, y solo dos manos.</p>`}],
+  [{img:"k9",lay:"sj",wide:"l"},{img:"k9",lay:"sj",wide:"r"}],
+  [{img:"k10",lay:"sj"},{html:`<p>Así que {Kid} lo hizo todo otra vez.</p><p>Las llaves, al zapato. <i>Pat, pat.</i></p><p>El control, al pan. <i>Pat, pat.</i></p><p>La cuchara, al guante. <i>Pat, pat.</i></p><p>La papa. <i>Pat, pat, pat.</i></p>`}],
+  [{img:"k11",lay:"sj",wide:"l"},{img:"k11",lay:"sj",wide:"r",html:`<p class="ka-oh">"Ah",</p><p>dijo {A}.</p>`,at:"tl",ink:"dark"}],
+  [{img:"k12",lay:"sj"},{html:`<p>Y {A} se sentó ahí mismo, en el piso de la cocina.</p><p>{A} también había ido hasta el trabajo, y luego otra vez hasta la casa.</p><p>{w:day}</p>`}],
+  [{img:"k13",lay:"sj"},{html:`<p>Algo suavecito cayó sobre las rodillas de {A}.</p><p>Era un trapo de cocina. {Kid} lo estiró bien.</p><p><i>Pat, pat.</i></p><p>"{Night}, {A}", dijo {Kid}.</p>`}],
+  [{img:"k14",lay:"sj",tags:[{t:"{Kid}",x:38,y:23,w:44,h:10,r:-3,ink:"#7a4a24",f:"print"}]},{html:`<p>Luego {B} acostó a {Kid}. La cobija, bien estirada. {w:tuck}</p><p><i>Pat, pat.</i></p><p>"Shh", dijo {B}.</p>`}],
+  [{img:"k15",ph:[{k:"fridge",x:150.5,y:13,w:14,h:17.5,r:-3}],wide:"l",html:`<p class="ka-z">Las llaves ya dormían. El control ya dormía. La cuchara, la papa y {A} ya dormían.</p>`,at:"tl",ink:"dark"},{img:"k15",ph:[{k:"fridge",x:150.5,y:13,w:14,h:17.5,r:-3}],wide:"r",html:`<p class="ka-z">Todos menos<br>el teléfono.</p>`,at:"tl",ink:"dark"}],
+  [{html:`<p>Estaba en el refrigerador, debajo de la lechuga, y nadie lo encontraba.</p>`},{cls:"ka-last",html:`{ph:asleep}<p class="snd">{w:shh}</p>`}]]}};
 g["one-question"]={name:"Una pregunta",forLine:"Para la hora de dormir, de 5 a 8 años",
  tagline:"Todos los niños tienen una pregunta más a la hora de dormir. En este libro la pregunta es tan buena que la persona grande no puede dormir, y regresa a pedir agua. La última página es una pregunta que de verdad hicieron en tu casa.",
  f:{Kid:["Nombre del niño o la niña"],Skin:["Su piel"],A:["Quién le acuesta","Papá"],B:["Quién más duerme en la casa","Mamá"],C:["Quién en la familia lo sabe todo","Abuelo"],Ask:["Una pregunta que de verdad hizo","¿Cómo sabe la luna dónde vivimos?"]},

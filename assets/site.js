@@ -123,6 +123,7 @@ function vars(g,given){
       PaneText:tr?`<p><i>Tap, tap</i>, went the window.</p><p>"That's the tree," said ${G}. "It has nine birds asleep in it, and it's trying not to drop one."</p><p>${K} watched it for a whole minute. It didn't drop one.</p>`:`<p>A light slid all the way across the wall.</p><p>"That's a car," said ${G}. "Somebody's going to work at the bakery, so there's bread in the morning."</p><p>"At <i>night</i>?" said ${K}.</p><p>"That's when the bread is made."</p>`,
       Copy:/^Grand/.test(o.Grown)?"Mom and Dad":"Grandma and Grandpa",CopyShort:/^Grand/.test(o.Grown)?"Mom & Dad":"Grandma & Grandpa"});}
   if(g.siblings)siblingVars(g,o);
+  if(o.Old!==undefined)o.old=WORDS[+o.Old]||String(o.Old);
   /* color choices: a field with lay:"j:pj" paints letter j with the layers hero/pj-<picture>-<color>; its first choice is the color in the picture itself */
   o.Lays={};g.fields.forEach(f=>{if(f.lay){const [c,p]=f.lay.split(":"),v=o[f.k];o.Lays[c]=v&&v!==f.opts[0]&&f.opts.includes(v)?[p,v.toLowerCase().replace(/ /g,"-")]:[p,""];}});
   return o;
@@ -145,7 +146,7 @@ function siblingVars(g,o){const n=Math.max(2,Math.min(5,g.sibSize||parseInt(o.Si
 /* the spreads of a ready-made story for this family (a spread marked n is only for that many children) */
 /* the preview of a book with photo spots shows its first pages as they print: the name page, then the photo page across from the title */
 const previewSpreads=(g,o)=>{const S=storySpreads(g,o);return !g.spots?S:[[S[0][0],{cls:"os-name",html:`<p>${L("This book belongs to","Este libro es de")}</p><p class="nm">{Kid}</p>${ageLine(o)}`}],[{ded:1},S[0][1]],...S.slice(1),...(g.end?[[{end:"photo"},{end:"words"}]]:[])];};
-const ageLine=o=>o.Old?`<p class="yr">${L(`Age ${esc(o.Old)}`,`${esc(o.Old)} años`)}</p>`:"";
+const ageLine=o=>o.Old?`<p class="yr">${L(`Age ${esc(o.Old)}`,`${esc(o.Old)} año${+o.Old===1?"":"s"}`)}</p>`:"";
 const storySpreads=(g,o)=>g.siblings?g.sample.spreads.filter(s=>!s[0].n||s[0].n.includes(+o.nn)):g.sample.spreads;
 const V=(g,given)=>ES?HHEs.vars(g,vars(g,given)):vars(g,given);
 const fill=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>k in o?esc(o[k]):m);
@@ -225,7 +226,7 @@ const photoSpot=(g,k)=>(g.spots||[]).find(x=>x.k===k&&x.ratio),wordSpot=(g,k)=>(
 function photoFrame(g,k,base,style){const s=photoSpot(g,k),P=window.HHPhotos,p=P&&P.get(k),pr=!!window.HHPrintRun,w=s.win||[0,0,100,100],st=`style="${style||""}"`;if(!p&&pr)return "";
   const pic=`<span class="ph-win${p?"":" empty"}" style="left:${w[0]}%;top:${w[1]}%;width:${w[2]}%;height:${w[3]}%">${p?`<img src="${esc(p.url)}" alt="${esc(L("Your photo","Tu foto"))}">`:`<b>+</b><em>${L("Your photo","Tu foto")}</em>`}</span>${s.frame?`<img class="ph-fr" src="${base}${s.frame}.webp" alt="">`:""}`;
   return pr||!P?`<div class="ph-slot" ${st}>${pic}</div>`:`<button type="button" class="ph-slot" data-ph="${k}" ${st} aria-label="${esc(p?L("Move or change your photo","Mover o cambiar tu foto"):L("Add your photo","Agregar tu foto"))}: ${esc(L(s.name,s.nameEs))}">${pic}</button>`;}
-const photoLay=(g,p,base)=>!p.ph||!g.spots?"":p.ph.filter(u=>!p.wide||(u.x>=100)===(p.wide==="r")).map(u=>{const W=p.wide?2:1;return photoFrame(g,u.k,base,`left:${u.x/W}%;top:${u.y}%;width:${u.w/W}%;height:${u.h}%`);}).join("");
+const photoLay=(g,p,base)=>!p.ph||!g.spots?"":p.ph.filter(u=>!p.wide||(u.x>=100)===(p.wide==="r")).map(u=>{const W=p.wide?2:1;return photoFrame(g,u.k,base,`left:${u.x/W}%;top:${u.y}%;width:${u.w/W}%;height:${u.h}%${u.r?`;transform:rotate(${u.r}deg)`:""}`);}).join("");
 /* the photo page across from the title: the photo and a few words under it */
 function dedPage(g,o,base){const P=window.HHPhotos,own=P&&P.words("ded").trim(),pr=!!window.HHPrintRun,has=P&&P.get("ded");if(pr&&!has&&!own)return `<div class="page"></div>`;
   return `<div class="page os-ded">${photoFrame(g,"ded",base,"")}<p>${wordsHtml(g,o,"ded")}</p></div>`;}
@@ -237,7 +238,7 @@ function storyPage(g,o,p,base){if(p.ded)return dedPage(g,o,base);if(p.end)return
   words=p.img&&p.html?`<div class="wt at-${p.at||"t"}${p.ink==="light"?" lt":""}">${storyHtml(g,o,p.html,base)}</div>`:"",
   cls=`page art-page img-page${p.wide?" wide-"+p.wide:""}${words?" has-wt":""}`;
   if(g.draft&&p.img&&!window.ORDER)return `<div class="page pic-todo">${words?storyHtml(g,o,p.html,base):`<p>Picture to come</p>`}</div>`;
-  if(p.lay||p.tags)return `<div class="${cls}"><div class="lay-box">${im}${p.lay?storyLays(g,o,p,base).map(u=>`<img class="lay" src="${u}" alt="">`).join(""):""}${storyTags(o,p)}${photoLay(g,p,base)}</div>${words}</div>`;
+  if(p.lay||p.tags||p.ph)return `<div class="${cls}"><div class="lay-box">${im}${p.lay?storyLays(g,o,p,base).map(u=>`<img class="lay" src="${u}" alt="">`).join(""):""}${storyTags(o,p)}${photoLay(g,p,base)}</div>${words}</div>`;
   if(p.img)return `<div class="${cls}">${im}${words}</div>`;
   if(p.art)return `<div class="page art-page">${art(fill(p.art,o),p.arg?p.arg.replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m):undefined)}</div>`;
   return `<div class="page${p.cls?" "+p.cls:""}">${storyHtml(g,o,p.html,base)}</div>`;}

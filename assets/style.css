@@ -1739,3 +1739,5 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .hb-num{height:100%}.hb-num span{font-family:var(--display);font-size:46cqw;line-height:1;opacity:.16}
 .t-art .hb-blank.wide,.t-photo .hb-blank.wide{padding:4cqw 14cqw}
 .tale-tip{background:var(--accent-soft,#eef4f1);border-radius:10px;padding:12px 14px;margin:0 0 12px}
+/* A photo that goes on something already painted: until there is one, only the small button shows */
+.ph-over{container-type:inline-size}.ph-over .ph-chip{right:3cqw;top:auto;bottom:3cqw;font-size:max(11px,4.4cqw);padding:2cqw 4cqw}

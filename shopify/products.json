@@ -2273,5 +2273,61 @@
     }
    ]
   }
+ },
+ {
+  "handle": "the-dictionary-of-us",
+  "input": {
+   "title": "The Dictionary of Us",
+   "handle": "the-dictionary-of-us",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "family",
+    "parents",
+    "grandparents",
+    "reunion",
+    "book"
+   ],
+   "descriptionHtml": "<p>Every family speaks its own language. “Fine” isn't fine. “In a minute” isn't a minute. Look up what you all really mean, add three words nobody else has, and then try to find “I love you.”</p><p><strong>Hardcover, 8.5 × 8.5 in, 48 pages, for ages 8 and up</strong></p><h3>How it works</h3><ol><li><strong>Tell us four names.</strong> And what each of them is known for. We ask.</li><li><strong>Add three words that only you have.</strong> The wrong ones are the best ones.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>Thirty-two entries, from Ask to Zzz, about ten minutes read out loud</li><li>Four of your people, caught in the examples</li><li>Three words nobody else has, in your words</li><li>One entry that isn't on its own page</li><li>All type, in four colors, big enough to read across the table</li><li>Up to two of your own photos</li><li>Four pages of lines for the next edition</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Are there pictures?</strong><br>No, only your own photos. It's a dictionary.</p><p><strong>What if Dad doesn't fall asleep on the couch?</strong><br>The four questions ask who does. Pick whoever everybody would point at.</p><p><strong>We only have three people, or nine.</strong><br>Four names are in the examples, and somebody can have two jobs. Put everybody else in the photo, and in your three words.</p><p><strong>Can we add more words?</strong><br>There are four pages of lines at the back. That's where the good ones end up.</p><p><strong>Who writes the stories?</strong><br>We plan every entry ourselves and edit every line. AI tools help us draft and draw. It's the same entry for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "The Dictionary of Us | Hero House Books",
+    "description": "A funny personalized dictionary of what your family really means, with your names and three words that only you have. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/our-words.webp",
+     "alt": "The book The Dictionary of the Riveras on a wooden nightstand under a lamp, with a copy open to a yellow page and a green page",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

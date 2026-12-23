@@ -12,9 +12,9 @@
 
 ## Free pages
 
-The same order fields turn on the free pages: `ac=1` name poem, `pat=<favorites>&pal=<palette>` pattern pages, `lny=1` Lunar New Year cover and lucky wishes page, `rh=1&rhimg=<photo>` the real hero page, `o18=1` the Open when you're 18 letter, `wd=YYYY-MM-DD` the wedding date on the Two Sides cover, `lang=es` Spanish.
+The same order fields turn on the free pages: `ac=1` name poem, `pat=<favorites>&pal=<palette>` pattern pages, `lny=1` Lunar New Year cover and lucky wishes page, `rh=1&rhimg=<photo>` the real hero page, `o18=1` the Open when you're 18 letter, `wd=YYYY-MM-DD` the wedding date on the Two Sides cover, `lang=es` Spanish, `np=1&why=<why this name>` what the name means (two facing pages). Ready-made stories take the same fields: print the story with `make-story-book.mjs`, the free pages here with `book=<id>`, then merge.
 
-- `part=extras` renders only the free pages the order picked, and sets `window.__plan`.
+- `part=extras` renders only the free pages the order picked, and sets `window.__plan`. `__plan.problems` lists what a person must settle first, such as a name whose meaning is not in our list; don't merge until it is empty.
 - `merge.mjs` puts them into a finished interior PDF: the pattern name plate becomes page 1 and the full pattern the last page; the name poem and lucky wishes go after page 1; the letter and the real hero page go before the colophon. Blank pages keep every spread facing.
 - `part=cover&lny=1` draws the red and gold cover; `part=cover&wd=...` puts the wedding date on the Two Sides cover.
 - The page wrapper class is `ppg`. Don't rename it `pp`: the site's style sheet uses `.pp` for the order-page offer box, which once added a teal band and padding to every printed page.

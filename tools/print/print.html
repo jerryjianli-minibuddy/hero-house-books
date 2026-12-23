@@ -11,7 +11,7 @@
      Sample names below are made up. Real orders pass their own names as URL fields. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12231601">
+<link rel="stylesheet" href="../../assets/style.css?v=12231746">
 <style>
 @page{margin:0}
 @media print{body *{visibility:visible!important}}
@@ -56,23 +56,28 @@ body>:not(#out){display:none!important}
 .xp.x-o18{background:#f7f0e2}
 .xp.x-o18 .o18-env{width:420px}
 .xp.x-o18 .o18-letter{width:420px;box-sizing:border-box}
+.xp.x-np{background:#fffdf7}
+.x-np .xin{width:6.4in;display:flex;flex-direction:column;gap:.24in;text-align:center;color:#2b2540}
+.x-np .np-name{font-size:.95in;line-height:1.05}.x-np .np-from,.x-np .np-why-h{font-size:.2in}.x-np .np-mean{font-size:.36in;line-height:1.35}.x-np .np-why{font-size:.52in;line-height:1.25}
 .xp .xin{zoom:var(--z)}
 </style>
 </head>
 <body>
 <div id="out"></div>
-<script src="../../assets/book.js?v=12231601"></script><script src="../../assets/team.js?v=12231601"></script>
-<script src="../../assets/art.js?v=12231601"></script>
-<script src="../../assets/gifts.js?v=12231601"></script>
-<script src="../../assets/es.js?v=12231601"></script>
-<script src="../../assets/photos.js?v=12231601"></script><script src="order.js"></script>
-<script src="../../assets/site.js?v=12231601"></script>
+<script src="../../assets/book.js?v=12231746"></script><script src="../../assets/team.js?v=12231746"></script>
+<script src="../../assets/art.js?v=12231746"></script>
+<script src="../../assets/gifts.js?v=12231746"></script>
+<script src="../../assets/es.js?v=12231746"></script>
+<script src="../../assets/photos.js?v=12231746"></script><script src="order.js"></script>
+<script src="../../assets/site.js?v=12231746"></script>
 <script>
 /* window.ORDER (set by make-story-book.mjs) is one customer's order: names, own answers and photos. Without it this page prints the finished example. */
 const O=window.ORDER,q=new URLSearchParams(location.search),id=O?O.book:q.get("book")||"in-my-words",style=O&&O.style||q.get("style")||({"two-sides":"sketch","grandpas-stories":"classic","in-loving-memory":"classic","thank-you-coach":"team","coach-rules":"team","coach-at-home":"team","how-we-got-coach":"team"}[id]||"crayon"),part=q.get("part")||"interior";
 const SAMPLE={"in-my-words":{Rel:"Dad",Kid:"Leo",Age:"6",BookTitle:"Dad, According to Leo",he:"he",He:"He",his:"his",His:"His",rel:"dad"},
  "two-sides":{A:"Marcus",B:"Dana",Years:"10"}};
-const s=document.createElement("script");s.src=`../../assets/books/${id}/book.js`;s.onload=go;document.head.appendChild(s);
+const s=document.createElement("script");s.src=`../../assets/books/${id}/book.js`;s.onload=go;
+/* a ready-made story has no book.js; its own pages come from story-book.html, and only its free pages are made here */
+s.onerror=()=>{const n=[1,2,3,4,5].filter(i=>(q.get("Sib"+i)||"").trim()).length;(window.HHBooks=window.HHBooks||{})[id]={title:"",spreads:[[{t:"cover",art:/^(voted-to-keep|very-old)$/.test(id)?`cover-${Math.max(2,Math.min(5,n||3))}`:"cover"}]]};go();};document.head.appendChild(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fill=(t,o)=>String(t).replace(/\{(\w+)\}/g,(m,k)=>k in o?esc(o[k]):m);
 const problems=[],warnings=[];
@@ -142,6 +147,10 @@ function extras(book,g,o,ov,img,out,png,colo){
   plan.first=add("x-pat",P.patPage(g,keys,pal,nm,true));plan.last=add("x-pat",P.patPage(g,keys,pal,nm,false));}
  if(q.get("lny")==="1")plan.front.push(add("x-lny",P.lnyWishHtml(P.rhWho(g,ov)||g.name,(q.get("lw")||"").slice(0,200)),1.55));
  if(q.get("ac")==="1"&&P.AC_KEY[id]){const w=P.acWord(ov[P.AC_KEY[id]]),ls=P.acLetters(w);if(ls.length)plan.front.push(add("x-ac",P.acPage(w,ls,(q.get("acl")||"").split("|").map(x=>x.slice(0,40)))));}
+ /* what the name means, left page and right page; always the last two of the front block so they face each other */
+ if(q.get("np")==="1"&&P.npOk(g)){const t=document.createElement("div");t.innerHTML=P.namePageHtml(g,ov,(q.get("why")||"").slice(0,140));
+  t.querySelectorAll(".np-page").forEach((x,i)=>{const miss=x.querySelector(".np-todo");if(miss&&!i||miss&&x.querySelector(".np-name"))problems.push(`Look up what "${(x.querySelector(".np-name")||{}).textContent||"the name"}" means before printing`);
+   plan.front.push(add("x-np",miss?"":x.innerHTML,1));});}
  if(q.get("o18")==="1"&&P.o18Ok(g)){const t=document.createElement("div"),txt=(q.get("o18t")||"").slice(0,600);t.innerHTML=P.o18Html(ov[P.O18_HERO[g.id]]||"",(q.get("o18f")||"").slice(0,40),txt);
   const fs=txt.length>420?15:txt.length>260?17.5:21;t.querySelector(".o18-letter .hand").style.fontSize=fs+"px";
   plan.back.push(add("x-o18",t.querySelector(".o18-env").outerHTML,1.55),add("x-o18",t.querySelector(".o18-letter").outerHTML,1.5));}
@@ -149,7 +158,7 @@ function extras(book,g,o,ov,img,out,png,colo){
   /* In a finished book the drawn side is the book's own cover picture. */
   const cv=(book.spreads[0]||[]).find(p=>p.t==="cover");if(cv&&cv.art&&HHBooks[id]){t.querySelector(".rh-drawn .rh-frame").innerHTML=`<img src="${img}${cv.art}.${q.get("img")?"png":"webp"}" alt="">`;}
   plan.back.push(add("x-rh",t.innerHTML,1.5));}
- out.innerHTML=png(pages.join(""));window.__plan=plan;
+ out.innerHTML=png(pages.join(""));plan.problems=[...new Set(problems)];window.__plan=plan;
 }
 </script>
 </body></html>

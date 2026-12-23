@@ -136,3 +136,5 @@ The child draws in this book, so the inside pages have to be **uncoated**. Penci
 - `memory:true` with `trim:true` (From All of Us) takes up to `most:` signed `unit:"Note"`s and leaves out the note pages it doesn't need, down to 26 pages. `crowd:true` in gifts.js changes the wording from memories of somebody to notes for somebody.
 - If the page breaks while printing, make-story-book.mjs now stops and says why, instead of waiting four minutes.
 - `edit:{name,note,max}` on a back cover or `qa` page lets the family swap that one line (The Family Epic). `fixed:true` on a cover means it takes no photo. `linesNote` in gifts.js is the sentence above those lines.
+
+How We Got Coach needs its larger drawings to print: pass `img` = the project folder `coach/print-size/how-we-got-coach` (159 ppi inside, 232 on the cover). The print page lays the team's color into each drawing before the PDF is made.

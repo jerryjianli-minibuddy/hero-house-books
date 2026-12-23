@@ -139,9 +139,15 @@ async function go(){
 function report(){let low=1e9;const raw=document.getElementById("out").innerText.match(/\{[A-Za-z]\w*(\|[^}]*)?\}|\bundefined\b/);if(raw)problems.push(`The page still says "${raw[0]}" where a word belongs`);document.querySelectorAll("#out img").forEach(i=>{const r=i.getBoundingClientRect(),w=r.width/96,h=r.height/96;if(!i.naturalWidth)problems.push("Missing picture "+i.src.split("/").slice(-2).join("/"));else if(w)low=Math.min(low,Math[getComputedStyle(i).objectFit==="contain"?"max":"min"](i.naturalWidth/w,i.naturalHeight/h));});
  if(low<150)problems.push(`Pictures are ${Math.round(low)} ppi where they print; the printer needs 150 or more (put larger ones in a folder and pass "img")`);else if(low<200)warnings.push(`Pictures are ${Math.round(low)} ppi`);
  window.__report={status:problems.length?"needs_you":"ready",pages:document.querySelectorAll(".ppg").length||1,ppi:Math.round(low),problems:[...new Set(problems)],warnings};}
+/* A drawing with the team's color laid over it through a mask (.tm-art) is made into one flat picture first. In a PDF the mask lands a little higher than the drawing, so the color would miss its edges. */
+const baked={};
+function bake(){return Promise.all([...document.querySelectorAll("#out .tm-art")].map(async a=>{const i=a.querySelector("img"),c=a.querySelector("i");if(!i||!c||!i.naturalWidth)return;const st=getComputedStyle(c),m=(st.maskImage||st.webkitMaskImage).replace(/^url\(["']?|["']?\)$/g,""),ink=st.backgroundColor;
+ try{i.src=await(baked[i.src+m+ink]=baked[i.src+m+ink]||(async()=>{const k=new Image();k.src=m;await k.decode();const w=i.naturalWidth,h=i.naturalHeight,cv=()=>{const x=document.createElement("canvas");x.width=w;x.height=h;return x.getContext("2d");},t=cv(),b=cv();
+   t.drawImage(k,0,0,w,h);t.globalCompositeOperation="source-in";t.fillStyle=ink;t.fillRect(0,0,w,h);b.drawImage(i,0,0);b.globalCompositeOperation="multiply";b.drawImage(t.canvas,0,0);return b.canvas.toDataURL("image/jpeg",.95);})());c.remove();await i.decode();}
+ catch(e){problems.push(`The team's color can't be put on ${i.src.split("/").slice(-1)[0].slice(0,40)}`);}}));}
 function finish(){
  document.querySelectorAll("img").forEach(i=>{i.loading="eager";i.decoding="sync";});
- Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;}))]).then(()=>{const k=HHBook.fit(document.getElementById("out"));if(k<=.47)problems.push("An answer is too long for its page");else if(k<.75)warnings.push(`An answer was shrunk to ${Math.round(k*100)}% to fit; look at it`);if(O)report();window.__ready=document.querySelectorAll(".ppg").length||1;});
+ Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;}))]).then(bake).then(()=>{const k=HHBook.fit(document.getElementById("out"));if(k<=.47)problems.push("An answer is too long for its page");else if(k<.75)warnings.push(`An answer was shrunk to ${Math.round(k*100)}% to fit; look at it`);if(O)report();window.__ready=document.querySelectorAll(".ppg").length||1;});
 }
 /* The free pages a buyer picked, rendered on their own. merge.mjs puts them into the finished interior:
    first replaces page 1 (the old page 1 moves into the front block), front goes after page 1, back goes before the colophon, last ends the book. */

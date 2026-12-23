@@ -1278,6 +1278,62 @@
   }
  },
  {
+  "handle": "nora-can-make-anything-disappear",
+  "input": {
+   "title": "Nora Can Make Anything Disappear",
+   "handle": "nora-can-make-anything-disappear",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "bedtime",
+    "book"
+   ],
+   "descriptionHtml": "<p>Two hands over two eyes, and the toothbrush is gone. So is Mom, and so is the house. Then the lights go out, and it isn&rsquo;t a trick.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 2 to 4</strong></p><p>Two-year-olds really believe it: if I can&rsquo;t see you, you&rsquo;re gone. That&rsquo;s a wonderful trick until the lights go out. This book lets them practice the way back.</p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name and age, two grown-ups, and who sleeps at the foot of the bed. Add your own photo and words if you like.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>A trick to do together: one hand, one eye, two hands, two eyes</li><li>An assistant who doesn&rsquo;t say who they are until the end</li><li>Pages with nothing on them but voices</li><li>Their name on the poster and over the bed</li><li>Your photos and words on the first and last pages</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and the story reads fine without it.</p><p><strong>Is the dark page scary?</strong><br>It&rsquo;s flat blue with a friendly voice in it. Everybody answers when your child calls.</p><p><strong>Does the child look like mine?</strong><br>You pick the skin tone. A hooded towel fresh from the bath covers the hair.</p><p><strong>What if we don&rsquo;t have a dog?</strong><br>Use the name of a stuffed one. It makes a very good assistant.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "seo": {
+    "title": "Nora Can Make Anything Disappear | Hero House Books",
+    "description": "A funny bedtime book for ages 2 to 4. Your child makes the toothbrush, Mom and the whole house disappear. Add their name and see every page free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/disappear.webp",
+     "alt": "The book Nora Can Make Anything Disappear on a nightstand beside a warm lamp, with a copy open to a picture of the whole house",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "nora-heard-half",
   "input": {
    "title": "Nora Heard Half",

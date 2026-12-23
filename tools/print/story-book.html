@@ -76,7 +76,7 @@ await HHOrder(O,g0,problems,warnings);
 const g=O.custom?P.customGift(P.esGift(g0),O):P.esGift(g0),given=O.answers||{},o=P.storyVars(g,given),base=O.img||`../../assets/books/${O.book}/`;
 if(g0.draft)problems.push("This book is still a draft: its pictures aren't finished");
 /* a missing answer would print the sample's name, so it stops the order */
-if(window.ORDER)g0.fields.filter(f=>!f.sibling||!f.min||f.min<=+o.nn).forEach(f=>{const v=String(given[f.k]??"").trim();if(!v)problems.push(`No answer for "${f.label}"`);else if(f.opts&&!f.opts.includes(v))problems.push(`"${v}" is not a choice for "${f.label}"`);else if(v.length>(f.max||40))problems.push(`"${f.label}" is longer than ${f.max||40} letters and would be cut`);});
+if(window.ORDER)g0.fields.filter(f=>!f.sibling||!f.min||f.min<=+o.nn).forEach(f=>{const v=String(given[f.k]??"").trim();if(f.skip&&given[f.skip[0]]===f.skip[1])return;if(f.must&&v&&g0.fields.some(x=>x!==f&&x.must&&String(x.opts)===String(f.opts)&&given[x.k]===v))problems.push(`"${v}" was picked twice`);if(f.warn&&v===f.warn[0])problems.push(`"${v}" was picked for "${f.label}": check that the pictures and the story fit this order`);if(!v)problems.push(`No answer for "${f.label}"`);else if(f.opts&&!f.opts.includes(v))problems.push(`"${v}" is not a choice for "${f.label}"`);else if(v.length>(f.max||40))problems.push(`"${f.label}" is longer than ${f.max||40} letters and would be cut`);});
 const cls=`bedtime night-book${g0.sample.big?" big-words":""}${g0.sample.day?" day-book":""}${g0.sample.bleed?" bleed-book":""}${g0.sample.look?` ${g0.sample.look}-book`:""}${g0.sample.look==="pen"?" pen-book":""} bk-${g0.id}`,S=P.storySpreads(g,o);
 const esc=t=>P.fill("{x}",{x:t}),x=(c,h)=>`<div class="page ${c}">${h}</div>`;
 if(part==="interior"){

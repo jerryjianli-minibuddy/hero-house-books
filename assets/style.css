@@ -1995,3 +1995,10 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 /* a photo as the fourth thing on a page of small drawings (The Most Boring Day) */
 .night-book .page.spots .ph-in-page{position:static;width:36%;aspect-ratio:1;transform:rotate(2deg)}
 .night-book .page.spots .ph-in-page img{width:100%;height:100%;max-height:none;object-fit:cover;mix-blend-mode:normal}
+/* The Illustrator Ran Away: only type, and frames the child draws in */
+.night-book .page.dm{position:relative;justify-content:center;background:#f7f3ea;color:#1d2433}.night-book .page.dm p{font-size:1.32em;line-height:1.38;margin:0 0 .6em}
+.night-book .page.dm.fr{background:#fff}.night-book .page.dm .draw{position:absolute;inset:5% 5.5% 13%;border:3px solid #1d2433;border-radius:14px 9px 16px 8px}.night-book .page.dm p.lab{position:absolute;left:5%;right:5%;bottom:3.5%;font-family:var(--hand);font-size:1.05em;line-height:1;margin:0;text-align:center;white-space:nowrap}
+.night-book .page.dm.wl .draw{right:0;border-right:0;border-radius:14px 0 0 8px}.night-book .page.dm.wr .draw{left:0;border-left:0;border-radius:0 9px 16px 0}.gift-illustrator .page h4,[data-gift="illustrator"] .night-book .page h4{color:#1d2433}
+.night-book .page.dm.hot{background:#ffc928;color:#1d2433}.night-book .page.dm p.huge{font-family:"Fraunces",serif;font-weight:600;font-size:3.6em;line-height:1;margin:0}.night-book .page.dm p.huge.boo{font-size:6.4em}
+.night-book .page.dm.front h4{font-size:3em;line-height:1;color:#1d2433;margin:0 0 .5em}.night-book .page.dm.said p{font-size:1.8em}
+.night-book .page.dm.dark{background:#0c0f18;color:#c9cfdd}.night-book .page.dm.low{justify-content:flex-end}.night-book .page.dm.low p{font-size:.95em}

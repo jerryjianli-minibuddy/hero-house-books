@@ -61,6 +61,8 @@ body>:not(#out){display:none!important}
 .cv.pen .front h1{color:#1d1d1d}
 /* a book with no pictures: a flat color and a big title set low on the left, like its first page */
 .cv.type{background:#f9cf4a;color:#5a3500}.cv.type .front h1{top:auto!important;bottom:1.35in;left:.95in!important;text-align:left;text-wrap:wrap;line-height:.98;color:#5a3500}
+.b-illustrator .ppg .spread .page h4{color:#1d2433!important}
+.cv.type.bk-illustrator{background:#ffc928;color:#1d2433}.cv.type.bk-illustrator .front h1{color:#1d2433}
 .cv.type.bk-call-back{background:#2a2140;color:#fbeedd}.cv.type.bk-call-back .front h1{color:#fbeedd}
 .cv .front h1 small{display:block;margin-top:.16in;font:600 .3in/1.2 var(--display);letter-spacing:0}
 .cv .back{left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.3in}
@@ -102,7 +104,7 @@ if(part==="interior"){
    <div class="sp" style="left:${fw}in;width:${sp}in"><span>${t}</span></div><div class="front" style="width:${fw}in">${S[0][0].img?`<img src="${base}${P.fill(S[0][0].img,o)}.webp" alt="">`:""}${S[0][0].lay||S[0][0].tags?[...new DOMParser().parseFromString(P.storyPage(g,o,S[0][0],base),"text/html").querySelectorAll(".lay")].map(i=>i.outerHTML).join(""):""}<h1 style="left:.5in;right:${wrap+.5}in;top:${wrap+(g0.sample.coverBy?.38:.55)}in">${t}${g0.sample.coverBy?`<small>${P.fill(g0.sample.coverBy,o)}</small>`:""}</h1></div>
    ${[0,fw+sp].map((l,i)=>`<div class="board" style="left:${i?l:wrap}in;top:${wrap}in;width:${fw-wrap}in;height:${H-2*wrap}in"></div>`).join("")}</div>`;
 }
-if(q.has("check"))document.body.classList.add("check");
+if(q.has("check"))document.body.classList.add("check");document.body.classList.add("b-"+g0.id);
 await document.fonts.ready;
 await Promise.all([...out.querySelectorAll("img")].map(i=>new Promise(r=>{i.loading="eager";if(i.complete)r();else i.onload=i.onerror=r;})));
 if(part==="interior"){const k=P.storyFit(out);if(k<.75)warnings.push(`A page's words were shrunk to ${Math.round(k*100)}% to fit; look at it`);

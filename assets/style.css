@@ -1842,3 +1842,15 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .tm-scover{position:absolute;left:8cqw;right:8cqw;top:8cqw}.tm.k-story .tm-scover .hb-booktitle{font-size:12.5cqw;color:var(--ink2)}.tm.k-story .tm-scover .hb-by{color:var(--ink2);font-size:4cqw;font-weight:400;margin-top:2.4cqw!important}
 .tm-tell{position:absolute;inset:11cqw 10cqw;display:flex;flex-direction:column;justify-content:safe center;gap:calc(4cqw*var(--k,1));overflow:hidden}.tm-tell p{font-family:var(--story);font-size:calc(6.2cqw*var(--k,1));line-height:1.36;text-wrap:pretty}
 .tm-roll{position:absolute;inset:11cqw 10cqw;display:flex;align-items:center;overflow:hidden}.tm-roll ul{list-style:none;margin:0;padding:0;width:100%}.tm-roll li{font-family:var(--story);font-size:calc(6.2cqw*var(--k,1));line-height:1.28;padding:calc(3.2cqw*var(--k,1)) 0}.tm-roll b{font-weight:600;color:var(--td)}
+
+/* gift books of December 2026: rules with pencil on them, corrections, months */
+.night-book .page .rule{font-family:var(--display);font-weight:600;line-height:1.3}
+.night-book .page .pcl{font-family:var(--hand);font-weight:500;font-size:1.28em;line-height:1.1;color:#6a665f}
+.night-book .page .kidpen{font-family:var(--hand);font-weight:700;font-size:1.42em;line-height:1.1;color:#2f66b8}
+.night-book .page .lt .pcl{color:#f3e6c4}
+.night-book .page .mo{font-family:var(--display);font-weight:600;font-size:.72em;letter-spacing:.02em;opacity:.7}
+.ink-book .page.corr h4{border-top:2px solid;border-bottom:1px solid;padding:.35em 0;margin-bottom:.5em}
+.ink-book .page.corr .small{font-style:italic}
+.ink-book .page.corr-big p:first-child{font-size:1.9em;line-height:1.2}
+.night-book .spread .page.ph-below .ph-in-page{position:static;width:34%;aspect-ratio:1;margin:.7em auto 0;transform:rotate(-2deg)}
+.night-book .spread .page.hand-page{justify-content:flex-start}

@@ -101,7 +101,7 @@ The other coach books share all of that and differ by `kind` in their book.js (`
 
 ### Several books for one person or moment (`set`, `pick`)
 
-Give the books the same `set` in `gifts.js`, and each a `pick` line that says how it differs. Every book's page then shows the others near the top, with the names already typed carried along. The heading for each set is in `SETS` in `assets/site.js`. `wait:true` keeps a book off the whole site until its pictures are in.
+Give the books the same `set` in `gifts.js`, and each a `pick` line that says how it differs. Every book's page then shows the others near the top, with the names already typed carried along. The heading for each set is in `SETS` in `assets/site.js`. `draft:true` keeps a book off the whole site until its pictures are in; `?draft=1` shows it.
 
 ### Books made of the customer's own answers (`own:true`)
 

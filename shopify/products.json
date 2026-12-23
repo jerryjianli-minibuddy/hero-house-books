@@ -2850,5 +2850,61 @@
     }
    ]
   }
+ },
+ {
+  "handle": "according-to-each-other",
+  "input": {
+   "title": "According to Each Other",
+   "handle": "according-to-each-other",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "siblings",
+    "book"
+   ],
+   "descriptionHtml": "<p>Ask your kids about each other, one at a time. Every answer goes in the book exactly as they said it, next to the drawings they made to prove it.</p><p><strong>Hardcover, 8.5 × 8.5 in, 28 pages, for ages 3 to 14, two to five kids</strong></p><p>Ask a kid about their brother with the brother in the room, and you get one answer. Ask with the door closed and you get this book.</p><h3>How it works</h3><ol><li><strong>Ask 13 questions.</strong> They&rsquo;re already in the book, with the names dealt out so everybody answers and everybody gets talked about. Change any question you like.</li><li><strong>Type what they say.</strong> Word for word. Don&rsquo;t fix a thing.</li><li><strong>Add drawings and photos.</strong> Take a photo of each drawing and crop it with your finger. A drawing page you leave out becomes an empty frame for them to draw in.</li><li><strong>See it first.</strong> You get every page to check and one free round of changes before we print.</li></ol><h3>Inside the book</h3><ul><li>A cover with their own drawing on it</li><li>Thirteen answers, word for word</li><li>Up to five of their drawings, never redrawn</li><li>Three of your own photos, with crayon stars and hearts around them</li><li>A page for everybody&rsquo;s hands</li><li>A page for the grown-ups to write what they know</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does every kid get the same number of questions?</strong><br>As close as we can. With two or three kids everybody answers at least four, with five kids at least two. You can change who a question is for by changing its words.</p><p><strong>What if somebody says something mean?</strong><br>You type it in, so you decide. Funny is good. Keep it kind enough to read out loud in ten years.</p><p><strong>What if one of them is a baby?</strong><br>Put the baby in, and let the others answer for the baby. Change the question&rsquo;s words to match.</p><p><strong>Do you use AI to write it?</strong><br>No. Every word is your kids&rsquo;, typed in by you, and every drawing is theirs.</p>",
+   "seo": {
+    "title": "According to Each Other | Hero House Books",
+    "description": "Ask your kids about each other, one at a time. Their own answers and drawings, word for word, in one hardcover book."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/each-other.webp",
+     "alt": "The book Nora, Sam and June, According to Each Other on a bedroom table beside a warm lamp, with a copy open to a crayon drawing of a boy sharing his stuffed rabbit with a crying girl",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

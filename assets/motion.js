@@ -219,7 +219,7 @@ function turnGestures(el,go){
   let sx=null,sy=0;el.style.touchAction="pan-y";
   el.addEventListener("pointerdown",e=>{if(e.button)return;sx=e.clientX;sy=e.clientY;});
   el.addEventListener("pointerup",e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
-    if(e.target.closest("a,button,input,label,select,textarea"))return;
+    if(e.target.closest("a,button,input,label,select,textarea,[role=button]"))return;
     /* when the book lies sideways (full screen on an upright phone), the reader's left-right is the screen's top-bottom */
     const rot=!!el.closest(".hb-fs.rot"),ax=rot?dy:dx,ay=rot?dx:dy;
     if(Math.abs(ax)>40&&Math.abs(ax)>Math.abs(ay)){go(ax<0?1:-1);return;}

@@ -45,7 +45,7 @@ Pictures for "Somebody Has to Go First" are drawn by code, so make them at print
 
 - `order.json`: `{"book":"goat-reason","lang":"en","answers":{"Kid":"Nora","Tuck":"Mom"},"img":"print-pictures/goat-reason"}`. `answers` uses the same keys as the form (`fields` in `assets/gifts.js`). Every field needs an answer: a missing one stops the order, so a sample name can never print.
 - `story-book.html` draws each page with the site preview's own page function (`HHPrint.storyPage`). Order: name page, blank, title, the spreads, a page to write on when there is room, colophon. The page count matches the one on the product page.
-- Books with photo spots (`photos` in `assets/gifts.js`, first one: The Other Sock) also take `"photos":{"wall":{"src":"photos/1.jpg","crop":{"x":0,"y":0.1,"w":1,"h":0.6,"rot":0}}}` and `"ded":"For Nora..."`. The crop is in fractions of the photo after turning it by `rot`, exactly what the buyer set on the site (`HHPhotos.order()`), and it is cut from the original at 300 ppi. An empty spot is left out. A photo that is too small or blurry stops the order.
+- Books with photo and word spots (`spots` in `assets/gifts.js`: The Other Sock, The Goat Who Had a Reason) also take `"photos":{"wall":{"src":"photos/1.jpg","crop":{"x":0,"y":0.1,"w":1,"h":0.6,"rot":0}}}` and `"words":{"ded":"For Nora..."}`, exactly what `HHPhotos.order()` gives on the site. The crop is in fractions of the photo after turning it by `rot`, and it is cut from the original at 300 ppi. An empty photo spot is left out, and empty words stay ours. A photo that is too small or blurry, or words that are too long, stop the order.
 - `report.json` and the exit code work as they do for the art book: 0 is ready, 2 needs a person.
 - The web pictures (952 px) are about 130 ppi in the book and 102 ppi on the cover, so they stop the order. Pass `img`, a folder of larger pictures with the same names and the same `hero/` folder: 1,500 px or more for the pages and 1,900 px or more for the cover gives about 200 ppi.
 
@@ -78,3 +78,19 @@ Pictures never contain letters. To put the name on a blank sign, cup or label, a
 ```
 
 `x`,`y` = middle of the blank surface, `w`,`h` = its size, all in % of the picture. On a wide picture x and w run from 0 to 200, and both halves need the same `tags`. `r` tilts it. `f` is `hand` (default), `print` or `caps`. Long names shrink to fit `w`, so try a very long and a very short one.
+
+## Adding the parent's own photos, words and colors to a ready-made book
+
+Read the story first and put a spot only where it makes the story better: a photo that belongs in the scene, words somebody in the book would really say. Everything is data in the book's entry in `assets/gifts.js` (the Spanish text lives beside it as `...Es`), plus tokens in the page text. The Goat Who Had a Reason uses all of it.
+
+1. `spots:[...]`, in story order. A photo: `{k:"tree",ratio:1,inch:1.6,frame:"frame-tree",win:[l,t,w,h],name,nameEs,note,noteEs}` (`inch` is its printed width, `win` the opening in the frame picture in %; no `frame` means it fills its place to the edges; `box:"640/800"` is the frame picture's shape if it isn't square). Words: `{k:"night",max:110,stop:true,name,nameEs,note,noteEs,def,defEs}` (`def` is our own line, used until they write theirs; `stop` adds a missing period).
+2. Where they go:
+   - `k:"ded"` photo and words: the first page, across from the title. Nothing else to add.
+   - In a picture: `ph:[{k:"tree",x:40,y:7,w:20,h:20}]` on that page, in % of the picture (x and w run 0 to 200 on a wide one).
+   - In a page's text: `{w:night}` for words, `{ph:id}` for a small photo (put it last in the page; it sits at the top right), and `{if:tree|A photograph. }` for words that appear only with the photo. Add the same tokens in `assets/es.js`.
+   - `end:{k:"sleep",title,titleEs}`: a photo that fills the last left page with their words across from it. The book needs two pages to spare before the colophon.
+3. Colors: give a field `lay:"j:pj"`, `opts` and `sw`, and put `j` in the `lay` of the pages that have that layer. The first option is the color already in the picture; the others are `hero/pj-<picture>-<color>.webp`. Letters already taken by `storyLays` in `assets/site.js`: s h t b w c n v p x m k.
+4. `peek:0` shows that spread's picture beside the questions. Load `assets/photos.js` before `site.js` in `gifts/<id>.html`.
+5. Frames are cut from the book's own pictures, never drawn by code.
+
+The site, the order steps, the checkout list and the print file pick all of this up by themselves. Test with every spot full, every spot empty, and very long names and words.

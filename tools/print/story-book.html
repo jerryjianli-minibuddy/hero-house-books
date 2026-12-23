@@ -81,7 +81,7 @@ const cls=`bedtime night-book${g0.sample.big?" big-words":""}${g0.sample.day?" d
 const esc=t=>P.fill("{x}",{x:t}),x=(c,h)=>`<div class="page ${c}">${h}</div>`;
 if(part==="interior"){
   /* 1 name page, 2 blank, 3 title page, then every spread as designed (left pages even), then the colophon, a page to write on, and blanks up to the page count we sell */
-  const want=+(/(\d+) pages/.exec(g0.priceNote)||[,24])[1];
+  const want=(g0.pagesBy&&g0.pagesBy[o.nn])||+(/(\d+) pages/.exec(g0.priceNote)||[,24])[1];
   /* three names or more go on lines of their own */
   const sibs=g.siblings?[1,2,3,4,5].slice(0,+o.nn).map(i=>o["Sib"+i]).filter(Boolean):[],owner=sibs.length>2?sibs.map(esc).join("<br>"):esc(o.Kid);
   const pages=[x("x-mid",`<h4>${L("This book belongs to","Este libro es de")}</h4><p class="nm">${owner}</p>${P.ageLine(o)}`),g.spots?P.storyPage(g,o,{ded:1},base):x("",""),P.storyPage(g,o,S[0].find(p=>p.html),base),...S.slice(1).flat().map(p=>P.storyPage(g,o,p,base))];

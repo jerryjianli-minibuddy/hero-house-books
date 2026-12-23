@@ -2385,5 +2385,116 @@
     }
    ]
   }
+ },
+ {
+  "handle": "are-you-asleep",
+  "input": {
+   "title": "Are You Asleep?",
+   "handle": "are-you-asleep",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "couples",
+    "anniversary",
+    "wedding",
+    "valentines day",
+    "book"
+   ],
+   "descriptionHtml": "<p>11:48 at night. The light is off, so there's nothing to see, but one of you has a question. It's about a potato. A funny book for two, told entirely in the dark.</p><p><strong>Hardcover, 8.5 × 8.5 in, 54 pages, for two people</strong></p><h3>How it works</h3><ol><li><strong>Tell us who's who.</strong> Who asks the questions, and who was almost asleep.</li><li><strong>Write the page in the dark.</strong> One thing that you'd only say when the other one can't hear it. We have a few to start from.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One night, from 11:48 to breakfast</li><li>Your two names, a page each, all the way through</li><li>One question about a potato</li><li>Two pages with the light on, because of the kitchen</li><li>One page in your own words, in the dark</li><li>Up to two of your own photos</li><li>Two pages for questions that can wait until tonight</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Are there pictures?</strong><br>No, only your own photos. The light is off.</p><p><strong>Which one of us is which?</strong><br>The one who asks is on the left, in yellow. The one who was almost asleep is on the right, in blue. You decide, or you argue about it.</p><p><strong>Does it work for any couple?</strong><br>Yes. The names are yours, and nothing in it says husband, wife, he or she about the two of you.</p><p><strong>Is there anything in it that my mother shouldn't read?</strong><br>No. It's about locks, a potato and a man with a boat.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every couple, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Are You Asleep? | Hero House Books",
+    "description": "A funny personalized book for couples, told entirely in the dark, with your two names and one page in your own words. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/you-asleep.webp",
+     "alt": "The book Are You Asleep on a wooden nightstand under a lamp, with a copy open to a question about a potato",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "clang",
+  "input": {
+   "title": "Clang",
+   "handle": "clang",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "new baby",
+    "baby shower",
+    "book"
+   ],
+   "descriptionHtml": "<p>The baby is asleep, so nobody move. Then a cup goes clink, the doorbell rings, and a pan falls off the wall all by itself. A very loud book about being quiet, where the words make all the noise.</p><p><strong>Hardcover, 8.5 × 8.5 in, 50 pages, for ages 0 to 5</strong></p><h3>How it works</h3><ol><li><strong>Tell us three names.</strong> Who's asleep, who's in charge, and who can't be quiet.</li><li><strong>Add what really happened.</strong> The loudest thing that your baby slept through, and your own photos if you like.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One nap, about three minutes read aloud, or longer if you do the sounds</li><li>Nine noises, printed as big as they are loud</li><li>The baby, the grown-up in charge and the loud one, by name</li><li>A place for the loudest thing that your baby really slept through</li><li>Up to two of your own photos</li><li>A page to keep a list of every noise that didn't work</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Are there pictures?</strong><br>The noises are the pictures. A clink is as small as a clink, and a CLANG needs both pages. Your own photos go at the front and at the end.</p><p><strong>Is it loud for a baby?</strong><br>It's as loud as the person who reads it. You can also whisper a CLANG. It's very funny.</p><p><strong>We don't have an older brother.</strong><br>The loud one can be anybody: an uncle, a grandma, a neighbor, you.</p><p><strong>Is it for twins?</strong><br>Not yet. The story has one baby in it.</p><p><strong>Does it give advice about sleep?</strong><br>No. It's a story, and we know better than to give advice about that.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Clang, a book for a new baby | Hero House Books",
+    "description": "A very loud personalized baby book about a very quiet nap. Every noise is printed as big as it is loud. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/clang.webp",
+     "alt": "The book Clang on a nightstand under a lamp, with a copy open to a big BEEP and a pan that fell down",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

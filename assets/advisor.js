@@ -61,6 +61,12 @@ const SW={Light:"#f3d3b8",Tan:"#dcaa7c",Brown:"#a56b43","Deep brown":"#5f3a26",B
 
 /* ---------- the questions, in order. when: ask it only if the earlier answers call for it ---------- */
 const nm=a=>a.name||(a.who==="baby"?"the baby":a.who==="child"?"your child":"them"),inAge=(g,n)=>!g||!g.fit.ages||(n>=g.fit.ages[0]&&n<=g.fit.ages[1]);
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+/* birth year and month to an age. In the birth month itself the birthday counts as here; with no month, the birthday counts as past. */
+const ageOf=(y,m,now=new Date())=>Math.min(17,Math.max(0,now.getFullYear()-y-(m&&now.getMonth()+1<m?1:0)));
+/* the other way: they said the age, then tap the month. "Turns 7 next week" is an age still to come. */
+const yearOf=(age,m,soon,now=new Date())=>{const M=now.getMonth()+1;return now.getFullYear()-age+(soon?(m<M?1:0):(m>M?-1:0));};
+const monthsTo=(m,now=new Date())=>(m-1-now.getMonth()+12)%12;
 function brain(G){
   const by=id=>G.find(g=>g.id===id);
   /* an option is offered only while it leads to a book that exists and suits the age */
@@ -68,7 +74,7 @@ function brain(G){
   const Q=[
     {id:"who",ask:()=>"Who is the book for?",opts:()=>WHO,cur:a=>a.kind0},
     {id:"kind",when:a=>!!KIND[a.kind0],ask:a=>a.kind0==="teach"?"What do they teach?":"Which one?",opts:a=>KIND[a.kind0]},
-    {id:"about",when:a=>a.who==="child",form:"about",ask:()=>"What's their name, and how old are they?"},
+    {id:"about",when:a=>a.who==="child",form:"about",ask:a=>a.name&&a.age!==undefined&&!a.bY?`When was ${a.name} born?`:"What's their name, and when were they born?",note:()=>"The year finds books for their age. The month tells me if a birthday is close."},
     {id:"sibs",when:a=>a.who==="sibs",form:"sibs",ask:()=>"How many of them, and what are their names?",note:()=>"Oldest first. Everybody's name goes in the book."},
     {id:"baby",when:a=>a.who==="baby",form:"name",ask:()=>"Does the baby have a name yet?",note:()=>"Skip it if nobody has agreed on one.",label:"Baby's name"},
     {id:"pet",when:a=>a.who==="pet",form:"pet",ask:()=>"Tell me about the pet."},
@@ -81,7 +87,7 @@ function brain(G){
     {id:"bed",when:a=>a.need==="bed",ask:a=>`What happens at bedtime with ${nm(a)}?`,opts:a=>live(a,BED,2)},
     {id:"hard",when:a=>a.need==="hard",ask:a=>`What is ${nm(a)} stuck on right now?`,opts:a=>live(a,HARD,2)},
     {id:"from",when:grown,ask:()=>"Who is it from?",opts:a=>FROM.filter(f=>f[0]!=="me"&&(f[0]!=="group"))},
-    {id:"kids",when:a=>grown(a)&&a.from==="kids",form:"about",ask:()=>"What's the child's name, and how old are they?",note:()=>"If there are more of them, start with whoever talks the most."},
+    {id:"kids",when:a=>grown(a)&&a.from==="kids",form:"about",ask:()=>"What's the child's name, and when were they born?",note:()=>"If there are more of them, start with whoever talks the most."},
     {id:"want",when:a=>!!wantSet(a),ask:a=>a.who==="partner"?"What sounds like the two of you?":a.who==="family"?"What should it be about?":"What would they love most?",opts:a=>WANT[wantSet(a)].filter(o=>o[0]!=="words"||a.from!=="grownkid").filter(o=>o[0]!=="couple"||a.who==="parents").filter(o=>o[0]!=="party"||!a.occ||a.occ==="birthday")},
     {id:"occ",when:a=>!kidlike(a)&&a.who!=="pet"&&a.who!=="memory"&&a.who!=="family"&&a.who!=="arts"&&a.who!=="coach"&&a.want!=="party",ask:()=>"What's the occasion?",opts:occFor},
     {id:"tone",when:a=>a.who==="sibs"||a.who==="teacher"||a.who==="coach"||(a.who==="child"&&(a.need==="just"||a.need==="birthday"||a.bed==="fine")),ask:()=>"How should it feel when you close it?",opts:a=>TONES.filter(t=>t[0]!=="calm"||a.who==="child")}];
@@ -155,6 +161,7 @@ function brain(G){
     if((m=new RegExp(`\\b(\\d{1,2}|${w})[\\s-]*(?:months?|mos?)\\b`).exec(l)))f.age=Math.floor(num(m[1])/12);
     else if((m=new RegExp(`\\b(\\d{1,2}|${w})[\\s-]*(?:years?|yrs?|yo|y/o)\\b`).exec(l))||(m=new RegExp(`\\b(?:is|just|turned|turning|turns|age|aged|almost|nearly|he's|she's|they're)\\s+(?:turning\\s+)?(\\d{1,2}|${w})\\b(?!\\s+(?:kids|children|of|books|boys|girls))`).exec(l))||(m=/,\s*(\d{1,2})\s*[,.]/.exec(l)))f.age=num(m[1]);
     if(f.age!==undefined&&(f.age<0||f.age>17))delete f.age;
+    if(f.age!==undefined&&/\b(turning|turns|almost|nearly)\b/.test(l))f.soon=true;
     if(f.who===undefined&&f.age!==undefined)f.who="child";
     if((m=/\b(two|three|four|five|2|3|4|5)\s+(?:kids|children|boys|girls|sons|daughters|grandkids|grandchildren|siblings)\b/.exec(l)))f.count=num(m[1]);if(/\btwins\b/.test(l))f.count=2;if(/\btriplets\b/.test(l))f.count=3;
     /* names are the words with a capital that follow a person, or that a sentence says something about */
@@ -179,7 +186,7 @@ function brain(G){
     const G0={mom:"parent",dad:"parent",parents:"parent",grandma:"grand",grandpa:"grand",teacher:"teach",arts:"teach",coach:"teach",coworker:"work",friend:"work"};
     if(!f.who&&!a.who)return false;const before=JSON.stringify(a);
     if(f.who&&f.who!==a.who&&(!a.who||f.name||f.age!==undefined||f.count||!kidlike(a))){set(a,"who",G0[f.who]||f.who);if(G0[f.who])set(a,"kind",f.who);}
-    if(a.who==="child"){if(f.name)a.name=f.name;if(f.age!==undefined)a.age=f.age;if(a.name&&a.age!==undefined)a.done.about=true;}
+    if(a.who==="child"){if(f.name)a.name=f.name;if(f.age!==undefined&&f.age!==a.age){a.age=f.age;delete a.bY;delete a.bM;if(f.soon)a.soon=true;else delete a.soon;}if(a.name&&a.bY)a.done.about=true;}
     if(a.who==="sibs"){if(f.count)a.count=f.count;if(f.names)a.names=f.names;if(f.names)a.done.sibs=true;}
     if(a.who==="pet"){if(f.name)a.pet=f.name;if(f.kindOf)a.kindOf=f.kindOf;if(f.gone)a.gone=true;if(a.pet&&a.kindOf)a.done.pet=true;}
     if(["partner","friend","coworker","memory","baby","teacher","arts","coach"].includes(a.who)&&f.name){a.name=f.name;if(a.who!=="partner"&&Q.find(q=>q.id==="their").when(a))a.done.their=true;}if(f.years)a.years=f.years;
@@ -197,7 +204,7 @@ function brain(G){
     if(a.done.look)r.push(["look",[a.skin&&`${a.skin} skin`,a.hair&&`${a.hair.toLowerCase()} hair`,a.color&&a.color.toLowerCase()].filter(Boolean).join(", ")||"Look skipped"]);
     ["need","bed","hard","from","kids","want","occ","tone"].forEach(k=>{if(!a.done[k])return;const q=Q.find(x=>x.id===k);if(k==="kids"){r.push([k,[a.kid,a.kidAge].filter(x=>x!==undefined&&x!=="").join(", ")||"No name yet"]);return;}r.push([k,lab(q.opts(a),a[k])||"Doesn't matter"]);});
     return r;}
-  return {Q,asked,next,set,clean,rank,pick,given,read,take,said,LOOK,SW,fresh:()=>({done:{}})};
+  return {Q,asked,next,set,clean,rank,pick,given,read,take,said,LOOK,SW,MON,ageOf,yearOf,monthsTo,fresh:()=>({done:{}})};
 }
 window.HHBrain=brain;
 
@@ -223,9 +230,17 @@ async function dropPhoto(){face=null;delete a.photo;await PH.unstash();}
 const field=(k,label,val,more)=>`<label class="fld"><span>${esc(label)}</span><input type="text" data-a="${k}" maxlength="40" autocomplete="off" value="${esc(val||"")}"${more||""}></label>`;
 const taps=(k,opts,cur,label)=>`<div class="fld"><span id="ad-${k}">${esc(label)}</span><div class="tapset${k==="age"||k==="kidAge"||k==="count"?" num":""}" role="radiogroup" aria-labelledby="ad-${k}">${opts.map(([v,t,c])=>`<button type="button" role="radio" aria-checked="${String(cur)===String(v)}" data-tap="${k}" data-v="${esc(v)}"${c?' class="sw"':""}>${c?`<i style="background:${c}"></i>`:""}${esc(t)}</button>`).join("")}</div></div>`;
 const AGES=[[0,"Under 1"],...Array.from({length:12},(_,i)=>[i+1,String(i+1)]),[14,"13 to 17"]];
+/* where a child's answers are kept: the child the book is for, or the child it is from */
+const KEYS=q=>q.id==="kids"?{n:"kid",age:"kidAge",y:"kidY",m:"kidM"}:{n:"name",age:"age",y:"bY",m:"bM"};
+const pickOne=(k,label,none,opts,cur)=>`<label class="fld"><span>${label}</span><select data-born="${k}"><option value="">${none}</option>${opts.map(([v,x])=>`<option value="${v}"${v===cur?" selected":""}>${x}</option>`).join("")}</select></label>`;
+function bornLine(q){const K=KEYS(q),n=esc(a[K.n]||"your child"),N=n.charAt(0).toUpperCase()+n.slice(1),g=a[K.age],m=a[K.m];if(!a[K.y])return "";
+  if(!m)return g?`${N} is about ${g}.`:`${N} is under 1.`;const w=B.monthsTo(m);
+  return w===0?`${N} has a birthday this month.`:`${N} is ${g||"under 1"}, and turns ${g+1} ${w===1?"next month":`in ${B.MON[m-1]}`}.`;}
 const grown0=a=>/^(mom|dad|parents|grandma|grandpa)$/.test(a.who);
 const FORMS={
-  about(q){const k=q.id==="kids"?["kid","kidAge"]:["name","age"],c=a[k[1]]>12?14:a[k[1]];return field(k[0],"First name",a[k[0]])+taps(k[1],AGES,c,"Age");},
+  about(q){const K=KEYS(q),c=a[K.age]>12?14:a[K.age],y=new Date().getFullYear();
+    return field(K.n,"First name",a[K.n])+(a.byAge?taps(K.age,AGES,c,"Age"):`<div class="ad-born">${pickOne("m","Birth month","Month",B.MON.map((x,i)=>[i+1,x]),a[K.m])}${pickOne("y","Birth year","Year",Array.from({length:19},(_,i)=>[y-i,y-i]),a[K.y])}</div><p class="ad-note" id="ad-born" aria-live="polite">${bornLine(q)}</p>`)
+      +`<div><button type="button" class="linkish" data-do="byage">${a.byAge?"Use the birth month and year":"I only know the age"}</button></div>`;},
   sibs(){const n=a.count||3;return taps("count",[2,3,4,5].map(x=>[x,String(x)]),n,"How many")+`<div class="fields">${Array.from({length:n},(_,i)=>`<label class="fld"><span>${i===0?"Oldest":i===n-1?"Youngest":"Next"}</span><input type="text" data-name="${i}" maxlength="40" autocomplete="off" value="${esc((a.names||[])[i]||"")}"></label>`).join("")}</div>`;},
   name(q){return field("name",q.label,a.name);},
   pet(){return field("pet","Their name",a.pet)+taps("kindOf",[["Dog","Dog"],["Cat","Cat"]],a.kindOf,"Dog or cat")+taps("gone",[["","They live with us"],["1","We're missing them"]],a.gone?"1":"","Right now");},
@@ -238,6 +253,7 @@ const filled=q=>q.form==="about"?a[q.id==="kids"?"kidAge":"age"]!==undefined||a[
 function echo(){if(heard)return heard;const n=B.rank(a).length;if(!a.who)return "";
   if(a.hard||a.bed&&a.bed!=="fine")return "Good. There's a book about exactly that.";
   if(a.done.photo&&face&&!a.done.look)return "Lovely photo. It goes on the first page.";
+  if(a.who==="child"&&a.bM&&a.done.about&&!a.done.photo&&[1,2].includes(B.monthsTo(a.bM)))return `${a.name||"Your child"} turns ${a.age+1} ${B.monthsTo(a.bM)===1?"next month":`in ${B.MON[a.bM-1]}`}. ${n} ${n===1?"book fits":"books fit"} so far.`;
   if(a.who==="child"&&a.age!==undefined)return `${n} ${n===1?"book fits":"books fit"} ${a.name||"your child"} so far.`;
   if(a.who==="memory")return "I'm sorry. We'll keep this short.";
   return `${n} ${n===1?"book fits":"books fit"} so far.`;}
@@ -292,11 +308,11 @@ async function results(scroll=true){
   host.innerHTML=`<section class="ad-done"><div class="ad-top">${chips()}<h2 class="ad-h" id="ad-h" tabindex="-1">${r.length===1?`One book fits ${esc(who)}.`:`${n} books for ${esc(who)}`}</h2>${r.length<4&&a.who!=="memory"?`<p class="ad-note">I'd rather show you ${r.length===1?"the right one":"the right ones"} than fill the page.</p>`:""}</div>
     <div class="ad-open" id="ad-open"></div>
     ${r.length>1?`<div class="ad-rest"><h3>All ${n}, best fit first</h3><div class="ad-cards" id="ad-cards"></div>${r.length>all?`<button type="button" class="btn ghost" data-do="more">Show ${r.length-all} more</button>`:""}</div>`:""}
-    <div id="ad-pack"></div>
+    <div id="ad-pack"></div><div id="ad-coupon"></div>
     <p class="ad-end"><button type="button" class="linkish" data-do="restart">Start over</button> or <a href="${root}index.html#gifts">see every book</a></p></section>`;
   if(scroll){host.scrollIntoView({behavior:quiet?"auto":"smooth",block:"start"});document.getElementById("ad-h").focus({preventScroll:true});}
   await PH.swap(STASH,[FACE]);if(me!==job)return;face=PH.get("ded")||face;await spread(r.map(x=>x.g));if(me!==job)return;
-  cards();pack();await open(r[0],false);}
+  cards();pack();if(window.HHCoupons&&a.who!=="memory"){const [y,m]=a.who==="child"?[a.bY,a.bM]:[a.kidY,a.kidM];HHCoupons.mount(document.getElementById("ad-coupon"),y&&m?`${y}-${String(m).padStart(2,"0")}`:"");}await open(r[0],false);}
 /* a cover is a painting with thin color layers over it: shown once all of them are here, never in pieces */
 const whole=el=>el.querySelectorAll(".ad-cov").forEach(c=>{const l=[...c.querySelectorAll(".spread img")];if(!l.length)return;c.classList.add("wait");Promise.all(l.map(i=>i.decode().catch(()=>{}))).then(()=>c.classList.remove("wait"));});
 function cards(){const el=document.getElementById("ad-cards");if(!el)return;
@@ -314,12 +330,14 @@ host.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b
   const q=back?B.Q.find(x=>x.id===back):B.next(a);
   if(d.opt){B.set(a,q.id,d.opt);go();return;}
   if(d.tap){const k=d.tap,now=k==="age"||k==="kidAge"||k==="count"?+d.v:k==="gone"?!!d.v:d.v;if(a[k]===now&&k!=="count"&&k!=="gone")delete a[k];else a[k]=now;
+    if(k==="age"){delete a.bY;delete a.bM;}if(k==="kidAge"){delete a.kidY;delete a.kidM;}
     if(k==="count"){render();}else b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-checked",String(x===b&&a[k]!==undefined)));
     const n=host.querySelector('[data-do="next"]');if(n&&q)n.textContent=filled(q)?"Next":"Skip";keep();return;}
   if(d.back){back=d.back;render(true);return;}
   if(d.look){open(found.find(x=>x.g.id===d.look),true);return;}
   if(d.do==="next"){a.done[q.id]=true;if(q.opts)delete a[q.id];go();}
   else if(d.do==="prev"){const l=B.asked(a),i=l.indexOf(q);back=l[Math.max(0,i-1)].id;render(true);}
+  else if(d.do==="byage"){if(a.byAge)delete a.byAge;else a.byAge=true;keep();render();}
   else if(d.do==="photo")takePhoto();
   else if(d.do==="nophoto"){await dropPhoto();render(true);}
   else if(d.do==="show"){back=null;results();}
@@ -327,6 +345,13 @@ host.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b
   else if(d.do==="restart"){await dropPhoto();a=B.fresh();back=null;all=6;render(true);}});
 host.addEventListener("input",e=>{const t=e.target,k=t.dataset.a;if(k){const x=t.value.trim();if(x)a[k]=x;else delete a[k];}else if(t.dataset.name!==undefined){a.names=a.names||[];a.names[+t.dataset.name]=t.value.trim();}else return;
   const q=back?B.Q.find(x=>x.id===back):B.next(a),n=host.querySelector('[data-do="next"]');if(n&&q)n.textContent=filled(q)?"Next":"Skip";keep();});
+host.addEventListener("change",e=>{const k=e.target.dataset.born;if(!k)return;const q=back?B.Q.find(x=>x.id===back):B.next(a),K=KEYS(q),v=+e.target.value;
+  if(v)a[K[k]]=v;else delete a[K[k]];
+  /* the age is known already, so the month gives the year away */
+  if(k==="m"&&v&&!a[K.y]&&a[K.age]!==undefined){a[K.y]=B.yearOf(a[K.age],v,a.soon);host.querySelector('[data-born="y"]').value=a[K.y];}
+  if(a[K.y])a[K.age]=B.ageOf(a[K.y],a[K.m]);
+  else if(k==="y")delete a[K.age];
+  document.getElementById("ad-born").innerHTML=bornLine(q);const n=host.querySelector('[data-do="next"]');if(n)n.textContent=filled(q)?"Next":"Skip";keep();});
 host.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".ad-form input")){e.preventDefault();host.querySelector('[data-do="next"]').click();}});
 host.addEventListener("submit",e=>{if(!e.target.matches("[data-say]"))return;e.preventDefault();const t=e.target.querySelector("input"),x=t.value.trim();if(!x)return t.focus();
   const ok=B.take(a,B.read(x));if(ok){back=null;heard=`Got it: ${B.said(a).map(s=>s[1]).join(", ")}.`;render(true);}else{heard="I didn't catch that one. Try a few plain words, or tap the closest answer.";render();document.getElementById("ad-text").value=x;document.getElementById("ad-text").focus();}});

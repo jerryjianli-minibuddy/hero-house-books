@@ -557,16 +557,16 @@ g["welcome-baby"]={name:"Te damos la bienvenida al mundo",forLine:"Para un bebé
   [{art:"kidHouse"},{html:"<p class=\"who\">Tu cuarto</p><p>Paredes amarillas, un conejo muy suavecito y una silla junto a la ventana donde alguien te va a arrullar a las tres de la mañana. Ya practicamos.</p>"}],
   [{art:"kidHeart"},{html:"<p class=\"who\">Una carta de {From}</p><p>{Letter}</p>"}]]}};
 g["from-all-of-us"]={name:"De parte de todos",forLine:"Para un compañero de trabajo, entrenador, maestro o graduado, de parte de todo el grupo",
- tagline:"Cada quien agrega un recuerdo con un solo enlace. Convertimos las notas en un libro de pasta dura de verdad, para una jubilación, una despedida, una graduación o el fin de la temporada.",
+ tagline:"Cada quien escribe unas líneas. Convertimos las notas en un libro de pasta dura de verdad, para una jubilación, una despedida, una graduación o el fin de la temporada.",
  f:{Honoree:["Para quién es"],Years:["Años (en el trabajo, en la escuela, como entrenador)"],Org:["Equipo, escuela o empresa"]},
- pair:[["Una copia para la familia de {Honoree}","El mismo libro, para que en casa vean lo que escribió el equipo."],["Un libro para la próxima despedida","Otro compañero, maestro o entrenador. El mismo enlace fácil para el grupo."]],
+ pair:[["Una copia para la familia de {Honoree}","El mismo libro, para que en casa vean lo que escribió el equipo."],["Un libro para la próxima despedida","Otro compañero, maestro o entrenador."]],
  sample:{title:"Gracias, {Honoree}",caption:"Libro de muestra. {Honoree}, las notas y {Org} son inventados.",spreads:[
   [{art:"office",arg:"{Honoree}"},{html:"<h4>De parte de todos</h4><p class=\"small\">{Honoree}, {Years} años en {Org}</p><p>31 personas quisieron decirte algo.</p>"}],
   [{html:"<p class=\"said\">\"Me entrenaste mi primer día, y todavía contestas mis preguntas como si fuera mi primer día.\"</p><p class=\"who\">Ray, despacho</p><p class=\"said\">\"Los pasteles de cumpleaños. Cada uno. Durante {Years} años.\"</p><p class=\"who\">Linh, contabilidad</p>"},{art:"desk"}],
   [{art:"cake{Years}"},{html:"<p class=\"who\">Lo que más vamos a extrañar de {Honoree}</p><p>La risa apareció en 14 de 31 notas. Los pasteles, en 11. \"Contestar el teléfono como si te diera gusto oírnos\", en 9.</p>"}]]}};
-g["family-epic"]={name:"La gran aventura familiar",forLine:"Para toda la familia, sobre un viaje que hicieron",
- tagline:"Mándanos fotos y la historia de un viaje de verdad. Lo convertimos en un cómic donde tu familia son los héroes, y las partes dramáticas se vuelven más dramáticas.",
- f:{Family:["Apellido de la familia","Pérez"],Place:["Adónde fueron","Lago Caddo"],Kid:["Nombre de un niño o una niña"],Age:["Su edad"]},
+g["family-epic"]={name:"La gran aventura familiar",forLine:"Para una familia que sale a pasear junta",
+ tagline:"Un cómic sobre un paseo familiar en canoa, con los nombres de ustedes. Papá lo cuenta con mucho orgullo, y los dibujos muestran lo que pasó de verdad.",
+ f:{Family:["Apellido de la familia","Pérez"],Place:["Adónde fueron","Lago Caddo"],Kid:["Nombre de un niño o una niña"],Age:["Su edad"],Dog:["El nombre del perro"]},
  pair:[["Una copia para los abuelos","La misma aventura, para la casa que más visitan los niños."],["Una aventura para los primos","Su familia tiene su propia aventura."]],
  sample:{title:"Los {Family} contra el caimán de {Place}",caption:"Libro de muestra. Los {Family} son inventados.",spreads:[
   [{art:"lake"},{html:"<h4>Los {Family} contra el caimán de {Place}</h4><p class=\"small\">Episodio 1</p><p>Con Papá (capitán), Mamá (navegante) y {Kid}, {Age} años (especialista en caimanes).</p>"}],

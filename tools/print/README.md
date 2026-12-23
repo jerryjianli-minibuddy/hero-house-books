@@ -135,3 +135,4 @@ The child draws in this book, so the inside pages have to be **uncoated**. Penci
 - `t:"snap"` is one year on one page: a photo and a question. `yours:[…]` on a story page is what a real family gets in place of our example lines. `needs:"why"` on the cover means the book can't be ordered without a cover photo.
 - `memory:true` with `trim:true` (From All of Us) takes up to `most:` signed `unit:"Note"`s and leaves out the note pages it doesn't need, down to 26 pages. `crowd:true` in gifts.js changes the wording from memories of somebody to notes for somebody.
 - If the page breaks while printing, make-story-book.mjs now stops and says why, instead of waiting four minutes.
+- `edit:{name,note,max}` on a back cover or `qa` page lets the family swap that one line (The Family Epic). `fixed:true` on a cover means it takes no photo. `linesNote` in gifts.js is the sentence above those lines.

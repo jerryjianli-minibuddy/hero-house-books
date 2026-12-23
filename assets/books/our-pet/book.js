@@ -3,6 +3,7 @@
    {EndLines} switch for Forever. The family fills in the name, how many people the pet counts, the worst crime and the years. Biscuit is made up. */
 (window.HHBooks=window.HHBooks||{})["our-pet"]={
  title:"{Title}",
+ plot:true, forLine:"For everybody {Pet} counted", madeBy:"{Pet}’s family", /* photos and words are the family's: HHBook plotSpots */
  sampleSpreads:17,
  spreads:[
   [{t:"back",quote:"“{Pet} {Has} one job. Nobody gave it to {him}.”",who:"The family"},

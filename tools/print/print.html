@@ -11,7 +11,7 @@
      Sample names below are made up. Real orders pass their own names as URL fields. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12230624">
+<link rel="stylesheet" href="../../assets/style.css?v=12222330">
 <style>
 @page{margin:0}
 @media print{body *{visibility:visible!important}}
@@ -61,15 +61,15 @@ body>:not(#out){display:none!important}
 </head>
 <body>
 <div id="out"></div>
-<script src="../../assets/book.js?v=12230624"></script>
-<script src="../../assets/art.js?v=12230624"></script>
-<script src="../../assets/gifts.js?v=12230624"></script>
-<script src="../../assets/es.js?v=12230624"></script>
-<script src="../../assets/photos.js?v=12230624"></script><script src="order.js"></script>
-<script src="../../assets/site.js?v=12230624"></script>
+<script src="../../assets/book.js?v=12222330"></script><script src="../../assets/team.js?v=12222330"></script>
+<script src="../../assets/art.js?v=12222330"></script>
+<script src="../../assets/gifts.js?v=12222330"></script>
+<script src="../../assets/es.js?v=12222330"></script>
+<script src="../../assets/photos.js?v=12222330"></script><script src="order.js"></script>
+<script src="../../assets/site.js?v=12222330"></script>
 <script>
 /* window.ORDER (set by make-story-book.mjs) is one customer's order: names, own answers and photos. Without it this page prints the finished example. */
-const O=window.ORDER,q=new URLSearchParams(location.search),id=O?O.book:q.get("book")||"in-my-words",style=O&&O.style||q.get("style")||({"two-sides":"sketch","grandpas-stories":"classic","in-loving-memory":"classic"}[id]||"crayon"),part=q.get("part")||"interior";
+const O=window.ORDER,q=new URLSearchParams(location.search),id=O?O.book:q.get("book")||"in-my-words",style=O&&O.style||q.get("style")||({"two-sides":"sketch","grandpas-stories":"classic","in-loving-memory":"classic","thank-you-coach":"team"}[id]||"crayon"),part=q.get("part")||"interior";
 const SAMPLE={"in-my-words":{Rel:"Dad",Kid:"Leo",Age:"6",BookTitle:"Dad, According to Leo",he:"he",He:"He",his:"his",His:"His",rel:"dad"},
  "two-sides":{A:"Marcus",B:"Dana",Years:"10"}};
 const s=document.createElement("script");s.src=`../../assets/books/${id}/book.js`;s.onload=go;document.head.appendChild(s);
@@ -83,12 +83,14 @@ async function go(){
   g.fields.filter(f=>!f.opt).forEach(f=>{const v=String(given[f.k]??"").trim();if(!v)problems.push(`No answer for "${f.label}"`);else if(v.length>40)problems.push(`"${f.label}" is longer than 40 letters and would be cut`);});
   if(g.tales&&(g.spots||[]).filter(s=>s.tale&&HHPhotos.words(s.k)).length<3)problems.push("Fewer than 3 stories written; ask before printing");
   if(g.mem&&(g.spots||[]).filter(s=>s.by&&HHPhotos.words(s.k)).length<3)problems.push("Fewer than 3 memories written; ask before printing");
+  if(g.team)HHTeam.check(P.vars(g,given),P.ownPages(g),problems,warnings);
   /* our example answers and photos must never print in a real book; a drawing or the cover picture may stay */
   const PV=P.vars(g,given),say=t=>P.fill(t,PV);(g.spots||[]).forEach(s=>{if(s.max?!s.opt&&!s.keep&&!HHPhotos.words(s.k)&&!(s.from&&HHPhotos.words(s.from)):!s.art&&(s.must||s.k!=="cover")&&!HHPhotos.get(s.k))problems.push(s.max?`Nothing written for "${P.spotName(s,PV)}"${s.who?` (${say(s.who)})`:` (${s.k})`}`:`No picture for "${P.spotName(s,PV)}"`);});}
  const own=O?P.ownPages(g):null;q.forEach((v,k)=>{if(/^[A-Z]/.test(k)||/^(he|his|rel)$/.test(k))given[k]=v;});
  let book=(P.ES&&HHEs.books&&HHEs.books[id])||HHBooks[id];const wd=q.get("wd")||"";if(wd&&P.wdOk(wd))book=P.wdBook(book,wd);
  const ov=P.vars(g,given),o=O?ov:Object.assign({},given);
  if(P.ES)document.documentElement.lang="es";
+ if(book.team)book=HHBook.shape(book,o,own); /* a page for each player, and no page nobody filled in */
  const img=O&&O.img||q.get("img")||`../../assets/books/${id}/`;
  const ctx={book,base:img,photos:[],drawing:null,ded:null,own};
  const page=(p,side)=>HHBook.pageHtml?HHBook.pageHtml(p,o,ctx,side):"";
@@ -98,7 +100,7 @@ async function go(){
  if(part==="cover"){
   const W=+q.get("w")||19,H=+q.get("h")||10.25,sp=+q.get("spine")||.25,wrap=+q.get("wrap")||.75,over=+q.get("over")||.125;
   const bw=(W-2*wrap-sp)/2,bh=H-2*wrap; /* each board as printed on the sheet */
-  const bg={crayon:"#ffd447",classic:"#1d2a52",sketch:"#e4efeb"}[style]||"#fff";
+  const bg={crayon:"#ffd447",classic:"#1d2a52",sketch:"#e4efeb",team:book.team&&HHTeam.color(o)[0]}[style]||"#fff";
   /* The 8.5 in face sits inside each board, away from the spine hinge. */
   const backX=wrap+(bw-8.5)/2,frontX=wrap+bw+sp+(bw-8.5)/2,y=wrap+(bh-8.5)/2;
   const s0=book.spreads[0],lny=q.get("lny")==="1";

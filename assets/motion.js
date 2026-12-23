@@ -113,7 +113,7 @@ function rustle(mood){
    page turn, stays soft, and fades out about 14 seconds after the last turn. The speaker button mutes it too. */
 const MOOD={"voted-to-keep":"playful","used-to-be-quiet":"playful","oldest-quits":"playful","very-old":"warm","goodnight":"lullaby","other-sock":"lullaby","goodnight-goes":"lullaby","goes-first":"lullaby","goat-reason":"lullaby","keys-asleep":"lullaby","one-question":"playful","just-a-minute":"playful","old-house":"lullaby","night-shift":"lullaby","nervous-food":"playful","one-second-ouch":"playful","best-loser":"playful","not-a-hat":"playful","red-knew":"playful","crumbs-home":"adventure","three-houses":"playful","never-bremen":"adventure","boring-day":"playful","loudest-no":"playful","welcome-baby":"lullaby","big-sibling":"playful","our-pet":"playful","fridge-gallery":"playful",
   "the-year-you-were":"playful","in-my-words":"playful","family-epic":"adventure","grandpas-stories":"warm","far-youve-come":"warm",
-  "two-sides":"warm","from-all-of-us":"warm","in-loving-memory":"tender"};
+  "two-sides":"warm","from-all-of-us":"warm","in-loving-memory":"tender","thank-you-coach":"warm"};
 const midi=m=>440*Math.pow(2,(m-69)/12);
 /* chords as MIDI notes (root position, middle octave); bpm; beats per bar */
 const SONGS={

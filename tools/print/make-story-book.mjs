@@ -15,7 +15,7 @@ for(const v of Object.values(order.photos||{})){const f=path.resolve(path.dirnam
 // a gift with own:true (Two Sides of Us) is made of the customer's answers and has its own page layouts
 const OWN=new RegExp(`id:"${order.book}"[^\n]*own:true`).test(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)),'../../assets/gifts.js'),'utf8'));
 const tool=pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)),OWN?'print.html':'story-book.html')).href;
-const name=String(order.answers?.Kid||order.answers?.Sib1||(OWN&&[order.answers?.A,order.answers?.B].filter(Boolean).join(' and '))||'order').replace(/[^\p{L}\p{N} '-]/gu,'').trim()||'order';
+const name=String(order.answers?.Kid||order.answers?.Sib1||(OWN&&order.answers?.Coach)||(OWN&&[order.answers?.A,order.answers?.B].filter(Boolean).join(' and '))||'order').replace(/[^\p{L}\p{N} '-]/gu,'').trim()||'order';
 fs.mkdirSync(out,{recursive:true});
 let exe=process.env.CHROME,args=['--no-sandbox'];
 if(!exe){const c=(await import('@sparticuz/chromium')).default;exe=await c.executablePath();args=c.args;}

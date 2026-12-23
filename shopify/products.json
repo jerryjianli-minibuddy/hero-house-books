@@ -537,6 +537,78 @@
   }
  },
  {
+  "handle": "thank-you-coach",
+  "input": {
+   "title": "Thank You, Coach",
+   "handle": "thank-you-coach",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "coworkers",
+    "coach",
+    "book"
+   ],
+   "descriptionHtml": "<p>Every player gets a page with a photo and a title they earned this season. The last title in the book goes to the coach.</p><p><strong>Hardcover, 8.5 × 8.5 in, a page for every player. Copies for the families from $32</strong></p><h3>How it works</h3><ol><li><strong>Ask the team.</strong> We write the message for your team chat. Each family sends you one photo, one line from their kid and an idea for a title.</li><li><strong>Put in what comes back.</strong> Paste the list of names, then fill in a card for each player. Stuck on a title? Tap for ideas.</li><li><strong>Add the season.</strong> The team picture, the game everybody still talks about, and what the coach always said.</li><li><strong>See every page.</strong> Check it with one free round of changes. Then order the coach's copy and one for each family who wants it.</li></ol><h3>Copies for the families</h3><p>1 to 4 copies: $39.50 each. 5 to 9: $35 each. 10 or more: $32 each. The same book, shipped free in one box.</p>",
+   "seo": {
+    "title": "Thank You, Coach | Hero House Books",
+    "description": "Every player gets a page with a photo and a title they earned this season. The last title in the book goes to the coach."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/thank-you-coach.webp",
+     "alt": "The book Thank You, Coach Dan on a dugout bench",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Copy",
+     "values": [
+      {
+       "name": "Coach's copy"
+      },
+      {
+       "name": "Family copy"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Copy",
+       "name": "Coach's copy"
+      }
+     ],
+     "price": "79.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    },
+    {
+     "optionValues": [
+      {
+       "optionName": "Copy",
+       "name": "Family copy"
+      }
+     ],
+     "price": "39.50",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "in-loving-memory",
   "input": {
    "title": "In Loving Memory",

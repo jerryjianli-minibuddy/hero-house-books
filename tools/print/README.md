@@ -95,6 +95,10 @@ Read the story first and put a spot only where it makes the story better: a phot
 
 The site, the order steps, the checkout list and the print file pick all of this up by themselves. Test with every spot full, every spot empty, and very long names and words.
 
+### A book for a whole team (`team:true`)
+
+Thank You, Coach has a page for every player, so its length follows the team size (5 to 24). Its layouts, spots, roster cards, title ideas and team prices are all in `assets/team.js`; the example is in `assets/books/thank-you-coach/book.js`. In an order, `answers` holds Coach, Team, Sport, Season, Size and Color, and the `words` for player 3 are `n3` (name), `t3` (title), `y3` (how they earned it) and `q3` (what they tell the coach), with the photo in `f3`. A page nobody filled in is left out and a page to sign closes any gap, so the file always has at least 24 pages. The order can't print without a name and a title for each player, a title for the coach, the cover photo and the team picture.
+
 ### Books made of the customer's own answers (`own:true`)
 
 Two Sides of Us works differently: its questions, example answers and pictures live in `assets/books/two-sides/book.js` (Spanish in `assets/es.js`), and `HHBook.spots` in `assets/book.js` turns every answer, caption, photo page and drawing into a spot. There is no `spots` list to write. To give another answers book the same, add `own:true` in `gifts.js` and load `photos.js` before `site.js` on its page; a page type other than `side`, `pair`, `photo`, `art`, `cover` and `back` first needs a line in `HHBook.spots`.

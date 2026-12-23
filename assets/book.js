@@ -44,7 +44,7 @@ const doodle=(slot,o,set,w)=>{const ink=set==="ink",D=ink?INK:w!==undefined?MINE
    For a gift with own:true every answer, caption and photo page is a spot people can fill themselves (see "spots" in tools/print/README.md).
    spots(book, spanish book) names each spot on the pages of both and returns the list, so the questions live in one place: the book itself. */
 const unq=t=>String(t||"").replace(/^[\u201c"]|[\u201d"]$/g,"");
-function spots(book,sp){if(book.kidArt)return kidSpots(book,sp);if(book.tales)return taleSpots(book,sp);if(book.memory)return memorySpots(book,sp);const S={cover:[],pics:[],a:[],b:[]},E=(i,j)=>sp&&sp.spreads[i]&&sp.spreads[i][j]||{},key=(p,e,f,k)=>{p[f]=k;e[f]=k;return k;};
+function spots(book,sp){if(book.kidArt)return kidSpots(book,sp);if(book.tales)return taleSpots(book,sp);if(book.memory)return memorySpots(book,sp);if(book.team)return HHTeam.spots(book);const S={cover:[],pics:[],a:[],b:[]},E=(i,j)=>sp&&sp.spreads[i]&&sp.spreads[i][j]||{},key=(p,e,f,k)=>{p[f]=k;e[f]=k;return k;};
   const ask=(who,k,q,qe,a,ae,max)=>S[/\{A\}/.test(who)?"a":"b"].push({k,max,who,wrap:true,name:q,nameEs:qe,note:"",noteEs:"",def:unq(a),defEs:unq(ae)});
   book.spreads.forEach((s,i)=>s.forEach((p,j)=>{const e=E(i,j),id=`${i}${"lr"[j]}`;
     if(p.t==="cover")S.cover.push({k:key(p,e,"pk","cover"),src:p.art,ratio:1,inch:6,name:"A photo on the cover",nameEs:"Una foto en la portada",note:"The two of you. Leave it out and the drawing stays.",noteEs:"Ustedes dos. Si la dejas vacía, se queda el dibujo."});
@@ -108,7 +108,7 @@ const taleOn=ctx=>!!(ctx.own&&ctx.book.tales),printing=()=>!!window.HHPrintRun;
 const taleTitle=(p,o,ctx)=>{const w=ctx.own,t=w.has(p.qk),s=w.has(p.wk);return w.tap(p.qk,t?esc(t):s||printing()?w.def(p.qk,o):fill(p.title,o),o,!t&&!s);};
 const say=(ctx,k,t,o)=>ctx.own&&k?ctx.own.words(k,o):fill(t,o);
 /* long answers (or big print) shrink until the page has room for them; returns the smallest size used, 1 = full size */
-function fit(root){let least=1;root.querySelectorAll(".hb-qa,.hb-back,.hb-story,.hb-chapter,.hb-notes,.hb-small").forEach(q=>{const pg=q.closest(".hb-pg").getBoundingClientRect(),as=[...q.querySelectorAll(q.matches(".hb-small")?"dt,dd":q.matches(".hb-story,.hb-chapter,.hb-notes")?"p:not(.hb-chn)":".hb-a,.hb-pull")];if(!as.length||!pg.height)return;
+function fit(root){let least=window.HHTeam?HHTeam.fit(root):1;root.querySelectorAll(".hb-qa,.hb-back,.hb-story,.hb-chapter,.hb-notes,.hb-small").forEach(q=>{const pg=q.closest(".hb-pg").getBoundingClientRect(),as=[...q.querySelectorAll(q.matches(".hb-small")?"dt,dd":q.matches(".hb-story,.hb-chapter,.hb-notes")?"p:not(.hb-chn)":".hb-a,.hb-pull")];if(!as.length||!pg.height)return;
   const m=q.closest(".hb-classic")&&q.matches(".hb-qa")?.115:.055,mk=[...q.children].find(x=>x.matches(".hb-mark")&&getComputedStyle(x).position==="absolute"),kids=[...q.children].filter(x=>x.offsetHeight&&x!==mk),end=mk?mk.getBoundingClientRect().top-pg.height*.02:pg.bottom-pg.height*m,over=()=>kids[0].getBoundingClientRect().top<pg.top+pg.height*m||kids[kids.length-1].getBoundingClientRect().bottom>end;
   as.forEach(a=>a.style.fontSize="");const px=as.map(a=>parseFloat(getComputedStyle(a).fontSize));let k=1;while(k>.45&&over()){k-=.04;as.forEach((a,i)=>a.style.fontSize=(px[i]*k/pg.width*100).toFixed(3)+"cqw");}least=Math.min(least,k);});return least;}
 const pic=(ctx,k,h,o)=>ctx.own&&k?ctx.own.photo(k,h,o):h;
@@ -216,25 +216,28 @@ const M={
   letter(p,o,c){const t=c.own.has(p.wk),q=p.qk&&c.own.has(p.qk),h0=q?esc(q):fill(p.title,o),h=`<h4>${p.qk?c.own.tap(p.qk,h0,o):h0}</h4>`;if(!t&&c.own.print)return lined("story",h);return `<div class="hb-story hb-letter">${h}${(t||p.a).split(/\n+/).filter(x=>x.trim()).map(x=>`<p>${c.own.tap(p.wk,t?esc(x):fill(x,o),o,!t)}</p>`).join("")}</div>`;},
   end(p,o,c){const b=M.words(p.wk,p.bye,o,c);return `<div class="hb-center hb-end">${b?`<p>${b}</p>`:""}${p.lines.map(l=>`<p>${fill(l,o)}</p>`).join("")}<p class="hb-mark">Hero House Books</p></div>`;}
 };
-function pageHtml(p,o,ctx,side){let f=T[p.t]||T.note;if(ctx.book.memory&&M[p.t]){f=M[p.t];ctx=Object.assign({},ctx,{own:Object.assign({},ctx.own||noOwn,{print:!!ctx.own&&printing()})});}
+/* a team's book has a page for each player, so its pages depend on the answers */
+const shape=(book,o,own)=>book.team&&window.HHTeam?HHTeam.shape(book,o,own):book;
+function pageHtml(p,o,ctx,side){if(ctx.book.team)return HHTeam.pageHtml(p,o,ctx,side);let f=T[p.t]||T.note;if(ctx.book.memory&&M[p.t]){f=M[p.t];ctx=Object.assign({},ctx,{own:Object.assign({},ctx.own||noOwn,{print:!!ctx.own&&printing()})});}
   return `<div class="hb-pg ${side} t-${p.t}">${f(p,o,ctx)}</div>`;}
 function spreadHtml(book,i,o,ctx){const s=book.spreads[i];return `<div class="hb-spread${i===0?" is-cover":""}">${pageHtml(s[0],o,ctx,"l")}${pageHtml(s[1],o,ctx,"r")}</div>`;}
 const label=i=>i===0?(es()?"Portada":"Cover"):es()?`Páginas ${i*2-1} y ${i*2}`:`Pages ${i*2-1} and ${i*2}`;
 
 /* ---------- viewer ---------- */
 function mount(el,opt){
-  const book=opt.book,n=book.spreads.length;
+  let book=shape(opt.book,opt.vars(),opt.own),n=book.spreads.length;
   const ctx={book,base:opt.base,photos:[],drawing:null,ded:null,own:opt.own||null};
   const styles=book.styles||STYLES;let i=0,o=opt.vars(),style=styles[0][0];
+  const jumps=()=>book.spreads.map((_,k)=>`<button type="button" data-i="${k}">${k===0?(es()?"Portada":"Cover"):k*2-1}</button>`).join("");
   el.classList.add("hb");
   el.innerHTML=`<div class="hb-stage" tabindex="0" aria-roledescription="book" aria-label="Sample book, use the arrow keys to turn pages"><div class="hb-book hb-${style}" aria-live="polite"></div>
     <button type="button" class="look-nav prev" aria-label="Previous pages">&#8249;</button><button type="button" class="look-nav next" aria-label="Next pages">&#8250;</button></div>
-   <div class="look-bar"><span class="hb-count"></span><div class="hb-jump" role="group" aria-label="Go to pages">${book.spreads.map((_,k)=>`<button type="button" data-i="${k}">${k===0?(es()?"Portada":"Cover"):k*2-1}</button>`).join("")}</div></div>`;
-  const pg=el.querySelector(".hb-book"),cnt=el.querySelector(".hb-count"),jump=[...el.querySelectorAll(".hb-jump button")],stage=el.querySelector(".hb-stage");
+   <div class="look-bar"><span class="hb-count"></span><div class="hb-jump" role="group" aria-label="Go to pages">${jumps()}</div></div>`;
+  const pg=el.querySelector(".hb-book"),cnt=el.querySelector(".hb-count"),jumpBox=el.querySelector(".hb-jump"),stage=el.querySelector(".hb-stage");
   /* phones (and narrow columns) show one page at a time; the page turns over from the spine.
      p counts single pages: 0 = cover, then 2k-1 and 2k are the left and right pages of spread k. */
   /* Dec 21 (Jian): phones keep the open two-page book too, with a Full screen button; single-page mode stays off */
-  let one=false,p=0;const P=1+2*(n-1);
+  let one=false,p=0,P=1+2*(n-1),jump=[...jumpBox.children];
   const sp2p=k=>k===0?0:2*k-1,p2sp=q=>Math.ceil(q/2);
   /* opt.note: one line under the book when a choice (a cat, a brother) has words but no pictures yet */
   const noteEl=document.createElement("p");noteEl.className="hb-artnote";noteEl.setAttribute("role","status");el.append(noteEl);
@@ -251,7 +254,8 @@ function mount(el,opt){
   const go=(k,instant)=>{k=Math.max(0,Math.min(n-1,k));if(k===i&&(!one||p===sp2p(k)))return;const fwd=one?sp2p(k)>p:k>i,old=pages().map(x=>x.cloneNode(true));i=k;p=sp2p(k);show();anim(old,fwd,instant);};
   const step=(d,instant)=>{if(!one)return go(i+d,instant);const q=Math.max(0,Math.min(P-1,p+d));if(q===p)return;const old=pages().map(x=>x.cloneNode(true));p=q;i=p2sp(q);show();anim(old,d>0,instant);};
   el.querySelector(".prev").onclick=()=>step(-1);el.querySelector(".next").onclick=()=>step(1);
-  jump.forEach(b=>b.onclick=()=>go(+b.dataset.i));
+  jumpBox.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)go(+b.dataset.i);});
+  const resize=()=>{const b=shape(opt.book,o,opt.own);if(b===book||b.spreads.length===n)return;book=ctx.book=b;n=b.spreads.length;P=1+2*(n-1);if(i>n-1){i=n-1;p=sp2p(i);}jumpBox.innerHTML=jumps();jump=[...jumpBox.children];};
   stage.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){step(-1,true);e.preventDefault();}if(e.key==="ArrowRight"){step(1,true);e.preventDefault();}});
   const hook=()=>{if(window.HHMotion){HHMotion.turnGestures(pg,d=>step(d));pg.style.cursor="pointer";if(HHMotion.soundButton&&!el.querySelector(".hb-sound"))el.querySelector(".look-bar").prepend(HHMotion.soundButton());if(HHMotion.fullButton&&!el.querySelector(".hb-full"))el.querySelector(".look-bar").prepend(HHMotion.fullButton(el));}};if(window.HHMotion||document.readyState!=="loading")hook();else document.addEventListener("DOMContentLoaded",hook);
   const slots=book.spreads.flat().filter(p=>p.slot!==undefined).sort((a,b)=>a.slot-b.slot);
@@ -260,7 +264,7 @@ function mount(el,opt){
   if(opt.own){const on=()=>{if(!pg.isConnected){document.removeEventListener("hh-photo",on);return;}show();};document.addEventListener("hh-photo",on);}
   return {
     go,get index(){return i;},count:n,slots:slots.length,
-    update(){o=opt.vars();show();},
+    update(){o=opt.vars();resize();show();},
     style(s){style=s;show();},
     photos(files){ctx.photos.forEach(u=>u&&URL.revokeObjectURL(u));ctx.photos=[];[...files].slice(0,slots.length).forEach((f,k)=>ctx.photos[k]=URL.createObjectURL(f));go(firstSpread(0));return ctx.photos.length;},
     drawing(file){if(ctx.drawing)URL.revokeObjectURL(ctx.drawing);ctx.drawing=file?URL.createObjectURL(file):null;go(0);},
@@ -268,5 +272,5 @@ function mount(el,opt){
     reset(){ctx.photos.forEach(u=>u&&URL.revokeObjectURL(u));ctx.photos=[];if(ctx.drawing)URL.revokeObjectURL(ctx.drawing);ctx.drawing=null;show();}
   };
 }
-window.HHBook={spots,fit,mount,spreadHtml,pageHtml,STYLES,label};
+window.HHBook={shape,spots,fit,mount,spreadHtml,pageHtml,STYLES,label};
 })();

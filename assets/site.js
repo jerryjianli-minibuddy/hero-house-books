@@ -251,7 +251,7 @@ function book(el,g,given){
   const sp=el.querySelector(".spread"),lab=el.querySelector(".pager span"),[b,f]=el.querySelectorAll(".pager button"),note=el.querySelector(".notice");
   let o=V(g,given);
   const lays=p=>storyLays(g,o,p,`${root}assets/books/${g.id}/`),page=p=>storyPage(g,o,p,`${root}assets/books/${g.id}/`);
-  if(g.sample.night)el.classList.add("bedtime","night-book");el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);el.classList.toggle("bleed-book",!!g.sample.bleed);
+  if(g.sample.night)el.classList.add("bedtime","night-book");el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);el.classList.toggle("chalk-book",g.sample.look==="chalk");el.classList.toggle("bleed-book",!!g.sample.bleed);
   /* phones show one page at a time (q counts single pages), and the page turns over from its left edge */
   let one=false,q=0,P=n*2;
   function show(){const s=SP[i];(SP[i+1]||[]).forEach(p=>lays(p).forEach(u=>{new Image().src=u;}));sp.classList.toggle("one",one);sp.innerHTML=one?page(s[q%2]||s[0]):s.map(page).join("");
@@ -283,6 +283,9 @@ function home(){
   const grid=document.getElementById("grid");if(!grid)return;
   grid.innerHTML=G.map(card).join("");
   /* bestsellers row (home v2): a badge on each, same card as the catalog */
+  /* books with every sibling's name: all finished ones with a line for the card (sibCard:[who it's for, one sentence]); the section shows from three books on */
+  const sibs=document.getElementById("sib-cards"),SB=G.filter(g=>g.sibCard);
+  if(sibs&&SB.length>2){sibs.innerHTML=SB.map(g=>`<a href="${root}gifts/${g.id}.html"><img src="${root}assets/books/${g.id}/${g.sample.spreads[0][0].img.replace("{nn}","3")}.webp" alt="" loading="lazy"><b>${g.sibCard[0]}</b><span>${g.name}</span><small>${g.sibCard[1]}</small></a>`).join("");sibs.closest("section").hidden=false;}
   const best=document.getElementById("best-grid");
   if(best){const B=[["fridge-gallery","Bestseller"],["goodnight","New"],["in-my-words","Most gifted"],["the-year-you-were",""]];
     best.innerHTML=B.map(([id,b])=>{const g=G.find(x=>x.id===id);return g?card(g).replace('<div class="art">',`<div class="art">${b?`<span class="badge">${b}</span>`:""}`):"";}).join("");}

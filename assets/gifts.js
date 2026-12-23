@@ -511,7 +511,7 @@ window.HHGifts=[
  ]}},
  /* The sibling collection (Jian, Dec 21): every child's name is in the story, two to five of them, oldest to youngest.
     A spread with n:[...] is only in books for that many children. The words and pictures never depend on boys, girls or ages. */
- {id:"voted-to-keep", siblings:true, draft:true, back:"The meeting was held under the kitchen table. {A} was not invited.", gcopy:true, multi:true, name:"We Voted to Keep You", short:"Nora, Sam and June Voted to Keep Dad",
+ {id:"voted-to-keep", siblings:true, draft:true, sibCard:["From all the kids, to one grown-up","A secret meeting under the kitchen table. There's one thing on the list, and it's you."], back:"The meeting was held under the kitchen table. {A} was not invited.", gcopy:true, multi:true, name:"We Voted to Keep You", short:"Nora, Sam and June Voted to Keep Dad",
  tags:["kids","parents"], forLine:"From all the kids to one grown-up, ages 4 to 9", card:"kidSun",
  tagline:"Your kids hold a secret meeting under the kitchen table. There's one thing on the list, and it's you. The complaints take four pages.",
  price:59, priceNote:"Hardcover, 8.5 × 8.5 in, 34 pages, one story with every kid's name, free shipping at $69",
@@ -524,9 +524,9 @@ window.HHGifts=[
  how:[["Tell us a few things","The kids' names, who it's about, what that person always says and what they make."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made in the USA."]],
  inside:["One story, about seven minutes read aloud","Every kid speaks, and every kid votes","A last page with lines for the kids to sign","One cracker"],
  faq:[["How many kids can be in it?","Two to five. Each one has lines in the story or signs the last page."],["Do the kids look like mine?","The meeting is in the dark, under a tablecloth, so you see flashlights and shadows. Anybody can be under there."],["Can it be about Grandma, or a stepparent?","Yes. Type whatever the kids call them."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
- sample:{title:"{Kids} Voted to Keep {VoteFor}", caption:"Sample book. {Kids} are made up. Change the names above and hold your own meeting.", night:true, bleed:true, spreads:[
+ sample:{title:"{Kids} Voted to Keep {VoteFor}", caption:"Sample book. {Kids} are made up. Change the names above and hold your own meeting.", night:true, bleed:true, look:"chalk", spreads:[
   [{img:"cover-{nn}"},{html:`<h4>{Kids} Voted to Keep {VoteFor}</h4><p class="small">The minutes of the meeting.</p>`}],
-  [{img:"v1"},{html:`<p>Place: under the kitchen table.</p><p>{Jobs}</p><p>Also here: one cracker, from before.</p>`}],
+  [{img:"v1",tags:[{t:"Meeting",x:51.2,y:47.6,w:13.5,h:4,ink:"#2c5a3f"},{t:"{Sib1}",x:51.2,y:52.6,w:14.2,h:5.4,ink:"#2c5a3f"}]},{html:`<p>Place: under the kitchen table.</p><p>{Jobs}</p><p>Also here: one cracker, from before.</p>`}],
   [{img:"v2"},{html:`<p>First thing on the list: {VoteFor}.</p><p>Second thing on the list: there was no second thing.</p><p>"That's the whole list?" said {KL}.</p><p>"It's a big one," said {Sib1}.</p>`}],
   [{img:"v3"},{html:`<p>"We've had {VoteFor} for a long time," said {Sib1}, "and nobody has ever checked."</p><p>"Checked what?" said {P}.</p><p>"If we're keeping {VoteFor}."</p><p>There was a silence. It was written down.</p>`}],
   [{img:"v4"},{html:`<p>Complaints came first.</p><p>"{VoteFor} says '{always}' about a hundred times a day," said {Sib2}.</p><p>"More on Sundays," said {Sib1}, and wrote it down.</p>`}],
@@ -540,9 +540,9 @@ window.HHGifts=[
   [{img:"v12-{nn}"},{html:`<p>Then it was time to vote.</p><p>"If you want to keep {VoteFor}, put your hand up," said {Sib1}.</p><p>It was dark, so {KL} counted with the flashlight. "{HandsSay}."</p><p>There were {n} kids under the table.</p><p>There were {n1} hands.</p>`}],
   [{img:"v13"},{html:`<p>"How long have you been there?" said {Sib1}.</p><p>"Since the candy," said {VoteFor}. "{Sib2} moved over."</p><p>Everybody looked at {Sib2}, who was the lookout.</p><p>"You can't vote," said {Sib1}. "You're the list."</p><p>"I thought it might be close," said {VoteFor}.</p>`}],
   [{img:"v14"},{html:`<p>"It wasn't close," said {KL}.</p><p>"So I can stay?" said {VoteFor}. "For how long?"</p><p>They hadn't talked about that. They had to have a whole other meeting.</p><p>It took about one second.</p>`}],
-  [{img:"v15"},{cls:"sib-sign",html:`<h4>What we decided</h4><p>1. We're keeping {VoteFor}.</p><p>2. Forever.</p><p>3. {VoteFor} owes us candy.</p><div class="sib-lines">{SignLines}</div>`}]
+  [{img:"v15",tags:[{t:"{Sib1}",x:53.8,y:43.2,w:21,h:6.6,n:[2],ink:"#2c5a3f"},{t:"{Sib2}",x:53.8,y:50.2,w:21,h:6.6,n:[2],ink:"#2c5a3f"},{t:"{Sib1}",x:53.8,y:41.3,w:21,h:5.4,n:[3],ink:"#2c5a3f"},{t:"{Sib2}",x:53.8,y:46.7,w:21,h:5.4,n:[3],ink:"#2c5a3f"},{t:"{Sib3}",x:53.8,y:52.1,w:21,h:5.4,n:[3],ink:"#2c5a3f"},{t:"{Sib1}",x:53.8,y:40.6,w:21,h:4.3,n:[4],ink:"#2c5a3f"},{t:"{Sib2}",x:53.8,y:44.7,w:21,h:4.3,n:[4],ink:"#2c5a3f"},{t:"{Sib3}",x:53.8,y:48.8,w:21,h:4.3,n:[4],ink:"#2c5a3f"},{t:"{Sib4}",x:53.8,y:52.9,w:21,h:4.3,n:[4],ink:"#2c5a3f"},{t:"{Sib1}",x:53.8,y:40.1,w:21,h:3.5,n:[5],ink:"#2c5a3f"},{t:"{Sib2}",x:53.8,y:43.4,w:21,h:3.5,n:[5],ink:"#2c5a3f"},{t:"{Sib3}",x:53.8,y:46.7,w:21,h:3.5,n:[5],ink:"#2c5a3f"},{t:"{Sib4}",x:53.8,y:50.0,w:21,h:3.5,n:[5],ink:"#2c5a3f"},{t:"{Sib5}",x:53.8,y:53.3,w:21,h:3.5,n:[5],ink:"#2c5a3f"}]},{cls:"sib-sign",html:`<h4>What we decided</h4><p>1. We're keeping {VoteFor}.</p><p>2. Forever.</p><p>3. {VoteFor} owes us candy.</p><div class="sib-lines">{SignLines}</div>`}]
  ]}},
- {id:"used-to-be-quiet", siblings:true, draft:true, back:"It's hard to hear a refrigerator in this house.", gcopy:true, multi:true, name:"It Used to Be Quiet Here", short:"It Was Quiet Until Nora, Sam and June",
+ {id:"used-to-be-quiet", siblings:true, sibCard:["For loud families","Every kid makes the house a little louder. Then comes one quiet night."], draft:true, back:"It's hard to hear a refrigerator in this house.", gcopy:true, multi:true, name:"It Used to Be Quiet Here", short:"It Was Quiet Until Nora, Sam and June",
  tags:["kids","parents","grandparents"], forLine:"The story of how the family got this loud, ages 3 to 7", card:"kidSun",
  tagline:"There was a time when you could hear the refrigerator. Then your kids came, one at a time. This is what happened to the house, and what happened on the one night it was quiet again.",
  price:59, priceNote:"Hardcover, 8.5 × 8.5 in, 34 pages, one story with every kid's name, free shipping at $69",
@@ -576,7 +576,7 @@ window.HHGifts=[
   [{img:"q9-{nn}",lay:"s"},{html:`<p>You could hear the car a long time before you could see it.</p><p>Then the door flew open, and there was {LoudAll}, all at once, and {KL} was wearing the cup.</p>`}],
   [{img:"q10"},{html:`<p>"What did you do all night without us?" said {Sib1}.</p><p>"Oh," said {First}, "nothing much. Just sat and listened to the refrigerator. {KL}, please get down from the</p>`}]
  ]}},
- {id:"oldest-quits", siblings:true, photo:"The book Nora Quits on a bedroom table beside a warm lamp, with a copy open to a kind gray bear at a job interview, a blue whale hood on one ear", back:"HELP WANTED. One oldest. Must know things.", gcopy:true, multi:true, name:"The Oldest Quits", short:"Nora Quits",
+ {id:"oldest-quits", siblings:true, sibCard:["For the one who's always in charge","The oldest quits. The others put up a sign and interview a goose."], photo:"The book Nora Quits on a bedroom table beside a warm lamp, with a copy open to a kind gray bear at a job interview, a blue whale hood on one ear", back:"HELP WANTED. One oldest. Must know things.", gcopy:true, multi:true, name:"The Oldest Quits", short:"Nora Quits",
  tags:["kids","parents","grandparents"], forLine:"For the oldest, and whoever is stuck with them, ages 4 to 8", card:"kidSun",
  tagline:"Being the oldest is a lot of work, so your oldest quits. The others put up a sign and start interviewing. There's a goose, a man in a very good suit, and a bear who's almost perfect.",
  price:59, priceNote:"Hardcover, 8.5 × 8.5 in, 34 pages, one story with every kid's name, free shipping at $69",
@@ -607,7 +607,7 @@ window.HHGifts=[
   [{img:"o14",lay:"s",tags:[{t:"{Sib1}",x:49.4,y:89.7,w:14.5,h:5.2,ink:"#3b3b38"}]},{html:`<p>"Do you have any experience?" said {KL}.</p><p>"Yes," said {Sib1}.</p><p>"How much?"</p><p>"Since the day you were born," said {Sib1}.</p>`}],
   [{img:"o15",lay:"s",wide:"l",html:`<p>{Sib1} got the job, and the whale. The bear got a job, too, across the street, and they're happy with the bear.</p>`,at:"t",ink:"light"},{img:"o15",lay:"s",wide:"r",html:`<p>That night it was dark at the top of the stairs.</p><p>"{Sib1}?" said {KL}.</p><p>"I know," said {Sib1}, and went first.</p>`,at:"t",ink:"light"}]
  ]}},
- {id:"very-old", siblings:true, photo:"The book Nora, Sam and June Are Very, Very Old on a bedroom table beside a warm lamp, with a copy open to two old siblings nose to nose on a bus", back:"One of them is breathing too loudly.", gcopy:true, multi:true, name:"Very, Very Old", short:"Nora, Sam and June Are Very, Very Old",
+ {id:"very-old", siblings:true, sibCard:["For kids who argue","They're eighty-nine now, and they still can't agree on the window seat."], photo:"The book Nora, Sam and June Are Very, Very Old on a bedroom table beside a warm lamp, with a copy open to two old siblings nose to nose on a bus", back:"One of them is breathing too loudly.", gcopy:true, multi:true, name:"Very, Very Old", short:"Nora, Sam and June Are Very, Very Old",
  tags:["kids","parents","grandparents"], forLine:"For kids who argue about the window seat, ages 5 to 9", card:"kidSun",
  tagline:"It's about eighty years from now. Your kids are very, very old. They're still arguing about whose turn it is to push the button.",
  price:59, priceNote:"Hardcover, 8.5 × 8.5 in, 34 pages, one story with every kid's name, free shipping at $69",

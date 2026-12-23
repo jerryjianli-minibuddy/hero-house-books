@@ -1894,3 +1894,7 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .bk-eight-oh-one.day-book .page.ph-page p,.bk-eight-oh-one.day-book .page.os-ded p{font-size:1.2em}
 .bk-eight-oh-one.day-book .spread .page:not(.img-page){background-image:linear-gradient(#cfdcf0 1px,transparent 1px),linear-gradient(90deg,#cfdcf0 1px,transparent 1px);background-size:4cqi 4cqi}
 .day-book .bd-big{font-size:1.9em}
+.fld-warn{display:block;margin-top:6px;padding:8px 10px;border-left:3px solid var(--accent);font-size:14px;line-height:1.4}.fld-warn[hidden]{display:none}
+/* Two Stars and the Wish Office */
+.book .stars{color:#c8871a;font-size:1.25em;letter-spacing:.08em;line-height:1.1}.book .stars i{font-style:normal;color:#d9d2c2}
+.book .form p{margin:.25em 0}.book .pcl.big{font-size:2em}

@@ -12,7 +12,7 @@
   ["Theo","Director of Sliding","Slid into first. Slid into home. Slid into the snack table.","You told me I don’t have to slide into the car."],
   ["Zoe","The Wall","Nothing got by. A goose tried.","I was scared of catching. You put the gear on first and let me throw at you."],
   ["Sam","Minister of Snacks","Knew the snack schedule better than the batting order.","You kept an extra granola bar in your bag and never said who it was for."],
-  ["Lily","Most Likely to Be Upside Down","Nine cartwheels in left field. No missed balls.","You said nobody can teach what I do out there."],
+  ["Lily","The Cartwheel Department","Nine in left field. No missed balls.","You said nobody can teach what I do out there."],
   ["Jamal","Last One Out","Carried the bats to your car after every single practice.","You said the one who stays to help is the one you can count on."],
   ["Nora","One More Pitch","Struck out in April. Came back in May.","You threw to me until the streetlights came on."],
   ["Eli","The Quiet Cannon","Said about four words all season. One of them was “Out.”","Thank you for not making me talk."],

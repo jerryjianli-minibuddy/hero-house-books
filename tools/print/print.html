@@ -91,7 +91,7 @@ async function go(){
   if(g.mem&&(g.spots||[]).filter(s=>s.by&&HHPhotos.words(s.k)).length<3)problems.push("Fewer than 3 memories written; ask before printing");
   if(g.team)HHTeam.check(P.vars(g,given),P.ownPages(g),problems,warnings,g);
   /* our example answers and photos must never print in a real book; a drawing or the cover picture may stay */
-  const PV=P.vars(g,given),say=t=>P.fill(t,PV);(g.spots||[]).forEach(s=>{if(s.max?!s.opt&&!s.keep&&!HHPhotos.words(s.k)&&!(s.from&&HHPhotos.words(s.from)):!s.art&&(s.must||s.k!=="cover")&&!HHPhotos.get(s.k))problems.push(s.max?`Nothing written for "${P.spotName(s,PV)}"${s.who?` (${say(s.who)})`:` (${s.k})`}`:`No picture for "${P.spotName(s,PV)}"`);});}
+  const PV=P.vars(g,given),say=t=>P.fill(t,PV);(g.spots||[]).forEach(s=>{if(s.max?!s.opt&&!s.keep&&!s.pick&&!HHPhotos.words(s.k)&&!(s.from&&HHPhotos.words(s.from)):!s.art&&(s.must||s.k!=="cover")&&!HHPhotos.get(s.k))problems.push(s.max?`Nothing written for "${P.spotName(s,PV)}"${s.who?` (${say(s.who)})`:` (${s.k})`}`:`No picture for "${P.spotName(s,PV)}"`);});}
  const own=O?P.ownPages(g):null;q.forEach((v,k)=>{if(/^[A-Z]/.test(k)||/^(he|his|rel)$/.test(k))given[k]=v;});
  let book=(P.ES&&HHEs.books&&HHEs.books[id])||HHBooks[id];const wd=q.get("wd")||"";if(wd&&P.wdOk(wd))book=P.wdBook(book,wd);
  const ov=P.vars(g,given),o=O?ov:Object.assign({},given);

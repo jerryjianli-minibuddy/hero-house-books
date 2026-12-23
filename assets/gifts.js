@@ -86,10 +86,10 @@ window.HHGifts=[
  ]}
 },
 {
- id:"the-year-you-were", set:"birthday", pick:"For a child: the whole year, on their birthday", gcopy:true, series:true, sibIdx:1, sib:["Same book starring {Kid}\u2019s brother, sister or cousin","Their own year, with the same look and keepsake pages."], photo:"The book Ava at Five on a party table with balloons and cake, with a copy open to a number five made of balloons", name:"The Year You Were Five", short:"Ava at Five",
+ id:"the-year-you-were", own:true, plot:true, set:"birthday", pick:"For a child: the whole year, on their birthday", gcopy:true, series:true, sibIdx:1, sib:["Same book starring {Kid}\u2019s brother, sister or cousin","Their own year, with the same look and keepsake pages."], photo:"The book Ava at Five on a party table with balloons and cake, with a copy open to a number five made of balloons", name:"The Year You Were Five", short:"Ava at Five",
  tags:["kids"], forLine:"For a child's birthday, from parents or grandparents", card:"cake",
  tagline:"\"Dear Six, you start on our birthday.\" One book every birthday, in which the age they are leaves notes for the age that takes over: the food to defend, the hand dryer to avoid, the thing they were scared of and did anyway. In their own words.",
- price:49, priceNote:"Hardcover, 32 pages, free shipping on two books",
+ price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 34 pages, free shipping on two books",
  pair:[["A copy for the grandparents","The same book of {Kid} at {AgeWord}, for Grandma and Grandpa."],["One for a brother or sister","Each kid gets their own year."]],
  facts:[["Who buys it","Parents, and grandparents who want to start the shelf"],["The moment","Every birthday, from the first to the eighteenth"],["Ages","0 to 18, one book a year"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["birthday","baby"],to:["child"],from:["me","family"],ages:[0,18]},

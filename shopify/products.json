@@ -2329,5 +2329,61 @@
     }
    ]
   }
+ },
+ {
+  "handle": "you-dont-have-to-call-back",
+  "input": {
+   "title": "You Don't Have to Call Back",
+   "handle": "you-dont-have-to-call-back",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "parents",
+    "grandparents",
+    "mothers day",
+    "fathers day",
+    "book"
+   ],
+   "descriptionHtml": "<p>A message about soup. “Okay. Bye.” And the button that hangs up is never found, so the phone goes on listening. A funny book about everything that gets said after goodbye.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for grown children and their parents</strong></p><h3>How it works</h3><ol><li><strong>Tell us three names.</strong> Who calls, who doesn't pick up, and who's standing next to the phone.</li><li><strong>Write one page.</strong> What you'd like them to overhear. We have a few to start from.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>Nine messages and what got recorded after each of them</li><li>All three of you, by name, from Monday to Sunday</li><li>One password that you'll recognize</li><li>One page in your own words, for the time you don't push the button</li><li>Up to two of your own photos</li><li>Two pages to write down real messages, word for word</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Are there pictures?</strong><br>No, only your own photos. You're listening in, so there's nothing to see.</p><p><strong>Does it work for Dad, or for Grandma?</strong><br>Yes. The names are yours, and nothing in it says he or she.</p><p><strong>My mother lives alone.</strong><br>Put in the dog, the cat, a neighbor or a plant. The one in the room never answers, so anybody works.</p><p><strong>Can we put in a real message?</strong><br>There are two pages for that at the back. Write them down exactly, with the part where they talk to somebody else.</p><p><strong>Is this right for somebody who has died?</strong><br>No, because they call back at the end. For that, please look at In Loving Memory.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "You Don't Have to Call Back | Hero House Books",
+    "description": "A funny personalized book for a parent who fills up your voicemail, and everything that gets said after goodbye. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/call-back.webp",
+     "alt": "The book You Don’t Have to Call Back on a wooden nightstand under a lamp, with a copy open to a message about soup and what was recorded after it",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

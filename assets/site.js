@@ -162,10 +162,10 @@ function chrome(){
   const head=document.createElement("div");
   const enUrl=(()=>{if(document.body.dataset.page==="paper")return `${root}paper-anniversary.html`;if(document.body.dataset.page!=="start")return `${root}index.html`;const q=new URLSearchParams(location.search);q.delete("lang");return `${root}start.html?${q}`;})();
   head.innerHTML=ES?`<div class="testbar">Sitio de prueba. Todas las personas, frases, dibujos y fotos son inventados, y nada está a la venta todavía. <b lang="en">Spanish text not yet checked by a native speaker.</b></div>
-  <div class="offerbar"><b>Compra uno y el segundo libro va a mitad de precio.</b> Uno para mamá, otro para la abuela. Sin código.</div>
+  <div class="offerbar"><b>Compra uno y el segundo libro va a mitad de precio.</b><span class="ob-more"> Uno para mamá, otro para la abuela. Sin código.</span></div>
   <header class="site-head"><div class="wrap"><a class="brand" href="${root}es.html">${logo}<span>Hero House <i>Books</i></span></a>
   <nav class="nav" aria-label="Menú"><a href="${root}es.html#libros">Todos los libros</a><a class="nav-hide" href="${root}es.html#como">Cómo funciona</a><a class="lang-sw" href="${enUrl}" lang="en" hreflang="en">English</a></nav><a class="nav-cta" href="${root}es.html#libros">Empieza tu libro</a></div></header>`:`<div class="testbar">Test site.<span class="ob-more"> Every person, quote, drawing and photo here is made up, and nothing is for sale yet.</span><span class="ob-short"> Nothing is for sale yet.</span></div>
-  <div class="offerbar"><b>${OFFER}.</b><span class="ob-more"> One for Mom, one for Grandma.</span> No code needed.</div>
+  <div class="offerbar"><b>${OFFER}.</b><span class="ob-more"> One for Mom, one for Grandma. No code needed.</span></div>
   <header class="site-head"><div class="wrap"><a class="brand" href="${root}index.html">${logo}<span>Hero House <i>Books</i></span></a>
   <nav class="nav" aria-label="Main"><a href="${root}index.html#gifts">All books</a><a href="${root}index.html?for=kids#gifts">For kids</a><a href="${root}index.html?for=grandparents#gifts">For grandparents</a><a href="${root}index.html#occasions">Occasions</a><a href="${root}index.html#how">How it works</a><a href="${root}index.html#faq">Questions</a></nav><a class="nav-cta" href="${root}choose.html">Start<span class="cta-more"> your book</span></a></div></header>`;
   document.body.prepend(...head.childNodes);
@@ -259,7 +259,9 @@ function book(el,g,given){
     if(g.sample.night){storyFit(sp);if(document.fonts)document.fonts.ready.then(()=>storyFit(sp));}
     lab.textContent=one?L(`Page ${q+1} of ${P}`,`Página ${q+1} de ${P}`):L(`Spread ${i+1} of ${n}`,`Páginas ${i+1} de ${n}`);
     b.disabled=one?q===0:i===0;f.disabled=one?q===P-1:i===n-1;
-    note.innerHTML=fill(g.sample.caption,o)+(artNote(g,o)?" "+esc(artNote(g,o)):"")+(g.sample.link?` <a href="${root}${g.sample.link[1].replace("../","")}">${esc(g.sample.link[0])}</a>`:"");}
+    /* on a book's own page the names and choices sit under the sample, so "above" becomes a link down to them */
+    const cap=fill(g.sample.caption,o);
+    note.innerHTML=(document.getElementById("mine")?cap.replace(/\babove\b/,'<a href="#mine">below</a>'):cap)+(artNote(g,o)?" "+esc(artNote(g,o)):"")+(g.sample.link?` <a href="${root}${g.sample.link[1].replace("../","")}">${esc(g.sample.link[0])}</a>`:"");}
   /* a click, tap or swipe turns the page over like paper, with a soft paper sound (keyboard arrows stay instant) */
   const cur=()=>[...sp.querySelectorAll(":scope > .page")];
   const turn=(d,instant)=>{let fwd=d>0;const old=cur().map(x=>x.cloneNode(true));

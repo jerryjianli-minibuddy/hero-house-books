@@ -855,7 +855,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}},
  /* The sibling collection (Jian, Dec 21): every child's name is in the story, two to five of them, oldest to youngest.
     A spread with n:[...] is only in books for that many children. The words and pictures never depend on boys, girls or ages. */
- {id:"slowpoke", siblings:true, draft:true, sibCard:["For the youngest, who stops to look","They call the youngest slowpoke all day long. Then somebody else does."], back:"There were nineteen steps to the top. {KL} counted every one.", gcopy:true, multi:true, name:"Only We Can Say That", short:"Only Nora and Sam Can Call June Slowpoke",
+ {id:"slowpoke", siblings:true, draft:true, sibCard:["For the youngest, who stops to look","They call the youngest slowpoke all day long. Then somebody else does."], back:"There were fourteen steps to the top. {KL} counted every one.", gcopy:true, multi:true, name:"Only We Can Say That", short:"Only Nora and Sam Can Call June Slowpoke",
  tags:["kids","parents","grandparents"], forLine:"For brothers and sisters who tease, ages 4 to 8", card:"kidSun",
  tagline:"They call the youngest slowpoke all the way to the playground. Then a boy at the top of the slide says it, and everybody comes running.",
  price:59, priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one story with every kid's name, free shipping at $69",
@@ -879,12 +879,12 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"a1"},{html:`<p>"Come on, {slow}," said {E1}.</p><p>{KL} had stopped to look at a snail.</p><p>It was a good one. It was going to the playground, too, or at least in that direction.</p>`}],
   [{img:"a2"},{html:`<p>"{SlowCap}!" yelled {E2} from the corner. "The light's green!"</p><p>{KL} was coming. {KL} was just also bringing a stick.</p><p>The light turned red.</p>`}],
   [{img:"a3"},{html:`<p>"{SlowCap}, {slow}, {slow}," sang {E3}, all the way through the gate.</p><p>It had a nice tune. {KL} sang it, too.</p>`}],
-  [{img:"a4"},{html:`<p>The big slide had nineteen steps. {E4} took them two at a time, went down, and was gone.</p><p>{KL} counted every one.</p><p>"Nineteen," said {KL} at the top, and sat down to look.</p>`}],
+  [{img:"a4"},{html:`<p>The big slide had fourteen steps. {E4} took them two at a time, went down, and was gone.</p><p>{KL} counted every one.</p><p>"Fourteen," said {KL} at the top, and sat down to look.</p>`}],
   [{img:"a5"},{html:`<p>From up there you could see {w:view}</p><p>"{KL}!" called {E3}. "Are you coming?"</p><p>"I'm not done," said {KL}.</p>`}],
   [{img:"a6"},{html:`<p>{E1} waved from the swings. {KL} waved back.</p><p>Behind {KL} there was a line. At the front of the line there was a boy in red boots.</p><p>"Go," said the boy.</p><p>"I'm looking," said {KL}.</p>`}],
   [{img:"a7"},{html:`<p>"<b>GO!</b>" said the boy in the red boots. "What are you, some kind of {slow}?"</p><p>{KL} knew that word. {KL} had been singing it all morning.</p><p>It had never been sharp before.</p>`}],
   [{img:"a8-{nn}",wide:"l"},{img:"a8-{nn}",wide:"r",html:`<p>{Coming}</p>`,at:"t",ink:"dark"}],
-  [{img:"a9"},{html:`<p>Nineteen steps is nothing when you're mad.</p><p>"What did you call {KL}?" said {E1}.</p><p>"{SlowCap}," said the boy. "So what? You do it. I heard you at the gate. The whole park heard you."</p>`}],
+  [{img:"a9"},{html:`<p>Fourteen steps is nothing when you're mad.</p><p>"What did you call {KL}?" said {E1}.</p><p>"{SlowCap}," said the boy. "So what? You do it. I heard you at the gate. The whole park heard you."</p>`}],
   [{img:"a10"},{html:`<p>That was true.</p><p>"That's different," said {E2}.</p><p>"How?" said the boy.</p><p>{E3} started to say how, and stopped. It was different. It was so different. It just wouldn't turn into words.</p>`}],
   [{img:"a11"},{html:`<p class="snd">"{TheyWait},"</p><p>said {KL}.</p>`}],
   [{img:"a12"},{html:`<p>The boy in the red boots turned around.</p><p>There were nine people on the ladder, and none of them were waiting for him.</p><p>They were only waiting for the slide.</p>`}],

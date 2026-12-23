@@ -6,7 +6,7 @@
      ?part=interior|cover [&lang=es] [&w=19&h=10.25&spine=.25] [&check=1 trim and safety lines] -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12231530">
+<link rel="stylesheet" href="../../assets/style.css?v=12231601">
 <style>
 @page{margin:0}
 /* the site hides everything but its gift card when printing */
@@ -20,6 +20,7 @@ body>:not(#out){display:none!important}
 .ppg .spread{position:absolute;left:0;top:0;width:17in;height:8.75in;aspect-ratio:auto;display:block;border:0!important;border-radius:0;box-shadow:none}
 .ppg .spread .page{position:absolute;left:0;top:0;width:8.75in;height:8.75in;box-sizing:border-box;padding:.64in .72in;font-size:calc(.4675in*var(--fit,1))}
 .ppg .big-words .spread .page,.ppg .spread.big-words .page{font-size:calc(.595in*var(--fit,1))}
+.ppg.big-words:is(.bk-everybodys-nose,.bk-wave,.bk-good-dad) .spread .page{font-size:calc(.88in*var(--fit,1))}
 .ppg.big-words .spread .page.os-big{font-size:calc(.85in*var(--fit,1))}
 .ppg.big-words .spread .page.os-plop{font-size:calc(1.87in*var(--fit,1))}
 .ppg.bk-keys-asleep .spread .page{font-size:calc(.595in*var(--fit,1))}
@@ -47,14 +48,14 @@ body>:not(#out){display:none!important}
 .cv{position:relative;overflow:hidden;background:#1f2a4d;color:#f4ecd6}
 .cv.chalk{background:#141414;color:#f3ead6}
 .cv.ink{background:#23334d;color:#f6f1e2}
-.cv.day{background:#fff8e8;color:#2b2a3a}
+.cv.day{background:var(--bb-bg,#fff8e8);color:var(--bb-ink,#2b2a3a)}
 .cv.pen{background:#86e2b6;color:#1d1d1d}
 .cv .front,.cv .back,.cv .sp{position:absolute;top:0;bottom:0}
 .cv .front{right:0;overflow:hidden}
 .cv .front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cv .front svg.lay{position:absolute;inset:0;width:100%;height:100%}
 .cv .front h1{position:absolute;margin:0;text-align:center;font:600 .82in/1.06 var(--display);letter-spacing:-.01em;color:#fff7e0;text-shadow:0 .02in .12in rgba(5,10,30,.75);text-wrap:balance;overflow-wrap:anywhere}
-.cv.day .front h1{color:#c8321f;text-shadow:none}
+.cv.day .front h1{color:var(--bb-hot,#c8321f);text-shadow:none}
 .cv.paper{background:#12365c;color:#fdf3da}
 .cv.paper .front h1{color:#fdf3da;text-shadow:none}
 .cv.pen .front h1{color:#1d1d1d}
@@ -65,7 +66,7 @@ body>:not(#out){display:none!important}
 .cv .sp span{writing-mode:vertical-rl;font:600 .13in/1 var(--display);white-space:nowrap}
 .check .cv .board{position:absolute;outline:1px dashed red}
 </style></head><body><div id="out"></div>
-<script src="../../assets/art.js?v=12231530"></script><script src="../../assets/gifts.js?v=12231530"></script><script src="../../assets/es.js?v=12231530"></script><script src="../../assets/photos.js?v=12231530"></script><script src="order.js"></script><script src="../../assets/site.js?v=12231530"></script>
+<script src="../../assets/art.js?v=12231601"></script><script src="../../assets/gifts.js?v=12231601"></script><script src="../../assets/es.js?v=12231601"></script><script src="../../assets/photos.js?v=12231601"></script><script src="order.js"></script><script src="../../assets/site.js?v=12231601"></script>
 <script>
 (async()=>{
 const q=new URLSearchParams(location.search),O=window.ORDER||{book:q.get("book")||"goat-reason",answers:{}},P=window.HHPrint,g0=P.gift(O.book),L=P.L;
@@ -75,7 +76,7 @@ await HHOrder(O,g0,problems,warnings);
 const g=O.custom?P.customGift(P.esGift(g0),O):P.esGift(g0),given=O.answers||{},o=P.storyVars(g,given),base=O.img||`../../assets/books/${O.book}/`;
 if(g0.draft)problems.push("This book is still a draft: its pictures aren't finished");
 /* a missing answer would print the sample's name, so it stops the order */
-if(window.ORDER)g0.fields.filter(f=>!f.sibling||!f.min||f.min<=+o.nn).forEach(f=>{const v=String(given[f.k]??"").trim();if(!v)problems.push(`No answer for "${f.label}"`);else if(f.opts&&!f.opts.includes(v))problems.push(`"${v}" is not a choice for "${f.label}"`);else if(v.length>(f.max||40))problems.push(`"${f.label}" is longer than ${f.max||40} letters and would be cut`);});
+if(window.ORDER)g0.fields.filter(f=>!f.sibling||!f.min||f.min<=+o.nn).forEach(f=>{const v=String(given[f.k]??"").trim();if(f.skip&&given[f.skip[0]]===f.skip[1])return;if(f.must&&v&&g0.fields.some(x=>x!==f&&x.must&&String(x.opts)===String(f.opts)&&given[x.k]===v))problems.push(`"${v}" was picked twice`);if(f.stop&&new RegExp(`\\b(${f.stop})\\b`,"i").test(v))problems.push(`"${v}" was typed for "${f.label}": read the book with it before printing`);if(f.warn&&v===f.warn[0])problems.push(`"${v}" was picked for "${f.label}": check that the pictures and the story fit this order`);if(!v)problems.push(`No answer for "${f.label}"`);else if(f.opts&&!f.opts.includes(v))problems.push(`"${v}" is not a choice for "${f.label}"`);else if(v.length>(f.max||40))problems.push(`"${f.label}" is longer than ${f.max||40} letters and would be cut`);});
 const cls=`bedtime night-book${g0.sample.big?" big-words":""}${g0.sample.day?" day-book":""}${g0.sample.bleed?" bleed-book":""}${g0.sample.look?` ${g0.sample.look}-book`:""}${g0.sample.look==="pen"?" pen-book":""} bk-${g0.id}`,S=P.storySpreads(g,o);
 const esc=t=>P.fill("{x}",{x:t}),x=(c,h)=>`<div class="page ${c}">${h}</div>`;
 if(part==="interior"){
@@ -92,9 +93,9 @@ if(part==="interior"){
   document.head.insertAdjacentHTML("beforeend","<style>@page{size:8.75in 8.75in}</style>");
   out.innerHTML=pages.map(h=>`<div class="ppg book ${cls}"><div class="spread">${h}</div></div>`).join("");
 }else{
-  const W=+q.get("w")||19,H=+q.get("h")||10.25,sp=+q.get("spine")||.25,wrap=.75,fw=(W-sp)/2,t=P.fill(g.sample.title,o).replace(/[\w’']+-[\w’']+/g,'<span style="white-space:nowrap">$&</span>');
+  const W=+q.get("w")||19,H=+q.get("h")||10.25,sp=+q.get("spine")||.25,wrap=.75,fw=(W-sp)/2,t=P.curly(P.fill(g.sample.title,o)).replace(/[\w’']+-[\w’']+/g,'<span style="white-space:nowrap">$&</span>');
   document.head.insertAdjacentHTML("beforeend",`<style>@page{size:${W}in ${H}in}</style>`);
-  out.innerHTML=`<div class="cv${g0.sample.day&&g0.sample.coverInk!=="light"?" day":""}${g0.sample.look?" "+g0.sample.look:""}${g0.sample.look==="pen"?" pen":""}" style="width:${W}in;height:${H}in"><div class="back" style="width:${fw}in;padding:0 ${wrap+.3}in;box-sizing:border-box"><p>${P.fill((P.ES?g0.backEs:g0.back)||g.sample.title,o)}</p><p class="m">Hero House Books</p></div>
+  out.innerHTML=`<div class="cv${g0.sample.day&&g0.sample.coverInk!=="light"?" day":""}${g0.sample.look?" "+g0.sample.look:""}${g0.sample.look==="pen"?" pen":""} bk-${g0.id}" style="width:${W}in;height:${H}in"><div class="back" style="width:${fw}in;padding:0 ${wrap+.3}in;box-sizing:border-box"><p>${P.fill((P.ES?g0.backEs:g0.back)||g.sample.title,o)}</p><p class="m">Hero House Books</p></div>
    <div class="sp" style="left:${fw}in;width:${sp}in"><span>${t}</span></div><div class="front" style="width:${fw}in"><img src="${base}${P.fill(S[0][0].img,o)}.webp" alt="">${S[0][0].lay||S[0][0].tags?[...new DOMParser().parseFromString(P.storyPage(g,o,S[0][0],base),"text/html").querySelectorAll(".lay")].map(i=>i.outerHTML).join(""):""}<h1 style="left:.5in;right:${wrap+.5}in;top:${wrap+(g0.sample.coverBy?.38:.55)}in">${t}${g0.sample.coverBy?`<small>${P.fill(g0.sample.coverBy,o)}</small>`:""}</h1></div>
    ${[0,fw+sp].map((l,i)=>`<div class="board" style="left:${i?l:wrap}in;top:${wrap}in;width:${fw-wrap}in;height:${H-2*wrap}in"></div>`).join("")}</div>`;
 }
@@ -105,7 +106,7 @@ if(part==="interior"){const k=P.storyFit(out);if(k<.75)warnings.push(`A page's w
   out.querySelectorAll(".page:not(.img-page):not(.ph-full)").forEach((p,i)=>{const f=p.firstElementChild;if(f&&f.getBoundingClientRect().top<p.getBoundingClientRect().top+20||p.scrollWidth>p.clientWidth+2)problems.push(`Words don't fit on a page: "${p.textContent.trim().slice(0,40)}"`);});
   out.querySelectorAll(".page.has-wt").forEach(p=>{const w=p.querySelector(".wt");if(w.offsetHeight>p.clientHeight*.52||w.scrollWidth>w.clientWidth+2)problems.push(`Words don't fit on a picture: "${w.textContent.trim().slice(0,40)}"`);});}
 /* the pictures keep the top of the cover clear for two full-size lines, so a longer title gets smaller letters instead of running over the art */
-if(part==="cover"){const h=out.querySelector(".front h1");let k=.82;const bx=g0.sample.coverBox;/* [width, height] in inches: a title set at the left, beside the art */if(bx){k=.7;Object.assign(h.style,{textAlign:"left",right:"auto",width:bx[0]+"in",fontSize:k+"in"});}while((h.getBoundingClientRect().height>(bx?bx[1]:g0.sample.coverMax||1.78)*96||h.scrollWidth>h.clientWidth+1)&&k>(bx?.26:.4)){k-=.02;h.style.fontSize=k+"in";}if(k<=(bx?.28:.42))warnings.push("The cover title is very long; look at the cover");}
+if(part==="cover"){const h=out.querySelector(".front h1");let k=g0.sample.coverSize||.82;h.style.fontSize=k+"in";const bx=g0.sample.coverBox;/* [width, height] in inches: a title set at the left, beside the art */if(bx){k=.7;Object.assign(h.style,{textAlign:"left",right:"auto",width:bx[0]+"in",fontSize:k+"in"});}while((h.getBoundingClientRect().height>(bx?bx[1]:g0.sample.coverMax||1.78)*96||h.scrollWidth>h.clientWidth+1)&&k>(bx?.26:.4)){k-=.02;h.style.fontSize=k+"in";}if(k<=(bx?.28:.42))warnings.push("The cover title is very long; look at the cover");}
 let low=1e9;out.querySelectorAll("img").forEach(i=>{if(!i.naturalWidth)problems.push("Missing picture "+i.src.split("/").slice(-2).join("/"));else if(!i.classList.contains("lay"))low=Math.min(low,i.naturalWidth/(i.getBoundingClientRect().width/96));});
 if(low<150)problems.push(`Pictures are ${Math.round(low)} ppi where they print; the printer needs 150 or more (put larger ones in a folder and pass "img")`);else if(low<200)warnings.push(`Pictures are ${Math.round(low)} ppi`);
 window.__report={status:problems.length?"needs_you":"ready",pages:out.querySelectorAll(".ppg").length||1,ppi:Math.round(low),problems:[...new Set(problems)],warnings};

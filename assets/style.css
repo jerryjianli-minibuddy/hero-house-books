@@ -1591,7 +1591,9 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 /* the page the kids sign is a page of the notebook: a pen would not show on black */
 .chalk-book .spread .page.sib-sign{background:#f6eedb;color:#2b2a26}.chalk-book .page.sib-sign h4{color:#a8352a}
 /* pen on white paper: the word pages take the white of the pictures */
-.ink-book .spread,.ink-book .spread .page{background:#fdfdf8;color:#262521}
+.ink-book .spread,.ink-book .spread .page{background:#fbfcf5;color:#262521}
+.ink-book .page.art-page svg.name-tags{filter:none}
+.ink-book .spread .page.ink-dark{background:#494843;color:#fbfaf3}
 .ink-book .page h4{color:#23334d}.ink-book .page .small{color:#6a675e}.ink-book .page .snd{color:#8b887d}
 .pic-todo{display:flex;align-items:center;justify-content:center;text-align:center;opacity:.5}
 
@@ -1854,3 +1856,50 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .ink-book .page.corr-big p:first-child{font-size:1.9em;line-height:1.2}
 .night-book .spread .page.ph-below .ph-in-page{position:static;width:34%;aspect-ratio:1;margin:.7em auto 0;transform:rotate(-2deg)}
 .night-book .spread .page.hand-page{justify-content:flex-start}
+/* more ready words to tap */
+.ws-alts{display:grid;gap:6px;margin-top:8px}.ws-alts button{text-align:left;font:15px/1.4 var(--body);padding:10px 12px;border:1px solid var(--line,#cfc8b8);border-radius:10px;background:none;color:inherit;cursor:pointer}
+.ws-alts button:hover,.ws-alts button:focus-visible{border-color:var(--accent)}.ws-alts button[aria-pressed=true]{border:2px solid var(--accent);padding:9px 11px}
+/* second set of gift books: a very big word, reports, lists and a class list */
+.night-book .page .feet{font-family:var(--display);font-weight:700;font-size:3.6em;line-height:1}
+.night-book .page.report .said{font-family:var(--hand);font-weight:600;font-size:1.7em;line-height:1.12;color:#1e2a5a;margin-bottom:.5em}
+.night-book .page .und{font-family:var(--display);font-style:italic;font-size:.86em;opacity:.75}
+.night-book .page .lst{padding-left:1.3em;display:grid;gap:.6em}
+.night-book .page .drawer td{padding:.1em .3em;border-bottom:1px solid #0002;font-size:.92em}.night-book .page .drawer td:first-child{width:36%;font-family:var(--hand);font-weight:700;font-size:1.15em;white-space:nowrap}
+.night-book .page .ln{display:inline-block;width:11em;border-bottom:1.5px solid currentColor;opacity:.4}
+.night-book .page .drawer.tight td{padding:0 .3em;line-height:1.15}.night-book .page .drawer.tight td:first-child{font-size:1em}
+
+/* The six bedtime books added Dec 23: each has its own paper, ink and accent; one rule set for all */
+.bk-everybodys-nose{--bb-bg:#f9f0dc;--bb-ink:#2c3a4a;--bb-hot:#b23a26}
+.bk-wave{--bb-bg:#fff;--bb-ink:#1d4668;--bb-hot:#1d4668;--bd-dark:#183859}
+.bk-good-dad{--bb-bg:#f8dfe0;--bb-ink:#1f1c1d;--bb-hot:#35732c}
+.bk-disappear{--bb-bg:#f7ecd3;--bb-ink:#123f4f;--bb-hot:#bc3820;--bd-dark:#0f4a5f}
+.bk-carry{--bb-bg:#dcbd94;--bb-ink:#2a1c10;--bb-hot:#9a3d08}
+.bk-goodnight-warm{--bb-bg:#f7f0e1;--bb-ink:#22335a;--bb-hot:#a86a00}
+.bk-pretending{--bb-bg:#f8efdc;--bb-ink:#1f2c50;--bb-hot:#c2560f}
+.bk-eight-oh-one{--bb-bg:#fbfaf3;--bb-ink:#22367c;--bb-hot:#22367c}
+:is(.bk-everybodys-nose,.bk-wave,.bk-good-dad,.bk-disappear,.bk-carry,.bk-eight-oh-one,.bk-goodnight-warm,.bk-pretending).day-book{& .spread .page{background:var(--bb-bg);color:var(--bb-ink)}
+ & .page h4,& .page:not(.has-wt) .snd,& .page .wt:not(.lt) .snd{color:var(--bb-hot)}
+ & .page .snd.bd-soft{font-size:.95em;opacity:.8}
+ & .spread .page.bd-dark{background:var(--bd-dark);color:#fff3dc}
+ & .page.bd-dark .snd{color:#fff3dc}
+ & .page.bd-one{align-items:center;text-align:center}
+ & .page.bd-one p{font-size:1.7em;line-height:1.2;color:var(--bb-hot)}
+ & .page.bd-dark.bd-one p{color:#fff3dc}
+ & .page.ph-page p{font-size:1.3em}
+ & .page.ph-page{align-items:center;text-align:center}
+ & .page.ph-page .ph-in-page{position:relative;right:auto;top:auto;width:64%;aspect-ratio:1;transform:rotate(-1.5deg);flex:none;margin:0 auto .6em}}
+:is(.bk-everybodys-nose,.bk-wave,.bk-good-dad).big-words .page{font-size:calc(5.2cqi*var(--fit,1))}
+:is(.bk-everybodys-nose,.bk-wave,.bk-good-dad).big-words .page p{line-height:1.28}
+.bk-disappear.day-book .page.bd-dark .snd.bd-soft{font-size:2.3em;opacity:1;line-height:1.05}
+.bk-disappear.day-book .page.bd-dark.bd-one .snd.bd-soft{font-size:4em}
+.bk-eight-oh-one.day-book .page:not(.has-wt) p{font-family:var(--hand);font-size:1.16em;line-height:1.28}
+.bk-eight-oh-one.day-book .page p i{text-decoration:underline;text-underline-offset:.12em}
+.bk-eight-oh-one.day-book .page.ph-page p,.bk-eight-oh-one.day-book .page.os-ded p{font-size:1.2em}
+.bk-eight-oh-one.day-book .spread .page:not(.img-page){background-image:linear-gradient(#cfdcf0 1px,transparent 1px),linear-gradient(90deg,#cfdcf0 1px,transparent 1px);background-size:4cqi 4cqi}
+.day-book .bd-big{font-size:1.9em}
+.fld-warn{display:block;margin-top:6px;padding:8px 10px;border-left:3px solid var(--accent);font-size:14px;line-height:1.4}.fld-warn[hidden]{display:none}
+/* Two Stars and the Wish Office */
+.book .stars{color:#c8871a;font-size:1.25em;letter-spacing:.08em;line-height:1.1}.book .stars i{font-style:normal;color:#d9d2c2}
+.book .form p{margin:.25em 0}.book .pcl.big{font-size:2em}
+.fld-note,.fld-echo{display:block;margin-top:6px;font-size:14px;line-height:1.4;font-weight:400}.fld-note.on{padding:8px 10px;border-left:3px solid var(--accent);font-weight:600}.fld-echo{font-family:var(--serif,Georgia,serif);font-style:italic}.fld-tap{margin-top:6px}
+.book .review .pcl{margin-top:.5em}

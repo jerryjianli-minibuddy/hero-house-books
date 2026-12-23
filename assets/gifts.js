@@ -69,7 +69,7 @@ window.HHGifts=[
  id:"grandpas-stories", book:true, own:true, tales:true, bookNote:"Grandpa Walt, his family, his stories and the photos are made up.", photo:"The book Grandpa Walt's Stories on an old oak table, with a copy open to a pencil drawing of a pickup truck and an old farmhouse photo", name:"Tell Me When You Were Little", short:"Grandpa Walt's Stories",
  tags:["grandparents"], forLine:"For a grandparent, and for the grandkids after", card:"porch",
  tagline:"Ask the question, tap the microphone on your phone, and let them talk. Six stories in their own words, with your old family photos, in a hardcover the grandkids will fight over.",
- price:89, priceNote:"Hardcover, 40 pages",
+ price:69, priceNote:"Hardcover, 40 pages",
  pair:[["A copy for another family","The same stories, so each grown child's house has one."],["{Spouse}'s stories too","A second book of stories, in {Spouse}'s own voice."]],
  facts:[["Who buys it","Grown kids, for their parent and their own kids"],["The moment","A grandparent's birthday, the holidays, a big anniversary"],["Works for","Any grandparent or older parent who likes to talk, in person or on the phone"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["birthday","holidays","lunar","grandparent","mothers","fathers","just"],to:["grandma","grandpa","mom","dad"],from:["me","family","mekids"]},

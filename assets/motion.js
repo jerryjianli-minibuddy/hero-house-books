@@ -279,7 +279,7 @@ ready(()=>{
       "in-loving-memory":[B+"in-loving-memory/draw-cover.webp","Remembering Grandma Rose","In all of our words"],"thank-you-coach":[B+"thank-you-coach/cover.webp","Thank You, Coach Dan","From the Spring 2026 Comets"],"coach-rules":[B+"thank-you-coach/huddle.webp","Coach Dan’s Rules","As remembered by the Spring 2026 Comets"],"calendar":[B+"calendar/cover.webp","Maya's Art Calendar","Twelve months of her drawings"]};
     /* trim shape of each printed book, width x height (8.5x8.5 square, story and comic books portrait, art book, group book and calendar landscape) */
     const SHAPE={"grandpas-stories":[.8,1.04],"family-epic":[.68,1.04],"two-sides":[.8,1],"fridge-gallery":[1.22,.95],"from-all-of-us":[1.22,.95],"calendar":[1.25,.97]};
-    const HAVE=new Set(["thank-you-coach","coach-rules","voted-to-keep","used-to-be-quiet","oldest-quits","very-old","goodnight","goes-first","other-sock","goodnight-goes","goat-reason","everybodys-nose","wave","good-dad","disappear","carry","eight-oh-one","goodnight-warm","pretending","keys-asleep","one-question","just-a-minute","old-house","boring-day","loudest-no","night-shift","nervous-food","one-second-ouch","best-loser","not-a-hat","grandpas-stories","from-all-of-us","family-epic","welcome-baby","in-loving-memory","in-my-words","two-sides","our-pet","big-sibling","the-year-you-were","far-youve-come","fridge-gallery"]);
+    const HAVE=new Set(["never-bremen","thank-you-coach","coach-rules","voted-to-keep","used-to-be-quiet","oldest-quits","very-old","goodnight","goes-first","other-sock","goodnight-goes","goat-reason","everybodys-nose","wave","good-dad","disappear","carry","eight-oh-one","goodnight-warm","pretending","keys-asleep","one-question","just-a-minute","old-house","boring-day","loudest-no","night-shift","nervous-food","one-second-ouch","best-loser","not-a-hat","grandpas-stories","from-all-of-us","family-epic","welcome-baby","in-loving-memory","in-my-words","two-sides","our-pet","big-sibling","the-year-you-were","far-youve-come","fridge-gallery"]);
     const COLORS=["#c94f2c","#1f2a4d","#6f9282","#e0a21b","#1d5550","#b4475f","#3d5a80","#8a5a3c"];
     const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     /* the front of the ring shows the whole range (Jian: not too babyish): an older kid's story in front, a book for Dad and one for a couple two places to each side, where they show.
@@ -293,9 +293,12 @@ ready(()=>{
     const ring=document.createElement("div");ring.className="ring";
     const books=items.map((it,i)=>{const cv=COVERS[it.id]||[null,it.name,""],img=HAVE.has(it.id)?cv[0]:"assets/img/"+it.id+"-sm.webp",title=cv[1],sub=cv[2];
       const el=document.createElement("div");el.className="rb";const sh=SHAPE[it.id]||[1,1];el.style.setProperty("--bk",COLORS[i%COLORS.length]);el.style.setProperty("--aw",sh[0]);el.style.setProperty("--ah",sh[1]);
-      el.innerHTML=`<div class="b3" aria-hidden="true"><div class="f front cov"><b>${esc(title)}</b><i style="background-image:url(${img})"></i><small>${esc(sub)}</small><em>Hero House</em></div><div class="f back"><span>${esc(it.name)}</span></div><div class="f spine"><span>${esc(it.name)}</span></div><div class="f edge"></div><div class="f top"></div><div class="f bottom"></div></div>`;
+      el.innerHTML=`<div class="b3" aria-hidden="true"><div class="f front cov"><b>${esc(title)}</b><i data-bg="${img}"></i><small>${esc(sub)}</small><em>Hero House</em></div><div class="f back"><span>${esc(it.name)}</span></div><div class="f spine"><span>${esc(it.name)}</span></div><div class="f edge"></div><div class="f top"></div><div class="f bottom"></div></div>`;
       ring.appendChild(el);return el;});
     stage.prepend(ring);
+    /* covers load as the ring brings them into sight, from the small copies (tools/covers); the full picture stands in if there isn't one */
+    const dress=b=>{const i=b.querySelector("[data-bg]");if(!i)return;const full=i.dataset.bg,sm=full.replace(/^assets\/books\/([\w-]+)\/([\w-]+)\.webp$/,"assets/covers/$1--$2.webp"),im=new Image();i.removeAttribute("data-bg");
+      im.onload=()=>{i.style.backgroundImage=`url(${im.src})`;};im.onerror=()=>{im.onerror=null;i.style.backgroundImage=`url(${full})`;};im.src=sm;};
     const info=document.createElement("div");info.className="ring-info";info.setAttribute("aria-live","polite");
     info.innerHTML=`<button type="button" class="ring-arrow" data-d="-1" aria-label="Previous book">‹</button><div class="ring-text"><b></b><span></span><div class="ring-ctas"><a class="btn light"></a><a class="ring-link">See inside</a></div></div><button type="button" class="ring-arrow" data-d="1" aria-label="Next book">›</button>`;
     stage.after(info);
@@ -311,7 +314,7 @@ ready(()=>{
         const x=Math.sin(r)*R,z=(Math.cos(r)-1)*R*.9+Math.max(0,1-Math.abs(th)/step)*u*.5,y=(1-Math.cos(r))*-u*.42,near=Math.max(0,1-Math.abs(th)/step),s=1+near*.55;
         const ry=th*.8+(near>.6?sway:0);
         b.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) scale(${s.toFixed(3)})`;
-        b.style.zIndex=String(500+Math.round(z));const at=Math.abs(th);b.style.opacity=String(at>100?0:at>70?1-(at-70)/30:1);b.style.visibility=at>100?"hidden":"visible";});
+        b.style.zIndex=String(500+Math.round(z));const at=Math.abs(th);b.style.opacity=String(at>100?0:at>70?1-(at-70)/30:1);b.style.visibility=at>100?"hidden":"visible";if(at<=100)dress(b);});
       showInfo(idx(ang));};
     const loop=now=>{if(!drag){if(Math.abs(vel)>.05){ang+=vel;vel*=.93;target=Math.round(ang/step)*step;}else{vel=0;ang+=(target-ang)*.12;}}
       paint(now);if(!drag&&Math.abs(vel)<.05&&Math.abs(target-ang)<.02&&reduce){raf=0;return;}raf=requestAnimationFrame(loop);};

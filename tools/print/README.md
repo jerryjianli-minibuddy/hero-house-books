@@ -12,9 +12,9 @@
 
 ## Free pages
 
-The same order fields turn on the free pages: `ac=1` name poem, `pat=<favorites>&pal=<palette>` pattern pages, `lny=1` Lunar New Year cover and lucky wishes page, `rh=1&rhimg=<photo>` the real hero page, `o18=1` the Open when you're 18 letter, `wd=YYYY-MM-DD` the wedding date on the Two Sides cover, `lang=es` Spanish.
+The same order fields turn on the free pages: `ac=1` name poem, `pat=<favorites>&pal=<palette>` pattern pages, `lny=1` Lunar New Year cover and lucky wishes page, `rh=1&rhimg=<photo>` the real hero page, `o18=1` the Open when you're 18 letter, `wd=YYYY-MM-DD` the wedding date on the Two Sides cover, `lang=es` Spanish, `np=1&why=<why this name>` what the name means (two facing pages). Ready-made stories take the same fields: print the story with `make-story-book.mjs`, the free pages here with `book=<id>`, then merge.
 
-- `part=extras` renders only the free pages the order picked, and sets `window.__plan`.
+- `part=extras` renders only the free pages the order picked, and sets `window.__plan`. `__plan.problems` lists what a person must settle first, such as a name whose meaning is not in our list; don't merge until it is empty.
 - `merge.mjs` puts them into a finished interior PDF: the pattern name plate becomes page 1 and the full pattern the last page; the name poem and lucky wishes go after page 1; the letter and the real hero page go before the colophon. Blank pages keep every spread facing.
 - `part=cover&lny=1` draws the red and gold cover; `part=cover&wd=...` puts the wedding date on the Two Sides cover.
 - The page wrapper class is `ppg`. Don't rename it `pp`: the site's style sheet uses `.pp` for the order-page offer box, which once added a teal band and padding to every printed page.
@@ -83,7 +83,7 @@ Read the story first and put a spot only where it makes the story better: a phot
 
 1. `spots:[...]`, in story order. A photo: `{k:"tree",ratio:1,inch:1.6,frame:"frame-tree",win:[l,t,w,h],name,nameEs,note,noteEs}` (`inch` is its printed width, `win` the opening in the frame picture in %; no `frame` means it fills its place to the edges; `round:true` cuts the photo round, for a pot or a plate; `box:"640/800"` is the frame picture's shape if it isn't square). Words: `{k:"night",max:110,stop:true,name,nameEs,note,noteEs,def,defEs}` (`def` is our own line, used until they write theirs; `stop` adds a missing period). Add `over:true` when the photo goes on something already painted in the picture (the torn pieces in Very, Very Old): an empty spot then leaves the painting alone and shows only a small button on the site.
 2. Where they go:
-   - `k:"ded"` photo and words: the first page, across from the title. Nothing else to add.
+   - `k:"ded"` photo and words: the first page, across from the title. Nothing else to add. With `keep:true` on a `ded` or `end` word spot our words print there when the parent leaves it empty, also without a photo.
    - In a picture: `ph:[{k:"tree",x:40,y:7,w:20,h:20}]` (add `r:4` to tilt it) on that page, in % of the picture (x and w run 0 to 200 on a wide one).
    - In a page's text: `{w:night}` for words, `{ph:id}` for a small photo (put it last in the page; it sits at the top right), and `{if:tree|A photograph. }` for words that appear only with the photo. Add the same tokens in `assets/es.js`.
    - `end:{k:"sleep",title,titleEs}`: a photo that fills the last left page with their words across from it. The book needs two pages to spare before the colophon.

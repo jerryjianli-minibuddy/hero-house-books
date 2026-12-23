@@ -54,11 +54,11 @@ figcaption span{display:block;font-size:10.5pt;color:#3a3a46;margin-top:.03in}
 </head>
 <body>
 <div id="out"></div>
-<script src="../../assets/art.js?v=12231601"></script>
-<script src="../../assets/gifts.js?v=12231601"></script>
-<script src="../../assets/es.js?v=12231601"></script>
-<script src="../../assets/artfix.js?v=12231601"></script>
-<script src="../../assets/site.js?v=12231601"></script>
+<script src="../../assets/art.js?v=12231807"></script>
+<script src="../../assets/gifts.js?v=12231807"></script>
+<script src="../../assets/es.js?v=12231807"></script>
+<script src="../../assets/artfix.js?v=12231807"></script>
+<script src="../../assets/site.js?v=12231807"></script>
 <script>
 const q=new URLSearchParams(location.search),part=q.get("part")||"interior",PART={interior:"Book",cover:"Cover",calendar:"Calendar"}[part]||part;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -107,7 +107,7 @@ async function go(){
     for(let i=0;i<two;i++)pages.push(page("bk",`<div class="safe"><div class="art two">${fig(pcs[k++],BOX2)}${fig(pcs[k++],BOX2)}</div></div>`));
     while(pages.length<PAGES-2)pages.push(page("bk",`<div class="safe"><div class="room">${L("Room for one more. Paste in a favorite, or draw one here.","Espacio para uno más. Pega tu favorito o dibuja uno aquí.")}</div></div>`));
     pages.push(page("bk",`<div class="safe"><p class="ttl">${L(`${K} at the end of ${grade}`,`${K} al terminar ${grade}`)}</p><p class="sub">${L(`${cnt}, one year, all in one place.`,`${cnt}, un año, todo en un solo lugar.`)}</p></div>`));
-    pages.push(page("bk colo",`<div class="safe"><p>${L(`Made by ${K} with Hero House Books.`,`Hecho por ${K} con Hero House Books.`)}</p><p>${L("Printed in the USA.","Impreso en Estados Unidos.")}</p><p class="mark">Hero House Books</p></div>`));
+    pages.push(page("bk colo",`<div class="safe"><p>${L(`Made by ${K} with Hero House Books.`,`Hecho por ${K} con Hero House Books.`)}</p><p class="mark">Hero House Books</p></div>`));
     if(pages.length!==PAGES)need(`The book came out at ${pages.length} pages, not ${PAGES}.`);
     if(ART_PAGES-one-two>3)report.warnings.push(`Only ${n} pieces, so ${ART_PAGES-one-two} pages say "room for one more".`);
     out.innerHTML=pages.join("");report.pages=pages.length;
@@ -132,7 +132,7 @@ async function go(){
     for(let i=0;i<12;i++){const d=new Date(y0,m0+i,1);if(n)ppiCheck(pick(i),box);
       pages.push(page("cl",`<div class="safe">${n?`<div class="art"><figure><img src="${pick(i).url}" alt=""></figure></div>`:""}</div>`));
       pages.push(page("cl",`<div class="calbox"><h2>${esc(cap(P.monthName(d.getMonth())))} ${d.getFullYear()}<small>${K}</small></h2>${P.calGrid(d.getFullYear(),d.getMonth())}</div>`));}
-    pages.push(page("cl colo",`<div class="safe"><p>${L(`Art by ${K}.`,`Dibujos de ${K}.`)}</p><p>${L("Printed in the USA.","Impreso en Estados Unidos.")}</p><p class="mark">Hero House Books</p></div>`));
+    pages.push(page("cl colo",`<div class="safe"><p>${L(`Art by ${K}.`,`Dibujos de ${K}.`)}</p><p class="mark">Hero House Books</p></div>`));
     report.warnings.push("Check the page order and size against Lulu's calendar template before the first order.");
     out.innerHTML=pages.join("");report.pages=pages.length;
   }

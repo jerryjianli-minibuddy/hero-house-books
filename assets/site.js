@@ -424,16 +424,18 @@ function book(el,g,given,opt){
     note.innerHTML=opt?"":g.mine?esc(g.mine):fill(g.sample.caption,o)+(artNote(g,o)?" "+esc(artNote(g,o)):"")+(g.sample.link?` <a href="${root}${g.sample.link[1].replace("../","")}">${esc(g.sample.link[0])}</a>`:"");}
   /* a click, tap or swipe turns the page over like paper, with a soft paper sound (keyboard arrows stay instant) */
   const cur=()=>[...sp.querySelectorAll(":scope > .page")];
+  let rd=null; /* the voice that reads the sample aloud, for books that have one */
   const turn=(d,instant)=>{let fwd=d>0;const old=cur().map(x=>x.cloneNode(true));
     if(one){const r=Math.max(0,Math.min(P-1,q+d));if(r===q)return;q=r;i=q>>1;}else{const j=Math.max(0,Math.min(n-1,i+d));if(j===i)return;i=j;q=i*2;}
-    show();if(instant||!window.HHMotion)return;
-    const ok=one?HHMotion.flip1(sp,old[0],cur()[0],fwd):HHMotion.flip(sp,old,cur(),fwd);if(!ok)HHMotion.turn(sp,fwd);else HHMotion.rustle&&HHMotion.rustle(g.id);};
+    show();if(rd)rd.turned();if(instant||!window.HHMotion)return;
+    const ok=one?HHMotion.flip1(sp,old[0],cur()[0],fwd):HHMotion.flip(sp,old,cur(),fwd);if(!ok)HHMotion.turn(sp,fwd);else HHMotion.rustle&&HHMotion.rustle(rd&&rd.reading()?"":g.id);};
   el.onclick=e=>{const p=e.target.closest("[data-p]");if(p)turn(+p.dataset.p);};
-  hhLater(()=>{if(window.HHMotion){HHMotion.turnGestures(sp,d=>turn(d));sp.style.cursor="pointer";if(HHMotion.soundButton&&!el.querySelector(".hb-sound"))el.querySelector(".pager").append(HHMotion.soundButton());if(HHMotion.fullButton&&!el.querySelector(".hb-full"))el.querySelector(".pager").append(HHMotion.fullButton(el));}});
+  hhLater(()=>{if(window.HHMotion){HHMotion.turnGestures(sp,d=>turn(d));sp.style.cursor="pointer";if(HHMotion.soundButton&&!el.querySelector(".hb-sound"))el.querySelector(".pager").append(HHMotion.soundButton());if(HHMotion.fullButton&&!el.querySelector(".hb-full"))el.querySelector(".pager").append(HHMotion.fullButton(el));
+    if(!opt&&!ES&&document.body.dataset.gift&&HHMotion.reader&&(rd=HHMotion.reader(el,g.id,{base:`${root}assets/voices/`,at:()=>i,total:()=>n,go:d=>turn(d,Math.abs(d)>1),named:()=>g.fields.every(f=>!f.def||o[f.k]===undefined||String(o[f.k])===String(V(g,{})[f.k]))}))){sp.after(rd.bar);rd.bar.prepend(rd.btn);}}});
   el.onkeydown=e=>{if(e.key==="ArrowRight")turn(1,true);if(e.key==="ArrowLeft")turn(-1,true);};
   show();
   if(g.spots){const on=()=>{if(!sp.isConnected){document.removeEventListener("hh-photo",on);return;}show();};document.addEventListener("hh-photo",on);}
-  return {update(ng){o=V(g,ng);SP=previewSpreads(g,o);n=SP.length;P=n*2;if(i>=n){i=n-1;q=i*2;}show();},title:()=>fill(g.sample.title,o)};
+  return {update(ng){o=V(g,ng);SP=previewSpreads(g,o);n=SP.length;P=n*2;if(i>=n){i=n-1;q=i*2;}show();if(rd)rd.draw();},title:()=>fill(g.sample.title,o)};
 }
 const img=(n,alt,cls,sm)=>`<img${cls?` class="${cls}"`:""} src="${root}assets/img/${n}${sm?"-sm":""}.webp" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 const pic=g=>g.photo?img(g.id,g.photo,"",true):fillSvg(art(g.card));

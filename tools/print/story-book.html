@@ -6,7 +6,7 @@
      ?part=interior|cover [&lang=es] [&w=19&h=10.25&spine=.25] [&check=1 trim and safety lines] -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12232328">
+<link rel="stylesheet" href="../../assets/style.css?v=12232345">
 <style>
 @page{margin:0}
 /* the site hides everything but its gift card when printing */
@@ -86,7 +86,7 @@ body>:not(#out){display:none!important}
 .cv .sp span{writing-mode:vertical-rl;text-orientation:sideways;font:600 .13in/1 var(--display);white-space:nowrap}
 .check .cv .board{position:absolute;outline:1px dashed red}
 </style></head><body><div id="out"></div>
-<script src="../../assets/art.js?v=12232328"></script><script src="../../assets/gifts.js?v=12232328"></script><script src="../../assets/es.js?v=12232328"></script><script src="../../assets/photos.js?v=12232328"></script><script src="order.js"></script><script src="../../assets/site.js?v=12232328"></script>
+<script src="../../assets/art.js?v=12232345"></script><script src="../../assets/gifts.js?v=12232345"></script><script src="../../assets/es.js?v=12232345"></script><script src="../../assets/photos.js?v=12232345"></script><script src="order.js"></script><script src="../../assets/qr.js?v=12232345"></script><script src="listen.js"></script><script src="../../assets/site.js?v=12232345"></script>
 <script>
 (async()=>{
 const q=new URLSearchParams(location.search),O=window.ORDER||{book:q.get("book")||"goat-reason",answers:{}},P=window.HHPrint,g0=P.gift(O.book),L=P.L;
@@ -104,17 +104,17 @@ if(part==="interior"){
   const want=(g0.pagesBy&&g0.pagesBy[o.nn])||+(/(\d+) pages/.exec(g0.priceNote)||[,24])[1];
   /* three names or more go on lines of their own */
   const sibs=g.siblings?[1,2,3,4,5].slice(0,+o.nn).map(i=>o["Sib"+i]).filter(Boolean):[],owner=sibs.length>2?sibs.map(esc).join("<br>"):esc(o.Owner||o.Kid);
-  const pages=[x("x-mid",`<h4>${L("This book belongs to","Este libro es de")}</h4><p class="nm">${owner}</p>${P.ageLine(o)}`),g.spots?P.storyPage(g,o,{ded:1},base):x("",""),P.storyPage(g,o,S[0].find(p=>p.html),base),...S.slice(1).flat().map(p=>P.storyPage(g,o,p,base))],look=["","","",...S.slice(1).flat().map(p=>g.parts?P.storyCls(g,p):"")];
+  const pages=[x("x-mid",`<h4>${L("This book belongs to","Este libro es de")}</h4><p class="nm">${owner}</p>${P.ageLine(o)}${HHListen.tile(L)}`),g.spots?P.storyPage(g,o,{ded:1},base):x("",""),P.storyPage(g,o,S[0].find(p=>p.html),base),...S.slice(1).flat().map(p=>P.storyPage(g,o,p,base))],look=["","","",...S.slice(1).flat().map(p=>g.parts?P.storyCls(g,p):"")];
   const colo=x("x-mid x-colo",`<p>${L("Made for","Hecho para")} ${esc(o.Kid)}.</p><p>Hero House Books</p>`),log=g0.sample.log?x("x-log",`<h4>${g0.sample.log[0]}</h4><div class="cols">${g0.sample.log.slice(1).map(c=>`<div><b>${c}</b>${"<i></i>".repeat(8)}</div>`).join("")}</div>`):x("x-log",`<h4>${L("Nights we read this","Noches que lo leímos")}</h4>${"<i></i>".repeat(9)}`);
   if(P.endUsed(g))pages.push(P.storyPage(g,o,{end:"photo"},base),P.storyPage(g,o,{end:"words"},base));else if(P.endKept(g))pages.push(P.storyPage(g,o,{end:"words"},base));
-  const left=want-pages.length;if(left>=2)pages.push(log);while(pages.length<want-1)pages.push(x("",""));pages.push(colo);
+  const told=pages.length;/* pages 2 to here are the story, and the voice reads them */const left=want-pages.length;if(left>=2)pages.push(log);while(pages.length<want-1)pages.push(x("",""));pages.push(colo);
   /* a made-for-you book has only a few sample spreads here: without its own pages it would print blank */
   const bare=pages.filter(h=>!/<(img|svg|i)\b/.test(h)&&!h.replace(/<[^>]*>/g,"").trim()).length;if(bare>5)problems.push(`${bare} empty pages: this book has no finished pages to print yet`);
   if(pages.some(h=>/>[^<]*\bundefined\b/.test(h)))problems.push('A page says "undefined": an answer is missing');
   if(pages.length!==want)problems.push(`${pages.length} pages, but we sell ${want}`);if(pages.length%2)problems.push("Odd number of pages");if(pages.length<24)problems.push("Under the printer's 24 pages");
   pages.forEach((h,i)=>{const l=/ wide-l/.test(h),r=/ wide-r/.test(h);if((l&&(i%2===0||!/ wide-r/.test(pages[i+1]||"")))||(r&&!/ wide-l/.test(pages[i-1]||"")))problems.push(`Page ${i+1}: half of a picture across both pages is not next to its other half`);});
   document.head.insertAdjacentHTML("beforeend","<style>@page{size:8.75in 8.75in}</style>");
-  out.innerHTML=pages.map((h,i)=>`<div class="ppg book ${look[i]||cls}"><div class="spread">${h}</div></div>`).join("");
+  out.innerHTML=pages.map((h,i)=>`<div class="ppg book ${look[i]||cls}"${i&&i<told?" data-read":""}><div class="spread">${h}</div></div>`).join("");
 }else{
   /* a thick book has a wider spine and a wider cover sheet */
   const sp=+q.get("spine")||g0.sample.spine||.25,W=+q.get("w")||18.75+sp,H=+q.get("h")||10.25,wrap=.75,fw=(W-sp)/2,t=P.curly(P.fill(g.sample.title,o)).replace(/[\w’']+-[\w’']+/g,'<span style="white-space:nowrap">$&</span>');
@@ -133,6 +133,7 @@ if(part==="interior"){const k=P.storyFit(out);if(k<.75)warnings.push(`A page's w
 if(part==="cover"){const h=out.querySelector(".front h1");const type=!S[0][0].img;let k=g0.sample.coverSize||(type?1.3:.82);h.style.fontSize=k+"in";const bx=g0.sample.coverBox;/* [width, height] in inches: a title set at the left, beside the art */if(bx){k=.7;Object.assign(h.style,{textAlign:"left",right:"auto",width:bx[0]+"in",fontSize:k+"in"});}while((h.getBoundingClientRect().height>(bx?bx[1]:g0.sample.coverMax||(type?6:1.78))*96||h.scrollWidth>h.clientWidth+1)&&k>(bx?.26:.4)){k-=.02;h.style.fontSize=k+"in";}if(k<=(bx?.28:.42))warnings.push("The cover title is very long; look at the cover");}
 let low=1e9;out.querySelectorAll("img").forEach(i=>{if(!i.naturalWidth)problems.push("Missing picture "+i.src.split("/").slice(-2).join("/"));else if(!i.classList.contains("lay"))low=Math.min(low,i.naturalWidth/(i.getBoundingClientRect().width/96));});
 if(low<150)problems.push(`Pictures are ${Math.round(low)} ppi where they print; the printer needs 150 or more (put larger ones in a folder and pass "img")`);else if(low<200)warnings.push(`Pictures are ${Math.round(low)} ppi`);
+window.__title=P.fill(g.sample.title,o);
 window.__report={status:problems.length?"needs_you":"ready",pages:out.querySelectorAll(".ppg").length||1,ppi:low<1e9?Math.round(low):0,problems:[...new Set(problems)],warnings};
 })().catch(e=>{window.__report={status:"needs_you",pages:0,problems:["Page error: "+e.message],warnings:[]};});
 </script></body></html>

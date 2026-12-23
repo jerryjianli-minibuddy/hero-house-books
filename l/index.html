@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#16302e">
+<title>Listen to your book | Hero House Books</title>
+<style>
+*{box-sizing:border-box}
+html{background:#16302e;color:#f6eedd;font:17px/1.5 Georgia,"Times New Roman",serif;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center}
+main{width:100%;max-width:420px}
+h1{font-weight:500;font-size:clamp(28px,8.5vw,40px);line-height:1.12;margin:0 0 10px;overflow-wrap:anywhere;text-wrap:balance}
+p{margin:0}
+.pg{color:#f3c667;font-size:19px;min-height:1.5em;font-variant-numeric:tabular-nums}
+.row{display:flex;align-items:center;justify-content:center;gap:22px;margin:34px 0 30px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #f3c667;outline-offset:4px}
+#play{width:112px;height:112px;border-radius:50%;background:#f3c667;color:#16302e;display:grid;place-items:center}
+#play:active{background:#e6b450}
+#play svg{width:46px;height:46px}
+.side{width:64px;height:64px;border-radius:50%;display:grid;place-items:center}
+.side:active{background:#24484480}
+.side svg{width:30px;height:30px}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:#f3c667;cursor:pointer}
+.time{display:flex;justify-content:space-between;font-size:15px;color:#c6d1c8;font-variant-numeric:tabular-nums}
+.tip{margin-top:30px;color:#dbe0d3}
+small{display:block;margin-top:44px;font-size:15px;color:#a9bab1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+ <section id="msg" aria-live="polite"><h1 id="m-h">Finding your book…</h1><p id="m-t"></p></section>
+ <section id="player" hidden>
+  <h1 id="title"></h1>
+  <p class="pg" id="pg" aria-live="off"></p>
+  <div class="row">
+   <button type="button" class="side" id="prev" aria-label="Back a page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <button type="button" id="play" aria-label="Play"></button>
+   <button type="button" class="side" id="next" aria-label="Forward a page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Where in the book">
+  <div class="time"><span id="now">0:00</span><span id="all"></span></div>
+  <p class="tip" id="tip">Open the book to the title page and press play. When you hear paper, turn the page.</p>
+  <audio id="a" preload="auto"></audio>
+ </section>
+ <small>Read by an AI voice. Hero House Books.</small>
+</main>
+<script src="listen.js?v=12232345"></script>
+</body></html>

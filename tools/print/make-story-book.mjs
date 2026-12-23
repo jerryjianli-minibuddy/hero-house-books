@@ -6,9 +6,10 @@
 // Needs puppeteer-core and @sparticuz/chromium; set CHROME=/path/to/chrome to use another headless Chrome.
 import puppeteer from 'puppeteer-core';
 import fs from 'fs'; import path from 'path'; import {pathToFileURL,fileURLToPath} from 'url';
+import {addCode,saveWords,codeNotes} from './listen.mjs';
 const [orderPath,out,fonts]=process.argv.slice(2);
 if(!orderPath||!out){console.error('usage: node make-story-book.mjs <order.json> <out dir> [fonts.css]');process.exit(1);}
-const order=JSON.parse(fs.readFileSync(orderPath,'utf8'));
+const order=JSON.parse(fs.readFileSync(orderPath,'utf8'));addCode(order,orderPath);
 if(order.img)order.img=pathToFileURL(path.resolve(path.dirname(path.resolve(orderPath)),order.img)).href+'/';
 // the parent's photos: paths are read from the order's folder
 for(const v of Object.values(order.photos||{})){const f=path.resolve(path.dirname(path.resolve(orderPath)),v.src),t={'.png':'png','.webp':'webp'}[path.extname(f).toLowerCase()]||'jpeg';v.data=`data:image/${t};base64,${fs.readFileSync(f).toString('base64')}`;}
@@ -31,10 +32,11 @@ for(const part of ['interior','cover']){
   const file=`${name} - ${order.book} - ${part}.pdf`;
   await p.pdf({path:path.join(out,file),preferCSSPageSize:true,printBackground:true,timeout:300000});
   const r=await p.evaluate(()=>window.__report);if(errs.length){r.status='needs_you';r.problems.push(...errs);}
+  if(part==='interior')await saveWords(p,order,out,order.book,await p.evaluate(()=>window.__title||''));
   reports[part]={file,...r};console.log(part,r.status,r.pages,'pages');await p.close();
 }
 await b.close();
-const problems=[...new Set(Object.values(reports).flatMap(r=>r.problems))],warnings=[...new Set(Object.values(reports).flatMap(r=>r.warnings))],status=problems.length?'needs_you':'ready';
+const problems=[...new Set(Object.values(reports).flatMap(r=>r.problems))],warnings=[...new Set([...Object.values(reports).flatMap(r=>r.warnings),...codeNotes])],status=problems.length?'needs_you':'ready';
 fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({status,book:order.book,problems,warnings,parts:reports},null,1));
 console.log(status==='ready'?'READY for the printer':'NEEDS A PERSON:\n- '+problems.join('\n- '));if(warnings.length)console.log('Notes:\n- '+warnings.join('\n- '));
 process.exit(status==='ready'?0:2);

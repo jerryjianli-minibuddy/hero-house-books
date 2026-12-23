@@ -54,11 +54,12 @@ figcaption span{display:block;font-size:10.5pt;color:#3a3a46;margin-top:.03in}
 </head>
 <body>
 <div id="out"></div>
-<script src="../../assets/art.js?v=12232328"></script>
-<script src="../../assets/gifts.js?v=12232328"></script>
-<script src="../../assets/es.js?v=12232328"></script>
-<script src="../../assets/artfix.js?v=12232328"></script>
-<script src="../../assets/site.js?v=12232328"></script>
+<script src="../../assets/art.js?v=12232345"></script>
+<script src="../../assets/gifts.js?v=12232345"></script>
+<script src="../../assets/es.js?v=12232345"></script>
+<script src="../../assets/artfix.js?v=12232345"></script>
+<script src="../../assets/site.js?v=12232345"></script>
+<script src="../../assets/qr.js?v=12232345"></script><script src="listen.js"></script>
 <script>
 const q=new URLSearchParams(location.search),part=q.get("part")||"interior",PART={interior:"Book",cover:"Cover",calendar:"Calendar"}[part]||part;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -102,7 +103,7 @@ async function go(){
     /* one piece a page; past 37 pieces, some pages hold two. A short year makes a shorter book: 24 pages is the printer's least. */
     const PAGES=Math.max(24,Math.min(MAXP,n+3+(n+3)%2)),ART_PAGES=PAGES-3;
     const two=Math.max(0,n-ART_PAGES),one=n-2*two,pages=[];let k=0;
-    pages.push(page("bk",`<div class="safe"><p class="ttl">${title}</p><p class="sub">${grade}</p><p class="sub">${cnt}</p></div>`));
+    pages.push(page("bk",`<div class="safe"><p class="ttl">${title}</p><p class="sub">${grade}</p><p class="sub">${cnt}</p></div>${HHListen.tile(L)}`));
     for(let i=0;i<one;i++)pages.push(page("bk",`<div class="safe"><div class="art">${fig(pcs[k++],BOX1)}</div></div>`));
     for(let i=0;i<two;i++)pages.push(page("bk",`<div class="safe"><div class="art two">${fig(pcs[k++],BOX2)}${fig(pcs[k++],BOX2)}</div></div>`));
     while(pages.length<PAGES-2)pages.push(page("bk",`<div class="safe"><div class="room">${L("Room for one more. Paste in a favorite, or draw one here.","Espacio para uno más. Pega tu favorito o dibuja uno aquí.")}</div></div>`));
@@ -110,7 +111,10 @@ async function go(){
     pages.push(page("bk colo",`<div class="safe"><p>${L(`Made by ${K} with Hero House Books.`,`Hecho por ${K} con Hero House Books.`)}</p><p class="mark">Hero House Books</p></div>`));
     if(pages.length!==PAGES)need(`The book came out at ${pages.length} pages, not ${PAGES}.`);
     if(ART_PAGES-one-two>3)report.warnings.push(`Only ${n} pieces, so ${ART_PAGES-one-two} pages say "room for one more".`);
-    out.innerHTML=pages.join("");report.pages=pages.length;
+    out.innerHTML=pages.join("");report.pages=pages.length;window.__title=document.querySelector("#out .ttl").textContent;
+    /* the voice reads the title, every placard and the last page, not the empty pages or the colophon */
+    document.querySelectorAll("#out .pg").forEach(p=>{if(!p.querySelector(".room")&&!p.classList.contains("colo"))p.setAttribute("data-read","");});
+    document.querySelectorAll("#out .hear").forEach(h=>h.setAttribute("aria-hidden","true"));
   }else if(part==="cover"){
     const W=+q.get("w")||19,H=+q.get("h")||10.25,sp=+q.get("spine")||.25,wrap=+q.get("wrap")||.75,bw=(W-2*wrap-sp)/2,bh=H-2*wrap;
     const backX=wrap+(bw-8.5)/2,frontX=wrap+bw+sp+(bw-8.5)/2,y=wrap+(bh-8.5)/2,c=pcs[Math.min(+O.cover||0,n-1)];

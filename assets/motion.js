@@ -258,7 +258,7 @@ function reader(el,id,o){
   draw();
   return {btn,bar,draw,reading:()=>on,turned(){if(on&&!mine)page(700);}};
 }
-window.HHMotion={flip,flip1,rustle,music,stopMusic,soundButton,fullButton,turnGestures,reader,
+window.HHMotion={flip,flip1,rustle,music,stopMusic,soundButton,fullButton,turnGestures,reader,VOICES,
   /* fallback slide when a flip can't run (phones, odd spreads) */
   turn(sp,fwd){if(reduce)return;sp.animate([{opacity:.4,transform:"translateX("+(fwd?"14px":"-14px")+")"},{opacity:1,transform:"none"}],{duration:320,easing:EASE});}};
 

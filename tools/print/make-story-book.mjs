@@ -25,11 +25,11 @@ for(const part of ['interior','cover']){
   const p=await b.newPage(),errs=[];p.on('pageerror',e=>errs.push('Page error: '+e.message));
   await p.evaluateOnNewDocument(o=>{window.ORDER=o;},order);
   if(fonts){await p.setRequestInterception(true);p.on('request',r=>/fonts\.(googleapis|gstatic)\.com/.test(r.url())?r.abort():r.continue());}
-  await p.goto(`${tool}?part=${part}${order.lang==='es'?'&lang=es':''}`,{waitUntil:'load'});
+  await p.goto(`${tool}?part=${part}${order.lang==='es'?'&lang=es':''}`,{waitUntil:'load',timeout:240000});
   if(fonts)await p.addStyleTag({content:fs.readFileSync(fonts,'utf8').replace(/url\((?!data:)([^)]+)\)/g,(m,u)=>`url(${pathToFileURL(path.resolve(path.dirname(fonts),u.replace(/["']/g,''))).href})`)});
-  await p.waitForFunction('window.__report',{timeout:120000});await p.evaluate(()=>document.fonts.ready);
+  await p.waitForFunction('window.__report',{timeout:240000});await p.evaluate(()=>document.fonts.ready);
   const file=`${name} - ${order.book} - ${part}.pdf`;
-  await p.pdf({path:path.join(out,file),preferCSSPageSize:true,printBackground:true});
+  await p.pdf({path:path.join(out,file),preferCSSPageSize:true,printBackground:true,timeout:300000});
   const r=await p.evaluate(()=>window.__report);if(errs.length){r.status='needs_you';r.problems.push(...errs);}
   reports[part]={file,...r};console.log(part,r.status,r.pages,'pages');await p.close();
 }

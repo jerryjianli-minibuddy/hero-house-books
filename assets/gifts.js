@@ -3025,6 +3025,50 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{cls:"nz c3", html:"<p class=\"z1\">clang</p>"},{cls:"nz", html:"<p class=\"z1\">Good night, {Loud}.</p>"}],
   [{cls:"doing", html:"<h4>What {Baby} slept through</h4><table><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr></table>"},{cls:"doing", html:"<h4>What woke {Baby} up</h4><p class=\"small\">A sock, probably.</p><table><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr></table>"}]
  ]}
+},
+{
+ id:"a-pear", set:"grandparents", pick:"A story read out loud without the glasses, so nearly every word comes out wrong", back:"{Grand} couldn't find the glasses. {Grand} read the book anyway.", gcopy:true, name:"Once There Was a Pear", short:"Once There Was a Pear, read by Grandpa",
+ tags:["kids","grandparents"],
+ forLine:"For a grandparent to read out loud, ages 4 to 8",
+ tagline:"The book says that a bear lived in a house. Without the glasses, it says that a pear lived in a mouse. A story for a grandparent to read all wrong, and a child who wouldn't have it any other way.",
+ price:49,
+ priceNote:"Hardcover, 8.5 × 8.5 in, 46 pages, for a grandparent with a lap and no glasses, free shipping at $69",
+ pair:[["Grandpa's Stories","The true ones, in their own words."],["You Don't Have to Call Back","For the days in between visits."]],
+ photo:"The book Once There Was a Pear on a nightstand under a lamp, with a copy open to a page that Grandpa reads wrong",
+ facts:[["Who buys it","Anybody who has found a pair of glasses in the fridge"],["The moment","Grandparents Day, a birthday, the holidays, a sleepover"],["Best for","Ages 4 to 8, on a lap, with a grown-up who will do it properly wrong"],["You see it first","Every page, with one free round of changes"]],
+ fit:{occ:["grandparent","birthday","holidays","just","fathers","mothers"], to:["grandparent","grandma","grandpa","child"], from:["me","mekids","family"], ages:[4,8]},
+ time:{collect:1, make:3, needs:"two names"},
+ fields:[{k:"Grand", label:"Who reads the story?", def:"Grandpa"},{k:"Kid", label:"Who is listening?", def:"Otis"}],
+ spots:[{k:"ded", ratio:1, inch:4.7, name:"A photo on the first page", note:"The two of you with a book, right way up or not."},{k:"ded", max:120, name:"Your words on the first page", note:"They go under the photo.", def:"For {Kid}, from {Grand}. I read it exactly the way it was written."},{k:"end", ratio:1, inch:8.75, name:"A photo for the end", note:"Reading, or looking for something."},{k:"end", max:240, name:"Your last words, across from that photo", note:"What {Grand} would write.", def:"To {Kid}: next time, you read and I'll laugh."}],
+ story:"The glasses and the misreading are part of the story. The names are yours, and so is the reading.",
+ end:{k:"end", title:"The hen"},
+ why:"The small print is what the book says. The big print is what gets read. Do both, with a straight face.",
+ how:[["Tell us two names","Who reads, and who listens."],["Add a photo, if you like","One at the beginning and one at the end."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order."]],
+ inside:["One story, printed twice: once the right way, very small, and once the way it gets read, very big","A pear, a mouse, a goat, a clown, and a king who lost a sock","The child and the grandparent, by name, all the way through","A secret in very small print, for whoever looks for it","Up to two of your own photos","Two pages with new stories to read wrong"],
+ faq:[["Are there pictures?","No, only your own photos. The joke is in the words, and the child has to look at them closely to catch it."],["Does it work for Grandma, or for Abuela?","Yes. You type the name, and nothing in the story says he or she."],["Can a child follow it who can't read yet?","Yes. You read the small line first, then the big one. Children who are learning to read will start to catch the mistakes themselves."],["Will it teach them to read?","It's a story, not a lesson. But bear and pear, and house and mouse, are fun to look at next to each other."],["Who writes the stories?","We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
+ sample:{title:"Once There Was a Pear", caption:"Sample book. {Grand} and {Kid} are made up. Change a name above to see it change.", night:true, day:true, coverSize:1.35, spreads:[
+  [{cls:"wr g1 front", html:"<p class=\"ti\">Once there was a bear.</p><h4>Once There Was a Pear</h4>"},{html:"<h4>Once There Was a Pear</h4><p class=\"small\">Read to {Kid} by {Grand}, without the glasses</p>"}],
+  [{cls:"wr", html:"<p>{Grand} couldn't find the glasses.</p>"},{cls:"wr", html:"<p>“I don't need them,” said {Grand}. “I know how a book goes.”</p>"}],
+  [{cls:"wr ", html:"<p class=\"ti\">Once there was a bear who lived in a house.</p>"},{cls:"wr g1", html:"<p class=\"bg\">Once there was a pear who lived in a mouse.</p>"}],
+  [{cls:"wr", html:"<p>“In a <i>mouse?</i>” said {Kid}.</p>"},{cls:"wr", html:"<p>“It says so right here,” said {Grand}.</p>"}],
+  [{cls:"wr ", html:"<p class=\"ti\">Every night, the bear put on a coat and looked at the moon.</p>"},{cls:"wr g2", html:"<p class=\"bg\">Every night, the pear put on a goat and looked at the spoon.</p>"}],
+  [{cls:"wr", html:"<p>“Was it a nice spoon?” asked {Kid}.</p>"},{cls:"wr", html:"<p>“The best one in the drawer,” said {Grand}, and turned the page.</p>"}],
+  [{cls:"wr ", html:"<p class=\"ti\">One day, there was a knock at the door. It was the king.</p>"},{cls:"wr g3", html:"<p class=\"bg\">One day, there was a sock at the door. It was the king's.</p>"}],
+  [{cls:"wr", html:"<p>“Only one sock?” asked {Kid}.</p>"},{cls:"wr", html:"<p>“Only one,” said {Grand}. “He had come about the other one.”</p>"}],
+  [{cls:"wr ", html:"<p class=\"ti\">“My crown!” cried the king. “It fell in the lake!”</p>"},{cls:"wr g1", html:"<p class=\"bg\">“My clown!” cried the king. “It fell in the cake!”</p>"}],
+  [{cls:"wr", html:"<p>{Kid} had to lie down on the floor.</p>"},{cls:"wr", html:"<p>“Should I stop?” asked {Grand}.</p><p>“NO!” said {Kid}, from the floor.</p>"}],
+  [{cls:"wr ", html:"<p class=\"ti\">So the bear took a boat, a rope and a lamp,</p>"},{cls:"wr g2", html:"<p class=\"bg\">So the pear took the goat, some soap and a lamb,</p>"}],
+  [{cls:"wr ", html:"<p class=\"ti\">and pulled out the crown, and it was as good as new.</p>"},{cls:"wr g3", html:"<p class=\"bg\">and pulled out the clown, and it was as good as you.</p>"}],
+  [{cls:"wr", html:"<p>“As good as <i>me?</i>” asked {Kid}.</p>"},{cls:"wr", html:"<p>{Grand} looked at the page again, very closely.</p><p>“No,” said {Grand}. “But nearly.”</p>"}],
+  [{cls:"wr", html:"<p>Then {Kid} felt something under the pillow.</p>"},{cls:"wr", html:"<p>It was the glasses.</p>"}],
+  [{cls:"wr", html:"<p>So {Grand} put them on, and read the whole book again, the right way.</p>"},{cls:"wr ", html:"<p class=\"ti\">Once there was a bear who lived in a house. Every night, the bear put on a coat and looked at the moon. One day, there was a knock at the door. It was the king. The king had lost a crown. The bear found it. It was as good as new.</p>"}],
+  [{cls:"wr", html:"<p>It was a very nice story.</p>"},{cls:"wr", html:"<p>“Oh,” said {Kid}.</p>"}],
+  [{cls:"wr", html:"<p>{Kid} thought about the goat.</p>"},{cls:"wr", html:"<p>{Kid} took the glasses off {Grand}'s nose, and put them back under the pillow.</p>"}],
+  [{cls:"wr ", html:"<p class=\"ti\">The end.</p>"},{cls:"wr g1", html:"<p class=\"bg\">The hen.</p>"}],
+  [{cls:"wr", html:"<p>“What hen?” said {Kid}.</p>"},{cls:"wr", html:"<p>“It says so right here,” said {Grand}. “Once there was a hen.”</p>"}],
+  [{cls:"wr ", html:"<p class=\"ti\">&nbsp;</p>"},{cls:"wr ", html:"<p class=\"ti\">{Grand} has known that book by heart for years. Please don't tell {Kid}.</p>"}],
+  [{cls:"doing", html:"<h4>Read these wrong</h4><p class=\"small\">Take off your glasses first.</p><p class=\"ti\">The cat sat on the mat with a hat.</p><table><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr></table><p class=\"ti\">A fox was in the box with my socks.</p><table><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr></table>"},{cls:"doing", html:"<h4>&nbsp;</h4><p class=\"ti\">There was a light in the house on the hill.</p><table><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr></table><p class=\"ti\">{Kid} had soup and went to bed.</p><table><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr></table>"}]
+ ]}
 }];
 
 /* The first questions of every sibling book: how many children, then their names, oldest first. A field with min:3 only shows when there are at least three. "SIBL" also asks for each child's noise. */

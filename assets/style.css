@@ -2056,3 +2056,9 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .night-book .page.nz.rt svg.big{right:8.4%}.night-book .page.nz.lf svg.big{left:8.4%}
 .night-book .page.nz.c1{background:#f6b8c4;color:#7c1733}.night-book .page.nz.c2{background:#bfe3d0;color:#0f4a3a}.night-book .page.nz.c3{background:#f04e23;color:#fff6e6}.night-book .page.nz.c4{background:#ffd23f;color:#4a2b00}.night-book .page.nz.c5{background:#2f4fd0;color:#eaf0ff}
 .night-book .page.nz.front{background:#f04e23;color:#fff6e6}.night-book .page.nz.front h4{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:4.6em;line-height:1;letter-spacing:-.03em;color:#fff6e6;margin:0 0 .15em}
+/* Once There Was a Pear: only type. Small print is what the book says; big print is how it gets read without the glasses. */
+.night-book .page.wr{justify-content:center;background:#fbf7ec;color:#2b2a24}.night-book .page.wr p{font-size:1.4em;line-height:1.35;margin:0 0 .6em}
+.night-book .page p.ti{font-size:.86em!important;line-height:1.5;font-family:"Fraunces",serif;font-weight:600;color:#2b2a24}.night-book .page.wr p.ti{max-width:17em}
+.night-book .page.wr p.bg{font-family:"Fraunces",serif;font-weight:600;font-size:3em;line-height:1.02;letter-spacing:-.01em;margin:0}
+.night-book .page.wr.g1{background:#c9d64b;color:#2d3a08}.night-book .page.wr.g2{background:#f3a6bd;color:#5c1230}.night-book .page.wr.g3{background:#7fc4cf;color:#0c3540}
+.night-book .page.wr.front h4{font-size:3.7em;line-height:.98;color:#2d3a08;margin:.2em 0 0}.night-book .page.wr.front p.ti{color:#2d3a08;text-decoration:line-through}

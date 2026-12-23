@@ -3017,5 +3017,60 @@
     }
    ]
   }
+ },
+ {
+  "handle": "once-there-was-a-pear",
+  "input": {
+   "title": "Once There Was a Pear",
+   "handle": "once-there-was-a-pear",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "grandparents",
+    "kids",
+    "grandparents day",
+    "book"
+   ],
+   "descriptionHtml": "<p>The book says that a bear lived in a house. Without the glasses, it says that a pear lived in a mouse. A story for a grandparent to read all wrong, and a child who wouldn't have it any other way.</p><p><strong>Hardcover, 8.5 × 8.5 in, 46 pages, for ages 4 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tell us two names.</strong> Who reads, and who listens.</li><li><strong>Add a photo, if you like.</strong> One at the beginning and one at the end.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, printed twice: once the right way, very small, and once the way it gets read, very big</li><li>A pear, a mouse, a goat, a clown, and a king who lost a sock</li><li>The child and the grandparent, by name, all the way through</li><li>A secret in very small print, for whoever looks for it</li><li>Up to two of your own photos</li><li>Two pages with new stories to read wrong</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Are there pictures?</strong><br>No, only your own photos. The joke is in the words, and the child has to look at them closely to catch it.</p><p><strong>Does it work for Grandma, or for Abuela?</strong><br>Yes. You type the name, and nothing in the story says he or she.</p><p><strong>Can a child follow it who can't read yet?</strong><br>Yes. You read the small line first, then the big one. Children who are learning to read will start to catch the mistakes themselves.</p><p><strong>Will it teach them to read?</strong><br>It's a story, not a lesson. But bear and pear, and house and mouse, are fun to look at next to each other.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Once There Was a Pear | Hero House Books",
+    "description": "A funny personalized book for a grandparent to read all wrong, without the glasses. A bear becomes a pear. Add two names and see the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/a-pear.webp",
+     "alt": "The book Once There Was a Pear on a nightstand under a lamp, with a copy open to a page that Grandpa reads wrong",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

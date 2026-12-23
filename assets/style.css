@@ -1529,7 +1529,7 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .big-words .spread .page .wt p.ka-oh{font-size:2.3em;line-height:1}
 .big-words .spread .page .wt p.ka-z{font-size:.77em;line-height:1.36}
 .day-book .page.ka-last{align-items:center;text-align:center}
-.big-words .page.ka-last .snd{font-size:3em;line-height:1.1}
+.day-book.big-words .page.ka-last:not(.has-wt) .snd{font-size:1.5em;line-height:1.2;color:#4b8f94}
 .day-book .page .wt:not(.lt) .snd{color:#c8321f}
 /* The Other Sock: very few, very large words (ages 0 to 2) */
 .big-words .page.os-big{font-size:calc(5cqi*var(--fit,1))}

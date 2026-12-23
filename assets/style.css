@@ -1978,3 +1978,11 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .night-book .page p.shout{font-family:var(--hand);font-weight:700;font-size:1.9em;line-height:1.1}.book .nb{white-space:nowrap}
 .night-book .page .card p.pcl{font-size:1.6em;margin:.3em 0}.night-book .page .card p.pcl.big{font-size:2.1em}
 .night-book .page table.drawer.inline{table-layout:fixed;width:100%}.night-book .page table.drawer.inline td{white-space:normal}.night-book .page table.drawer.inline td:first-child{width:48%}
+.book .yell{font-family:var(--hand);font-weight:700;font-size:1.9em;line-height:1.1}.book .card .pcl{font-size:1.6em;margin:.3em 0}.book .card .pcl.big{font-size:2.1em}
+/* The Dictionary of Us: only type. Yellow pages are the ones that mean "I love you", and the words never say so. */
+.night-book .page.dic{--dc:#1d5550;justify-content:flex-end;color:#1c2b2a}.night-book .page.dic h4{font-size:2.05em;line-height:1.02;color:var(--dc);margin:0;overflow-wrap:anywhere}
+.night-book .page.dic p.pos{font-style:italic;font-size:.86em;color:var(--dc);opacity:.85;margin:.15em 0 .9em}.night-book .page.dic ol{margin:0;padding-left:1.25em}.night-book .page.dic li{margin:.25em 0}
+.night-book .page.dic p.ex{font-family:var(--hand);font-weight:700;font-size:1.28em;line-height:1.1;margin-top:.8em;color:var(--dc)}
+.night-book .page.dic.d1{background:#f3b8a4;--dc:#7a2413}.night-book .page.dic.d2{background:#1d5550;color:#fdf6e6;--dc:#f6d9cf}.night-book .page.dic.dy{background:#f9cf4a;--dc:#5a3500}
+.night-book .page.dic.front h4{font-size:3em;line-height:.98;hyphens:auto}.night-book .page.dic p.lab{font-style:italic;color:var(--dc);margin:0 0 auto}
+.night-book .page.dic.big h4{font-size:4em}.night-book .page.dic p.huge{font-family:var(--serif2,"Fraunces",serif);font-weight:600;font-size:11em;line-height:.8;color:#5a3500;margin:0}

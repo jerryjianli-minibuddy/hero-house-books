@@ -1567,6 +1567,7 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .hb-fs.night-book .page.doing{font-size:calc(2.8cqi*var(--fit,1))}
 .h-ages.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:640px){.h-ages.three{grid-template-columns:1fr}}
+@media (min-width:981px){.h-ages.three:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
 .night-book .page.doing .tick td:first-child{width:auto}
 .night-book .page.doing .tick td:last-child{width:34%;height:1.5em}
 .night-book .page.doing .tick tr+tr td:last-child::before{content:"";display:block;width:1.15em;height:1.15em;border:2px solid;border-radius:4px;opacity:.6}
@@ -1614,6 +1615,10 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .wt.at-tl,.wt.at-bl{right:38%}.wt.at-tr,.wt.at-br{left:38%}
 .wt.at-t,.wt.at-b{text-align:center;text-wrap:balance}
 .wt p.let{text-align:left}
+/* They'll Be Here Any Minute: pages from the concert hall and pages from the road have their own paper, and each animal its own ink */
+.day-book .spread .page.hall{background:#f1e6d1}
+.day-book .spread .page.road{background:#fdf6e6}
+.spread .page:not(.has-wt) p.let{&.l2{color:#8a4412;font-weight:600}&.l3{color:#2d2b35}&.l4{color:#1f5f47}}
 
 /* ---------- Parents' own photos in a book, and the box to fit them (assets/photos.js) ---------- */
 .ph-slot{appearance:none;display:block;border:0;padding:0;margin:0;background:none;position:relative;font:inherit;color:inherit;cursor:pointer}

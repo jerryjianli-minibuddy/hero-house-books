@@ -160,6 +160,29 @@ g["goodnight"]={name:"Buenas noches, pequeño héroe",forLine:"Para la hora de d
   [{img:"p14",lay:"sh"},{html:`<p>Y si alguna vez te quedaste sin moverte nada, nada, para no despertar a alguien, ya sabes lo que pasa después.</p><p>{Kid} cerró un ojo.</p><p>Luego el otro.</p>`}],
   [{img:"p15",lay:"sh",ph:[{k:"far",x:73,y:4,w:17,h:17}]},{html:`<p>Ya muy noche, la Hora de Dormir se despertó y se puso los zapatos. Le subió la cobija a {Kid} hasta la barbilla.</p><p>Luego abrió la bolsa y dejó un día de mañana al pie de la cama.</p><p>Escogió uno bueno. {w:tomorrow}</p>`}],
   [{html:`<p class="gn-last">Buenas noches, {Kid}.</p><p>La Hora de Dormir vuelve mañana.</p><p>Ya sabes qué decirle.</p>`},{img:"p16"}]]}};
+g["big-bedtime"]={name:"El gran libro para dormir",forLine:"Tres cuentos para dormir, de 4 a 8 años",
+ tagline:"Tres cuentos completos en un solo libro: una cabra explica un sueño, la casa de la abuela se confunde y la Hora de Dormir por fin se duerme. Para quien siempre pide uno más.",
+ f:{Kid:["Nombre del niño o la niña"],Old:["Cuántos años tiene"],Skin:["Su piel"],Hair:["Su cabello"],Fav:["Su color favorito, para el chaleco de una cabra y un gorro de dormir",null,{Purple:"Morado",Red:"Rojo"}],Tuck:["Quién le lee antes de dormir","Papá"],Say:["Qué le dice esa persona desde la puerta","Que sueñes bonito"],Buddy:["Con quién duerme"],Elder:["En casa de qué abuelo o abuela se queda a dormir","Abuela"],Place:["En qué ciudad vive","Tucson"],Parent:["Quién creció en esa casa","Mamá"],Small:["Cómo le decían de niña o de niño","Cata"],Friend:["Una amistad"],Teacher:["Alguien que le da clases","La maestra Pell"],Cat:["Cómo se llama el gato","Pepino"],Coat:["De qué color es el gato",null,{Brown:"Café"}]},
+ pair:[["Una copia para {Copy}", "Los mismos tres cuentos, para cuando se queda a dormir allá."], ["Un libro para un hermano o una hermana", "Los mismos tres cuentos, con su nombre."]],
+ sample:{title:"El gran libro para dormir de {Kid}",caption:"Libro de muestra. {Kid} y la familia son inventados. Cambia los nombres y cambian los tres cuentos.",night:true,day:true,bleed:true,coverInk:"light",coverMax:2.05,coverSize:.95,spine:.5,spreads:[
+  [{img:"cover",lay:"shj"},{html:`<h4>El gran libro para dormir de {Kid}</h4><p class="small">Tres cuentos. Quedamos en uno.</p>`}],
+  [{cls:"bd-dark bt-more",html:`<p>Era hora de dormir.</p><p>—Un cuento —dijo {Tuck}—. Nada más uno.</p>`},{cls:"bd-dark bt-more",html:`<p>—Nada más uno —dijo {Kid}.</p>`}],
+  [{cls:"bd-dark bt-more",html:`<p>—Uno más —dijo {Kid}.</p><p>—Quedamos en que nada más uno —dijo {Tuck}.</p>`},{cls:"bd-dark bt-more",html:`<p>—Ese fue el uno —dijo {Kid}—. Este es el más.</p>`}],
+  [{cls:"bd-dark bt-more",html:`<p>—Uno más —dijo {Kid}.</p><p>—Ya te leí uno más —dijo {Tuck}.</p>`},{cls:"bd-dark bt-more",html:`<p>{Kid} lo pensó.</p><p>—Ese era uno más de <i>antes</i> —dijo {Kid}—. Este es uno más de <i>ahora</i>.</p>`}],
+  [{cls:"bd-dark bt-more",html:`<p>{Tuck} cerró el libro.</p><p>{Kid} ya dormía.</p>`},{cls:"bd-dark bt-more",html:`<p>{Tuck} se quedó ahí un minuto.</p>`}],
+  [{cls:"bd-dark bt-more",html:``},{cls:"bd-dark bt-more",html:`<p>—Uno más —dijo {Tuck}.</p>`}]
+ ]}};
+g["first-big-bedtime"]={name:"Mi primer gran libro para dormir",forLine:"Tres cuentos para dormir, de 1 a 4 años",
+ tagline:"Tres cuentos completos en un solo libro: falta un calcetín, hay que acostar a las llaves y un adiós llega tarde. Para quien dice \"libro\" cuando el libro ya se acabó.",
+ f:{Kid:["Nombre del niño o la niña"],Old:["Cuántos años tiene"],Skin:["Su piel"],Paj:["Su color favorito, para la pijama",null,{Purple:"Morado"}],A:["Quién le lee y lo acuesta","Mamá"],B:["Quién siempre anda buscando las llaves","Papá"],C:["Quién viene de visita y luego se va a su casa","Abuela"],Night:["Cómo dicen buenas noches en su casa","A mimir"],Word:["Una palabra o un sonido que repite todo el día","¡Ba!"],Fourth:["Quién más hay en la casa"],Fur:["De qué color es",null,{Brown:"Café"}],D:["Cómo se llama","Canela"],Thing:["Algo que de verdad encontraron en un lugar raro","un plátano en el buzón"]},
+ pair:[["Una copia para {Copy}", "Los mismos tres cuentos, para cuando se queda a dormir allá."], ["Un libro para un hermano o una hermana", "Los mismos tres cuentos, con su nombre."]],
+ sample:{title:"El primer gran libro para dormir de {Kid}",caption:"Libro de muestra. {Kid} y la familia son inventados. Cambia los nombres y cambian los tres cuentos.",night:true,day:true,bleed:true,coverInk:"light",coverMax:2.05,coverSize:.95,spine:.5,spreads:[
+  [{img:"cover",lay:"sj"},{html:`<h4>El primer gran libro para dormir de {Kid}</h4><p class="small">Tres cuentos para un solo regazo.</p>`}],
+  [{cls:"bd-dark bt-more",html:`<p>{A} tenía un regazo, una lámpara y a {Kid}.</p>`},{cls:"bd-dark bt-more",html:`<p>—Libro —dijo {Kid}.</p>`}],
+  [{cls:"bd-dark bt-more",html:`<p>—Fin —dijo {A}.</p>`},{cls:"bd-dark bt-more",html:`<p>—Libro —dijo {Kid}.</p>`}],
+  [{cls:"bd-dark bt-more",html:`<p>—Fin —dijo {A}—. De verdad.</p>`},{cls:"bd-dark bt-more",html:`<p>—Libro —dijo {Kid}—. De verdad.</p>`}],
+  [{cls:"bd-dark bt-more",html:`<p>—Fin —dijo {A}.</p>`},{cls:"bd-dark bt-more",html:`<p>{Kid} ya dormía, justo encima de la última página.</p><p>{A} no pudo cerrar el libro.</p>`}]
+ ]}};
 g["other-sock"]={name:"El otro calcetín",forLine:"Para la hora de dormir, de 0 a 2 años",
  tagline:"Toda la familia busca un calcetín perdido y, uno por uno, se van quedando dormidos. El bebé sabe perfectamente dónde está, y lleva todo el cuento diciéndolo.",
  f:{Kid:["Nombre del bebé"],Skin:["Su piel"],Paj:["Su color favorito, para la pijama"],Word:["La palabra o el sonido que dice todo el día","¡Ba!"],A:["Quién lo acuesta","Mamá"],C:["Quién se sienta en el sillón grande","Abuela"],Fourth:["Quién más vive en tu casa"],Fur:["De qué color es"],D:["Cómo se llama","Canelo"]},

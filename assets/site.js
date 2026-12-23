@@ -431,7 +431,7 @@ function home(){
   grid.innerHTML=[...G].sort((a,b)=>top(a)-top(b)||rank(a)-rank(b)||(isReady(a)?b.fit.ages[1]-a.fit.ages[1]:0)).map(card).join("");
   /* books with every sibling's name: all finished ones with a line for the card (sibCard:[who it's for, one sentence]); the section shows from three books on */
   const sibs=document.getElementById("sib-cards"),SB=G.filter(g=>g.sibCard);
-  if(sibs&&SB.length>2){sibs.innerHTML=SB.map(g=>`<a href="${root}gifts/${g.id}.html"><img src="${root}assets/covers/${g.id}--${g.sample.spreads[0][0].img.replace("{nn}","3")}.webp" alt="" loading="lazy"><b>${g.sibCard[0]}</b><span>${g.name}</span><small>${g.sibCard[1]}</small></a>`).join("");sibs.closest("section").hidden=false;}
+  if(sibs&&SB.length>2){sibs.innerHTML=SB.map(g=>`<a href="${root}gifts/${g.id}.html"><img src="${root}assets/covers/${g.id}--${(g.sample.spreads[0][0].img||"draw-cover").replace("{nn}","3")}.webp" alt="" loading="lazy"><b>${g.sibCard[0]}</b><span>${g.name}</span><small>${g.sibCard[1]}</small></a>`).join("");sibs.closest("section").hidden=false;}
   const made=document.getElementById("made-grid");
   if(made)made.innerHTML=["in-my-words","our-pet","two-sides","fridge-gallery"].map(id=>G.find(g=>g.id===id)).filter(Boolean).map(card).join("");
   document.querySelectorAll('.h-ages a[href^="gifts/"]').forEach(a=>{const g=G.find(x=>`gifts/${x.id}.html`===a.getAttribute("href"));if(g&&takesPhotos(g))a.insertAdjacentHTML("beforeend",`<em class="h-photo-tag">Add your photos</em>`);});

@@ -3182,5 +3182,60 @@
     }
    ]
   }
+ },
+ {
+  "handle": "something-that-starts-with-u",
+  "input": {
+   "title": "Something That Starts with U",
+   "handle": "something-that-starts-with-u",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "road trip",
+    "family trip",
+    "book"
+   ],
+   "descriptionHtml": "<p>Nine minutes from home, somebody starts the guessing game. Then it's your child's turn, and it's a U. Nobody can get it. A funny book about a long drive, and about what was in the window the whole time.</p><p><strong>Hardcover, 8.5 × 8.5 in, 52 pages, for ages 5 to 10</strong></p><h3>How it works</h3><ol><li><strong>Tell us who was in the car.</strong> The driver, the guesser, and the one with the letter.</li><li><strong>Tell us where you were going.</strong> It goes on the last sign.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One long drive, about five minutes out loud</li><li>Letters as big as highway signs</li><li>A game to play while you read</li><li>One answer that was there the whole time</li><li>Up to two of your own photos</li><li>Two pages for the letters from your own trips</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Are there pictures?</strong><br>No, only your own photos. A picture would give away the answer.</p><p><strong>What's the answer?</strong><br>We'd rather not say. Somebody small would be furious.</p><p><strong>There are more than three of us.</strong><br>Three do the talking. Everybody is in the window.</p><p><strong>Do we have to have gone on a trip?</strong><br>No. Pick a place you'd like to go. It works as a plan.</p><p><strong>Can a child guess it?</strong><br>Some do, on the first page with the U. Most need until dark.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Something That Starts with U | Hero House Books",
+    "description": "A funny personalized book for a family in a car. Your child has a letter that nobody can guess. Add three names and see the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/starts-with-u.webp",
+     "alt": "The book Something That Starts with U on a nightstand under a lamp, with a copy open to one very large letter",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

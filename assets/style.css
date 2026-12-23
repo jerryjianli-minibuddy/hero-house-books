@@ -2078,3 +2078,10 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .night-book .page.hd.lit{background:#ffd24a;color:#3a1c2c}.night-book .page.hd svg.big{position:absolute;top:9%;height:82%;width:87%;overflow:visible}.night-book .page.hd svg.big text{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:700;fill:#d6304a}
 .night-book .page.hd.rt svg.big{right:8.4%}.night-book .page.hd.lf svg.big{left:8.4%}
 .night-book .page.hd.front h4{font-size:3.5em;line-height:1;color:#ffd24a;margin:0}.night-book .page.hd.front p.how{font-size:1em;font-weight:400;line-height:1.45;margin:1.4em 0 0;color:#fff}
+/* Something That Starts with U: a guessing game in the car. No pictures, they'd give it away. The letters are highway signs. */
+.night-book .page.rd{position:relative;justify-content:center;background:#f4f3ee;color:#20302a}.night-book .page.rd p{font-size:1.45em;line-height:1.35;margin:0 0 .6em}
+.night-book .page.rd.gas{background:#f8ead0}.night-book .page.rd.eve{background:#b9c4d2;color:#1d2836}.night-book .page.rd.night{background:#1d2f4f;color:#eaf0fa}.night-book .page.rd.lamp{background:#ffe09a;color:#33260c}
+.night-book .page.rd.sg{background:#0b6b4a;color:#fff}.night-book .page.rd.sg::before{content:"";position:absolute;inset:5.5%;border:.22em solid #fff;border-radius:1.1em;pointer-events:none}
+.night-book .page.rd svg.big{position:absolute;inset:10%;width:80%;height:80%;overflow:visible}.night-book .page.rd svg.big text{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:700;fill:#fff}
+.night-book .page.rd.sg p.pl{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:4.6em;line-height:1;margin:0;padding-left:.12em}.night-book .page.rd.sg p.sm{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:600;font-size:1.5em;margin:.5em 0 0;padding-left:.4em}
+.night-book .page.rd.front h4{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:2.9em;line-height:1.03;letter-spacing:-.02em;color:#fff;margin:0;padding-left:.2em}

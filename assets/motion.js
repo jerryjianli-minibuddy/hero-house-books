@@ -266,7 +266,7 @@ ready(()=>{
   /* product cards lean toward the mouse a little */
   if(fine&&!reduce){document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card .art");document.querySelectorAll(".card .art.tilting").forEach(a=>{if(a!==c){a.classList.remove("tilting");a.style.transform="";}});if(!c)return;const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add("tilting");c.style.transform=`perspective(900px) rotateX(${-y*5}deg) rotateY(${x*7}deg) translateY(-4px)`;},{passive:true});}
 
-  /* book carousel (home hero): every ready-made book on a ring in 3D space. The one in front is big; drag or use the arrows to bring another round. */
+  /* book carousel (home hero): every book on a ring in 3D space. The one in front is big; drag or use the arrows to bring another round. */
   const stage=document.getElementById("float-stage");
   if(stage&&window.HHGifts&&!stage.querySelector(".ring")){
     /* real book covers: [cover art, title on the cover, small line]. A book with no cover art yet falls back to its product photo. */
@@ -282,10 +282,13 @@ ready(()=>{
     const HAVE=new Set(["voted-to-keep","used-to-be-quiet","oldest-quits","very-old","goodnight","goes-first","other-sock","goodnight-goes","goat-reason","keys-asleep","one-question","just-a-minute","old-house","boring-day","loudest-no","night-shift","nervous-food","one-second-ouch","best-loser","not-a-hat","grandpas-stories","from-all-of-us","family-epic","welcome-baby","in-loving-memory","in-my-words","two-sides","our-pet","big-sibling","the-year-you-were","far-youve-come","fridge-gallery"]);
     const COLORS=["#c94f2c","#1f2a4d","#6f9282","#e0a21b","#1d5550","#b4475f","#3d5a80","#8a5a3c"];
     const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-    /* ready-made books only (HHReady is in site.js); it opens on the first one that takes photos */
-    const ready=window.HHGifts.filter(HHReady.isReady);
-    const items=ready.map(g=>({id:g.id,name:g.name,href:"gifts/"+g.id+".html",start:"start.html?gift="+g.id,price:g.price,line:(g.forLine||"")+(HHReady.takesPhotos(g)?" · Add your photos":"")}));
-    const first=Math.max(0,ready.findIndex(HHReady.takesPhotos));
+    /* the front of the ring shows the whole range (Jian: not too babyish): an older kid's story in front, a book for Dad and one for a couple two places to each side, where they show.
+       LEAD goes out to the right, TAIL sits on the left; every other book lands in between, at the back. */
+    const LEAD=["goat-reason","loudest-no","two-sides","best-loser","grandpas-stories","far-youve-come"],TAIL=["fridge-gallery","family-epic","one-question","in-my-words","the-year-you-were"];
+    const pick=l=>l.map(id=>window.HHGifts.find(g=>g.id===id)).filter(Boolean);
+    const shown=[...pick(LEAD),...window.HHGifts.filter(g=>!LEAD.includes(g.id)&&!TAIL.includes(g.id)),...pick(TAIL)];
+    const items=shown.map(g=>({id:g.id,name:g.name,href:"gifts/"+g.id+".html",start:"start.html?gift="+g.id,price:g.price,line:(g.forLine||"")+(HHReady.takesPhotos(g)?" · Add your photos":"")}));
+    const first=0;
     const n=items.length,step=360/n;
     const ring=document.createElement("div");ring.className="ring";
     const books=items.map((it,i)=>{const cv=COVERS[it.id]||[null,it.name,""],img=HAVE.has(it.id)?cv[0]:"assets/img/"+it.id+"-sm.webp",title=cv[1],sub=cv[2];

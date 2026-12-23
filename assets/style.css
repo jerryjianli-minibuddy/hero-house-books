@@ -1692,3 +1692,4 @@ button.ph-slot:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .pv-act label{display:block;font-weight:600}
 .pv-msg{text-align:center;max-width:36rem;margin:4rem auto}
 body[data-page="preview"] .offerbar{display:none}
+.h-try + .h-wide{margin-top:64px}

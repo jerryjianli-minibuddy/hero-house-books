@@ -1369,6 +1369,18 @@ function teacherCover(o){
  ${kids}
  <text x="200" y="386" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="22" fill="#1c2340">From all of ${esc(o.Class||"Room 12")}</text></svg>`;
 }
+/* the paper version of a family's page: a frame in the book's own 4:3 shape, a line for the teacher, and a blank for the class link */
+function teacherSheet(o,secret){
+  const T=esc(o.T),C=esc(o.Class);
+  return `<div class="tc-sheet" role="img" aria-label="Drawing sheet for ${T}'s class book"><div class="tcs-in">
+   ${secret?`<p class="tcs-shh">Shh! This is a surprise. Please keep it at home, away from ${T}.</p>`:""}
+   <div class="tcs-top"><h3>A page for ${T}'s book</h3><p>${C} is making a hardcover book, with one page from every child. Draw anything you like: a day you loved, something you learned, or ${T}. Stay inside the frame. Crayon or marker shows up best.</p></div>
+   <div class="tcs-frame"></div>
+   <div class="tcs-row"><b>My first name</b><i></i></div>
+   <div class="tcs-row"><b>One thing I want to tell ${T}</b><i></i></div><div class="tcs-row"><i></i></div>
+   <div class="tcs-how"><p><b>Grown-ups:</b> take a photo of the drawing in good light, then add it and the line at our class link.${secret?"":" Or send this sheet back to school."}</p><div class="tcs-row"><b>Class link</b><i></i></div></div>
+   <p class="tcs-mark">Hero House Books</p></div></div>`;
+}
 function teacher(){
   if(document.body.dataset.page!=="teacher")return;
   const g=G.find(x=>x.id==="from-all-of-us");const own=half(g);
@@ -1396,6 +1408,12 @@ function teacher(){
    <label class="fld"><span>A message for the class group chat</span><textarea id="tc-msg" rows="5" readonly></textarea></label>
    <div class="upl"><button type="button" class="btn" id="tc-copybtn">Copy the message</button></div>
    <p class="notice" id="tc-note" aria-live="polite">A sample. On the real site the link is made for your class. Nothing here is saved or sent.</p></section>
+  <section class="tc-paper" id="tc-paper"><div class="stack"><h2>A drawing sheet for every backpack</h2>
+    <p class="lede">Print one for each child. They draw, someone writes their line, and the family snaps a photo for the class link, or sends the sheet back to school.</p>
+    <label class="gcopy"><input type="checkbox" id="tc-secret"><span><b>Keep it a surprise</b><small id="tc-secret-sub"></small></span></label>
+    <div><button type="button" class="btn" id="tc-print">Print the sheet</button></div>
+    <p class="notice">One letter-size page, and it prints fine in black and white.</p></div>
+   <div id="tc-sheet"></div></section>
   <section class="stack-lg" id="tc-family"><div class="stack"><h2>What each family sees</h2><p class="lede" id="tc-fam-lede"></p></div>
    <form class="panel stack" id="tc-form" novalidate>
     <div class="fields"><label class="fld"><span>Child's first name</span><input type="text" id="tc-kid" maxlength="30" autocomplete="off" placeholder="Maya"></label></div>
@@ -1423,7 +1441,14 @@ function teacher(){
     document.getElementById("tc-own-sub").textContent=`The same book about ${st.T}, half off, so your child keeps the class's thank-you too.`;
     document.querySelector(".hp-two h2").textContent=`Ready to start ${st.T}'s book?`;
     document.getElementById("tc-cta-line").textContent=`${money(g.price)} for the class book with every family's page, signed. Each family's own copy is ${money(own)}.`;
+    document.getElementById("tc-sheet").innerHTML=teacherSheet(o,secret.checked);
+    document.getElementById("tc-secret-sub").textContent=`Asks families to keep the sheet at home, away from ${st.T}.`;
     document.getElementById("tc-start").href=giftUrl(g,{Honoree:st.T,Org:st.Class},null);tally();};
+  const secret=document.getElementById("tc-secret");secret.onchange=()=>show();
+  document.getElementById("tc-print").onclick=()=>{const out=document.createElement("div"),css=document.createElement("style");
+    out.id="tc-print-out";out.innerHTML=teacherSheet({T:st.T,Class:st.Class},secret.checked);css.textContent="@media print{@page{size:letter portrait;margin:.4in}}";
+    document.body.append(out,css);document.documentElement.classList.add("tc-printing");
+    addEventListener("afterprint",()=>{document.documentElement.classList.remove("tc-printing");out.remove();css.remove();},{once:true});print();};
   show();
   document.getElementById("tc-setup").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value.trim();
     if(k==="Size"){const n=parseInt(v,10);st.Size=n>=5&&n<=40?n:24;}else st[k]=v||{T:"Ms. Rivera",Class:"Room 12"}[k];show();});

@@ -609,6 +609,150 @@
   }
  },
  {
+  "handle": "tell-you-something",
+  "input": {
+   "title": "Can I Tell You Something?",
+   "handle": "tell-you-something",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "coworkers",
+    "coach",
+    "book"
+   ],
+   "descriptionHtml": "<p>One last raised hand from every child in the class. First the thing they'd say out loud. Then the thing under it.</p><p><strong>Hardcover, 8.5 × 8.5 in, a page for every child. Copies for the families from $32</strong></p><h3>How it works</h3><ol><li><strong>Ask the families.</strong> We write the message for your class chat. It asks each child: if you could raise your hand right now, what would you say?</li><li><strong>Put in what comes back.</strong> Paste the class list, then fill in a card for each child, spelled the way they said it.</li><li><strong>Add the year.</strong> What the hands were usually about, and the one time nobody had anything to say. Skip any you like.</li><li><strong>See every page.</strong> Check it with one free round of changes. Then order the teacher's copy and one for each family who wants it.</li></ol><h3>Copies for the families</h3><p>1 to 4 copies: $39.50 each. 5 to 9: $35 each. 10 or more: $32 each. The same book, shipped free in one box.</p>",
+   "seo": {
+    "title": "Can I Tell You Something? | Hero House Books",
+    "description": "One last raised hand from every child in the class. First the thing they'd say out loud. Then the thing under it."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/tell-you-something.webp",
+     "alt": "The book Ms. Rivera, Can I Tell You Something? in bright orange, next to an open copy with a blue page and a gold one",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Copy",
+     "values": [
+      {
+       "name": "Coach's copy"
+      },
+      {
+       "name": "Family copy"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Copy",
+       "name": "Coach's copy"
+      }
+     ],
+     "price": "79.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    },
+    {
+     "optionValues": [
+      {
+       "optionName": "Copy",
+       "name": "Family copy"
+      }
+     ],
+     "price": "39.50",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "everybodys-here",
+  "input": {
+   "title": "Everybody's Here",
+   "handle": "everybodys-here",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "coworkers",
+    "coach",
+    "book"
+   ],
+   "descriptionHtml": "<p>The class takes attendance one last time, and every child says what they were there for. There's one name on the list that never got called.</p><p><strong>Hardcover, 8.5 × 8.5 in, a page for every child. Copies for the families from $32</strong></p><h3>How it works</h3><ol><li><strong>Ask the families.</strong> We write the message for your class chat. Each child finishes one sentence: I was here when.</li><li><strong>Put in what comes back.</strong> Paste the class list, then fill in a card for each child. A photo is a bonus.</li><li><strong>Add the year.</strong> The first morning, the best excuses for being late, and a note from home. Skip any you like.</li><li><strong>See every page.</strong> Check it with one free round of changes. Then order the teacher's copy and one for each family who wants it.</li></ol><h3>Copies for the families</h3><p>1 to 4 copies: $39.50 each. 5 to 9: $35 each. 10 or more: $32 each. The same book, shipped free in one box.</p>",
+   "seo": {
+    "title": "Everybody's Here | Hero House Books",
+    "description": "The class takes attendance one last time, and every child says what they were there for. There's one name on the list that never got called."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/everybodys-here.webp",
+     "alt": "The book Everybody's Here, Ms. Rivera, with the class list and its check boxes on the cover, next to an open copy",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Copy",
+     "values": [
+      {
+       "name": "Coach's copy"
+      },
+      {
+       "name": "Family copy"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Copy",
+       "name": "Coach's copy"
+      }
+     ],
+     "price": "79.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    },
+    {
+     "optionValues": [
+      {
+       "optionName": "Copy",
+       "name": "Family copy"
+      }
+     ],
+     "price": "39.50",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "coach-rules",
   "input": {
    "title": "Coach's Rules",
@@ -964,7 +1108,7 @@
     "bedtime",
     "book"
    ],
-   "descriptionHtml": "<p>Every house tells Bedtime &ldquo;Oh no.&rdquo; Tonight your child says &ldquo;Come in,&rdquo; and puts Bedtime to bed. A few taps for their name, their bedtime buddy and their best stalling line, then see the whole book free.</p><p><strong>Hardcover, 8.5 × 8.5 in, 38 pages, one story</strong></p><h3>How it works</h3><ol><li><strong>Tap a few things.</strong> Their name, skin and hair color, bedtime buddy (bunny, teddy, puppy or dragon), what they love, what they say to put off bed, who tucks them in, and someone they love who lives far away.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>Add your photos and words if you like.</strong> One photo opens the book, one hangs over the bed all through the story, one closes it. Skip any and the book is still complete.</li><li><strong>We print it.</strong> A hardcover, printed in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud, quieter as it goes</li><li>Their own stalling line, which Bedtime tries on them</li><li>Their bedtime buddy, who gives up a spot in the bed</li><li>Someone they love who lives far away, on Bedtime&rsquo;s route</li><li>A photo of that person in a frame over the bed, if you have one</li><li>What&rsquo;s inside tomorrow, in your words</li><li>The last thing you do before lights out</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does the hero look like my child?</strong><br>You pick the skin and hair color. The hero wears hooded star pajamas and is mostly seen from behind, so you see hands, feet and a little hair. Your photo goes on the last page.</p><p><strong>How long is the story?</strong><br>About four minutes read aloud. It gets slower and quieter toward the end.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "descriptionHtml": "<p>Every house tells Bedtime &ldquo;Oh no.&rdquo; Tonight your child says &ldquo;Come in,&rdquo; and puts Bedtime to bed. A few taps for their name, their bedtime buddy and their best stalling line, then see the whole book free.</p><p><strong>Hardcover, 8.5 × 8.5 in, 38 pages, one story</strong></p><h3>How it works</h3><ol><li><strong>Tap a few things.</strong> Their name, skin and hair color, bedtime buddy (bunny, teddy, puppy or dragon), what they love, what they say to put off bed, who tucks them in, and someone they love who lives far away.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>Add your photos and words if you like.</strong> One photo opens the book, one hangs over the bed all through the story, one closes it. Skip any and the book is still complete.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud, quieter as it goes</li><li>Their own stalling line, which Bedtime tries on them</li><li>Their bedtime buddy, who gives up a spot in the bed</li><li>Someone they love who lives far away, on Bedtime&rsquo;s route</li><li>A photo of that person in a frame over the bed, if you have one</li><li>What&rsquo;s inside tomorrow, in your words</li><li>The last thing you do before lights out</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does the hero look like my child?</strong><br>You pick the skin and hair color. The hero wears hooded star pajamas and is mostly seen from behind, so you see hands, feet and a little hair. Your photo goes on the last page.</p><p><strong>How long is the story?</strong><br>About four minutes read aloud. It gets slower and quieter toward the end.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
    "seo": {
     "title": "Goodnight, Little Hero | Hero House Books",
     "description": "Your child puts Bedtime to bed. Pick their name, bedtime buddy and best excuse, and see the whole book free."
@@ -1020,7 +1164,7 @@
     "bedtime",
     "book"
    ],
-   "descriptionHtml": "<p>The whole family hunts for one missing sock, and one by one they fall asleep looking. The baby knows exactly where it is, and has been saying so all along.</p><p><strong>Hardcover, 8.5 × 8.5 in, 24 pages, for ages 0 to 2</strong></p><h3>How it works</h3><ol><li><strong>Tell us their word.</strong> Their name, the sound they make all day, and who lives at your house.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, printed in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about two minutes read aloud</li><li>The word or sound they say all day, which turns out to matter</li><li>Your own people, asleep on the job one after another</li><li>Your dog, your cat or a teddy bear, by name</li><li>Their name on the toy basket and on the crib</li><li>A sock to point at, hiding in plain sight</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Is it a board book?</strong><br>No. It&rsquo;s a hardcover with paper pages, made for reading on a lap.</p><p><strong>Will the grown-ups look like us?</strong><br>You only see sleeves, socks and slippers, so they can be anybody&rsquo;s family. You pick the baby&rsquo;s skin color.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "descriptionHtml": "<p>The whole family hunts for one missing sock, and one by one they fall asleep looking. The baby knows exactly where it is, and has been saying so all along.</p><p><strong>Hardcover, 8.5 × 8.5 in, 24 pages, for ages 0 to 2</strong></p><h3>How it works</h3><ol><li><strong>Tell us their word.</strong> Their name, the sound they make all day, and who lives at your house.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about two minutes read aloud</li><li>The word or sound they say all day, which turns out to matter</li><li>Your own people, asleep on the job one after another</li><li>Your dog, your cat or a teddy bear, by name</li><li>Their name on the toy basket and on the crib</li><li>A sock to point at, hiding in plain sight</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Is it a board book?</strong><br>No. It&rsquo;s a hardcover with paper pages, made for reading on a lap.</p><p><strong>Will the grown-ups look like us?</strong><br>You only see sleeves, socks and slippers, so they can be anybody&rsquo;s family. You pick the baby&rsquo;s skin color.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
    "seo": {
     "title": "The Other Sock | Hero House Books",
     "description": "A missing sock, a sleepy family and a baby who knows where it is. Add their name and their word, and see the whole book free."
@@ -1076,7 +1220,7 @@
     "bedtime",
     "book"
    ],
-   "descriptionHtml": "<p>Three whole stories in one book: The Other Sock, The Keys Are Asleep, and Wave. For the child who says \"book\" when the book is over.</p><p><strong>Hardcover, 8.5 × 8.5 in, 98 pages, for ages 1 to 4</strong></p><p>At this age the end is only the place where you start again. Between the stories somebody says \"The end,\" and somebody else says \"Book.\" You know who wins.</p><h3>How it works</h3><ol><li><strong>Tell us a few things once.</strong> Their name, their people, their colors. Every story uses the same ones.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A thick hardcover, printed in the USA.</li></ol><h3>Inside the book</h3><ul><li>The Other Sock: everybody looks for it, and the baby knows where it is</li><li>The Keys Are Asleep: they were tired, and somebody had to put them to bed</li><li>Wave: a goodbye that always comes a little too late</li><li>One small argument about the words \"The end\"</li><li>The same names, faces and pajamas all the way through</li><li>Up to six of your own photos, two of them on the wall and the refrigerator, and your own words</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and the stories read fine without it.</p><p><strong>We already have one of these stories.</strong><br>Then this may not be the one for you. The stories are the same as in the single books, with your names in them.</p><p><strong>Is it a board book?</strong><br>No. It&rsquo;s a hardcover with paper pages, made for reading on a lap.</p><p><strong>Do the stories look alike?</strong><br>No, and that&rsquo;s on purpose. One is cut paper, one is colored pencil and one is print.</p><p><strong>Is it cheaper than three books?</strong><br>Yes. The three stories cost less together than two of them apart.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "descriptionHtml": "<p>Three whole stories in one book: The Other Sock, The Keys Are Asleep, and Wave. For the child who says \"book\" when the book is over.</p><p><strong>Hardcover, 8.5 × 8.5 in, 98 pages, for ages 1 to 4</strong></p><p>At this age the end is only the place where you start again. Between the stories somebody says \"The end,\" and somebody else says \"Book.\" You know who wins.</p><h3>How it works</h3><ol><li><strong>Tell us a few things once.</strong> Their name, their people, their colors. Every story uses the same ones.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A thick hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>The Other Sock: everybody looks for it, and the baby knows where it is</li><li>The Keys Are Asleep: they were tired, and somebody had to put them to bed</li><li>Wave: a goodbye that always comes a little too late</li><li>One small argument about the words \"The end\"</li><li>The same names, faces and pajamas all the way through</li><li>Up to six of your own photos, two of them on the wall and the refrigerator, and your own words</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and the stories read fine without it.</p><p><strong>We already have one of these stories.</strong><br>Then this may not be the one for you. The stories are the same as in the single books, with your names in them.</p><p><strong>Is it a board book?</strong><br>No. It&rsquo;s a hardcover with paper pages, made for reading on a lap.</p><p><strong>Do the stories look alike?</strong><br>No, and that&rsquo;s on purpose. One is cut paper, one is colored pencil and one is print.</p><p><strong>Is it cheaper than three books?</strong><br>Yes. The three stories cost less together than two of them apart.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
    "seo": {
     "title": "The First Big Bedtime Book | Hero House Books",
     "description": "Three whole personalized bedtime stories in one thick hardcover for ages 1 to 4, with your child in all of them."
@@ -1132,7 +1276,7 @@
     "bedtime",
     "book"
    ],
-   "descriptionHtml": "<p>Three whole stories in one book: The Goat Who Had a Reason, Grandma&rsquo;s House Thinks I&rsquo;m Mom, and Goodnight, Little Hero. For the child who says \"one more.\"</p><p><strong>Hardcover, 8.5 × 8.5 in, 124 pages, for ages 4 to 8</strong></p><p>There&rsquo;s always one more. This book knows it. Between the stories somebody asks for another one, and wins. By the end, it isn&rsquo;t the child who&rsquo;s asking.</p><h3>How it works</h3><ol><li><strong>Tell us a few things once.</strong> Their name, their people, their colors. Every story uses the same ones.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A thick hardcover, printed in the USA.</li></ol><h3>Inside the book</h3><ul><li>The Goat Who Had a Reason: a dream, from the beginning for once</li><li>Grandma&rsquo;s House Thinks I&rsquo;m Mom: the noises are looking for somebody else</li><li>Goodnight, Little Hero: somebody has to put Bedtime to bed</li><li>One argument about one more story, all the way through the book</li><li>The same names, faces and favorite color in all three</li><li>Up to nine of your own photos, and your own words in every story</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and the stories read fine without it.</p><p><strong>We already have one of these stories.</strong><br>Then this may not be the one for you. The stories are the same as in the single books, with your names in them.</p><p><strong>Do the stories look alike?</strong><br>No, and that&rsquo;s on purpose. One is ink, one is pencil and one is watercolor. Your child is in all of them.</p><p><strong>Is it cheaper than three books?</strong><br>Yes. The three stories cost less together than two of them apart.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "descriptionHtml": "<p>Three whole stories in one book: The Goat Who Had a Reason, Grandma&rsquo;s House Thinks I&rsquo;m Mom, and Goodnight, Little Hero. For the child who says \"one more.\"</p><p><strong>Hardcover, 8.5 × 8.5 in, 124 pages, for ages 4 to 8</strong></p><p>There&rsquo;s always one more. This book knows it. Between the stories somebody asks for another one, and wins. By the end, it isn&rsquo;t the child who&rsquo;s asking.</p><h3>How it works</h3><ol><li><strong>Tell us a few things once.</strong> Their name, their people, their colors. Every story uses the same ones.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A thick hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>The Goat Who Had a Reason: a dream, from the beginning for once</li><li>Grandma&rsquo;s House Thinks I&rsquo;m Mom: the noises are looking for somebody else</li><li>Goodnight, Little Hero: somebody has to put Bedtime to bed</li><li>One argument about one more story, all the way through the book</li><li>The same names, faces and favorite color in all three</li><li>Up to nine of your own photos, and your own words in every story</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and the stories read fine without it.</p><p><strong>We already have one of these stories.</strong><br>Then this may not be the one for you. The stories are the same as in the single books, with your names in them.</p><p><strong>Do the stories look alike?</strong><br>No, and that&rsquo;s on purpose. One is ink, one is pencil and one is watercolor. Your child is in all of them.</p><p><strong>Is it cheaper than three books?</strong><br>Yes. The three stories cost less together than two of them apart.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
    "seo": {
     "title": "The Big Bedtime Book | Hero House Books",
     "description": "Three whole personalized bedtime stories in one thick hardcover for ages 4 to 8, with your child in all of them."
@@ -1188,7 +1332,7 @@
     "bedtime",
     "book"
    ],
-   "descriptionHtml": "<p>Everybody asks the baby to wave goodbye, and the baby always does, as soon as they have gone. Then somebody waits at the door.</p><p><strong>Hardcover, 8.5 × 8.5 in, 28 pages, for ages 0 to 2</strong></p><p>Every baby who learns to wave does it too late. This book knows, and by the third goodbye your baby knows it, too, and waves before you turn the page.</p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name, who goes home after a visit, and how you say good night. Add your own photo and words if you like.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, printed in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about two minutes read aloud</li><li>Four goodbyes to wave at, each one a little too late</li><li>The grandparent who goes home in the first pages and is still waving on the last</li><li>Your own way of saying good night</li><li>Their name above the towel hook and on the crib</li><li>A photo and your own words on the first page</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and the story reads fine without it.</p><p><strong>Is it a board book?</strong><br>No. It&rsquo;s a hardcover with paper pages, made for reading on a lap.</p><p><strong>Will the grown-ups look like us?</strong><br>You only see a coat, a hat, sleeves and hands, so they can be anybody&rsquo;s family. You pick the baby&rsquo;s skin color, and the baby is bald, so there&rsquo;s no hair to match.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "descriptionHtml": "<p>Everybody asks the baby to wave goodbye, and the baby always does, as soon as they have gone. Then somebody waits at the door.</p><p><strong>Hardcover, 8.5 × 8.5 in, 28 pages, for ages 0 to 2</strong></p><p>Every baby who learns to wave does it too late. This book knows, and by the third goodbye your baby knows it, too, and waves before you turn the page.</p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name, who goes home after a visit, and how you say good night. Add your own photo and words if you like.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about two minutes read aloud</li><li>Four goodbyes to wave at, each one a little too late</li><li>The grandparent who goes home in the first pages and is still waving on the last</li><li>Your own way of saying good night</li><li>Their name above the towel hook and on the crib</li><li>A photo and your own words on the first page</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and the story reads fine without it.</p><p><strong>Is it a board book?</strong><br>No. It&rsquo;s a hardcover with paper pages, made for reading on a lap.</p><p><strong>Will the grown-ups look like us?</strong><br>You only see a coat, a hat, sleeves and hands, so they can be anybody&rsquo;s family. You pick the baby&rsquo;s skin color, and the baby is bald, so there&rsquo;s no hair to match.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
    "seo": {
     "title": "Wave, Nora! | Hero House Books",
     "description": "Everybody asks the baby to wave goodbye. The baby always does, one page too late, until somebody waits at the door."
@@ -1244,7 +1388,7 @@
     "bedtime",
     "book"
    ],
-   "descriptionHtml": "<p>The whole street is awake, because the whole street is awake. Nobody will turn their light off until somebody else does. Your child goes first, and finds out what was behind the lights all along.</p><p><strong>Hardcover, 8.5 × 8.5 in, 46 pages, for ages 2 to 5</strong></p><h3>How it works</h3><ol><li><strong>Tap a few things.</strong> Their hair, their skin, their bedtime buddy and the color of their light. Then your street, a neighbor and who goes to bed last.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, printed in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>Your child in the window, with their own hair and skin</li><li>One light in their color, to find in the pictures</li><li>A page where they turn the light off themselves</li><li>Your street, your neighbor and someone who would stay up for them</li><li>A big two-page sky with no words on it</li><li>A photo of the last one up, and your own words to the first one asleep</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and the story reads fine without it.</p><p><strong>Does the hero look like my child?</strong><br>You pick the skin, the hair style, the hair color and the bedtime buddy. It&rsquo;s a drawn picture, not a portrait.</p><p><strong>Will this help with fear of the dark?</strong><br>It was written as a good bedtime story, not a treatment. The dark in it is where the stars are, and somebody they love stays up on the other side of the door.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "descriptionHtml": "<p>The whole street is awake, because the whole street is awake. Nobody will turn their light off until somebody else does. Your child goes first, and finds out what was behind the lights all along.</p><p><strong>Hardcover, 8.5 × 8.5 in, 46 pages, for ages 2 to 5</strong></p><h3>How it works</h3><ol><li><strong>Tap a few things.</strong> Their hair, their skin, their bedtime buddy and the color of their light. Then your street, a neighbor and who goes to bed last.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>Your child in the window, with their own hair and skin</li><li>One light in their color, to find in the pictures</li><li>A page where they turn the light off themselves</li><li>Your street, your neighbor and someone who would stay up for them</li><li>A big two-page sky with no words on it</li><li>A photo of the last one up, and your own words to the first one asleep</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and the story reads fine without it.</p><p><strong>Does the hero look like my child?</strong><br>You pick the skin, the hair style, the hair color and the bedtime buddy. It&rsquo;s a drawn picture, not a portrait.</p><p><strong>Will this help with fear of the dark?</strong><br>It was written as a good bedtime story, not a treatment. The dark in it is where the stars are, and somebody they love stays up on the other side of the door.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
    "seo": {
     "title": "Somebody Has to Go First | Hero House Books",
     "description": "A bedtime book for ages 2 to 5 where your child turns off their light first, and the whole town follows. See the whole book free."
@@ -1300,7 +1444,7 @@
     "bedtime",
     "book"
    ],
-   "descriptionHtml": "<p>Your child says goodnight, and it keeps going: to the neighbor, the bus driver, the baker, a ship at sea. Everyone hears it a little wrong, except the one person far away who would know it anywhere.</p><p><strong>Hardcover, 8.5 × 8.5 in, 34 pages, for ages 4 to 6</strong></p><h3>How it works</h3><ol><li><strong>Tell us five things.</strong> Their name, who they say goodnight to, what comes with it (a roar, a wiggle, a big stomp or a high five), and who is far away, and where.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, printed in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud</li><li>Someone they love who lives far away, who knows it when they hear it</li><li>A goodnight that gets misheard all the way across the sea</li><li>A last page that only works in the morning</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do you show the faraway person?</strong><br>You see a window with the light on, not a face, so it can be anyone, anywhere.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "descriptionHtml": "<p>Your child says goodnight, and it keeps going: to the neighbor, the bus driver, the baker, a ship at sea. Everyone hears it a little wrong, except the one person far away who would know it anywhere.</p><p><strong>Hardcover, 8.5 × 8.5 in, 34 pages, for ages 4 to 6</strong></p><h3>How it works</h3><ol><li><strong>Tell us five things.</strong> Their name, who they say goodnight to, what comes with it (a roar, a wiggle, a big stomp or a high five), and who is far away, and where.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud</li><li>Someone they love who lives far away, who knows it when they hear it</li><li>A goodnight that gets misheard all the way across the sea</li><li>A last page that only works in the morning</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do you show the faraway person?</strong><br>You see a window with the light on, not a face, so it can be anyone, anywhere.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
    "seo": {
     "title": "Where Goodnight Goes | Hero House Books",
     "description": "Your child’s goodnight travels around the world to someone they love far away. Add the names and see the whole book free."
@@ -1356,7 +1500,7 @@
     "bedtime",
     "book"
    ],
-   "descriptionHtml": "<p>Dreams make perfect sense. You just keep getting there late and missing the beginning. Tonight a goat with a ladder comes to take your child to see it, on time, for once.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for ages 6 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tell us a few small things.</strong> Their name, a friend, a teacher, who looks in on them, what that person says, and their skin color.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, printed in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about seven minutes read aloud, or a good one to read alone</li><li>The goat&rsquo;s own record of how late they&rsquo;ve been, and why</li><li>Straight answers about dreams, including the pajamas</li><li>Their friend and their teacher, and their name on the closet door and the cereal bowl</li><li>The words you say at their door when you think they can&rsquo;t hear</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Is it scary?</strong><br>No. It gets dark once, for one page, and a goat takes care of it.</p><p><strong>Does the hero look like my child?</strong><br>You pick the skin color. The hero wears a starry blanket like a hood, over the hair, so it can be almost any child.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "descriptionHtml": "<p>Dreams make perfect sense. You just keep getting there late and missing the beginning. Tonight a goat with a ladder comes to take your child to see it, on time, for once.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for ages 6 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tell us a few small things.</strong> Their name, a friend, a teacher, who looks in on them, what that person says, and their skin color.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about seven minutes read aloud, or a good one to read alone</li><li>The goat&rsquo;s own record of how late they&rsquo;ve been, and why</li><li>Straight answers about dreams, including the pajamas</li><li>Their friend and their teacher, and their name on the closet door and the cereal bowl</li><li>The words you say at their door when you think they can&rsquo;t hear</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Is it scary?</strong><br>No. It gets dark once, for one page, and a goat takes care of it.</p><p><strong>Does the hero look like my child?</strong><br>You pick the skin color. The hero wears a starry blanket like a hood, over the hair, so it can be almost any child.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
    "seo": {
     "title": "The Goat Who Had a Reason | Hero House Books",
     "description": "A funny bedtime book for ages 6 to 8 about a goat, a ladder and what happens after they fall asleep. See the whole book free."
@@ -1412,7 +1556,7 @@
     "bedtime",
     "book"
    ],
-   "descriptionHtml": "<p>The keys are in a shoe. The remote is in the bread. Your toddler isn&rsquo;t losing things. The things had a long day, nobody had put them to bed, and somebody had to do it.</p><p><strong>Hardcover, 8.5 × 8.5 in, 38 pages, for ages 1 to 4</strong></p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name, how they say good night, two grown-ups, and one strange thing you found in a strange place.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, printed in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>The thing you really found, in print, forever</li><li>Their own way of saying good night, used on a grown-up</li><li>Noises to make and a &ldquo;pat, pat&rdquo; to do together</li><li>Their name on a cup and on their own bed</li><li>A phone to find in almost every picture</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do the grown-ups look like us?</strong><br>You see their legs, sleeves and gloves, so they can be anybody.</p><p><strong>Does the child look like mine?</strong><br>You pick the skin tone. A towel fresh from the bath covers the hair.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "descriptionHtml": "<p>The keys are in a shoe. The remote is in the bread. Your toddler isn&rsquo;t losing things. The things had a long day, nobody had put them to bed, and somebody had to do it.</p><p><strong>Hardcover, 8.5 × 8.5 in, 38 pages, for ages 1 to 4</strong></p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name, how they say good night, two grown-ups, and one strange thing you found in a strange place.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>The thing you really found, in print, forever</li><li>Their own way of saying good night, used on a grown-up</li><li>Noises to make and a &ldquo;pat, pat&rdquo; to do together</li><li>Their name on a cup and on their own bed</li><li>A phone to find in almost every picture</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do the grown-ups look like us?</strong><br>You see their legs, sleeves and gloves, so they can be anybody.</p><p><strong>Does the child look like mine?</strong><br>You pick the skin tone. A towel fresh from the bath covers the hair.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
    "seo": {
     "title": "The Keys Are Asleep | Hero House Books",
     "description": "A funny personalized bedtime book for ages 1 to 4. The keys are in a shoe, under a sock. Your toddler put them to bed. See it free."
@@ -1468,7 +1612,7 @@
     "bedtime",
     "book"
    ],
-   "descriptionHtml": "<p>Every kid has one more question at bedtime. In this book the question is so good that the grown-up can&rsquo;t sleep, and comes back to ask for water. The last page is a question your child really asked.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for ages 5 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name, three people, and a question they really asked.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, printed in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about seven minutes read aloud</li><li>A question your child really asked, on the last page</li><li>Every trick for staying up, used by a grown-up</li><li>No answer. We looked.</li><li>A photo of the one who asks, and your best answer, if you have one</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and the story reads fine without it.</p><p><strong>Do the grown-ups look like us?</strong><br>You see bathrobes, slippers and eyes in the dark, so they can be anybody.</p><p><strong>Does the child look like mine?</strong><br>You pick the skin tone. The shark pajamas cover the hair.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "descriptionHtml": "<p>Every kid has one more question at bedtime. In this book the question is so good that the grown-up can&rsquo;t sleep, and comes back to ask for water. The last page is a question your child really asked.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for ages 5 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name, three people, and a question they really asked.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about seven minutes read aloud</li><li>A question your child really asked, on the last page</li><li>Every trick for staying up, used by a grown-up</li><li>No answer. We looked.</li><li>A photo of the one who asks, and your best answer, if you have one</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and the story reads fine without it.</p><p><strong>Do the grown-ups look like us?</strong><br>You see bathrobes, slippers and eyes in the dark, so they can be anybody.</p><p><strong>Does the child look like mine?</strong><br>You pick the skin tone. The shark pajamas cover the hair.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
    "seo": {
     "title": "One Question | Hero House Books",
     "description": "A funny personalized bedtime book for ages 5 to 8. Your child's question is so good that the grown-up can't sleep. Ends with a question they really asked."
@@ -1524,7 +1668,7 @@
     "bedtime",
     "book"
    ],
-   "descriptionHtml": "<p>You lie down with your child just for a minute. You know what happens next. In this book it happens to the whole family and a very large dog nobody knows, and your child is the only one left awake.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for ages 3 to 6</strong></p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name, who lies down with them, who comes looking, a pet, and somebody who drops by.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, printed in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud, if you can stay awake</li><li>Your people, and what they were supposed to be doing</li><li>A full list of what is in the bed</li><li>Where your child ends up sleeping, which is a much better deal</li><li>A photo of whoever really fell asleep, if you have the proof</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and the story reads fine without it.</p><p><strong>Do the grown-ups look like us?</strong><br>You see their feet, a shape in the doorway and a lot of blanket, so they can be anybody.</p><p><strong>Does the child look like mine?</strong><br>You pick the skin tone. The dinosaur pajamas cover the hair.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "descriptionHtml": "<p>You lie down with your child just for a minute. You know what happens next. In this book it happens to the whole family and a very large dog nobody knows, and your child is the only one left awake.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for ages 3 to 6</strong></p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name, who lies down with them, who comes looking, a pet, and somebody who drops by.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud, if you can stay awake</li><li>Your people, and what they were supposed to be doing</li><li>A full list of what is in the bed</li><li>Where your child ends up sleeping, which is a much better deal</li><li>A photo of whoever really fell asleep, if you have the proof</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and the story reads fine without it.</p><p><strong>Do the grown-ups look like us?</strong><br>You see their feet, a shape in the doorway and a lot of blanket, so they can be anybody.</p><p><strong>Does the child look like mine?</strong><br>You pick the skin tone. The dinosaur pajamas cover the hair.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
    "seo": {
     "title": "Just for a Minute | Hero House Books",
     "description": "A funny personalized bedtime book for ages 3 to 6. Everyone who lies down with your child falls asleep. Your child doesn't. See it free."
@@ -1580,7 +1724,7 @@
     "bedtime",
     "book"
    ],
-   "descriptionHtml": "<p>The stairs creak because they think your child is you, sneaking out of bed. The refrigerator is covering for you. It&rsquo;s an old house, and nobody has told it that you grew up.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 4 to 7</strong></p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name, whose house it is, which parent grew up there, what that parent was called, what went missing from the kitchen, and their skin color.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, printed in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about six minutes read aloud</li><li>Reasons for the stairs, the pipes, the refrigerator and the heat</li><li>Mom or Dad, back when they were small and not asleep</li><li>Their name on a luggage tag and on the closet door</li><li>One noise that nobody in the family has ever heard before</li><li>Two pages to keep at the house: how tall they are at each visit, and what the house said</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>What if Mom or Dad didn&rsquo;t grow up in that house?</strong><br>Then the joke doesn&rsquo;t work, and we&rsquo;d pick another book. For a grandparent who lives far away, try Where Goodnight Goes.</p><p><strong>Do the pictures show our family?</strong><br>The child wears a big old nightcap over their hair, and you pick their skin color. The grown-ups are bundled up against the cold, so they can be anybody.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "descriptionHtml": "<p>The stairs creak because they think your child is you, sneaking out of bed. The refrigerator is covering for you. It&rsquo;s an old house, and nobody has told it that you grew up.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 4 to 7</strong></p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name, whose house it is, which parent grew up there, what that parent was called, what went missing from the kitchen, and their skin color.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about six minutes read aloud</li><li>Reasons for the stairs, the pipes, the refrigerator and the heat</li><li>Mom or Dad, back when they were small and not asleep</li><li>Their name on a luggage tag and on the closet door</li><li>One noise that nobody in the family has ever heard before</li><li>Two pages to keep at the house: how tall they are at each visit, and what the house said</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>What if Mom or Dad didn&rsquo;t grow up in that house?</strong><br>Then the joke doesn&rsquo;t work, and we&rsquo;d pick another book. For a grandparent who lives far away, try Where Goodnight Goes.</p><p><strong>Do the pictures show our family?</strong><br>The child wears a big old nightcap over their hair, and you pick their skin color. The grown-ups are bundled up against the cold, so they can be anybody.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
    "seo": {
     "title": "Grandma's House Thinks I'm Mom | Hero House Books",
     "description": "A personalized book for a sleepover in the room where Mom or Dad grew up. The house hasn't noticed. Ages 4 to 7. See it free."
@@ -1635,7 +1779,7 @@
     "grandparents",
     "calendar"
    ],
-   "descriptionHtml": "<p>Twelve of their drawings, one for each month, with their name on the cover.</p><p><strong>11 × 8.5 in, wire-bound to hang, printed in the USA.</strong> It ships in its own box.</p><h3>How it works</h3><ol><li><strong>Type their name</strong> and tap the month it starts.</li><li><strong>Pick 12 photos</strong> of their art. We color-correct each one so the paper looks white.</li><li><strong>See every month</strong> before we print.</li></ol><p>$39 on its own, or $29 added to My First Art Book, and that order ships free.</p>",
+   "descriptionHtml": "<p>Twelve of their drawings, one for each month, with their name on the cover.</p><p><strong>11 × 8.5 in, wire-bound to hang.</strong> It ships in its own box.</p><h3>How it works</h3><ol><li><strong>Type their name</strong> and tap the month it starts.</li><li><strong>Pick 12 photos</strong> of their art. We color-correct each one so the paper looks white.</li><li><strong>See every month</strong> before we print.</li></ol><p>$39 on its own, or $29 added to My First Art Book, and that order ships free.</p>",
    "seo": {
     "title": "Art Calendar | Hero House Books",
     "description": "Twelve of their drawings, one for each month, with their name on the cover."
@@ -1692,7 +1836,7 @@
     "one hard thing",
     "book"
    ],
-   "descriptionHtml": "<p>Your child gets a tower, a worm and a girl in yellow boots. You get nineteen emails. A funny book for kids who don&rsquo;t want you to go, with your real goodbye, their real teacher and your own very dull day.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for ages 3 to 6</strong></p><h3>How it works</h3><ol><li><strong>Tap your dull day.</strong> Your goodbye, your emails or your laundry, your lunch, and what they do right before you come back.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>Read it before the hard morning.</strong> Practice the goodbye on the last page while nobody is going anywhere.</li><li><strong>We print it.</strong> A hardcover, printed in the USA.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>Your real goodbye, by name</li><li>Their teacher, who is good at sitting quietly</li><li>Their stuffed animal in the quiet time picture</li><li>Your own errands, at their full dullness</li><li>A chart of the day: where you are, where I am</li><li>A goodbye to practice, and a job for one small rock</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does the hero look like my child?</strong><br>The hero wears a green dinosaur sweatshirt with the hood up and is drawn from behind, so any child can be in there. The name, the teacher and the goodbye do the rest.</p><p><strong>Will the grown-up look like me?</strong><br>It&rsquo;s a grown-up in a big yellow coat and a wool hat, seen from behind, with brown hair to the shoulders. The name is yours.</p><p><strong>Will this fix the crying at drop-off?</strong><br>No book can promise that, and this isn&rsquo;t a treatment. It gives you both the same few words and a goodbye to practice. If the worry is big, or it lasts for weeks, talk to their teacher or doctor.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It&rsquo;s the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "descriptionHtml": "<p>Your child gets a tower, a worm and a girl in yellow boots. You get nineteen emails. A funny book for kids who don&rsquo;t want you to go, with your real goodbye, their real teacher and your own very dull day.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for ages 3 to 6</strong></p><h3>How it works</h3><ol><li><strong>Tap your dull day.</strong> Your goodbye, your emails or your laundry, your lunch, and what they do right before you come back.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>Read it before the hard morning.</strong> Practice the goodbye on the last page while nobody is going anywhere.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>Your real goodbye, by name</li><li>Their teacher, who is good at sitting quietly</li><li>Their stuffed animal in the quiet time picture</li><li>Your own errands, at their full dullness</li><li>A chart of the day: where you are, where I am</li><li>A goodbye to practice, and a job for one small rock</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does the hero look like my child?</strong><br>The hero wears a green dinosaur sweatshirt with the hood up and is drawn from behind, so any child can be in there. The name, the teacher and the goodbye do the rest.</p><p><strong>Will the grown-up look like me?</strong><br>It&rsquo;s a grown-up in a big yellow coat and a wool hat, seen from behind, with brown hair to the shoulders. The name is yours.</p><p><strong>Will this fix the crying at drop-off?</strong><br>No book can promise that, and this isn&rsquo;t a treatment. It gives you both the same few words and a goodbye to practice. If the worry is big, or it lasts for weeks, talk to their teacher or doctor.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It&rsquo;s the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
    "seo": {
     "title": "The Most Boring Day in the World | Hero House Books",
     "description": "A funny personalized book for a hard school goodbye, ages 3 to 6. Your child finds out exactly how boring your day is. See the whole book free."
@@ -1749,7 +1893,7 @@
     "one hard thing",
     "book"
    ],
-   "descriptionHtml": "<p>Your child shouts a No so loud that it gets away. It knocks off a hat, tangles the wind chimes and scares the dog. It&rsquo;s their No, so they go and get it. A funny book about being furious and what you do next.</p><p><strong>Hardcover, 8.5 × 8.5 in, 34 pages, for ages 3 to 7</strong></p><h3>How it works</h3><ol><li><strong>Tap the last straw.</strong> The toast, the sock, the screen or the tower. Then your street, a neighbor and a pet they love.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, printed in the USA.</li><li><strong>Take the No for a walk.</strong> The last pages have five ways to bring one home.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>The thing that really sets them off, on page one</li><li>Your street, your neighbor and a pet they love, by name</li><li>An apology that takes as long as it takes</li><li>A No that is never called bad</li><li>A page to point at: how big is it today?</li><li>Five ways to walk a No home</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does the hero look like my child?</strong><br>The hero wears a tiger suit with ears and a tail and is drawn from behind, so any child can be in there.</p><p><strong>Is it all right to shout along?</strong><br>Please do. Page two is made for it.</p><p><strong>Does this teach kids to say no to everything?</strong><br>It teaches the size. A No is for when you need one, like when you don&rsquo;t want to be tickled. It doesn&rsquo;t need to knock anybody&rsquo;s hat off.</p><p><strong>Is this a treatment for tantrums?</strong><br>No. It&rsquo;s a story with something to practice. If the anger scares your child or you, talk to their doctor.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It&rsquo;s the same story for every family, with your details in it.</p>",
+   "descriptionHtml": "<p>Your child shouts a No so loud that it gets away. It knocks off a hat, tangles the wind chimes and scares the dog. It&rsquo;s their No, so they go and get it. A funny book about being furious and what you do next.</p><p><strong>Hardcover, 8.5 × 8.5 in, 34 pages, for ages 3 to 7</strong></p><h3>How it works</h3><ol><li><strong>Tap the last straw.</strong> The toast, the sock, the screen or the tower. Then your street, a neighbor and a pet they love.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li><li><strong>Take the No for a walk.</strong> The last pages have five ways to bring one home.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>The thing that really sets them off, on page one</li><li>Your street, your neighbor and a pet they love, by name</li><li>An apology that takes as long as it takes</li><li>A No that is never called bad</li><li>A page to point at: how big is it today?</li><li>Five ways to walk a No home</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does the hero look like my child?</strong><br>The hero wears a tiger suit with ears and a tail and is drawn from behind, so any child can be in there.</p><p><strong>Is it all right to shout along?</strong><br>Please do. Page two is made for it.</p><p><strong>Does this teach kids to say no to everything?</strong><br>It teaches the size. A No is for when you need one, like when you don&rsquo;t want to be tickled. It doesn&rsquo;t need to knock anybody&rsquo;s hat off.</p><p><strong>Is this a treatment for tantrums?</strong><br>No. It&rsquo;s a story with something to practice. If the anger scares your child or you, talk to their doctor.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It&rsquo;s the same story for every family, with your details in it.</p>",
    "seo": {
     "title": "The Loudest No on Maple Street | Hero House Books",
     "description": "A funny personalized book about big anger, ages 3 to 7. Your child's No gets away, and they go and bring it home. See the whole book free."
@@ -1806,7 +1950,7 @@
     "one hard thing",
     "book"
    ],
-   "descriptionHtml": "<p>Your child stands guard every night, because somebody has to stay awake. Then they meet who already does: the fridge, the stairs, the tree at the window and the Dark, who has the biggest job of all.</p><p><strong>Hardcover, 8.5 × 8.5 in, 32 pages, for ages 3 to 7</strong></p><h3>How it works</h3><ol><li><strong>Tap your three noises.</strong> The kitchen, the creak and the window. Then what your child would tell the night about.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, printed in the USA.</li><li><strong>Send the first report.</strong> The last page is three things to tell the Dark before lights out.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>The real noises in your house, each with a job</li><li>The grown-up who really comes when they call</li><li>A shape in the corner, and what it is</li><li>The Dark, who is large, polite and careful with corners</li><li>A list of who&rsquo;s on tonight, with room for your own noises</li><li>A nightly report for your child to give</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does the hero look like my child?</strong><br>The hero wears a kitchen colander for a helmet, a red cape and yellow boots, and is drawn from behind, so any child can be in there.</p><p><strong>Is any page scary?</strong><br>There is one shape in a corner, and it turns out to be a chair in a bathrobe on the same page. The Dark is big, round and kind.</p><p><strong>Will this cure a fear of the dark?</strong><br>No book can promise that, and this isn&rsquo;t a treatment. It gives you something to do together about each noise. If the fear is big or it won&rsquo;t let up, talk to their doctor.</p><p><strong>Our house makes a different noise.</strong><br>There&rsquo;s room for two of your own on the last pages, and you get one free round of changes before we print.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It&rsquo;s the same story for every family, with your details in it.</p>",
+   "descriptionHtml": "<p>Your child stands guard every night, because somebody has to stay awake. Then they meet who already does: the fridge, the stairs, the tree at the window and the Dark, who has the biggest job of all.</p><p><strong>Hardcover, 8.5 × 8.5 in, 32 pages, for ages 3 to 7</strong></p><h3>How it works</h3><ol><li><strong>Tap your three noises.</strong> The kitchen, the creak and the window. Then what your child would tell the night about.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li><li><strong>Send the first report.</strong> The last page is three things to tell the Dark before lights out.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>The real noises in your house, each with a job</li><li>The grown-up who really comes when they call</li><li>A shape in the corner, and what it is</li><li>The Dark, who is large, polite and careful with corners</li><li>A list of who&rsquo;s on tonight, with room for your own noises</li><li>A nightly report for your child to give</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does the hero look like my child?</strong><br>The hero wears a kitchen colander for a helmet, a red cape and yellow boots, and is drawn from behind, so any child can be in there.</p><p><strong>Is any page scary?</strong><br>There is one shape in a corner, and it turns out to be a chair in a bathrobe on the same page. The Dark is big, round and kind.</p><p><strong>Will this cure a fear of the dark?</strong><br>No book can promise that, and this isn&rsquo;t a treatment. It gives you something to do together about each noise. If the fear is big or it won&rsquo;t let up, talk to their doctor.</p><p><strong>Our house makes a different noise.</strong><br>There&rsquo;s room for two of your own on the last pages, and you get one free round of changes before we print.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It&rsquo;s the same story for every family, with your details in it.</p>",
    "seo": {
     "title": "The Night Shift | Hero House Books",
     "description": "A personalized book for kids scared of the dark, ages 3 to 7. Meet who is already awake: the fridge, the stairs and the Dark. See the whole book free."
@@ -1863,7 +2007,7 @@
     "one hard thing",
     "book"
    ],
-   "descriptionHtml": "<p>Your child lost, and has moved under the table. Then Grandpa, who has lost nine hundred and twelve times, folds up and moves in, too. A funny book about the worst part of any game.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 4 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tap the details.</strong> The game, who won, what your child says about it, the color of their lucky ears, and what you call Grandpa. Add your own photos and words if you like.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, printed in the USA.</li><li><strong>Then play something.</strong> The last pages have a place to keep count of every game you lose.</li></ol><h3>Inside the book</h3><ul><li>One story, about three minutes read aloud</li><li>Your child, the one who won and Grandpa, by name, from the first page to the last</li><li>Up to three of your own photos: the first page, taped to the kitchen wall, and one that fills a page at the end</li><li>Your own words in three places, down to what Grandpa has really lost at</li><li>Lucky fox ears in your child&rsquo;s favorite color</li><li>What your child really yells</li><li>A race against a chicken, and a staring contest with a potato</li><li>A chicken to look for after everyone has stopped talking about her</li><li>A score sheet on the wall with your child&rsquo;s name on it, and a page to keep count of every game you lose</li><li>A short page for the grown-up</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do the pictures look like us?</strong><br>You pick the skin, and it&rsquo;s the same for the whole family. Your child wears lucky fox ears in every picture, in the color you pick, so any hair fits under them. They&rsquo;re drawn pictures, not portraits. Your real faces can go in as photos, in up to three places.</p><p><strong>Do I have to add photos?</strong><br>No. If you leave a photo out, the book closes up around it and still reads right.</p><p><strong>Does the child win in the end?</strong><br>No. The child loses again, and wants to play again. That&rsquo;s the ending we wanted.</p><p><strong>Can we use it for a brother and a sister?</strong><br>Yes. The one who won is in the story by name, in a paper crown.</p><p><strong>Can it be Grandma, or Dad?</strong><br>Not yet. For now the pictures only show a grandpa.</p><p><strong>Will this stop the meltdowns?</strong><br>No book can promise that. It gives you a joke about a sock to use the next time.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It&rsquo;s the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "descriptionHtml": "<p>Your child lost, and has moved under the table. Then Grandpa, who has lost nine hundred and twelve times, folds up and moves in, too. A funny book about the worst part of any game.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 4 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tap the details.</strong> The game, who won, what your child says about it, the color of their lucky ears, and what you call Grandpa. Add your own photos and words if you like.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li><li><strong>Then play something.</strong> The last pages have a place to keep count of every game you lose.</li></ol><h3>Inside the book</h3><ul><li>One story, about three minutes read aloud</li><li>Your child, the one who won and Grandpa, by name, from the first page to the last</li><li>Up to three of your own photos: the first page, taped to the kitchen wall, and one that fills a page at the end</li><li>Your own words in three places, down to what Grandpa has really lost at</li><li>Lucky fox ears in your child&rsquo;s favorite color</li><li>What your child really yells</li><li>A race against a chicken, and a staring contest with a potato</li><li>A chicken to look for after everyone has stopped talking about her</li><li>A score sheet on the wall with your child&rsquo;s name on it, and a page to keep count of every game you lose</li><li>A short page for the grown-up</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do the pictures look like us?</strong><br>You pick the skin, and it&rsquo;s the same for the whole family. Your child wears lucky fox ears in every picture, in the color you pick, so any hair fits under them. They&rsquo;re drawn pictures, not portraits. Your real faces can go in as photos, in up to three places.</p><p><strong>Do I have to add photos?</strong><br>No. If you leave a photo out, the book closes up around it and still reads right.</p><p><strong>Does the child win in the end?</strong><br>No. The child loses again, and wants to play again. That&rsquo;s the ending we wanted.</p><p><strong>Can we use it for a brother and a sister?</strong><br>Yes. The one who won is in the story by name, in a paper crown.</p><p><strong>Can it be Grandma, or Dad?</strong><br>Not yet. For now the pictures only show a grandpa.</p><p><strong>Will this stop the meltdowns?</strong><br>No book can promise that. It gives you a joke about a sock to use the next time.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It&rsquo;s the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
    "seo": {
     "title": "The Best Loser in the World | Hero House Books",
     "description": "A funny personalized book for kids who hate losing, ages 4 to 8. Your child and Grandpa, under the table together. See the whole book free."
@@ -1920,7 +2064,7 @@
     "one hard thing",
     "book"
    ],
-   "descriptionHtml": "<p>Your child gets a potty and uses it for everything. It&rsquo;s a hat, a drum, a car and a soup bowl. A very silly book about finding out what it&rsquo;s for.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 2 to 4</strong></p><h3>How it works</h3><ol><li><strong>Tap the details.</strong> Your child&rsquo;s name, who&rsquo;s helping, and what the bunny is called.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, printed in the USA.</li><li><strong>Read it on the potty.</strong> It&rsquo;s the right length. There&rsquo;s a page of plinks to color in at the end.</li></ol><h3>Inside the book</h3><ul><li>One story, about three minutes read aloud</li><li>Your child&rsquo;s name from the first page to the last line, and on the box and the hook in the pictures</li><li>A bunny who goes first and is no help</li><li>An old photo of you, with a pot on your head</li><li>Something on somebody&rsquo;s head on every page, for sharp eyes</li><li>A page of plinks to color in</li><li>A short page for the grown-up</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does the child look like mine?</strong><br>You pick the skin, and it&rsquo;s the same for the grown-up. The child wears a yellow duck towel with the hood up in every picture, so any hair fits under it. They&rsquo;re drawn pictures, not portraits.</p><p><strong>Is it only for number one?</strong><br>It says plink. We left it there.</p><p><strong>Will this potty train my child?</strong><br>No book can promise that. It makes the potty funny and friendly, and it makes an accident no big deal.</p><p><strong>When should we start?</strong><br>When your child starts to notice, stays dry for a couple of hours, or wants to be changed. If you&rsquo;re not sure, ask their doctor.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It&rsquo;s the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "descriptionHtml": "<p>Your child gets a potty and uses it for everything. It&rsquo;s a hat, a drum, a car and a soup bowl. A very silly book about finding out what it&rsquo;s for.</p><p><strong>Hardcover, 8.5 × 8.5 in, 44 pages, for ages 2 to 4</strong></p><h3>How it works</h3><ol><li><strong>Tap the details.</strong> Your child&rsquo;s name, who&rsquo;s helping, and what the bunny is called.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li><li><strong>Read it on the potty.</strong> It&rsquo;s the right length. There&rsquo;s a page of plinks to color in at the end.</li></ol><h3>Inside the book</h3><ul><li>One story, about three minutes read aloud</li><li>Your child&rsquo;s name from the first page to the last line, and on the box and the hook in the pictures</li><li>A bunny who goes first and is no help</li><li>An old photo of you, with a pot on your head</li><li>Something on somebody&rsquo;s head on every page, for sharp eyes</li><li>A page of plinks to color in</li><li>A short page for the grown-up</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does the child look like mine?</strong><br>You pick the skin, and it&rsquo;s the same for the grown-up. The child wears a yellow duck towel with the hood up in every picture, so any hair fits under it. They&rsquo;re drawn pictures, not portraits.</p><p><strong>Is it only for number one?</strong><br>It says plink. We left it there.</p><p><strong>Will this potty train my child?</strong><br>No book can promise that. It makes the potty funny and friendly, and it makes an accident no big deal.</p><p><strong>When should we start?</strong><br>When your child starts to notice, stays dry for a couple of hours, or wants to be changed. If you&rsquo;re not sure, ask their doctor.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It&rsquo;s the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
    "seo": {
     "title": "The Potty Went to the Bank | Hero House Books",
     "description": "A very silly personalized potty book for ages 2 to 4. It's a hat. It's a drum. It's a soup bowl. See the whole book with your child's name in it, free."
@@ -1977,7 +2121,7 @@
     "one hard thing",
     "book"
    ],
-   "descriptionHtml": "<p>\"Will it hurt?\" \"Yes. For about one second.\" A funny, honest book for the days before a shot, starring your child, who is dressed as a bee at the time.</p><p><strong>Hardcover, 8.5 × 8.5 in, 44 pages, for ages 3 to 7</strong></p><h3>How it works</h3><ol><li><strong>Tap the details.</strong> Who takes them, where they&rsquo;d like to look, the color of their bandage, and a pet who can sneeze. Add your own photos and words if you like.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, printed in the USA.</li><li><strong>Read it before the visit.</strong> Then look for one-second things together, and fill in the plan at the back.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>Your child as the bee, by name, on the nurse&rsquo;s clipboard and on the sticker, too</li><li>Up to three of your own photos: the first page, the waiting room wall, and one that fills a page at the end</li><li>Your own words in four places, down to what you&rsquo;d whisper in the waiting room</li><li>A bandage and an ice pop in your child&rsquo;s favorite color</li><li>A pet you know, sneezing for science</li><li>The nurse&rsquo;s real name, if you know it</li><li>Three different middles, for kids who look, kids who look away, and kids who like a ceiling</li><li>A shot plan to fill in and take along</li><li>A short page for the grown-up</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does the child look like mine?</strong><br>You pick the skin, and it&rsquo;s the same for the whole family. The bee hood stays up in every picture, so any hair fits under it, and the glasses come with the costume. They&rsquo;re drawn pictures, not portraits. Your real faces can go in as photos, in up to three places.</p><p><strong>Do I have to add photos?</strong><br>No. If you leave a photo out, the book closes up around it and still reads right.</p><p><strong>Do you show the needle?</strong><br>Never, not even if you tap \"At the shot.\" In that version your child looks, and we only see your child looking.</p><p><strong>Will this stop my child from being scared?</strong><br>No book can promise that. It gives you honest words, and a few things to do while you wait.</p><p><strong>What if they&rsquo;re terrified of needles?</strong><br>Call the doctor&rsquo;s office before you go. They have ways to help, like numbing cream. This is a story, not a treatment.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It&rsquo;s the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "descriptionHtml": "<p>\"Will it hurt?\" \"Yes. For about one second.\" A funny, honest book for the days before a shot, starring your child, who is dressed as a bee at the time.</p><p><strong>Hardcover, 8.5 × 8.5 in, 44 pages, for ages 3 to 7</strong></p><h3>How it works</h3><ol><li><strong>Tap the details.</strong> Who takes them, where they&rsquo;d like to look, the color of their bandage, and a pet who can sneeze. Add your own photos and words if you like.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li><li><strong>Read it before the visit.</strong> Then look for one-second things together, and fill in the plan at the back.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>Your child as the bee, by name, on the nurse&rsquo;s clipboard and on the sticker, too</li><li>Up to three of your own photos: the first page, the waiting room wall, and one that fills a page at the end</li><li>Your own words in four places, down to what you&rsquo;d whisper in the waiting room</li><li>A bandage and an ice pop in your child&rsquo;s favorite color</li><li>A pet you know, sneezing for science</li><li>The nurse&rsquo;s real name, if you know it</li><li>Three different middles, for kids who look, kids who look away, and kids who like a ceiling</li><li>A shot plan to fill in and take along</li><li>A short page for the grown-up</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does the child look like mine?</strong><br>You pick the skin, and it&rsquo;s the same for the whole family. The bee hood stays up in every picture, so any hair fits under it, and the glasses come with the costume. They&rsquo;re drawn pictures, not portraits. Your real faces can go in as photos, in up to three places.</p><p><strong>Do I have to add photos?</strong><br>No. If you leave a photo out, the book closes up around it and still reads right.</p><p><strong>Do you show the needle?</strong><br>Never, not even if you tap \"At the shot.\" In that version your child looks, and we only see your child looking.</p><p><strong>Will this stop my child from being scared?</strong><br>No book can promise that. It gives you honest words, and a few things to do while you wait.</p><p><strong>What if they&rsquo;re terrified of needles?</strong><br>Call the doctor&rsquo;s office before you go. They have ways to help, like numbing cream. This is a story, not a treatment.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It&rsquo;s the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
    "seo": {
     "title": "The One-Second Ouch | Hero House Books",
     "description": "A funny, honest personalized book for before a shot, ages 3 to 7. Will it hurt? Yes. For about one second. See the whole book with your child's name in it, free."
@@ -2034,7 +2178,7 @@
     "one hard thing",
     "book"
    ],
-   "descriptionHtml": "<p>Broccoli is coming to dinner, and Broccoli has heard about your child. A funny book about meeting a new food, told by the food. Nobody has to take a bite. They only have to say hello.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 2 to 6</strong></p><h3>How it works</h3><ol><li><strong>Tap the details.</strong> What they say at the table, who makes dinner, and the color of their hat. Add your own photos and words if you like.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, printed in the USA.</li><li><strong>Say hello first.</strong> The last pages have a chart for the next new food, and a short note for the grown-up.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>Your child in the pictures, by name on the place card and on the chair, too</li><li>A bobble hat in your child&rsquo;s favorite color, the one thing they won&rsquo;t take off at dinner</li><li>Up to three of your own photos: in the pot on the first page, on the dining room wall, and one that fills a page at the end</li><li>Your own words in four places, even what broccoli smells like, according to your child</li><li>What your child really says at the table</li><li>Nine dinners on one page, to count</li><li>One pea, on its way out. Look for it on every page</li><li>A chart for the next new food, and a page to draw it on</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does the child look like mine?</strong><br>You pick the skin. The hat stays on in every picture, so any hair fits under it. They&rsquo;re painted paper pictures, not portraits. Your real faces can go in as photos, in up to three places.</p><p><strong>Do I have to add photos?</strong><br>No. If you leave a photo out, the book closes up around it and still reads right.</p><p><strong>What if it isn&rsquo;t broccoli they won&rsquo;t eat?</strong><br>The story works for any food that&rsquo;s new. The chart and the drawing page at the end are for theirs, whatever it is.</p><p><strong>Will this get my child to eat broccoli?</strong><br>No book can promise that. It gives you a slow, friendly way to try, and a joke to share at the table.</p><p><strong>What if they eat almost nothing?</strong><br>Talk to their doctor if they&rsquo;re losing weight, gag or choke often, or only eat a few foods. This is a story, not a treatment.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It&rsquo;s the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "descriptionHtml": "<p>Broccoli is coming to dinner, and Broccoli has heard about your child. A funny book about meeting a new food, told by the food. Nobody has to take a bite. They only have to say hello.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 2 to 6</strong></p><h3>How it works</h3><ol><li><strong>Tap the details.</strong> What they say at the table, who makes dinner, and the color of their hat. Add your own photos and words if you like.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li><li><strong>Say hello first.</strong> The last pages have a chart for the next new food, and a short note for the grown-up.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>Your child in the pictures, by name on the place card and on the chair, too</li><li>A bobble hat in your child&rsquo;s favorite color, the one thing they won&rsquo;t take off at dinner</li><li>Up to three of your own photos: in the pot on the first page, on the dining room wall, and one that fills a page at the end</li><li>Your own words in four places, even what broccoli smells like, according to your child</li><li>What your child really says at the table</li><li>Nine dinners on one page, to count</li><li>One pea, on its way out. Look for it on every page</li><li>A chart for the next new food, and a page to draw it on</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does the child look like mine?</strong><br>You pick the skin. The hat stays on in every picture, so any hair fits under it. They&rsquo;re painted paper pictures, not portraits. Your real faces can go in as photos, in up to three places.</p><p><strong>Do I have to add photos?</strong><br>No. If you leave a photo out, the book closes up around it and still reads right.</p><p><strong>What if it isn&rsquo;t broccoli they won&rsquo;t eat?</strong><br>The story works for any food that&rsquo;s new. The chart and the drawing page at the end are for theirs, whatever it is.</p><p><strong>Will this get my child to eat broccoli?</strong><br>No book can promise that. It gives you a slow, friendly way to try, and a joke to share at the table.</p><p><strong>What if they eat almost nothing?</strong><br>Talk to their doctor if they&rsquo;re losing weight, gag or choke often, or only eat a few foods. This is a story, not a treatment.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It&rsquo;s the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
    "seo": {
     "title": "The Very Nervous Broccoli | Hero House Books",
     "description": "A funny personalized book for picky eaters, ages 2 to 6. The broccoli is the one who's scared, and your child says hello first. See the whole book free."
@@ -2065,6 +2209,229 @@
       }
      ],
      "price": "59.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "we-voted-to-keep-you",
+  "input": {
+   "title": "We Voted to Keep You",
+   "handle": "we-voted-to-keep-you",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "siblings",
+    "book"
+   ],
+   "descriptionHtml": "<p>Your kids hold a secret meeting under the kitchen table. There&rsquo;s one thing on the list, and it&rsquo;s you. The complaints take four pages.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for ages 4 to 9, two to five kids</strong></p><p>Kids don&rsquo;t often say what they like about you. Here they say it to each other, under a table, because they think you can&rsquo;t hear.</p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> The kids&rsquo; names, who it&rsquo;s about, what that person always says and what they make.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>Your own photos on the first page and at the end, if you like</li><li>One story, about seven minutes read aloud</li><li>Every kid speaks, and every kid votes</li><li>A last page with lines for the kids to sign</li><li>One cracker</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>How many kids can be in it?</strong><br>Two to five. Each one has lines in the story or signs the last page.</p><p><strong>Do the kids look like mine?</strong><br>The meeting is in the dark, under a tablecloth, so you see flashlights and shadows. Anybody can be under there.</p><p><strong>Can it be about Grandma, or a stepparent?</strong><br>Yes. Type whatever the kids call them.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "We Voted to Keep You | Hero House Books",
+    "description": "A birthday or Father’s Day book from all the kids: they hold a secret meeting about keeping you, and vote."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/voted-to-keep.webp",
+     "alt": "The book Nora, Sam and June Voted to Keep Dad on a bedroom table beside a warm lamp, with a copy open to four hands raised in the flashlight under the table",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "59.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "the-oldest-quits",
+  "input": {
+   "title": "The Oldest Quits",
+   "handle": "the-oldest-quits",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "siblings",
+    "book"
+   ],
+   "descriptionHtml": "<p>Being the oldest is a lot of work, so your oldest quits. The others put up a sign and start interviewing. There&rsquo;s a goose, a man in a very good suit, and a bear who&rsquo;s almost perfect.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for ages 4 to 8, two to five kids</strong></p><p>Nobody asks the oldest if they want the job. This book lets them quit, and lets the little ones find out what the job was.</p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> The kids&rsquo; names, and the words that make them fall on the floor.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>Your own photos on the first page and at the end, if you like</li><li>One story, about seven minutes read aloud</li><li>Every kid&rsquo;s name, and the oldest in the middle of it</li><li>Your family&rsquo;s own joke, which the bear doesn&rsquo;t get</li><li>A goose</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does it have to be the oldest who quits?</strong><br>Whoever you put first quits. If your youngest is the one in charge, put them first and tell us.</p><p><strong>Do the kids look like mine?</strong><br>You pick a skin tone. The oldest wears a blue whale hood or a blanket, so the hair stays covered. The others are on our side of the table, so you see what they see.</p><p><strong>What if our joke is a little gross?</strong><br>Then it&rsquo;s probably the right one. We print it if it&rsquo;s kind.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "The Oldest Quits | Hero House Books",
+    "description": "A funny personalized book for siblings. The oldest quits, and the others interview a goose, a man in a suit and a bear."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/oldest-quits.webp",
+     "alt": "The book Nora Quits on a bedroom table beside a warm lamp, with a copy open to a kind gray bear at a job interview, a blue whale hood on one ear",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "59.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "very-very-old",
+  "input": {
+   "title": "Very, Very Old",
+   "handle": "very-very-old",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "siblings",
+    "book"
+   ],
+   "descriptionHtml": "<p>It&rsquo;s about eighty years from now. Your kids are very, very old. They&rsquo;re still arguing about whose turn it is to push the button.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for ages 5 to 9, two to five kids</strong></p><p>A brother or sister is probably the person your child will know the longest. That&rsquo;s hard to explain to somebody who&rsquo;s five and has just been pushed. This book shows them instead.</p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> The kids&rsquo; names, a place they&rsquo;ve been together, and who sings at your house. Add your own photos and words if you like.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about seven minutes read aloud</li><li>Every kid&rsquo;s name, about eighty years from now</li><li>Up to three of your own photos: the first page, the day they put back together piece by piece, and one that fills a page at the end</li><li>Your own words in four places, down to a line of the song only your family knows</li><li>The truth about the lamp</li><li>A flashlight game to try tonight</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Is it sad?</strong><br>It&rsquo;s mostly about a bus seat. There&rsquo;s one quiet page in the rain, and then somebody breathes too loudly.</p><p><strong>Does anybody die in it?</strong><br>No. The parents aren&rsquo;t in the future part, and nobody says why. If you&rsquo;d like that page softer, tell us and we&rsquo;ll change it.</p><p><strong>Do they look like my kids?</strong><br>You pick one skin tone for the family. Everybody is very old and it&rsquo;s cold out, so hats and scarves cover the hair.</p><p><strong>Do I have to add photos?</strong><br>No. If you leave one out, the book closes up around it, and the torn picture on the table stays the one we painted.</p><p><strong>Can I get this for my own sister?</strong><br>Please do. The book is just as true at forty.</p>",
+   "seo": {
+    "title": "Very, Very Old | Hero House Books",
+    "description": "A funny personalized book for siblings: your kids at eighty-nine, still arguing about the window seat."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/very-old.webp",
+     "alt": "The book Nora, Sam and June Are Very, Very Old on a bedroom table beside a warm lamp, with a copy open to two old siblings nose to nose on a bus",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "59.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "the-dictionary-of-us",
+  "input": {
+   "title": "The Dictionary of Us",
+   "handle": "the-dictionary-of-us",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "family",
+    "parents",
+    "grandparents",
+    "reunion",
+    "book"
+   ],
+   "descriptionHtml": "<p>Every family speaks its own language. “Fine” isn't fine. “In a minute” isn't a minute. Look up what you all really mean, add three words nobody else has, and then try to find “I love you.”</p><p><strong>Hardcover, 8.5 × 8.5 in, 48 pages, for ages 8 and up</strong></p><h3>How it works</h3><ol><li><strong>Tell us four names.</strong> And what each of them is known for. We ask.</li><li><strong>Add three words that only you have.</strong> The wrong ones are the best ones.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>Thirty-two entries, from Ask to Zzz, about ten minutes read out loud</li><li>Four of your people, caught in the examples</li><li>Three words nobody else has, in your words</li><li>One entry that isn't on its own page</li><li>All type, in four colors, big enough to read across the table</li><li>Up to two of your own photos</li><li>Four pages of lines for the next edition</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Are there pictures?</strong><br>No, only your own photos. It's a dictionary.</p><p><strong>What if Dad doesn't fall asleep on the couch?</strong><br>The four questions ask who does. Pick whoever everybody would point at.</p><p><strong>We only have three people, or nine.</strong><br>Four names are in the examples, and somebody can have two jobs. Put everybody else in the photo, and in your three words.</p><p><strong>Can we add more words?</strong><br>There are four pages of lines at the back. That's where the good ones end up.</p><p><strong>Who writes the stories?</strong><br>We plan every entry ourselves and edit every line. AI tools help us draft and draw. It's the same entry for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "The Dictionary of Us | Hero House Books",
+    "description": "A funny personalized dictionary of what your family really means, with your names and three words that only you have. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/our-words.webp",
+     "alt": "The book The Dictionary of the Riveras on a wooden nightstand under a lamp, with a copy open to a yellow page and a green page",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
      "inventoryPolicy": "CONTINUE",
      "taxable": true,
      "inventoryItem": {

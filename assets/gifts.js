@@ -107,10 +107,10 @@ window.HHGifts=[
  ]}
 },
 {
- id:"big-sibling", set:"baby", pick:"For the other child in the house", gcopy:true, sibIdx:1, sib:["A book for another big kid","Same story, with their own name, age and song."], photo:"The book Mia Is Going to Be a Big Sister on a nursery dresser, next to a mint baby blanket and a stuffed bunny", name:"Big Sister, Big Brother", short:"Mia Is Going to Be a Big Sister",
+ id:"big-sibling", own:true, plot:true, set:"baby", pick:"For the other child in the house", gcopy:true, sibIdx:1, sib:["A book for another big kid","Same story, with their own name, age and song."], photo:"The book Mia Is Going to Be a Big Sister on a nursery dresser, next to a mint baby blanket and a stuffed bunny", name:"Big Sister, Big Brother", short:"Mia Is Going to Be a Big Sister",
  tags:["kids","grandparents"], forLine:"For a child about to become a big sister or brother", card:"bigSib",
  tagline:"Somebody is coming to your house who has never seen a door. Lucky for the baby, your child has seen all of them. A funny, tender story about the one voice a new baby already knows, with their name, the baby's name, your front door and the song they sing.",
- price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 32 pages, free shipping on two books",
+ price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 34 pages, free shipping on two books",
  pair:[["A copy for {Copy}","The same book, so {Kid} can read it at Grandma and Grandpa's too."],["A book for another big kid","Same story, with their own name, age and song."]],
  facts:[["Who buys it","Parents, and grandparents getting ready too"],["The moment","The months before a new baby, any time of year"],["Best for kids aged","1 to 8"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["baby","just"],to:["child"],from:["me","family"],ages:[1,8]},
@@ -128,10 +128,10 @@ window.HHGifts=[
  ]}
 },
 {
- id:"our-pet", set:"pets", pick:"Everything about the one with the tail", photo:"The book All About Biscuit on a living room rug, with a copy open to drawings of a golden puppy, next to a dog toy and leash", name:"All About Our Pet", short:"All About Biscuit",
+ id:"our-pet", own:true, plot:true, set:"pets", pick:"Everything about the one with the tail", photo:"The book All About Biscuit on a living room rug, with a copy open to drawings of a golden puppy, next to a dog toy and leash", name:"All About Our Pet", short:"All About Biscuit",
  tags:["parents","kids"], forLine:"For a dog or cat the family loves, or one you're missing", card:"pet",
  tagline:"The crying on the first night. The odd end of the couch. The window. It turns out your dog or cat has had a job this whole time, and nobody gave it to them. A funny, true-to-life story with your photos and your family in it. A gentle Forever edition remembers a pet you've lost.",
- price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 32 pages, free shipping on two books",
+ price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 34 pages, free shipping on two books",
  pair:[["A copy for another family member","The same book, for a grown kid, a grandparent or the pet sitter who loved {Pet} too."],["A book for your other pet","{Pet}'s housemate gets a book of their own."]],
  facts:[["Who buys it","Pet families, and friends of someone who just lost a pet"],["The moment","A gotcha day, the holidays, or saying goodbye"],["Works for","Dogs and cats, any age"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["pet","birthday","holidays","just"],to:["family","child","friend","partner","parents","mom","dad"],from:["me","mekids","kids","family","group"]},
@@ -191,10 +191,10 @@ window.HHGifts=[
  ]}
 },
 {
- id:"welcome-baby", set:"baby", pick:"For the first days: what the family wants the baby to know", gcopy:true, photo:"The book Welcome to the World, Luna on a nursery armchair, with a copy open to a watercolor moon and tiny footprints, next to a knit baby hat", name:"Welcome to the World", short:"Welcome to the World, Luna",
+ id:"welcome-baby", own:true, plot:true, set:"baby", pick:"For the first days: what the family wants the baby to know", gcopy:true, photo:"The book Welcome to the World, Luna on a nursery armchair, with a copy open to a watercolor moon and tiny footprints, next to a knit baby hat", name:"Welcome to the World", short:"Welcome to the World, Luna",
  tags:["kids","parents"], forLine:"For a new baby, from the parents or the shower guests", card:"kidBaby",
  tagline:"A letter that catches the baby up on everything that happened before they came. The stars. The dinosaurs. The socks in the box. The bag of flour you practiced on. With your ultrasound, your nursery and a line from everyone who's waiting.",
- price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 32 pages, free shipping on two books",
+ price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 34 pages, free shipping on two books",
  pair:[["A copy for {Copy}","The same book, so the grandparents have the first pictures too."],["A Big Sister, Big Brother book","For the older child, so the new baby isn't the only one with a book."]],
  facts:[["Who buys it","Parents-to-be, and shower guests who want a gift that isn't on the registry"],["The moment","A baby shower, or the first weeks home"],["Works for","Before the birth or after"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["baby"],to:["family","parents","friend","child","mom","dad"],from:["me","group","family","mekids"]},

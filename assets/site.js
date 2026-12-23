@@ -92,9 +92,7 @@ function vars(g,given){
       "Screen time is over":["tablet","the show",`<p>${K} was watching a show. It was just getting to the good part.</p><p>"Time's up," said ${G}.</p><p>The screen went dark.</p>`],
       "The tower fell down":["tower","the tower",`<p>${K} had built the best tower ever. It only needed one more block.</p><p>It got one more block.</p>`]}[o.Spark]||["toast","the toast",""];
     Object.assign(o,{SparkImg:S[0],spark:S[1],SparkText:S[2],FurImg:o.Fur.toLowerCase(),Copy:/^Grand/.test(o.Grown)?"Mom and Dad":"Grandma and Grandpa",CopyShort:/^Grand/.test(o.Grown)?"Mom & Dad":"Grandma & Grandpa"});}
-  if(o.Food!==undefined){const F={Broccoli:["It was bumpy, like a very small tree.","a garden after it rains","green","Crunch."],Carrot:["It was smooth, and a little bit cold.","dirt, but in a good way","orange","Crunch."],Tomato:["It was squishy, and then it bounced back.","summer","red","Squish."],Pea:["It rolled away. They had to wait for it to come back.","a very small garden","green","Pop."]}[o.Food]||["","","",""];
-    Object.assign(o,{feel:F[0],smell:F[1],color:F[2],crunch:F[3],FoodKey:o.Food.toLowerCase(),PalKey:{Rice:"rice",Nugget:"nuggets",Toast:"bread"}[o.Pal]||"noodles",SkinKey:{Light:"light",Tan:"tan","Deep brown":"deep"}[o.Skin]||"brown",CutKey:{Long:"long",Curly:"curly","Two puffs":"puffs"}[o.HairCut]||"short",HairKey:{Black:"black",Blond:"blond",Red:"red"}[o.Hair]||"brown",
-      Copy:/^Grand/.test(o.Grown)?"Mom and Dad":"Grandma and Grandpa",CopyShort:/^Grand/.test(o.Grown)?"Mom & Dad":"Grandma & Grandpa"});}
+  if(g.id==="nervous-food")Object.assign(o,{SkinKey:{Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"",Copy:/^Grand/.test(o.Grown)?"Mom and Dad":"Grandma and Grandpa",CopyShort:/^Grand/.test(o.Grown)?"Mom & Dad":"Grandma & Grandpa"});
   if(o.Look!==undefined){const K=esc(o.Kid),G=esc(o.Grown);if(o.Tell===o.Grown)o.Tell="the neighbor";
     const L={"At the shot":["arm","s",`<p>"I want to see it," said ${K}.</p><p>It was a lot smaller than the one ${K} had been thinking about all day.</p>`],"At my grown-up":["coat","s",`<p>${K} picked ${G}.</p><p>${G} had toast crumbs on one sleeve. They'd been there since breakfast.</p>`]}[o.Look]||["ceiling","",`<p>${K} picked the ceiling.</p><p>"There's a duck on your ceiling," said ${K}.</p><p>"That's where we keep it," said ${esc(o.Nurse)}.</p>`];
     Object.assign(o,{LookKey:L[0],LookLay:L[1],LookText:L[2],PetKey:o.SneezeKind==="Cat"?"cat":"dog",SkinKey:{Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"",
@@ -210,12 +208,15 @@ function storyHtml(g,o,h,base){return fill(ownBits(g,o,h,base).replace(/\{(Spark
 /* A picture page can also carry words, and one 2:1 picture can run across both pages:
    left {img:"b16",wide:"l"}, right {img:"b16",wide:"r",html:"<p>...</p>",at:"tr",ink:"dark"}. at: tl t tr bl b br. ink: dark or light. Keep faces and words out of the middle 6%. */
 /* A name set on a blank surface inside a picture (a door sign, a cup): {img:"b3",tags:[{t:"{Kid}",x:62,y:30,w:18,h:6,r:-4,ink:"#3a3340",f:"hand"}]}.
-   x and y are the middle of the surface, w and h its size, all in % of the picture (on a wide picture x and w run 0 to 200). Names are always whole: a long one shrinks to fit w, and only when it would get too small to read does a double name take two lines. f: hand, print or caps. n:[4,5] shows it only for that many children. */
-const TAGF={hand:'"Caveat","Segoe Print",cursive',print:'"Fraunces",Georgia,serif',caps:'"Fraunces",Georgia,serif'};
+   x and y are the middle of the surface, w and h its size, all in % of the picture (on a wide picture x and w run 0 to 200). Names are always whole: a long one shrinks to fit w, and only when it would get too small to read does a double name take two lines. f: hand, print, caps or story (the book's own text letters). n:[4,5] shows it only for that many children. */
+const TAGF={hand:'"Caveat","Segoe Print",cursive',print:'"Fraunces",Georgia,serif',caps:'"Fraunces",Georgia,serif',story:'"Source Serif 4",Georgia,serif'};
+/* fit:true sizes a name by the real widths of its letters (a to z, then A to Z, in 1/100 of the letter size), so a long one fills its card. Only for f hand and story. */
+const TAGW={hand:[44,44,36,40,33,29,36,47,19,21,37,17,56,45,36,38,38,36,34,33,37,33,52,34,34,31,50,52,47,58,53,46,49,57,40,31,50,43,72,61,50,46,50,54,49,46,48,49,72,52,50,52],story:[45,54,43,53,46,32,48,56,27,26,51,27,84,56,50,54,51,39,39,30,54,46,70,46,46,41,61,55,57,64,54,51,60,70,32,33,61,52,81,67,64,51,64,61,47,57,66,61,89,61,59,50]};
+const tagWidth=(l,f)=>[...l.replace(/&[^;]+;/gi,"x")].reduce((n,ch)=>{const c=ch.normalize("NFD")[0],i=/[a-z]/.test(c)?c.charCodeAt(0)-97:/[A-Z]/.test(c)?c.charCodeAt(0)-39:-1;return n+(i<0?(c.charCodeAt(0)>0x2ff&&!/[\u2018-\u201d]/.test(c)?100:35):TAGW[f][i]);},0)/100;
 function storyTags(o,p){if(!p.tags||!p.tags.length)return "";const W=p.wide?200:100;
   return `<svg class="lay name-tags" viewBox="0 0 ${W} 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${p.tags.filter(u=>!u.n||u.n.includes(+o.nn)).map(u=>{const raw=fill(u.t||"{Kid}",o),t=u.f==="caps"?raw.toUpperCase():raw,
-      size=l=>Math.min(u.h||8,(u.w||20)/(Math.max(1,...l.map(x=>[...x.replace(/&[^;]+;/gi,"x")].length))*(u.f==="hand"||!u.f?.46:u.f==="caps"?.74:.58)));
-    let lines=[t],s=size(lines);const m=s<2.2&&/^(\S+?-|\S+)\s?(\S.*)$/.exec(t),two=m&&[m[1],m[2]];
+      size=l=>u.fit?Math.min(u.h||8,(u.w||20)/Math.max(...l.map(x=>tagWidth(x,u.f==="story"?"story":"hand")))):Math.min(u.h||8,(u.w||20)/(Math.max(1,...l.map(x=>[...x.replace(/&[^;]+;/gi,"x")].length))*(u.f==="hand"||!u.f?.46:u.f==="caps"?.74:.58)));
+    let lines=[t],s=size(lines);const m=(u.fit||s<2.2)&&/^(\S+?-|\S+(?=\s))\s*(\S.*)$/.exec(t),two=m&&[m[1],m[2]];
     if(two&&Math.min(size(two),(u.h||8)*.55)>s){lines=two;s=Math.min(size(two),(u.h||8)*.55);}
     return lines.map((l,i)=>{const y=(u.y+(i-(lines.length-1)/2)*s).toFixed(2);return `<text x="${u.x}" y="${y}" font-size="${s.toFixed(2)}" text-anchor="middle" dominant-baseline="central" fill="${u.ink||"#3a3340"}"${u.r?` transform="rotate(${u.r} ${u.x} ${u.y})"`:""} style="font-family:${TAGF[u.f]?TAGF[u.f].replace(/"/g,"'"):TAGF.hand.replace(/"/g,"'")};font-weight:500">${l}</text>`;}).join("");}).join("")}</svg>`;}
 /* The parent's own words and photos inside a page's text:
@@ -232,7 +233,7 @@ const photoSpot=(g,k)=>(g.spots||[]).find(x=>x.k===k&&x.ratio),wordSpot=(g,k)=>(
 function photoFrame(g,k,base,style){const s=photoSpot(g,k),P=window.HHPhotos,p=P&&P.get(k),pr=!!window.HHPrintRun,w=s.win||[0,0,100,100],st=`style="${style||""}"`;if(!p&&pr)return "";
   /* over: the photo goes on something already painted in the picture, so an empty spot leaves the painting alone */
   if(!p&&s.over)return !P?"":`<button type="button" class="ph-slot ph-over" data-ph="${k}" ${st} aria-label="${esc(L("Add your photo","Agregar tu foto"))}: ${esc(L(s.name,s.nameEs))}"><span class="ph-chip">+ ${phChip(s)}</span></button>`;
-  const pic=`<span class="ph-win${p?"":" empty"}" style="left:${w[0]}%;top:${w[1]}%;width:${w[2]}%;height:${w[3]}%">${p?`<img src="${esc(p.url)}" alt="${esc(L("Your photo","Tu foto"))}">`:`<b>+</b><em>${L("Your photo","Tu foto")}</em>`}</span>${s.frame?`<img class="ph-fr" src="${base}${s.frame}.webp" alt="">`:""}`;
+  const pic=`<span class="ph-win${s.round?" round":""}${p?"":" empty"}" style="left:${w[0]}%;top:${w[1]}%;width:${w[2]}%;height:${w[3]}%">${p?`<img src="${esc(p.url)}" alt="${esc(L("Your photo","Tu foto"))}">`:`<b>+</b><em>${L("Your photo","Tu foto")}</em>`}</span>${s.frame?`<img class="ph-fr" src="${base}${s.frame}.webp" alt="">`:""}`;
   return pr||!P?`<div class="ph-slot" ${st}>${pic}</div>`:`<button type="button" class="ph-slot" data-ph="${k}" ${st} aria-label="${esc(p?L("Move or change your photo","Mover o cambiar tu foto"):L("Add your photo","Agregar tu foto"))}: ${esc(L(s.name,s.nameEs))}">${pic}</button>`;}
 const photoLay=(g,p,base)=>!p.ph||!g.spots?"":p.ph.filter(u=>!p.wide||(u.x>=100)===(p.wide==="r")).map(u=>{const W=p.wide?2:1;return photoFrame(g,u.k,base,`left:${u.x/W}%;top:${u.y}%;width:${u.w/W}%;height:${u.h}%${u.r?`;transform:rotate(${u.r}deg)`:""}`);}).join("");
 /* a book made of the customer's own answers (own:true): its spots come from its pages (HHBook.spots), and this is how those pages show them */
@@ -285,7 +286,7 @@ function book(el,g,given,opt){
   const sp=el.querySelector(".spread"),lab=el.querySelector(".pager span"),[b,f]=el.querySelectorAll(".pager button"),note=el.querySelector(".notice");
   let o=V(g,given);
   const lays=p=>storyLays(g,o,p,B),page=p=>M(storyPage(g,o,p,B));
-  if(g.sample.night)el.classList.add("bedtime","night-book");el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);["chalk","ink"].forEach(k=>el.classList.toggle(k+"-book",g.sample.look===k));el.classList.toggle("bleed-book",!!g.sample.bleed);el.classList.toggle("pen-book",g.sample.look==="pen");
+  if(g.sample.night)el.classList.add("bedtime","night-book");el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);["chalk","ink"].forEach(k=>el.classList.toggle(k+"-book",g.sample.look===k));el.classList.toggle("bleed-book",!!g.sample.bleed);el.classList.toggle("pen-book",g.sample.look==="pen");el.classList.toggle("paper-book",g.sample.look==="paper");
   /* phones show one page at a time (q counts single pages), and the page turns over from its left edge */
   let one=false,q=0,P=n*2;
   function show(){const s=SP[i];(SP[i+1]||[]).forEach(p=>lays(p).forEach(u=>{new Image().src=u;}));sp.classList.toggle("one",one);sp.innerHTML=one?page(s[q%2]||s[0]):s.map(page).join("");
@@ -343,7 +344,7 @@ function home(){
 function tryIt(){
   const el=document.getElementById("try-book"),g=el&&G.find(x=>x.id===el.dataset.book);if(!g||!g.spots||!window.HHPhotos)return;
   const box=document.getElementById("try-fields"),go=document.getElementById("try-go"),base=`${root}assets/books/${g.id}/`,given={};
-  el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);el.classList.toggle("bleed-book",!!g.sample.bleed);el.classList.toggle("pen-book",g.sample.look==="pen");
+  el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);el.classList.toggle("bleed-book",!!g.sample.bleed);el.classList.toggle("pen-book",g.sample.look==="pen");el.classList.toggle("paper-book",g.sample.look==="paper");
   box.innerHTML=g.fields.filter(f=>(el.dataset.fields||"Kid").split(",").includes(f.k)).map((f,i)=>fieldHtml(f,undefined,"try"+i)).join("");
   const show=()=>{const o=V(g,given),S=previewSpreads(g,o),pair=[S.find(s=>s.some(p=>p.ph)),S.find(s=>s.some(p=>p.ded))].filter(Boolean);
     el.innerHTML=pair.map(s=>`<div class="spread">${s.map(p=>storyPage(g,o,p,base)).join("")}</div>`).join("");

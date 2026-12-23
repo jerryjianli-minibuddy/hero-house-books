@@ -40,7 +40,6 @@ The same order fields turn on the free pages: `ac=1` name poem, `pat=<favorites>
 Pictures for "Somebody Has to Go First" are drawn by code, so make them at print size first and point the order's `img` at that folder:
 
     node tools/story-art/goes-first.mjs <pictures dir> 1900
-    node tools/story-art/nervous-food.mjs <pictures dir> 1900
 
 - `order.json`: `{"book":"goat-reason","lang":"en","answers":{"Kid":"Nora","Tuck":"Mom"},"img":"print-pictures/goat-reason"}`. `answers` uses the same keys as the form (`fields` in `assets/gifts.js`). Every field needs an answer: a missing one stops the order, so a sample name can never print.
 - `story-book.html` draws each page with the site preview's own page function (`HHPrint.storyPage`). Order: name page, blank, title, the spreads, a page to write on when there is room, colophon. The page count matches the one on the product page. `coverBy:"Starring {Kid}, a bee"` in a book's `sample` puts a small line with the name under the cover title, and `log:["title","column",...]` replaces "Nights we read this" on the page to write on.
@@ -76,13 +75,13 @@ Pictures never contain letters. To put the name on a blank sign, cup or label, a
 {img:"cover",tags:[{t:"{Kid}",x:32,y:83,w:12,h:8,r:-4,ink:"#3a3340",f:"hand"}]}
 ```
 
-`x`,`y` = middle of the blank surface, `w`,`h` = its size, all in % of the picture. On a wide picture x and w run from 0 to 200, and both halves need the same `tags`. `r` tilts it. `f` is `hand` (default), `print` or `caps`. Long names shrink to fit `w`, so try a very long and a very short one.
+`x`,`y` = middle of the blank surface, `w`,`h` = its size, all in % of the picture. On a wide picture x and w run from 0 to 200, and both halves need the same `tags`. `r` tilts it. `f` is `hand` (default), `print`, `caps` or `story` (the book's own text letters). Long names shrink to fit `w`, so try a very long and a very short one. Add `fit:true` (with `f` `hand` or `story`) to size the words by their real letter widths, so a long name fills its card.
 
 ## Adding the parent's own photos, words and colors to a ready-made book
 
 Read the story first and put a spot only where it makes the story better: a photo that belongs in the scene, words somebody in the book would really say. Everything is data in the book's entry in `assets/gifts.js` (the Spanish text lives beside it as `...Es`), plus tokens in the page text. The Goat Who Had a Reason uses all of it.
 
-1. `spots:[...]`, in story order. A photo: `{k:"tree",ratio:1,inch:1.6,frame:"frame-tree",win:[l,t,w,h],name,nameEs,note,noteEs}` (`inch` is its printed width, `win` the opening in the frame picture in %; no `frame` means it fills its place to the edges; `box:"640/800"` is the frame picture's shape if it isn't square). Words: `{k:"night",max:110,stop:true,name,nameEs,note,noteEs,def,defEs}` (`def` is our own line, used until they write theirs; `stop` adds a missing period). Add `over:true` when the photo goes on something already painted in the picture (the torn pieces in Very, Very Old): an empty spot then leaves the painting alone and shows only a small button on the site.
+1. `spots:[...]`, in story order. A photo: `{k:"tree",ratio:1,inch:1.6,frame:"frame-tree",win:[l,t,w,h],name,nameEs,note,noteEs}` (`inch` is its printed width, `win` the opening in the frame picture in %; no `frame` means it fills its place to the edges; `round:true` cuts the photo round, for a pot or a plate; `box:"640/800"` is the frame picture's shape if it isn't square). Words: `{k:"night",max:110,stop:true,name,nameEs,note,noteEs,def,defEs}` (`def` is our own line, used until they write theirs; `stop` adds a missing period). Add `over:true` when the photo goes on something already painted in the picture (the torn pieces in Very, Very Old): an empty spot then leaves the painting alone and shows only a small button on the site.
 2. Where they go:
    - `k:"ded"` photo and words: the first page, across from the title. Nothing else to add.
    - In a picture: `ph:[{k:"tree",x:40,y:7,w:20,h:20}]` (add `r:4` to tilt it) on that page, in % of the picture (x and w run 0 to 200 on a wide one).

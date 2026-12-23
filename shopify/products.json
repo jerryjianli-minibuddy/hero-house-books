@@ -609,6 +609,150 @@
   }
  },
  {
+  "handle": "tell-you-something",
+  "input": {
+   "title": "Can I Tell You Something?",
+   "handle": "tell-you-something",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "coworkers",
+    "coach",
+    "book"
+   ],
+   "descriptionHtml": "<p>One last raised hand from every child in the class. First the thing they'd say out loud. Then the thing under it.</p><p><strong>Hardcover, 8.5 × 8.5 in, a page for every child. Copies for the families from $32</strong></p><h3>How it works</h3><ol><li><strong>Ask the families.</strong> We write the message for your class chat. It asks each child: if you could raise your hand right now, what would you say?</li><li><strong>Put in what comes back.</strong> Paste the class list, then fill in a card for each child, spelled the way they said it.</li><li><strong>Add the year.</strong> What the hands were usually about, and the one time nobody had anything to say. Skip any you like.</li><li><strong>See every page.</strong> Check it with one free round of changes. Then order the teacher's copy and one for each family who wants it.</li></ol><h3>Copies for the families</h3><p>1 to 4 copies: $39.50 each. 5 to 9: $35 each. 10 or more: $32 each. The same book, shipped free in one box.</p>",
+   "seo": {
+    "title": "Can I Tell You Something? | Hero House Books",
+    "description": "One last raised hand from every child in the class. First the thing they'd say out loud. Then the thing under it."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/tell-you-something.webp",
+     "alt": "The book Ms. Rivera, Can I Tell You Something? in bright orange, next to an open copy with a blue page and a gold one",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Copy",
+     "values": [
+      {
+       "name": "Coach's copy"
+      },
+      {
+       "name": "Family copy"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Copy",
+       "name": "Coach's copy"
+      }
+     ],
+     "price": "79.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    },
+    {
+     "optionValues": [
+      {
+       "optionName": "Copy",
+       "name": "Family copy"
+      }
+     ],
+     "price": "39.50",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "everybodys-here",
+  "input": {
+   "title": "Everybody's Here",
+   "handle": "everybodys-here",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "coworkers",
+    "coach",
+    "book"
+   ],
+   "descriptionHtml": "<p>The class takes attendance one last time, and every child says what they were there for. There's one name on the list that never got called.</p><p><strong>Hardcover, 8.5 × 8.5 in, a page for every child. Copies for the families from $32</strong></p><h3>How it works</h3><ol><li><strong>Ask the families.</strong> We write the message for your class chat. Each child finishes one sentence: I was here when.</li><li><strong>Put in what comes back.</strong> Paste the class list, then fill in a card for each child. A photo is a bonus.</li><li><strong>Add the year.</strong> The first morning, the best excuses for being late, and a note from home. Skip any you like.</li><li><strong>See every page.</strong> Check it with one free round of changes. Then order the teacher's copy and one for each family who wants it.</li></ol><h3>Copies for the families</h3><p>1 to 4 copies: $39.50 each. 5 to 9: $35 each. 10 or more: $32 each. The same book, shipped free in one box.</p>",
+   "seo": {
+    "title": "Everybody's Here | Hero House Books",
+    "description": "The class takes attendance one last time, and every child says what they were there for. There's one name on the list that never got called."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/everybodys-here.webp",
+     "alt": "The book Everybody's Here, Ms. Rivera, with the class list and its check boxes on the cover, next to an open copy",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Copy",
+     "values": [
+      {
+       "name": "Coach's copy"
+      },
+      {
+       "name": "Family copy"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Copy",
+       "name": "Coach's copy"
+      }
+     ],
+     "price": "79.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    },
+    {
+     "optionValues": [
+      {
+       "optionName": "Copy",
+       "name": "Family copy"
+      }
+     ],
+     "price": "39.50",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "coach-rules",
   "input": {
    "title": "Coach's Rules",

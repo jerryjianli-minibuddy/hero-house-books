@@ -2,7 +2,7 @@
    The idea: at the parents' meeting nobody wants to coach, and one hand goes up. When the question is asked again at the end, every kid's hand goes up.
    kind:"story". {P1} to {P10} are players' names, in order, starting over on a small team. Only what the coach wears or carries is in color: each picture has a mask file (-c.webp) that takes the team's color. */
 (window.HHBooks=window.HHBooks||{})["how-we-got-coach"]=(()=>{const T="../thank-you-coach/";
- const b={title:"How We Got {Coach}",team:true,kind:"story",styles:[["team","Team colors"]],forLine:"For {Coach}",madeBy:"the {Season} {Team}",
+ const b={title:"How\u00a0We\u00a0Got {Coach}",team:true,kind:"story",styles:[["team","Team colors"]],forLine:"For {Coach}",madeBy:"the {Season} {Team}",
  /* name; what the list says about them (empty = one of ours) */
  players:[["Mateo",""],["Ruby",""],["Owen",""],["Priya",""],["Theo",""],["Zoe",""],["Sam",""],["Lily",""],["Jamal",""],["Nora",""],["Eli",""],["Ava",""]],
  before:[
@@ -20,7 +20,7 @@
  /* shown when the list of names ends on an odd page */
  rollArt:{t:"scene",src:"roll",alt:"Twelve different pairs of small shoes lined up under a bench"},
  after:[
-  [{t:"scene",src:"s5",wide:"l",at:"t",lines:["This is our first practice. {Coach} is the one standing still."],alt:"A field from above, twelve children doing twelve different things"},{t:"scene",src:"s5",wide:"r",alt:""}],
+  [{t:"scene",src:"s5",wide:"l",alt:"A field from above, twelve children doing twelve different things"},{t:"scene",src:"s5",wide:"r",at:"m",lines:["This is our first practice. {Coach} is the one standing still."],alt:""}],
   [{t:"scene",src:"s6",alt:"A hand sliding a whistle into a jacket pocket"},
    {t:"say",lines:["{Coach} looked at the whistle. {Coach} put it in a pocket.","“Let’s start over,” said {Coach}. “Tell me your names.”"]}],
   [{t:"say",lines:["{P1} said it. {P2} sang it. {P3} said it and then spelled it.","{P4} only whispered it.","{Coach} heard it anyway."]},

@@ -1618,6 +1618,9 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 /* They'll Be Here Any Minute: pages from the concert hall and pages from the road have their own paper, and each animal its own ink */
 .day-book .spread .page.hall{background:#f1e6d1}
 .day-book .spread .page.road{background:#fdf6e6}
+.bk-never-bremen{--bb-hot:#7a2142}
+.bk-never-bremen.day-book .page :is(h4,.gn-last){color:var(--bb-hot)}
+.night-book .page .gn-last.cries{font-size:1.4em;white-space:nowrap}
 .spread .page:not(.has-wt) p.let{&.l2{color:#8a4412;font-weight:600}&.l3{color:#2d2b35}&.l4{color:#1f5f47}}
 
 /* ---------- Parents' own photos in a book, and the box to fit them (assets/photos.js) ---------- */

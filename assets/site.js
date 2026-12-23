@@ -229,6 +229,8 @@ const ownBits=(g,o,h,base)=>!g.spots?h:h.replace(/\{if:(\w+)\|([^}]*)\}/g,(m,k,t
    In a picture: {img:"s5",ph:[{k:"wall",x:56.5,y:5,w:38.6,h:30}]}, in % of the picture (x and w run 0 to 200 on a wide one). The spot itself is in the book's spots list. A spot with no frame fills its page to the edges. */
 const photoSpot=(g,k)=>(g.spots||[]).find(x=>x.k===k&&x.ratio),wordSpot=(g,k)=>(g.spots||[]).find(x=>x.k===k&&x.max),photoSpots=g=>(g.spots||[]).filter(x=>x.ratio),wordSpots=g=>(g.spots||[]).filter(x=>x.max);
 function photoFrame(g,k,base,style){const s=photoSpot(g,k),P=window.HHPhotos,p=P&&P.get(k),pr=!!window.HHPrintRun,w=s.win||[0,0,100,100],st=`style="${style||""}"`;if(!p&&pr)return "";
+  /* over: the photo goes on something already painted in the picture, so an empty spot leaves the painting alone */
+  if(!p&&s.over)return !P?"":`<button type="button" class="ph-slot ph-over" data-ph="${k}" ${st} aria-label="${esc(L("Add your photo","Agregar tu foto"))}: ${esc(L(s.name,s.nameEs))}"><span class="ph-chip">+ ${phChip(s)}</span></button>`;
   const pic=`<span class="ph-win${p?"":" empty"}" style="left:${w[0]}%;top:${w[1]}%;width:${w[2]}%;height:${w[3]}%">${p?`<img src="${esc(p.url)}" alt="${esc(L("Your photo","Tu foto"))}">`:`<b>+</b><em>${L("Your photo","Tu foto")}</em>`}</span>${s.frame?`<img class="ph-fr" src="${base}${s.frame}.webp" alt="">`:""}`;
   return pr||!P?`<div class="ph-slot" ${st}>${pic}</div>`:`<button type="button" class="ph-slot" data-ph="${k}" ${st} aria-label="${esc(p?L("Move or change your photo","Mover o cambiar tu foto"):L("Add your photo","Agregar tu foto"))}: ${esc(L(s.name,s.nameEs))}">${pic}</button>`;}
 const photoLay=(g,p,base)=>!p.ph||!g.spots?"":p.ph.filter(u=>!p.wide||(u.x>=100)===(p.wide==="r")).map(u=>{const W=p.wide?2:1;return photoFrame(g,u.k,base,`left:${u.x/W}%;top:${u.y}%;width:${u.w/W}%;height:${u.h}%${u.r?`;transform:rotate(${u.r}deg)`:""}`);}).join("");
@@ -241,7 +243,7 @@ const spotName=(s,o)=>{const v=Object.assign({},o),W=k=>k&&window.HHPhotos?HHPho
 const phChip=s=>s.chip?L(s.chip,s.chipEs):L("Your photo","Tu foto");
 /* the photo page across from the title: the photo and a few words under it */
 function dedPage(g,o,base){const P=window.HHPhotos,own=P&&P.words("ded").trim(),pr=!!window.HHPrintRun,has=P&&P.get("ded");if(pr&&!has&&!own)return `<div class="page"></div>`;
-  return `<div class="page os-ded">${photoFrame(g,"ded",base,"")}<p>${wordsHtml(g,o,"ded")}</p></div>`;}
+  return `<div class="page os-ded">${photoFrame(g,"ded",base,(x=>x&&x.box?`aspect-ratio:${x.box};width:74%`:"")(photoSpot(g,"ded")))}<p>${wordsHtml(g,o,"ded")}</p></div>`;}
 /* the last two pages: a photo that fills the left one, and the parent's words on the right. Left out of the print file when the parent gave neither. */
 const endUsed=g=>!!(g.end&&window.HHPhotos&&(HHPhotos.get(g.end.k)||HHPhotos.words(g.end.k).trim()));
 const endPage=(g,o,p,base)=>p.end==="photo"?`<div class="page ph-full">${photoFrame(g,g.end.k,base,"")}</div>`:`<div class="page end-note"><h4>${fill(L(g.end.title,g.end.titleEs),o)}</h4><p>${wordsHtml(g,o,g.end.k)}</p></div>`;

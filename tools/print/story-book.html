@@ -6,7 +6,7 @@
      ?part=interior|cover [&lang=es] [&w=19&h=10.25&spine=.25] [&check=1 trim and safety lines] -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12222330">
+<link rel="stylesheet" href="../../assets/style.css?v=12230754">
 <style>
 @page{margin:0}
 /* the site hides everything but its gift card when printing */
@@ -46,19 +46,21 @@ body>:not(#out){display:none!important}
 .cv{position:relative;overflow:hidden;background:#1f2a4d;color:#f4ecd6}
 .cv.chalk{background:#141414;color:#f3ead6}
 .cv.day{background:#fff8e8;color:#2b2a3a}
+.cv.pen{background:#86e2b6;color:#1d1d1d}
 .cv .front,.cv .back,.cv .sp{position:absolute;top:0;bottom:0}
 .cv .front{right:0;overflow:hidden}
 .cv .front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cv .front svg.lay{position:absolute;inset:0;width:100%;height:100%}
 .cv .front h1{position:absolute;margin:0;text-align:center;font:600 .82in/1.06 var(--display);letter-spacing:-.01em;color:#fff7e0;text-shadow:0 .02in .12in rgba(5,10,30,.75);text-wrap:balance;overflow-wrap:anywhere}
 .cv.day .front h1{color:#c8321f;text-shadow:none}
+.cv.pen .front h1{color:#1d1d1d}
 .cv .back{left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.3in}
 .cv .back p{margin:0;max-width:5.6in;font:400 .27in/1.5 var(--story)}.cv .back p.m{font-size:.18in;opacity:.8}
 .cv .sp{display:flex;align-items:center;justify-content:center}
 .cv .sp span{writing-mode:vertical-rl;font:600 .13in/1 var(--display);white-space:nowrap}
 .check .cv .board{position:absolute;outline:1px dashed red}
 </style></head><body><div id="out"></div>
-<script src="../../assets/art.js?v=12222330"></script><script src="../../assets/gifts.js?v=12222330"></script><script src="../../assets/es.js?v=12222330"></script><script src="../../assets/photos.js?v=12222330"></script><script src="order.js"></script><script src="../../assets/site.js?v=12222330"></script>
+<script src="../../assets/art.js?v=12230754"></script><script src="../../assets/gifts.js?v=12230754"></script><script src="../../assets/es.js?v=12230754"></script><script src="../../assets/photos.js?v=12230754"></script><script src="order.js"></script><script src="../../assets/site.js?v=12230754"></script>
 <script>
 (async()=>{
 const q=new URLSearchParams(location.search),O=window.ORDER||{book:q.get("book")||"goat-reason",answers:{}},P=window.HHPrint,g0=P.gift(O.book),L=P.L;
@@ -69,7 +71,7 @@ const g=O.custom?P.customGift(P.esGift(g0),O):P.esGift(g0),given=O.answers||{},o
 if(g0.draft)problems.push("This book is still a draft: its pictures aren't finished");
 /* a missing answer would print the sample's name, so it stops the order */
 if(window.ORDER)g0.fields.filter(f=>!f.sibling||!f.min||f.min<=+o.nn).forEach(f=>{const v=String(given[f.k]??"").trim();if(!v)problems.push(`No answer for "${f.label}"`);else if(f.opts&&!f.opts.includes(v))problems.push(`"${v}" is not a choice for "${f.label}"`);else if(v.length>(f.max||40))problems.push(`"${f.label}" is longer than ${f.max||40} letters and would be cut`);});
-const cls=`bedtime night-book${g0.sample.big?" big-words":""}${g0.sample.day?" day-book":""}${g0.sample.bleed?" bleed-book":""}${g0.sample.look==="chalk"?" chalk-book":""} bk-${g0.id}`,S=P.storySpreads(g,o);
+const cls=`bedtime night-book${g0.sample.big?" big-words":""}${g0.sample.day?" day-book":""}${g0.sample.bleed?" bleed-book":""}${g0.sample.look==="chalk"?" chalk-book":""}${g0.sample.look==="pen"?" pen-book":""} bk-${g0.id}`,S=P.storySpreads(g,o);
 const esc=t=>P.fill("{x}",{x:t}),x=(c,h)=>`<div class="page ${c}">${h}</div>`;
 if(part==="interior"){
   /* 1 name page, 2 blank, 3 title page, then every spread as designed (left pages even), then the colophon, a page to write on, and blanks up to the page count we sell */
@@ -87,7 +89,7 @@ if(part==="interior"){
 }else{
   const W=+q.get("w")||19,H=+q.get("h")||10.25,sp=+q.get("spine")||.25,wrap=.75,fw=(W-sp)/2,t=P.fill(g.sample.title,o).replace(/[\w’']+-[\w’']+/g,'<span style="white-space:nowrap">$&</span>');
   document.head.insertAdjacentHTML("beforeend",`<style>@page{size:${W}in ${H}in}</style>`);
-  out.innerHTML=`<div class="cv${g0.sample.day&&g0.sample.coverInk!=="light"?" day":""}${g0.sample.look==="chalk"?" chalk":""}" style="width:${W}in;height:${H}in"><div class="back" style="width:${fw}in;padding:0 ${wrap+.3}in;box-sizing:border-box"><p>${P.fill((P.ES?g0.backEs:g0.back)||g.sample.title,o)}</p><p class="m">Hero House Books</p></div>
+  out.innerHTML=`<div class="cv${g0.sample.day&&g0.sample.coverInk!=="light"?" day":""}${g0.sample.look==="chalk"?" chalk":""}${g0.sample.look==="pen"?" pen":""}" style="width:${W}in;height:${H}in"><div class="back" style="width:${fw}in;padding:0 ${wrap+.3}in;box-sizing:border-box"><p>${P.fill((P.ES?g0.backEs:g0.back)||g.sample.title,o)}</p><p class="m">Hero House Books</p></div>
    <div class="sp" style="left:${fw}in;width:${sp}in"><span>${t}</span></div><div class="front" style="width:${fw}in"><img src="${base}${P.fill(S[0][0].img,o)}.webp" alt="">${S[0][0].lay||S[0][0].tags?[...new DOMParser().parseFromString(P.storyPage(g,o,S[0][0],base),"text/html").querySelectorAll(".lay")].map(i=>i.outerHTML).join(""):""}<h1 style="left:.5in;right:${wrap+.5}in;top:${wrap+.55}in">${t}</h1></div>
    ${[0,fw+sp].map((l,i)=>`<div class="board" style="left:${i?l:wrap}in;top:${wrap}in;width:${fw-wrap}in;height:${H-2*wrap}in"></div>`).join("")}</div>`;
 }

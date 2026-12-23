@@ -96,8 +96,8 @@ function vars(g,given){
     Object.assign(o,{feel:F[0],smell:F[1],color:F[2],crunch:F[3],FoodKey:o.Food.toLowerCase(),PalKey:{Rice:"rice",Nugget:"nuggets",Toast:"bread"}[o.Pal]||"noodles",SkinKey:{Light:"light",Tan:"tan","Deep brown":"deep"}[o.Skin]||"brown",CutKey:{Long:"long",Curly:"curly","Two puffs":"puffs"}[o.HairCut]||"short",HairKey:{Black:"black",Blond:"blond",Red:"red"}[o.Hair]||"brown",
       Copy:/^Grand/.test(o.Grown)?"Mom and Dad":"Grandma and Grandpa",CopyShort:/^Grand/.test(o.Grown)?"Mom & Dad":"Grandma & Grandpa"});}
   if(o.Look!==undefined){const K=esc(o.Kid),G=esc(o.Grown);if(o.Tell===o.Grown)o.Tell="the neighbor";
-    const L={"At the shot":["at","",`<p>"I want to see it," said ${K}.</p><p>It was a lot smaller than the one ${K} had been thinking about all day.</p>`],"At my grown-up":["grown","s",`<p>${K} picked ${G}.</p><p>${G} had toast crumbs on one sleeve. They'd been there since breakfast.</p>`]}[o.Look]||["ceiling","",`<p>${K} picked the ceiling. There was a spot up there, just like a duck.</p><p>Nobody knew how you spill something on a ceiling.</p>`];
-    Object.assign(o,{LookKey:L[0],LookLay:L[1],LookText:L[2],BandKey:o.Band.toLowerCase(),PetKey:o.SneezeKind==="Cat"?"cat":"dog",SkinKey:{Light:"light",Tan:"tan","Deep brown":"deep"}[o.Skin]||"brown",CutKey:{Long:"long",Curly:"curly","Two puffs":"puffs"}[o.HairCut]||"short",HairKey:{Black:"black",Blond:"blond",Red:"red"}[o.Hair]||"brown",
+    const L={"At the shot":["arm","s",`<p>"I want to see it," said ${K}.</p><p>It was a lot smaller than the one ${K} had been thinking about all day.</p>`],"At my grown-up":["coat","s",`<p>${K} picked ${G}.</p><p>${G} had toast crumbs on one sleeve. They'd been there since breakfast.</p>`]}[o.Look]||["ceiling","",`<p>${K} picked the ceiling.</p><p>"There's a duck on your ceiling," said ${K}.</p><p>"That's where we keep it," said ${esc(o.Nurse)}.</p>`];
+    Object.assign(o,{LookKey:L[0],LookLay:L[1],LookText:L[2],PetKey:o.SneezeKind==="Cat"?"cat":"dog",SkinKey:{Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"",
       Copy:/^Grand/.test(o.Grown)?"Mom and Dad":"Grandma and Grandpa",CopyShort:/^Grand/.test(o.Grown)?"Mom & Dad":"Grandma & Grandpa"});}
   if(o.Sore!==undefined){const g=/^(Mom|Mama)/.test(o.Grown)?"mom":/^(Dad|Papa)/.test(o.Grown)?"dad":o.Grown.toLowerCase();
     Object.assign(o,{game:{Checkers:"checkers","A matching game":"the matching game","A board game":"a board game"}[o.Game]||"cards",GameKey:{Checkers:"checkers","A matching game":"matching","A board game":"board"}[o.Game]||"cards",SkinKey:{Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"",CutKey:{Long:"long",Curly:"curly","Two puffs":"puffs"}[o.HairCut]||"short",HairKey:{Black:"black",Blond:"blond",Red:"red"}[o.Hair]||"brown",
@@ -285,7 +285,7 @@ function book(el,g,given,opt){
   const sp=el.querySelector(".spread"),lab=el.querySelector(".pager span"),[b,f]=el.querySelectorAll(".pager button"),note=el.querySelector(".notice");
   let o=V(g,given);
   const lays=p=>storyLays(g,o,p,B),page=p=>M(storyPage(g,o,p,B));
-  if(g.sample.night)el.classList.add("bedtime","night-book");el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);el.classList.toggle("chalk-book",g.sample.look==="chalk");el.classList.toggle("bleed-book",!!g.sample.bleed);
+  if(g.sample.night)el.classList.add("bedtime","night-book");el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);el.classList.toggle("chalk-book",g.sample.look==="chalk");el.classList.toggle("bleed-book",!!g.sample.bleed);el.classList.toggle("pen-book",g.sample.look==="pen");
   /* phones show one page at a time (q counts single pages), and the page turns over from its left edge */
   let one=false,q=0,P=n*2;
   function show(){const s=SP[i];(SP[i+1]||[]).forEach(p=>lays(p).forEach(u=>{new Image().src=u;}));sp.classList.toggle("one",one);sp.innerHTML=one?page(s[q%2]||s[0]):s.map(page).join("");
@@ -343,7 +343,7 @@ function home(){
 function tryIt(){
   const el=document.getElementById("try-book"),g=el&&G.find(x=>x.id===el.dataset.book);if(!g||!g.spots||!window.HHPhotos)return;
   const box=document.getElementById("try-fields"),go=document.getElementById("try-go"),base=`${root}assets/books/${g.id}/`,given={};
-  el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);el.classList.toggle("bleed-book",!!g.sample.bleed);
+  el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);el.classList.toggle("bleed-book",!!g.sample.bleed);el.classList.toggle("pen-book",g.sample.look==="pen");
   box.innerHTML=g.fields.filter(f=>(el.dataset.fields||"Kid").split(",").includes(f.k)).map((f,i)=>fieldHtml(f,undefined,"try"+i)).join("");
   const show=()=>{const o=V(g,given),S=previewSpreads(g,o),pair=[S.find(s=>s.some(p=>p.ph)),S.find(s=>s.some(p=>p.ded))].filter(Boolean);
     el.innerHTML=pair.map(s=>`<div class="spread">${s.map(p=>storyPage(g,o,p,base)).join("")}</div>`).join("");

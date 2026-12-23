@@ -18,7 +18,7 @@
   [{t:"say",lines:["They gave {Coach} a whistle, a bag of balls, a key that didn’t open anything, and a list.","We were the list."]},
    {t:"scene",src:"s4",alt:"A tower of balls, cones and a folding chair with two legs under it"}]],
  /* shown when the list of names ends on an odd page */
- rollArt:{t:"scene",src:"roll",alt:"Twelve different pairs of small shoes lined up under a bench"},
+ rollArt:{t:"scene",src:"roll",alt:"Twelve different pairs of small shoes lined up on a bench"},
  after:[
   [{t:"scene",src:"s5",wide:"l",alt:"A field from above, twelve children doing twelve different things"},{t:"scene",src:"s5",wide:"r",at:"m",lines:["This is our first practice. {Coach} is the one standing still."],alt:""}],
   [{t:"scene",src:"s6",alt:"A hand sliding a whistle into a jacket pocket"},
@@ -27,8 +27,8 @@
    {t:"scene",src:"s7",alt:"Children’s faces leaning in around their crouching coach, all talking at once"}],
   [{t:"scene",src:"s8",wide:"l",band:true,lines:["It rained, and {Coach} came. It was a hundred degrees, and {Coach} came."],alt:"The coach in rain, in sun, and alone on an empty field"},{t:"scene",src:"s8",wide:"r",band:true,lines:["Once they moved the game and forgot to tell us. {Coach} came to that one too."],alt:""}],
   [{t:"scene",src:"s9",alt:"Two big hands holding a tiny tooth on a napkin"},
-   {t:"say",lines:["Here is what nobody says at the meeting. Coaching is mostly shoelaces.","It’s knowing that {P5} needs a joke and {P6} needs a minute.","It’s holding {P7}’s tooth until the game is over."]}],
-  [{t:"say",lines:["Then came the big game.","Ask {P8}, and we won. Ask {P9}, and it was close.","Ask {P10}, and there was a bird."]},
+   {t:"say",lines:["Here is what nobody says at the meeting. Coaching is mostly shoelaces.","It’s knowing that {P5} needs a joke and {P6} needs a minute.","It’s holding {P9}’s tooth until the game is over."]}],
+  [{t:"say",lines:["Then came the big game.","Ask {P8}, and we won. Ask {P7}, and it was close.","Ask {P10}, and there was a bird."]},
    {t:"scene",src:"s10",alt:"A child nose to beak with a small bird while the others cheer far away"}],
   [{t:"scene",src:"s11",wide:"l",at:"t",lines:["At the end of the season, there was one more meeting. This time, we went."],alt:"The same cafeteria chairs, now with children on them"},{t:"scene",src:"s11",wide:"r",at:"t",lines:["“Who wants {Coach}?” said the woman with the clipboard."],alt:""}],
   [{t:"scene",src:"s12",wide:"l",alt:"Every child’s hand in the air"},{t:"scene",src:"s12",wide:"r",alt:""}],

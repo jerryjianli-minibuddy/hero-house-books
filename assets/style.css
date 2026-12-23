@@ -2078,3 +2078,4 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .night-book .page.hd.lit{background:#ffd24a;color:#3a1c2c}.night-book .page.hd svg.big{position:absolute;top:9%;height:82%;width:87%;overflow:visible}.night-book .page.hd svg.big text{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:700;fill:#d6304a}
 .night-book .page.hd.rt svg.big{right:8.4%}.night-book .page.hd.lf svg.big{left:8.4%}
 .night-book .page.hd.front h4{font-size:3.5em;line-height:1;color:#ffd24a;margin:0}.night-book .page.hd.front p.how{font-size:1em;font-weight:400;line-height:1.45;margin:1.4em 0 0;color:#fff}
+@media (min-width:760px){.opts[aria-label="What you have"]{grid-template-columns:repeat(3,1fr)}}

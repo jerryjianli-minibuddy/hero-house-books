@@ -1190,7 +1190,7 @@ function chooser(){
   function extrasFor(g,v){
     const x=[],b=ans.budget,tight=b==="50",o=vars(g,v);
     if(ans.occ==="lunar"&&g.id==="in-my-words")x.push({k:"edn",label:"Lunar New Year edition",sub:"Red-and-gold cover, Year of the Goat, and a red-envelope wish page from the kids.",price:0,on:true,why:"For Lunar New Year"});
-    if(biOk(g)&&(has("lang")||(ans.occ==="lunar"&&g.id==="in-my-words")))x.push({k:"bi",label:"Make it bilingual",sub:"Every page in English with Chinese or Spanish beside it, translated by a person, in every copy.",price:BI,on:has("lang"),why:has("lang")?"Someone reads Chinese or Spanish first":"Grandparents can read it in their own language"});
+    if(biOk(g)&&ans.occ==="lunar"&&g.id==="in-my-words")x.push({k:"bi",label:"Make it bilingual",sub:"Every page in English with Chinese or Spanish beside it, translated by a person, in every copy.",price:BI,on:false,why:"Grandparents can read it in their own language"});
     if(g.gcopy&&!tight&&(/^(mom|dad)$/.test(ans.to||"")||/^(grandma|grandpa)$/.test(ans.to||"")))x.push({k:"two",v:"copy",label:`A copy for ${o.CopyShort||"Grandma & Grandpa"}`,sub:"The same book, so they get their own. Half off.",price:half(g),on:b==="80"||b==="100"||b==="any"});
     if(voiceOk(g)&&(has("voices")||/^(grandma|grandpa)$/.test(ans.to||"")))x.push({k:"voice",label:"Add their voice",sub:"A code in the book plays the recording, so you hear them say it.",price:VOICE,on:has("voices"),why:"You have voices to keep"});
     if(heirOk(g)&&b==="any")x.push({k:"ed",label:"Heirloom edition",sub:"Navy linen cover, the name in gold foil on the spine, larger 8.5 × 11 in pages.",price:HEIR-g.price,on:false});

@@ -539,7 +539,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}},
  /* The sibling collection (Jian, Dec 21): every child's name is in the story, two to five of them, oldest to youngest.
     A spread with n:[...] is only in books for that many children. The words and pictures never depend on boys, girls or ages. */
- {id:"voted-to-keep", siblings:true, draft:true, sibCard:["From all the kids, to one grown-up","A secret meeting under the kitchen table. There's one thing on the list, and it's you."], back:"The meeting was held under the kitchen table. {A} was not invited.", gcopy:true, multi:true, name:"We Voted to Keep You", short:"Nora, Sam and June Voted to Keep Dad",
+ {id:"voted-to-keep", siblings:true, photo:"The book Nora, Sam and June Voted to Keep Dad on a bedroom table beside a warm lamp, with a copy open to four hands raised in the flashlight under the table", sibCard:["From all the kids, to one grown-up","A secret meeting under the kitchen table. There's one thing on the list, and it's you."], back:"The meeting was held under the kitchen table. {VoteFor} was not invited.", gcopy:true, multi:true, name:"We Voted to Keep You", short:"Nora, Sam and June Voted to Keep Dad",
  tags:["kids","parents"], forLine:"From all the kids to one grown-up, ages 4 to 9", card:"kidSun",
  tagline:"Your kids hold a secret meeting under the kitchen table. There's one thing on the list, and it's you. The complaints take four pages.",
  price:59, priceNote:"Hardcover, 8.5 × 8.5 in, 34 pages, one story with every kid's name, free shipping at $69",

@@ -6,7 +6,7 @@
      ?part=interior|cover [&lang=es] [&w=19&h=10.25&spine=.25] [&check=1 trim and safety lines] -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12240015">
+<link rel="stylesheet" href="../../assets/style.css?v=12240020">
 <style>
 @page{margin:0}
 /* the site hides everything but its gift card when printing */
@@ -27,7 +27,7 @@ body>:not(#out){display:none!important}
 .ppg.bk-keys-asleep .spread .page{font-size:calc(.595in*var(--fit,1))}
 .ppg .spread .page.goat-log{font-size:calc(.51in*var(--fit,1))}
 .ppg.bk-other-sock .spread .page:not(.os-night){background:#f8f3e7}
-.ppg .spread .page::before{display:none}
+.ppg .spread .page::before{display:none}.ppg .spread .page.rd.sg::before{display:block}
 /* A picture across both pages prints a little past the fold on each side, so nothing is lost where the pages meet. */
 .ppg .spread .page.wide-l,.ppg .spread .page.wide-r{position:absolute;padding:0}
 .ppg .page.wide-l>img,.ppg .page.wide-r>img,.ppg .page.wide-l>.lay-box,.ppg .page.wide-r>.lay-box{width:17.25in}
@@ -70,7 +70,11 @@ body>:not(#out){display:none!important}
 .cv.type.bk-a-pear{background:#c9d64b;color:#2d3a08}.cv.type.bk-a-pear .front h1{color:#2d3a08}
 .cv.type.bk-socks{background:#ffd640;color:#1f4fb0}.cv.type.bk-socks .front h1{color:#1f4fb0;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.03em}
 .cv.type.bk-shh{background:#1c1424;color:#ffd24a}.cv.type.bk-shh .front h1{color:#ffd24a}
+.cv.type.bk-starts-with-u{background:#0b6b4a;color:#fff}.cv.type.bk-starts-with-u .front h1{color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.02em}
+.cv.type.bk-applause{background:#6d1a2d;color:#fbeedb}.cv.type.bk-applause .front h1{color:#fbeedb}
 .cv.type.bk-call-back{background:#2a2140;color:#fbeedd}.cv.type.bk-call-back .front h1{color:#fbeedd}
+.cv.bk-you-were-right{background:#c9301f;color:#fbf5e4}.cv.bk-you-were-right .front h1{color:#22211d;text-shadow:none}
+.cv.bk-step-over{background:#f3dfa6;color:#33302a}.cv.bk-step-over .front{background:#f6f6f2}.cv.bk-step-over .front img{inset:auto auto .5in .75in;width:calc(100% - 2.25in);height:auto}.cv.bk-step-over .front h1{color:#2b2a29;text-shadow:none;top:1.02in!important}
 .cv.bk-eight-oh-one{background:#222a66;color:#f6f7f1}.cv.bk-eight-oh-one .front h1{left:3.02in!important;right:.85in!important;top:.58in!important}
 .cv.bk-disappear{background:#114b5f;color:#fff3dc}.cv.bk-disappear .front h1{top:.8in!important}.ppg.bk-disappear .wt.at-t,.bk-disappear .ppg .wt.at-t{top:.45in}
 .cv.bk-big-bedtime{background:#1b2b50;color:#fff3dc}.cv.bk-first-big-bedtime{background:#ce543c;color:#fff3dc}
@@ -82,7 +86,7 @@ body>:not(#out){display:none!important}
 .cv .sp span{writing-mode:vertical-rl;text-orientation:sideways;font:600 .13in/1 var(--display);white-space:nowrap}
 .check .cv .board{position:absolute;outline:1px dashed red}
 </style></head><body><div id="out"></div>
-<script src="../../assets/art.js?v=12240015"></script><script src="../../assets/gifts.js?v=12240015"></script><script src="../../assets/es.js?v=12240015"></script><script src="../../assets/photos.js?v=12240015"></script><script src="order.js"></script><script src="../../assets/site.js?v=12240015"></script>
+<script src="../../assets/art.js?v=12240020"></script><script src="../../assets/gifts.js?v=12240020"></script><script src="../../assets/es.js?v=12240020"></script><script src="../../assets/photos.js?v=12240020"></script><script src="order.js"></script><script src="../../assets/site.js?v=12240020"></script>
 <script>
 (async()=>{
 const q=new URLSearchParams(location.search),O=window.ORDER||{book:q.get("book")||"goat-reason",answers:{}},P=window.HHPrint,g0=P.gift(O.book),L=P.L;

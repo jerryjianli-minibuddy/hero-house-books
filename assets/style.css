@@ -2182,3 +2182,28 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .hb-fs .hb-readers{justify-content:center;margin:10px 0 0;position:absolute;left:0;bottom:0}
 .hb-fs .hb-readers em{display:none}
 .hb-fs .hb-readers .hb-read{height:36px;width:auto}
+/* Something That Starts with U: a guessing game in the car. No pictures, they'd give it away. The letters are highway signs. */
+.night-book .page.rd{position:relative;justify-content:center;background:#f4f3ee;color:#20302a}.night-book .page.rd p{font-size:1.45em;line-height:1.35;margin:0 0 .6em}
+.night-book .page.rd.gas{background:#f8ead0}.night-book .page.rd.eve{background:#b9c4d2;color:#1d2836}.night-book .page.rd.night{background:#1d2f4f;color:#eaf0fa}.night-book .page.rd.lamp{background:#ffe09a;color:#33260c}
+.night-book .page.rd.sg{background:#0b6b4a;color:#fff}.night-book .page.rd.sg::before{content:"";position:absolute;inset:5.5%;border:.22em solid #fff;border-radius:1.1em;pointer-events:none}
+.night-book .page.rd svg.big{position:absolute;inset:10%;width:80%;height:80%;overflow:visible}.night-book .page.rd svg.big text{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:700;fill:#fff}
+.night-book .page.rd.sg p.pl{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:4.6em;line-height:1;margin:0;padding-left:.12em}.night-book .page.rd.sg p.sm{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:600;font-size:1.5em;margin:.5em 0 0;padding-left:.4em}
+.night-book .page.rd.front h4{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:2.9em;line-height:1.03;letter-spacing:-.02em;color:#fff;margin:0;padding-left:.2em}
+/* Please Hold Your Applause: a graduation from the last row, so there are only names to hear. Every name is the same size until the family's own. */
+.night-book .page.gr{position:relative;justify-content:center;background:#faf5e9;color:#2b2326}.night-book .page.gr p{font-size:1.45em;line-height:1.35;margin:0 0 .6em}
+.night-book .page.gr.call{background:#6d1a2d;color:#fbeedb;text-align:center}.night-book .page.gr.call p{margin:0}.night-book .page.gr p.nm{font-family:"Fraunces",serif;font-weight:500;font-size:1.5em;line-height:2.1}.night-book .page.gr p.so{font-size:1.02em;font-style:italic;line-height:1.3;color:#f0bf5a;margin:0 0 1.1em}
+.night-book .page.gr p.pa{font-family:"Fraunces",serif;font-weight:500;font-size:1.9em;line-height:1.35}
+.night-book .page.gr.yell{background:#f5b82e;color:#6d1a2d}.night-book .page.gr svg.big{position:absolute;top:9%;height:82%;width:84%;overflow:visible}.night-book .page.gr.rt svg.big{right:8%}.night-book .page.gr.lf svg.big{left:8%}
+.night-book .page.gr svg.big text{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:700;fill:currentColor;text-transform:uppercase}.night-book .page.gr.yell.rt{background:#6d1a2d;color:#f5b82e}
+.night-book .page.gr.front{text-align:left}.night-book .page.gr.front h4{font-size:3.4em;line-height:1.02;color:#fbeedb;margin:0}
+/* You Were Right: the paper of an old newspaper, like its pictures. We Still Step Over You: the white of its drawings, so they have no edges. */
+.bk-you-were-right .spread,.bk-you-were-right .spread .page{background:#ece5d3;color:#22211d}
+.bk-you-were-right .page h4{color:#22211d}.bk-you-were-right .page .small{color:#5f5a4c}
+.bk-step-over .spread,.bk-step-over .spread .page{background:#f6f6f2;color:#2b2a29}
+.bk-step-over .page h4{color:#2b2a29}
+.bk-step-over .page:not(.doing):not(.ph-below):not(.x-mid):not(.x-log):not(.img-page) p:not([class]){font-size:1.14em}.bk-step-over .page .wt p:not([class]){font-size:1.14em}.bk-step-over .page .wt.at-tr p:not([class]){font-size:1.36em}
+.bk-step-over .wt.at-bl,.bk-step-over .wt.at-br{left:7%;right:7%;bottom:5.5%}.bk-step-over .wt.at-bl{right:36%}.bk-step-over .wt.at-br{text-align:right}
+/* home page ring: the menu category under the mouse. The dimming sits on the faces, because a filter on the book itself would flatten it. */
+.rb .f{transition:filter .3s var(--ease-out)}
+.lit .rb:not(.on) .f{filter:brightness(.62)}
+@media (prefers-reduced-motion:reduce){.rb .f{transition:none}}

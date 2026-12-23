@@ -1943,3 +1943,6 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .p-bar.on{transform:none;visibility:visible;transition:transform .25s var(--ease-out)}
 .p-bar span{min-width:0;line-height:1.3}.p-bar b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.p-bar small{color:var(--muted);font-size:14px}.p-bar .btn{flex:none}}
 @media (prefers-reduced-motion:reduce){.p-bar,.p-bar.on{transition:none}}
+.night-book .page p.shout{font-family:var(--hand);font-weight:700;font-size:1.9em;line-height:1.1}.book .nb{white-space:nowrap}
+.night-book .page .card p.pcl{font-size:1.6em;margin:.3em 0}.night-book .page .card p.pcl.big{font-size:2.1em}
+.night-book .page table.drawer.inline{table-layout:fixed;width:100%}.night-book .page table.drawer.inline td{white-space:normal}.night-book .page table.drawer.inline td:first-child{width:48%}

@@ -1962,5 +1962,172 @@
     }
    ]
   }
+ },
+ {
+  "handle": "we-voted-to-keep-you",
+  "input": {
+   "title": "We Voted to Keep You",
+   "handle": "we-voted-to-keep-you",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "siblings",
+    "book"
+   ],
+   "descriptionHtml": "<p>Your kids hold a secret meeting under the kitchen table. There&rsquo;s one thing on the list, and it&rsquo;s you. The complaints take four pages.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for ages 4 to 9, two to five kids</strong></p><p>Kids don&rsquo;t often say what they like about you. Here they say it to each other, under a table, because they think you can&rsquo;t hear.</p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> The kids&rsquo; names, who it&rsquo;s about, what that person always says and what they make.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>Your own photos on the first page and at the end, if you like</li><li>One story, about seven minutes read aloud</li><li>Every kid speaks, and every kid votes</li><li>A last page with lines for the kids to sign</li><li>One cracker</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>How many kids can be in it?</strong><br>Two to five. Each one has lines in the story or signs the last page.</p><p><strong>Do the kids look like mine?</strong><br>The meeting is in the dark, under a tablecloth, so you see flashlights and shadows. Anybody can be under there.</p><p><strong>Can it be about Grandma, or a stepparent?</strong><br>Yes. Type whatever the kids call them.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "We Voted to Keep You | Hero House Books",
+    "description": "A birthday or Father’s Day book from all the kids: they hold a secret meeting about keeping you, and vote."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/voted-to-keep.webp",
+     "alt": "The book Nora, Sam and June Voted to Keep Dad on a bedroom table beside a warm lamp, with a copy open to four hands raised in the flashlight under the table",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "59.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "the-oldest-quits",
+  "input": {
+   "title": "The Oldest Quits",
+   "handle": "the-oldest-quits",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "siblings",
+    "book"
+   ],
+   "descriptionHtml": "<p>Being the oldest is a lot of work, so your oldest quits. The others put up a sign and start interviewing. There&rsquo;s a goose, a man in a very good suit, and a bear who&rsquo;s almost perfect.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for ages 4 to 8, two to five kids</strong></p><p>Nobody asks the oldest if they want the job. This book lets them quit, and lets the little ones find out what the job was.</p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> The kids&rsquo; names, and the words that make them fall on the floor.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>Your own photos on the first page and at the end, if you like</li><li>One story, about seven minutes read aloud</li><li>Every kid&rsquo;s name, and the oldest in the middle of it</li><li>Your family&rsquo;s own joke, which the bear doesn&rsquo;t get</li><li>A goose</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does it have to be the oldest who quits?</strong><br>Whoever you put first quits. If your youngest is the one in charge, put them first and tell us.</p><p><strong>Do the kids look like mine?</strong><br>You pick a skin tone. The oldest wears a blue whale hood or a blanket, so the hair stays covered. The others are on our side of the table, so you see what they see.</p><p><strong>What if our joke is a little gross?</strong><br>Then it&rsquo;s probably the right one. We print it if it&rsquo;s kind.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "The Oldest Quits | Hero House Books",
+    "description": "A funny personalized book for siblings. The oldest quits, and the others interview a goose, a man in a suit and a bear."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/oldest-quits.webp",
+     "alt": "The book Nora Quits on a bedroom table beside a warm lamp, with a copy open to a kind gray bear at a job interview, a blue whale hood on one ear",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "59.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "very-very-old",
+  "input": {
+   "title": "Very, Very Old",
+   "handle": "very-very-old",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "siblings",
+    "book"
+   ],
+   "descriptionHtml": "<p>It&rsquo;s about eighty years from now. Your kids are very, very old. They&rsquo;re still arguing about whose turn it is to push the button.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for ages 5 to 9, two to five kids</strong></p><p>A brother or sister is probably the person your child will know the longest. That&rsquo;s hard to explain to somebody who&rsquo;s five and has just been pushed. This book shows them instead.</p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> The kids&rsquo; names, a place they&rsquo;ve been together, and who sings at your house. Add your own photos and words if you like.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about seven minutes read aloud</li><li>Every kid&rsquo;s name, about eighty years from now</li><li>Up to three of your own photos: the first page, the day they put back together piece by piece, and one that fills a page at the end</li><li>Your own words in four places, down to a line of the song only your family knows</li><li>The truth about the lamp</li><li>A flashlight game to try tonight</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Is it sad?</strong><br>It&rsquo;s mostly about a bus seat. There&rsquo;s one quiet page in the rain, and then somebody breathes too loudly.</p><p><strong>Does anybody die in it?</strong><br>No. The parents aren&rsquo;t in the future part, and nobody says why. If you&rsquo;d like that page softer, tell us and we&rsquo;ll change it.</p><p><strong>Do they look like my kids?</strong><br>You pick one skin tone for the family. Everybody is very old and it&rsquo;s cold out, so hats and scarves cover the hair.</p><p><strong>Do I have to add photos?</strong><br>No. If you leave one out, the book closes up around it, and the torn picture on the table stays the one we painted.</p><p><strong>Can I get this for my own sister?</strong><br>Please do. The book is just as true at forty.</p>",
+   "seo": {
+    "title": "Very, Very Old | Hero House Books",
+    "description": "A funny personalized book for siblings: your kids at eighty-nine, still arguing about the window seat."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/very-old.webp",
+     "alt": "The book Nora, Sam and June Are Very, Very Old on a bedroom table beside a warm lamp, with a copy open to two old siblings nose to nose on a bus",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "59.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

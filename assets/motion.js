@@ -338,13 +338,18 @@ ready(()=>{
     const iT=info.querySelector(".ring-text"),iB=iT.querySelector("b"),iS=iT.querySelector("span"),iGo=iT.querySelector(".btn"),iSee=iT.querySelector(".ring-link");
     let ang=-first*step,target=ang,vel=0,drag=null,moved=0,raf=0,cur=-1,R=300,u=150,idleT=0,hover=false,t0=performance.now();
     const size=()=>{const W=stage.clientWidth;u=Math.round(Math.max(132,Math.min(250,W*.27)));R=Math.round(Math.min(W*.52,u*2.6));stage.style.setProperty("--u",u+"px");stage.style.setProperty("--R",R+"px");};
-    const idx=a=>((Math.round(-a/step)%n)+n)%n;
+    /* every book has a place on the ring: slot is where it is now, home is where it is going, order says which book is at each place */
+    let order=items.map((_,i)=>i),lit=null;const slot=items.map((_,i)=>i),home=items.map((_,i)=>i);
+    const wrap=d=>((d+n/2)%n+n)%n-n/2,place=o=>{order=o;o.forEach((b,at)=>{home[b]=at;});if(reduce)home.forEach((h,i)=>{slot[i]=h;});};
+    const idx=a=>order[((Math.round(-a/step)%n)+n)%n];
     const showInfo=i=>{if(i===cur)return;cur=i;const it=items[i];iT.classList.remove("in");void iT.offsetWidth;
       iB.textContent=it.name;iS.textContent=it.line;iGo.textContent=`Personalize · $${it.price}`;iGo.href=it.start;iSee.href=it.href;iT.classList.add("in");
       books.forEach((b,k)=>b.classList.toggle("front",k===i));};
-    const paint=now=>{const sway=reduce?0:Math.sin((now-t0)/1400)*6;
-      books.forEach((b,i)=>{let th=(i*step+ang)%360;if(th>180)th-=360;if(th<-180)th+=360;const r=th*Math.PI/180;
-        const x=Math.sin(r)*R,z=(Math.cos(r)-1)*R*.9+Math.max(0,1-Math.abs(th)/step)*u*.5,y=(1-Math.cos(r))*-u*.42,near=Math.max(0,1-Math.abs(th)/step),s=1+near*.55;
+    /* the book in front gets a little bigger still while its category is under the mouse */
+    let grow=0;
+    const paint=now=>{grow+=((lit?.16:0)-grow)*(reduce?1:.13);const sway=reduce?0:Math.sin((now-t0)/1400)*6;
+      books.forEach((b,i)=>{const far=wrap(home[i]-slot[i]);slot[i]=Math.abs(far)<.004?home[i]:slot[i]+far*.13;let th=(slot[i]*step+ang)%360;if(th>180)th-=360;if(th<-180)th+=360;const r=th*Math.PI/180;
+        const x=Math.sin(r)*R,z=(Math.cos(r)-1)*R*.9+Math.max(0,1-Math.abs(th)/step)*u*.5,y=(1-Math.cos(r))*-u*.42,near=Math.max(0,1-Math.abs(th)/step),s=1+near*(.55+grow);
         const ry=th*.8+(near>.6?sway:0);
         b.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) scale(${s.toFixed(3)})`;
         b.style.zIndex=String(500+Math.round(z));const at=Math.abs(th);b.style.opacity=String(at>100?0:at>70?1-(at-70)/30:1);b.style.visibility=at>100?"hidden":"visible";if(at<=100)dress(b);});
@@ -355,7 +360,7 @@ ready(()=>{
     const go=d=>{vel=0;target=Math.round(target/step)*step-d*step;if(reduce)ang=target;kick();bump();};
     /* turns on its own every few seconds until someone touches it */
     let auto=!reduce;const bump=()=>{auto=false;};
-    setInterval(()=>{if(auto&&!hover&&!drag&&!document.hidden&&inView)go(1),auto=true;},4200);
+    setInterval(()=>{if(auto&&!hover&&!lit&&!drag&&!document.hidden&&inView)go(1),auto=true;},4200);
     let inView=true;new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;if(inView)kick();else{cancelAnimationFrame(raf);raf=0;}})).observe(stage);
     info.querySelectorAll(".ring-arrow").forEach(btn=>btn.addEventListener("click",()=>go(+btn.dataset.d)));
     stage.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hover=true;});stage.addEventListener("pointerleave",()=>{hover=false;});
@@ -363,9 +368,22 @@ ready(()=>{
     stage.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,now=performance.now(),dt=Math.max(16,now-drag.t);moved+=Math.abs(dx);
       const k=step/(u*1.1);ang+=dx*k;vel=dx*k*(16/dt);drag.x=e.clientX;drag.t=now;});
     const end=()=>{if(!drag)return;const el=drag.el;drag=null;vel=Math.max(-8,Math.min(8,vel));
-      if(moved<6&&el){const i=books.indexOf(el);if(i===cur){location.href=items[i].href;return;}let d=((i-cur)%n+n)%n;if(d>n/2)d-=n;vel=0;target=Math.round(target/step)*step-d*step;if(reduce)ang=target;}
+      if(moved<6&&el){const i=books.indexOf(el);if(i===cur){location.href=items[i].href;return;}const d=wrap(home[i]-home[cur]);vel=0;target=Math.round(target/step)*step-d*step;if(reduce)ang=target;}
       else target=Math.round((ang+vel*12)/step)*step;kick();};
     stage.addEventListener("pointerup",end);stage.addEventListener("pointercancel",()=>{drag=null;target=Math.round(ang/step)*step;kick();});
+    /* a category in the menu brings its books to the front of the ring and dims the rest. The way from the menu down to the ring keeps them there; leaving both puts every book back. */
+    const light=id=>{clearTimeout(offT);if(lit===id)return;const ids=(HHReady.shelf(id)||[]).map(x=>items.findIndex(it=>it.id===x)).filter(i=>i>=0);if(!ids.length)return;
+      lit=id;vel=0;target=Math.round(target/step)*step;const c=((Math.round(-target/step)%n)+n)%n,o=Array(n).fill(-1);
+      ids.slice(0,11).forEach((b,k)=>{const at=k%2?(k+1)/2:-k/2;o[((c+at)%n+n)%n]=b;});
+      const rest=items.map((_,i)=>i).filter(i=>!o.includes(i));let r=0;for(let k=0;k<n;k++)if(o[k]<0)o[k]=rest[r++];
+      place(o);stage.classList.add("lit");books.forEach((b,i)=>b.classList.toggle("on",ids.includes(i)));kick();};
+    const unlight=()=>{if(!lit)return;lit=null;place(items.map((_,i)=>i));stage.classList.remove("lit");books.forEach(b=>b.classList.remove("on"));kick();};
+    let offT=0;const off=ms=>{clearTimeout(offT);offT=setTimeout(()=>{if(drag){off(400);return;}unlight();},ms);};
+    document.querySelectorAll('.site-head .nav a[href*="#"]').forEach(a=>{const id=a.getAttribute("href").split("#")[1];let onT=0;
+      a.addEventListener("pointerenter",e=>{if(e.pointerType!=="mouse")return;clearTimeout(onT);onT=setTimeout(()=>light(id),lit?40:90);});
+      a.addEventListener("pointerleave",()=>{clearTimeout(onT);off(700);});
+      a.addEventListener("focus",()=>{if(a.matches(":focus-visible"))light(id);});a.addEventListener("blur",()=>off(200));});
+    [stage,info].forEach(el=>{el.addEventListener("pointerenter",()=>clearTimeout(offT));el.addEventListener("pointerleave",()=>off(700));});
     size();ang=target=-first*step;paint(performance.now());kick();
     let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{size();kick();},120);});
   }

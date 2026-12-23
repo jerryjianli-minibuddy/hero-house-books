@@ -631,7 +631,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"c15",lay:"s"},{html:`<p>One more lift.</p><p>No charge.</p>`}],
   [{img:"c16",lay:"s",wide:"l",html:`<p>All right, team. That's a day.</p><p>{A} only got as far as stair four.</p>`,at:"tl",ink:"dark"},{img:"c16",lay:"s",wide:"r",html:`<p>Handle with care.</p><p>Goodnight, {Kid}.</p>`,at:"t",ink:"dark"}]
  ]}},
- {id:"eight-oh-one", draft:true, bed:true, back:"Case number one. Do not show this to a grown-up.", backEs:"Caso número uno. No se lo enseñes a ningún grande.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same story, with their name in it."], photo:"The book What Happens at 8:01 on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"What Happens at 8:01", short:"What Happens at 8:01",
+ {id:"eight-oh-one", bed:true, back:"Case number one. Do not show this to a grown-up.", backEs:"Caso número uno. No se lo enseñes a ningún grande.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same story, with their name in it."], photo:"The book What Happens at 8:01 on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"What Happens at 8:01", short:"What Happens at 8:01",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 6 to 8", card:"kidSun",
  tagline:"Bedtime is at eight. At 8:01, the laughing starts downstairs. Your child opens an investigation, and the answer is on somebody's phone.",
  price:59, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, one story, free shipping at $69",

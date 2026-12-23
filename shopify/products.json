@@ -1278,6 +1278,62 @@
   }
  },
  {
+  "handle": "what-happens-at-8-01",
+  "input": {
+   "title": "What Happens at 8:01",
+   "handle": "what-happens-at-8-01",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "bedtime",
+    "book"
+   ],
+   "descriptionHtml": "<p>Bedtime is at eight. At 8:01, the laughing starts downstairs. Your child opens an investigation, and the answer is on somebody&rsquo;s phone.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for ages 6 to 8</strong></p><p>Every seven-year-old is sure that something good happens after bedtime. Something does. This book lets them catch you at it.</p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name and age, their bedtime, and who&rsquo;s on the couch after it. Add your own photo and words if you like.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about six minutes read aloud</li><li>Told by your child, in a private case file</li><li>Their real bedtime, in the title and all the way through</li><li>Your own words and photos</li><li>Their name on the case file and on one very important note</li><li>A stair to skip every time</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and the story reads fine without it.</p><p><strong>Are they really just looking at pictures?</strong><br>Yes. And eating the good ice cream.</p><p><strong>Does the child look like mine?</strong><br>You pick the skin tone. A detective&rsquo;s winter hat covers the hair.</p><p><strong>What if there&rsquo;s only one grown-up?</strong><br>Use whoever comes over, or an aunt on the phone. Two names work best.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "seo": {
+    "title": "What Happens at 8:01 | Hero House Books",
+    "description": "A bedtime mystery for ages 6 to 8. What do the grown-ups do at 8:01? Your child investigates. Add their name and photos and see every page free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/eight-oh-one.webp",
+     "alt": "The book What Happens at 8:01 on a nightstand beside a warm lamp, with a copy open to a picture of a child on the stairs in the dark",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "59.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "nora-can-make-anything-disappear",
   "input": {
    "title": "Nora Can Make Anything Disappear",

@@ -3072,5 +3072,60 @@
     }
    ]
   }
+ },
+ {
+  "handle": "biscuit-can-explain-the-socks",
+  "input": {
+   "title": "Biscuit Can Explain the Socks",
+   "handle": "biscuit-can-explain-the-socks",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "pets",
+    "dog",
+    "dog lovers",
+    "book"
+   ],
+   "descriptionHtml": "<p>A dog tells time by how much of you is left in the house. Then one day you're late, and it runs low. A funny book about where your socks go, told by your own dog.</p><p><strong>Hardcover, 8.5 × 8.5 in, 54 pages, for anybody a dog waits for</strong></p><h3>How it works</h3><ol><li><strong>Tell us two names.</strong> The dog, and the person the dog waits for.</li><li><strong>Add when the door opens.</strong> That's how the dog knows what time it is.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes, told by your own dog</li><li>Your name printed as strong as you smell, from the front door closing to the front door opening</li><li>The story printed only in yellows, blues and grays, the colors a dog sees best</li><li>Toast, the mail carrier, and a cat we won't discuss</li><li>Up to two of your own photos</li><li>Two pages for writing down what else has gone missing</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Are there pictures?</strong><br>No, only your own photos. Your dog doesn't tell a story by how it looks. The smells are printed instead, big when they're strong and pale when they're nearly gone.</p><p><strong>Is it a sad book?</strong><br>No. The dog is alive, busy, and wrong about the couch. Somebody is late once, and then the door opens.</p><p><strong>Can dogs really tell time that way?</strong><br>Some scientists think a dog may notice how much of your smell is left. Nobody has proved it. Ours is very sure.</p><p><strong>Our dog has died. Is this the right book?</strong><br>Probably not. This one is about a dog who's waiting at the door. Our Pet, the book about your own dog, can be made for one you're missing.</p><p><strong>Our dog doesn't take socks.</strong><br>Then this is a story, and a warning.</p><p><strong>We have two dogs.</strong><br>Pick the one who did it. Or put both names in, with an “and” between them, and we'll check each page by hand.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every dog, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Biscuit Can Explain the Socks | Hero House Books",
+    "description": "A funny personalized book for dog people, told by your own dog, by smell. Where the socks go, and why. Add two names and see the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/socks.webp",
+     "alt": "The book Biscuit Can Explain the Socks on a nightstand under a lamp, with a copy open to a name that fills the whole page",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

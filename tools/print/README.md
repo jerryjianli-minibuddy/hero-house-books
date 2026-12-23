@@ -75,7 +75,7 @@ Pictures never contain letters. To put the name on a blank sign, cup or label, a
 {img:"cover",tags:[{t:"{Kid}",x:32,y:83,w:12,h:8,r:-4,ink:"#3a3340",f:"hand"}]}
 ```
 
-`x`,`y` = middle of the blank surface, `w`,`h` = its size, all in % of the picture. On a wide picture x and w run from 0 to 200, and both halves need the same `tags`. `r` tilts it. `f` is `hand` (default), `print` or `caps`. Long names shrink to fit `w`, so try a very long and a very short one.
+`x`,`y` = middle of the blank surface, `w`,`h` = its size, all in % of the picture. On a wide picture x and w run from 0 to 200, and both halves need the same `tags`. `r` tilts it. `f` is `hand` (default), `print`, `caps` or `story` (the book's own text letters). Long names shrink to fit `w`, so try a very long and a very short one. Add `fit:true` (with `f` `hand` or `story`) to size the words by their real letter widths, so a long name fills its card.
 
 ## Adding the parent's own photos, words and colors to a ready-made book
 

@@ -2625,5 +2625,62 @@
     }
    ]
   }
+ },
+ {
+  "handle": "the-illustrator-ran-away",
+  "input": {
+   "title": "The Illustrator Ran Away",
+   "handle": "the-illustrator-ran-away",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "scared of monsters",
+    "one hard thing",
+    "book"
+   ],
+   "descriptionHtml": "<p>This was going to be a scary monster book. Then the illustrator saw the monster and ran. So your child has to draw it, and it comes out exactly as scary as your child wants.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 4 to 7</strong></p><h3>How it works</h3><ol><li><strong>Type a name.</strong> It&rsquo;s on the cover, too: Pictures by your child.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order, with real empty pages.</li><li><strong>Get a pencil.</strong> Pencil, colored pencil or crayon. Felt pens go through the paper.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud, longer with a pencil</li><li>A cover that says “Pictures by” and your child’s name</li><li>Six empty pages to draw on, and one drawing that goes across two</li><li>A writer who hides under a desk</li><li>One word for your child to shout</li><li>Up to two of your own photos, and a page about the illustrator</li><li>A short page for the grown-up</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Are there really no pictures?</strong><br>Really. That&rsquo;s the joke, and it&rsquo;s the point. Your child draws the monster, so nobody else decides how scary it is.</p><p><strong>My child says they can’t draw.</strong><br>Neither can the writer. Three feet and one tooth is a whole monster.</p><p><strong>Is any page scary?</strong><br>There&rsquo;s one dark page. It has a few quiet words on it, and on the next page your child shouts at the monster.</p><p><strong>What if it gets messy?</strong><br>Good. If you want a second try, there&rsquo;s a free sheet with the same empty frames that you can print at home. It works for brothers and sisters, too.</p><p><strong>Will this cure a fear of monsters?</strong><br>No book can promise that, and this isn&rsquo;t a treatment. If the fear is big or it won&rsquo;t let up, talk to their doctor.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft. The pictures are all your child’s.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "The Illustrator Ran Away | Hero House Books",
+    "description": "A funny personalized monster book with no pictures in it, because your child draws them. For kids who are scared of monsters. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/illustrator.webp",
+     "alt": "The book The Illustrator Ran Away on a wooden nightstand under a lamp, with a copy open to a page where the child draws",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

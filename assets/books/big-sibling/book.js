@@ -4,6 +4,7 @@
    Mia, Theo and the family are made up. */
 (window.HHBooks=window.HHBooks||{})["big-sibling"]={
  title:"{Kid} Is Going to Be a Big {Sib}",
+ plot:true, forLine:"For {Kid}, who got here first", madeBy:"{Folks}", /* photos and words are the family's: HHBook plotSpots */
  sampleSpreads:17,
  spreads:[
   [{t:"back",quote:"“{Baby} has never seen a door. I have seen all of them.”",who:"{Kid}, age {Age}"},

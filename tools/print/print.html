@@ -136,7 +136,7 @@ async function go(){
  }
  finish();
 }
-function report(){let low=1e9;const raw=document.getElementById("out").innerText.match(/\{[A-Za-z]\w*(\|[^}]*)?\}|\bundefined\b/);if(raw)problems.push(`The page still says "${raw[0]}" where a word belongs`);document.querySelectorAll("#out img").forEach(i=>{const w=i.getBoundingClientRect().width/96;if(!i.naturalWidth)problems.push("Missing picture "+i.src.split("/").slice(-2).join("/"));else if(w)low=Math.min(low,Math.min(i.naturalWidth,i.naturalHeight)/w);});
+function report(){let low=1e9;const raw=document.getElementById("out").innerText.match(/\{[A-Za-z]\w*(\|[^}]*)?\}|\bundefined\b/);if(raw)problems.push(`The page still says "${raw[0]}" where a word belongs`);document.querySelectorAll("#out img").forEach(i=>{const r=i.getBoundingClientRect(),w=r.width/96,h=r.height/96;if(!i.naturalWidth)problems.push("Missing picture "+i.src.split("/").slice(-2).join("/"));else if(w)low=Math.min(low,Math[getComputedStyle(i).objectFit==="contain"?"max":"min"](i.naturalWidth/w,i.naturalHeight/h));});
  if(low<150)problems.push(`Pictures are ${Math.round(low)} ppi where they print; the printer needs 150 or more (put larger ones in a folder and pass "img")`);else if(low<200)warnings.push(`Pictures are ${Math.round(low)} ppi`);
  window.__report={status:problems.length?"needs_you":"ready",pages:document.querySelectorAll(".ppg").length||1,ppi:Math.round(low),problems:[...new Set(problems)],warnings};}
 function finish(){

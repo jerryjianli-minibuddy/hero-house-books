@@ -1338,7 +1338,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"how-we-got-coach", draft:true, team:true, set:"coach", pick:"A picture story. Type in the names and it's done.", own:true, book:true, bulk:[[1,29.5],[5,27],[10,25]], photo:"The book How We Got Coach Dan on a school cafeteria table, next to an open copy", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"How We Got Coach", short:"How We Got Coach Dan",
+ id:"how-we-got-coach", team:true, set:"coach", pick:"A picture story. Type in the names and it's done.", own:true, book:true, bulk:[[1,29.5],[5,27],[10,25]], photo:"The book How We Got Coach Dan, one blue sleeve raised over rows of bowed heads on its cover, next to an open copy with children crowding around their coach", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"How We Got Coach", short:"How We Got Coach Dan",
  tags:["coworkers","coach"], forLine:"For a coach, a story with the whole team in it", card:"office",
  tagline:"A drawn storybook about the night nobody wanted to coach, and one hand went up. All you need is the kids' names.",
  price:59, priceNote:"Hardcover, 8.5 × 8.5 in, a picture story with every player's name. Copies for the families from $25",

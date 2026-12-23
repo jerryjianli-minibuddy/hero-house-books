@@ -6,7 +6,7 @@
      ?part=interior|cover [&lang=es] [&w=19&h=10.25&spine=.25] [&check=1 trim and safety lines] -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12230455">
+<link rel="stylesheet" href="../../assets/style.css?v=12230457">
 <style>
 @page{margin:0}
 /* the site hides everything but its gift card when printing */
@@ -57,7 +57,7 @@ body>:not(#out){display:none!important}
 .cv .sp span{writing-mode:vertical-rl;font:600 .13in/1 var(--display);white-space:nowrap}
 .check .cv .board{position:absolute;outline:1px dashed red}
 </style></head><body><div id="out"></div>
-<script src="../../assets/art.js?v=12230455"></script><script src="../../assets/gifts.js?v=12230455"></script><script src="../../assets/es.js?v=12230455"></script><script src="../../assets/photos.js?v=12230455"></script><script src="../../assets/site.js?v=12230455"></script>
+<script src="../../assets/art.js?v=12230457"></script><script src="../../assets/gifts.js?v=12230457"></script><script src="../../assets/es.js?v=12230457"></script><script src="../../assets/photos.js?v=12230457"></script><script src="../../assets/site.js?v=12230457"></script>
 <script>
 (async()=>{
 const q=new URLSearchParams(location.search),O=window.ORDER||{book:q.get("book")||"goat-reason",answers:{}},P=window.HHPrint,g0=P.gift(O.book),L=P.L;
@@ -70,7 +70,8 @@ for(const [k,v] of Object.entries(O.photos||{})){const s=(g0.spots||[]).find(x=>
     const q=HHPhotos.check(im,c,s);if(q.level===2)problems.push(`Photo "${k}": ${q.text} (${q.ppi} ppi)`);else if(q.level)warnings.push(`Photo "${k}" may print soft (${q.ppi} ppi)`);
     PH[k]={url:HHPhotos.cropCanvas(im,c,Math.round(s.inch*300)).toDataURL("image/jpeg",.94)};}catch(e){problems.push(`Photo "${k}" (${v.src||""}): ${e.message}`);}}
 for(const k in OW){const s=(g0.spots||[]).find(x=>x.k===k&&x.max);if(!s)problems.push(`This book has no place for words called "${k}"`);else if(String(OW[k]).length>s.max)problems.push(`Their words for "${s.name}" are longer than ${s.max} letters`);}
-const g=P.esGift(g0),given=O.answers||{},o=P.storyVars(g,given),base=O.img||`../../assets/books/${O.book}/`;
+/* custom:true = pictures drawn for this one order (tools/custom): no skin or hair layers, names on pictures only where the order places them */
+const g=O.custom?P.customGift(P.esGift(g0),O):P.esGift(g0),given=O.answers||{},o=P.storyVars(g,given),base=O.img||`../../assets/books/${O.book}/`;
 if(g0.draft)problems.push("This book is still a draft: its pictures aren't finished");
 /* a missing answer would print the sample's name, so it stops the order */
 if(window.ORDER)g0.fields.filter(f=>!f.sibling||!f.min||f.min<=+o.nn).forEach(f=>{const v=String(given[f.k]??"").trim();if(!v)problems.push(`No answer for "${f.label}"`);else if(f.opts&&!f.opts.includes(v))problems.push(`"${v}" is not a choice for "${f.label}"`);else if(v.length>(f.max||40))problems.push(`"${f.label}" is longer than ${f.max||40} letters and would be cut`);});

@@ -24,7 +24,7 @@ def paste(tex, top, bottom, shade):
     x0, y0 = np.floor(X.min(0)).astype(int); x1, y1 = np.ceil(X.max(0)).astype(int) + 1
     ss = 2; gx, gy = np.meshgrid(np.arange(x0, x1, 1 / ss), np.arange(y0, y1, 1 / ss))
     uv = LinearNDInterpolator(X, np.c_[U.ravel(), V.ravel()])(np.c_[gx.ravel(), gy.ravel()]).reshape(*gx.shape, 2).astype(np.float32)
-    ok = ~np.isnan(uv[..., 0]); uv = np.nan_to_num(uv, nan=-1)
+    ok = ~np.isnan(uv[..., 0]) & (np.nan_to_num(uv[..., 1]) < .9995); uv = np.nan_to_num(uv, nan=-1)
     small = cv2.GaussianBlur(tex, (0, 0), max(.3, tw / (x1 - x0) / ss / 2.2))
     warp = cv2.remap(small, uv[..., 0] * (tw - 1), uv[..., 1] * (th - 1), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
     warp *= shade(uv[..., 0], uv[..., 1])[..., None] * np.array([.80, .90, .97], np.float32)  # lamp light is warm (blue, green, red)

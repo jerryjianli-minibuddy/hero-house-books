@@ -2035,6 +2035,18 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 /* home page ring: the menu category under the mouse. The dimming sits on the faces, because a filter on the book itself would flatten it. */
 /* the read-aloud code on a gift's page */
 .hear-it{display:flex;gap:28px;align-items:center;max-width:760px}.hear-it figure{margin:0;flex:0 0 168px;text-align:center}.hear-it figure svg{display:block;width:168px;height:168px;border:1px solid var(--line)}.hear-it figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+/* asking the group to chip in: the share under the price, and the panel that writes the message */
+.split-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;padding:12px 16px;border-radius:12px;background:var(--teal-soft);color:var(--ink);text-decoration:none}
+.split-line em{font-style:normal;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.split-line:hover em{text-decoration-thickness:2px}
+.split{scroll-margin-top:90px}
+.split p{margin:0}
+.split [data-share]{display:flex;flex-direction:column;gap:12px}
+.split-big{font-size:17px}.split-big b{font:500 clamp(34px,5vw,44px)/1 "Fraunces",var(--story);letter-spacing:-.015em;margin-right:4px;font-variant-numeric:tabular-nums}
+.split-modes{display:flex;flex-direction:column;gap:8px}.split-modes em{text-align:right;white-space:nowrap}.split-modes em small{display:block;font-weight:400}
+.split-n{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;font-weight:600}
+.split-tick{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}.split-tick input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+#fw-msg,#tc-msg,#fw-line,#tc-line{width:100%;field-sizing:content;min-height:80px;box-sizing:border-box;font:16px/1.5 var(--body);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
 /* opening screen: a headline, one large book and its neighbors on a quiet green (motion.js moves them) */
 .home2 .hs{position:relative;overflow:hidden;color:#fff;text-align:center;padding:clamp(34px,5.4vh,60px) 0 clamp(34px,5vh,52px);background:radial-gradient(58% 62% at 50% 56%,#25635b 0,rgba(37,99,91,0) 100%),#143f3b}
 .hs-head{padding-inline:22px}

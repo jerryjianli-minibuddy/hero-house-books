@@ -1738,7 +1738,7 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .bk-disappear.day-book .page.bd-one:not(.bd-dark) .snd.bd-two{font-size:2.7em}
 .bk-disappear .page .bd-back{font:700 2em/.8 var(--hand);color:var(--bb-hot);margin-right:.12em}
 .big-words.bk-everybodys-nose:not(.ppg) .page .wt.at-tl{left:5%;right:3%;font-size:.86em}.bk-everybodys-nose .page .wt.at-tl{right:5%;top:4.5%}.bk-everybodys-nose .spread .page .wt.at-tl p{line-height:1.18}
-.bk-good-dad .page .wt.at-tr{left:20%;right:2%}.big-words.bk-good-dad .spread .page .wt.at-tr p{font-size:.9em}
+.bk-good-dad .page .wt.at-tr{left:20%;right:2%}.big-words.bk-good-dad .spread .page .wt.at-tr p{font-size:.9em;text-wrap:balance}
 .bk-disappear .page .wt .bd-back{font-size:1.75em;color:inherit}
 .bk-disappear.big-words .page .wt.at-tl p{font-size:1.35em}
 .bk-disappear.day-book .page.ph-page p{font-size:1.6em}

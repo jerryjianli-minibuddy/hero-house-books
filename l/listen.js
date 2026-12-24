@@ -35,7 +35,7 @@ const ICON={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15
 function player(B){
   const a=$("a"),M=B.marks,mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;let held=false;
   document.title=`${B.title} | Hero House Books`;$("title").textContent=B.title;$("msg").hidden=true;$("player").hidden=false;
-  if(B.sample)$("tip").textContent="This is the sample, with our sample names. Your book is read with your own names in it. The paper sound says when to turn the page.";
+  if(B.sample)$("by").hidden=true;if(B.sample)$("tip").textContent="This is the sample, with our sample names. Your book is read with your own names in it. The paper sound says when to turn the page.";
   a.src=URL.createObjectURL(B.sound);
   const len=()=>isFinite(a.duration)?a.duration:0,here=()=>{let i=0;M.forEach((m,k)=>{if(a.currentTime>=m[1]-.05)i=k;});return i;};
   const draw=()=>{const i=here(),p=M[i][0];$("pg").textContent=B.sample?`${i+1} of ${M.length}`:i===0?"Title page":`Pages ${p} and ${p+1}`;

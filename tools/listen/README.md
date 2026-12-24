@@ -15,10 +15,10 @@ Setup once per machine: `pip install sherpa-onnx soundfile numpy cryptography`, 
 
 ## The voice
 
-- Pocket TTS by Kyutai (model CC-BY-4.0: name them on the site's credits before the first sale), run on our own machine, so no name leaves it. It copies the four short clips in `voices/`, which come from stock voices of Kokoro (Apache 2.0). Never put a clip of a real person there without their written yes.
+- Pocket TTS by Kyutai (model CC-BY-4.0, which asks for the credit at the foot of `l/index.html`: keep it), run on our own machine, so no name leaves it. It copies the four short clips in `voices/`, which come from stock voices of Kokoro (Apache 2.0). Never put a clip of a real person there without their written yes.
 - Which of the four reads a book is the list in `tools/voices/README.md`; keep the shape of its lines (`- Mom (Sulafat): keys-asleep, ...`), this script reads them.
 - English only. `make` stops on a Spanish book.
-- The voice on the site's samples (Gemini) is more lifelike. Its free version may use the text to improve Google's products, so it must never get a family's names. The paid version doesn't, for about 5 cents a book in 2026 and 11 cents from January 2027 (4 minutes; aistudio.google.com/docs/pricing, read Dec 23, 2026). It needs billing, which Jian hasn't approved.
+- The voice on the site's samples (Gemini) is more lifelike. Its free version may use the text to improve Google's products, so it must never get a family's names. The paid version doesn't, for about 5 cents a book in 2026 and 11 cents from January 2027 (4 minutes; aistudio.google.com/docs/pricing, read Dec 23, 2026). Jian chose the free voice on Dec 23, 2026 (Pacific), after being sent a full recording. Don't ask again.
 
 ## The address
 

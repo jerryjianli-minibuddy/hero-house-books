@@ -3,9 +3,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@500&family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<title>Hero House Books</title>
-<meta name="description" content="Test site: books about the people you love, in their own words.">
-<link rel="stylesheet" href="assets/style.css?v=12232490">
+<!-- meta: written by tools/meta/make-meta.mjs -->
+<title>Personalized hardcover books for the people you love | Hero House Books</title>
+<meta name="description" content="Finished stories with their name, your words and your own photos in them. For kids, parents, grandparents and couples. See every page before you pay.">
+<meta property="og:site_name" content="Hero House Books"><meta property="og:type" content="website"><meta property="og:url" content="https://jerryjianli-minibuddy.github.io/hero-house-books/">
+<meta property="og:title" content="Personalized hardcover books for the people you love"><meta property="og:description" content="Finished stories with their name, your words and your own photos in them. For kids, parents, grandparents and couples. See every page before you pay.">
+<meta property="og:image" content="https://jerryjianli-minibuddy.github.io/hero-house-books/assets/img/home-grandma.webp"><meta name="twitter:card" content="summary_large_image">
+<!-- /meta -->
+<link rel="stylesheet" href="assets/style.css?v=12240031">
 </head>
 <body data-root="">
 <main id="app" class="home2">
@@ -15,68 +20,26 @@
   <h1 id="h-title" data-split>Books that star the people <em>you love.</em></h1>
   <p class="lede">For kids up to 10, Mom, Dad, grandparents and couples. Put in their name, your words and your own photos.</p>
   <div class="h-hero-ctas"><a class="btn light lg" href="choose.html">Find their book</a><a class="btn ghost lg" href="#try">Add your photo</a></div>
-  <ul class="h-hero-proof"><li>Every page free to preview</li><li>Printed in the USA</li><li>2nd book half off</li></ul>
+  <ul class="h-hero-proof"><li>Every page free to preview</li><li>Made to order, just for them</li><li>2nd book half off</li></ul>
  </div>
  <div class="h-float-stage" id="float-stage" aria-label="Our books. Drag one to spin it, tap to open it.">
   <p class="h-float-hint" aria-hidden="true">Drag to spin</p>
  </div>
 </section>
 
+<section class="h-sec h-wide h-kinds-sec" id="kinds" aria-labelledby="kinds-h">
+ <div class="h-sec-head"><div><h2 id="kinds-h">What are you looking for?</h2></div><a class="h-link" href="#gifts">See every book</a></div>
+ <nav class="h-kinds" id="kinds-nav" aria-labelledby="kinds-h"></nav>
+</section>
+
 <div class="h-wide"><div class="h-trust">
  <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#e6f1ee"/><path d="M10 22s4.5-7 12-7 12 7 12 7-4.5 7-12 7-12-7-12-7z" fill="none" stroke="#1d5550" stroke-width="2"/><circle cx="22" cy="22" r="3.6" fill="#1d5550"/></svg><p><b>See it all first</b><span>Every page, free, before you pay</span></p></div>
- <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#fbf4e8"/><path d="M12 14h8a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2h-8zM32 14h-8a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h8z" fill="none" stroke="#1d5550" stroke-width="2" stroke-linejoin="round"/></svg><p><b>A real hardcover</b><span>Printed and bound in the USA</span></p></div>
+ <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#fbf4e8"/><path d="M12 14h8a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2h-8zM32 14h-8a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h8z" fill="none" stroke="#1d5550" stroke-width="2" stroke-linejoin="round"/></svg><p><b>A real hardcover</b><span>Printed and bound to order</span></p></div>
  <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#fff4d6"/><rect x="11" y="15" width="12" height="16" rx="1.5" fill="none" stroke="#1d5550" stroke-width="2"/><rect x="21" y="12" width="12" height="16" rx="1.5" fill="#fff4d6" stroke="#1d5550" stroke-width="2"/><text x="27" y="23.5" font-size="7" font-family="Inter,sans-serif" font-weight="700" fill="#1d5550" text-anchor="middle">½</text></svg><p><b>Second book half off</b><span>One for them, one for Grandma</span></p></div>
 </div></div>
 
-<section class="h-sec h-wide" aria-labelledby="who-h">
- <div class="h-sec-head"><div><h2 id="who-h">Who are you making a book for?</h2></div></div>
- <div class="h-who">
-  <a href="?for=kids#gifts"><img src="assets/img/the-year-you-were-sm.webp" alt="" loading="lazy"><span>Kids</span></a>
-  <a href="?for=parents#gifts"><img src="assets/img/in-my-words-sm.webp" alt="" loading="lazy"><span>Mom &amp; Dad</span></a>
-  <a href="?for=grandparents#gifts"><img src="assets/img/home-grandma-sm.webp" alt="" loading="lazy" style="object-position:40% 50%"><span>Grandparents</span></a>
-  <a href="?for=partner#gifts"><img src="assets/img/two-sides-sm.webp" alt="" loading="lazy"><span>A partner</span></a>
-  <a href="gifts/welcome-baby.html"><img src="assets/img/welcome-baby-sm.webp" alt="" loading="lazy"><span>A new baby</span></a>
-  <a href="?for=coworkers#gifts"><img src="assets/img/from-all-of-us-sm.webp" alt="" loading="lazy"><span>Teachers, coaches &amp; coworkers</span></a>
- </div>
-</section>
-
-<section class="h-sec h-wide" id="bedtime" aria-labelledby="bed-h">
- <div class="h-sec-head"><div><span class="eyebrow">Ready-made books</span><h2 id="bed-h">A bedtime book for every age</h2><p>Nine finished stories, from the big kids down to the babies. Add their name and your own details, and it's ready.</p></div></div>
- <div class="h-ages nine">
-  <a href="gifts/goat-reason.html"><img src="assets/books/goat-reason/cover.webp" alt="" loading="lazy"><b>Ages 6 to 8</b><span>The Goat Who Had a Reason</span><small>Dreams make sense. You just keep missing the beginning.</small></a>
-  <a href="gifts/one-question.html"><img src="assets/books/one-question/cover.webp" alt="" loading="lazy"><b>Ages 5 to 8</b><span>One Question</span><small>A question so good that the grown-up can't sleep.</small></a>
-  <a href="gifts/old-house.html"><img src="assets/books/old-house/cover.webp" alt="" loading="lazy"><b>Ages 4 to 7</b><span>Grandma's House Thinks I'm Mom</span><small>For the first sleepover. The noises are looking for somebody else.</small></a>
-  <a href="gifts/goodnight-goes.html"><img src="assets/books/goodnight-goes/cover.webp" alt="" loading="lazy"><b>Ages 4 to 6</b><span>Where Goodnight Goes</span><small>Their goodnight goes around the world and comes back as something else.</small></a>
-  <a href="gifts/just-a-minute.html"><img src="assets/books/just-a-minute/cover.webp" alt="" loading="lazy"><b>Ages 3 to 6</b><span>Just for a Minute</span><small>Everyone who lies down falls asleep, except your child.</small></a>
-  <a href="gifts/goodnight.html"><img src="assets/books/goodnight/cover.webp" alt="" loading="lazy"><b>Ages 2 to 8</b><span>Goodnight, Little Hero</span><small>Somebody has to put Bedtime to bed.</small></a>
-  <a href="gifts/goes-first.html"><img src="assets/books/goes-first/cover.webp" alt="" loading="lazy"><b>Ages 2 to 5</b><span>Somebody Has to Go First</span><small>The whole town is up. Your child turns off their light first.</small></a>
-  <a href="gifts/keys-asleep.html"><img src="assets/books/keys-asleep/cover.webp" alt="" loading="lazy"><b>Ages 1 to 4</b><span>The Keys Are Asleep</span><small>They were tired. Somebody had to put them to bed.</small></a>
-  <a href="gifts/other-sock.html"><img src="assets/books/other-sock/cover.webp" alt="" loading="lazy"><b>Ages 0 to 2</b><span>The Other Sock</span><small>Everyone falls asleep looking for it. The baby knows where it is.</small></a>
- </div>
-</section>
-
-<section class="h-made" id="made-for-you" aria-labelledby="made-h"><div class="h-sec h-wide">
- <div class="h-sec-head"><div><span class="eyebrow">Made for you</span><h2 id="made-h">A whole book from your own family</h2><p>These start with blank pages. Your child's answers, your drawings, photos and stories fill them. They take more of your time, and no two are alike.</p></div><a class="h-link" href="?for=made#gifts">See all made-for-you books</a></div>
- <div class="cards" id="made-grid"></div>
-</div></section>
-
-<section class="h-sec h-wide" id="hard-things" aria-labelledby="hard-h">
- <div class="h-sec-head"><div><h2 id="hard-h">For the one hard thing</h2><p>A funny story about the thing your child is stuck on, with your real details in it and something to practice at the end.</p></div></div>
- <div class="h-ages three">
-  <a href="gifts/boring-day.html"><img src="assets/books/boring-day/cover.webp" alt="" loading="lazy"><b>"Don't go."</b><span>The Most Boring Day in the World</span><small>What you really do all day while they're at school. It's not good.</small></a>
-  <a href="gifts/loudest-no.html"><img src="assets/books/loudest-no/cover.webp" alt="" loading="lazy"><b>"NO!"</b><span>The Loudest No on Maple Street</span><small>Their No gets away, and they have to go and bring it home.</small></a>
-  <a href="gifts/night-shift.html"><img src="assets/books/night-shift/cover.webp" alt="" loading="lazy"><b>"I heard something."</b><span>The Night Shift</span><small>Somebody has to stay awake all night. It doesn't have to be your child.</small></a>
-  <a href="gifts/not-a-hat.html"><img src="assets/books/not-a-hat/cover.webp" alt="" loading="lazy"><b>"No potty."</b><span>The Potty Went to the Bank</span><small>It's a hat. It's a drum. It's a car. It's a potty.</small></a>
-  <a href="gifts/best-loser.html"><img src="assets/books/best-loser/cover.webp" alt="" loading="lazy"><b>"That's not fair!"</b><span>The Best Loser in the World</span><small>There's room under the table for Grandpa, too.</small></a>
-  <a href="gifts/one-second-ouch.html"><img src="assets/books/one-second-ouch/cover-home.webp" alt="" loading="lazy"><b>"Will it hurt?"</b><span>The One-Second Ouch</span><small>Yes. For about one second. A book for before a shot.</small></a>
-  <a href="gifts/nervous-food.html"><img src="assets/books/nervous-food/cover-home.webp" alt="" loading="lazy"><b>"Yuck."</b><span>The Very Nervous Broccoli</span><small>The broccoli has heard about your child. The broccoli is scared.</small></a>
- </div>
-</section>
-
-<section class="h-sec h-wide" id="siblings" aria-labelledby="sib-h" hidden>
- <div class="h-sec-head"><div><h2 id="sib-h">One book, every sibling</h2><p>Two to five children in the same story. Everybody's name is in it, and everybody gets something to say.</p></div></div>
- <div class="h-ages three" id="sib-cards"></div>
-</section>
+<!-- The categories, in order. Which book goes where: SHELVES in assets/site.js -->
+<div class="h-shelves" id="shelves-a"></div>
 
 <section class="h-try" id="try" aria-labelledby="try-h"><div class="h-sec h-wide"><div class="h-try-grid">
  <div class="h-try-form">
@@ -90,22 +53,19 @@
  <div class="h-try-stage bedtime night-book" id="try-book" data-book="goat-reason" data-fields="Kid,Old,Fav"></div>
 </div></div></section>
 
-<section class="h-wide" aria-labelledby="gma-h"><div class="h-split blush">
- <figure><img src="assets/img/home-grandma.webp" alt="A grandmother hugging an open book while her grandson leans on her shoulder" loading="lazy"></figure>
- <div class="h-split-copy"><span class="eyebrow" style="color:#7a2e4a">For grandparents</span><h2 id="gma-h">The gift that ends up on the nightstand, not in a drawer.</h2><p>The grandkids' own answers about them, or their own stories told over the phone and turned into a book. Add a copy for Grandma's house at half off with one tap.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="index.html?for=grandparents#gifts">Books for grandparents</a></div></div>
+<div class="h-shelves" id="shelves-b"></div>
+
+<section class="h-made" id="made-for-you" aria-labelledby="made-h"><div class="h-sec h-wide">
+ <div class="h-sec-head"><div><h2 id="made-h">Two ways to make a book</h2></div></div>
+ <div class="h-ways">
+  <a href="?for=ready#gifts"><img src="assets/img/goat-reason-sm.webp" alt="" loading="lazy"><span><b>Ready-made</b>We wrote the story. You add their name, your own words and, in most of them, your own photos.<em>See ready-made books</em></span></a>
+  <a href="?for=made#gifts"><img src="assets/img/in-my-words-sm.webp" alt="" loading="lazy"><span><b>Made for you</b>It starts with blank pages. Your family's answers, drawings, photos and stories fill them, so it takes more of your time.<em>See made-for-you books</em></span></a>
+ </div>
 </div></section>
 
-<section class="h-sec h-wide" id="occasions" aria-labelledby="occ-h">
- <div class="h-sec-head"><div><h2 id="occ-h">A book for every moment</h2><p>Every book starts with a few answers, so start a little early.</p></div></div>
- <div class="h-occ">
-  <a href="choose.html?occ=birthday"><div class="ph"><img src="assets/img/the-year-you-were-sm.webp" alt="" loading="lazy"></div>Birthdays<small>The Year You Were Five</small></a>
-  <a href="valentines.html"><div class="ph"><img src="assets/img/two-sides-sm.webp" alt="" loading="lazy"></div>Valentine's Day<small>Both sides of your story</small></a>
-  <a href="mothers-day.html"><div class="ph"><img src="assets/img/in-my-words-sm.webp" alt="" loading="lazy"></div>Mother's &amp; Father's Day<small>In the kids' own words</small></a>
-  <a href="choose.html?occ=baby"><div class="ph"><img src="assets/img/welcome-baby-sm.webp" alt="" loading="lazy"></div>New baby<small>Welcome to the World</small></a>
-  <a href="choose.html?occ=graduation"><div class="ph"><img src="assets/img/far-youve-come-sm.webp" alt="" loading="lazy"></div>Graduation<small>Look How Far You've Come</small></a>
-  <a href="farewell.html"><div class="ph"><img src="assets/img/from-all-of-us-sm.webp" alt="" loading="lazy"></div>Farewells &amp; thank-yous<small>From all of us</small></a>
- </div>
- <nav class="h-pills" aria-label="More occasions"><a href="lunar-new-year.html">Lunar New Year</a><a href="fathers-day.html">Father's Day</a><a href="paper-anniversary.html">1st anniversary</a><a href="choose.html?occ=anniversary">Anniversary</a><a href="gifts/thank-you-coach.html">Coach thank-you</a><a href="teacher.html">Teacher thank-you</a><a href="gifts/in-loving-memory.html">In memory</a><a href="choose.html?occ=holidays">Holidays</a></nav>
+<section class="h-sec h-wide h-dates" id="occasions" aria-labelledby="occ-h">
+ <h2 id="occ-h">Shopping for a date?</h2>
+ <nav class="h-pills" aria-labelledby="occ-h"><a href="valentines.html">Valentine's Day</a><a href="lunar-new-year.html">Lunar New Year</a><a href="mothers-day.html">Mother's Day</a><a href="teacher.html">Teacher thank-you</a><a href="choose.html?occ=graduation">Graduation</a><a href="fathers-day.html">Father's Day</a><a href="paper-anniversary.html">1st anniversary</a><a href="choose.html?occ=anniversary">Anniversary</a><a href="farewell.html">Farewells</a><a href="choose.html?occ=holidays">Holidays</a></nav>
 </section>
 
 <section class="h-steps-band" id="how" aria-labelledby="how-h"><div class="h-sec h-wide">
@@ -114,7 +74,7 @@
   <li><div><b>Pick their book</b><span>Choose a finished story, or start one from scratch.</span></div></li>
   <li><div><b>Make it theirs</b><span>Names and a few choices, mostly taps. Add your own photos in books with photo frames.</span></div></li>
   <li><div><b>See every page</b><span>Free, right away. Change anything once for free.</span></div></li>
-  <li><div><b>We print it</b><span>A hardcover made in the USA. Orders of $69 or more ship free.</span></div></li>
+  <li><div><b>We print it</b><span>A hardcover, made to order. Orders of $69 or more ship free.</span></div></li>
  </ol>
 </div></section>
 
@@ -130,18 +90,10 @@
 
 <section class="h-sec h-wide" id="gifts" aria-labelledby="all-h">
  <div class="h-sec-head"><div><h2 id="all-h">Every book</h2></div>
- <div class="chips" role="group" aria-label="Filter books">
-  <button type="button" data-tag="all" aria-pressed="true">Everyone</button>
-  <button type="button" data-tag="ready" aria-pressed="false">Ready-made</button>
-  <button type="button" data-tag="made" aria-pressed="false">Made for you</button>
-  <button type="button" data-tag="kids" aria-pressed="false">Kids</button>
-  <button type="button" data-tag="parents" aria-pressed="false">Mom and Dad</button>
-  <button type="button" data-tag="grandparents" aria-pressed="false">Grandparents</button>
-  <button type="button" data-tag="partner" aria-pressed="false">A partner</button>
-  <button type="button" data-tag="coworkers" aria-pressed="false">Coaches, teachers, coworkers</button>
- </div></div>
+ <div class="chips" role="group" aria-label="Filter books"></div></div>
  <div class="cards" id="grid"></div>
- <p class="notice" style="margin-top:22px">Not sure which one? <a href="choose.html">Find theirs in six quick taps</a>.</p>
+ <button type="button" class="btn ghost grid-more" id="grid-more" hidden></button>
+ <p class="notice" style="margin-top:22px">Not sure which one? <a href="choose.html">Answer a few quick questions</a> and see the ones that fit.</p>
 </section>
 
 <section class="h-sec h-wide" aria-labelledby="more-h" style="padding-top:0">
@@ -163,7 +115,7 @@
   <details><summary>Who writes the words?</summary><p>In a ready-made book, we do, and your names and details go all through the story. In a made-for-you book, the people in it do: their answers, drawings and stories go in as they said them.</p></details>
   <details><summary>Can I put my own photos in a ready-made book?</summary><p>Yes, in every ready-made book marked "Add your photos". Most have a few spots for photos and for your own words, all through the story. You move and zoom each photo to fit its frame.</p></details>
   <details><summary>How much are the books?</summary><p>Ready-made books are $49 or $59 in hardcover. Made-for-you books start at $49. The second book in an order is always half off, and orders of $69 or more ship free.</p></details>
-  <details><summary>Where are the books printed?</summary><p>In the USA, as 8.5 × 8.5 in hardcovers on thick paper. The Heirloom edition is a larger navy linen hardcover with gold foil.</p></details>
+  <details><summary>What are the books like?</summary><p>Hardcovers, 8.5 × 8.5 in, printed one at a time on thick paper. The Heirloom edition is a larger navy linen hardcover with gold foil.</p></details>
   <details><summary>Can I order the same book for the grandparents?</summary><p>Yes. Add a copy for Grandma and Grandpa with one tap at half off, and we can ship it straight to their house.</p></details>
   <details><summary>Is there a subscription?</summary><p>No. You buy one book at a time, and we never auto-renew anything.</p></details>
  </div>
@@ -175,5 +127,5 @@
  <form onsubmit="return false"><label class="sr-only" for="news-email">Email</label><input id="news-email" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" type="button" data-soon>Remind me</button></form>
 </div></section>
 </main>
-<script src="assets/art.js?v=12232490"></script><script src="assets/gifts.js?v=12232490"></script><script src="assets/photos.js?v=12232490"></script><script src="assets/site.js?v=12232490"></script><script src="assets/motion.js?v=12232490"></script>
+<script src="assets/art.js?v=12240031"></script><script src="assets/gifts.js?v=12240031"></script><script src="assets/photos.js?v=12240031"></script><script src="assets/site.js?v=12240031"></script><script src="assets/motion.js?v=12240031"></script>
 </body></html>

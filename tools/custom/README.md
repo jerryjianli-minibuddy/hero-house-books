@@ -24,6 +24,7 @@ All commands are `python3 tools/custom/hh.py <step>` from the repository. Orders
 | 6. Preview | `preview <id> --publish` | Encrypts the book and puts it online; prints the link and the message for Jian to send. |
 | 7. Answer | `approve <id>` or `change <id> "<what they asked>"` | One round of changes is free; a second needs Jian. After a change: redraw only those pages, check, preview again (the old link stops working). |
 | 8. Print | `print <id>` | The printer's PDFs in `print/`. Stops if anything would print badly. |
+| 8b. Reading | `python3 tools/listen/listen.py make <order>/print`, then `publish` | The voice that plays when a family scans the code on page 1. Hear the names before publishing. See `tools/listen/README.md`. |
 | 9. Finish | `finish <id>` | After the PDFs go to the printer: deletes the pictures, the brief, and the preview (online too). Keeps `order.json` and the PDFs for a reprint. |
 
 `status` lists every order and its next step. A run that skips a step is refused (`preview` before a passed check, `print` before approve).

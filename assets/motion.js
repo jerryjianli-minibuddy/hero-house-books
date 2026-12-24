@@ -111,9 +111,9 @@ function rustle(mood){
 /* Music while the book is being flipped (Jian, Dec 21), on top of the page sound. Made in the browser with
    Web Audio, so there are no music files and nothing to license. Each book gets a mood; the music starts on a
    page turn, stays soft, and fades out about 14 seconds after the last turn. The speaker button mutes it too. */
-const MOOD={"same-age":"playful","except":"playful","you-were-right":"warm","found-a-hand":"playful","step-over":"warm","two-mints":"warm","voted-to-keep":"playful","used-to-be-quiet":"playful","oldest-quits":"playful","very-old":"warm","goodnight":"lullaby","other-sock":"lullaby","goodnight-goes":"lullaby","goes-first":"lullaby","goat-reason":"lullaby","everybodys-nose":"playful","wave":"lullaby","good-dad":"playful","disappear":"playful","carry":"playful","eight-oh-one":"playful","keys-asleep":"lullaby","one-question":"playful","just-a-minute":"playful","old-house":"lullaby","night-shift":"lullaby","nervous-food":"playful","one-second-ouch":"playful","best-loser":"playful","not-a-hat":"playful","red-knew":"playful","crumbs-home":"adventure","three-houses":"playful","never-bremen":"adventure","boring-day":"playful","loudest-no":"playful","welcome-baby":"lullaby","big-sibling":"playful","our-pet":"playful","fridge-gallery":"playful",
+const MOOD={"applause":"warm","starts-with-u":"playful","shh":"playful","socks":"playful","a-pear":"playful","you-asleep":"warm","clang":"playful","illustrator":"playful","call-back":"warm","our-words":"playful","some-left":"warm","not-that-much":"warm","hold-you":"warm","spell-it":"playful","im-fine":"warm","stay-there":"playful","we-forgot":"playful","your-wish":"playful","two-stars":"playful","your-room":"warm","older-than":"warm","has-feet":"playful","older-now":"warm","picked-us":"playful","bottom-drawer":"playful","not-monday":"playful","our-bed":"warm","same-age":"playful","except":"playful","you-were-right":"warm","found-a-hand":"playful","step-over":"warm","two-mints":"warm","voted-to-keep":"playful","used-to-be-quiet":"playful","oldest-quits":"playful","cant-find-shoe":"playful","each-other":"playful","slowpoke":"playful","all-did-it":"playful","very-old":"warm","goodnight":"lullaby","other-sock":"lullaby","goodnight-goes":"lullaby","goes-first":"lullaby","goat-reason":"lullaby","big-bedtime":"lullaby","first-big-bedtime":"lullaby","everybodys-nose":"playful","wave":"lullaby","good-dad":"playful","disappear":"playful","carry":"playful","eight-oh-one":"playful","goodnight-warm":"lullaby","pretending":"lullaby","keys-asleep":"lullaby","heard-half":"playful","one-question":"playful","just-a-minute":"playful","old-house":"lullaby","night-shift":"lullaby","nervous-food":"playful","one-second-ouch":"playful","best-loser":"playful","not-a-hat":"playful","red-knew":"playful","in-the-hair":"playful","fairest":"playful","uh-oh":"playful","put-him-back":"playful","mitten-fits":"playful","sit-down":"playful","still-up":"playful","terribly":"playful","crumbs-home":"adventure","three-houses":"playful","never-bremen":"adventure","boring-day":"playful","loudest-no":"playful","welcome-baby":"lullaby","big-sibling":"playful","our-pet":"playful","fridge-gallery":"playful",
   "the-year-you-were":"playful","in-my-words":"playful","family-epic":"adventure","grandpas-stories":"warm","far-youve-come":"warm",
-  "two-sides":"warm","from-all-of-us":"warm","in-loving-memory":"tender","thank-you-coach":"warm","coach-rules":"playful","coach-at-home":"warm","how-we-got-coach":"playful"};
+  "two-sides":"warm","from-all-of-us":"warm","in-loving-memory":"tender","thank-you-coach":"warm","coach-rules":"playful","everybodys-here":"warm","tell-you-something":"playful","again":"warm","coach-at-home":"warm","how-we-got-coach":"playful"};
 const midi=m=>440*Math.pow(2,(m-69)/12);
 /* chords as MIDI notes (root position, middle octave); bpm; beats per bar */
 const SONGS={
@@ -225,7 +225,40 @@ function turnGestures(el,go){
     if(Math.abs(ax)>40&&Math.abs(ax)>Math.abs(ay)){go(ax<0?1:-1);return;}
     if(Math.abs(dx)<6&&Math.abs(dy)<6){const r=el.getBoundingClientRect();go(rot?(e.clientY>r.top+r.height/2?1:-1):(e.clientX>r.left+r.width/2?1:-1));}});
 }
-window.HHMotion={flip,flip1,rustle,music,stopMusic,soundButton,fullButton,turnGestures,
+/* Read to me (Jian, Dec 23): a recorded voice reads the sample and the pages turn by themselves. The reader picks who reads.
+   Recordings: assets/voices/<book>/<voice>/NN.mp3, one file for each open pair of pages, counted from 00. They say the sample's own names.
+   VOICES: n = pairs of pages in the sample, quiet = pairs with a picture and no words. How to record another book: tools/voices/README.md */
+const VOICES={"keys-asleep":{n:19,quiet:[11]},"clang":{n:25,quiet:[]},"other-sock":{n:12,quiet:[]}};
+let readStop=null; /* only one book reads at a time */
+/* o: base = folder of the recordings, at() = pair of pages now open, total() = how many there are, go(d) = turn, named() = are the names still the sample's */
+function reader(el,id,o){
+  const B=VOICES[id];if(!B||!window.Audio||o.total()!==B.n)return null;
+  let on=false,timer=null,mine=false,clip="";
+  const a=new Audio(),nxt=new Audio();a.preload=nxt.preload="none";
+  const src=i=>`${o.base}${id}/${String(i).padStart(2,"0")}.mp3`;
+  const btn=document.createElement("button");btn.type="button";btn.className="hb-read";
+  const bar=document.createElement("div");bar.className="hb-readers";
+  const say=bar.appendChild(document.createElement("em"));
+  const draw=()=>{btn.setAttribute("aria-pressed",on?"true":"false");
+    btn.innerHTML=`<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="${on?"M6 5h4v14H6zM14 5h4v14h-4z":"M7 4.5v15l12-7.5z"}" fill="currentColor"/></svg><b>${on?"Pause":"Read to me"}</b>`;
+    say.textContent=o.named()?"AI voice":"AI voice. It reads the sample's names.";};
+  const stop=()=>{on=false;clearTimeout(timer);a.pause();if(readStop===stop)readStop=null;draw();};
+  const next=wait=>{clearTimeout(timer);timer=setTimeout(()=>{if(!on)return;if(o.at()>=B.n-1){stop();return;}mine=true;o.go(1);mine=false;page(700);},wait);};
+  /* the voice waits for the paper to settle */
+  const page=wait=>{clearTimeout(timer);a.pause();const i=o.at();
+    if(i+1<B.n&&!B.quiet.includes(i+1)){nxt.preload="auto";nxt.src=src(i+1);}
+    if(B.quiet.includes(i)){next(3200);return;}
+    a.src=clip=src(i);const play=()=>{if(on)a.play().catch(e=>{if(e.name!=="AbortError")stop();});};
+    if(wait)timer=setTimeout(play,wait);else play();};
+  a.onended=()=>next(650);a.onerror=()=>{if(on)stop();};
+  const start=()=>{if(readStop)readStop();readStop=stop;on=true;stopMusic();draw();if(o.at()>=B.n-1){mine=true;o.go(1-B.n);mine=false;}page(0);};
+  /* paused in the middle of a page: carry on from the same word */
+  btn.onclick=()=>{if(on){stop();return;}if(clip===src(o.at())&&a.currentTime>0&&!a.ended){if(readStop)readStop();readStop=stop;on=true;stopMusic();draw();a.play().catch(stop);}else start();};
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&on)stop();});
+  draw();
+  return {btn,bar,draw,reading:()=>on,turned(){if(on&&!mine)page(700);}};
+}
+window.HHMotion={flip,flip1,rustle,music,stopMusic,soundButton,fullButton,turnGestures,reader,VOICES,
   /* fallback slide when a flip can't run (phones, odd spreads) */
   turn(sp,fwd){if(reduce)return;sp.animate([{opacity:.4,transform:"translateX("+(fwd?"14px":"-14px")+")"},{opacity:1,transform:"none"}],{duration:320,easing:EASE});}};
 
@@ -271,15 +304,15 @@ ready(()=>{
   if(stage&&window.HHGifts&&!stage.querySelector(".ring")){
     /* real book covers: [cover art, title on the cover, small line]. A book with no cover art yet falls back to its product photo. */
     const B="assets/books/";
-    const COVERS={"voted-to-keep":[B+"voted-to-keep/cover-3.webp","Nora, Sam and June Voted to Keep Dad","From all the kids"],"used-to-be-quiet":[B+"used-to-be-quiet/cover.webp","It Was Quiet Until Nora, Sam and June","For loud families"],"oldest-quits":[B+"oldest-quits/cover.webp","Nora Quits","For the oldest"],"very-old":[B+"very-old/cover-3.webp","Nora, Sam and June Are Very, Very Old","For brothers and sisters"],"goodnight":[B+"goodnight/cover.webp","Goodnight, Nora","A bedtime story"],"other-sock":[B+"other-sock/cover.webp","Nora's Other Sock","For bedtime, ages 0 to 2"],"goes-first":[B+"goes-first/cover.webp","Nora Goes First","For bedtime, ages 2 to 5"],"goodnight-goes":[B+"goodnight-goes/cover.webp","Where Nora's Goodnight Went","For bedtime, ages 4 to 6"],"goat-reason":[B+"goat-reason/cover.webp","Nora and the Goat Who Had a Reason","For bedtime, ages 6 to 8"],"everybodys-nose":[B+"everybodys-nose/cover.webp","Nora Got Everybody's Nose","For bedtime, ages 0 to 2"],"wave":[B+"wave/cover.webp","Wave, Nora!","For bedtime, ages 0 to 2"],"good-dad":[B+"good-dad/cover.webp","Good Dad!","For bedtime, ages 0 to 2"],"disappear":[B+"disappear/cover.webp","Nora Can Make Anything Disappear","For bedtime, ages 2 to 4"],"carry":[B+"carry/cover.webp","Somebody Carry Nora","For bedtime, ages 2 to 4"],"eight-oh-one":[B+"eight-oh-one/cover.webp","What Happens at 8:01","For bedtime, ages 6 to 8"],"keys-asleep":[B+"keys-asleep/cover.webp","Nora Put the Keys to Bed","For bedtime, ages 1 to 4"],"one-question":[B+"one-question/cover.webp","Nora Has One Question","For bedtime, ages 5 to 8"],"just-a-minute":[B+"just-a-minute/cover.webp","Everybody Is Asleep in Nora's Bed","For bedtime, ages 3 to 6"],"old-house":[B+"old-house/cover.webp","Grandma's House Thinks Nora Is Mom","For a sleepover, ages 4 to 7"],"boring-day":[B+"boring-day/cover.webp","The Most Boring Day in the World","For a hard school goodbye"],"loudest-no":[B+"loudest-no/cover.webp","The Loudest No on Maple Street","For big, loud feelings"],"night-shift":[B+"night-shift/cover.webp","The Night Shift","For kids scared of the dark"],"nervous-food":[B+"nervous-food/cover-home.webp","The Very Nervous Broccoli","For picky eaters"],"one-second-ouch":[B+"one-second-ouch/cover-home.webp","The One-Second Ouch","For getting a shot"],"best-loser":[B+"best-loser/cover.webp","The Best Loser in the World","For kids who hate losing"],"not-a-hat":[B+"not-a-hat/cover.webp","The Potty Went to the Bank","For learning the potty"],"red-knew":[B+"red-knew/cover.webp","Nell Knew the Whole Time","A fairy tale for one"],"crumbs-home":[B+"crumbs-home/cover.webp","Ivy and Hugo Argued the Whole Way","A fairy tale for two"],"three-houses":[B+"three-houses/cover.webp","Three Little Pigs Named Max, Lucy and Ben","A fairy tale for three"],"never-bremen":[B+"never-bremen/cover.webp","Theo, Rosa, Finn and Birdie Will Be Here Any Minute","A fairy tale for four"],"in-my-words":[B+"in-my-words/draw-cover.webp","Dad, According to Leo","In Leo's own words"],"two-sides":[B+"two-sides/draw-cover.webp","Two Sides of Us","Marcus and Dana, ten years"],
+    const COVERS={"you-were-right":[B+"you-were-right/cover.webp","You Were Right, Dana","A full list of corrections"],"step-over":[B+"step-over/cover.webp","We Still Step Over Biscuit","13 years, and counting"],"each-other":[B+"each-other/draw-cover.webp","Nora, Sam and June, According to Each Other","Words and drawings by all of us"],"voted-to-keep":[B+"voted-to-keep/cover-3.webp","Nora, Sam and June Voted to Keep Dad","From all the kids"],"cant-find-shoe":[B+"cant-find-shoe/cover.webp","Nobody Can Find June's Shoe","For cousins"],"slowpoke":[B+"slowpoke/cover.webp","Only Nora and Sam Can Call June Slowpoke","For the youngest"],"all-did-it":[B+"all-did-it/cover.webp","Nora Did It. So Did Sam. So Did June.","For kids who stick together"],"used-to-be-quiet":[B+"used-to-be-quiet/cover.webp","It Was Quiet Until Nora, Sam and June","For loud families"],"oldest-quits":[B+"oldest-quits/cover.webp","Nora Quits","For the oldest"],"very-old":[B+"very-old/cover-3.webp","Nora, Sam and June Are Very, Very Old","For brothers and sisters"],"goodnight":[B+"goodnight/cover.webp","Goodnight, Nora","A bedtime story"],"other-sock":[B+"other-sock/cover.webp","Nora's Other Sock","For bedtime, ages 0 to 2"],"goes-first":[B+"goes-first/cover.webp","Nora Goes First","For bedtime, ages 2 to 5"],"goodnight-goes":[B+"goodnight-goes/cover.webp","Where Nora's Goodnight Went","For bedtime, ages 4 to 6"],"big-bedtime":[B+"big-bedtime/cover.webp","Nora's Big Bedtime Book","Three stories, ages 4 to 8"],"first-big-bedtime":[B+"first-big-bedtime/cover.webp","Nora's First Big Bedtime Book","Three stories, ages 1 to 4"],"goat-reason":[B+"goat-reason/cover.webp","Nora and the Goat Who Had a Reason","For bedtime, ages 6 to 8"],"everybodys-nose":[B+"everybodys-nose/cover.webp","Nora Got Everybody's Nose","For bedtime, ages 0 to 2"],"wave":[B+"wave/cover.webp","Wave, Nora!","For bedtime, ages 0 to 2"],"good-dad":[B+"good-dad/cover.webp","Good Dad!","For bedtime, ages 0 to 2"],"disappear":[B+"disappear/cover.webp","Nora Can Make Anything Disappear","For bedtime, ages 2 to 4"],"carry":[B+"carry/cover.webp","Somebody Carry Nora","For bedtime, ages 2 to 4"],"eight-oh-one":[B+"eight-oh-one/cover.webp","What Happens at 8:01","For bedtime, ages 6 to 8"],"goodnight-warm":[B+"goodnight-warm/cover.webp","Keep This Goodnight Warm","For a grandparent on the other side of the world, ages 4 to 7"],"pretending":[B+"pretending/cover.webp","Nora and Sam Are Pretending to Be Asleep","For two kids who share a room, ages 3 to 8"],"keys-asleep":[B+"keys-asleep/cover.webp","Nora Put the Keys to Bed","For bedtime, ages 1 to 4"],"one-question":[B+"one-question/cover.webp","Nora Has One Question","For bedtime, ages 5 to 8"],"just-a-minute":[B+"just-a-minute/cover.webp","Everybody Is Asleep in Nora's Bed","For bedtime, ages 3 to 6"],"old-house":[B+"old-house/cover.webp","Grandma's House Thinks Nora Is Mom","For a sleepover, ages 4 to 7"],"boring-day":[B+"boring-day/cover.webp","The Most Boring Day in the World","For a hard school goodbye"],"loudest-no":[B+"loudest-no/cover.webp","The Loudest No on Maple Street","For big, loud feelings"],"night-shift":[B+"night-shift/cover.webp","The Night Shift","For kids scared of the dark"],"nervous-food":[B+"nervous-food/cover-home.webp","The Very Nervous Broccoli","For picky eaters"],"one-second-ouch":[B+"one-second-ouch/cover-home.webp","The One-Second Ouch","For getting a shot"],"best-loser":[B+"best-loser/cover.webp","The Best Loser in the World","For kids who hate losing"],"not-a-hat":[B+"not-a-hat/cover.webp","The Potty Went to the Bank","For learning the potty"],"red-knew":[B+"red-knew/cover.webp","Nell Knew the Whole Time","A fairy tale for one"],"in-the-hair":[B+"in-the-hair/cover.webp","Olive Found a Prince in Rapunzel's Hair","A fairy tale for one"],"fairest":[B+"fairest/cover.webp","Milo Is the Fairest of Them All","A fairy tale for one"],"uh-oh":[B+"uh-oh/cover.webp","Uh-Oh, Said Otis","A fairy tale for one"],"put-him-back":[B+"put-him-back/cover.webp","“Put Him Back,” Said Ada","A fairy tale for one"],"mitten-fits":[B+"mitten-fits/cover.webp","If the Mitten Fits, Lucy","A fairy tale for one"],"sit-down":[B+"sit-down/cover.webp","“Sit Down, Mama Bear!” Said Theo","A fairy tale for one"],"still-up":[B+"still-up/cover.webp","Gus Is Still Up There","A fairy tale for one"],"terribly":[B+"terribly/cover.webp","“Terribly, Thank You,” Said Rosie","A fairy tale for one"],"crumbs-home":[B+"crumbs-home/cover.webp","Ivy and Hugo Argued the Whole Way","A fairy tale for two"],"three-houses":[B+"three-houses/cover.webp","Three Little Pigs Named Max, Lucy and Ben","A fairy tale for three"],"never-bremen":[B+"never-bremen/cover.webp","Theo, Rosa, Finn and Birdie Will Be Here Any Minute","A fairy tale for four"],"in-my-words":[B+"in-my-words/draw-cover.webp","Dad, According to Leo","In Leo's own words"],"two-sides":[B+"two-sides/draw-cover.webp","Two Sides of Us","Marcus and Dana, ten years"],
       "our-pet":[B+"our-pet/pet-cover.webp","All About Biscuit","Our dog, 6 years and counting"],"big-sibling":[B+"big-sibling/draw-cover.webp","Mia Is Going to Be a Big Sister","Starring Mia, age 3"],"the-year-you-were":[B+"the-year-you-were/draw-cover.webp","Ava at Five","Book 5 on Ava's shelf"],
       "far-youve-come":[B+"far-youve-come/grad-cover.webp","Look How Far You've Come, Nia","Maple Street, class of 2027"],"fridge-gallery":[B+"fridge-gallery/art-rocket.webp","Maya's Year in Art","Kindergarten, by Maya, age 5"],
       "grandpas-stories":[B+"grandpas-stories/draw-cover.webp","When Grandpa Walt Was Little","Six stories, told by Grandpa"],"from-all-of-us":[B+"from-all-of-us/draw-cover.webp","For Denise, From All of Us","22 years at Bright Path"],
-      "family-epic":[B+"family-epic/draw-cover.webp","The Parkers and the Caddo Lake Gator","A true family comic"],"welcome-baby":[B+"welcome-baby/draw-cover.webp","Welcome to the World, Luna","Before you, and the day you came"],
-      "in-loving-memory":[B+"in-loving-memory/draw-cover.webp","Remembering Grandma Rose","In all of our words"],"thank-you-coach":[B+"thank-you-coach/cover.webp","Thank You, Coach Dan","From the Spring 2026 Comets"],"coach-rules":[B+"thank-you-coach/huddle.webp","Coach Dan’s Rules","As remembered by the Spring 2026 Comets"],"calendar":[B+"calendar/cover.webp","Maya's Art Calendar","Twelve months of her drawings"]};
+      "family-epic":[B+"family-epic/draw-cover.webp","The Parkers and the Gator of Caddo Lake","A comic with your names in it"],"welcome-baby":[B+"welcome-baby/draw-cover.webp","Welcome to the World, Luna","Before you, and the day you came"],
+      "in-loving-memory":[B+"in-loving-memory/draw-cover.webp","Remembering Grandma Rose","In all of our words"],"thank-you-coach":[B+"thank-you-coach/cover.webp","Thank You, Coach Dan","From the Spring 2026 Comets"],"how-we-got-coach":[B+"how-we-got-coach/draw-cover.webp","How We Got Coach Dan","The true story, told by the Comets"],"coach-rules":[B+"thank-you-coach/huddle.webp","Coach Dan’s Rules","As remembered by the Spring 2026 Comets"],"calendar":[B+"calendar/cover.webp","Maya's Art Calendar","Twelve months of her drawings"]};
     /* trim shape of each printed book, width x height (8.5x8.5 square, story and comic books portrait, art book, group book and calendar landscape) */
     const SHAPE={"grandpas-stories":[.8,1.04],"family-epic":[.68,1.04],"two-sides":[.8,1],"fridge-gallery":[1.22,.95],"from-all-of-us":[1.22,.95],"calendar":[1.25,.97]};
-    const HAVE=new Set(["thank-you-coach","coach-rules","voted-to-keep","used-to-be-quiet","oldest-quits","very-old","goodnight","goes-first","other-sock","goodnight-goes","goat-reason","everybodys-nose","wave","good-dad","disappear","carry","eight-oh-one","keys-asleep","one-question","just-a-minute","old-house","boring-day","loudest-no","night-shift","nervous-food","one-second-ouch","best-loser","not-a-hat","grandpas-stories","from-all-of-us","family-epic","welcome-baby","in-loving-memory","in-my-words","two-sides","our-pet","big-sibling","the-year-you-were","far-youve-come","fridge-gallery"]);
+    const HAVE=new Set(["you-were-right","step-over","each-other","never-bremen","thank-you-coach","coach-rules","how-we-got-coach","cant-find-shoe","slowpoke","all-did-it","voted-to-keep","used-to-be-quiet","oldest-quits","very-old","goodnight","goes-first","other-sock","goodnight-goes","goat-reason","big-bedtime","first-big-bedtime","everybodys-nose","wave","good-dad","disappear","carry","eight-oh-one","goodnight-warm","pretending","keys-asleep","one-question","just-a-minute","old-house","boring-day","loudest-no","night-shift","nervous-food","one-second-ouch","best-loser","not-a-hat","grandpas-stories","from-all-of-us","family-epic","welcome-baby","in-loving-memory","in-my-words","two-sides","our-pet","big-sibling","the-year-you-were","far-youve-come","fridge-gallery"]);
     const COLORS=["#c94f2c","#1f2a4d","#6f9282","#e0a21b","#1d5550","#b4475f","#3d5a80","#8a5a3c"];
     const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     /* the front of the ring shows the whole range (Jian: not too babyish): an older kid's story in front, a book for Dad and one for a couple two places to each side, where they show.
@@ -293,25 +326,33 @@ ready(()=>{
     const ring=document.createElement("div");ring.className="ring";
     const books=items.map((it,i)=>{const cv=COVERS[it.id]||[null,it.name,""],img=HAVE.has(it.id)?cv[0]:"assets/img/"+it.id+"-sm.webp",title=cv[1],sub=cv[2];
       const el=document.createElement("div");el.className="rb";const sh=SHAPE[it.id]||[1,1];el.style.setProperty("--bk",COLORS[i%COLORS.length]);el.style.setProperty("--aw",sh[0]);el.style.setProperty("--ah",sh[1]);
-      el.innerHTML=`<div class="b3" aria-hidden="true"><div class="f front cov"><b>${esc(title)}</b><i style="background-image:url(${img})"></i><small>${esc(sub)}</small><em>Hero House</em></div><div class="f back"><span>${esc(it.name)}</span></div><div class="f spine"><span>${esc(it.name)}</span></div><div class="f edge"></div><div class="f top"></div><div class="f bottom"></div></div>`;
+      el.innerHTML=`<div class="b3" aria-hidden="true"><div class="f front cov"><b>${esc(title)}</b><i data-bg="${img}"></i><small>${esc(sub)}</small><em>Hero House</em></div><div class="f back"><span>${esc(it.name)}</span></div><div class="f spine"><span>${esc(it.name)}</span></div><div class="f edge"></div><div class="f top"></div><div class="f bottom"></div></div>`;
       ring.appendChild(el);return el;});
     stage.prepend(ring);
+    /* covers load as the ring brings them into sight, from the small copies (tools/covers); the full picture stands in if there isn't one */
+    const dress=b=>{const i=b.querySelector("[data-bg]");if(!i)return;const full=i.dataset.bg,sm=full.replace(/^assets\/books\/([\w-]+)\/([\w-]+)\.webp$/,"assets/covers/$1--$2.webp"),im=new Image();i.removeAttribute("data-bg");
+      im.onload=()=>{i.style.backgroundImage=`url(${im.src})`;};im.onerror=()=>{im.onerror=null;i.style.backgroundImage=`url(${full})`;};im.src=sm;};
     const info=document.createElement("div");info.className="ring-info";info.setAttribute("aria-live","polite");
     info.innerHTML=`<button type="button" class="ring-arrow" data-d="-1" aria-label="Previous book">‹</button><div class="ring-text"><b></b><span></span><div class="ring-ctas"><a class="btn light"></a><a class="ring-link">See inside</a></div></div><button type="button" class="ring-arrow" data-d="1" aria-label="Next book">›</button>`;
     stage.after(info);
     const iT=info.querySelector(".ring-text"),iB=iT.querySelector("b"),iS=iT.querySelector("span"),iGo=iT.querySelector(".btn"),iSee=iT.querySelector(".ring-link");
     let ang=-first*step,target=ang,vel=0,drag=null,moved=0,raf=0,cur=-1,R=300,u=150,idleT=0,hover=false,t0=performance.now();
     const size=()=>{const W=stage.clientWidth;u=Math.round(Math.max(132,Math.min(250,W*.27)));R=Math.round(Math.min(W*.52,u*2.6));stage.style.setProperty("--u",u+"px");stage.style.setProperty("--R",R+"px");};
-    const idx=a=>((Math.round(-a/step)%n)+n)%n;
+    /* every book has a place on the ring: slot is where it is now, home is where it is going, order says which book is at each place */
+    let order=items.map((_,i)=>i),lit=null;const slot=items.map((_,i)=>i),home=items.map((_,i)=>i);
+    const wrap=d=>((d+n/2)%n+n)%n-n/2,place=o=>{order=o;o.forEach((b,at)=>{home[b]=at;});if(reduce)home.forEach((h,i)=>{slot[i]=h;});};
+    const idx=a=>order[((Math.round(-a/step)%n)+n)%n];
     const showInfo=i=>{if(i===cur)return;cur=i;const it=items[i];iT.classList.remove("in");void iT.offsetWidth;
       iB.textContent=it.name;iS.textContent=it.line;iGo.textContent=`Personalize · $${it.price}`;iGo.href=it.start;iSee.href=it.href;iT.classList.add("in");
       books.forEach((b,k)=>b.classList.toggle("front",k===i));};
-    const paint=now=>{const sway=reduce?0:Math.sin((now-t0)/1400)*6;
-      books.forEach((b,i)=>{let th=(i*step+ang)%360;if(th>180)th-=360;if(th<-180)th+=360;const r=th*Math.PI/180;
-        const x=Math.sin(r)*R,z=(Math.cos(r)-1)*R*.9+Math.max(0,1-Math.abs(th)/step)*u*.5,y=(1-Math.cos(r))*-u*.42,near=Math.max(0,1-Math.abs(th)/step),s=1+near*.55;
+    /* the book in front gets a little bigger still while its category is under the mouse */
+    let grow=0;
+    const paint=now=>{grow+=((lit?.16:0)-grow)*(reduce?1:.13);const sway=reduce?0:Math.sin((now-t0)/1400)*6;
+      books.forEach((b,i)=>{const far=wrap(home[i]-slot[i]);slot[i]=Math.abs(far)<.004?home[i]:slot[i]+far*.13;let th=(slot[i]*step+ang)%360;if(th>180)th-=360;if(th<-180)th+=360;const r=th*Math.PI/180;
+        const x=Math.sin(r)*R,z=(Math.cos(r)-1)*R*.9+Math.max(0,1-Math.abs(th)/step)*u*.5,y=(1-Math.cos(r))*-u*.42,near=Math.max(0,1-Math.abs(th)/step),s=1+near*(.55+grow);
         const ry=th*.8+(near>.6?sway:0);
         b.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) scale(${s.toFixed(3)})`;
-        b.style.zIndex=String(500+Math.round(z));const at=Math.abs(th);b.style.opacity=String(at>100?0:at>70?1-(at-70)/30:1);b.style.visibility=at>100?"hidden":"visible";});
+        b.style.zIndex=String(500+Math.round(z));const at=Math.abs(th);b.style.opacity=String(at>100?0:at>70?1-(at-70)/30:1);b.style.visibility=at>100?"hidden":"visible";if(at<=100)dress(b);});
       showInfo(idx(ang));};
     const loop=now=>{if(!drag){if(Math.abs(vel)>.05){ang+=vel;vel*=.93;target=Math.round(ang/step)*step;}else{vel=0;ang+=(target-ang)*.12;}}
       paint(now);if(!drag&&Math.abs(vel)<.05&&Math.abs(target-ang)<.02&&reduce){raf=0;return;}raf=requestAnimationFrame(loop);};
@@ -319,7 +360,7 @@ ready(()=>{
     const go=d=>{vel=0;target=Math.round(target/step)*step-d*step;if(reduce)ang=target;kick();bump();};
     /* turns on its own every few seconds until someone touches it */
     let auto=!reduce;const bump=()=>{auto=false;};
-    setInterval(()=>{if(auto&&!hover&&!drag&&!document.hidden&&inView)go(1),auto=true;},4200);
+    setInterval(()=>{if(auto&&!hover&&!lit&&!drag&&!document.hidden&&inView)go(1),auto=true;},4200);
     let inView=true;new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;if(inView)kick();else{cancelAnimationFrame(raf);raf=0;}})).observe(stage);
     info.querySelectorAll(".ring-arrow").forEach(btn=>btn.addEventListener("click",()=>go(+btn.dataset.d)));
     stage.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hover=true;});stage.addEventListener("pointerleave",()=>{hover=false;});
@@ -327,9 +368,22 @@ ready(()=>{
     stage.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,now=performance.now(),dt=Math.max(16,now-drag.t);moved+=Math.abs(dx);
       const k=step/(u*1.1);ang+=dx*k;vel=dx*k*(16/dt);drag.x=e.clientX;drag.t=now;});
     const end=()=>{if(!drag)return;const el=drag.el;drag=null;vel=Math.max(-8,Math.min(8,vel));
-      if(moved<6&&el){const i=books.indexOf(el);if(i===cur){location.href=items[i].href;return;}let d=((i-cur)%n+n)%n;if(d>n/2)d-=n;vel=0;target=Math.round(target/step)*step-d*step;if(reduce)ang=target;}
+      if(moved<6&&el){const i=books.indexOf(el);if(i===cur){location.href=items[i].href;return;}const d=wrap(home[i]-home[cur]);vel=0;target=Math.round(target/step)*step-d*step;if(reduce)ang=target;}
       else target=Math.round((ang+vel*12)/step)*step;kick();};
     stage.addEventListener("pointerup",end);stage.addEventListener("pointercancel",()=>{drag=null;target=Math.round(ang/step)*step;kick();});
+    /* a category in the menu brings its books to the front of the ring and dims the rest. The way from the menu down to the ring keeps them there; leaving both puts every book back. */
+    const light=id=>{clearTimeout(offT);if(lit===id)return;const ids=(HHReady.shelf(id)||[]).map(x=>items.findIndex(it=>it.id===x)).filter(i=>i>=0);if(!ids.length)return;
+      lit=id;vel=0;target=Math.round(target/step)*step;const c=((Math.round(-target/step)%n)+n)%n,o=Array(n).fill(-1);
+      ids.slice(0,11).forEach((b,k)=>{const at=k%2?(k+1)/2:-k/2;o[((c+at)%n+n)%n]=b;});
+      const rest=items.map((_,i)=>i).filter(i=>!o.includes(i));let r=0;for(let k=0;k<n;k++)if(o[k]<0)o[k]=rest[r++];
+      place(o);stage.classList.add("lit");books.forEach((b,i)=>b.classList.toggle("on",ids.includes(i)));kick();};
+    const unlight=()=>{if(!lit)return;lit=null;place(items.map((_,i)=>i));stage.classList.remove("lit");books.forEach(b=>b.classList.remove("on"));kick();};
+    let offT=0;const off=ms=>{clearTimeout(offT);offT=setTimeout(()=>{if(drag){off(400);return;}unlight();},ms);};
+    document.querySelectorAll('.site-head .nav a[href*="#"]').forEach(a=>{const id=a.getAttribute("href").split("#")[1];let onT=0;
+      a.addEventListener("pointerenter",e=>{if(e.pointerType!=="mouse")return;clearTimeout(onT);onT=setTimeout(()=>light(id),lit?40:90);});
+      a.addEventListener("pointerleave",()=>{clearTimeout(onT);off(700);});
+      a.addEventListener("focus",()=>{if(a.matches(":focus-visible"))light(id);});a.addEventListener("blur",()=>off(200));});
+    [stage,info].forEach(el=>{el.addEventListener("pointerenter",()=>clearTimeout(offT));el.addEventListener("pointerleave",()=>off(700));});
     size();ang=target=-first*step;paint(performance.now());kick();
     let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{size();kick();},120);});
   }

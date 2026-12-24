@@ -10,11 +10,15 @@
 
 `render.mjs` writes the interior, the cover and both check copies with headless Chrome.
 
+## The read-aloud code
+
+Every interior has a code on page 1 that plays the book read aloud. It is added by `listen.js` and `listen.mjs`; the reading has to be made and put online before the PDFs go to the printer. See `tools/listen/README.md`. `make-*.mjs` writes a `listen.key` into `order.json`: keep it for reprints.
+
 ## Free pages
 
-The same order fields turn on the free pages: `ac=1` name poem, `pat=<favorites>&pal=<palette>` pattern pages, `lny=1` Lunar New Year cover and lucky wishes page, `rh=1&rhimg=<photo>` the real hero page, `o18=1` the Open when you're 18 letter, `wd=YYYY-MM-DD` the wedding date on the Two Sides cover, `lang=es` Spanish.
+The same order fields turn on the free pages: `ac=1` name poem, `pat=<favorites>&pal=<palette>` pattern pages, `lny=1` Lunar New Year cover and lucky wishes page, `rh=1&rhimg=<photo>` the real hero page, `o18=1` the Open when you're 18 letter, `wd=YYYY-MM-DD` the wedding date on the Two Sides cover, `lang=es` Spanish, `np=1&why=<why this name>` what the name means (two facing pages). Ready-made stories take the same fields: print the story with `make-story-book.mjs`, the free pages here with `book=<id>`, then merge.
 
-- `part=extras` renders only the free pages the order picked, and sets `window.__plan`.
+- `part=extras` renders only the free pages the order picked, and sets `window.__plan`. `__plan.problems` lists what a person must settle first, such as a name whose meaning is not in our list; don't merge until it is empty.
 - `merge.mjs` puts them into a finished interior PDF: the pattern name plate becomes page 1 and the full pattern the last page; the name poem and lucky wishes go after page 1; the letter and the real hero page go before the colophon. Blank pages keep every spread facing.
 - `part=cover&lny=1` draws the red and gold cover; `part=cover&wd=...` puts the wedding date on the Two Sides cover.
 - The page wrapper class is `ppg`. Don't rename it `pp`: the site's style sheet uses `.pp` for the order-page offer box, which once added a teal band and padding to every printed page.
@@ -83,7 +87,7 @@ Read the story first and put a spot only where it makes the story better: a phot
 
 1. `spots:[...]`, in story order. A photo: `{k:"tree",ratio:1,inch:1.6,frame:"frame-tree",win:[l,t,w,h],name,nameEs,note,noteEs}` (`inch` is its printed width, `win` the opening in the frame picture in %; no `frame` means it fills its place to the edges; `round:true` cuts the photo round, for a pot or a plate; `box:"640/800"` is the frame picture's shape if it isn't square). Words: `{k:"night",max:110,stop:true,name,nameEs,note,noteEs,def,defEs}` (`def` is our own line, used until they write theirs; `stop` adds a missing period). Add `over:true` when the photo goes on something already painted in the picture (the torn pieces in Very, Very Old): an empty spot then leaves the painting alone and shows only a small button on the site.
 2. Where they go:
-   - `k:"ded"` photo and words: the first page, across from the title. Nothing else to add.
+   - `k:"ded"` photo and words: the first page, across from the title. Nothing else to add. With `keep:true` on a `ded` or `end` word spot our words print there when the parent leaves it empty, also without a photo.
    - In a picture: `ph:[{k:"tree",x:40,y:7,w:20,h:20}]` (add `r:4` to tilt it) on that page, in % of the picture (x and w run 0 to 200 on a wide one).
    - In a page's text: `{w:night}` for words, `{ph:id}` for a small photo (put it last in the page; it sits at the top right), and `{if:tree|A photograph. }` for words that appear only with the photo. Add the same tokens in `assets/es.js`.
    - `end:{k:"sleep",title,titleEs}`: a photo that fills the last left page with their words across from it. The book needs two pages to spare before the colophon.
@@ -98,6 +102,8 @@ The site, the order steps, the checkout list and the print file pick all of this
 Thank You, Coach has a page for every player, so its length follows the team size (5 to 24). Its layouts, spots, roster cards, title ideas and team prices are all in `assets/team.js`; the example is in `assets/books/thank-you-coach/book.js`. In an order, `answers` holds Coach, Team, Sport, Season, Size and Color, and the `words` for player 3 are `n3` (name), `t3` (title), `y3` (how they earned it) and `q3` (what they tell the coach), with the photo in `f3`. A page nobody filled in is left out and a page to sign closes any gap, so the file always has at least 24 pages. The order can't print without a name and a title for each player, a title for the coach, the cover photo and the team picture.
 
 The other coach books share all of that and differ by `kind` in their book.js (`KINDS` in `assets/team.js`): `rules` (Coach's Rules: `t3` is the rule, `y3` how they learned it, `title` the last rule, no photo needed on the cover), `home` (`t3` is what happens at home, `y3` who tells it, `f3` an 8:5 photo) and `story` (a drawn story that needs only the names; `t3` changes a name's line on the list). In the drawn story each gray picture `s3.webp` has a mask `s3-c.webp`; the masked part prints in the team color.
+
+Three class books for a teacher use the same code, for 5 to 30 children: `here` (Everybody's Here: `t3` finishes "I was here when", `y3` is how they answer the roll, and the page says "Here." without it) and `tell` (Can I Tell You Something?: `t3` is what they'd raise a hand to say, `y3` what comes after "Also,") and `again` (Again, Miss Kate: `t3` is what they worked on, `y3` how many tries, `q3` how it went). In an order the teacher's name is still `Coach`, the class is `Team` and the school year is `Season`. No picture is required. The class picture and up to three photos (`p1` to `p3`) get their pages only when they're there, and the last page prints our words if nobody changes them.
 
 ### Several books for one person or moment (`set`, `pick`)
 
@@ -116,3 +122,23 @@ Tell Me When You Were Little (Grandpa's Stories) is `tales:true` in its book.js 
 In Loving Memory: `memory:true` in its book.js (and `mem:true` in gifts.js) sends it to `memorySpots`. Up to 20 memories (`m1`..`m20`) with their writers (`n1`..`n20`) are dealt out in order over the pages of type `notes`, about two to a page and never more than three. Empty photo pages print as a place to glue in a print, empty words as lines, and fewer than 3 memories stops the order. The count on the first page and the list of names at the back come from the memories themselves. The playful free pages (patterns, name poem, real hero, Lunar New Year cover) are left out for it (`quiet` in site.js).
 
 Print it with the same command, `node make-story-book.mjs order.json out`. The order's `words` and `photos` use the spots' keys (`HHPhotos.order()` on the site gives them), plus `"style":"sketch"` or `"classic"`. Our example answers never print: an answer, caption or photo page left empty stops the order and is listed by name. A drawing or the cover picture may stay.
+
+A sibling book with a page for every child changes length with the family: `pagesBy:{2:42,3:46,4:46,5:48}` in `gifts.js` gives the printed page count for each number of children. Without it the count comes from `priceNote`.
+
+## Made-for-you stories with the family's own photos and words
+
+All About Our Pet, Big Sister, Big Brother and Welcome to the World have `plot:true` in their book.js. `plotSpots` in book.js then makes the spots from the book's own pages: a photo and caption for every photo page (`p<page>`, `c<page>`), the words of every story page (`w<page>`), the cover, and three notes from guests where the book has them (`m1`, `n1` and so on). Words left empty print as our story. A photo left empty prints as an empty frame that says "A place for a photo", so the pages never shift. Page numbers in the keys are spread and side, so do not reorder `sampleSpreads` once orders exist. A page of ours that states something about a real child (The Year You Were) carries `ask:"the question"` and `hint:`; `asks:[…]` does the same for each row of a `stats` page, and `theirs:"…"` on an `art` page swaps our drawing for the family's photo or a place to draw. Nobody can order while one of those questions is unanswered. Books without a way in (`own` or `plot`) are reported as "empty pages" by story-book.html and are not ready to sell.
+
+### Paper for The Illustrator Ran Away
+
+The child draws in this book, so the inside pages have to be **uncoated**. Pencil and crayon don't hold on glossy or silk-coated paper. Ask the printer for an uncoated sheet of about 80 lb text or heavier, order one copy, and draw in it with a pencil and a crayon before the book goes on sale.
+
+### Books that come in several lengths, and books made of notes
+
+- `plan:{"Preschool":[0,3,…],…}` in book.js (Look How Far You've Come) lists the spreads for each choice of `Stage`. Spots on a page that is left out are neither shown nor needed.
+- `t:"snap"` is one year on one page: a photo and a question. `yours:[…]` on a story page is what a real family gets in place of our example lines. `needs:"why"` on the cover means the book can't be ordered without a cover photo.
+- `memory:true` with `trim:true` (From All of Us) takes up to `most:` signed `unit:"Note"`s and leaves out the note pages it doesn't need, down to 26 pages. `crowd:true` in gifts.js changes the wording from memories of somebody to notes for somebody.
+- If the page breaks while printing, make-story-book.mjs now stops and says why, instead of waiting four minutes.
+- `edit:{name,note,max}` on a back cover or `qa` page lets the family swap that one line (The Family Epic). `fixed:true` on a cover means it takes no photo. `linesNote` in gifts.js is the sentence above those lines.
+
+How We Got Coach needs its larger drawings to print: pass `img` = the project folder `coach/print-size/how-we-got-coach` (159 ppi inside, 232 on the cover). The print page lays the team's color into each drawing before the PDF is made.

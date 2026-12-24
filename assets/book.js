@@ -298,9 +298,10 @@ function mount(el,opt){
   const slots=book.spreads.flat().filter(p=>p.slot!==undefined).sort((a,b)=>a.slot-b.slot);
   const firstSpread=slot=>book.spreads.findIndex(s=>s.some(p=>p.slot===slot));
   /* a book with its own looks (assets/artbook.js) shows a row of small covers to choose from */
-  const pickBox=opt.pick&&window.HHArtBook?document.createElement("div"):null,looks=()=>{if(pickBox)pickBox.querySelectorAll("[data-look]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.look===style?"true":"false"));};
+  const pickBox=opt.pick&&window.HHArtBook?document.createElement("div"):null,looks=()=>{if(pickBox)pickBox.querySelectorAll("[data-look]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.look===style?"true":"false"));const f=pickBox&&pickBox.querySelector(".ab-own");if(f)f.hidden=style!=="hold";};
   const covers=()=>{if(pickBox){const at=pickBox.querySelector(".ab-pick>div"),x=at?at.scrollLeft:0;pickBox.innerHTML=HHArtBook.picker(book,o,opt.base,style);HHArtBook.fit(pickBox);pickBox.querySelector(".ab-pick>div").scrollLeft=x;}};
-  if(pickBox){pickBox.className="ab-looks";el.append(pickBox);covers();pickBox.addEventListener("click",e=>{const b=e.target.closest("[data-look]");if(!b||b.dataset.look===style)return;style=ctx.style=b.dataset.look;show();looks();opt.pick(style);});}
+  if(pickBox){pickBox.className="ab-looks";el.append(pickBox);covers();pickBox.addEventListener("click",e=>{const f=e.target.closest("[data-face]");if(f)return HHArtBook.onFace(f);const b=e.target.closest("[data-look]");if(!b||b.dataset.look===style)return;style=ctx.style=b.dataset.look;show();looks();opt.pick(style);});
+    const face=()=>{if(!pg.isConnected)return document.removeEventListener("hh-photo",face);show();covers();};document.addEventListener("hh-photo",face);}
   show();
   if((book.pages||pickBox)&&document.fonts)document.fonts.ready.then(()=>{if(!pg.isConnected)return;fit(pg);if(pickBox)HHArtBook.fit(pickBox);});
   if(opt.own){const on=()=>{if(!pg.isConnected){document.removeEventListener("hh-photo",on);return;}resize();show();};document.addEventListener("hh-photo",on);}

@@ -138,11 +138,45 @@
 .hb-color .ab-cover .hb-by{font-family:var(--body)}
 .hb-color .t-back{background:#ffd23f}
 
+/* 7. Look what I made: the child's face in a costume that holds up the piece */
+.hb-hold .hb-pg{background:#fff6dc;color:#1f1a17}
+.hb-hold .ab-piece,.hb-hold .ab-cover{background:var(--c);color:var(--ink);--mw:100cqw}
+.hb-hold .ab-piece{padding:4cqw 7cqw 6cqw;gap:1.6cqw;--least:70}
+.ab-kid{position:relative;flex:none;width:min(var(--mw),calc(var(--mh)/var(--r)));aspect-ratio:1/var(--r);line-height:0}
+.ab-kid>*{position:absolute;box-sizing:border-box}
+.ab-kid .ab-suit{left:0;width:100%;max-width:none;pointer-events:none}
+.ab-kid .ab-mug{border-radius:50%;overflow:hidden;background:#f3e6d2;display:flex;align-items:center;justify-content:center;text-align:center}
+.ab-kid .ab-mug img{width:100%;height:100%;object-fit:cover}
+.ab-mug span{font:600 2.7cqw/1.15 var(--body);color:#5a4a36;padding:1cqw}
+.hb-pg .ab-kid .ab-art{padding:0;max-width:none;background:#fff;border:0;box-shadow:none;transform:none;border-radius:0;display:flex;align-items:center;justify-content:center}
+.hb-pg .ab-kid .ab-art img{width:auto;height:100%}.hb-pg .ab-kid .ab-art.wide img{width:100%;height:auto}
+.hb-hold .ab-piece figcaption{max-width:84cqw}
+.hb-hold .ab-t{font-family:var(--display);font-weight:700;font-size:calc(5.6cqw*var(--k));line-height:1.05;letter-spacing:-.015em}
+.hb-hold .ab-s{font-family:var(--story);font-size:calc(3.3cqw*var(--k));line-height:1.3;margin-top:.8cqw}
+.hb-hold .ab-n{font-size:calc(2.6cqw*var(--k));line-height:1.35;margin-top:.8cqw}
+/* past 37 pieces some pages hold two: the frames alone, so the art stays large */
+.hb-hold .ab-duo{padding:0;gap:0}
+.hb-hold .ab-duo .ab-piece{padding:5cqw 8cqw;align-items:center;--mh:39cqw;--least:44}
+.hb-hold .ab-duo .ab-art{box-shadow:0 0 0 .4cqw #2a1c12,0 0 0 2.2cqw #b5733d,0 0 0 2.6cqw #2a1c12}
+.hb-hold .t-back{background:#ffd23f}
+.hb-hold .ab-cover{padding:7cqw 7cqw 5cqw;gap:1.6cqw;--least:66;justify-content:space-between}
+.hb-hold .ab-cover .hb-booktitle{color:inherit;font-size:8.6cqw;line-height:1}
+.hb-hold .ab-cover.long .hb-booktitle{font-size:7cqw}
+.hb-hold .ab-cover .hb-by{font-size:2.9cqw;color:inherit;margin:0}
+.hb-hold .hb-booktitle,.hb-hold .hb-q{font-family:var(--display);font-weight:700;letter-spacing:-.02em}
+.ab-own{display:flex;gap:14px;align-items:center;margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+.ab-own[hidden]{display:none}
+.ab-own>img{width:66px;height:80px;object-fit:cover;border-radius:50%;flex:none}
+.ab-own>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ab-own p{margin:0;font:600 16px/1.3 var(--body)}.ab-own small{font-size:14px;color:var(--muted)}.ab-own small:empty{display:none}
+.ab-own span{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:4px}
+.ph-dlg.oval .ph-stage i{border-radius:50%;background:none;box-shadow:0 0 0 999px rgba(20,24,40,.55),inset 0 0 0 2px #fff}
+
 /* the row of small covers */
 .ab-pick{margin-top:14px}
 .ab-pick>p{margin:0 0 8px;font:600 15px/1.2 var(--body);color:var(--ink)}
-.ab-pick>div{display:flex;gap:10px;overflow-x:auto;padding:3px 3px 8px;scrollbar-width:thin}
-.ab-pick button{flex:0 0 92px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:7px;text-align:center}
+.ab-pick>div:first-of-type{display:flex;gap:10px;overflow-x:auto;padding:3px 3px 8px;scrollbar-width:thin}
+.ab-pick button[data-look]{flex:0 0 92px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:7px;text-align:center}
 .ab-pick b{font:500 13px/1.15 var(--body)}
 .ab-mini{display:block;border-radius:3px 5px 5px 3px;overflow:hidden;box-shadow:0 3px 9px rgba(20,24,48,.22);outline:3px solid transparent;outline-offset:2px}
 .ab-mini .hb-pg{display:block;box-shadow:inset 3px 0 4px -2px rgba(0,0,0,.3)}

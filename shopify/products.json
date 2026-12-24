@@ -2940,6 +2940,62 @@
   }
  },
  {
+  "handle": "put-the-beast-back",
+  "input": {
+   "title": "Put the Beast Back",
+   "handle": "put-the-beast-back",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "fairy tale",
+    "book"
+   ],
+   "descriptionHtml": "<p>The Beast blows out candles when he sneezes and eats soup with his whole face. He&rsquo;s your child&rsquo;s favorite person in the world. Then the spell breaks, and there stands a prince with very nice hair. Beauty and the Beast, for everybody who liked him better before.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 4 to 8</strong></p><p>In the old story the Beast turns into a prince, and the first thing Beauty does is ask where the Beast is. It&rsquo;s one line, and then everybody goes to the wedding. But every child we know stops right there. So we wrote the rest.</p><h3>How it works</h3><ol><li><strong>Tell us three things.</strong> Their name, one thing they&rsquo;re scared of, and who&rsquo;d pick a flower without asking.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about six minutes read aloud</li><li>The thing your child is really scared of, and who else is</li><li>A Beast with soup in his eyebrows</li><li>A castle full of hands, who&rsquo;d like to be thanked</li><li>How to roar, from the stomach</li><li>A photo on the first page, and one of your own beast at the end, if you like</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Does the child look like mine?</strong><br>You pick the skin. A bear hood covers the hair, and it comes with claws. It&rsquo;s a drawn picture, not a portrait.</p><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and our words stay in its place.</p><p><strong>Is the Beast scary?</strong><br>For one page. After that he sneezes.</p><p><strong>Do they get married?</strong><br>No. They have supper.</p>",
+   "seo": {
+    "title": "Put the Beast Back | Hero House Books",
+    "description": "A personalized Beauty and the Beast. The spell breaks, there stands a prince, and your child wants the Beast back."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/put-him-back.webp",
+     "alt": "The book Put Him Back, Said Ada on a bedroom table beside a warm lamp, with a copy open to a child in a bear hood roaring at a snowy wall",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "the-dictionary-of-us",
   "input": {
    "title": "The Dictionary of Us",

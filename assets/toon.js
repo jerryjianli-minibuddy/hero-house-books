@@ -40,10 +40,13 @@ function draw(d,w,h){const n=w*h,S=Math.sqrt(n)/1000;let R=new Float32Array(n),G
     /* deep shadow goes to ink, a dark blue-black */
     let v=ink[i]*cl((blk[i]-.045)*16,0,1);v=cl(v,0,1);
     d[i*4]=(.07+(cl(r,0,1)*1.02+.01-.07)*v)*255;d[i*4+1]=(.08+(cl(g,0,1)*1.01+.008-.08)*v)*255;d[i*4+2]=(.15+(cl(bb,0,1)*.97+.01-.15)*v)*255;}
-  /* a 16 by 16 map of where people and details are, to keep words off faces and faces in the panel */
-  const N=16,map=new Array(N*N).fill(0),cnt=new Array(N*N).fill(0),step=Math.max(1,Math.round(3*S));let skn=0,X=0,Y=0,T=0;
-  for(let y=step;y<h;y+=step)for(let x=step;x<w;x+=step){const i=y*w+x,c=Math.min(N-1,y*N/h|0)*N+Math.min(N-1,x*N/w|0),p=sk[i]>.5?1:0;skn+=p;map[c]+=p+1.6*(Math.abs(F[i]-F[i-step])+Math.abs(F[i]-F[i-step*w]));cnt[c]++;}
-  for(let c=0;c<N*N;c++){map[c]=+(map[c]/Math.max(1,cnt[c])).toFixed(3);const z=map[c]*map[c];X+=(c%N+.5)*z;Y+=((c/N|0)+.5)*z;T+=z;}
+  /* a 16 by 16 map of what matters: parts whose color is not the color of the photo's edges at the sides and top (so sand, sea, sky and walls count little), plus some detail, plus skin where skin is rare */
+  const N=16,Z=N*N,cnt=new Float32Array(Z),C=[0,1,2,3,4].map(()=>new Float32Array(Z)),step=Math.max(1,Math.round(3*S));let skn=0,tot=0,X=0,Y=0,T=0;
+  for(let y=step;y<h;y+=step)for(let x=step;x<w;x+=step){const i=y*w+x,c=Math.min(N-1,y*N/h|0)*N+Math.min(N-1,x*N/w|0),p=sk[i]>.5?1:0;skn+=p;tot++;C[0][c]+=P[0][i];C[1][c]+=P[1][i];C[2][c]+=P[2][i];C[3][c]+=Math.abs(F[i]-F[i-step])+Math.abs(F[i]-F[i-step*w]);C[4][c]+=p;cnt[c]++;}
+  C.forEach(a=>{for(let c=0;c<Z;c++)a[c]/=Math.max(1,cnt[c]);});
+  const edge=[];for(let k=0;k<N;k++)edge.push(k,k*N,k*N+N-1);const rare=skn/Math.max(1,tot)<.25,map=[];
+  for(let c=0;c<Z;c++){const near=edge.map(e=>e===c?9:Math.hypot(C[0][c]-C[0][e],C[1][c]-C[1][e],C[2][c]-C[2][e])).sort((a,b)=>a-b);
+    const z=cl((near[1]-.05)*2.6,0,1)+cl(C[3][c]*2,0,.4)+(rare?.5*C[4][c]:0);map.push(+z.toFixed(2));const q=z*z;X+=(c%N+.5)*q;Y+=((c/N|0)+.5)*q;T+=q;}
   return {fx:T?X/T/N:.5,fy:T?Y/T/N:.5,map};}
 if(typeof window==="undefined"){self.onmessage=e=>{const {id,buf,w,h}=e.data,d=new Uint8ClampedArray(buf);let o;try{o=draw(d,w,h);}catch(x){o={err:String(x)};}self.postMessage({id,buf,o},[buf]);};return;}
 const src=document.currentScript&&document.currentScript.src;let wk=null,n=0;const wait={};

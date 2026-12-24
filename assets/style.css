@@ -2094,3 +2094,19 @@ html.motion-full .hs-text.in>*{animation:fadeUp .5s var(--ease-out) both}html.mo
 html.motion-full .hs .lede{animation:fadeUp .8s .35s var(--ease-out) both}html.motion-full .hs-ctas{animation:fadeUp .8s .5s var(--ease-out) both}
 @media (max-width:700px){.home2 .hs{padding-top:26px}.hs h1{font-size:clamp(31px,8.8vw,42px)}.hs-stage{height:calc(var(--u)*1.26)}.hs-info{gap:6px}.hs-arrow{width:42px;height:42px}.hs-text{width:min(250px,64vw);min-height:134px}}
 @media (prefers-reduced-motion:reduce){.hs-b .front,.hs-book.mid .front s{transition:none}}
+
+/* ---------- how big the book is: a shadow person holding it, to scale (assets/size.js) ---------- */
+.sz{display:flex;flex-direction:column;gap:12px;scroll-margin-top:90px}
+.sz h2{font-size:22px}
+.sz .notice{margin:0}
+.sz-fig{position:relative;aspect-ratio:320/336;width:100%;max-width:480px;background:#f3ede1;border-radius:12px;overflow:hidden}
+.sz-fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sz-book{position:absolute;overflow:hidden;border-radius:1px 2px 2px 1px;background:#1b2540;box-shadow:0 5px 14px -3px rgba(0,0,0,.5),0 0 0 .5px rgba(0,0,0,.25)}
+.sz-book::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.16) 2.5%,rgba(0,0,0,.14) 5%,transparent 8%)}
+.sz-real{transform-origin:0 0;width:max-content}
+.sz-ext path,.sz-rule path{fill:none;stroke:#2c4a46;stroke-width:1;vector-effect:non-scaling-stroke}
+.sz-ext path{stroke-dasharray:3 3;opacity:.55}
+.sz-ext.in path,.sz-rule.in path{stroke:#f3ede1}
+.sz-rule text{font:600 14px var(--body);fill:#2c4a46;text-anchor:middle}
+.sz-rule.in text{fill:#f3ede1}
+.sz-book .ph-chip{display:none}

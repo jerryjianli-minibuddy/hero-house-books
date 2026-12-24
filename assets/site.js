@@ -1044,6 +1044,13 @@ function phoneSample(g,given,full){
     else if(el.parentNode!==home){home.insertBefore(el,next&&next.parentNode===home?next:null);el.classList.remove("p-sample-top");}};
   place();mq.addEventListener("change",place);el.addEventListener("hb-fs-close",place);
 }
+/* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
+function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
+  const go=()=>{const v="?v=12240815",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+    s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
+  const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
+  document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
+  return {update(){clearTimeout(t);t=setTimeout(()=>{if(z)z.update(given);},150);},edition(on){heir=on;if(z)z.edition(on);}};}
 /* the read-aloud code: a sample that has recordings gets a real code to scan, and a button on a phone, which can't scan its own screen */
 function hearTry(g){
   const go=()=>{const el=document.getElementById("hear-try"),v=window.HHMotion&&HHMotion.VOICES&&HHMotion.VOICES[g.id];if(!el||!v)return;
@@ -1073,12 +1080,13 @@ function gift(){
    ${GROUP(g)?`<a class="split-line" href="#chip"><span data-share="line">${splitLine(g,vars(g,given))}</span><em>Ask them to chip in</em></a>`:""}
    <ul class="p-benefits">${PB_ICONS.map(([ic,t])=>`<li>${ic}<span>${t}</span></li>`).join("")}</ul>
    <div class="p-cta-row"><a class="btn lg block" id="start-btn" href="${startUrl(g,given)}">Personalize this book</a>
-    <div class="p-sub-ctas">${full?`<a href="#look">${HHBooks[g.id].sampleSpreads?"Look inside":"See every page"}</a>`:""}<a href="${root}choose.html">Not sure? Help me choose</a><a href="#savep">Email me my preview</a>${hintOk(g)?`<a href="#hint">Drop a hint</a>`:""}</div></div>${GROUP(g)?`<div id="split-at"></div>`:""}${setHtml(g,given)}
+    <div class="p-sub-ctas">${full?`<a href="#look">${HHBooks[g.id].sampleSpreads?"Look inside":"See every page"}</a>`:""}<a href="#size">See how big it is</a><a href="${root}choose.html">Not sure? Help me choose</a><a href="#savep">Email me my preview</a>${hintOk(g)?`<a href="#hint">Drop a hint</a>`:""}</div></div>${GROUP(g)?`<div id="split-at"></div>`:""}${setHtml(g,given)}
    <details class="xtra p-fold" id="p-extras"><summary><b>Extras, and $10 off a second book</b><small>${heirOk(g)?"Linen edition, a":"A"} copy for the grandparents, a wall print and more. You can also add these at checkout.</small></summary><div class="stack-lg xtra-in">
    ${heirOk(g)?`<fieldset class="pair" id="edition"></fieldset>`:""}<div id="more"></div><div id="bi"></div><div id="wall"></div>
    <fieldset class="pair" id="pair"></fieldset>${voiceOk(g)?`<div class="voice" id="voice"></div>`:""}<div id="shipbar"></div>
    </div></details>
    <dl class="facts">${g.facts.map(f=>`<div><dt>${esc(FACT[f[0]]||f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>
+   <section class="sz" id="size"><h2>How big it is</h2><div class="sz-fig"></div></section>
    <a class="btn lg block" href="${startUrl(g,given)}" data-start2>Personalize this book</a>
    <p class="notice rv-line">Every order comes with a free printable "on its way" card and the full preview pages to show on the day. <a id="rv-link" href="${revealUrl(g,given)}">See the card</a></p></div>
    <div class="stack-lg">${g.photo?`<figure class="p-photo">${img(g.id,g.photo)}</figure>`:""}${full?"":`<div class="book" id="book" tabindex="0" aria-label="Sample book"></div>`}
@@ -1102,7 +1110,7 @@ function gift(){
   const unfold=h=>{const t=/^#[\w-]+$/.test(h||"")&&document.querySelector(h),d=t&&t.closest("details.p-fold");if(d&&!d.open)d.open=true;return t;};
   main.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a)unfold(a.getAttribute("href"));},true);{const t=unfold(location.hash);if(t)setTimeout(()=>t.scrollIntoView(),60);}
   const bk=full?fullBook(g,given):book(document.getElementById("book"),g,given);
-  phoneSample(g,given,full);
+  phoneSample(g,given,full);const size=sizeUp(g,given);
   /* phones: once the first button has scrolled away, the price and the button stay at the bottom of the screen */
   {const cta=document.getElementById("start-btn"),foot=document.querySelector(".site-foot"),bar=document.createElement("div");bar.className="p-bar";bar.innerHTML=`<span><b>${esc(g.name)}</b><small></small></span><a class="btn" data-start2 href="${startUrl(g,given)}">Personalize</a>`;main.append(bar);
    const see=new Map(),io=new IntersectionObserver(es=>{es.forEach(e=>see.set(e.target,e.isIntersecting||e.target===cta&&e.boundingClientRect.top>0));const on=![...see.values()].some(Boolean);bar.classList.toggle("on",on);bar.inert=!on;const p=document.getElementById("price-big");if(p)bar.querySelector("small").textContent=p.textContent;});
@@ -1123,7 +1131,7 @@ function gift(){
   let phP=null;if(g.spots&&window.HHPhotos){phP=photoPanel(document.getElementById("ph-panel"),g,given);HHPhotos.use(g.id,photoSpots(g));}if(!phP||g.own&&!g.team)ded(g,given,full?bk:null);
   const edEl=document.getElementById("edition");
   if(edEl){const showEd=()=>{edEl.innerHTML=editionHtml(g,ed);document.getElementById("price-big").textContent=money(p1());document.getElementById("price-note").textContent=ed==="heirloom"?"Navy linen hardcover, 8.5 × 11 in":g.priceNote;document.getElementById("price-ship").textContent=shipLine(p1());};showEd();
-    edEl.addEventListener("change",e=>{if(e.target.name==="ed"){ed=e.target.value;showEd();showPair();}});}
+    edEl.addEventListener("change",e=>{if(e.target.name==="ed"){ed=e.target.value;showEd();showPair();size.edition(ed==="heirloom");}});}
   const moreEl=document.getElementById("more");const showMore=()=>{moreEl.innerHTML=moreOk(g)?moreHtml(g,more):"";document.getElementById("price-big").textContent=money(p1());document.getElementById("price-ship").textContent=shipLine(p1());};showMore();
   moreEl.addEventListener("change",e=>{if(e.target.id==="more-on"){more=e.target.checked;showMore();showPair();}});
   const biEl=document.getElementById("bi");const showBi=()=>{biEl.innerHTML=biOk(g)?biHtml(g,bi,lang):"";};showBi();
@@ -1145,7 +1153,7 @@ function gift(){
     showShip();spAt.innerHTML=splitHtml(g,()=>vars(g,given),()=>({base:sub0,copies:g.bulk?copies:0}),n=>{copies=famClamp(n);showPair();});document.dispatchEvent(new Event("hh-photo"));}showShip();
   const serEl=document.getElementById("series");const showSeries=()=>{if(serEl)serEl.innerHTML=seriesHtml(vars(g,given));};showSeries();
   document.getElementById("app").addEventListener("input",e=>{if(!e.target.closest("#mine,#mine-book"))return;
-    const k=e.target.dataset.k;if(k){given[k]=e.target.value;bk.update(given);showPair();showSeries();document.getElementById("rv-link").href=revealUrl(g,given);document.getElementById("start-btn").href=sUrl();document.querySelectorAll("[data-start2]").forEach(a=>a.href=sUrl());dedSample(g,given);if(hintSync)hintSync();}
+    const k=e.target.dataset.k;if(k){given[k]=e.target.value;bk.update(given);size.update();showPair();showSeries();document.getElementById("rv-link").href=revealUrl(g,given);document.getElementById("start-btn").href=sUrl();document.querySelectorAll("[data-start2]").forEach(a=>a.href=sUrl());dedSample(g,given);if(hintSync)hintSync();}
   });
 }
 

@@ -142,3 +142,5 @@ The child draws in this book, so the inside pages have to be **uncoated**. Penci
 - `edit:{name,note,max}` on a back cover or `qa` page lets the family swap that one line (The Family Epic). `fixed:true` on a cover means it takes no photo. `linesNote` in gifts.js is the sentence above those lines.
 
 How We Got Coach needs its larger drawings to print: pass `img` = the project folder `coach/print-size/how-we-got-coach` (159 ppi inside, 232 on the cover). The print page lays the team's color into each drawing before the PDF is made.
+
+The cover's look (`assets/cover.css`) and its front (`HHSize.front` in `assets/size.js`) are shared with the "How big it is" picture on every book page, so the site shows the cover that prints. The printed size of the books is `TRIM` in `assets/size.js`.

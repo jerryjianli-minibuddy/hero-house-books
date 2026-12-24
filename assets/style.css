@@ -1125,6 +1125,7 @@ a{color:var(--brand)}
 /* gift page v2 */
 .p-hero h1{font-size:clamp(34px,4.4vw,52px)}
 .price-big{font-family:var(--body);font-weight:700;font-size:30px}
+.price-ship{font-weight:600;margin:2px 0 0}
 .p-photo{border-radius:12px;overflow:hidden}
 .p-benefits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:15.5px}
 .p-benefits li{display:flex;gap:10px;align-items:center}

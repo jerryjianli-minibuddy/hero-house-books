@@ -71,7 +71,9 @@ if(part==="interior"){
   const pages=[x("x-mid",`<h4>${L("This book belongs to","Este libro es de")}</h4><p class="nm">${owner}</p>${P.ageLine(o)}${HHListen.tile(L)}`),g.spots?P.storyPage(g,o,{ded:1},base):x("",""),P.storyPage(g,o,S[0].find(p=>p.html),base),...S.slice(1).flat().map(p=>P.storyPage(g,o,p,base))],look=["","","",...S.slice(1).flat().map(p=>g.parts?P.storyCls(g,p):"")];
   const colo=x("x-mid x-colo",`<p>${L("Made for","Hecho para")} ${esc(o.Kid)}.</p><p>Hero House Books</p>`),log=g0.sample.log?x("x-log",`<h4>${g0.sample.log[0]}</h4><div class="cols">${g0.sample.log.slice(1).map(c=>`<div><b>${c}</b>${"<i></i>".repeat(8)}</div>`).join("")}</div>`):x("x-log",`<h4>${L("Nights we read this","Noches que lo leímos")}</h4>${"<i></i>".repeat(9)}`);
   if(P.endUsed(g))pages.push(P.storyPage(g,o,{end:"photo"},base),P.storyPage(g,o,{end:"words"},base));else if(P.endKept(g))pages.push(P.storyPage(g,o,{end:"words"},base));
-  const told=pages.length;/* pages 2 to here are the story, and the voice reads them */const left=want-pages.length;if(left>=2)pages.push(log);while(pages.length<want-1)pages.push(x("",""));pages.push(colo);
+  const told=pages.length;/* pages 2 to here are the story, and the voice reads them */const left=want-pages.length;if(left>=2)pages.push(log);
+  /* the list of nights goes on across the page beside it, so that page isn't empty */
+  if(left>=3&&!g0.sample.log&&pages.length%2===0)pages.push(x("x-log",`<h4>&nbsp;</h4>${"<i></i>".repeat(9)}`));while(pages.length<want-1)pages.push(x("",""));pages.push(colo);
   /* a made-for-you book has only a few sample spreads here: without its own pages it would print blank */
   const bare=pages.filter(h=>!/<(img|svg|i)\b/.test(h)&&!h.replace(/<[^>]*>/g,"").trim()).length;if(bare>5)problems.push(`${bare} empty pages: this book has no finished pages to print yet`);
   if(pages.some(h=>/>[^<]*\bundefined\b/.test(h)))problems.push('A page says "undefined": an answer is missing');

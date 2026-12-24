@@ -3164,6 +3164,62 @@
   }
  },
  {
+  "handle": "sit-down-mama-bear",
+  "input": {
+   "title": "Sit Down, Mama Bear!",
+   "handle": "sit-down-mama-bear",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "fairy tale",
+    "book"
+   ],
+   "descriptionHtml": "<p>It all comes out of the same pot, so why is Mama Bear&rsquo;s porridge always cold? Your child comes to breakfast with the three bears to find out. Goldilocks and the Three Bears, for everybody who has ever eaten supper standing up.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 3 to 8</strong></p><p>One pot, three bowls, and Mama Bear&rsquo;s is cold. People have wondered about it for almost two hundred years, and some have done the math. Anybody who has ever put breakfast on a table for other people knows the answer already. We thought a child should be the one to find it.</p><h3>How it works</h3><ol><li><strong>Tell us three things.</strong> Their name, who keeps getting up at your table, and what goes cold.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud</li><li>A mystery with three bowls and one pot</li><li>A bowl of porridge in a hat</li><li>A mother who can&rsquo;t finish a sentence</li><li>One very loud line for your child to shout</li><li>A chart for who gets up at your table</li><li>A photo on the first page, and another at the end, if you like</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Does the child look like mine?</strong><br>You pick the skin. A checked cap with ear flaps covers the hair. It&rsquo;s for detecting. It&rsquo;s a drawn picture, not a portrait.</p><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and our words stay in its place.</p><p><strong>Is Goldilocks in it?</strong><br>She ate and ran. This is the next day.</p><p><strong>Is it only for moms?</strong><br>No. You tell us who keeps getting up at your table, and the book puts them in it, with their own cold cup.</p>",
+   "seo": {
+    "title": "Sit Down, Mama Bear! | Hero House Books",
+    "description": "A personalized Goldilocks. Your child comes to breakfast with the three bears to find out why Mama Bear's porridge is always cold."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/sit-down.webp",
+     "alt": "The book Sit Down, Mama Bear! on a bedroom table beside a warm lamp, with a copy open to a child in a checked cap standing on a chair and pointing",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "the-dictionary-of-us",
   "input": {
    "title": "The Dictionary of Us",

@@ -2996,6 +2996,62 @@
   }
  },
  {
+  "handle": "a-prince-in-rapunzels-hair",
+  "input": {
+   "title": "There's a Prince in Rapunzel's Hair",
+   "handle": "a-prince-in-rapunzels-hair",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "fairy tale",
+    "book"
+   ],
+   "descriptionHtml": "<p>Nobody goes out to play until that hair is brushed, and there are twenty yards of it. Your child starts at the bottom and finds two spoons, a bird, a prince, and the thing you&rsquo;ve been looking for at your house. Rapunzel, told by the witch, whose arm hurts.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 3 to 8</strong></p><p>In the old story a witch climbs up twenty yards of hair every day, and then so does a prince, and nobody ever says a word about knots. Anybody who has brushed one child&rsquo;s hair before school knows that can&rsquo;t be right. So we asked the witch.</p><h3>How it works</h3><ol><li><strong>Tell us three things.</strong> Their name, who does the hair, and what&rsquo;s always lost at your house.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud</li><li>The thing that&rsquo;s always lost at your house, and where it was</li><li>A prince who doesn&rsquo;t know what day it is</li><li>An “ow” that takes a minute to arrive</li><li>A witch who has been brushing for nine years</li><li>A hat, and what&rsquo;s under it</li><li>A photo on the first page, and one of their real morning hair at the end, if you like</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Does the child look like mine?</strong><br>You pick the skin. A hat covers the hair, and the story has a reason for that. It&rsquo;s a drawn picture, not a portrait.</p><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and our words stay in its place.</p><p><strong>Will my child want to cut their own hair?</strong><br>In the story the witch does the cutting, with the good scissors, after somebody asks Rapunzel what she wants. No child holds the scissors.</p><p><strong>Is the witch scary?</strong><br>She&rsquo;s tired. She&rsquo;d like to sit down.</p>",
+   "seo": {
+    "title": "There's a Prince in Rapunzel's Hair | Hero House Books",
+    "description": "A personalized Rapunzel. Your child brushes twenty yards of hair and finds two spoons, a bird, a prince, and whatever's always lost at your house."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/in-the-hair.webp",
+     "alt": "The book Ada Found a Prince in Rapunzel's Hair on a bedroom table beside a warm lamp, with a copy open to a prince upside down in the hair, holding a sandwich",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "the-dictionary-of-us",
   "input": {
    "title": "The Dictionary of Us",

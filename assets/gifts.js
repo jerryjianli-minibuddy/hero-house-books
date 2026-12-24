@@ -1481,7 +1481,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  peek:0, spots:[{k:"ded",ratio:1,inch:4.6,name:"A photo on the first page",note:"All three of them. Your words go under it."},
   {k:"ded",keep:true,max:110,stop:true,name:"Your words on the first page",note:"They go under the photo.",def:"For {Kids}. There's room for all of you."},
   {k:"end",ratio:1,inch:8.75,name:"The last photo",note:"The three of them building something, or what was left of it. It fills the whole page."},
-  {k:"end",keep:true,max:180,stop:true,name:"Your words beside the last photo",note:"A line or two from you.",def:"{Kids}, build whatever you like. Just leave one door for us."}],
+  {k:"end",keep:true,max:180,stop:true,name:"Your words beside the last photo",note:"A line or two from you.",def:"{Kids}, build whatever you like. Just leave one door open."}],
  end:{k:"end",title:"Our builders"},
  fields:[{k:"Sib1",label:"Who's always done first? (straw)",def:"Max"},{k:"Sib2",label:"Who has the big ideas? (sticks)",def:"Lucy"},{k:"Sib3",label:"Who won't be rushed? (bricks)",def:"Ben"},{k:"Soup",label:"What's in the pot",type:"select",opts:["Tomato soup","Noodle soup","Potato soup","Pumpkin soup"],def:"Noodle soup"}],
  why:"In the old story, one pig is clever and the other two aren't. That's a hard thing to read to three children. But look at how it ends: the wolf comes down the chimney, and there's a fire. You can't make a fire out of bricks. So this time each pig gives up the last piece of a house, and it takes all three. Everybody gets a noise to make.",

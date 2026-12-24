@@ -1448,6 +1448,9 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 /* They'll Be Here Any Minute: pages from the concert hall and pages from the road have their own paper, and each animal its own ink */
 .day-book .spread .page.hall{background:#f1e6d1}
 .day-book .spread .page.road{background:#fdf6e6}
+.bk-three-houses{--bb-hot:#a8322a}
+.bk-three-houses.day-book .page :is(h4,.gn-last){color:var(--bb-hot)}
+.bk-three-houses .page .wt.at-t{top:4%;gap:.12em}
 .bk-never-bremen{--bb-hot:#7a2142}
 .bk-never-bremen.day-book .page :is(h4,.gn-last){color:var(--bb-hot)}
 .night-book .page .gn-last.cries{font-size:1.4em;white-space:nowrap}

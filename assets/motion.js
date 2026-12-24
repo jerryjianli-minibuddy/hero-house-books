@@ -307,12 +307,14 @@ ready(()=>{
     const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     /* the order around the circle: the first is in the middle when the page opens, the next ones to its right, the last ones to its left. Each cover has its own deep color, none of them the green behind. */
     const CAST=[["bedtime","#1b2540"],["parents","#a8452c"],["couples","#6d7f8c"],["family","#c2892b"],["siblings","#5a2f45"],["thanks","#24476e"],["hard-things","#8f2f2f"],["baby","#a5806a"],["pets","#4f5d3a"],["memory","#6b6577"],["grandparents","#3a322d"],["birthday","#b4566a"]];
-    const items=CAST.map(([id,color])=>{const g=window.HHGifts.find(x=>x.id===HHReady.shelf(id)[0]);return g&&{id:g.id,shelf:id,kind:HHReady.shelfName(id),color,name:g.name,href:`gifts/${g.id}.html`,price:g.price};}).filter(Boolean);
+    /* what the big book is for, in plain words: one line per book. A book without a line shows its forLine from gifts.js. */
+    const USES={"goat-reason":"A bedtime story for ages 6 to 8, with your child in it","in-my-words":"Your child describes Mom or Dad, word for word","two-sides":"You both answer the same questions, side by side","family-epic":"A comic about a family trip, with your names in it","fridge-gallery":"A year of your child's drawings in one book","very-old":"One funny story with all of your kids in it","thank-you-coach":"A thank-you from every kid on the team","loudest-no":"A funny story for big, loud feelings, ages 3 to 7","welcome-baby":"Tells your baby what happened before they came","our-pet":"All about your dog or cat","in-loving-memory":"Everybody's memories of somebody you miss","grandpas-stories":"A grandparent's own stories, in their words","the-year-you-were":"The year your child just had, for their birthday"};
+    const items=CAST.map(([id,color])=>{const g=window.HHGifts.find(x=>x.id===HHReady.shelf(id)[0]);return g&&{id:g.id,shelf:id,kind:HHReady.shelfName(id),color,name:g.name,use:USES[g.id]||g.forLine,href:`gifts/${g.id}.html`,price:g.price};}).filter(Boolean);
     const n=items.length,track=document.createElement("div");track.className="hs-track";
     const books=items.map(it=>{const cv=COVERS[it.id]||[null,it.name,""],img=HAVE.has(it.id)?cv[0]:`assets/img/${it.id}-sm.webp`,sh=SHAPE[it.id]||[1,1],el=document.createElement("div");el.className=`hs-book${sh[0]>1?" wide":""}`;
       el.style.setProperty("--bk",it.color);el.style.setProperty("--aw",sh[0]);el.style.setProperty("--ah",sh[1]);
-      el.innerHTML=`<div class="hs-shadow"></div><div class="hs-b" aria-hidden="true"><div class="f page"><b>${esc(cv[1])}</b><em>Hero House</em></div><div class="f spine"></div><div class="f edge"></div><div class="f bottom"></div><div class="f front"><b>${esc(cv[1])}</b><i data-bg="${img}"></i><small>${esc(cv[2])}</small><s></s></div></div>`;
-      track.appendChild(el);return el;}),inner=books.map(b=>b.querySelector(".hs-b")),shade=books.map(b=>b.querySelector(".hs-shadow"));
+      el.innerHTML=`<div class="hs-shadow"></div><div class="hs-tag" aria-hidden="true">${esc(it.kind)}</div><div class="hs-b" aria-hidden="true"><div class="f page"><b>${esc(cv[1])}</b><em>Hero House</em></div><div class="f spine"></div><div class="f edge"></div><div class="f bottom"></div><div class="f front"><b>${esc(cv[1])}</b><i data-bg="${img}"></i><small>${esc(cv[2])}</small><s></s></div></div>`;
+      track.appendChild(el);return el;}),inner=books.map(b=>b.querySelector(".hs-b")),shade=books.map(b=>b.querySelector(".hs-shadow")),tags=books.map(b=>b.querySelector(".hs-tag"));
     stage.prepend(track);
     /* covers load as they come near the middle, from the small copies (tools/covers); the full picture stands in if there isn't one */
     const dress=b=>{const i=b.querySelector("[data-bg]");if(!i)return;const full=i.dataset.bg,sm=full.replace(/^assets\/books\/([\w-]+)\/([\w-]+)\.webp$/,"assets/covers/$1--$2.webp"),im=new Image();i.removeAttribute("data-bg");
@@ -325,7 +327,7 @@ ready(()=>{
     let pos=0,vel=0,target=0,soft=70,drag=null,moved=0,raf=0,last=0,cur=-1,u=300,W=1200,intro=reduce?1:0,grow=0,lit=false,over=false,inView=true,auto=!reduce,tx=0,ty=0,rx=0,ry=0;
     const wrap=d=>((d+n/2)%n+n)%n-n/2,at=p=>((Math.round(p)%n)+n)%n;
     const size=()=>{W=stage.clientWidth;const phone=W<700;u=Math.round(phone?Math.min(W*.6,290):Math.max(230,Math.min(W*.27,innerHeight*.385,380)));stage.style.setProperty("--u",u+"px");};
-    const say=i=>{if(i===cur)return;cur=i;const it=items[i];txt.classList.remove("in");void txt.offsetWidth;tK.textContent=it.kind;tB.textContent=it.name;tS.textContent=`See inside · $${it.price}`;txt.href=it.href;txt.classList.add("in");books.forEach((b,k)=>b.classList.toggle("mid",k===i));};
+    const say=i=>{if(i===cur)return;cur=i;const it=items[i];txt.classList.remove("in");void txt.offsetWidth;tK.textContent=it.kind;tB.textContent=it.use;tS.textContent=`See ${it.name} ·\u00a0$${it.price}`;txt.href=it.href;txt.classList.add("in");books.forEach((b,k)=>b.classList.toggle("mid",k===i));};
     /* where a book stands, d places from the middle: 1 = right next to it */
     const mix=(a,b,t)=>a+(b-a)*t,LANES=[[0,1],[.93,.6],[1.53,.46],[2.02,.38]],lane=a=>{const i=Math.min(2,Math.floor(a)),t=Math.min(1,a-i);return[mix(LANES[i][0],LANES[i+1][0],t),mix(LANES[i][1],LANES[i+1][1],t)];};
     const paint=()=>{books.forEach((b,i)=>{const d=wrap(i-pos),a=Math.abs(d),side=Math.sign(d),[lx,ls]=lane(a),mid=Math.max(0,1-a),op=Math.max(0,Math.min(1,2.9-a))*(a<.5?1:Math.min(1,intro*1.4));
@@ -334,7 +336,9 @@ ready(()=>{
         const s=ls*(1+mid*grow)*(.94+.06*intro),x=side*lx*u*intro,turn=-side*Math.min(1,a)*24+mid*ry;
         b.style.visibility="visible";b.style.opacity=op.toFixed(3);b.style.zIndex=String(100-Math.round(a*10));
         b.style.transform=`translate3d(${x.toFixed(2)}px,0,0) scale(${s.toFixed(4)})`;
-        inner[i].style.transform=`rotateX(${(mid*rx).toFixed(2)}deg) rotateY(${turn.toFixed(2)}deg)`;shade[i].style.opacity=(.35+.65*mid).toFixed(2);});
+        inner[i].style.transform=`rotateX(${(mid*rx).toFixed(2)}deg) rotateY(${turn.toFixed(2)}deg)`;shade[i].style.opacity=(.35+.65*mid).toFixed(2);
+        /* the collection's name under a small book: same type size at any scale, and only when all of it fits on the screen. The big book has its name below, larger. */
+        const room=W/2-Math.abs(x)-Math.max(u*ls*.5,62);tags[i].style.transform=`scale(${(1/s).toFixed(4)})`;tags[i].style.opacity=(Math.max(0,1-mid*2.2)*Math.max(0,Math.min(1,room/16+1))*Math.max(0,Math.min(1,intro*2-1))).toFixed(2);});
       say(at(pos));};
     const loop=now=>{const dt=Math.min(.034,(now-(last||now))/1000);last=now;
       for(let k=0;k<2;k++){const h=dt/2;if(!drag){vel+=(soft*(target-pos)-2*Math.sqrt(soft)*vel)*h;pos+=vel*h;}}

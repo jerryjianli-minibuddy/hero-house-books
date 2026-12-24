@@ -1093,7 +1093,7 @@ function gift(){
    <div class="look-bar"><span id="look-count" aria-live="polite"></span><div class="look-thumbs" role="group" aria-label="Choose pages">${Array.from({length:g.look},(_,i)=>`<button type="button" data-i="${i}" aria-label="Pages ${i*2+1} and ${i*2+2}"><img src="${root}assets/look/${g.id}-${i+1}-sm.webp" alt="" loading="lazy"></button>`).join("")}</div></div></section>`:""}
   <section class="stack" style="padding-top:20px"><h2>Why we made it</h2><p class="why">${esc(g.why)}</p></section>
   <section class="stack-lg" id="how"><h2>How it's made</h2><ol class="how">${g.how.map(h=>`<li><b>${esc(h[0])}</b><span>${esc(h[1])}</span></li>`).join("")}</ol><p class="notice">What we'll need from you: ${esc(g.time.needs)}.</p></section>
-  <section class="stack"><h2>What's inside</h2><ul>${g.inside.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>
+  <section class="stack"><h2>What's inside</h2><ul>${g.inside.map(x=>`<li>${esc(plain(fill(x,vars(g,given))))}</li>`).join("")}</ul></section>
   ${ES?"":`<section class="hear-it" id="hear"><div class="stack"><h2>It can read itself</h2><p>There's a code on the first page. Scan it with any phone and an AI voice reads your whole book aloud, with your own names in it. You hear paper when it's time to turn the page. No app, and only someone holding the book has the code.</p><p id="hear-try" hidden></p></div></section>`}
   <section class="stack"><h2>Questions</h2><div class="faq">${g.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}${f[2]?` <a href="${root}${f[2][1]}">${esc(f[2][0])}</a>`:""}</p></details>`).join("")}</div></section>
   <section class="stack-lg"><h2>You might also like</h2><div class="cards">${others.map(card).join("")}</div></section></div>`;

@@ -6,7 +6,7 @@
 /* ---------- what each book is like ---------- */
 const list=s=>s.split(" ");
 const TONE={
-  funny:list("goat-reason big-bedtime not-a-hat nervous-food best-loser loudest-no illustrator voted-to-keep oldest-quits used-to-be-quiet never-bremen three-houses put-him-back eight-oh-one heard-half boring-day our-words call-back you-asleep clang a-pear socks shh family-epic in-my-words coach-rules you-were-right applause starts-with-u thank-you-coach each-other keys-asleep one-question wave disappear very-old just-a-minute"),
+  funny:list("goat-reason big-bedtime not-a-hat nervous-food best-loser loudest-no illustrator voted-to-keep oldest-quits used-to-be-quiet never-bremen three-houses put-him-back in-the-hair eight-oh-one heard-half boring-day our-words call-back you-asleep clang a-pear socks shh family-epic in-my-words coach-rules you-were-right applause starts-with-u thank-you-coach each-other keys-asleep one-question wave disappear very-old just-a-minute"),
   warm:list("goat-reason old-house very-old call-back step-over two-mints applause starts-with-u just-a-minute voted-to-keep tell-you-something everybodys-here grandpas-stories two-sides the-year-you-were far-youve-come our-pet socks goodnight-goes welcome-baby thank-you-coach again in-my-words used-to-be-quiet"),
   calm:list("goodnight goodnight-goes goes-first other-sock keys-asleep big-bedtime first-big-bedtime night-shift old-house disappear wave")};
 /* books that only make sense for one situation: never shown unless an answer asked for them */
@@ -27,7 +27,7 @@ const NEED=[
   ["hard","Something they're stuck on","",{"boring-day":3,"loudest-no":3,"night-shift":3,"nervous-food":3,"one-second-ouch":3,"best-loser":3,"not-a-hat":3,illustrator:3}],
   ["birthday","A birthday","It works as a birthday present",{"the-year-you-were":9,shh:5,"goat-reason":3,"best-loser":2,goodnight:2,"family-epic":2}],
   ["newsib","A new baby is on the way","It's for a child who is about to be a big brother or sister",{"big-sibling":12,clang:6}],
-  ["laugh","Just to laugh together","It's a funny one",{illustrator:6,"put-him-back":5,"nervous-food":3,"a-pear":5,"goat-reason":5,"not-a-hat":2,"best-loser":3,"family-epic":5,"keys-asleep":4,disappear:4,"eight-oh-one":4,"boring-day":2,wave:4}],
+  ["laugh","Just to laugh together","It's a funny one",{illustrator:6,"put-him-back":5,"in-the-hair":5,"nervous-food":3,"a-pear":5,"goat-reason":5,"not-a-hat":2,"best-loser":3,"family-epic":5,"keys-asleep":4,disappear:4,"eight-oh-one":4,"boring-day":2,wave:4}],
   ["school","The end of a school year","It fits the end of a school year",{"far-youve-come":10,"fridge-gallery":9,applause:8,"the-year-you-were":5}],
   ["art","A pile of their drawings","It's made from their drawings",{"fridge-gallery":14,illustrator:7,"in-my-words":2}],
   ["trip","A family trip","It's about a family trip",{"family-epic":14,"starts-with-u":11}],

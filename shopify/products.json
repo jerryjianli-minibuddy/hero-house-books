@@ -2827,6 +2827,63 @@
   }
  },
  {
+  "handle": "the-three-little-pigs-you-know",
+  "input": {
+   "title": "The Three Little Pigs You Know",
+   "handle": "the-three-little-pigs-you-know",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "siblings",
+    "fairy tale",
+    "book"
+   ],
+   "descriptionHtml": "<p>One of your three is always done first. One has the big ideas. One will not be rushed. Now they&rsquo;re pigs, and there&rsquo;s a wolf on the roof, and it&rsquo;s going to take all three houses to stop him.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 3 to 8, for exactly three kids</strong></p><p>In the old story, one pig is clever and the other two aren&rsquo;t. But you can&rsquo;t make a fire out of bricks. So this time each pig gives up the last piece of a house, and it takes all three. Everybody gets a noise to make.</p><h3>How it works</h3><ol><li><strong>Say which one is which.</strong> The fast one, the one with ideas and the careful one. Age doesn&rsquo;t matter.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud</li><li>All three names on the cover, on their houses, and all the way through</li><li>A noise for each of them: swish, rat-a-tat and plonk</li><li>A wolf on the roof, and a very cold fireplace</li><li>A photo of all three on the first page, and one of your builders at the end, if you like</li><li>A page to plan the next house together</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and our words stay in its place.</p><p><strong>Do the pigs look like my children?</strong><br>They look like pigs. One wears a yellow scarf, one wears green and one wears red. They&rsquo;re all about the same size, so it doesn&rsquo;t matter who&rsquo;s older.</p><p><strong>Does anybody get eaten?</strong><br>No. In the oldest versions two of the pigs do, and at the end the wolf does. Here the wolf smells smoke and leaves.</p><p><strong>Two of mine are twins.</strong><br>That works. The book never says who&rsquo;s oldest.</p>",
+   "seo": {
+    "title": "The Three Little Pigs You Know | Hero House Books",
+    "description": "A personalized Three Little Pigs for three siblings. Your three are the pigs, and it takes all three houses to stop the wolf."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/three-houses.webp",
+     "alt": "The book Three Little Pigs Named Max, Lucy and Ben on a bedroom table beside a warm lamp, with a copy open to a wolf blowing down a straw house",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "the-dictionary-of-us",
   "input": {
    "title": "The Dictionary of Us",

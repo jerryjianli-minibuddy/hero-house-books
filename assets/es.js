@@ -63,7 +63,7 @@ ES.vars=function(g,o){
   return x;
 };
 
-/* Each book in Spanish: name, who it's for, the short pitch, field labels and defaults, the two half-off choices and the sample book. */
+/* Each book in Spanish: name, who it's for, the short pitch, field labels and defaults, the two extra-book choices and the sample book. */
 const g={};
 g["in-my-words"]={name:"En sus propias palabras",forLine:"Para mamá, papá o un abuelo, de parte de los niños",
  tagline:"Tu hijo describe a mamá, a papá o a un abuelo con sus propias palabras. Cada respuesta va en el libro tal como la dijo, junto a sus propios dibujos.",
@@ -132,7 +132,7 @@ g["far-youve-come"]={name:"Mira hasta dónde has llegado",forLine:"Para quien se
 g["in-loving-memory"]={name:"En su memoria",forLine:"Para una familia que extraña a un abuelo, una abuela, papá o mamá",
  tagline:"Fotos de familia y los recuerdos que todos escriben, en un libro para guardar sobre un abuelo, una abuela, papá o mamá que ya no está. Una copia para la casa de cada hermano.",
  f:{Loved:["Su nombre, como le dice la familia","Abuela Rosa"],Role:["Era"],Family:["Apellido de la familia","Álvarez"]},
- pair:[["Copias para otras familias","El mismo libro para la casa de cada hermano. Cada copia extra va a mitad de precio."],["Una copia para el librero de los nietos","Su propia copia, para que los más chiquitos crezcan conociendo a {Loved}."]],
+ pair:[["Copias para otras familias","El mismo libro para la casa de cada hermano. Cada copia extra cuesta $10 menos."],["Una copia para el librero de los nietos","Su propia copia, para que los más chiquitos crezcan conociendo a {Loved}."]],
  sample:{title:"En su memoria",caption:"Libro de muestra. {Loved}, la familia {Family} y cada recuerdo son inventados.",spreads:[
   [{art:"oldPhoto"},{html:"<h4>En su memoria</h4><p class=\"small\">{Loved}, recordad{oa} por la familia {Family}</p><p>Veintitrés personas escribieron algo. Esto es lo que {Loved} fue para todos nosotros.</p>"}],
   [{html:"<p class=\"who\">Lo que siempre decía</p><p class=\"said\">\"{Saying}\"</p><p class=\"small\">Lo escribieron cuatro de los nietos, cada uno por su lado.</p>"},{art:"kitchen"}],
@@ -272,7 +272,7 @@ g["everybodys-nose"]={name:"Les quitó la nariz a todos",forLine:"Para la hora d
  pair:[["Una copia para {Copy}","El mismo cuento, para las noches en su casa."],["Un libro para un hermano o una hermana","El mismo cuento, con su nombre."]],
  sample:{title:"{Kid} les quitó la nariz a todos",caption:"Libro de muestra. {Kid} y la familia son inventados. Cambia los nombres y alguien más pierde la nariz.",night:true,day:true,big:true,bleed:true,spreads:[
   [{img:"cover",lay:"s"},{html:`<h4>{Kid} les quitó la nariz a todos</h4><p class="small">Para quien lee: cada vez que el libro dice Bop, toca una nariz. Una de verdad.</p>`}],
-  [{img:"n1",lay:"s"},{html:`<p>"¡Te quité la nariz!", dijo {A}.</p><p>Ay, {Kid}.</p>`}],
+  [{img:"n1",lay:"s",tags:[{t:"{Kid}",x:53,y:83.5,w:30,h:13,ink:"#b23a26",f:"hand",fit:true}]},{html:`<p>"¡Te quité la nariz!", dijo {A}.</p><p>Ay, {Kid}.</p>`}],
   [{img:"n2",lay:"s"},{html:`<p>Entonces {Kid} le quitó la nariz a {A}.</p><p class="snd">¡Bop!</p>`}],
   [{img:"n3",lay:"s"},{html:`<p>{Kid} le quitó la nariz a {C}.</p><p class="snd">¡Bop!</p>`}],
   [{img:"n4{PetImg}",lay:"s"},{html:`<p>{Kid} le quitó la nariz a {D}.</p><p class="snd">¡Bop!</p><p>{PetNose}</p>`}],
@@ -281,7 +281,7 @@ g["everybodys-nose"]={name:"Les quitó la nariz a todos",forLine:"Para la hora d
   [{html:`<p>{A}, no.</p><p>{C}, no.</p><p>{D}, tampoco.</p>`},{img:"n7",lay:"s"}],
   [{img:"n8{TedKey}",lay:"s"},{html:`<p>Ten, {A}. <i>Bop.</i></p><p>Ten, {C}. <i>Bop.</i></p><p>Ten, {D}. <i>Bop.</i></p>`}],
   [{img:"n9",lay:"s"},{html:`<p>"Ten, {Kid}", dijo {A}.</p><p class="snd bd-soft">Bop.</p>`}],
-  [{img:"n10",lay:"s"},{html:`<p><i>Ronc,</i> hizo {A}.<br><i>Ronc,</i> hizo {C}.<br><i>Ronc,</i> hizo {D}.</p><p>Buenas noches, nariz de {Kid}.</p>`}]]}};
+  [{img:"n10",lay:"s",tags:[{t:"{Kid}",x:49.7,y:88.5,w:56,h:14,ink:"#8a5a3c",f:"hand",fit:true}]},{html:`<p><i>Ronc,</i> hizo {A}.<br><i>Ronc,</i> hizo {C}.<br><i>Ronc,</i> hizo {D}.</p><p>Buenas noches, nariz de {Kid}.</p>`}]]}};
 g["wave"]={name:"¡Di adiós!",forLine:"Para la hora de dormir, de 0 a 2 años",
  tagline:"Todos le piden al bebé que diga adiós con la mano, y siempre lo hace, cuando ya se fueron. Hasta que alguien espera en la puerta.",
  f:{Kid:["Nombre del bebé"],Skin:["Su piel"],C:["Quién se va a su casa después de la visita","Abuela"],A:["Quién le acuesta","Mamá"],Night:["Cómo dicen buenas noches en tu casa","A mimir"]},

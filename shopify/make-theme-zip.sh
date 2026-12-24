@@ -3,5 +3,10 @@
 set -e
 cd "$(dirname "$0")/.."
 rm -f shopify/hero-house-theme.zip
-git archive --format=zip -o shopify/hero-house-theme.zip shopify-theme
+T=$(mktemp -d)
+git archive shopify-theme | tar -x -C "$T"
+# The offer changed on Dec 24. Drop these lines once the branch itself says it.
+sed -i -e 's/Second book half off/$10 off every extra book/' -e 's/Extra books in the same order are half off\./Every extra book in the same order is $10 off./' "$T/sections/header-group.json" "$T/templates/index.json"
+(cd "$T" && zip -qr - .) > shopify/hero-house-theme.zip
+rm -rf "$T"
 echo "made shopify/hero-house-theme.zip"

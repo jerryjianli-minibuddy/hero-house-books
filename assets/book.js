@@ -133,7 +133,7 @@ const taleOn=ctx=>!!(ctx.own&&ctx.book.tales),printing=()=>!!window.HHPrintRun;
 const taleTitle=(p,o,ctx)=>{const w=ctx.own,t=w.has(p.qk),s=w.has(p.wk);return w.tap(p.qk,t?esc(t):s||printing()?w.def(p.qk,o):fill(p.title,o),o,!t&&!s);};
 const say=(ctx,k,t,o)=>ctx.own&&k?ctx.own.words(k,o):fill(t,o);
 /* long answers (or big print) shrink until the page has room for them; returns the smallest size used, 1 = full size */
-function fit(root){let least=window.HHTeam?HHTeam.fit(root):1;root.querySelectorAll(".hb-qa,.hb-back,.hb-story,.hb-chapter,.hb-notes,.hb-small,.hb-tale,.hb-note").forEach(q=>{const pg=q.closest(".hb-pg").getBoundingClientRect(),as=[...q.querySelectorAll(q.matches(".hb-small")?"dt,dd":q.matches(".hb-story,.hb-chapter,.hb-notes,.hb-tale,.hb-note")?"p:not(.hb-chn)":".hb-a,.hb-pull")];if(!as.length||!pg.height)return;
+function fit(root){let least=Math.min(window.HHTeam?HHTeam.fit(root):1,window.HHArtBook?HHArtBook.fit(root):1);root.querySelectorAll(".hb-qa,.hb-back,.hb-story,.hb-chapter,.hb-notes,.hb-small,.hb-tale,.hb-note").forEach(q=>{const pg=q.closest(".hb-pg").getBoundingClientRect(),as=[...q.querySelectorAll(q.matches(".hb-small")?"dt,dd":q.matches(".hb-story,.hb-chapter,.hb-notes,.hb-tale,.hb-note")?"p:not(.hb-chn)":".hb-a,.hb-pull")];if(!as.length||!pg.height)return;
   const m=q.closest(".hb-classic")&&q.matches(".hb-qa")?.115:.055,mk=[...q.children].find(x=>x.matches(".hb-mark")&&getComputedStyle(x).position==="absolute"),kids=[...q.children].filter(x=>x.offsetHeight&&x!==mk),end=mk?mk.getBoundingClientRect().top-pg.height*.02:pg.bottom-pg.height*m,over=()=>kids[0].getBoundingClientRect().top<pg.top+pg.height*m||kids[kids.length-1].getBoundingClientRect().bottom>end;
   as.forEach(a=>a.style.fontSize="");const px=as.map(a=>parseFloat(getComputedStyle(a).fontSize));let k=1;while(k>.45&&over()){k-=.04;as.forEach((a,i)=>a.style.fontSize=(px[i]*k/pg.width*100).toFixed(3)+"cqw");}least=Math.min(least,k);});return least;}
 const pic=(ctx,k,h,o)=>ctx.own&&k?ctx.own.photo(k,h,o):h;
@@ -254,17 +254,18 @@ function trimmed(book,o,own){const all=book.spreads,only=s=>s.every(p=>p.t==="no
 /* plan = which pages each edition has (Look How Far: a page or half a page for each school year). The finished example always shows the longest one. */
 const planned=new Map(),shape=(book,o,own)=>{if(book.team&&window.HHTeam)return HHTeam.shape(book,o,own);if(book.trim&&own&&own.real)return trimmed(book,o,own);const l=book.plan&&own&&own.real&&book.plan[o.Stage];if(!l)return book;
   const k=book.title+o.Stage;if(!planned.has(k))planned.set(k,Object.assign({},book,{spreads:l.map(i=>book.spreads[i])}));return planned.get(k);};
-function pageHtml(p,o,ctx,side){if(ctx.book.team)return HHTeam.pageHtml(p,o,ctx,side);let f=T[p.t]||T.note;if(ctx.book.memory&&M[p.t]){f=M[p.t];ctx=Object.assign({},ctx,{own:Object.assign({},ctx.own||noOwn,{print:!!ctx.own&&printing()})});}
+function pageHtml(p,o,ctx,side){if(ctx.book.team)return HHTeam.pageHtml(p,o,ctx,side);let f=ctx.book.pages&&ctx.book.pages[p.t]||T[p.t]||T.note;if(ctx.book.memory&&M[p.t]){f=M[p.t];ctx=Object.assign({},ctx,{own:Object.assign({},ctx.own||noOwn,{print:!!ctx.own&&printing()})});}
   return `<div class="hb-pg ${side} t-${p.t}">${f(p,o,ctx)}</div>`;}
 function spreadHtml(book,i,o,ctx){const s=book.spreads[i];return `<div class="hb-spread${i===0?" is-cover":""}">${pageHtml(s[0],o,ctx,"l")}${pageHtml(s[1],o,ctx,"r")}</div>`;}
-const label=i=>i===0?(es()?"Portada":"Cover"):es()?`Páginas ${i*2-1} y ${i*2}`:`Pages ${i*2-1} and ${i*2}`;
+/* face: page 1 sits alone on the right, as in the printed book (the art book from a family's own pieces) */
+const label=(i,book)=>i===0?(es()?"Portada":"Cover"):book&&book.face?i===1||i===book.spreads.length-1&&book.count%2===0?`${es()?"Página":"Page"} ${i===1?1:book.count}`:es()?`Páginas ${i*2-2} y ${i*2-1}`:`Pages ${i*2-2} and ${i*2-1}`:es()?`Páginas ${i*2-1} y ${i*2}`:`Pages ${i*2-1} and ${i*2}`;
 
 /* ---------- viewer ---------- */
 function mount(el,opt){
   let book=shape(opt.book,opt.vars(),opt.own),n=book.spreads.length;
   const ctx={book,base:opt.base,photos:[],drawing:null,ded:null,own:opt.own||null};
-  const styles=book.styles||STYLES;let i=0,o=opt.vars(),style=styles[0][0];
-  const jumps=()=>book.spreads.map((_,k)=>`<button type="button" data-i="${k}">${k===0?(es()?"Portada":"Cover"):k*2-1}</button>`).join("");
+  const styles=book.styles||STYLES;let i=0,o=opt.vars(),style=styles.some(s=>s[0]===opt.style)?opt.style:styles[0][0];ctx.style=style;
+  const jumps=()=>book.spreads.map((_,k)=>`<button type="button" data-i="${k}">${k===0?(es()?"Portada":"Cover"):book.face?Math.max(1,k*2-2):k*2-1}</button>`).join("");
   el.classList.add("hb");
   el.innerHTML=`<div class="hb-stage" tabindex="0" aria-roledescription="book" aria-label="Sample book, use the arrow keys to turn pages"><div class="hb-book hb-${style}" aria-live="polite"></div>
     <button type="button" class="look-nav prev" aria-label="Previous pages">&#8249;</button><button type="button" class="look-nav next" aria-label="Next pages">&#8250;</button></div>
@@ -281,7 +282,7 @@ function mount(el,opt){
   function show(){setNote();pg.className=`hb-book hb-${style}`;
     if(one){const s=book.spreads[i],side=p===0?"r":(p%2?"l":"r");pg.innerHTML=`<div class="hb-spread one${p===0?" is-cover":""}">${pageHtml(p===0?s[1]:s[p%2?0:1],o,ctx,side)}</div>`;
       cnt.textContent=p===0?label(0):(es()?`Página ${p} de ${P-1}`:`Page ${p} of ${P-1}`);}
-    else{pg.innerHTML=spreadHtml(book,i,o,ctx);fit(pg);cnt.textContent=i===0?label(0):`${label(i)} ${es()?"de":"of"} ${n*2-2}`;}
+    else{pg.innerHTML=spreadHtml(book,i,o,ctx);fit(pg);cnt.textContent=i===0?label(0):`${label(i,book)} ${es()?"de":"of"} ${book.face?book.count:n*2-2}`;}
     jump.forEach((b,k)=>b.setAttribute("aria-current",k===i?"true":"false"));if(opt.onShow)opt.onShow(i);}
   const pages=()=>{const sp=pg.querySelector(".hb-spread");return sp?[...sp.querySelectorAll(":scope > .hb-pg")]:[];};
   const anim=(old,fwd,instant)=>{if(instant||!window.HHMotion)return;const sp=pg.querySelector(".hb-spread");if(!sp)return;
@@ -296,12 +297,18 @@ function mount(el,opt){
   const hook=()=>{if(window.HHMotion){HHMotion.turnGestures(pg,d=>step(d));pg.style.cursor="pointer";if(HHMotion.soundButton&&!el.querySelector(".hb-sound"))el.querySelector(".look-bar").prepend(HHMotion.soundButton());if(HHMotion.fullButton&&!el.querySelector(".hb-full"))el.querySelector(".look-bar").prepend(HHMotion.fullButton(el));}};if(window.HHMotion||document.readyState!=="loading")hook();else document.addEventListener("DOMContentLoaded",hook);
   const slots=book.spreads.flat().filter(p=>p.slot!==undefined).sort((a,b)=>a.slot-b.slot);
   const firstSpread=slot=>book.spreads.findIndex(s=>s.some(p=>p.slot===slot));
+  /* a book with its own looks (assets/artbook.js) shows a row of small covers to choose from */
+  const pickBox=opt.pick&&window.HHArtBook?document.createElement("div"):null,looks=()=>{if(pickBox)pickBox.querySelectorAll("[data-look]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.look===style?"true":"false"));const f=pickBox&&pickBox.querySelector(".ab-own");if(f)f.hidden=style!=="hold";};
+  const covers=()=>{if(pickBox){const at=pickBox.querySelector(".ab-pick>div"),x=at?at.scrollLeft:0;pickBox.innerHTML=HHArtBook.picker(book,o,opt.base,style);HHArtBook.fit(pickBox);pickBox.querySelector(".ab-pick>div").scrollLeft=x;}};
+  if(pickBox){pickBox.className="ab-looks";el.append(pickBox);covers();pickBox.addEventListener("click",e=>{const f=e.target.closest("[data-face]");if(f)return HHArtBook.onFace(f);const b=e.target.closest("[data-look]");if(!b||b.dataset.look===style)return;style=ctx.style=b.dataset.look;show();looks();opt.pick(style);});
+    const face=()=>{if(!pg.isConnected)return document.removeEventListener("hh-photo",face);show();covers();};document.addEventListener("hh-photo",face);}
   show();
+  if((book.pages||pickBox)&&document.fonts)document.fonts.ready.then(()=>{if(!pg.isConnected)return;fit(pg);if(pickBox)HHArtBook.fit(pickBox);});
   if(opt.own){const on=()=>{if(!pg.isConnected){document.removeEventListener("hh-photo",on);return;}resize();show();};document.addEventListener("hh-photo",on);}
   return {
     go,get index(){return i;},count:n,slots:slots.length,
-    update(){o=opt.vars();resize();show();},
-    style(s){style=s;show();},
+    update(){o=opt.vars();resize();show();covers();},
+    style(s){style=ctx.style=s;show();looks();},get look(){return style;},
     photos(files){ctx.photos.forEach(u=>u&&URL.revokeObjectURL(u));ctx.photos=[];[...files].slice(0,slots.length).forEach((f,k)=>ctx.photos[k]=URL.createObjectURL(f));go(firstSpread(0));return ctx.photos.length;},
     drawing(file){if(ctx.drawing)URL.revokeObjectURL(ctx.drawing);ctx.drawing=file?URL.createObjectURL(file):null;go(0);},
     dedication(file){if(ctx.ded)URL.revokeObjectURL(ctx.ded);ctx.ded=file?URL.createObjectURL(file):null;go(1);},

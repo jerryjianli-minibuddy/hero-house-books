@@ -2437,7 +2437,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 }
 ,
 {
- id:"two-mints", set:"memory", pick:"For a child who lost a grandparent", back:"There are four pockets in {Elder}'s coat. {Kid} has been asked to check them.", gcopy:true, multi:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Same coat, their name on the list."], name:"Two Butterscotches", short:"Two Butterscotches",
+ /* before sale: somebody who works with grieving children reads the page "For the one on the stair" */ id:"two-mints", set:"memory", pick:"For a child who lost a grandparent", back:"There are four pockets in {Elder}'s coat. {Kid} has been asked to check them.", gcopy:true, multi:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Same coat, their name on the list."], name:"Two Butterscotches", short:"Two Butterscotches",
  photo:"The book Two Butterscotches on a nightstand under a lamp, a child in a much too big coat on its cover, with a copy open to a page about a pocket",
  tags:["kids","parents","grandparents"], forLine:"For a child who lost a grandparent, ages 4 to 9", card:"kidSun",
  tagline:"The coat is going to be given away, and somebody has to check the pockets. There's a tool, some lunch for the birds, a list, and the thing that was always there twice.",

@@ -4,16 +4,21 @@
      The art gets the same clean-up the buyer saw in the preview (assets/artfix.js: find the sheet, straighten it, take out a hand,
      even the light), at print resolution, using the corners the buyer set when they moved them.
      ?part=interior|cover|calendar [&lang=es] [&check=1] [&order=<url of order.json>]
-     make-art-book.mjs passes the order as window.ORDER: {kid, age, pieces:[{src, title?, said?, note?, medium?, corners?:[[x,y]x4] in the photo's pixels, top-left first}], cover?, cal?:{start:"YYYY-MM"}}.
-     Interior: 24 to 40 pages at 8.75 x 8.75 in (8.5 in trim, 0.125 in bleed), art kept 0.5 in inside the trim. The site preview (artGift in site.js) uses the same page plan.
+     make-art-book.mjs passes the order as window.ORDER: {kid, age, style?, big?, pieces:[{src, title?, said?, note?, medium?, c?, corners?:[[x,y]x4] in the photo's pixels, top-left first}], cover?, cal?:{start:"YYYY-MM"}}.
+     Interior: 24 to 40 pages at 8.75 x 8.75 in (8.5 in trim, 0.125 in bleed), art kept 0.5 in inside the trim. The pages, the page plan and the styles come from assets/artbook.js and artbook.css, the same ones the site preview uses.
      Cover: one sheet, default 19 x 10.25 in with a 0.25 in spine, as print.html. Calendar: 11.25 x 8.75 in pages (11 x 8.5 in trim).
      window.__report says whether the order can go to the printer, and what needs a person if not. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css?v=12241810"><link rel="stylesheet" href="../../assets/artbook.css?v=12241810">
 <style>
 @page{margin:0}
+/* the site hides everything but its gift card when printing */
+@media print{body *{visibility:visible!important}}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 html,body{margin:0;background:#fff}
 body>:not(#out){display:none!important}
+.hb-pg{box-shadow:none!important}.bk>[class^=hb-],.bk .hb-pg{width:100%;height:100%}
 .pg{position:relative;overflow:hidden;background:#fffdf8;color:#26262e;font-family:"Source Serif 4",serif}
 .pg+.pg{break-before:page}
 .bk{width:8.75in;height:8.75in}
@@ -21,25 +26,17 @@ body>:not(#out){display:none!important}
 /* the area that is safe from the trim: 0.125 in bleed + 0.5 in */
 .safe{position:absolute;inset:.625in;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.14in;text-align:center}
 .art{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;gap:.25in}
-.art.two{flex-direction:column}
-.art.two figure{flex:1 1 0;min-height:0}
-figure{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.08in;width:100%;height:100%;min-height:0}
-figure img{display:block;max-width:100%;max-height:100%;min-height:0;object-fit:contain;box-shadow:0 .05in .14in rgba(30,30,50,.16);background:#fff}
-figcaption{font-size:12pt;line-height:1.35;text-align:left;border-left:2px solid #c9a227;padding:.02in 0 .02in .12in;max-width:6.4in}
-figcaption b{display:block;font-weight:600;font-style:italic;font-family:"Bricolage Grotesque",Inter,sans-serif}
-figcaption small{display:block;font-family:Inter,sans-serif;font-size:9pt;color:#6b6874}
-figcaption i{display:block;color:#1e2a5a;font-family:Caveat,cursive;font-style:normal;font-size:15pt}
-figcaption span{display:block;font-size:10.5pt;color:#3a3a46;margin-top:.03in}
+.cl figure{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.08in;width:100%;height:100%;min-height:0}
+.cl figure img{display:block;max-width:100%;max-height:100%;min-height:0;object-fit:contain;box-shadow:0 .05in .14in rgba(30,30,50,.16);background:#fff}
 .ttl{font-family:Caveat,cursive;font-size:44pt;line-height:1.05;color:#1e2a5a;margin:0}
 .sub{font-family:Inter,sans-serif;font-size:12pt;color:#5b5662;margin:0}
-.room{border:2px dashed #c9c9d3;border-radius:.2in;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.3in;box-sizing:border-box;font-family:Inter,sans-serif;font-size:11pt;color:#8a8794}
-.colo p{font-family:Inter,sans-serif;font-size:10.5pt;color:#6b6874;margin:.04in 0}
-.mark{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:700;font-size:14pt;color:#127b80}
-/* cover sheet */
-.cv{position:relative;overflow:hidden;background:#fffaf0}
-.face{position:absolute;width:8.5in;height:8.5in;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.18in;text-align:center}
-.face .frame{width:6in;height:5.2in;display:flex;align-items:center;justify-content:center;background:#fff;padding:.16in;box-shadow:0 .06in .18in rgba(30,30,50,.2)}
-.face .frame img{max-width:100%;max-height:100%;object-fit:contain}
+.cl.colo p{font-family:Inter,sans-serif;font-size:10.5pt;color:#6b6874;margin:.04in 0}
+.cl .mark{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:700;font-size:14pt;color:#127b80}
+/* cover sheet: each board's color runs over its wrap, so the pages on it are see-through */
+.cv{position:relative;overflow:hidden}
+.cv .half{position:absolute;top:0;bottom:0}
+.cv .face{position:absolute;width:8.5in;height:8.5in}
+.cv .hb-pg{width:100%;height:100%;background:none!important}.cv .ab-cover{background:none!important}
 .trim,.saferect{position:absolute;pointer-events:none;display:none}
 .check .trim{display:block;border:1px solid red}.check .saferect{display:block;border:1px dashed #36c}
 /* calendar */
@@ -54,22 +51,22 @@ figcaption span{display:block;font-size:10.5pt;color:#3a3a46;margin-top:.03in}
 </head>
 <body>
 <div id="out"></div>
-<script src="../../assets/art.js?v=122240924"></script>
-<script src="../../assets/gifts.js?v=122240924"></script>
-<script src="../../assets/es.js?v=122240924"></script>
-<script src="../../assets/artfix.js?v=122240924"></script>
-<script src="../../assets/site.js?v=122240924"></script>
-<script src="../../assets/qr.js?v=122240924"></script><script src="listen.js"></script>
+<script src="../../assets/art.js?v=12241810"></script>
+<script src="../../assets/gifts.js?v=12241810"></script>
+<script src="../../assets/es.js?v=12241810"></script>
+<script src="../../assets/artfix.js?v=12241810"></script>
+<script src="../../assets/captions.js?v=12241810"></script><script src="../../assets/book.js?v=12241810"></script><script src="../../assets/photos.js?v=12241810"></script><script src="../../assets/artbook.js?v=12241810"></script>
+<script src="../../assets/site.js?v=12241810"></script>
+<script src="../../assets/qr.js?v=12241810"></script><script src="listen.js"></script>
 <script>
 const q=new URLSearchParams(location.search),part=q.get("part")||"interior",PART={interior:"Book",cover:"Cover",calendar:"Calendar"}[part]||part;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const MAXP=40,MAX_ART=MAXP-3; /* the 40-page book: title page, end page and colophon, and 37 pages of art */
-const BOX1=[7.5,7.5],BOX1C=[7.5,6.1],BOX2=[7.5,3.45],BOX2C=[7.5,2.8]; /* inches each piece can fill */
+const MAX_ART=HHArtBook.MAX;
 const report={status:"ready",problems:[],warnings:[],pages:0,pieces:0};
 const need=t=>{report.status="needs_you";report.problems.push(t);};
 async function getOrder(){if(window.ORDER)return window.ORDER;const r=await fetch(q.get("order"));return r.json();}
 /* load a piece at print resolution and give it the preview's clean-up: the buyer's corners if they moved them, else found again */
-function prep(p,i){return new Promise(res=>{const im=new Image();im.onload=()=>{const W=im.naturalWidth,H=im.naturalHeight,sc=Math.min(1,4000/Math.max(W,H)),w=Math.round(W*sc),h=Math.round(H*sc);
+function prep(p,i){return new Promise(res=>{const im=new Image();im.onload=async()=>{const W=im.naturalWidth,H=im.naturalHeight,sc=Math.min(1,4000/Math.max(W,H)),w=Math.round(W*sc),h=Math.round(H*sc);
   const cv=document.createElement("canvas");cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,0,0,w,h);
   const AF=window.HHArtFix,quad=Array.isArray(p.corners)&&p.corners.length===4?p.corners.map(c=>[c[0]*sc,c[1]*sc]):undefined;
   const r=AF.fix(AF.fromCanvas(cv),{maxSide:3300,quad});
@@ -77,53 +74,48 @@ function prep(p,i){return new Promise(res=>{const im=new Image();im.onload=()=>{
   if(r.hand>.002)report.warnings.push(`Piece ${i+1}: a hand was taken out of the picture (${(r.hand*100).toFixed(1)}% of the page). Check it.`);
   /* sharpness is judged on the paper's own pixels in the original photo, not the cleaned copy */
   const q=r.quad,L=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),pw=(L(q[0],q[1])+L(q[3],q[2]))/2/sc,ph=(L(q[0],q[3])+L(q[1],q[2]))/2/sc;
-  res(Object.assign({},p,{n:i+1,w:Math.round(r.w>=r.h?Math.max(pw,ph):Math.min(pw,ph)),h:Math.round(r.w>=r.h?Math.min(pw,ph):Math.max(pw,ph)),url:AF.toCanvas(r).toDataURL("image/jpeg",.92)}));};
+  const look=HHCaps.read(r);
+  res(Object.assign({},p,{n:i+1,ar:r.w/r.h,c:p.c||look.c1,c2:look.c2,w:Math.round(r.w>=r.h?Math.max(pw,ph):Math.min(pw,ph)),h:Math.round(r.w>=r.h?Math.min(pw,ph):Math.max(pw,ph)),url:URL.createObjectURL(await new Promise(ok=>AF.toCanvas(r).toBlob(ok,"image/jpeg",.92)))}));};
   im.onerror=()=>{need(`Piece ${i+1} could not be opened.`);res(null);};im.src=p.src;});}
 /* the size a piece prints at in a box, and whether it is sharp enough there */
 function ppiCheck(p,box){const s=Math.min(box[0]/p.w,box[1]/p.h),ppi=Math.round(1/s);
   if(ppi<150)need(`${PART}: piece ${p.n} will print blurry (${ppi} ppi). Ask for a closer photo.`);else if(ppi<200)report.warnings.push(`${PART}: piece ${p.n} is a little soft (${ppi} ppi).`);return ppi;}
-/* the museum placard the buyer saw: title, "Maya, age 5 · Crayon on paper", their words, and our short note (one-a-page pieces only) */
+/* the line under a title, as the buyer saw it */
 const MEDIUM={crayon:["Crayon","Crayón"],marker:["Marker","Plumón"],paint:["Paint","Pintura"],pencil:["Pencil","Lápiz"],mixed:["Mixed media","Técnica mixta"]};
-let PL={kid:"",age:"",es:false};
-const fig=(p,box)=>{const c=!!(p.title||p.said||p.note);ppiCheck(p,c?(box===BOX1?BOX1C:BOX2C):box);
-  const m=MEDIUM[p.medium],line=m&&PL.kid?`${esc(PL.kid)}, ${PL.es?`${esc(PL.age)} años`:`age ${esc(PL.age)}`} · ${m[PL.es?1:0]} ${PL.es?"sobre papel":"on paper"}`:"";
-  return `<figure><img src="${p.url}" alt="">${c?`<figcaption>${p.title?`<b>${esc(p.title)}</b>`:""}${line?`<small>${line}</small>`:""}${p.said?`<i>“${esc(p.said)}”</i>`:""}${p.note&&box===BOX1?`<span>${esc(p.note)}</span>`:""}</figcaption>`:""}</figure>`;};
+/* sharpness at the size the pictures really print, measured on the finished pages (96 px to an inch) */
+const measure=(root,by)=>root.querySelectorAll(".ab-art img").forEach(im=>{const p=by.get(im.getAttribute("src"));if(p)ppiCheck(p,[im.offsetWidth/96,im.offsetHeight/96]);});
+const drawn=async()=>{await Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>0))]);const k=HHBook.fit(document.getElementById("out"));if(k<.62)report.warnings.push(`${PART}: the words on a page had to shrink a lot. Look at them.`);};
 const page=(cls,html)=>`<div class="pg ${cls}"><div class="trim" style="inset:.125in"></div><div class="saferect" style="inset:.625in"></div>${html}</div>`;
 async function go(){
   const P=window.HHPrint,L=P.L,O=await getOrder(),g=P.gift("fridge-gallery");
   const kid=String(O.kid||"").trim();if(!kid)need("The artist's name is missing.");
-  PL={kid,age:String(O.age||""),es:(O.lang||q.get("lang"))==="es"};
-  const v=P.vars(g,{Kid:kid||"Maya",Age:String(O.age||"")}),K=esc(kid||"Maya"),grade=esc(v.Grade||"");
-  const raw=(O.pieces||[]).slice(0,2*MAX_ART);if(!raw.length)need("The order has no art.");if((O.pieces||[]).length>2*MAX_ART)need(`The order has ${(O.pieces||[]).length} pieces; the book holds ${2*MAX_ART}.`);
-  const pcs=(await Promise.all(raw.map(prep))).filter(Boolean),n=pcs.length;report.pieces=n;
+  const es=(O.lang||q.get("lang"))==="es";if(es)document.documentElement.lang="es";
+  const style=O.style||HHArtBook.STYLES[0][0];if(!HHArtBook.has(style))need(`There is no style called "${style}".`);
+  const v=P.storyVars(g,{Kid:kid||"Maya",Age:String(O.age||"")}),lineOf=p=>{const m=MEDIUM[p.medium];return m&&kid?`${kid}, ${es?`${O.age} años`:`age ${O.age}`} · ${m[es?1:0]} ${es?"sobre papel":"on paper"}`:"";},K=esc(kid||"Maya"),grade=esc(v.Grade||"");
+  const raw=(O.pieces||[]).slice(0,MAX_ART);if(!raw.length)need("The order has no art.");if((O.pieces||[]).length>MAX_ART)need(`The order has ${(O.pieces||[]).length} pieces; the book holds ${MAX_ART}.`);
+  /* one at a time: sixty full-size photos at once is more than the memory holds */
+  const pcs=[];for(let i=0;i<raw.length;i++){const p=await prep(raw[i],i);if(p)pcs.push(p);}const n=pcs.length;report.pieces=n;
   const cnt=L(`${n} piece${n===1?"":"s"} of art`,`${n} dibujo${n===1?"":"s"}`),title=L(`${K}'s Year in Art`,`El año de ${K} en dibujos`);
   const out=document.getElementById("out");if(q.has("check"))document.body.classList.add("check");
+  /* "Look what I made" needs the child's face: O.face = {src, crop} as HHPhotos.order() gives it */
+  if(style==="hold"){if(!O.face||!O.face.src)need("The costumes need a photo of the child's face.");else try{const im=await HHPhotos.load(O.face.src),c=O.face.crop;if(!c)need("The face photo has no crop. Fit it on the site first.");else{HHArtBook.mug=URL.createObjectURL(await new Promise(ok=>HHPhotos.cropCanvas(im,c,1600).toBlob(ok,"image/jpeg",.93)));const k=HHPhotos.check(im,c,{ratio:.82,inch:1.7});if(k.level===2)need(`The face photo: ${k.text}`);else if(k.level)report.warnings.push(`The face photo: ${k.text}`);}}catch(e){need("The face photo could not be opened.");}}
+  const B=HHArtBook.build(pcs.map(p=>Object.assign({},p,{line:lineOf(p)})),+O.cover||0),by=new Map(pcs.map(p=>[p.url,p])),ctx={book:B,base:"",photos:[],style};
+  const leaf=(p,side)=>`<div class="hb-${esc(style)}">${HHBook.pageHtml(p,v,ctx,side)}</div>`;if(O.big)out.classList.add("bigprint");
   if(part==="interior"){
     document.head.insertAdjacentHTML("beforeend","<style>@page{size:8.75in 8.75in}</style>");
-    /* one piece a page; past 37 pieces, some pages hold two. A short year makes a shorter book: 24 pages is the printer's least. */
-    const PAGES=Math.max(24,Math.min(MAXP,n+3+(n+3)%2)),ART_PAGES=PAGES-3;
-    const two=Math.max(0,n-ART_PAGES),one=n-2*two,pages=[];let k=0;
-    pages.push(page("bk",`<div class="safe"><p class="ttl">${title}</p><p class="sub">${grade}</p><p class="sub">${cnt}</p></div>${HHListen.tile(L)}`));
-    for(let i=0;i<one;i++)pages.push(page("bk",`<div class="safe"><div class="art">${fig(pcs[k++],BOX1)}</div></div>`));
-    for(let i=0;i<two;i++)pages.push(page("bk",`<div class="safe"><div class="art two">${fig(pcs[k++],BOX2)}${fig(pcs[k++],BOX2)}</div></div>`));
-    while(pages.length<PAGES-2)pages.push(page("bk",`<div class="safe"><div class="room">${L("Room for one more. Paste in a favorite, or draw one here.","Espacio para uno más. Pega tu favorito o dibuja uno aquí.")}</div></div>`));
-    pages.push(page("bk",`<div class="safe"><p class="ttl">${L(`${K} at the end of ${grade}`,`${K} al terminar ${grade}`)}</p><p class="sub">${L(`${cnt}, one year, all in one place.`,`${cnt}, un año, todo en un solo lugar.`)}</p></div>`));
-    pages.push(page("bk colo",`<div class="safe"><p>${L(`Made by ${K} with Hero House Books.`,`Hecho por ${K} con Hero House Books.`)}</p><p class="mark">Hero House Books</p></div>`));
-    if(pages.length!==PAGES)need(`The book came out at ${pages.length} pages, not ${PAGES}.`);
-    if(ART_PAGES-one-two>3)report.warnings.push(`Only ${n} pieces, so ${ART_PAGES-one-two} pages say "room for one more".`);
-    out.innerHTML=pages.join("");report.pages=pages.length;window.__title=document.querySelector("#out .ttl").textContent;
-    /* the voice reads the title, every placard and the last page, not the empty pages or the colophon */
-    document.querySelectorAll("#out .pg").forEach(p=>{if(!p.querySelector(".room")&&!p.classList.contains("colo"))p.setAttribute("data-read","");});
+    const pages=B.flat.map((p,i)=>page(`bk is-${p.t}`,leaf(p,i%2?"l":"r")+(i?"":HHListen.tile(L)))),open=HHArtBook.plan(n).room;
+    if(open>3)report.warnings.push(`Only ${n} pieces, so ${open} pages say "room for one more".`);
+    out.innerHTML=pages.join("");report.pages=pages.length;window.__title=document.querySelector("#out .hb-booktitle").textContent;await drawn();measure(out,by);
+    /* the voice reads the title, every piece's words and the last page, not the empty pages or the colophon */
+    document.querySelectorAll("#out .pg").forEach(p=>{if(!p.matches(".is-room,.is-colo"))p.setAttribute("data-read","");});
     document.querySelectorAll("#out .hear").forEach(h=>h.setAttribute("aria-hidden","true"));
   }else if(part==="cover"){
     const W=+q.get("w")||19,H=+q.get("h")||10.25,sp=+q.get("spine")||.25,wrap=+q.get("wrap")||.75,bw=(W-2*wrap-sp)/2,bh=H-2*wrap;
-    const backX=wrap+(bw-8.5)/2,frontX=wrap+bw+sp+(bw-8.5)/2,y=wrap+(bh-8.5)/2,c=pcs[Math.min(+O.cover||0,n-1)];
+    const backX=wrap+(bw-8.5)/2,frontX=wrap+bw+sp+(bw-8.5)/2,y=wrap+(bh-8.5)/2,[back,front]=B.spreads[0],col=HHArtBook.boards(style,front);
     document.head.insertAdjacentHTML("beforeend",`<style>@page{size:${W}in ${H}in}</style>`);
-    if(c)ppiCheck(c,[5.7,4.9]);
-    out.innerHTML=`<div class="cv" style="width:${W}in;height:${H}in">
-      <div class="face" style="left:${backX}in;top:${y}in"><p class="sub">${L("A year of art, kept for good.","Un año de dibujos, para siempre.")}</p><p class="mark">Hero House Books</p></div>
-      <div class="face" style="left:${frontX}in;top:${y}in">${c?`<div class="frame"><img src="${c.url}" alt=""></div>`:""}<p class="ttl">${title}</p><p class="sub">${grade}</p></div>
-      <div class="trim" style="left:${wrap}in;top:${wrap}in;width:${bw}in;height:${bh}in"></div><div class="trim" style="left:${wrap+bw+sp}in;top:${wrap}in;width:${bw}in;height:${bh}in"></div></div>`;report.pages=1;
+    out.innerHTML=`<div class="cv" style="width:${W}in;height:${H}in"><div class="half" style="left:0;width:${wrap+bw}in;background:${col[0]}"></div><div class="half" style="left:${wrap+bw}in;right:0;background:${col[1]}"></div>
+      <div class="face" style="left:${backX}in;top:${y}in">${leaf(back,"l")}</div><div class="face" style="left:${frontX}in;top:${y}in">${leaf(front,"r")}</div>
+      <div class="trim" style="left:${wrap}in;top:${wrap}in;width:${bw}in;height:${bh}in"></div><div class="trim" style="left:${wrap+bw+sp}in;top:${wrap}in;width:${bw}in;height:${bh}in"></div></div>`;report.pages=1;await drawn();measure(out,by);
   }else if(part==="calendar"){
     document.head.insertAdjacentHTML("beforeend","<style>@page{size:11.25in 8.75in}</style>");
     const m=/^(\d{4})-(\d{2})$/.exec((O.cal&&O.cal.start)||"");if(!m)need("The calendar's start month is missing.");

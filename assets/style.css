@@ -708,6 +708,7 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .bigprint .hb-classic .hb-q{font-size:3.8cqw}
 .bigprint .hb-classic .hb-a{font-size:7.6cqw}
 .bigprint .hb-sub{font-size:4.6cqw}
+.bigprint .ab-piece .ab-n{font-size:calc(4cqw*var(--k))}.bigprint .ab-piece .ab-l{font-size:calc(3cqw*var(--k))}
 .bigprint .hb-pull{font-size:9.4cqw}
 .bigprint .page{font-size:clamp(14px,2.1vw,22px)}
 .bp-box .st-ok{font-weight:400;align-items:flex-start}.bp-box .st-ok input{margin-top:4px}
@@ -2117,4 +2118,4 @@ html.motion-full .hs .lede{animation:fadeUp .8s .35s var(--ease-out) both}html.m
 .sz-book .ph-chip{display:none}
 .s-card .price small{font-weight:500;color:var(--muted);margin-left:5px}
 /* nine tabs in the header: a little closer together, so they stay on one line */
-@media (min-width:901px){.site-head .nav{gap:4px 18px}}
+@media (min-width:901px){.site-head .nav{gap:4px 16px}}

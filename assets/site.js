@@ -274,7 +274,7 @@ const SHELVES=[
  {id:"pets",name:"Pets",line:"The dog's side of it, and yours.",pic:"our-pet",lead:["our-pet","socks"],sets:["pets"]},
  {id:"siblings",name:"Brothers & sisters",line:"Two to five kids in one book. Everybody's name is in it, and everybody gets something to say.",pic:"very-old",lead:["very-old","each-other","oldest-quits"],sets:["siblings"]},
  {id:"grandparents",name:"Grandparents",nav:"Grandparents",line:"Their stories written down, or a book to read to the grandkids.",pic:"grandpas-stories",lead:["grandpas-stories","old-house","a-pear","in-my-words"],sets:["grandparents"]},
- {id:"family",name:"The whole family",line:"One book for everybody who lives there.",pic:"family-epic",lead:["fridge-gallery","our-words","family-epic"],sets:["trip","group"],has:g=>!g.set},
+ {id:"family",name:"The whole family",line:"One book for everybody who lives there.",pic:"family-epic",lead:["family-epic","our-words","fridge-gallery"],sets:["trip","group"],has:g=>!g.set},
  {id:"thanks",name:"Teachers, coaches & graduates",line:"For the end of a season, a school year or a job.",pic:"thank-you-coach",lead:["thank-you-coach","everybodys-here","far-youve-come","from-all-of-us"],sets:["coach","teacher","graduation"],after:[["teacher","Teacher thank-you"],["farewell","Farewells"]]},
  {id:"memory",name:"In memory",line:"For a family missing somebody, on two legs or four.",pic:"in-loving-memory",lead:["in-loving-memory","our-pet"],sets:["memory"]}
 ];

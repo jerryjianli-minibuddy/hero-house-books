@@ -281,7 +281,7 @@ g["everybodys-nose"]={name:"Les quitó la nariz a todos",forLine:"Para la hora d
   [{html:`<p>{A}, no.</p><p>{C}, no.</p><p>{D}, tampoco.</p>`},{img:"n7",lay:"s"}],
   [{img:"n8{TedKey}",lay:"s"},{html:`<p>Ten, {A}. <i>Bop.</i></p><p>Ten, {C}. <i>Bop.</i></p><p>Ten, {D}. <i>Bop.</i></p>`}],
   [{img:"n9",lay:"s"},{html:`<p>"Ten, {Kid}", dijo {A}.</p><p class="snd bd-soft">Bop.</p>`}],
-  [{img:"n10",lay:"s"},{html:`<p><i>Ronc,</i> hizo {A}.<br><i>Ronc,</i> hizo {C}.<br><i>Ronc,</i> hizo {D}.</p><p>Buenas noches, nariz de {Kid}.</p>`}]]}};
+  [{img:"n10",lay:"s",tags:[{t:"{Kid}",x:49.7,y:88.5,w:56,h:14,ink:"#8a5a3c",f:"hand",fit:true}]},{html:`<p><i>Ronc,</i> hizo {A}.<br><i>Ronc,</i> hizo {C}.<br><i>Ronc,</i> hizo {D}.</p><p>Buenas noches, nariz de {Kid}.</p>`}]]}};
 g["wave"]={name:"¡Di adiós!",forLine:"Para la hora de dormir, de 0 a 2 años",
  tagline:"Todos le piden al bebé que diga adiós con la mano, y siempre lo hace, cuando ya se fueron. Hasta que alguien espera en la puerta.",
  f:{Kid:["Nombre del bebé"],Skin:["Su piel"],C:["Quién se va a su casa después de la visita","Abuela"],A:["Quién le acuesta","Mamá"],Night:["Cómo dicen buenas noches en tu casa","A mimir"]},

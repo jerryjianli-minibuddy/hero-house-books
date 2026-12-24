@@ -433,7 +433,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{html:`<p>Not {A}.</p><p>Not {C}.</p><p>Not {D}.</p>`},{img:"n7",lay:"s"}],
   [{img:"n8{TedKey}",lay:"s"},{html:`<p>Here, {A}. <i>Bop.</i></p><p>Here, {C}. <i>Bop.</i></p><p>Here, {D}. <i>Bop.</i></p>`}],
   [{img:"n9",lay:"s"},{html:`<p>"Here, {Kid}," said {A}.</p><p class="snd bd-soft">Bop.</p>`}],
-  [{img:"n10",lay:"s"},{html:`<p><i>Snore,</i> went {A}.<br><i>Snore,</i> went {C}.<br><i>Snore,</i> went {D}.</p><p>Goodnight, {Kid}'s nose.</p>`}]
+  [{img:"n10",lay:"s",tags:[{t:"{Kid}",x:49.7,y:88.5,w:56,h:14,ink:"#8a5a3c",f:"hand",fit:true}]},{html:`<p><i>Snore,</i> went {A}.<br><i>Snore,</i> went {C}.<br><i>Snore,</i> went {D}.</p><p>Goodnight, {Kid}'s nose.</p>`}]
  ]}},
  {id:"big-bedtime", bed:true, parts:[{id:"goat-reason",map:{}},{id:"old-house",map:{Cap:"Fav"}},{id:"goodnight",map:{Far:"Elder"}}], back:"One story. Just one. That was the plan.", backEs:"Un cuento. Nada más uno. Ese era el plan.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same three stories, with their name in them."], photo:"The Big Bedtime Book on a nightstand beside a warm lamp, with a copy open to a picture from one of its three stories", name:"The Big Bedtime Book", short:"Nora's Big Bedtime Book",
  tags:["kids","parents","grandparents"], forLine:"Three bedtime stories, ages 4 to 8", card:"kidSun",

@@ -1,0 +1,180 @@
+/* My First Art Book: the looks (assets/artbook.js draws the pages). Every size is in cqw, so a phone, a laptop and the printer get the same page.
+   --ar art width over height, --mw/--mh the room for the art with its frame, --edge frame and mat on each side, --k type size after fitting, --c/--ink the piece's color. */
+.ab-piece,.ab-cover{--mw:82cqw;--mh:62cqw;--edge:0cqw;--k:1;box-sizing:border-box}
+.ab-piece{position:absolute;inset:0;margin:0;padding:8cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.4cqw}
+.ab-art{flex:none;position:relative;padding:var(--edge);box-sizing:border-box;background:#fff;line-height:0;max-width:100%}
+.ab-art img{display:block;width:min(calc(var(--mw) - 2*var(--edge)),calc((var(--mh) - 2*var(--edge))*var(--ar)));aspect-ratio:var(--ar);height:auto;object-fit:cover}
+.ab-piece figcaption{flex:none;max-width:78cqw;text-align:center;line-height:1.35;text-wrap:pretty}
+.ab-t,.ab-l,.ab-s,.ab-n{display:block;margin:0;font-style:normal}
+.ab-t{font-family:var(--story);font-weight:600;font-size:calc(5cqw*var(--k));line-height:1.15;text-wrap:balance}
+.ab-l{font-family:var(--body);font-size:calc(2.5cqw*var(--k));opacity:.65;margin-top:.6cqw}
+.ab-s{font-family:var(--hand);font-weight:500;font-size:calc(5.4cqw*var(--k));line-height:1.1;margin-top:1cqw}
+.ab-n{font-family:var(--story);font-size:calc(3.1cqw*var(--k));line-height:1.4;margin-top:1.2cqw}
+/* two on a page */
+.ab-duo{position:absolute;inset:0;padding:8cqw;box-sizing:border-box;display:flex;flex-direction:column;gap:4cqw}
+.hb-pg .ab-duo .ab-piece{--mw:42cqw;--mh:39cqw;position:relative;inset:auto;flex:1 1 0;min-height:0;padding:0;flex-direction:row;gap:5cqw;justify-content:flex-start}
+.ab-duo .ab-piece:last-child{flex-direction:row-reverse}
+.ab-duo .ab-piece figcaption{flex:1 1 0;text-align:left;max-width:none}
+.ab-duo .ab-t{font-size:calc(4.2cqw*var(--k))}.ab-duo .ab-s{font-size:calc(4.6cqw*var(--k))}.ab-duo .ab-n{font-size:calc(2.8cqw*var(--k))}
+/* an open page */
+.ab-room{position:absolute;inset:8cqw;border:.5cqw dashed rgba(28,35,64,.3);border-radius:2cqw;display:flex;align-items:flex-end;justify-content:center;padding:5cqw;text-align:center;font-family:var(--body);font-size:2.8cqw;color:rgba(28,35,64,.6)}
+/* covers */
+.ab-cover{--mw:62cqw;--mh:59cqw;--edge:2.6cqw;justify-content:center;gap:5cqw;padding:8cqw}
+.ab-cover .ab-art{box-shadow:0 1.6cqw 3.4cqw rgba(0,0,0,.22)}
+.ab-cover .hb-booktitle{max-width:100%;overflow-wrap:anywhere}
+.t-inside{background:#f4efe4!important}
+
+/* 1. Crayon */
+.hb-crayon .ab-piece{--edge:3.4cqw}
+.hb-crayon .ab-piece .ab-art{border-radius:.3cqw;box-shadow:0 0 0 1cqw #3b2f2a,0 2cqw 3.4cqw rgba(30,30,50,.24)}
+.hb-crayon .ab-cover .ab-art{transform:rotate(-1.5deg)}
+
+/* 2. Classic */
+.hb-classic .ab-piece{--edge:1.6cqw}
+.hb-classic .ab-piece .ab-art{box-shadow:0 0 0 .3cqw #1d2a52}
+.hb-classic .ab-t{font-style:italic;font-weight:400;font-size:calc(5.4cqw*var(--k));color:#1d2a52}
+.hb-classic .ab-s{font-family:var(--story);font-style:italic;font-size:calc(3.8cqw*var(--k));line-height:1.3;color:#1d2a52}
+.hb-classic .ab-l{letter-spacing:.1em;text-transform:uppercase;font-size:calc(2cqw*var(--k))}
+.hb-classic .ab-cover{--edge:2cqw}.hb-classic .ab-cover .ab-art{background:#f4ead2;box-shadow:none}
+
+/* 3. Museum: a warm wall, a thin black frame with a wide mat, a small white label */
+.hb-museum .hb-pg{background:#e7e1d6 linear-gradient(180deg,#f1ece3 0,#e7e1d6 45%,#ddd6c9 100%);color:#22211f}
+.hb-museum .ab-piece{--edge:6cqw;gap:4.4cqw}
+.hb-museum .ab-piece .ab-art,.hb-museum .hb-photo{box-shadow:0 0 0 .9cqw #1d1b1a,0 2.4cqw 4cqw rgba(40,30,20,.34)}
+.hb-museum .ab-piece .ab-art img{box-shadow:0 0 0 .16cqw rgba(0,0,0,.22)}
+.hb-museum .ab-piece figcaption{text-align:left;background:#fffefb;padding:2.4cqw 3cqw;box-shadow:0 .5cqw 1.1cqw rgba(40,30,20,.2);max-width:64cqw;min-width:40cqw}
+.hb-museum .ab-t{font-family:var(--body);font-weight:700;font-size:calc(3.3cqw*var(--k))}
+.hb-museum .ab-l{font-size:calc(2.2cqw*var(--k));opacity:.7}
+.hb-museum .ab-s{font-family:var(--story);font-style:italic;font-size:calc(3cqw*var(--k));line-height:1.35;margin-top:1.2cqw}
+.hb-museum .ab-n{font-family:var(--body);font-size:calc(2.35cqw*var(--k));line-height:1.45;margin-top:1.2cqw}
+.hb-museum .ab-duo .ab-piece{--edge:3.6cqw;gap:5.4cqw}
+.hb-museum .ab-duo .ab-piece figcaption{min-width:0;flex:0 1 auto}
+.hb-museum .hb-photo{inset:9cqw;background:#fff;padding:4cqw}
+.hb-museum .hb-photo figcaption{font:500 2.4cqw/1.3 var(--body);transform:none;left:auto;right:-3cqw;bottom:-3cqw;padding:1.6cqw 2.2cqw;background:#fffefb}
+.hb-museum .hb-booktitle{font-family:var(--body);font-weight:700;letter-spacing:-.035em}
+.hb-museum .hb-q{font-family:var(--body);font-weight:700;font-size:3.6cqw}
+.hb-museum .hb-a,.hb-museum .hb-qa.big .hb-a{font-family:var(--story);font-style:italic;font-weight:400;font-size:6.8cqw;line-height:1.2}
+.hb-museum .t-cover,.hb-museum .t-back{background:#97211f;color:#fff}
+.hb-museum .ab-cover{--mw:84cqw;--mh:60cqw;--edge:0cqw;align-items:flex-start;text-align:left;gap:4cqw;justify-content:space-between}
+.hb-museum .ab-cover .ab-art{align-self:center;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.3)}
+.hb-museum .ab-cover .hb-booktitle{font-size:9.4cqw;line-height:.98}
+.hb-museum .ab-cover .hb-by{font-family:var(--body);font-weight:400;font-size:2.9cqw;line-height:1.45;margin-top:1.6cqw}
+.hb-museum .hb-pull{font-family:var(--story);font-style:italic;font-size:6.2cqw;line-height:1.3}
+.hb-museum .ab-room{background:rgba(255,255,255,.35)}
+
+/* 4. Fridge door: cool enamel, the drawing hung a little crooked, magnets */
+.hb-fridge .hb-pg{background:#cfe5de linear-gradient(105deg,#dcefe9 0,#cbe3db 38%,#d6ebe5 52%,#c3ddd4 100%);color:#173b38}
+.hb-fridge .ab-piece{--edge:1.4cqw;--mw:80cqw}
+.hb-fridge .ab-art{box-shadow:0 .4cqw .8cqw rgba(15,50,45,.18),0 2cqw 3.6cqw rgba(15,50,45,.2)}
+.hb-fridge .l .ab-art{transform:rotate(-1.6deg)}.hb-fridge .r .ab-art,.hb-fridge .ab-duo .ab-piece:last-child .ab-art{transform:rotate(1.4deg)}
+.hb-fridge .ab-art::before,.hb-fridge .ab-art::after{content:"";position:absolute;top:-2.4cqw;width:6cqw;height:6cqw;border-radius:50%;background:#e5432d;box-shadow:inset 0 0 0 .9cqw rgba(255,255,255,.22),0 .9cqw 1.2cqw rgba(10,40,36,.35)}
+.hb-fridge .ab-art::before{left:7cqw}.hb-fridge .ab-art::after{right:7cqw;background:#f2b705}
+.hb-fridge .r .ab-art::before{background:#2f6fd6}.hb-fridge .r .ab-art::after{background:#e5432d}
+.hb-fridge .ab-duo .ab-art::after{display:none}.hb-fridge .ab-duo .ab-art::before{left:calc(50% - 2.6cqw);width:5.2cqw;height:5.2cqw}
+.hb-fridge .ab-piece figcaption{max-width:80cqw}
+.hb-fridge .ab-t{font-family:var(--hand);font-weight:700;font-size:calc(8cqw*var(--k));line-height:1}
+.hb-fridge .ab-l{opacity:.75}
+.hb-fridge .ab-s{font-size:calc(5.6cqw*var(--k))}
+.hb-fridge .ab-duo .ab-t{font-size:calc(6cqw*var(--k))}.hb-fridge .ab-duo .ab-s{font-size:calc(4.8cqw*var(--k))}
+.hb-fridge .hb-photo{inset:9cqw;background:#fff;padding:1.6cqw;box-shadow:0 2cqw 3.6cqw rgba(15,50,45,.22);transform:rotate(-1.4deg)}
+.hb-fridge .hb-photo figcaption{left:-2.4cqw;bottom:5cqw}
+.hb-fridge .hb-q{color:#0f5f58}
+.hb-fridge .ab-cover{--edge:1.4cqw;gap:4cqw}
+.hb-fridge .ab-cover .hb-booktitle,.hb-fridge .t-first .hb-booktitle,.hb-fridge .t-title .hb-booktitle{font-family:"Bricolage Grotesque",var(--body);font-weight:800;font-size:10.6cqw;letter-spacing:.005em;line-height:1.04}
+.hb-fridge .ab-cover.long .hb-booktitle{font-size:8.4cqw}
+.hb-fridge .hb-booktitle .w{white-space:nowrap;display:inline-block}
+.hb-fridge .hb-booktitle i{font-style:normal;display:inline-block;color:#d8391f;text-shadow:0 .35cqw 0 rgba(10,40,36,.22)}
+.hb-fridge .hb-booktitle i:nth-child(4n+2){color:#1f5fc4;transform:rotate(-5deg)}
+.hb-fridge .hb-booktitle i:nth-child(4n+3){color:#1f8a47;transform:translateY(.5cqw) rotate(4deg)}
+.hb-fridge .hb-booktitle i:nth-child(4n){color:#c9820a;transform:rotate(3deg)}
+
+/* 5. Front page: every drawing is the news */
+.hb-press .hb-pg{background:#f5f1e6;color:#191816}
+.hb-press .ab-piece{--mw:84cqw;padding:7.6cqw 8cqw;gap:2cqw;--least:42}
+.hb-press .ab-mast{width:100%;text-align:center}
+.hb-press .hb-pg .ab-times{font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
+.hb-press .hb-pg .ab-rule{margin-top:.8cqw;border-top:.35cqw solid;border-bottom:.12cqw solid;padding:.7cqw 0;display:flex;justify-content:space-between;font-family:var(--body);font-size:1.9cqw;letter-spacing:.04em}
+.hb-press .ab-piece .ab-times{font-size:4.4cqw!important}
+.hb-press .ab-piece>.ab-t{font-family:var(--display);font-weight:700;font-size:calc(8.2cqw*var(--k));line-height:1;letter-spacing:-.025em;text-align:center;padding:.6cqw 0}
+.hb-press .ab-art{border:.12cqw solid rgba(0,0,0,.35);background:none}
+.hb-press .ab-piece:not(.sm) figcaption{width:100%;max-width:none;display:flex;flex-wrap:wrap;gap:0 4cqw;text-align:left}
+.hb-press .ab-piece:not(.sm) figcaption>*{flex:1 1 0;margin:0}
+.hb-press .ab-piece:not(.sm) figcaption>.ab-n+.ab-s{border-left:.12cqw solid rgba(0,0,0,.4);padding-left:4cqw}
+.hb-press .ab-piece:not(.sm) .ab-l{flex:1 0 100%;margin-top:1cqw;font-size:calc(1.9cqw*var(--k))}
+.hb-press .ab-s{font-family:var(--display);font-weight:600;font-size:calc(4cqw*var(--k));line-height:1.15}
+.hb-press .ab-n{font-size:calc(2.9cqw*var(--k));line-height:1.38}
+.hb-press .ab-duo{gap:3cqw;padding:7.6cqw 8cqw}.hb-press .ab-duo .ab-times{font-size:4.4cqw!important}
+.hb-press .ab-duo .ab-piece{padding:0;--mh:36cqw}.hb-press .ab-duo .ab-t{font-family:var(--display);font-weight:700;font-size:calc(5.4cqw*var(--k));line-height:1.02;letter-spacing:-.02em}
+.hb-press .hb-photo{inset:8cqw;background:none}
+.hb-press .hb-photo img{height:calc(100% - 7cqw);border:.12cqw solid rgba(0,0,0,.35);box-sizing:border-box}
+.hb-press .hb-photo figcaption{font:400 2.9cqw/1.3 var(--story);transform:none;box-shadow:none;background:none;left:0;bottom:0;padding:0}
+.hb-press .hb-q{font-family:var(--display);font-weight:700;font-size:4.6cqw}
+.hb-press .hb-a,.hb-press .hb-qa.big .hb-a{font-family:var(--display);font-weight:600;font-size:8.4cqw;line-height:1.06;letter-spacing:-.02em}
+.hb-press .hb-qa{inset:8cqw;padding:4cqw 0;border-top:.35cqw solid;border-bottom:.12cqw solid}
+.hb-press .ab-cover{--mw:84cqw;--edge:0cqw;--least:46;padding:7.6cqw 8cqw;gap:2.4cqw}
+.hb-press .ab-cover .ab-art{box-shadow:none}
+.hb-press .ab-cover .hb-booktitle{font-size:8.4cqw;font-weight:600;line-height:1}
+.hb-press .ab-cover .hb-by{font-family:var(--story);font-weight:400;font-size:2.9cqw}
+.hb-press .hb-pull{font-family:var(--display);font-weight:600;font-size:7cqw;line-height:1.1}
+
+/* 6. Big color: the page takes the drawing's own color */
+.hb-color .hb-pg{background:#fffdf8;color:#1f1a17}
+.hb-color .ab-piece{background:var(--c);color:var(--ink);--edge:1.6cqw;--mw:84cqw;align-items:stretch;--least:46}
+.hb-color .ab-piece .ab-art{align-self:center}
+.hb-color .ab-piece figcaption{text-align:left;max-width:none}
+.hb-color .ab-t{font-family:"Bricolage Grotesque",var(--body);font-weight:800;font-size:calc(9cqw*var(--k));line-height:.95;letter-spacing:-.035em}
+.hb-color .ab-l{opacity:.9;margin-top:1.4cqw}
+.hb-color .ab-s{font-family:"Bricolage Grotesque",var(--body);font-weight:500;font-size:calc(4cqw*var(--k));line-height:1.2;margin-top:1.4cqw}
+.hb-color .ab-n{font-family:var(--body);font-size:calc(2.7cqw*var(--k));opacity:.95}
+.hb-color .ab-duo{padding:0;gap:0}
+.hb-color .ab-duo .ab-piece{padding:6cqw 8cqw;align-items:center;--mh:37cqw}.hb-color .ab-duo .ab-t{font-size:calc(6.4cqw*var(--k))}
+.hb-color .hb-photo figcaption{font:700 4.4cqw/1.1 "Bricolage Grotesque",var(--body);transform:none}
+.hb-color .hb-booktitle,.hb-color .hb-q{font-family:"Bricolage Grotesque",var(--body);font-weight:800;letter-spacing:-.035em}
+.hb-color .hb-a,.hb-color .hb-qa.big .hb-a,.hb-color .hb-pull{font-family:"Bricolage Grotesque",var(--body);font-weight:700;font-size:9cqw;line-height:1.02;letter-spacing:-.03em}
+.hb-color .ab-cover{background:var(--c);color:var(--ink);--edge:1.6cqw;--mw:84cqw;align-items:stretch;text-align:left;gap:3.4cqw;justify-content:space-between}
+.hb-color .ab-cover .ab-art{align-self:center;box-shadow:none}
+.hb-color .ab-cover .hb-booktitle{font-size:13cqw;line-height:.88}
+.hb-color .ab-cover.long .hb-booktitle{font-size:10cqw}
+.hb-color .ab-cover .hb-by{font-family:var(--body)}
+.hb-color .t-back{background:#ffd23f}
+
+/* the row of small covers */
+.ab-pick{margin-top:14px}
+.ab-pick>p{margin:0 0 8px;font:600 15px/1.2 var(--body);color:var(--ink)}
+.ab-pick>div{display:flex;gap:10px;overflow-x:auto;padding:3px 3px 8px;scrollbar-width:thin}
+.ab-pick button{flex:0 0 92px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:7px;text-align:center}
+.ab-pick b{font:500 13px/1.15 var(--body)}
+.ab-mini{display:block;border-radius:3px 5px 5px 3px;overflow:hidden;box-shadow:0 3px 9px rgba(20,24,48,.22);outline:3px solid transparent;outline-offset:2px}
+.ab-mini .hb-pg{display:block;box-shadow:inset 3px 0 4px -2px rgba(0,0,0,.3)}
+.ab-pick button[aria-pressed="true"] .ab-mini{outline-color:var(--accent)}
+.ab-pick button[aria-pressed="true"] b{font-weight:700}
+.ab-pick button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.hb-fs .ab-pick{display:none}
+.hb:has(>.ab-looks) .hb-artnote{background:none;border:0;padding:0;margin:8px 0 0}
+
+/* the art step: one row per piece, its picture on the left and its words on the right */
+.aw-head{display:flex;flex-direction:column;gap:4px}
+.aw-head h2{margin:0;font-size:22px}.aw-head p{margin:0}
+.aw-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.aw{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);align-items:start}
+.aw-pic{display:flex;flex-direction:column;gap:8px}
+.aw-front{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);cursor:pointer;min-height:24px}
+.aw-front input{accent-color:var(--accent);width:17px;height:17px;margin:0;flex:none}
+.aw-cap{display:flex;flex-direction:column;gap:8px;min-width:0}
+.aw-ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.aw-ask .btn{white-space:nowrap}
+.aw .fld span{font-size:13.5px}
+.aw textarea{width:100%;font:inherit;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;box-sizing:border-box;background:var(--surface);color:var(--ink);resize:vertical;field-sizing:content;min-height:64px}
+.aw-hint{margin:0;font-size:13.5px;color:#a33b1f}.aw-hint:empty{display:none}
+.aw-opts{display:grid;gap:8px}
+.aw-opts p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.aw-opts button[data-cap]{display:flex;flex-direction:column;gap:3px;text-align:left;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fffdf7;color:#1c2340;cursor:pointer;font:inherit;line-height:1.35}
+.aw-opts button[data-cap]:hover,.aw-opts button[data-cap]:focus-visible{border-color:var(--accent)}
+.aw-opts small{font-size:12.5px;color:#6b6f86}
+.aw-opts b{font-family:var(--story);font-size:17px;line-height:1.2}
+.aw-opts span{font-family:var(--story);font-size:15.5px}
+.aw-edit{display:flex;flex-direction:column;gap:8px}
+.aw-act{margin:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.aw .linkish{min-height:32px;padding:0;justify-self:start;font-size:14px}
+@media (max-width:560px){.aw{grid-template-columns:84px minmax(0,1fr);gap:12px;padding:10px}.aw-ask{grid-template-columns:1fr}.aw-ask .btn{justify-self:start}.aw-front{font-size:12.5px}}
+@media (min-width:900px){.aw-opts{grid-template-columns:1fr 1fr}.aw-opts p,.aw-opts .linkish{grid-column:1/-1}}

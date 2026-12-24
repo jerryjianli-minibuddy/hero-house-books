@@ -127,6 +127,81 @@
     const line = `${v.Kid}, ${es ? v.age + " años" : "age " + v.age} \u00b7 ${(MED[p.medium] || MED.mixed)[es ? 1 : 0]} ${es ? "sobre papel" : "on paper"}`;
     return { title, line, note };
   }
-  const api = { SUBJ, ORDER, TONES, MED, read, placard, CN };
+
+  /* ---------- the parent's few words, made funnier ----------
+     A parent types a few words about a piece ("a dog on a skateboard", "she says it's Grandma") and picks one of several versions, or keeps their own.
+     These lines are written by us and built around the parent's words, which always stay word for word: nothing here is made by an AI.
+     The joke stays on museums, critics and grown-ups. Sad or tender words get no jokes at all. Each line: [title or "" for their words as the title, note], English and Spanish. */
+  const WMAX = 90;
+  const SOFT = /\b(died|dead|death|dying|passed away|funeral|heaven|hospital|sick|ill|cancer|surgery|sad|cry|cried|cries|crying|miss|misses|missed|missing|divorce|scared|afraid|lonely|hurt|hurts|murió|muerte|cielo|enferm[oa]|triste|llor\w*|extraña\w*|miedo|falleci\w*)\b/i;
+  const VERB = /\b(i|we|he|she|it|they|you|is|isn't|are|was|were|it's|he's|she's|they're|i'm|said|says|made|makes|drew|draws|painted|paints|wanted|wants|loves|loved|likes|has|had|did|does|can|can't|won't|will|looks|thinks|told|asked|gave|gives|because|yo|él|ella|es|está|son|era|dice|dijo|hizo|pintó|dibujó|quería|quiere|ama|tiene|porque)\b/i;
+  const ART = /^(a|an|the|my|our|his|her|their|some|two|three|four|five|un|una|unos|unas|el|la|los|las|mi|mis|nuestr[oa]s?|su|sus|dos|tres)\s/i;
+  const FUN = {
+    /* their words are the title, and the note answers it */
+    title: [
+      [["", "Some artists paint fruit. {Kid} did not."], ["", "Hay artistas que pintan fruta. {Kid} no."]],
+      [["", "Nobody asked for this. Everybody needed it."], ["", "Nadie lo pidió. A todos nos hacía falta."]],
+      [["", "Worth more than the car. Please don't tell the car."], ["", "Vale más que el carro. Por favor, no se lo digan al carro."]],
+      [["", "Critics asked what it means. It means exactly what it says."], ["", "Los críticos preguntaron qué significa. Significa justo lo que dice."]],
+      [["", "The museum called. We told them it's staying on our fridge."], ["", "Llamó el museo. Les dijimos que se queda en nuestro refri."]],
+      [["", "Artists put this off for 40,000 years. {Kid} just went ahead."], ["", "Los artistas lo aplazaron 40,000 años. {Kid} simplemente lo hizo."]],
+      [["", "Two experts have studied it closely. Both live in our house."], ["", "Dos expertos lo estudiaron de cerca. Los dos viven en nuestra casa."]],
+      [["", "Not for sale. Stop asking, Mr. President."], ["", "No está a la venta. Deje de preguntar, señor presidente."]]
+    ],
+    /* their words sit inside the note: only when they start with a, the, my, two... */
+    inside: [
+      [["Not a Bowl of Fruit", "Other museums have a bowl of fruit. We have {w}."], ["Esto no es un frutero", "Otros museos tienen un frutero. Nosotros tenemos {w}."]],
+      [["Finally", "The world had everything except {w}. Fixed."], ["Por fin", "En el mundo había de todo, menos {w}. Arreglado."]],
+      [["Somebody Had To", "Somebody had to draw {w}. {Kid} stepped up."], ["Alguien tenía que hacerlo", "Alguien tenía que dibujar {w}. {Kid} dio un paso al frente."]],
+      [["The Missing Masterpiece", "Every great museum is missing one thing: {w}."], ["La obra que faltaba", "A todo gran museo le falta una cosa: {w}."]],
+      [["Yes, Really", "Yes, this is {w}. No, you can't have it."], ["Sí, de verdad", "Sí, esto es {w}. No, no se lo pueden llevar."]],
+      [["A Bold Choice", "The Mona Lisa was taken, so {Kid} went with {w}."], ["Una decisión valiente", "La Mona Lisa ya estaba pintada, así que {Kid} eligió {w}."]]
+    ],
+    /* a whole sentence is quoted as it is, and the note reacts to it */
+    quote: [
+      [["For the Record", "{q} The museum has no further questions."], ["Que conste", "{q} El museo no tiene más preguntas."]],
+      [["Official Statement", "{q} The artist's office has nothing to add."], ["Comunicado oficial", "{q} La oficina de {Kid} no tiene nada que agregar."]],
+      [["The Whole Story", "{q} Critics wrote four pages and said less."], ["La historia completa", "{q} Los críticos escribieron cuatro páginas y dijeron menos."]],
+      [["Case Closed", "{q} The detectives thanked {Kid} and went home."], ["Caso cerrado", "{q} Los detectives le dieron las gracias a {Kid} y se fueron a casa."]],
+      [["Please Read Before Looking", "{q} Grown-ups may need a minute."], ["Leer antes de mirar", "{q} Los adultos quizá necesiten un minuto."]],
+      [["Now It All Makes Sense", "{q} And suddenly the whole museum understood."], ["Ahora todo tiene sentido", "{q} Y de pronto todo el museo entendió."]],
+      [["Breaking News", "{q} More on this story after snack time."], ["Última hora", "{q} Más detalles después de la merienda."]],
+      [["Please Hold Your Applause", "{q} Fine. Go ahead and clap."], ["Aplausos al final", "{q} Está bien. Ya pueden aplaudir."]],
+      [["The Expert Opinion", "{q} Finally, somebody who knows what they're talking about."], ["La opinión experta", "{q} Por fin alguien que sabe de lo que habla."]]
+    ],
+    soft: [
+      [["Just As It Is", "{q} We kept this one exactly as it is."], ["Tal como es", "{q} Este lo dejamos tal como es."]],
+      [["A Quiet One", "{q} Some drawings say it better than we can."], ["Uno tranquilo", "{q} Hay dibujos que lo dicen mejor que nosotros."]],
+      [["Kept Close", "{q} This one stays close to us."], ["Muy cerca", "{q} Este se queda cerca de nosotros."]]
+    ]
+  };
+  const tidy = w => String(w || "").replace(/\s+/g, " ").trim().slice(0, WMAX);
+  const small = w => /^(I|I'm|I've|I'll)\b/.test(w) || !/^(a|an|the|my|our|his|her|their|some|it|it's|she|he|they|we|this|that|two|three|four|five|un|una|unos|unas|el|la|los|las|mi|mis|nuestr[oa]s?|su|sus|dos|tres|es|ella|él)\b/i.test(w) ? w : w.charAt(0).toLowerCase() + w.slice(1);
+  const shut = w => /[.!?\u2026]$/.test(w) ? w : w + ".";
+  const LOWER = /^(a|an|and|the|of|in|on|at|to|for|with|by|or|de|del|la|el|los|las|y|en|con|a|un|una)$/i;
+  function asTitle(w, es) {
+    w = tidy(w).replace(/[.!]+$/, "");
+    if (!es) w = w.replace(/^(a|an|some)\s+/i, "");
+    return es ? cap1(w) : w.split(" ").map((x, i) => i && LOWER.test(x) ? x.toLowerCase() : cap1(x)).join(" ");
+  }
+  const isLine = w => VERB.test(ART.test(w) ? w.replace(/\s(that|who|que)\s.*$/i, "") : w) || w.split(" ").length > 7 || /[.!?,;:]./.test(w);
+  /* every version that fits these words, the ones this book hasn't used yet first; start moves a piece along the list so neighbors differ */
+  function funnier(words, ctx, used, start) {
+    const w = tidy(words); if (!w) return { soft: false, list: [] };
+    const es = !!ctx.es, soft = SOFT.test(w.replace(/\bMiss(?= \S)/g, "")), sentence = isLine(w);
+    const kinds = soft ? ["soft"] : sentence ? ["quote"] : ART.test(w) ? ["title", "inside"] : ["title"];
+    const q = "\u201c" + shut(cap1(w.replace(/[\u201c\u201d"]/g, "'"))) + "\u201d", v = { Kid: ctx.Kid || (es ? "el artista" : "the artist"), q, w: small(w).replace(/[.!]+$/, "") };
+    const by = kinds.map(k => FUN[k].map((l, i) => ({ id: k + i, l: l[es ? 1 : 0] }))), all = [];
+    for (let i = 0; i < Math.max(...by.map(b => b.length)); i++) by.forEach(b => { if (b[i]) all.push(b[i]); }); /* take turns between the two kinds */
+    const s = soft ? 0 : (start || 0) % all.length, turn = all.slice(s).concat(all.slice(0, s)), has = used || new Set();
+    const put = t => t.replace(/\{(\w+)\}/g, (m, k) => v[k] != null ? v[k] : m);
+    return { soft, list: turn.filter(x => !has.has(x.id)).concat(turn.filter(x => has.has(x.id))).map(x => ({ id: x.id, title: x.l[0] ? put(x.l[0]) : asTitle(w, es), note: put(x.l[1]) })) };
+  }
+  /* their words with nothing added: a thing becomes the title, a sentence the note under our own title */
+  function asTyped(words, es) {
+    const w = tidy(words); if (!w) return { title: "", note: "" };
+    return isLine(w) ? { title: "", note: shut(cap1(w)) } : { title: asTitle(w, es), note: "" };
+  }
+  const api = { SUBJ, ORDER, TONES, MED, read, placard, CN, funnier, asTyped, WMAX };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.HHCaps = api;
 })(typeof window !== "undefined" ? window : globalThis);

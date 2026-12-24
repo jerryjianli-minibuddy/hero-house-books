@@ -422,9 +422,9 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  how:[["Tell us a few things","Their name, who plays got your nose at your house, and who comes to visit. Add your own photo and words if you like."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order."]],
  inside:["One story, about two minutes read aloud","A game to play on real noses, loud first and soft at the end","Your own people, hiding where their noses used to be","Your dog, your cat or a teddy bear, by name","Their name on the bib and on the crib","A photo and your own words on the first page"],
  faq:[["Do I have to add photos?","No. A spot you leave empty is left out, and the story reads fine without it."],["Is it a board book?","No. It's a hardcover with paper pages, made for reading on a lap."],["Will the grown-ups look like us?","They have lost their noses, so they hide their faces, and they can be anybody's family. You pick the baby's skin color, and the baby is bald, so there's no hair to match."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
- sample:{title:"{Kid} Got Everybody's Nose", caption:"Sample book. {Kid} and the family are made up. Change the names above and somebody else loses a nose.", night:true, day:true, big:true, bleed:true, coverMax:1.12, spreads:[
+ sample:{title:"{Kid} Got Everybody's Nose", caption:"Sample book. {Kid} and the family are made up. Change the names above and somebody else loses a nose.", night:true, day:true, big:true, bleed:true, coverSize:1.02,coverMax:2.25, spreads:[
   [{img:"cover",lay:"s"},{html:`<h4>{Kid} Got Everybody's Nose</h4><p class="small">For whoever is reading: every time the book says Bop, touch a nose. A real one.</p>`}],
-  [{img:"n1",lay:"s"},{html:`<p>"Got your nose!" said {A}.</p><p>Uh-oh, {Kid}.</p>`}],
+  [{img:"n1",lay:"s",tags:[{t:"{Kid}",x:53,y:83.5,w:30,h:13,ink:"#b23a26",f:"hand",fit:true}]},{html:`<p>"Got your nose!" said {A}.</p><p>Uh-oh, {Kid}.</p>`}],
   [{img:"n2",lay:"s"},{html:`<p>So {Kid} got {A}'s nose.</p><p class="snd">Bop!</p>`}],
   [{img:"n3",lay:"s"},{html:`<p>{Kid} got {C}'s nose.</p><p class="snd">Bop!</p>`}],
   [{img:"n4{PetImg}",lay:"s"},{html:`<p>{Kid} got {D}'s nose.</p><p class="snd">Bop!</p><p>{PetNose}</p>`}],

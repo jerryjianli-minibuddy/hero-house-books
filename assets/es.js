@@ -272,7 +272,7 @@ g["everybodys-nose"]={name:"Les quitó la nariz a todos",forLine:"Para la hora d
  pair:[["Una copia para {Copy}","El mismo cuento, para las noches en su casa."],["Un libro para un hermano o una hermana","El mismo cuento, con su nombre."]],
  sample:{title:"{Kid} les quitó la nariz a todos",caption:"Libro de muestra. {Kid} y la familia son inventados. Cambia los nombres y alguien más pierde la nariz.",night:true,day:true,big:true,bleed:true,spreads:[
   [{img:"cover",lay:"s"},{html:`<h4>{Kid} les quitó la nariz a todos</h4><p class="small">Para quien lee: cada vez que el libro dice Bop, toca una nariz. Una de verdad.</p>`}],
-  [{img:"n1",lay:"s"},{html:`<p>"¡Te quité la nariz!", dijo {A}.</p><p>Ay, {Kid}.</p>`}],
+  [{img:"n1",lay:"s",tags:[{t:"{Kid}",x:53,y:83.5,w:30,h:13,ink:"#b23a26",f:"hand",fit:true}]},{html:`<p>"¡Te quité la nariz!", dijo {A}.</p><p>Ay, {Kid}.</p>`}],
   [{img:"n2",lay:"s"},{html:`<p>Entonces {Kid} le quitó la nariz a {A}.</p><p class="snd">¡Bop!</p>`}],
   [{img:"n3",lay:"s"},{html:`<p>{Kid} le quitó la nariz a {C}.</p><p class="snd">¡Bop!</p>`}],
   [{img:"n4{PetImg}",lay:"s"},{html:`<p>{Kid} le quitó la nariz a {D}.</p><p class="snd">¡Bop!</p><p>{PetNose}</p>`}],

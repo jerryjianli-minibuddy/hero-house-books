@@ -708,6 +708,7 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .bigprint .hb-classic .hb-q{font-size:3.8cqw}
 .bigprint .hb-classic .hb-a{font-size:7.6cqw}
 .bigprint .hb-sub{font-size:4.6cqw}
+.bigprint .ab-piece .ab-n{font-size:calc(4cqw*var(--k))}.bigprint .ab-piece .ab-l{font-size:calc(3cqw*var(--k))}
 .bigprint .hb-pull{font-size:9.4cqw}
 .bigprint .page{font-size:clamp(14px,2.1vw,22px)}
 .bp-box .st-ok{font-weight:400;align-items:flex-start}.bp-box .st-ok input{margin-top:4px}
@@ -1448,6 +1449,10 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 /* They'll Be Here Any Minute: pages from the concert hall and pages from the road have their own paper, and each animal its own ink */
 .day-book .spread .page.hall{background:#f1e6d1}
 .day-book .spread .page.road{background:#fdf6e6}
+.bk-three-houses{--bb-hot:#a8322a}
+.bk-three-houses.day-book .page :is(h4,.gn-last){color:var(--bb-hot)}
+.bk-three-houses .page .wt.at-t{top:4%;gap:.12em}
+.bk-terribly .page .wt.at-t{top:4.5%;gap:.25em}
 .bk-never-bremen{--bb-hot:#7a2142}
 .bk-never-bremen.day-book .page :is(h4,.gn-last){color:var(--bb-hot)}
 .night-book .page .gn-last.cries{font-size:1.4em;white-space:nowrap}
@@ -2115,3 +2120,8 @@ html.motion-full .hs .lede{animation:fadeUp .8s .35s var(--ease-out) both}html.m
 .s-card .price small{font-weight:500;color:var(--muted);margin-left:5px}
 /* nine tabs in the header: a little closer together, so they stay on one line */
 @media (min-width:901px){.site-head .nav{gap:4px 16px}}
+/* Two Butterscotches: the cream paper of its drawings; the shopping list is written on the drawn sheet */
+.bk-two-mints .spread,.bk-two-mints .spread .page,.book.bk-two-mints .spread .page.os-name{background:#fdf6e4}
+.bk-two-mints .page.wide-l .wt.at-tl{right:6%}
+.bk-two-mints .page.wide-r .wt.at-tr:has(.pcl){left:9%;right:43%;top:36%}
+.bk-two-mints .page .wt p.pcl{font-size:1.5em;line-height:1.35}

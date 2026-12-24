@@ -6,13 +6,13 @@
 /* ---------- what each book is like ---------- */
 const list=s=>s.split(" ");
 const TONE={
-  funny:list("goat-reason big-bedtime not-a-hat nervous-food best-loser loudest-no illustrator voted-to-keep oldest-quits used-to-be-quiet never-bremen eight-oh-one heard-half boring-day our-words call-back you-asleep clang a-pear socks shh family-epic in-my-words coach-rules you-were-right applause starts-with-u thank-you-coach each-other keys-asleep one-question wave disappear very-old just-a-minute"),
-  warm:list("goat-reason old-house very-old call-back step-over applause starts-with-u just-a-minute voted-to-keep tell-you-something everybodys-here grandpas-stories two-sides the-year-you-were far-youve-come our-pet socks goodnight-goes welcome-baby thank-you-coach again in-my-words used-to-be-quiet"),
+  funny:list("goat-reason big-bedtime not-a-hat nervous-food best-loser loudest-no illustrator voted-to-keep oldest-quits used-to-be-quiet never-bremen three-houses eight-oh-one heard-half boring-day our-words call-back you-asleep clang a-pear socks shh family-epic in-my-words coach-rules you-were-right applause starts-with-u thank-you-coach each-other keys-asleep one-question wave disappear very-old just-a-minute"),
+  warm:list("goat-reason old-house very-old call-back step-over two-mints applause starts-with-u just-a-minute voted-to-keep tell-you-something everybodys-here grandpas-stories two-sides the-year-you-were far-youve-come our-pet socks goodnight-goes welcome-baby thank-you-coach again in-my-words used-to-be-quiet"),
   calm:list("goodnight goodnight-goes goes-first other-sock keys-asleep big-bedtime first-big-bedtime night-shift old-house disappear wave")};
 /* books that only make sense for one situation: never shown unless an answer asked for them */
-const ONLY=list("in-loving-memory welcome-baby big-sibling far-youve-come from-all-of-us our-pet socks shh clang call-back step-over applause");
+const ONLY=list("in-loving-memory welcome-baby big-sibling far-youve-come from-all-of-us our-pet socks shh clang call-back step-over applause two-mints");
 /* books about several brothers and sisters */
-const SIBS={"each-other":[2,5],"voted-to-keep":[2,5],"used-to-be-quiet":[2,5],"oldest-quits":[2,5],"very-old":[2,5],"never-bremen":[4,4]};
+const SIBS={"each-other":[2,5],"voted-to-keep":[2,5],"used-to-be-quiet":[2,5],"oldest-quits":[2,5],"very-old":[2,5],"never-bremen":[4,4],"three-houses":[3,3]};
 const TO={child:["child"],sibs:["child"],baby:["child","family"],mom:["mom"],dad:["dad"],parents:["parents"],grandma:["grandma"],grandpa:["grandpa"],partner:["partner"],teacher:["teacher"],arts:["teacher"],coach:["teacher"],coworker:["coworker"],friend:["friend"],family:["family"],pet:null,memory:null};
 const kidlike=a=>a.who==="child"||a.who==="sibs"||a.who==="baby",grown=a=>["mom","dad","parents","grandma","grandpa"].includes(a.who);
 /* books about one worry: for a child who doesn't have it, a plain good story comes first */
@@ -102,7 +102,7 @@ function brain(G){
   const picked=a=>[["need",NEED,3],["bed",BED,2],["hard",HARD,2],["want",WANT[wantSet(a)]||[],3]].map(([k,l,i])=>{const o=l.find(x=>x[0]===a[k]);return o&&o[0]!=="hard"&&{k,o,b:o[i],say:i===3?o[2]:o[1]};}).filter(Boolean);
   function score(g,a){
     let s=0;const why=[],warn=[],P=picked(a),hit=P.filter(p=>p.b[g.id]),n=a.who==="sibs"?a.count||3:0,sb=SIBS[g.id];
-    const only=a.who==="pet"?{"our-pet":12,socks:a.kindOf==="Cat"||a.gone?0:9,"step-over":!a.gone?0:a.kindOf==="Cat"?14:11}:a.who==="memory"?{"in-loving-memory":12}:null;
+    const only=a.who==="pet"?{"our-pet":12,socks:a.kindOf==="Cat"||a.gone?0:9,"step-over":!a.gone?0:a.kindOf==="Cat"?14:11}:a.who==="memory"?{"in-loving-memory":12,"two-mints":a.from==="kids"?0:9}:null;
     if(only){if(!only[g.id])return null;s+=only[g.id];}
     else if(a.who&&!g.fit.to.some(t=>TO[a.who].includes(t)))return null;
     if(a.who&&!only)s+=4;

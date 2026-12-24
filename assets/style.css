@@ -2119,3 +2119,8 @@ html.motion-full .hs .lede{animation:fadeUp .8s .35s var(--ease-out) both}html.m
 .s-card .price small{font-weight:500;color:var(--muted);margin-left:5px}
 /* nine tabs in the header: a little closer together, so they stay on one line */
 @media (min-width:901px){.site-head .nav{gap:4px 16px}}
+/* Two Butterscotches: the cream paper of its drawings; the shopping list is written on the drawn sheet */
+.bk-two-mints .spread,.bk-two-mints .spread .page,.book.bk-two-mints .spread .page.os-name{background:#fdf6e4}
+.bk-two-mints .page.wide-l .wt.at-tl{right:6%}
+.bk-two-mints .page.wide-r .wt.at-tr:has(.pcl){left:9%;right:43%;top:36%}
+.bk-two-mints .page .wt p.pcl{font-size:1.5em;line-height:1.35}

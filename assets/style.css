@@ -1453,6 +1453,8 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .bk-three-houses.day-book .page :is(h4,.gn-last){color:var(--bb-hot)}
 .bk-three-houses .page .wt.at-t{top:4%;gap:.12em}
 .bk-terribly .page .wt.at-t{top:4.5%;gap:.25em}
+.bk-terribly{--bb-hot:#a8301f}
+.bk-terribly.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
 .bk-put-him-back{--bb-hot:#5a2f78}
 .bk-put-him-back.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
 .bk-put-him-back .page .wt.at-t{top:5%;gap:.25em}

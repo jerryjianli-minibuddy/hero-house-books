@@ -48,7 +48,7 @@ function spots(book){const S={cover:[],team:[],season:[],last:[]};let ph=0;const
     if(K.photo)S.team.push({k:"f"+n,n,...K.photo,art:true,...PH,src:d[0]&&book.pics!=null?book.pics+"p"+n:null,name:`${U.cap} ${n}’s photo`,note:"Leave it out and the page has a big first letter instead."});
     K.keys.forEach((f,i)=>S.team.push({k:f[0]+n,n,max:f[1],...W,name:f[3],note:f[4],def:d[i]||(f[0]==="t"&&book.kind==="story"?ROLL[n-1]:"")}));}
   book.spreads.flat().forEach(p=>{const A=(g,x)=>{S[g].push(x);return x.k;};
-    if(p.t==="cover"&&p.art)p.pk=A("cover",{k:"cover",src:p.art,ratio:1,inch:book.kind==="home"?8.75:6,must:true,...PH,name:p.name||"{Coach} on the cover",note:p.note||"With the kids is better than alone. A little messy is fine."});
+    if(p.t==="cover"&&p.art)p.pk=A("cover",{k:"cover",src:p.art,ratio:book.kind==="home"?1.6:1,inch:book.kind==="home"?8.75:6,must:true,...PH,...(book.kind==="home"?{box:"8/5"}:{}),name:p.name||"{Coach} on the cover",note:p.note||"With the kids is better than alone. A little messy is fine."});
     if(p.t==="photo"){ph++;p.pk=A("season",{k:"p"+ph,ratio:1,inch:8.75,art:!p.must,must:!!p.must,...PH,src:p.src,name:p.name||(ph===5?"The photo next to {Coach}’s title":`Photo page ${ph}`),note:p.note||(ph===5?"{Coach} when nobody was posing. It fills the whole page.":"It fills the whole page.")});p.wk=A("season",{k:"c"+ph,max:36,...W,name:"The words under it",note:"",def:p.cap});}
     if(p.t==="qa"){p.wk=A("season",{k:p.k,qk:"q"+p.k,max:p.big?90:260,...W,wrap:!!p.said,name:p.qr||p.q,note:p.said?"It goes on the back cover too.":"",def:unq(p.a)});p.qk=A("season",{k:"q"+p.k,max:60,opt:true,hide:true,name:"The question",note:"",def:p.qr||p.q});}
     if(p.t==="stats")p.ks=p.rows.map((r,i)=>A("season",{k:"r"+(i+1),qk:"qr"+(i+1),max:44,...W,name:r[0],note:"",def:r[1]})),p.qs=p.rows.map((r,i)=>A("season",{k:"qr"+(i+1),max:34,opt:true,hide:true,name:"What to count",note:"",def:r[0]}));
@@ -99,7 +99,7 @@ const P={
     if(k==="here")return `<div class="tm-lcover"><h3 class="hb-booktitle">${T}</h3>${list(o,c,false)}<p class="hb-by">${fill(p.by,o)}</p></div>`;
     if(k==="again")return `<div class="tm-acover tm-fit"><h3 class="hb-booktitle"><span>Again.</span><span>Again.</span><span>Again.</span>Again, ${esc(o.Coach).replace(/ /g,"\u00a0")}</h3><p class="hb-by">${fill(p.by,o)}</p></div>`;
     if(k==="tell")return `<div class="tm-tcover"><h3 class="hb-booktitle"><span>${esc(o.Coach)},</span> Can I Tell You Something?</h3><p class="hb-by">${fill(p.by,o)}</p></div>`;
-    if(k==="home")return `<div class="tm-hcover">${shot(p.pk,p.art,p.alt,o,c)}</div><div class="tm-hband"><h3 class="hb-booktitle">${T}</h3><p class="hb-by">${fill(p.by,o)}</p></div>`;
+    if(k==="home")return `<div class="tm-hcover">${shot(p.pk,p.art,p.alt,o,c)}</div><div class="tm-hband tm-fit"><h3 class="hb-booktitle">${T}</h3><p class="hb-by">${fill(p.by,o)}</p></div>`;
     if(k==="story")return `${art({src:p.scene,alt:p.alt},o,c,"r")}<div class="tm-scover"><h3 class="hb-booktitle">${T}</h3><p class="hb-by">${fill(p.by,o)}</p></div>`;return `<div class="hb-cover${T.length>26?" long":""}"><h3 class="hb-booktitle">${T}</h3><div class="hb-window">${shot(p.pk,p.art,p.alt,o,c)}</div><p class="hb-by">${fill(p.by,o)}</p></div>`;},
   title(p,o,c){return `<div class="hb-center"><h3 class="hb-booktitle">${named(c.book,o)}</h3><p class="hb-sub">${fill(p.sub,o)}</p></div>`;},
   note(p,o){return `<div class="hb-center tm-say">${p.lines.map(l=>`<p>${fill(l,o)}</p>`).join("")}</div>`;},

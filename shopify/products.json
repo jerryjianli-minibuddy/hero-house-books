@@ -1422,6 +1422,62 @@
   }
  },
  {
+  "handle": "good-dad",
+  "input": {
+   "title": "Good Dad!",
+   "handle": "good-dad",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "bedtime",
+    "book"
+   ],
+   "descriptionHtml": "<p>Your baby isn&rsquo;t dropping the spoon. Your baby is teaching somebody to fetch, and it&rsquo;s going very well.</p><p><strong>Hardcover, 8.5 × 8.5 in, 32 pages, for ages 0 to 2</strong></p><p>Every parent has picked up the same spoon forty times. This is the other side of the story. It&rsquo;s a very funny present for whoever does the picking up, and it ends with the one thing worth catching.</p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name and who picks everything up. Add your own photo and words if you like.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about two minutes read aloud</li><li>Any grown-up in the title: Good Dad! Good Mom! Good Nana!</li><li>\"Good Dad!\" to shout, and once to whisper</li><li>A shadow on the wall that tells the truth</li><li>Their name on the high chair and on the crib</li><li>A photo and your own words on the first page</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and the story reads fine without it.</p><p><strong>Can it be for Mom, or Grandpa?</strong><br>Yes. Type whoever picks everything up, and the title changes, too.</p><p><strong>Will the grown-up look like us?</strong><br>You see arms, knees and a very honest shadow, never a face. You pick one skin color for both, and the baby is bald, so there&rsquo;s no hair to match.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "seo": {
+    "title": "Good Dad! | Hero House Books",
+    "description": "A bedtime book for babies up to 2: the baby drops it, Dad fetches it, and the shadow on the wall is a dog. Put any grown-up in the title and your baby's name on every page."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/good-dad.webp",
+     "alt": "An open hardcover picture book on a nightstand, showing a baby in a high chair and the words of the story",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "nora-got-everybodys-nose",
   "input": {
    "title": "Nora Got Everybody's Nose",
@@ -3626,6 +3682,61 @@
     {
      "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/step-over.webp",
      "alt": "The book We Still Step Over You on a nightstand under a lamp, a striped sock on its cover, with a copy open to a drawing of a family carrying a couch",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "two-butterscotches",
+  "input": {
+   "title": "Two Butterscotches",
+   "handle": "two-butterscotches",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "grief",
+    "loss of a grandparent",
+    "kids",
+    "book"
+   ],
+   "descriptionHtml": "<p>The coat is going to be given away, and somebody has to check the pockets. There's a tool, some lunch for the birds, a list, and the thing that was always there twice.</p><p><strong>Hardcover, 8.5 × 8.5 in, 44 pages, ages 4 to 9</strong></p><h3>How it works</h3><ol><li><strong>Tell us what was in the pockets.</strong> Names, the candy, the crumbs and the glasses. Pick what was true for yours.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>Your child's name on a list in Grandpa's handwriting</li><li>The word “died”, once, on the first page, said plainly</li><li>No heaven and no angels, so it fits what your family believes</li><li>A small trick with two candies that your child can do for somebody</li><li>Up to two of your own photos</li><li>A page to write down what was really in the pockets</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Buy a second book and it is half off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>What does the story say about our person?</strong><br>Four things, and you choose each one before you order: what was in the first pocket, whether the crumbs were for the birds, whether the glasses were always lost, and which candy there were always two of.</p><p><strong>Can it be for a grandmother?</strong><br>Yes. Type Grandma, or whatever your child called her. The coat could be anybody's.</p><p><strong>Does the child look like mine?</strong><br>You pick the skin. The child wears Grandpa's own coat and cap for the whole story, so any hair fits under it.</p><p><strong>How soon is too soon?</strong><br>You know your child. Some families will want it in the first weeks, and some will put it away until the first winter.</p><p><strong>Is it all right if we cry?</strong><br>The book has a page for that. It's inside the coat.</p><p><strong>Will this help my child with grief?</strong><br>No book can promise that. It gives you something to do together with your hands. If your child is having a hard time for long, talk to your doctor or a counselor.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Two Butterscotches | Hero House Books",
+    "description": "A personalized picture book for a child who lost a grandparent: a big coat, four pockets and what was always in the last one. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/two-mints.webp",
+     "alt": "The book Two Butterscotches on a nightstand under a lamp, a child in a much too big coat on its cover, with a copy open to a page about a pocket",
      "contentType": "IMAGE"
     }
    ],

@@ -1714,7 +1714,7 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 /* The six bedtime books added Dec 23: each has its own paper, ink and accent; one rule set for all */
 .bk-everybodys-nose{--bb-bg:#f9f0dc;--bb-ink:#2c3a4a;--bb-hot:#b23a26}
 .bk-wave{--bb-bg:#fff;--bb-ink:#1d4668;--bb-hot:#1d4668;--bd-dark:#183859}
-.bk-good-dad{--bb-bg:#f8dfe0;--bb-ink:#1f1c1d;--bb-hot:#35732c}
+.bk-good-dad{--bb-bg:#ffe1dd;--bb-ink:#1f1c1d;--bb-hot:#35732c}
 .bk-disappear{--bb-bg:#f7ecd3;--bb-ink:#123f4f;--bb-hot:#bc3820;--bd-dark:#0f4a5f}
 .bk-carry{--bb-bg:#dcbd94;--bb-ink:#2a1c10;--bb-hot:#9a3d08}
 .bk-goodnight-warm{--bb-bg:#f7f0e1;--bb-ink:#22335a;--bb-hot:#a86a00}
@@ -1743,6 +1743,7 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .bk-disappear.day-book .page.bd-one:not(.bd-dark) .snd.bd-two{font-size:2.7em}
 .bk-disappear .page .bd-back{font:700 2em/.8 var(--hand);color:var(--bb-hot);margin-right:.12em}
 .big-words.bk-everybodys-nose:not(.ppg) .page .wt.at-tl{left:5%;right:3%;font-size:.86em}.bk-everybodys-nose .page .wt.at-tl{right:5%;top:4.5%}.bk-everybodys-nose .spread .page .wt.at-tl p{line-height:1.18}
+.big-words.bk-good-dad .page .wt.at-tr{left:7%;right:1%;top:4%}.big-words.bk-good-dad .spread .page .wt.at-tr p{font-size:1.24em;line-height:1.1}.big-words.bk-good-dad .spread .page .wt.at-tr p.snd{font-size:1.22em;line-height:1.05;text-wrap:balance}
 .bk-disappear .page .wt .bd-back{font-size:1.75em;color:inherit}
 .bk-disappear.big-words .page .wt.at-tl p{font-size:1.35em}
 .bk-disappear.day-book .page.ph-page p{font-size:1.6em}
@@ -2119,3 +2120,8 @@ html.motion-full .hs .lede{animation:fadeUp .8s .35s var(--ease-out) both}html.m
 .s-card .price small{font-weight:500;color:var(--muted);margin-left:5px}
 /* nine tabs in the header: a little closer together, so they stay on one line */
 @media (min-width:901px){.site-head .nav{gap:4px 16px}}
+/* Two Butterscotches: the cream paper of its drawings; the shopping list is written on the drawn sheet */
+.bk-two-mints .spread,.bk-two-mints .spread .page,.book.bk-two-mints .spread .page.os-name{background:#fdf6e4}
+.bk-two-mints .page.wide-l .wt.at-tl{right:6%}
+.bk-two-mints .page.wide-r .wt.at-tr:has(.pcl){left:9%;right:43%;top:36%}
+.bk-two-mints .page .wt p.pcl{font-size:1.5em;line-height:1.35}

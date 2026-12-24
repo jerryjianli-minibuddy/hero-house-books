@@ -2110,3 +2110,6 @@ html.motion-full .hs .lede{animation:fadeUp .8s .35s var(--ease-out) both}html.m
 .sz-rule text{font:600 14px var(--body);fill:#2c4a46;text-anchor:middle}
 .sz-rule.in text{fill:#f3ede1}
 .sz-book .ph-chip{display:none}
+.s-card .price small{font-weight:500;color:var(--muted);margin-left:5px}
+/* nine tabs in the header: a little closer together, so they stay on one line */
+@media (min-width:901px){.site-head .nav{gap:4px 18px}}

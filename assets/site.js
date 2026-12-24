@@ -264,18 +264,20 @@ const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Dat
    The home page (tiles, shelves, filter buttons) and the header all read this list, in this order: most likely to sell first (Jian, Dec 23).
    Nothing has sold yet, so the order comes from what sells at the big personalized-book shops. Change it here once we have our own orders.
    A book lands on the shelf of its `set`; `has` catches the ones without one. `lead` go first, and may also borrow a book from another shelf.
-   nav = its name in the header. after = our own pages for the days it is bought for. */
+   extra = something on the shelf that isn't a book in gifts.js. nav = its name in the header. after = our own pages for the days it is bought for. */
 const SHELVES=[
  {id:"bedtime",name:"Bedtime stories",nav:"Bedtime",line:"Finished stories for kids up to 10, with their name all the way through. How old is yours?",pic:"goat-reason",show:7,ages:[[0,2],[3,4],[5,6],[7,10]],lead:["goat-reason","keys-asleep","old-house","eight-oh-one","goodnight","big-bedtime","heard-half"],has:g=>!g.set&&/bedtime/i.test(g.forLine)},
  {id:"birthday",name:"Birthdays",nav:"Birthdays",line:"The year they just had, the art they made in it, or the party they weren't supposed to hear.",pic:"the-year-you-were",lead:["the-year-you-were","shh","fridge-gallery"],sets:["birthday"]},
  {id:"parents",name:"Mom & Dad",nav:"Mom & Dad",line:"From the kids who live there, or the ones who moved out and don't call back.",pic:"in-my-words",lead:["in-my-words","voted-to-keep","call-back"],sets:["parents"],after:[["mothers-day","Mother's Day"],["fathers-day","Father's Day"]]},
  {id:"couples",name:"Couples",nav:"Couples",line:"For a husband, a wife, a partner, or your parents' anniversary.",pic:"two-sides",lead:["two-sides","you-asleep","our-words"],sets:["couples"],after:[["valentines","Valentine's Day"],["paper-anniversary","1st anniversary"]]},
+ {id:"art",name:"Kids' art",nav:"Kids' art",line:"Their drawings, off the refrigerator and into a hardcover, or up on the wall all year.",pic:"fridge-gallery",lead:["fridge-gallery"],has:g=>g.id==="fridge-gallery",
+  extra:[{href:"calendar.html",pic:"calendar",name:"The art calendar",line:"Twelve of their drawings, one for each month.",price:"$39",small:"$29 with the art book",count:"1 calendar"}],after:[["art-box","Save their art all year, free"]]},
  {id:"baby",name:"New baby",nav:"New baby",line:"For the one who just got here, and the one who was here first.",pic:"welcome-baby",lead:["welcome-baby","big-sibling","clang","other-sock","wave","first-big-bedtime"],sets:["baby"]},
  {id:"hard-things",name:"Big feelings & firsts",line:"A funny story about the one thing they're stuck on, with something to practice at the end.",pic:"loudest-no",lead:["loudest-no","best-loser","night-shift"],has:g=>!g.set&&g.sample&&g.sample.night&&!/bedtime/i.test(g.forLine)},
  {id:"pets",name:"Pets",line:"The dog's side of it, and yours.",pic:"our-pet",lead:["our-pet","socks"],sets:["pets"]},
  {id:"siblings",name:"Siblings",nav:"Siblings",line:"Two to five kids in one book. Everybody's name is in it, and everybody gets something to say.",pic:"very-old",lead:["very-old","each-other","oldest-quits"],sets:["siblings"]},
  {id:"grandparents",name:"Grandparents",nav:"Grandparents",line:"Their stories written down, or a book to read to the grandkids.",pic:"grandpas-stories",lead:["grandpas-stories","old-house","a-pear","in-my-words"],sets:["grandparents"]},
- {id:"family",name:"The whole family",line:"One book for everybody who lives there.",pic:"family-epic",lead:["family-epic","our-words","fridge-gallery"],sets:["trip","group"],has:g=>!g.set},
+ {id:"family",name:"The whole family",line:"One book for everybody who lives there.",pic:"family-epic",lead:["family-epic","our-words"],sets:["trip","group"],has:g=>!g.set},
  {id:"thanks",name:"Teachers, coaches & graduates",line:"For the end of a season, a school year or a job.",pic:"thank-you-coach",lead:["thank-you-coach","everybodys-here","far-youve-come","from-all-of-us"],sets:["coach","teacher","graduation"],after:[["teacher","Teacher thank-you"],["farewell","Farewells"]]},
  {id:"memory",name:"In memory",line:"For a family missing somebody, on two legs or four.",pic:"in-loving-memory",lead:["in-loving-memory","our-pet"],sets:["memory"]}
 ];
@@ -494,12 +496,12 @@ function shelfCard(g,ages){const a=ages&&agesOf(g);
 function shelves(){
   const nav=document.getElementById("kinds-nav"),A=document.getElementById("shelves-a"),B=document.getElementById("shelves-b");if(!nav||!A||!B)return;
   const all=SHELVES.map(s=>({s,l:onShelf(s)})).filter(x=>x.l.length);
-  nav.innerHTML=all.map(({s,l})=>`<a href="#${s.id}"><img src="${root}assets/img/${s.pic}-sm.webp" alt="" width="640" height="480"><b>${esc(s.name)}</b><small>${l.length} ${l.length===1?"book":"books"}</small></a>`).join("");
+  nav.innerHTML=all.map(({s,l})=>`<a href="#${s.id}"><img src="${root}assets/img/${s.pic}-sm.webp" alt="" width="640" height="480"><b>${esc(s.name)}</b><small>${[`${l.length} ${l.length===1?"book":"books"}`,...(s.extra||[]).map(x=>x.count)].join(", ")}</small></a>`).join("");
   const row=({s,l})=>{const top=l.slice(0,s.show||3);
     return `<section class="h-shelf h-wide${s.ages?" big":""}" id="${s.id}" aria-labelledby="${s.id}-h"><div class="s-head"><h2 id="${s.id}-h">${esc(s.name)}</h2><p>${esc(s.line)}</p>
      ${s.ages?`<div class="chips s-ages" role="group" aria-label="Age">${s.ages.map(([a,b],i)=>`<button type="button" data-band="${i}" aria-pressed="false">${a} to ${b}</button>`).join("")}</div>`:""}
      <div class="s-links">${l.length>top.length?`<a class="h-link" href="?for=${s.id}#gifts">See all ${l.length}</a>`:""}${(s.after||[]).map(([u,n])=>`<a class="h-link" href="${root}${u}.html">${n}</a>`).join("")}</div></div>
-     ${top.length?`<div class="s-row n${Math.min(top.length,3)}">${top.map(g=>shelfCard(g,!!s.ages)).join("")}</div>`:""}</section>`;};
+     ${top.length?`<div class="s-row n${Math.min(top.length,3)}">${top.map(g=>shelfCard(g,!!s.ages)).join("")}${(s.extra||[]).map(x=>`<a class="s-card" href="${root}${x.href}"><div class="art">${img(x.pic,"","",true)}</div><h3>${esc(x.name)}</h3><p>${esc(x.line)}</p><span class="price">${x.price} <small>${esc(x.small)}</small></span></a>`).join("")}</div>`:""}</section>`;};
   A.innerHTML=all.slice(0,4).map(row).join("");B.innerHTML=all.slice(4).map(row).join("");
   /* the age buttons on the bedtime shelf: tap an age to see only the books that fit it, tap again for the mix */
   all.filter(x=>x.s.ages).forEach(({s,l})=>{const el=document.getElementById(s.id),r=el.querySelector(".s-row"),bs=[...el.querySelectorAll("[data-band]")];
@@ -1046,7 +1048,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12240815",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12240845",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});

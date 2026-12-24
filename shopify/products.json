@@ -3108,6 +3108,62 @@
   }
  },
  {
+  "handle": "uh-oh-sleeping-beauty",
+  "input": {
+   "title": "Uh-Oh, Sleeping Beauty",
+   "handle": "uh-oh-sleeping-beauty",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "fairy tale",
+    "book"
+   ],
+   "descriptionHtml": "<p>It&rsquo;s ten to six on a Saturday morning. Everybody in the castle has been asleep for a hundred years, your child is hungry, and nobody will get up. Sleeping Beauty, told by the fly on the wall.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 3 to 7</strong></p><p>In the old story a prince gets the credit for waking everybody up. But anybody with children knows what really wakes a sleeping grown-up. It isn&rsquo;t a kiss. It&rsquo;s two very quiet words from another room.</p><h3>How it works</h3><ol><li><strong>Tell us three things.</strong> Their name, their Saturday breakfast, and who won&rsquo;t get up.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud</li><li>Their real Saturday breakfast</li><li>The one at your house who won&rsquo;t wake up</li><li>A king, a cook, a dog and a princess, who all want five more minutes</li><li>Twelve gold plates and one sleeve</li><li>A plate with your child&rsquo;s name on it</li><li>A photo on the first page, and one of your child asleep at the end, if you like</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Does the child look like mine?</strong><br>You pick the skin. A thick quilted hood covers the hair, because of the thorns. It&rsquo;s a drawn picture, not a portrait.</p><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and our words stay in its place.</p><p><strong>Is there a kiss?</strong><br>No. As the fly says, they&rsquo;d only just met.</p><p><strong>Is it a bedtime book?</strong><br>It works at bedtime, because everybody is asleep for most of it. It also works at ten to six.</p>",
+   "seo": {
+    "title": "Uh-Oh, Sleeping Beauty | Hero House Books",
+    "description": "A personalized Sleeping Beauty. Everybody in the castle is asleep, your child is hungry, and only two small words will wake them."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/uh-oh.webp",
+     "alt": "The book Uh-Oh, Said Ada on a bedroom table beside a warm lamp, with a copy open to a child in a blue hood among gold plates while the whole castle wakes up shouting",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "the-dictionary-of-us",
   "input": {
    "title": "The Dictionary of Us",

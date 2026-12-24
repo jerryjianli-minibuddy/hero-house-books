@@ -1453,6 +1453,16 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .bk-three-houses.day-book .page :is(h4,.gn-last){color:var(--bb-hot)}
 .bk-three-houses .page .wt.at-t{top:4%;gap:.12em}
 .bk-terribly .page .wt.at-t{top:4.5%;gap:.25em}
+.bk-uh-oh{--bb-hot:#1c5f6b}
+.bk-uh-oh.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
+.bk-uh-oh .page .wt.at-t{top:5%;gap:.25em}
+.bk-uh-oh .page .wt.at-t{left:5%;right:5%}
+.bk-uh-oh .page .wt:not(.lt){color:#141b1a}
+.bk-uh-oh .page .wt.at-tl:has(.hall){right:14%}
+.bk-uh-oh .page .wt.at-tr:has(.hall){left:8%;right:5%}
+.bk-uh-oh .page .wt.at-t:has(.sky){top:3.5%;left:3%;right:3%;gap:.12em;font-size:.9em}
+.bk-uh-oh .page .wt.at-tr:has(.song){left:36%;right:3%;top:4.5%;font-size:.95em}
+.bk-uh-oh .page .wt:has(.arch){left:9%;right:45%;top:47%}
 .bk-terribly{--bb-hot:#a8301f}
 .bk-terribly.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
 .bk-put-him-back{--bb-hot:#5a2f78}

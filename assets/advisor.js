@@ -20,7 +20,7 @@ const WORRY=list("boring-day loudest-no night-shift nervous-food one-second-ouch
 const NUM=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen"];
 
 /* ---------- options: [key, label, what it says in a reason, {book: points}] ---------- */
-const WHO=[["child","A child"],["sibs","Brothers and sisters"],["baby","A new baby"],["parent","Mom or Dad"],["grand","A grandparent"],["partner","My partner"],["teach","A teacher or coach"],["work","A coworker or friend"],["family","The whole family"],["pet","A pet"],["memory","Someone we lost"]];
+const WHO=[["child","A child"],["sibs","Siblings"],["baby","A new baby"],["parent","Mom or Dad"],["grand","A grandparent"],["partner","My partner"],["teach","A teacher or coach"],["work","A coworker or friend"],["family","The whole family"],["pet","A pet"],["memory","Someone we lost"]];
 const KIND={parent:[["mom","Mom"],["dad","Dad"],["parents","Both of them, as a couple"]],grand:[["grandma","Grandma"],["grandpa","Grandpa"]],teach:[["teacher","A classroom teacher"],["arts","A dance, music or theater teacher"],["coach","A coach"]],work:[["coworker","A coworker or boss"],["friend","A friend"]]};
 const NEED=[
   ["bed","Bedtime","It's a bedtime book",{goodnight:6,"other-sock":6,"goes-first":6,"goodnight-goes":6,"goat-reason":7,"big-bedtime":5,"first-big-bedtime":5,wave:6,disappear:6,"eight-oh-one":6,"keys-asleep":6,"heard-half":6,"one-question":6,"just-a-minute":6,"old-house":4,"night-shift":4}],

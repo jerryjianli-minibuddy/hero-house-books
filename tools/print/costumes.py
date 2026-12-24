@@ -19,10 +19,12 @@ def cut(path):
     h, w, _ = a.shape
     bg = np.median(np.concatenate([a[4:40].reshape(-1, 3), a[:, 4:40].reshape(-1, 3)]), 0)
     away = np.abs(a - bg).max(2)
-    labels, _ = N.label(away < 46)
+    labels, _ = N.label(away < 24)  # the paper varies by 7 at most; a mane can be close to it
     edge = np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]])
     back = np.isin(labels, [v for v in np.unique(edge) if v])
-    white, k = N.label((a.min(2) > 226) & ((a.max(2) - a.min(2)) < 18))
+    pockets, k = N.label((away < 12) & ~back)  # paper closed in between lines
+    back |= np.isin(pockets, 1 + np.where(N.sum(pockets > 0, pockets, range(1, k + 1)) > 40)[0])
+    white, k = N.label((a.min(2) > 226) & ((a.max(2) - a.min(2)) < 18) & ~back)
     sizes = N.sum(white > 0, white, range(1, k + 1))
     art, face = (int(i) + 1 for i in np.argsort(sizes)[::-1][:2])
 
@@ -30,7 +32,7 @@ def cut(path):
 
     def clear(area, color):
         """The outline next to an area is black mixed with its color: turn the mix into transparency."""
-        rim = N.binary_dilation(area, iterations=max(2, w // 512)) & ~area
+        rim = N.binary_dilation(area, iterations=max(2, w // 340)) & ~area
         if color.mean() > 90:
             ink = 1 - np.clip(out.mean(2) / color.mean(), 0, 1)
         else:

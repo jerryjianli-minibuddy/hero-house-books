@@ -18,9 +18,14 @@ const boards=(s,p)=>s==="hold"?["#ffd23f",HOLD[suit(p)].c]:s==="color"?["#ffd23f
    A costume is a picture with holes for the face and the art (tools/print/costumes.py cuts them). c = the page's color; y, x = what the figure fills; art, face = the holes, left top right bottom, all as shares of the picture. */
 const HERE=(document.currentScript?document.currentScript.src.replace(/[^/]*$/,""):"assets/")+"books/fridge-gallery/hold/";
 const HOLD={
- dino:{c:"#fac737",y:[.072,.935],x:[.122,.750],art:[.331,.456,.668,.784],face:[.418,.168,.590,.380]},
- astronaut:{c:"#1b355a",y:[.110,.946],x:[.227,.768],art:[.331,.456,.668,.784],face:[.418,.171,.590,.377]},
- raincoat:{c:"#99d1e8",y:[.081,.946],x:[.221,.773],art:[.331,.456,.668,.784],face:[.418,.164,.590,.377]}
+ dino:{c:"#fcc32b",y:[.016,.996],x:[.094,.852],art:[.213,.308,.790,.908],face:[.418,.103,.589,.284]},
+ astronaut:{c:"#162951",y:[.034,.990],x:[.150,.853],art:[.213,.343,.790,.850],face:[.415,.101,.589,.271]},
+ raincoat:{c:"#9acfe7",y:[.021,.990],x:[.153,.850],art:[.213,.343,.790,.850],face:[.413,.087,.590,.288]},
+ lion:{c:"#f16b58",y:[.021,.986],x:[.082,.853],art:[.213,.343,.789,.850],face:[.413,.091,.589,.287]},
+ monster:{c:"#9de2c5",y:[.023,.986],x:[.145,.857],art:[.213,.343,.789,.850],face:[.413,.088,.588,.287]},
+ driver:{c:"#ff7000",y:[.027,.986],x:[.150,.853],art:[.213,.343,.789,.850],face:[.412,.087,.588,.287]},
+ bee:{c:"#fbccd6",y:[.024,.984],x:[.150,.853],art:[.212,.343,.789,.850],face:[.412,.087,.588,.287]},
+ strawberry:{c:"#f6f2e7",y:[.012,.984],x:[.116,.884],art:[.212,.343,.789,.850],face:[.412,.087,.588,.287]}
 };
 const DRESS=Object.keys(HOLD);
 /* which costume suits a piece: by its title and what was said about it. Never the same one twice in a row. */

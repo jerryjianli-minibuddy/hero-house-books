@@ -3052,6 +3052,62 @@
   }
  },
  {
+  "handle": "terribly-thank-you",
+  "input": {
+   "title": "Terribly, Thank You",
+   "handle": "terribly-thank-you",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "fairy tale",
+    "book"
+   ],
+   "descriptionHtml": "<p>Two hundred guests have slept on the queen&rsquo;s twenty mattresses, and every one of them said, “Beautifully, thank you.” Then she asks your child. The Princess and the Pea, for anybody who has ever called down the hall that there&rsquo;s something in this bed.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 4 to 8</strong></p><p>The princess in the old story feels one pea through twenty mattresses, and at breakfast she says so. Imagine being the first person to do that at a queen&rsquo;s table. Some children feel every crumb and every tag, and they get told there&rsquo;s nothing there. There is, though. So we wrote them a book.</p><h3>How it works</h3><ol><li><strong>Tell us three things.</strong> Their name, who comes and looks, and what&rsquo;s usually in the bed.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about six minutes read aloud</li><li>What&rsquo;s usually in your child&rsquo;s bed, and who comes and looks</li><li>Twenty mattresses and twenty feather beds</li><li>A secret the king has kept since the wedding</li><li>The bravest three words anybody ever said at breakfast</li><li>One small green pea hidden in every picture</li><li>A photo on the first page, and another at the end, if you like</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Does the child look like mine?</strong><br>You pick the skin. A long nightcap covers the hair. It&rsquo;s a drawn picture, not a portrait.</p><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and our words stay in its place.</p><p><strong>Is it only for girls?</strong><br>No. When the queen shouts “A real princess!” your child says no, and gives their own name.</p><p><strong>Will it teach my child to be rude?</strong><br>Your child says thank you, and that it was a good bed. It&rsquo;s just also true.</p>",
+   "seo": {
+    "title": "Terribly, Thank You | Hero House Books",
+    "description": "A personalized Princess and the Pea. Two hundred guests said they slept beautifully. Then the queen asks your child."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/terribly.webp",
+     "alt": "The book Terribly, Thank You, Said Ada on a bedroom table beside a warm lamp, with a copy open to a queen with feathers in her hair shaking the child’s hand",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "the-dictionary-of-us",
   "input": {
    "title": "The Dictionary of Us",

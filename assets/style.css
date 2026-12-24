@@ -2113,4 +2113,4 @@ html.motion-full .hs .lede{animation:fadeUp .8s .35s var(--ease-out) both}html.m
 .sz-book .ph-chip{display:none}
 .s-card .price small{font-weight:500;color:var(--muted);margin-left:5px}
 /* nine tabs in the header: a little closer together, so they stay on one line */
-@media (min-width:901px){.site-head .nav{gap:4px 18px}}
+@media (min-width:901px){.site-head .nav{gap:4px 16px}}

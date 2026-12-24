@@ -1422,6 +1422,62 @@
   }
  },
  {
+  "handle": "good-dad",
+  "input": {
+   "title": "Good Dad!",
+   "handle": "good-dad",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "bedtime",
+    "book"
+   ],
+   "descriptionHtml": "<p>Your baby isn&rsquo;t dropping the spoon. Your baby is teaching somebody to fetch, and it&rsquo;s going very well.</p><p><strong>Hardcover, 8.5 × 8.5 in, 32 pages, for ages 0 to 2</strong></p><p>Every parent has picked up the same spoon forty times. This is the other side of the story. It&rsquo;s a very funny present for whoever does the picking up, and it ends with the one thing worth catching.</p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name and who picks everything up. Add your own photo and words if you like.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about two minutes read aloud</li><li>Any grown-up in the title: Good Dad! Good Mom! Good Nana!</li><li>\"Good Dad!\" to shout, and once to whisper</li><li>A shadow on the wall that tells the truth</li><li>Their name on the high chair and on the crib</li><li>A photo and your own words on the first page</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and the story reads fine without it.</p><p><strong>Can it be for Mom, or Grandpa?</strong><br>Yes. Type whoever picks everything up, and the title changes, too.</p><p><strong>Will the grown-up look like us?</strong><br>You see arms, knees and a very honest shadow, never a face. You pick one skin color for both, and the baby is bald, so there&rsquo;s no hair to match.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "seo": {
+    "title": "Good Dad! | Hero House Books",
+    "description": "A bedtime book for babies up to 2: the baby drops it, Dad fetches it, and the shadow on the wall is a dog. Put any grown-up in the title and your baby's name on every page."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/good-dad.webp",
+     "alt": "An open hardcover picture book on a nightstand, showing a baby in a high chair and the words of the story",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "nora-got-everybodys-nose",
   "input": {
    "title": "Nora Got Everybody's Nose",

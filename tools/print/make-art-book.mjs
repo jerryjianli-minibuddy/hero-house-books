@@ -11,6 +11,7 @@ const [orderPath,out,fonts]=process.argv.slice(2);
 if(!orderPath||!out){console.error('usage: node make-art-book.mjs <order.json> <out dir> [fonts.css]');process.exit(1);}
 const order=JSON.parse(fs.readFileSync(orderPath,'utf8')),dir=path.dirname(path.resolve(orderPath));addCode(order,orderPath);
 order.pieces=(order.pieces||[]).map(p=>Object.assign({},p,{src:pathToFileURL(path.resolve(dir,p.src)).href}));
+if(order.face&&order.face.src)order.face=Object.assign({},order.face,{src:pathToFileURL(path.resolve(dir,order.face.src)).href});
 const tool=pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)),'art-book.html')).href;
 const safeName=String(order.kid||'order').replace(/[^\p{L}\p{N} '-]/gu,'').trim()||'order';
 fs.mkdirSync(out,{recursive:true});

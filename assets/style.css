@@ -1451,6 +1451,7 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .bk-three-houses{--bb-hot:#a8322a}
 .bk-three-houses.day-book .page :is(h4,.gn-last){color:var(--bb-hot)}
 .bk-three-houses .page .wt.at-t{top:4%;gap:.12em}
+.bk-terribly .page .wt.at-t{top:4.5%;gap:.25em}
 .bk-never-bremen{--bb-hot:#7a2142}
 .bk-never-bremen.day-book .page :is(h4,.gn-last){color:var(--bb-hot)}
 .night-book .page .gn-last.cries{font-size:1.4em;white-space:nowrap}

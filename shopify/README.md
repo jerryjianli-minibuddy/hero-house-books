@@ -33,4 +33,6 @@ Everything the real store needs lives here and on the `shopify-theme` branch, so
 
 ## Not built yet (needs the live store or an app)
 
-Voice add-on, bilingual edition, +8 pages, wall print, gift reveal card, chip in together, class book family copies, and the post-purchase offer. These are on the test site and come over once the store has accounts and apps.
+Voice add-on, bilingual edition, +8 pages, wall print, gift reveal card, class book family copies, and the post-purchase offer. These are on the test site and come over once the store has accounts and apps.
+
+**Chipping in:** the site works out each share and writes the message, and the organizer collects the money and places one order. For a link where each person pays their own share, the store has to be open with payments on, plus a group-payment app or a small page of ours that holds a running total for one order, and a rule for what happens if the total isn't reached (the organizer pays the rest, or everyone is refunded). Pick that app and its fees before promising the link on the site.

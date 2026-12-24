@@ -446,7 +446,7 @@ const pic=g=>g.photo?img(g.id,g.photo,"",true):fillSvg(art(g.card));
    "Add your photos" shows by itself on any ready-made book that has photo spots, and on a made-for-you book with own:true. */
 const isReady=g=>!!(g.sample&&g.sample.night),takesPhotos=g=>isReady(g)?photoSpots(g).length>0:!!g.own,photoTag=g=>takesPhotos(g)?`<span class="badge">Add your photos</span>`:"";
 window.HHReady={isReady,takesPhotos,shelf:id=>{const s=SHELVES.find(x=>x.id===id);return s?onShelf(s).map(g=>g.id):[];}};
-function card(g){return `<a class="card" href="${root}gifts/${g.id}.html" data-tags="${g.tags.join(" ")} ${isReady(g)?"ready":"made"}"><div class="art">${photoTag(g)}${pic(g)}</div><div class="body"><span class="for">${esc(g.forLine)}</span><h3>${esc(g.name)}</h3><p>${esc(g.tagline)}</p><span class="price">$${g.price} <small>${g.bulk?`family copies from ${money(g.bulk[g.bulk.length-1][1])}`:"2nd book half off"}</small></span><span class="card-cta">Personalize</span></div></a>`;}
+function card(g){return `<a class="card" href="${root}gifts/${g.id}.html" data-tags="${g.tags.join(" ")} ${isReady(g)?"ready":"made"}"><div class="art">${photoTag(g)}${pic(g)}</div><div class="body"><span class="for">${esc(g.forLine)}</span><h3>${esc(g.name)}</h3><p>${esc(g.tagline)}</p><span class="price">$${g.price} <small>${GROUP(g)?splitCard(g):"2nd book half off"}</small></span><span class="card-cta">Personalize</span></div></a>`;}
 /* Different books for the same person or moment (Jian, Dec 23: "there needs to be a couple books for each product"). Books with the same set in gifts.js show each other on their pages,
    each with its cover photo and its pick line, which says how it differs. The names already typed go along. Add the heading here. */
 const SETS={coach:"books for a coach",teacher:"books for a teacher",parents:"books for a parent",grandparents:"books for a grandparent",couples:"books for two people",baby:"books for a new baby",pets:"books about a pet",memory:"books to remember somebody by",graduation:"books for a graduation",birthday:"birthday books",group:"books from a whole group",trip:"books about a family trip",siblings:"books with every sibling's name"},COUNTS=["","","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"];
@@ -725,35 +725,55 @@ function hint(g,given){const f=document.getElementById("hint");if(!f)return;let 
   f.querySelector("#hint-copy").addEventListener("click",()=>{const st=f.querySelector("#hint-st"),ok=()=>{st.textContent="Copied. Paste it into any message.";};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text()).then(ok,()=>{st.textContent="Couldn't copy here. Press and hold the note to copy it.";});else st.textContent="Couldn't copy here. Press and hold the note to copy it.";});
   sync();return sync;}
-/* Chip in together: one person starts the book and shares one link; others add money toward it. Same shared-link idea as the class book. Sample only on the test site. */
-const chipOk=g=>g.id!=="from-all-of-us";
-function chipHtml(){return `<form class="panel stack chip" id="chip" onsubmit="return false"><h3>Chip in together</h3><p class="notice">Splitting it with brothers and sisters, coworkers or shower guests? Share one link and everyone adds what they like. You order once it's covered.</p>
-  <div class="fields"><label class="fld"><span>Your name</span><input type="text" id="chip-me" maxlength="40" autocomplete="off" placeholder="Maya"></label><label class="fld"><span>People chipping in</span><input type="number" id="chip-n" inputmode="numeric" min="2" max="40" placeholder="6"></label></div>
-  <p id="chip-split"></p>
-  <div class="chip-pot"><div class="sb-track" aria-hidden="true"><i id="chip-bar"></i></div><p id="chip-got" aria-live="polite"></p><ul class="chip-list" id="chip-list"></ul>
-   <div class="chip-try"><label class="fld"><span>Name</span><input type="text" id="chip-who" maxlength="30" autocomplete="off" placeholder="Alex"></label><label class="fld"><span>Amount</span><input type="number" id="chip-amt" inputmode="numeric" min="1" max="500" placeholder="20"></label><button type="button" class="btn ghost" id="chip-add">Add a sample chip-in</button></div></div>
-  <label class="fld"><span>Message for the group</span><textarea id="chip-msg" rows="4" readonly></textarea></label>
-  <div class="hint-btns"><button type="button" class="btn ghost" id="chip-copy">Copy message</button></div>
-  <p class="notice" id="chip-st">A sample of how it works. Nobody is charged and nothing is sent.</p></form>`;}
-function chip(g,given,getEd){const f=document.getElementById("chip");if(!f)return null;
-  const pot=[["Sam",15],["Priya",10]];let goal=g.price;
-  const $=id=>f.querySelector("#"+id);
-  const n=()=>{const v=parseInt($("chip-n").value,10);return v>=2&&v<=40?v:6;};
-  const me=()=>$("chip-me").value.trim()||"Maya";
-  const each=x=>money(Math.ceil(x/n()*100)/100);
-  function show(){const to=REVEAL_TO[g.id]?REVEAL_TO[g.id](vars(g,given)):"them",got=pot.reduce((s,p)=>s+p[1],0),left=+(goal-got).toFixed(2);
-    const up=heirOk(g)&&getEd()!=="heirloom"?` Make it the Heirloom edition and it's about ${each(goal+HEIR-g.price)} each.`:"";
-    $("chip-split").innerHTML=`<b>${money(goal)} for this order</b> is about ${each(goal)} each across ${n()} people.${up}`;
-    $("chip-bar").style.width=Math.min(100,got/goal*100).toFixed(1)+"%";
-    $("chip-got").innerHTML=left>0?`<b>${money(got)} of ${money(goal)}</b> so far. ${money(left)} to go.`:`<b>Covered!</b> ${money(got)} is in${left<0?`, ${money(-left)} more than the book. Put it toward the voice message or the Heirloom edition`:""}. ${esc(me())} gets an email to place the order.`;
-    $("chip-list").innerHTML=pot.map(p=>`<li><span>${esc(p[0])}</span><b>${money(p[1])}</b></li>`).join("");
-    $("chip-msg").value=`Hi all! I'm putting together ${g.name} for ${to}, from all of us. It comes to ${money(goal)}, about ${each(goal)} each with ${n()} of us. Chip in whatever you like here: [group link]\n${me()}`;}
-  f.addEventListener("input",e=>{if(e.target.id==="chip-me"||e.target.id==="chip-n")show();});
-  $("chip-add").addEventListener("click",()=>{const a=parseFloat($("chip-amt").value);if(!(a>=1&&a<=500)){$("chip-st").textContent="Type an amount from $1 to $500.";return;}
-    pot.push([$("chip-who").value.trim()||"A friend",Math.round(a*100)/100]);$("chip-amt").value="";$("chip-who").value="";$("chip-st").textContent="A sample of how it works. Nobody is charged and nothing is sent.";show();});
-  $("chip-copy").addEventListener("click",()=>{const t=$("chip-msg").value,st=$("chip-st");
-    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{st.textContent="Copied. Paste it into the group chat.";},()=>{$("chip-msg").select();st.textContent="Select the message and copy it.";});});
-  show();return sub=>{goal=Math.max(1,+sub.toFixed(2));show();};}
+/* Chip in: one person places the order, and this works out everybody's share and writes the message that asks for it.
+   Nothing here takes money. The organizer collects it their usual way, and the page says so. A link where each person pays
+   their own share needs the store's checkout: until that exists, don't show a link, a total "so far" or a pay button. */
+const GROUP=g=>!!(g.team||g.crowd);
+const SPL={n:null,pay:"",by:"",ask:false,ctx:null};
+const splitU=g=>{const T=g.team&&HHTeam.say(g);return T?{who:"family",many:"families",all:T.all,kids:T.one==="child"?"child":T.one==="student"?"student":"kid"}:{who:"person",many:"people",all:"group"};};
+/* what one share comes to: the gift itself, with its shipping, or that plus a copy for every family */
+function splitSum(g,o,x){x=x||SPL.ctx&&SPL.ctx.g===g&&SPL.ctx.now()||{base:g.price,copies:0};
+  const cap=g.team?HHTeam.MAXC:100,n=SPL.n||(g.team?HHTeam.size(o):g.crowd?20:4),up=v=>Math.ceil(+(v*100/n).toFixed(4))/100;
+  const one=+(x.base+shipFee(x.base)).toFixed(2),r={n:Math.min(cap,n),one,each:up(one),ship:shipFee(x.base),copies:x.copies||0};
+  if(g.bulk){r.copy=HHTeam.each(g,Math.max(1,r.copies));r.all=+(x.base+HHTeam.each(g,r.n)*r.n).toFixed(2);r.eachAll=up(r.all);r.mode=!r.copies?"one":r.copies===r.n?"all":"some";r.low=g.bulk[g.bulk.length-1][1];}else r.mode="one";
+  return r;}
+const splitFor=(g,o)=>g.team?o.Coach:g.crowd?o.Honoree:REVEAL_TO[g.id]&&REVEAL_TO[g.id](o)||"them";
+/* the money part of the message; the same words go under the "ask the families" message when they tick the box there */
+function splitWords(g,o,r){const U=splitU(g),T=splitFor(g,o),how=[SPL.by.trim()?`by ${SPL.by.trim()}`:"",SPL.pay.trim()].filter(Boolean),send=`Send your share to me${how[0]&&SPL.by.trim()?` ${how[0]}`:""}${SPL.pay.trim()?`: ${SPL.pay.trim()}`:""}.`;
+  const cost=r.mode==="all"?`It comes to ${money(r.eachAll)} a ${U.who} if all ${r.n} of us chip in. That covers ${T}'s book and a copy for every ${U.who} to keep.`:`The book is ${money(r.one)}${r.ship?" with shipping":""}, so it's ${money(r.each)} ${g.team?`a ${U.who}`:"each"} if all ${r.n} of us chip in.`;
+  const own=g.bulk&&r.mode!=="all"?` Want a copy for your own ${U.who} too? Add ${money(r.copy)} and tell me.`:"";
+  return `${cost}${own} ${send}${g.team?`\nChipping in is optional. Every ${U.kids} is in the book either way.`:g.crowd?`\nChipping in is optional. Your page is in the book either way.`:""}`;}
+function splitMsg(g,o,r){const T=splitFor(g,o);
+  return `${g.team?`Hi ${o.Team} families! We're making ${T} a real book to say thank you, from all of us.`:g.crowd?`Hi all! We're making a real book for ${T} from everybody at ${o.Org}.`:`Hi! I'm making a book, ${g.name}, for ${T}. Want to give it together?`} ${splitWords(g,o,r)}${GROUP(g)?`\nPlease keep it a surprise!`:""}`;}
+function splitOut(g,o){const r=splitSum(g,o),U=splitU(g),T=esc(splitFor(g,o)),a=g.team?`a ${U.who}`:"each";
+  const opt=(m,t,small,v)=>`<label class="pair-opt${r.mode===m?" on":""}"><input type="radio" name="split-mode" value="${m}"${r.mode===m?" checked":""}><span><b>${t}</b><small>${small}</small></span><em>${money(v)}<small> a ${U.who}</small></em></label>`;
+  return `<p class="split-big"><b>${money(r.mode==="all"?r.eachAll:r.each)}</b> ${a} when ${r.n} chip in</p>
+   ${g.bulk?`<div class="split-modes" role="radiogroup" aria-label="What the money covers">${opt("one",`${T}’s book`,`${money(r.one)}${r.ship?" with shipping":""}, split ${r.n} ways`,r.each)}${opt("all",`${T}’s book and a copy for every ${U.who}`,`${money(r.all)} for ${r.n+1} books, split ${r.n} ways`,r.eachAll)}</div>${r.mode==="some"?`<p class="notice">Your order has ${r.copies} family ${r.copies===1?"copy":"copies"} right now. ${r.copies===1?"The family that wants it adds":"The families who want one add"} ${money(r.copy)} each.</p>`:""}`:`<p class="notice">${money(r.one)}${r.ship?" with shipping":""}, split ${r.n} ways.</p>`}`;}
+const splitSend=(g,o)=>{const w=splitMsg(g,o,splitSum(g,o));return `<p class="ask-msg">${esc(w).split("\n").join("<br>")}</p>${sendBtns("",w,["Send it","Copy the message"])}`;};
+/* now() gives what the order comes to at this moment; set(n) puts that many family copies in it */
+function splitHtml(g,o,now,set){SPL.ctx={g,o,now,set};const U=splitU(g),n=splitSum(g,o()).n;
+  return `<section class="panel stack split" id="chip"><h3>${GROUP(g)?`Ask the ${U.all} to chip in`:"Split it with others"}</h3>
+   <div data-share="out">${splitOut(g,o())}</div>
+   <div class="split-n"><span id="split-l">${g.team?"Families":"People"} chipping in</span><div class="tm-step"><button type="button" class="btn ghost" data-split-n="-1" aria-label="One fewer">−</button><label><input type="number" inputmode="numeric" min="2" max="${g.team?HHTeam.MAXC:100}" value="${n}" id="split-n" aria-labelledby="split-l"></label><button type="button" class="btn ghost" data-split-n="1" aria-label="One more">+</button></div></div>
+   <div class="fields"><label class="fld"><span>How to pay you</span><input type="text" data-split-k="pay" maxlength="60" autocomplete="off" placeholder="Venmo, Zelle, cash at pickup" value="${esc(SPL.pay)}"></label><label class="fld"><span>By when (optional)</span><input type="text" data-split-k="by" maxlength="30" autocomplete="off" placeholder="Friday" value="${esc(SPL.by)}"></label></div>
+   <p><b>Your message for the ${GROUP(g)?U.all+" chat":"group chat"}</b></p>
+   <div data-share="msg">${splitSend(g,o())}</div>
+   <p class="notice">You collect the money your usual way, then place one order. We don't collect it for you.</p></section>`;}
+function splitSync(){const c=SPL.ctx;if(!c)return;const o=c.o(),r=splitSum(c.g,o);
+  document.querySelectorAll('[data-share="out"]').forEach(x=>{const h=splitOut(c.g,o);if(x._h!==h){const at=document.activeElement,m=at&&x.contains(at)&&at.value;x._h=h;x.innerHTML=h;if(m){const i=x.querySelector(`[value="${m}"]`);if(i)i.focus({preventScroll:true});}}});
+  document.querySelectorAll('[data-share="msg"]').forEach(x=>{const h=splitSend(c.g,o);if(x._h!==h){x._h=h;x.innerHTML=h;}});
+  document.querySelectorAll('[data-share="line"]').forEach(x=>{x.innerHTML=splitLine(c.g,o);});
+  const i=document.getElementById("split-n");if(i&&i!==document.activeElement)i.value=r.n;}
+/* on the catalog cards: 12 families, or 20 people for the group book */
+const splitCard=g=>{const n=g.team?12:20;return `about ${money(Math.ceil((g.price+shipFee(g.price))/n*100)/100)} ${g.team?"a family":"each"} for ${n}`;};
+const splitLine=(g,o)=>{const r=splitSum(g,o,{base:g.price,copies:0}),U=splitU(g);return `<b>About ${money(r.each)} ${g.team?`a ${U.who}`:"each"}</b> when ${r.n} chip in`;};
+document.addEventListener("change",e=>{const c=SPL.ctx;if(e.target.name==="split-mode"&&c){const r=splitSum(c.g,c.o());c.set(e.target.value==="all"?r.n:0);splitSync();}
+  if(e.target.id==="split-n"&&c){splitN(parseInt(e.target.value,10)||2);e.target.value=SPL.n;}
+  if(e.target.id==="split-ask"){SPL.ask=e.target.checked;document.dispatchEvent(new Event("hh-photo"));const b=document.getElementById("split-ask");if(b)b.focus({preventScroll:true});}});
+/* with a copy for every family picked, the copies follow the number of families */
+function splitN(v){const c=SPL.ctx,all=splitSum(c.g,c.o()).mode==="all";SPL.n=Math.max(2,Math.min(c.g.team?HHTeam.MAXC:100,v));if(all)c.set(SPL.n);splitSync();}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-split-n]");if(b&&SPL.ctx){splitN(splitSum(SPL.ctx.g,SPL.ctx.o()).n+ +b.dataset.splitN);document.getElementById("split-n").value=SPL.n;}});
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.splitK;if(k)SPL[k]=e.target.value;if(SPL.ctx)setTimeout(splitSync,0);});
 /* family copies of a team's book, carried in the link as fam= */
 const famClamp=v=>Math.max(0,Math.min(HHTeam.MAXC,parseInt(v,10)||0)),famN=q=>famClamp(q.get("fam"));
 function pairHtml(g,o,pick,sibName,p1,ship,note,heir,n){
@@ -962,10 +982,11 @@ function sidePage(g,given,side){const o=()=>V(g,given),me=esc(side==="a"?o().A:o
     box.innerHTML=`<p><b>${L(`${n} of ${l.length} answered`,`${n} de ${l.length} contestadas`)}</b> ${L(`When you're done, send this link to ${you}. Your answers travel inside it, and it keeps them closed.`,`Cuando termines, manda este enlace a ${you}. Tus respuestas viajan adentro, y las mantiene cerradas.`)}</p>${sendBtns(sideUrl(g,given,{},"#side="+code),L("My side is done. Open this link to put it in the book. No peeking.","Mi versión está lista. Abre este enlace para ponerla en el libro. Sin espiar."))}`;};
   app.addEventListener("input",e=>{if(e.target.dataset.wk)HHPhotos.setWords(wordSpot(g,e.target.dataset.wk),e.target.value);});document.addEventListener("hh-photo",draw);draw();}
 /* In Loving Memory: nothing collects memories for the family, so we give them the message to send, and they paste in what comes back */
-function askBox(o,g){const w=g&&g.crowd?`We're making a real book for ${o.Honoree} from everybody at ${o.Org}, and it needs you in it. Would you write a few lines, something you remember or a thank-you, and send it back to me with your name? If you have a photo, send that too. Please keep it a surprise.`:L(`We're making a book about ${o.Loved}, and it needs you in it. Would you write down one thing you remember, and send it back to me with your name? One line is plenty. If you have a photo, send that too.`,`Estamos haciendo un libro sobre ${o.Loved}, y nos faltas tú. ¿Me escribes algo que recuerdes y me lo mandas con tu nombre? Con una línea basta. Si tienes una foto, mándala también.`);
-  return `<p><b>${g&&g.crowd?"Ask the group":L("Ask the family","Pídeselos a la familia")}</b> ${L("Send this to the group chat, then paste in what comes back.","Manda esto al chat de la familia y luego pega aquí lo que te contesten.")}</p><p class="ask-msg">${esc(w)}</p>${sendBtns("",w,[L("Send it","Enviarlo"),L("Copy the message","Copiar el mensaje")])}`;}
+function askBox(o,g){const w=(g&&g.crowd?`We're making a real book for ${o.Honoree} from everybody at ${o.Org}, and it needs you in it. Would you write a few lines, something you remember or a thank-you, and send it back to me with your name? If you have a photo, send that too. Please keep it a surprise.`:L(`We're making a book about ${o.Loved}, and it needs you in it. Would you write down one thing you remember, and send it back to me with your name? One line is plenty. If you have a photo, send that too.`,`Estamos haciendo un libro sobre ${o.Loved}, y nos faltas tú. ¿Me escribes algo que recuerdes y me lo mandas con tu nombre? Con una línea basta. Si tienes una foto, mándala también.`))+(g&&g.crowd&&SPL.ask?"\n\n"+splitWords(g,o,splitSum(g,o)):"");
+  return `<p><b>${g&&g.crowd?"Ask the group":L("Ask the family","Pídeselos a la familia")}</b> ${L("Send this to the group chat, then paste in what comes back.","Manda esto al chat de la familia y luego pega aquí lo que te contesten.")}</p><p class="ask-msg">${esc(w).split("\n").join("<br>")}</p>${g&&g.crowd&&!ES?askMoney(o,g):""}${sendBtns("",w,[L("Send it","Enviarlo"),L("Copy the message","Copiar el mensaje")])}`;}
 /* Thank You, Coach: the same message-and-paste way, from the team parent to the other families */
-const teamAsk=(o,g)=>{const w=HHTeam.ask(o,g);return `<p><b>Ask the families</b> Send this to the ${HHTeam.say(g).all} chat, then put in what comes back.</p><p class="ask-msg">${esc(w).split("\n").join("<br>")}</p>${sendBtns("",w,["Send it","Copy the message"])}`;};
+const askMoney=(o,g)=>`<label class="split-tick"><input type="checkbox" id="split-ask"${SPL.ask?" checked":""}><span>Ask them to chip in too, in the same message</span></label>`;
+const teamAsk=(o,g)=>{const w=HHTeam.ask(o,g)+(SPL.ask?"\n\n"+splitWords(g,o,splitSum(g,o)):"");return `<p><b>Ask the families</b> Send this to the ${HHTeam.say(g).all} chat, then put in what comes back.</p><p class="ask-msg">${esc(w).split("\n").join("<br>")}</p>${askMoney(o,g)}${sendBtns("",w,["Send it","Copy the message"])}`;};
 const memQ=(o,g)=>g&&g.crowd?["What {Honoree} always got right","What we'd never have finished without {Honoree}","The day everybody still talks about","What {Honoree} would say about all this"]:L(["What {Loved} did for a living","How {Loved} fell in love","The trip everybody still talks about","What {Loved} cooked, and what {he} burned","Where {Loved} was happiest","What {Loved} would say about all this"],["En qué trabajaba {Loved}","Cómo se enamoró {Loved}","El viaje del que todos siguen hablando","Lo que cocinaba {Loved}, y lo que se le quemaba","Dónde era más feliz {Loved}","Qué diría {Loved} de todo esto"]);
 function photoPanel(el,g,given){HHPhotos.book=g.id;LAST_GIVEN=given;
   /* every spot in story order: photos as cards, words as boxes to type in, with ours showing until they write their own */
@@ -1046,19 +1067,20 @@ function gift(){
   main.innerHTML=`<div class="wrap">
   <section class="p-hero"><div class="stack-lg">${qs.get("helper")==="1"?`<p class="hp-banner"><b>Secret helper:</b> every preview and email goes to you, never to ${esc(vars(g,given).Rel||"them")}.</p>`:""}${packBanner(g)}${qs.get("hint")==="1"?`<p class="hp-banner"><b>Someone dropped you a hint.</b> This is the book they'd love, with the names already in.</p>`:""}<div class="stack"><span class="eyebrow">${esc(g.forLine)}</span><h1>${esc(g.name)}</h1><p class="lede">${esc(g.tagline)}</p></div>
    <div><div class="price-big" id="price-big">$${g.price}</div><p class="notice" id="price-note">${esc(g.priceNote)}</p></div>
+   ${GROUP(g)?`<a class="split-line" href="#chip"><span data-share="line">${splitLine(g,vars(g,given))}</span><em>Ask them to chip in</em></a>`:""}
    <ul class="p-benefits">${PB_ICONS.map(([ic,t])=>`<li>${ic}<span>${t}</span></li>`).join("")}</ul>
    <div class="p-cta-row"><a class="btn lg block" id="start-btn" href="${startUrl(g,given)}">Personalize this book</a>
-    <div class="p-sub-ctas">${full?`<a href="#look">${HHBooks[g.id].sampleSpreads?"Look inside":"See every page"}</a>`:""}<a href="${root}choose.html">Not sure? Help me choose</a><a href="#savep">Email me my preview</a>${hintOk(g)?`<a href="#hint">Drop a hint</a>`:""}</div></div>${setHtml(g,given)}
+    <div class="p-sub-ctas">${full?`<a href="#look">${HHBooks[g.id].sampleSpreads?"Look inside":"See every page"}</a>`:""}<a href="${root}choose.html">Not sure? Help me choose</a><a href="#savep">Email me my preview</a>${hintOk(g)?`<a href="#hint">Drop a hint</a>`:""}</div></div>${GROUP(g)?`<div id="split-at"></div>`:""}${setHtml(g,given)}
    <details class="xtra p-fold" id="p-extras"><summary><b>Extras and a second book at half off</b><small>${heirOk(g)?"Linen edition, a":"A"} copy for the grandparents, a wall print and more. You can also add these at checkout.</small></summary><div class="stack-lg xtra-in">
    ${heirOk(g)?`<fieldset class="pair" id="edition"></fieldset>`:""}<div id="more"></div><div id="bi"></div><div id="wall"></div>
-   <fieldset class="pair" id="pair"></fieldset>${voiceOk(g)?`<div class="voice" id="voice"></div>`:""}<div id="shipbar"></div>${chipOk(g)?`<p class="notice chip-line">Splitting it with others? <a href="#chip">Chip in together</a> and everyone adds what they like.</p>`:""}
+   <fieldset class="pair" id="pair"></fieldset>${voiceOk(g)?`<div class="voice" id="voice"></div>`:""}<div id="shipbar"></div>
    </div></details>
    <dl class="facts">${g.facts.map(f=>`<div><dt>${esc(FACT[f[0]]||f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>
    <a class="btn lg block" href="${startUrl(g,given)}" data-start2>Personalize this book</a>
    <p class="notice rv-line">Every order comes with a free printable "on its way" card and the full preview pages to show on the day. <a id="rv-link" href="${revealUrl(g,given)}">See the card</a></p></div>
    <div class="stack-lg">${g.photo?`<figure class="p-photo">${img(g.id,g.photo)}</figure>`:""}${full?"":`<div class="book" id="book" tabindex="0" aria-label="Sample book"></div>`}
     ${full?"":`<form class="panel" id="mine" onsubmit="return false"><h3>Make the sample yours</h3><p class="notice">Type real names to see how your book would read. Nothing is saved.</p>
-     <div class="fields">${g.fields.map((f,i)=>fieldHtml(f,given[f.k],"f"+i)).join("")}</div></form>`}${g.spots&&window.HHPhotos?`<div class="panel stack" id="photos"><h3>${g.own?g.tales?"Put your own stories and photos in it":g.team?`Put your own ${HHTeam.say(g).all} in it`:g.crowd?"Put everybody's notes and photos in it":g.mem?"Put your family's memories and photos in it":g.plot?"Put your own photos and words in it":"Put your own answers and photos in it":"Put your own photos and words in it"}</h3><p class="notice">${g.own?"Answer as many as you like now. You can also tap any of them right on the pages.":"In the order they come up in the story. You can also tap any of them right on the page."}</p><div id="ph-panel"></div></div>${g.own&&!g.team?dedHtml():""}`:dedHtml()}<details class="xtra p-fold" id="p-later"><summary><b>Not buying it today?</b><small>Email yourself the preview${hintOk(g)?", drop somebody a hint":""}${chipOk(g)?", or split it with others":""}.</small></summary><div class="stack-lg xtra-in">${saveHtml()}${hintOk(g)?hintHtml(g):""}${chipOk(g)?chipHtml():""}</div></details></div></section>${quiet(g)?"":`<details class="xtra p-fold p-free"><summary><b>Free pages you can add</b><small>A name poem, pattern pages, a page with your own photo and more. Pick them when you see your book.</small></summary><div class="xtra-in">`}${npOk(g)?`<p class="md-line"><b>Free opening page:</b> ${isReady(g)?"a page on":"every book starts with"} what ${NAME_KEYS[g.id].length>1?"their names mean":"the name means"} and where ${NAME_KEYS[g.id].length>1?"they come":"it comes"} from, shown in your preview to check.</p>`:""}${bedOk(g)?`<p class="md-line"><b>Free Bedtime edition:</b> the same story in calm rhyme with night colors, ending with goodnight to your family and pet by name. Pick it when you see your book.</p>`:""}${o18Ok(g)?`<p class="md-line"><b>Free sealed letter, Open when you're 18:</b> your letter printed at the back in a sealed envelope, for them to open when they're grown.</p>`:""}${g.id==="from-all-of-us"?`<p class="md-line"><b>For a retirement or farewell:</b> share one link, and each colleague adds a page of memories and chips in. <a href="${root}farewell.html">See the farewell book</a>.</p>`:""}${quiet(g)?"":`<p class="md-line"><b>Free first page, a name poem:</b> ${g.id==="two-sides"?"your partner's":"their"} name spelled down the page, with a line from you for each letter, like "L is for loud laughs." Write it when you see your book.</p>${g.id==="two-sides"?`<p class="md-line"><b>First anniversary?</b> Paper is the traditional gift. Put your wedding date on the cover. <a href="${root}paper-anniversary.html">See the paper anniversary book</a>.</p>`:""}<p class="md-line"><b>Free pattern pages:</b> the first and last pages printed with their favorite things, like dinosaurs or soccer balls, with their name on the first. Pick them when you see your book.</p><p class="md-line"><b>Free last page, the real hero:</b> your own photo beside the hero we drew, the page people show everyone.</p>`}${g.id==="in-my-words"||quiet(g)?"":`<p class="md-line"><b>Free Lunar New Year cover:</b> red and gold for the Year of the Goat, with a lucky wishes page inside. <a href="${root}lunar-new-year.html#lny-all">See every book in red and gold</a>.</p>`}${g.id==="in-my-words"?`<p class="md-line"><b>Mother's Day edition:</b> All About Mom, with questions all about her and a spring cover. <a href="${root}mothers-day.html">See it</a>, or <a href="${root}secret-helper.html">make it in secret</a> so every email goes to you.</p><p class="md-line"><b>Lunar New Year edition:</b> red and gold for the Year of the Goat, with a red-envelope wish page, in English and Chinese if you like. <a href="${root}lunar-new-year.html">See it</a>.</p><p class="md-line"><b>Father's Day edition:</b> All About Dad, with questions all about him and a summer cover. <a href="${root}fathers-day.html">See it</a>.</p>`:""}${g.id==="fridge-gallery"?`<p class="md-line"><b>A calendar of their art:</b> twelve pieces, one a month, ${money(CAL)} with this book or ${money(CAL_SOLO)} on its own. <a href="${root}calendar.html">See it</a>.</p>`:""}${g.id==="fridge-gallery"||g.id==="the-year-you-were"?`<p class="md-line"><b>Not ready for a book yet?</b> Save the drawings as they come home in the free <a href="${root}art-box.html">Art Box</a>. We send one email in December with everything they made.</p>`:""}${g.id==="from-all-of-us"?`<p class="md-line"><b>Teacher Appreciation Week, May 3 to 7:</b> a class book where every family adds a drawing and one line, and can add its own copy for ${money(half(g))}. <a href="${root}teacher.html">See the class book</a>.</p><p class="md-line"><b>For one graduate:</b> Look How Far You've Come, one photo from every school year and a letter from you. <a href="${root}gifts/far-youve-come.html">See it</a>.</p>`:""}
+     <div class="fields">${g.fields.map((f,i)=>fieldHtml(f,given[f.k],"f"+i)).join("")}</div></form>`}${g.spots&&window.HHPhotos?`<div class="panel stack" id="photos"><h3>${g.own?g.tales?"Put your own stories and photos in it":g.team?`Put your own ${HHTeam.say(g).all} in it`:g.crowd?"Put everybody's notes and photos in it":g.mem?"Put your family's memories and photos in it":g.plot?"Put your own photos and words in it":"Put your own answers and photos in it":"Put your own photos and words in it"}</h3><p class="notice">${g.own?"Answer as many as you like now. You can also tap any of them right on the pages.":"In the order they come up in the story. You can also tap any of them right on the page."}</p><div id="ph-panel"></div></div>${g.own&&!g.team?dedHtml():""}`:dedHtml()}<details class="xtra p-fold" id="p-later"><summary><b>Not buying it today?</b><small>Email yourself the preview${hintOk(g)?", drop somebody a hint":""}${GROUP(g)?"":", or split it with others"}.</small></summary><div class="stack-lg xtra-in">${saveHtml()}${hintOk(g)?hintHtml(g):""}${GROUP(g)?"":`<div id="split-at"></div>`}</div></details></div></section>${quiet(g)?"":`<details class="xtra p-fold p-free"><summary><b>Free pages you can add</b><small>A name poem, pattern pages, a page with your own photo and more. Pick them when you see your book.</small></summary><div class="xtra-in">`}${npOk(g)?`<p class="md-line"><b>Free opening page:</b> ${isReady(g)?"a page on":"every book starts with"} what ${NAME_KEYS[g.id].length>1?"their names mean":"the name means"} and where ${NAME_KEYS[g.id].length>1?"they come":"it comes"} from, shown in your preview to check.</p>`:""}${bedOk(g)?`<p class="md-line"><b>Free Bedtime edition:</b> the same story in calm rhyme with night colors, ending with goodnight to your family and pet by name. Pick it when you see your book.</p>`:""}${o18Ok(g)?`<p class="md-line"><b>Free sealed letter, Open when you're 18:</b> your letter printed at the back in a sealed envelope, for them to open when they're grown.</p>`:""}${g.id==="from-all-of-us"?`<p class="md-line"><b>For a retirement or farewell:</b> send one message that asks each colleague for a memory and a share of the cost. <a href="${root}farewell.html">See the farewell book</a>.</p>`:""}${quiet(g)?"":`<p class="md-line"><b>Free first page, a name poem:</b> ${g.id==="two-sides"?"your partner's":"their"} name spelled down the page, with a line from you for each letter, like "L is for loud laughs." Write it when you see your book.</p>${g.id==="two-sides"?`<p class="md-line"><b>First anniversary?</b> Paper is the traditional gift. Put your wedding date on the cover. <a href="${root}paper-anniversary.html">See the paper anniversary book</a>.</p>`:""}<p class="md-line"><b>Free pattern pages:</b> the first and last pages printed with their favorite things, like dinosaurs or soccer balls, with their name on the first. Pick them when you see your book.</p><p class="md-line"><b>Free last page, the real hero:</b> your own photo beside the hero we drew, the page people show everyone.</p>`}${g.id==="in-my-words"||quiet(g)?"":`<p class="md-line"><b>Free Lunar New Year cover:</b> red and gold for the Year of the Goat, with a lucky wishes page inside. <a href="${root}lunar-new-year.html#lny-all">See every book in red and gold</a>.</p>`}${g.id==="in-my-words"?`<p class="md-line"><b>Mother's Day edition:</b> All About Mom, with questions all about her and a spring cover. <a href="${root}mothers-day.html">See it</a>, or <a href="${root}secret-helper.html">make it in secret</a> so every email goes to you.</p><p class="md-line"><b>Lunar New Year edition:</b> red and gold for the Year of the Goat, with a red-envelope wish page, in English and Chinese if you like. <a href="${root}lunar-new-year.html">See it</a>.</p><p class="md-line"><b>Father's Day edition:</b> All About Dad, with questions all about him and a summer cover. <a href="${root}fathers-day.html">See it</a>.</p>`:""}${g.id==="fridge-gallery"?`<p class="md-line"><b>A calendar of their art:</b> twelve pieces, one a month, ${money(CAL)} with this book or ${money(CAL_SOLO)} on its own. <a href="${root}calendar.html">See it</a>.</p>`:""}${g.id==="fridge-gallery"||g.id==="the-year-you-were"?`<p class="md-line"><b>Not ready for a book yet?</b> Save the drawings as they come home in the free <a href="${root}art-box.html">Art Box</a>. We send one email in December with everything they made.</p>`:""}${g.id==="from-all-of-us"?`<p class="md-line"><b>Teacher Appreciation Week, May 3 to 7:</b> a class book where every family adds a drawing and one line, and can add its own copy for ${money(half(g))}. <a href="${root}teacher.html">See the class book</a>.</p><p class="md-line"><b>For one graduate:</b> Look How Far You've Come, one photo from every school year and a letter from you. <a href="${root}gifts/far-youve-come.html">See it</a>.</p>`:""}
   ${quiet(g)?"":"</div></details>"}
   ${g.series?`<section class="stack-lg series" id="series"></section>`:""}
   ${full?fullBookHtml(g,given):""}
@@ -1115,7 +1137,9 @@ function gift(){
     if(e.target.id==="sibcopy"){pick=e.target.checked?(g.sibIdx!=null?String(g.sibIdx):"sib"):"none";showPair();if(e.target.checked)document.getElementById("sib-name").focus();}});
   pairEl.addEventListener("input",e=>{if(e.target.id==="sib-name")sibName=e.target.value;
     if(e.target.id==="gnote"){note=e.target.value;document.getElementById("gnote-n").textContent=`Printed on a card inside their box. ${200-note.length} characters left.`;}});
-  const hintSync=hint(g,given);chipSync=chip(g,given,()=>ed);showShip();
+  const hintSync=hint(g,given);const spAt=document.getElementById("split-at");if(spAt){let sub0=g.price;
+    chipSync=sub=>{sub0=+(sub-(g.bulk?ext():0)).toFixed(2);splitSync();};
+    showShip();spAt.innerHTML=splitHtml(g,()=>vars(g,given),()=>({base:sub0,copies:g.bulk?copies:0}),n=>{copies=famClamp(n);showPair();});document.dispatchEvent(new Event("hh-photo"));}showShip();
   const serEl=document.getElementById("series");const showSeries=()=>{if(serEl)serEl.innerHTML=seriesHtml(vars(g,given));};showSeries();
   document.getElementById("app").addEventListener("input",e=>{if(!e.target.closest("#mine,#mine-book"))return;
     const k=e.target.dataset.k;if(k){given[k]=e.target.value;bk.update(given);showPair();showSeries();document.getElementById("rv-link").href=revealUrl(g,given);document.getElementById("start-btn").href=sUrl();document.querySelectorAll("[data-start2]").forEach(a=>a.href=sUrl());dedSample(g,given);if(hintSync)hintSync();}
@@ -1469,14 +1493,14 @@ function teacher(){
     {kid:"Sam",line:"You let me feed the class fish on my birthday.",art:"kidSun",copy:true}];
   document.getElementById("app").innerHTML=`<div class="wrap">
   <section class="hero md-hero"><div class="stack-lg"><div class="stack"><span class="eyebrow">Teacher Appreciation Week, May 3 to 7</span><h1>One book from the whole class</h1>
-   <p class="lede">The room parent shares one link. Every family adds their child's drawing and one line for the teacher. We turn it into a hardcover the teacher keeps for good, not another mug.</p></div>
+   <p class="lede">The room parent sends one message. Every family sends back their child's drawing and one line for the teacher. We turn it into a hardcover the teacher keeps for good, not another mug.</p></div>
    <div><div class="price-big">$${g.price}</div><p class="notice" id="tc-price-line"></p></div>
-   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#tc-setup">Start the class book</a><a class="btn ghost" href="#tc-family">See what families do</a></div></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#tc-setup">Start the class book</a><a class="btn ghost" href="#tc-family">Try a page</a></div></div>
    <figure class="md-fig"><div id="tc-cover"></div></figure></section>
   <section class="stack-lg"><div class="stack"><h2>How it works</h2></div><ol class="how">
-   <li><b>The room parent starts it</b><span>The teacher's name, the class and one link to drop in the class group chat.</span></li>
-   <li><b>Each family adds a page</b><span>A drawing and one line, from any phone. No account, about five minutes.</span></li>
-   <li><b>Families can add their own copy</b><span>The same book for ${money(own)}, half off, paid by that family. Copies ride in the class box for free, or ship home for ${money(SHIP)}.</span></li>
+   <li><b>The room parent starts it</b><span>The teacher's name, the class, and one message for the class group chat. We write it for you.</span></li>
+   <li><b>Each family sends a page</b><span>A drawing, one line, and their share of the cost, sent to the room parent.</span></li>
+   <li><b>Families can add their own copy</b><span>The same book for ${money(own)}, half off. That family adds it to their share. Copies ride in the class box for free, or ship home for ${money(SHIP)}.</span></li>
    <li><b>You check every page first</b><span>The room parent sees the whole book, with one free round of changes, before we print.</span></li></ol></section>
   <section class="panel stack" id="tc-setup"><h3>For the room parent</h3>
    <div class="fields">
@@ -1484,10 +1508,10 @@ function teacher(){
     <label class="fld"><span>Class</span><input type="text" data-k="Class" maxlength="40" autocomplete="off" placeholder="Room 12"></label>
     <label class="fld"><span>Families in the class</span><input type="number" data-k="Size" min="5" max="40" placeholder="24"></label></div>
    <p id="tc-split"></p>
-   <label class="fld"><span>A message for the class group chat</span><textarea id="tc-msg" rows="5" readonly></textarea></label>
+   <label class="fld"><span>A message for the class group chat</span><textarea id="tc-msg" rows="8" readonly></textarea></label>
    <div class="upl"><button type="button" class="btn" id="tc-copybtn">Copy the message</button></div>
-   <p class="notice" id="tc-note" aria-live="polite">A sample. On the real site the link is made for your class. Nothing here is saved or sent.</p></section>
-  <section class="stack-lg" id="tc-family"><div class="stack"><h2>What each family sees</h2><p class="lede" id="tc-fam-lede"></p></div>
+   <p class="notice" id="tc-note" aria-live="polite">You collect the money your usual way, then place one order. We don't collect it for you.</p></section>
+  <section class="stack-lg" id="tc-family"><div class="stack"><h2>Try a page</h2><p class="lede" id="tc-fam-lede"></p></div>
    <form class="panel stack" id="tc-form" novalidate>
     <div class="fields"><label class="fld"><span>Child's first name</span><input type="text" id="tc-kid" maxlength="30" autocomplete="off" placeholder="Maya"></label></div>
     <label class="fld"><span id="tc-line-label"></span><textarea id="tc-line" rows="2" maxlength="140" placeholder="You always know when I need a turn."></textarea></label>
@@ -1503,13 +1527,13 @@ function teacher(){
   const page=p=>`<figure class="tc-page"><div class="tc-art">${p.url?`<img src="${p.url}" alt="${esc(p.kid)}'s drawing">`:fillSvg(art(p.art))}</div><figcaption><p class="said">“${esc(p.line)}”</p><p class="who">${esc(p.kid)}${p.copy?`<span class="tc-copy">+ own copy</span>`:""}</p></figcaption></figure>`;
   const tally=()=>{const c=pages.filter(p=>p.copy).length;
     document.getElementById("tc-pages").innerHTML=pages.map(page).join("");
-    document.getElementById("tc-tally").innerHTML=`<b>${pages.length} of ${st.Size} families</b> have added a page. ${c} ${c===1?"family has":"families have"} added their own copy, ${money(own)} each, paid by them. The room parent pays only for the class book.`;};
+    document.getElementById("tc-tally").innerHTML=`<b>${pages.length} of ${st.Size} families</b> have added a page. ${c} ${c===1?"family has":"families have"} added their own copy, ${money(own)} each, added to their share.`;};
   const show=()=>{const o={T:st.T,Class:st.Class};
     document.getElementById("tc-cover").innerHTML=teacherCover(o);
     document.getElementById("tc-price-line").textContent=`For the class book, about ${per()} a family when ${st.Size} families split it. Each family can add its own copy for ${money(own)}.`;
     document.getElementById("tc-split").innerHTML=`<b>${money(g.price)} for the class book</b> is about ${per()} a family across ${st.Size} families. Shipping is free.`;
-    document.getElementById("tc-msg").value=`Hi ${st.Class} families! For Teacher Appreciation Week we're making ${st.T} a book from the whole class. Each child adds one drawing and one line, which takes about five minutes: [class link]. The book is ${money(g.price)} for the class, about ${per()} a family if we split it. Want a copy for your own family? It's ${money(own)}, half off, when you add your page.`;
-    document.getElementById("tc-fam-lede").textContent=`The link opens one short page. This is it, working: add a page and watch ${st.T}'s book fill up.`;
+    document.getElementById("tc-msg").value=`Hi ${st.Class} families! For Teacher Appreciation Week we're making ${st.T} a book from the whole class. Send me a photo of one drawing by your child, and one line in their words. The book is ${money(g.price)}, so it's ${per()} a family if all ${st.Size} of us chip in. Want a copy for your own family too? Add ${money(own)} and tell me. Chipping in is optional, and every child is in the book either way. Please keep it a surprise!`;
+    document.getElementById("tc-fam-lede").textContent=`Add a page and see how it looks in ${st.T}'s book.`;
     document.getElementById("tc-line-label").textContent=`One line for ${st.T}, in your child's words (140 characters)`;
     document.getElementById("tc-own-sub").textContent=`The same book about ${st.T}, half off, so your child keeps the class's thank-you too.`;
     document.querySelector(".hp-two h2").textContent=`Ready to start ${st.T}'s book?`;
@@ -1528,7 +1552,7 @@ function teacher(){
     if(pages.length>=st.Size){m.textContent=`Every family in ${st.Class} has a page already. Raise the class size above to add more.`;return;}
     let url="";if(f&&/^image\//.test(f.type)){url=URL.createObjectURL(f);urls.push(url);}
     pages.push({kid:kid.slice(0,30),line:line.slice(0,140),art:["kidHeart","kidHouse","kidFamily","kidDino"][pages.length%4],copy:cp,url});
-    e.target.reset();m.textContent=`${kid}'s page is in.${cp?` Your copy is ${money(own)}, paid at checkout on the real site.`:""} It stays on your device on this test site.`;tally();});
+    e.target.reset();m.textContent=`${kid}'s page is in.${cp?` Your copy adds ${money(own)} to your share.`:""} It stays on your device on this test site.`;tally();});
 }
 
 /* ---------- Art Box: free, save drawings all year, one December email ---------- */
@@ -1754,7 +1778,7 @@ function rhPageHtml(g,o,url){const who=rhWho(g,o);
    <p class="rh-line">${esc(rhMany(g)?L(`The real heroes: ${who}`,`Los verdaderos protagonistas: ${who}`):L(`The real hero: ${who}`,`El verdadero protagonista: ${who}`))}</p></div>`;}
 
 /* ---------- Farewell & retirement (Jian, Dec 8): the office orders one From All of Us book; each colleague adds a page of memories
-   and can chip in, through one shared link. Same book and price as From All of Us, same pot as Chip in together. ---------- */
+   and gets asked for a share in the same message. Same book and price as From All of Us. ---------- */
 function farewellCover(o){const n=String(o.H||"Denise"),fs=Math.max(24,Math.min(54,Math.floor(620/Math.max(7,n.length))));
   return `<svg class="md-cover" viewBox="0 0 400 400" role="img" aria-label="Sample cover: We'll miss you, ${esc(n)}, from all of ${esc(o.Org||"Bright Path")}">
  <rect width="400" height="400" fill="#1f3b4d"/><rect x="18" y="18" width="364" height="364" rx="6" fill="none" stroke="#e9c46a" stroke-width="2"/>
@@ -1768,19 +1792,19 @@ function farewell(){
   if(document.body.dataset.page!=="farewell")return;
   const g=G.find(x=>x.id==="from-all-of-us");
   const D={H:"Denise",Org:"Bright Path",Years:22,Size:20};const st=Object.assign({},D);const urls=[];
-  const pages=[{who:"Marcus",line:"Twenty-two years and you still answered every 'quick question' like it was the first one. The 8th floor won't run the same.",art:"kidHeart",amt:10},
-    {who:"Priya",line:"You trained me on my first day and told me nobody reads the manual. You were right. Enjoy every sunrise.",art:"kidSun",amt:5},
-    {who:"Tom",line:"Best potluck chili in company history. We'll try, but we know it won't be the same.",art:"kidHouse",amt:5}];
+  const pages=[{who:"Marcus",line:"Twenty-two years and you still answered every 'quick question' like it was the first one. The 8th floor won't run the same.",art:"kidHeart"},
+    {who:"Priya",line:"You trained me on my first day and told me nobody reads the manual. You were right. Enjoy every sunrise.",art:"kidSun"},
+    {who:"Tom",line:"Best potluck chili in company history. We'll try, but we know it won't be the same.",art:"kidHouse"}];
   document.getElementById("app").innerHTML=`<div class="wrap">
   <section class="hero md-hero"><div class="stack-lg"><div class="stack"><span class="eyebrow">Retirements, farewells and last days</span><h1>One book from the whole office</h1>
-   <p class="lede">Instead of a card that gets read once, the team makes a real hardcover. You share one link. Each colleague adds a page of memories, with a photo if they like, and chips in what they want. You check every page, then we print it.</p></div>
+   <p class="lede">Instead of a card that gets read once, the team makes a real hardcover. You send one message. Each colleague writes back a few lines, with a photo if they like, and sends you their share. You check every page, then we print it.</p></div>
    <div><div class="price-big">${money(g.price)}</div><p class="notice" id="fw-price-line"></p></div>
-   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#fw-setup">Start the farewell book</a><a class="btn ghost" href="#fw-team">See what colleagues do</a></div></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#fw-setup">Start the farewell book</a><a class="btn ghost" href="#fw-team">Try a page</a></div></div>
    <figure class="md-fig"><div id="fw-cover"></div></figure></section>
   <section class="stack-lg"><div class="stack"><h2>How it works</h2></div><ol class="how">
-   <li><b>One person starts it</b><span>Who's leaving, the team and one link to drop in the team chat or email.</span></li>
-   <li><b>Each colleague adds a page</b><span>A memory, a thank-you or a story, plus a photo if they like. From any phone, no account.</span></li>
-   <li><b>Everyone chips in</b><span>Each person adds what they like when they add their page. You order once the ${money(g.price)} is covered, and shipping is free.</span></li>
+   <li><b>One person starts it</b><span>Who's leaving, the team, and one message for the team chat or email. We write it for you.</span></li>
+   <li><b>Each colleague writes back</b><span>A memory, a thank-you or a story, plus a photo if they like. You paste in what comes back.</span></li>
+   <li><b>Everyone chips in</b><span>The message tells each person their share. They pay you the usual way, like Venmo or cash, and you place one order. Shipping is free.</span></li>
    <li><b>You check every page first</b><span>The whole book, with one free round of changes, before it's printed. Awkward notes never make it in.</span></li></ol></section>
   <section class="panel stack" id="fw-setup"><h3>For the person organizing it</h3>
    <div class="fields">
@@ -1789,33 +1813,30 @@ function farewell(){
     <label class="fld"><span>Years there</span><input type="number" data-k="Years" min="1" max="60" placeholder="22"></label>
     <label class="fld"><span>People on the team</span><input type="number" data-k="Size" min="3" max="100" placeholder="20"></label></div>
    <p id="fw-split"></p>
-   <label class="fld"><span>A message for the team</span><textarea id="fw-msg" rows="5" readonly></textarea></label>
+   <label class="fld"><span>A message for the team</span><textarea id="fw-msg" rows="7" readonly></textarea></label>
    <div class="upl"><button type="button" class="btn" id="fw-copybtn">Copy the message</button></div>
-   <p class="notice" id="fw-note" aria-live="polite">A sample. On the real site the link is made for your team. Nothing here is saved or sent.</p></section>
-  <section class="stack-lg" id="fw-team"><div class="stack"><h2>What each colleague sees</h2><p class="lede" id="fw-lede"></p></div>
+   <p class="notice" id="fw-note" aria-live="polite">You collect the money your usual way, then place one order. We don't collect it for you.</p></section>
+  <section class="stack-lg" id="fw-team"><div class="stack"><h2>Try a page</h2><p class="lede" id="fw-lede"></p></div>
    <form class="panel stack" id="fw-form" novalidate>
-    <div class="fields"><label class="fld"><span>Your name</span><input type="text" id="fw-who" maxlength="30" autocomplete="off" placeholder="Alex"></label>
-     <label class="fld"><span>Chip in (optional)</span><input type="number" id="fw-amt" inputmode="numeric" min="0" max="200" placeholder="5"></label></div>
+    <div class="fields"><label class="fld"><span>Your name</span><input type="text" id="fw-who" maxlength="30" autocomplete="off" placeholder="Alex"></label></div>
     <label class="fld"><span id="fw-line-label"></span><textarea id="fw-line" rows="4" maxlength="400" placeholder="The day you stayed until 9 to help me finish the Henderson report, I knew I'd landed somewhere good."></textarea></label>
     <label class="fld"><span>A photo (optional)</span><input type="file" id="fw-file" accept="image/*"></label>
-    <div><button type="submit" class="btn">Add my page</button></div>
-    <p class="notice" id="fw-fmsg" aria-live="polite">On this test site your photo stays on your device. Nothing is uploaded or charged.</p></form>
-   <div class="chip-pot"><div class="sb-track" aria-hidden="true"><i id="fw-bar"></i></div><p id="fw-tally" aria-live="polite"></p></div>
+    <div><button type="submit" class="btn">Add the page</button></div>
+    <p class="notice" id="fw-fmsg" aria-live="polite">The photo stays on your device. Nothing is uploaded.</p></form>
+   <p class="tc-tally" id="fw-tally" aria-live="polite"></p>
    <div class="tc-grid fw-grid" id="fw-pages"></div></section>
   <section class="panel hp-two"><div class="stack"><h2 id="fw-cta-h"></h2><p id="fw-cta-line"></p></div>
    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="fw-start" href="#">Start the farewell book</a><a class="btn ghost" href="${root}gifts/from-all-of-us.html">See From All of Us</a></div></section></div>`;
-  const per=()=>money(Math.ceil(g.price/st.Size*100)/100),pot=()=>pages.reduce((a,p)=>a+(p.amt||0),0);
+  const per=()=>money(Math.ceil(g.price/st.Size*100)/100);
   const page=p=>`<figure class="tc-page"><div class="tc-art">${p.url?`<img src="${p.url}" alt="${esc(p.who)}'s photo">`:fillSvg(art(p.art))}</div><figcaption><p class="said">“${esc(p.line)}”</p><p class="who">${esc(p.who)}</p></figcaption></figure>`;
-  const tally=()=>{const got=pot(),left=Math.max(0,g.price-got);
-    document.getElementById("fw-pages").innerHTML=pages.map(page).join("");
-    document.getElementById("fw-bar").style.width=Math.min(100,got/g.price*100)+"%";
-    document.getElementById("fw-tally").innerHTML=`<b>${pages.length} of ${st.Size} people</b> have added a page. ${money(got)} of ${money(g.price)} is in${left?`, ${money(left)} to go`:", so the book is covered"}.`;};
+  const tally=()=>{    document.getElementById("fw-pages").innerHTML=pages.map(page).join("");
+    document.getElementById("fw-tally").innerHTML=`<b>${pages.length} of ${st.Size} people</b> are in this sample.`;};
   const show=()=>{const o={H:st.H,Org:st.Org,Years:st.Years};
     document.getElementById("fw-cover").innerHTML=farewellCover(o);
     document.getElementById("fw-price-line").textContent=`For the whole book, about ${per()} each when ${st.Size} people split it. Shipping is free.`;
-    document.getElementById("fw-split").innerHTML=`<b>${money(g.price)} for the book</b> is about ${per()} each across ${st.Size} people. People chip in when they add their page.`;
-    document.getElementById("fw-msg").value=`Hi all! ${st.H} is leaving ${st.Org} after ${st.Years} years, and instead of a card we're making a real book. Add a page with a memory or a thank-you, plus a photo if you like. It takes about five minutes: [team link]. The book is ${money(g.price)}, about ${per()} each, and you can chip in when you add your page. Please keep it a surprise!`;
-    document.getElementById("fw-lede").textContent=`The link opens one short page. This is it, working: add a page and watch ${st.H}'s book fill up.`;
+    document.getElementById("fw-split").innerHTML=`<b>${money(g.price)} for the book</b> is about ${per()} each across ${st.Size} people. The message below asks for it.`;
+    document.getElementById("fw-msg").value=`Hi all! ${st.H} is leaving ${st.Org} after ${st.Years} years, and instead of a card we're making a real book. Write me back a few lines, a memory or a thank-you, and a photo if you like. The book is ${money(g.price)}, so it's ${per()} each if all ${st.Size} of us chip in. You can send your share to me. Chipping in is optional, and your page is in the book either way. Please keep it a surprise!`;
+    document.getElementById("fw-lede").textContent=`Type a few lines and see how they look as a page in ${st.H}'s book.`;
     document.getElementById("fw-line-label").textContent=`Your page for ${st.H}: a memory, a story or a thank-you (400 characters)`;
     document.getElementById("fw-cta-h").textContent=`Ready to start ${st.H}'s book?`;
     document.getElementById("fw-cta-line").textContent=`${money(g.price)} for a 40-page hardcover with everyone's pages, signed. A copy for ${st.H}'s family is ${money(half(g))}.`;
@@ -1827,13 +1848,13 @@ function farewell(){
   document.getElementById("fw-copybtn").onclick=()=>{const t=document.getElementById("fw-msg").value;
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>note.textContent="Copied. Paste it into the team chat or an email.",()=>{document.getElementById("fw-msg").select();note.textContent="Select the message and copy it.";});};
   document.getElementById("fw-form").addEventListener("submit",e=>{e.preventDefault();const m=document.getElementById("fw-fmsg");
-    const who=document.getElementById("fw-who").value.trim(),line=document.getElementById("fw-line").value.trim(),f=document.getElementById("fw-file").files[0],amt=Math.max(0,Math.min(200,parseInt(document.getElementById("fw-amt").value,10)||0));
+    const who=document.getElementById("fw-who").value.trim(),line=document.getElementById("fw-line").value.trim(),f=document.getElementById("fw-file").files[0];
     if(!who){m.textContent="Add your name.";return;}
     if(!line){m.textContent=`Add a few words for ${st.H}.`;return;}
     if(pages.length>=st.Size){m.textContent=`Everyone on the team has a page already. Raise the team size above to add more.`;return;}
     let url="";if(f&&/^image\//.test(f.type)){url=URL.createObjectURL(f);urls.push(url);}
-    pages.push({who:who.slice(0,30),line:line.slice(0,400),art:["kidFamily","kidDino","kidCat","kidRocket"][pages.length%4],amt,url});
-    e.target.reset();m.textContent=`Your page is in${amt?`, with ${money(amt)} toward the book (charged on the real site)`:""}. It stays on your device on this test site.`;tally();});
+    pages.push({who:who.slice(0,30),line:line.slice(0,400),art:["kidFamily","kidDino","kidCat","kidRocket"][pages.length%4],url});
+    e.target.reset();m.textContent=`Your page is in. It stays on your device on this test site.`;tally();});
 }
 
 /* ---------- Open when you're 18 (Jian, Dec 8): a free sealed-envelope letter at the back of kids' books ---------- */
@@ -2122,6 +2143,9 @@ function start(){
     if(full){bk=HHBook.mount(el,{book:wd?wdBook(BK,wd):BK,base:`${root}assets/books/${g.id}/`,vars:o,own:ownPages(g)});if(files.length)bk.photos(files);t.innerHTML=fill(BK.title,o());}
     else{bk=book(el,bed?bedGift(g,o(),gnames,gpet):g.artUp?artGift():g.sample.night?Object.assign({},g,{mine:L("Your book, page for page. Tap Full screen to read it like the real thing.","Tu libro, página por página. Toca pantalla completa para leerlo como el de verdad.")}):g,given);t.innerHTML=bk.title();}
     const cv=document.getElementById("lny-cv");if(cv)cv.innerHTML=lnyAnyCover(bookTitle(),"");}
+  /* the group's share, kept in step with the order; the "ask the families" step uses the same numbers */
+  const spNow=()=>({base:+(p1()+xt()+(g.bulk?0:ext())).toFixed(2),copies:g.bulk?fam:0}),spSet=n=>{fam=famClamp(n);checkout();};
+  if(GROUP(g))SPL.ctx={g,o,now:spNow,set:spSet};
   function checkout(){const sub=p1()+ext()+xt(),f=from?0:shipFee(sub),nm=npOk(g)?NAME_KEYS[g.id].map(k=>firstName(o()[k])).filter(Boolean).join(L(" and "," y ")):"";
     body.innerHTML=`<div class="panel stack st-card"><h1>${L("Make it yours","Hazlo tuyo")}</h1>
      ${heirOk(g)?`<fieldset class="pair"><legend>${L("Pick the edition","Escoge la edición")}</legend>${row("ed","classic",L("Classic hardcover","Pasta dura clásica"),L("8.5 × 8.5 in, the book in your preview","8.5 × 8.5 in, el libro que viste"),from?L("Included","Incluido"):money(g.price),ed)}${row("ed","heirloom",L("Heirloom","De colección"),L("Navy linen cover, the name in gold foil on the spine, larger 8.5 × 11 in pages","Pasta de lino azul marino, el nombre en dorado en el lomo, páginas más grandes de 8.5 × 11 in"),from?"+"+money(HEIR-g.price):money(HEIR),ed)}</fieldset>`:""}
@@ -2134,6 +2158,7 @@ function start(){
      </fieldset>`}
      <fieldset class="pair"><legend>${L("Extras","Extras")}</legend>${XS.map(x=>`<label class="pair-opt${xo[x[0]]?" on":""}${x[0]==="puzzle"?" pz-opt":""}"><input type="checkbox" data-x="${x[0]}"${xo[x[0]]?" checked":""}><span>${x[0]==="puzzle"?puzzleThumb(g):""}<b>${x[1]}</b><small>${esc(x[2])}</small>${x[0]==="bi"&&xo.bi&&!ES?`<span class="seg go-lang" role="group" aria-label="Second language">${LANGS.map(l=>`<button type="button" data-xlang="${l[0]}" aria-pressed="${l[0]===xlang}" lang="${l[0]}">${l[1]}</button>`).join("")}</span>`:""}</span><em>+${money(x[3])}</em></label>`).join("")}</fieldset>
      <dl class="facts st-sum"><div><dt>${esc(g.name)}${lunar?", Lunar New Year edition":""}${ed==="heirloom"?L(", Heirloom",", de colección"):""}${from?L(`, a gift from ${esc(from)}`,`, un regalo de ${esc(from)}`):""}</dt><dd>${from?(ed==="heirloom"?L(`${money(p1())} upgrade`,`${money(p1())} de diferencia`):L("Paid","Pagado")):money(p1())}</dd></div>${g.artUp&&arts.length?`<div><dt>${ES?`${arts.length} dibujo${arts.length>1?"s":""}, corregidos de color`:`${arts.length} piece${arts.length>1?"s":""} of art, color-corrected`}</dt><dd>${L("Included","Incluido")}</dd></div>`:""}${ES?`<div><dt>Escrito en español</dt><dd>Incluido</dd></div>`:""}${bed?`<div><dt>${L("Bedtime edition","Edición para dormir")}</dt><dd>${FREE}</dd></div>`:""}${o18?`<div><dt>${L("Open when you're 18 letter","Carta para abrir a los 18")}</dt><dd>${FREE}</dd></div>`:""}${wd?`<div><dt>${esc(L(`Wedding date on the cover: ${wdText(wd)}`,`Fecha de la boda en la portada: ${wdText(wd)}`))}</dt><dd>${FREE}</dd></div>`:""}${ac&&acL().length?`<div><dt>${esc(L(`First page: a name poem for ${acW()}`,`Primera página: un poema con el nombre de ${acW()}`))}</dt><dd>${FREE}</dd></div>`:""}${pat?`<div><dt>${L("Pattern pages","Páginas con diseño")}: ${esc(patNames(pfav))}</dt><dd>${FREE}</dd></div>`:""}${lnyc?`<div><dt>${L("Lunar New Year cover and lucky wishes page","Portada de Año Nuevo Lunar y página de buenos deseos")}</dt><dd>${FREE}</dd></div>`:""}${spots&&photoSpots(g).some(s=>HHPhotos.get(s.k))?`<div><dt>${L("Your own photos","Tus propias fotos")}: ${g.own?photoSpots(g).filter(s=>HHPhotos.get(s.k)).length:photoSpots(g).filter(s=>HHPhotos.get(s.k)).map(s=>esc(L(s.name,s.nameEs).replace(/^\S/,c=>c.toLowerCase()))).join("; ")}</dt><dd>${FREE}</dd></div>`:""}${spots&&wordSpots(g).some(s=>HHPhotos.words(s.k))?`<div><dt>${L("Your own words, throughout the book","Tus propias palabras, en todo el libro")}</dt><dd>${FREE}</dd></div>`:""}${rh?`<div><dt>${L(rhMany(g)?"Last page: the real heroes":"Last page: the real hero",rhMany(g)?"Última página: los verdaderos protagonistas":"Última página: el verdadero protagonista")}${rhUrl?"":L(" (send the photo anytime before print)"," (manda la foto cuando quieras antes de imprimir)")}</dt><dd>${FREE}</dd></div>`:""}${np&&nm?`<div><dt>${ES?`Página del nombre: qué significa${nm.includes(" y ")?"n":""} ${esc(nm)}`:`Name page: what ${esc(nm)} mean${nm.includes(" and ")?"":"s"}`}</dt><dd>${FREE}</dd></div>`:""}${from?`<div><dt>${L(`Dedication page from ${esc(from)}`,`Página de dedicatoria de ${esc(from)}`)}</dt><dd>${L("Included","Incluida")}</dd></div>`:""}${bigOn()?`<div><dt>${L("Big print","Letra grande")}</dt><dd>${FREE}</dd></div>`:""}${g.bulk&&fam?`<div><dt>${fam} family ${fam===1?"copy":"copies"}, ${money(HHTeam.each(g,fam))} each</dt><dd>${money(ext())}</dd></div>`:""}${two!=="none"?`<div><dt>${L("Second book, half off","Segundo libro, a mitad de precio")}</dt><dd>${money(half(g))}</dd></div>`:""}${XS.filter(x=>xo[x[0]]).map(x=>`<div><dt>${x[1]}${x[0]==="bi"?(ES?", con inglés":`, ${esc(langName(xlang))}`):""}</dt><dd>${money(x[3])}</dd></div>`).join("")}<div><dt>${L("Shipping","Envío")}</dt><dd>${f?money(f):FREE}</dd></div><div class="st-total"><dt>Total</dt><dd>${money(sub+f)}</dd></div></dl>
+     ${GROUP(g)&&!ES&&!from?splitHtml(g,o,spNow,spSet):""}
      <p class="notice">${from?L(`${esc(from)} has paid for your book and its shipping. Anything you add here is yours to pay.`,`${esc(from)} ya pagó tu libro y el envío. Lo que agregues aquí lo pagas tú.`):ES?`${f?"Agrega un segundo libro y el envío es gratis. ":""}Un solo precio honesto, y sin suscripción.`:`${f?"Add a second book and shipping is free. ":""}One honest price, and no subscription.`}</p>
      <div class="st-nav"><button type="button" class="btn ghost" data-st="back">${L("Back to the book","Volver al libro")}</button><a class="btn" href="#" data-soon>${from&&sub+f===0?L("Order my book","Pedir mi libro"):L("Continue to payment","Continuar al pago")}</a></div></div>`;
     payLink();}

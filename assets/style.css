@@ -1499,6 +1499,7 @@ html.motion-full .ring-text.in>span{animation-delay:.05s}html.motion-full .ring-
 .hb-full span{color:inherit!important;min-width:0!important;font-size:inherit!important}
 .pager span{white-space:nowrap}
 @media (max-width:640px){.pager{flex-wrap:wrap;gap:8px}.pager .hb-full{margin-left:auto}}
+@media (max-width:640px){.pager+.notice{margin-top:10px}}
 .pager .hb-full{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 /* Bedtime books by age (Dec 21): The Other Sock (0 to 2, big words) and The Goat Who Had a Reason (6 to 8, the goat's own paperwork) */

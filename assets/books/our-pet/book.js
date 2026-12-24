@@ -5,9 +5,15 @@
  title:"{Title}",
  plot:true, forLine:"For everybody {Pet} counted", madeBy:"{Pet}’s family", /* photos and words are the family's: HHBook plotSpots */
  sampleSpreads:17,
+ /* the paper pictures the family's own pet stands in, cut out of their photo (assets/cutout.js); measured on a page 952 wide. The empty scenes come from tools/cutout/make-scenes.py.
+    A page names its scene with world:, eg: is the same page with our example dog, and from: borrows another page's photo. */
+ worlds:{
+  box:{bg:"our-pet/world-box",front:"our-pet/world-box-front",cx:468,lip:606,foot:880,w:430,h:395,dip:8},
+  door:{bg:"our-pet/world-door",cx:584,foot:862,w:350,h:680},
+  house:{bg:"our-pet/world-house",cx:476,foot:815,w:620,h:310}},
  spreads:[
   [{t:"back",quote:"“{Pet} {Has} one job. Nobody gave it to {him}.”",who:"The family"},
-   {t:"cover",needs:"The best one you have of {Pet}. This book needs it: ours is a photo of our example dog.",art:"pet-cover",by:"{Sub}",alt:"A scruffy little {kind} on a round red rug, with a crayon sun and pink hearts drawn on the photo"}],
+   {t:"cover",needs:"The best one you have of {Pet}. This book needs it: ours is a photo of our example dog.",art:"pet-cover",world:"box",eg:"eg-box",by:"{Sub}",alt:"A real photo of a scruffy little {kind}, cut out and popping up from a cardboard box made of cut paper"}],
   [{t:"title",sub:"{Sub}"},
    {t:"tale",big:true,lines:["{Pet} {Has} a job.","We didn’t give it to {him}. It took us a long time to find out what it was."]}],
   [{t:"photo",src:"photo-first",slot:0,cap:"The first night",alt:"A small {kind} asleep in a cardboard box lined with a blanket, with crayon doodles of stars on the photo"},
@@ -25,14 +31,14 @@
   [{t:"tale",lines:["Then one night somebody couldn’t sleep, and saw {him}.","{Pet} came down the hall in the dark. {He} stopped at a door and looked in. Then {he} went to the next one, and looked in there.","{He} wasn’t lost. {He} was counting."]},
    {t:"tale",big:true,lines:["{CountLine}","All here.","And {he} lay down."]}],
   [{t:"tale",lines:["That was {Pet}’s job.","The spot on the couch was for keeping count.","The window was for when the number was wrong.","And this was for when it was right again."]},
-   {t:"art",full:true,src:"draw-hello",alt:"Cut-paper picture of a front door opening and a very happy pet jumping, with little hearts"}],
+   {t:"art",full:true,src:"draw-hello",world:"door",from:"cover",eg:"eg-door",alt:"The photo of the same {kind}, cut out and waiting in a red paper doorway"}],
   [{t:"tale",lines:["After that, we saw it everywhere.","On the stairs, {Pet} waited for whoever was last.","When we had company, {he} counted them, too, and looked worried until they went home."]},
    {t:"frame",slot:3,cap:"On duty",sub:"Your photo"}],
   [{t:"frame",slot:4,cap:"One sock, borrowed",sub:"Your photo"},
    {t:"tale",lines:["Once, one of us went away for a week.","{Pet} took a sock out of the laundry and slept with it.","We thought it was about the sock."]}],
   [{t:"tale",lines:["{Pet} never counted the vacuum.","We asked {him} to be fair about it. {He} left the room."]},
-   {t:"frame",slot:5,cap:"Off duty",sub:"Your photo"}],
-  [{t:"tale",img:"spot-face",lines:["{Pet} had counted on the first night, too, in the box in the kitchen.","{He} got as far as one.","That was why {he} cried."]},
+   {t:"frame",slot:5,world:"house",eg:"eg-house",cap:"Off duty",sub:"Your photo",alt:"A real photo of a sleeping {kind}, cut out and curled up in front of a little paper house at night"}],
+  [{t:"tale",img:"spot-face",example:true,lines:["{Pet} had counted on the first night, too, in the box in the kitchen.","{He} got as far as one.","That was why {he} cried."]},
    {t:"tale",img:"spot-ears",lines:["Then somebody lay down on the floor.","Two."]}],
   [{t:"tale",lines:["{Now1}","{Now2}"]},
    {t:"tale",big:true,lines:["{CountLine}","{EndLine}"]}],

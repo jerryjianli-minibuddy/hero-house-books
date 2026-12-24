@@ -404,7 +404,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{html:`<p>That night, {Kid} was in bed by ten past eight.</p><p>Downstairs, a spoon went <i>clink.</i></p><p>{Kid} heard it, and closed two eyes.</p><p>And at half past eight, very quietly, the door opened. Just a little.</p><p>The goat wrote it down.</p><p class="snd">Friday. On time: {Kid}.</p>`},{img:"g13",lay:"sju"}]
  ]}
 },
- {id:"everybodys-nose", draft:true, bed:true, back:"Nobody in this house has a nose. {Kid} knows something about it.", backEs:"En esta casa nadie tiene nariz. {Kid} sabe algo.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same story, with their name in it."], photo:"The book Nora Got Everybody's Nose on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"Nora Got Everybody's Nose", short:"Nora Got Everybody's Nose",
+ {id:"everybodys-nose", bed:true, back:"Nobody in this house has a nose. {Kid} knows something about it.", backEs:"En esta casa nadie tiene nariz. {Kid} sabe algo.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same story, with their name in it."], photo:"The book Nora Got Everybody's Nose on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"Nora Got Everybody's Nose", short:"Nora Got Everybody's Nose",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 0 to 2", card:"kidSun",
  tagline:"Somebody plays \"got your nose\" with the baby, and the baby plays it back until nobody in the house has a nose left to snore with.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 26 pages, one very short story",

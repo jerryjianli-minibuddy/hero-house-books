@@ -1302,7 +1302,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"coach-rules", team:true, set:"coach", pick:"One rule from every kid. Works without a single photo of the players.", own:true, book:true, bulk:[[1,39.5],[5,35],[10,32]], photo:"The book Coach Dan's Rules leaning on a wooden bleacher next to a baseball glove, with a copy open to two of the rules", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"Coach's Rules", short:"Coach Dan's Rules",
+ id:"coach-rules", team:true, set:"coach", pick:"One rule from every kid. Works without a single photo of the players.", own:true, book:true, bulk:[[1,39.5],[5,35],[10,32]], photo:"The book Coach Dan's Rules on a picnic table with a whistle and a plate of orange slices, with a copy open to two of the rules", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"Coach's Rules", short:"Coach Dan's Rules",
  tags:["coworkers","coach"], forLine:"For a coach, in the kids' own words", card:"office",
  tagline:"Every player writes down one rule they learned from the coach. Hardly any of them are about the sport.",
  price:79, priceNote:"Hardcover, 8.5 × 8.5 in, a rule from every player. Copies for the families from $32",
@@ -1320,7 +1320,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"coach-at-home", draft:true, team:true, set:"coach", pick:"What each kid does at home because of the coach. The quiet one. Have tissues ready.", own:true, book:true, bulk:[[1,39.5],[5,35],[10,32]], photo:"The book Coach Dan, You Should See Them at Home on a living room table in lamp light, next to an open copy", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"Coach, You Should See Them at Home", short:"Coach Dan, You Should See Them at Home",
+ id:"coach-at-home", team:true, set:"coach", pick:"What each kid does at home because of the coach. The quiet one. Have tissues ready.", own:true, book:true, bulk:[[1,39.5],[5,35],[10,32]], photo:"The book Coach Dan, You Should See Them at Home on a living room table in lamp light, with a baseball cap and a copy open to Theo and Zoe", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"Coach, You Should See Them at Home", short:"Coach Dan, You Should See Them at Home",
  tags:["coworkers","coach"], forLine:"For a coach, from the families", card:"office",
  tagline:"The coach gets them for a few hours a week. Every family tells one thing that happens at home because of it.",
  price:79, priceNote:"Hardcover, 8.5 × 8.5 in, a story from every family. Copies for the families from $32",

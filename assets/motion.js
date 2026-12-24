@@ -228,7 +228,23 @@ function turnGestures(el,go){
 /* Read to me (Jian, Dec 23): a recorded voice reads the sample and the pages turn by themselves. The reader picks who reads.
    Recordings: assets/voices/<book>/<voice>/NN.mp3, one file for each open pair of pages, counted from 00. They say the sample's own names.
    VOICES: n = pairs of pages in the sample, quiet = pairs with a picture and no words. How to record another book: tools/voices/README.md */
-const VOICES={"keys-asleep":{n:19,quiet:[11]},"clang":{n:25,quiet:[]},"other-sock":{n:12,quiet:[]}};
+const VOICES={"keys-asleep":{n:19,quiet:[11]},
+  "clang":{n:25,quiet:[]},
+  "other-sock":{n:12,quiet:[]},
+  "wave":{n:14,quiet:[10]},
+  "goes-first":{n:23,quiet:[18]},
+  "goat-reason":{n:18,quiet:[14]},
+  "goodnight-goes":{n:15,quiet:[]},
+  "a-pear":{n:23,quiet:[]},
+  "best-loser":{n:21,quiet:[10]},
+  "shh":{n:29,quiet:[26]},
+  "eight-oh-one":{n:18,quiet:[5,11]},
+  "goodnight":{n:19,quiet:[]},
+  "disappear":{n:21,quiet:[]},
+  "night-shift":{n:17,quiet:[]},
+  "one-question":{n:18,quiet:[]},
+  "old-house":{n:21,quiet:[7,10,18]},
+  "just-a-minute":{n:18,quiet:[]}};
 let readStop=null; /* only one book reads at a time */
 /* o: base = folder of the recordings, at() = pair of pages now open, total() = how many there are, go(d) = turn, named() = are the names still the sample's */
 function reader(el,id,o){

@@ -129,6 +129,17 @@ A sibling book with a page for every child changes length with the family: `page
 
 All About Our Pet, Big Sister, Big Brother and Welcome to the World have `plot:true` in their book.js. `plotSpots` in book.js then makes the spots from the book's own pages: a photo and caption for every photo page (`p<page>`, `c<page>`), the words of every story page (`w<page>`), the cover, and three notes from guests where the book has them (`m1`, `n1` and so on). Words left empty print as our story. A photo left empty prints as an empty frame that says "A place for a photo", so the pages never shift. Page numbers in the keys are spread and side, so do not reorder `sampleSpreads` once orders exist. A page of ours that states something about a real child (The Year You Were) carries `ask:"the question"` and `hint:`; `asks:[…]` does the same for each row of a `stats` page, and `theirs:"…"` on an `art` page swaps our drawing for the family's photo or a place to draw. Nobody can order while one of those questions is unanswered. Books without a way in (`own` or `plot`) are reported as "empty pages" by story-book.html and are not ready to sell.
 
+### The real pet cut out and standing in our paper pictures (`worlds`)
+
+All About Our Pet cuts the family's pet out of their photo and puts it in the book's cut-paper scenes: the box on the cover, the red door, the little house. `assets/cutout.js` does it on the visitor's own device (the model is in `assets/cutout/`), and `photos.js` asks "Does this look right?" before it goes in. The plain photo is always one tap away.
+
+- In the book's book.js, `worlds:{box:{bg,front,cx,foot,w,h,lip,dip}}` describes each empty scene, measured on a page 952 wide: `cx` and `foot` are where the pet stands, `w` and `h` the most room it may take. With `front` (a transparent picture laid over the pet) the pet stands behind `lip` and goes down `dip` below it.
+- `world:"box"` on a cover, art or photo page puts the scene there; `from:"cover"` uses the cover's photo again, so one good photo fills several pages. `eg` is the finished example for the site, made with `node tools/cutout/make-examples.cjs`.
+- `example:true` on a picture of our own dog keeps it out of a customer's book.
+- In an order, a photo with a cutout carries `cut` (the outline). Keep it in `order.json`. `order.js` draws the scene again at print size with the same code.
+- For print, put larger `world-*.webp` pictures in the `img` folder. The ones on the site are 952 px, and the order stops with "NEEDS A PERSON" while they are too small.
+- Look at every cutout before printing. A thing the pet touches (a blanket, a bicycle) can come along, and a pet cut off by the edge of the photo has a straight side.
+
 ### Paper for The Illustrator Ran Away
 
 The child draws in this book, so the inside pages have to be **uncoated**. Pencil and crayon don't hold on glossy or silk-coated paper. Ask the printer for an uncoated sheet of about 80 lb text or heavier, order one copy, and draw in it with a pencil and a crayon before the book goes on sale.

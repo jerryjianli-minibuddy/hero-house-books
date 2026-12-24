@@ -2093,3 +2093,21 @@ html.motion-full .hs-text.in>*{animation:fadeUp .5s var(--ease-out) both}html.mo
 html.motion-full .hs .lede{animation:fadeUp .8s .35s var(--ease-out) both}html.motion-full .hs-ctas{animation:fadeUp .8s .5s var(--ease-out) both}
 @media (max-width:700px){.home2 .hs{padding-top:26px}.hs h1{font-size:clamp(31px,8.8vw,42px)}.hs-stage{height:calc(var(--u)*1.26)}.hs-info{gap:6px}.hs-arrow{width:42px;height:42px}.hs-text{width:min(250px,64vw);min-height:134px}}
 @media (prefers-reduced-motion:reduce){.hs-b .front,.hs-book.mid .front s{transition:none}}
+
+/* The customer's own pet in the book's paper pictures (assets/cutout.js): the picture fills the page, and the cover's title sits on the empty paper above it. */
+.hb-world{display:block;width:100%;height:100%;object-fit:cover}
+.hb-cover.hb-paper{padding:0;display:block}.hb-cover.hb-paper>.hb-world,.hb-cover.hb-paper>.ph-own{position:absolute;inset:0}
+.hb-paper .hb-pt{position:absolute;z-index:1;top:6cqw;left:8cqw;right:8cqw;pointer-events:none;display:grid;gap:1.2cqw;justify-items:center}
+.hb .hb-cover.hb-paper .hb-booktitle,.hb-cover.hb-paper .hb-booktitle{font-size:8.2cqw;line-height:1.02;color:#28483b;text-wrap:balance;overflow-wrap:anywhere;margin:0}.hb-cover.hb-paper.long .hb-booktitle{font-size:5.6cqw!important}
+.hb-cover.hb-paper .hb-by{margin:0;color:#5b5a48;font-size:3.1cqw}
+.hb-book .hb-pg.on-paper{background:#f4eddb}.on-paper .hb-pull,.on-paper .hb-pullwho,.on-paper .hb-mark{color:#28483b!important}
+.hb-book .hb-photo.hb-paper{inset:0;padding:0;background:none;box-shadow:none;transform:none}
+.hb-book .hb-photo.hb-paper figcaption{left:0;right:0;bottom:7cqw;margin:auto;width:max-content;max-width:80cqw;background:none;box-shadow:none;transform:none;color:#28483b;padding:0}
+.pw-stage{position:relative;margin:0 auto;width:min(100%,calc(100dvh - 330px));min-width:200px;aspect-ratio:1;border-radius:4px;overflow:hidden;background:#f4eddb}.pw-stage img{display:block;width:100%;height:100%;object-fit:cover}
+.pw-stage.wait::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%) 0 0/250% 100%;animation:pwscan 1.5s linear infinite}@keyframes pwscan{from{background-position:160% 0}to{background-position:-60% 0}}
+@media (prefers-reduced-motion:reduce){.pw-stage.wait::after{animation:none;background:rgba(255,255,255,.35)}}
+@media (max-width:560px){.pw-dlg footer{flex-wrap:wrap}.pw-dlg footer [data-a="ok"]{order:-1;flex:1 0 100%}.pw-dlg footer .btn.ghost{flex:1 1 40%}}
+/* a cover whose picture is the whole front, on the home page's big book */
+.hs-book.paper .front{background:#f4eddb;padding:0}.hs-book.paper .front i{position:absolute;inset:0;border-radius:0;box-shadow:none}
+.hs-book.paper .front b{position:absolute;z-index:1;top:5.5%;left:8%;right:8%;min-height:0;justify-content:center;text-align:center;color:#28483b;font-size:calc(var(--u)*.086)}.hs-book.paper .front small{position:absolute;z-index:1;top:16.5%;left:8%;right:8%;text-align:center;color:#5b5a48}.hs-book.paper .front::before{z-index:1}
+.hb-paper .ph-own .ph-chip{top:auto;right:auto;bottom:4cqw;left:50%;transform:translateX(-50%);white-space:nowrap}.hb-photo.hb-paper .ph-own .ph-chip{bottom:auto;top:4cqw}

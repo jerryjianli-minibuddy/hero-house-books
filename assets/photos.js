@@ -10,14 +10,14 @@ const S={book:"",pics:{},words:{},sealed:{}},KEEP=14*864e5,tell=()=>document.dis
 const db=()=>new Promise((ok,no)=>{const r=indexedDB.open("hh-photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});
 async function tx(mode,f){try{const d=await db();return await new Promise((ok,no)=>{const t=d.transaction("p",mode),q=f(t.objectStore("p"));t.oncomplete=()=>{d.close();ok(q&&q.result);};t.onerror=t.onabort=()=>{d.close();no(t.error);};});}catch(e){return undefined;}}
 let wait=null;
-const save=()=>{const book=S.book;if(!book)return;clearTimeout(wait);const v={t:Date.now(),words:Object.assign({},S.words),sealed:Object.assign({},S.sealed),pics:Object.fromEntries(Object.entries(S.pics).map(([k,p])=>[k,{file:p.file,name:p.name,crop:p.crop,helper:p.helper}]))};
+const save=()=>{const book=S.book;if(!book)return;clearTimeout(wait);const v={t:Date.now(),words:Object.assign({},S.words),sealed:Object.assign({},S.sealed),pics:Object.fromEntries(Object.entries(S.pics).map(([k,p])=>[k,{file:p.file,name:p.name,crop:p.crop,helper:p.helper,cut:p.cut}]))};
   wait=setTimeout(()=>{wait=null;tx("readwrite",s=>Object.keys(v.pics).length||Object.keys(v.words).length||Object.keys(v.sealed).length?s.put(v,book):s.delete(book));},50);};
 async function use(book,slots){S.book=book;
   await tx("readwrite",s=>{const c=s.openCursor();c.onsuccess=()=>{const x=c.result;if(!x)return;if(!x.value||Date.now()-x.value.t>KEEP)x.delete();x.continue();};});
   const v=await tx("readonly",s=>s.get(book));if(!v||S.book!==book)return;
   S.words=Object.assign(typeof v.words==="string"?(v.words?{ded:v.words}:{}):v.words||{},S.words);S.sealed=Object.assign({},v.sealed,S.sealed);
   for(const k in v.pics){if(S.pics[k])continue;try{const p=v.pics[k],im=await load(p.file),url=await cut(im,p.crop);if(S.book!==book)return;if(!S.pics[k])S.pics[k]={file:p.file,name:p.name,crop:p.crop,helper:p.helper,url,src:im.src};
-      const s=(slots||[]).find(x=>x.k===k);if(s){const v=check(im,p.crop,s);Object.assign(S.pics[k],{level:v.level,text:v.text});}}catch(e){}}
+      const s=(slots||[]).find(x=>x.k===k);if(s){const v=check(im,p.crop,s);Object.assign(S.pics[k],{level:v.level,text:v.text});if(p.cut&&s.worlds)await scenes(s,S.pics[k],im,p.cut).catch(()=>{});}}catch(e){}}
   tell();}
 /* ---- the book helper (assets/advisor.js) shows many books on one page ---- */
 /* put this book's photos and words down and pick up another's */
@@ -94,8 +94,38 @@ async function open(slot,file,crop,done){
     else if(a==="turn"&&im){rot=(rot+90)%360;[cx,cy]=[1-cy,cx];lay();}
     else if(a==="other"){const i=document.createElement("input");i.type="file";i.accept="image/jpeg,image/png,image/webp";i.className="ph-file";d.append(i);i.onchange=()=>{const f=i.files[0];i.remove();if(f)take(f,null);};i.addEventListener("cancel",()=>i.remove());i.click();}
     else if(a==="ok"&&im&&!busy){busy=true;okb.disabled=true;const c=rect();try{const v=check(im,c,slot),url=await cut(im,c);shut();done({file:mine,name:mine.name||"",crop:c,url,src:im.src,level:v.level,text:v.text});}catch(x){busy=false;okb.disabled=false;say.dataset.level=2;say.textContent=L("That didn't work. Try another photo.","No funcionó. Prueba con otra foto.");}}});
+  if(slot.worlds){d.querySelector(".ph-help").textContent=L("Keep all of your pet in the picture, ears and paws too. Next, we cut them out.","Deja a toda tu mascota en la foto, con orejas y patas. Luego la recortamos.");cutter().then(H=>H.warm()).catch(()=>{});}
   fit();await take(file,crop);
 }
+/* ---- the pet cut out of the photo, standing in the book's paper pictures (assets/cutout.js, loaded only for a spot with "worlds") ----
+   p.cut is the mask, kept with the photo and sent with the order; p.scenes has a finished picture for every page that uses this photo. */
+const HERE=document.currentScript.src;let tool=null;
+const cutter=()=>tool||(tool=new Promise((ok,no)=>{const s=document.createElement("script");s.src=HERE.replace("photos.js","cutout.js");s.onload=()=>ok(window.HHCut);s.onerror=()=>{tool=null;s.remove();no(new Error("cutout"));};document.head.append(s);}));
+const drop=p=>{Object.values(p.scenes||{}).forEach(u=>URL.revokeObjectURL(u));delete p.scenes;delete p.cut;};
+const soft=(im,c,m,slot,H)=>{const [RW]=turned(im,c.rot||0),d=Math.min(...slot.worlds.map(w=>H.ppi(m,w,c.w*RW)));return d<130?{level:2,text:L("Your pet is small in this photo, so it won't print well. Pick one taken closer, or a larger file.","Tu mascota se ve pequeña en esta foto y no se imprimirá bien. Escoge una tomada más de cerca o un archivo más grande.")}:d<200?{level:1,text:L("This may print a little soft.","Puede salir un poco suave al imprimir.")}:null;};
+async function scenes(slot,p,im,cut){const H=await cutter(),m=await H.unpack(cut),cv=cropCanvas(im,p.crop,1600),all={};for(const w of slot.worlds)all[w.name]=await H.blob(await H.compose(cv,m,w,1200));
+  drop(p);p.cut=cut;p.scenes=all;const s=soft(im,p.crop,m,slot,H);if(s&&s.level>=(p.level||0))Object.assign(p,s);tell();return p;}
+/* "Does this look right?": the parent sees the cutout before it goes in, and the plain photo is always one tap away */
+async function approve(slot,p,done){if(dlg)return;const d=dlg=document.createElement("dialog");d.className="ph-dlg pw-dlg";d.setAttribute("aria-label",L("Does this look right?","¿Se ve bien?"));
+  d.innerHTML=`<form method="dialog" class="ph-in"><header><b>${L("Cutting out your photo","Recortando tu foto")}</b><button type="button" class="ph-x" data-a="close" aria-label="${L("Cancel","Cancelar")}">×</button></header>
+   <div class="pw-stage wait"><img alt="" src="${p.url}"></div><p class="ph-say" aria-live="polite">${L("This happens on your own device. The first time takes a little longer.","Esto pasa en tu propio dispositivo. La primera vez tarda un poco más.")}</p>
+   <footer><button type="button" class="btn ghost" data-a="other">${L("Pick another","Escoger otra")}</button><button type="button" class="btn ghost" data-a="plain">${L("Use the plain photo","Usar la foto normal")}</button><button type="button" class="btn" data-a="ok" disabled>${L("Yes, use it","Sí, usarla")}</button></footer></form>`;
+  document.body.append(d);d.showModal();
+  const st=d.querySelector(".pw-stage"),say=d.querySelector(".ph-say"),okb=d.querySelector('[data-a="ok"]'),hd=d.querySelector("header b");let got=null,busy=false;
+  const shut=()=>{if(dlg!==d)return;dlg=null;if(d.open)d.close();d.remove();};d.addEventListener("close",shut);d.addEventListener("submit",e=>e.preventDefault());
+  d.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b||busy)return;const a=b.dataset.a;
+    if(a==="close")shut();else if(a==="other"){shut();pick(slot,q=>approve(slot,q,done));}
+    else if(a==="plain"){shut();drop(p);done(p);}
+    else if(a==="ok"&&got){busy=true;okb.disabled=true;try{await scenes(slot,p,got.im,got.cut);}catch(x){drop(p);}shut();done(p);}});
+  const no=t=>{if(dlg!==d)return;st.classList.remove("wait");hd.textContent=L("We couldn't cut this one out","No pudimos recortar esta");say.dataset.level=1;say.textContent=t;};
+  try{const [H,im]=await Promise.all([cutter(),load(p.file)]),cv=cropCanvas(im,p.crop,1600),m=await H.find(cv),bad=H.judge(m);if(dlg!==d)return;
+    if(bad==="none")return no(L("We couldn't find a pet in it. Try another photo, or use this one as it is.","No encontramos una mascota. Prueba con otra foto o usa esta tal como está."));
+    if(bad==="close")return no(L("Your pet fills the whole picture, so there's no edge to cut along. Pick one with a little room around them, or use this one as it is.","Tu mascota llena toda la foto y no hay borde para recortar. Escoge una con un poco de espacio alrededor o usa esta tal como está."));
+    const u=await H.blob(await H.compose(cv,m,slot.worlds[0],1000));if(dlg!==d){URL.revokeObjectURL(u);return;}
+    const i=st.querySelector("img");i.onload=()=>URL.revokeObjectURL(u);i.src=u;i.alt=L("Your pet, cut out, in the book's paper picture","Tu mascota, recortada, en el dibujo de papel del libro");st.classList.remove("wait");hd.textContent=L("Does this look right?","¿Se ve bien?");got={im,cut:H.pack(m)};okb.disabled=false;okb.focus({preventScroll:true});
+    const s=soft(im,p.crop,m,slot,H);say.dataset.level=s&&s.level===2?2:bad?1:s?s.level:0;
+    say.textContent=s&&s.level===2?s.text:bad==="side"?L("Part of your pet is outside the photo, so that side looks cut straight. A photo with all of them in it works best.","Una parte de tu mascota queda fuera de la foto y ese lado se ve cortado. Funciona mejor una foto donde salga completa."):L("Look at the ears, the tail and the paws. If something is missing, try a photo with a plainer background.","Fíjate en las orejas, la cola y las patas. Si falta algo, prueba con una foto de fondo más sencillo.");}
+  catch(x){no(L("It didn't work on this device. You can use the photo as it is.","No funcionó en este dispositivo. Puedes usar la foto tal como está."));}}
 /* ---- the box to write your own words, opened by tapping them on the page ---- */
 function write(slot,now,done){if(dlg)return;const d=dlg=document.createElement("dialog"),old=S.words[slot.k]||"";d.className="ph-dlg ws-dlg";d.setAttribute("aria-label",L("Your own words","Tus propias palabras"));
   d.innerHTML=`<form method="dialog" class="ph-in"><header><b></b><button type="button" class="ph-x" data-a="close" aria-label="${L("Cancel","Cancelar")}">×</button></header><p class="ph-help"></p><textarea rows="${slot.multi?10:3}" maxlength="${slot.max}"></textarea><p class="ws-n" aria-live="off"></p>${slot.ready?`<div class="ws-alts"></div>`:""}
@@ -109,7 +139,9 @@ function write(slot,now,done){if(dlg)return;const d=dlg=document.createElement("
   d.addEventListener("close",shut);d.addEventListener("submit",e=>e.preventDefault());
   d.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;if(b.dataset.a==="ok")ok();else{shut();if(b.dataset.a==="ours")done("");}});}
 /* ---- a book's spots ---- */
-const put=k=>p=>{const o=S.pics[k];if(o)URL.revokeObjectURL(o.url);S.pics[k]=p;save();tell();};
+const put=k=>p=>{const o=S.pics[k];if(o&&o!==p){URL.revokeObjectURL(o.url);drop(o);}S.pics[k]=p;save();tell();},
+  /* a spot with paper pictures asks about the cutout first */
+  land=slot=>slot.worlds?p=>approve(slot,p,put(slot.k)):put(slot.k);
 window.HHPhotos={use,swap,stash,unstash,pick,cropCanvas,check,load,
   get:k=>S.pics[k],words:k=>S.words[k]||"",sealed:k=>!!S.sealed[k],
   seal(o){Object.assign(S.sealed,o);save();tell();},
@@ -118,10 +150,14 @@ window.HHPhotos={use,swap,stash,unstash,pick,cropCanvas,check,load,
   /* now: the words the page shows when the parent hasn't written any */
   write(slot,now){write(slot,now,t=>this.setWords(slot,t));},
   /* tap on a spot: a new photo, or the same one opened again to move it */
-  tap(slot){const p=S.pics[slot.k];p?open(slot,p.file,p.crop,put(slot.k)):pick(slot,put(slot.k));},
-  change(slot){pick(slot,put(slot.k));},
-  remove(k){const p=S.pics[k];if(!p)return;URL.revokeObjectURL(p.url);delete S.pics[k];save();tell();},
+  tap(slot){const p=S.pics[slot.k];p?open(slot,p.file,p.crop,land(slot)):pick(slot,land(slot));},
+  change(slot){pick(slot,land(slot));},
+  cutter,
+  /* the cutout, or back to the plain photo */
+  cutout(slot){const p=S.pics[slot.k];if(p)approve(slot,Object.assign({},p,{scenes:null,cut:null}),q=>{const o=S.pics[slot.k];if(o){if(o.scenes!==q.scenes)drop(o);}S.pics[slot.k]=q;save();tell();});},
+  plain(slot){const p=S.pics[slot.k];if(p){drop(p);save();tell();}},
+  remove(k){const p=S.pics[k];if(!p)return;URL.revokeObjectURL(p.url);drop(p);delete S.pics[k];save();tell();},
   fit:(slot,file,done)=>open(slot,file,null,done),
   /* what an order needs so the print file matches: the original's file name and its crop */
-  order:()=>({photos:Object.fromEntries(Object.entries(S.pics).map(([k,p])=>[k,{src:p.name,crop:p.crop}])),words:Object.fromEntries(Object.entries(Object.assign({},S.words,S.sealed)).map(([k,t])=>[k,t.trim()]))})};
+  order:()=>({photos:Object.fromEntries(Object.entries(S.pics).map(([k,p])=>[k,Object.assign({src:p.name,crop:p.crop},p.cut?{cut:p.cut}:{})])),words:Object.fromEntries(Object.entries(Object.assign({},S.words,S.sealed)).map(([k,t])=>[k,t.trim()]))})};
 })();

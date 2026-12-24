@@ -20,7 +20,7 @@ const WORRY=list("boring-day loudest-no night-shift nervous-food one-second-ouch
 const NUM=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen"];
 
 /* ---------- options: [key, label, what it says in a reason, {book: points}] ---------- */
-const WHO=[["child","A child"],["sibs","Brothers and sisters"],["baby","A new baby"],["parent","Mom or Dad"],["grand","A grandparent"],["partner","My partner"],["teach","A teacher or coach"],["work","A coworker or friend"],["family","The whole family"],["pet","A pet"],["memory","Someone we lost"]];
+const WHO=[["child","A child"],["sibs","Siblings"],["baby","A new baby"],["parent","Mom or Dad"],["grand","A grandparent"],["partner","My partner"],["teach","A teacher or coach"],["work","A coworker or friend"],["family","The whole family"],["pet","A pet"],["memory","Someone we lost"]];
 const KIND={parent:[["mom","Mom"],["dad","Dad"],["parents","Both of them, as a couple"]],grand:[["grandma","Grandma"],["grandpa","Grandpa"]],teach:[["teacher","A classroom teacher"],["arts","A dance, music or theater teacher"],["coach","A coach"]],work:[["coworker","A coworker or boss"],["friend","A friend"]]};
 const NEED=[
   ["bed","Bedtime","It's a bedtime book",{goodnight:6,"other-sock":6,"goes-first":6,"goodnight-goes":6,"goat-reason":7,"big-bedtime":5,"first-big-bedtime":5,wave:6,disappear:6,"eight-oh-one":6,"keys-asleep":6,"heard-half":6,"one-question":6,"just-a-minute":6,"old-house":4,"night-shift":4}],
@@ -292,7 +292,7 @@ function cover(g){
 const more=g=>{const p={};if(a.occ==="lunar"&&g.id==="in-my-words")p.edn="lunar";return p;};
 async function open(x,scroll){const me=++job,g=x.g,el=document.getElementById("ad-open");
   el.innerHTML=`<div class="ad-open-head"><span class="eyebrow">${x.first?"My first pick":"Also a good fit"}</span><h2 tabindex="-1">${esc(P.title(g,given(g)))}</h2>${P.title(g,given(g))===g.name?"":`<p class="ad-note">${esc(g.name)}</p>`}<p class="lede">${esc(g.tagline)}</p>${reasons(x)}
-     <p class="ad-price"><b>$${g.price}</b> ${esc(g.priceNote||"")}</p>
+     <p class="ad-price"><b>$${g.price}</b> ${esc(g.priceNote||"")}. ${S.shipLine(g.price)}</p>
      <div class="ad-row"><a class="btn lg" href="${esc(S.startUrl(g,given(g),more(g)))}">Make this one</a><a class="btn ghost" href="${esc(S.giftUrl(g,given(g),null))}">Read more about it</a></div></div>
      <div class="ad-book"><div class="book" id="ad-book" tabindex="0" aria-label="Sample pages with your names"></div></div>`;
   document.querySelectorAll("[data-look]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.look===g.id));
@@ -318,9 +318,9 @@ const whole=el=>el.querySelectorAll(".ad-cov").forEach(c=>{const l=[...c.querySe
 function cards(){const el=document.getElementById("ad-cards");if(!el)return;
   el.innerHTML=found.slice(0,all).map(x=>{const g=x.g;return `<article class="ad-card">${cover(g)}<div><h4>${esc(P.title(g,given(g)))}</h4><p>${esc(x.why[0]||g.pick||g.forLine)}${x.warn.length?`. ${esc(x.warn[0])}.`:""}</p><p class="ad-price"><b>$${g.price}</b></p><div class="ad-row"><button type="button" class="btn ghost" data-look="${g.id}" aria-pressed="${x.first}">Look inside</button><a class="btn" href="${esc(S.startUrl(g,given(g),more(g)))}" aria-label="Make ${esc(g.name)}">Make this one</a></div></div></article>`;}).join("");
   whole(el);P.storyFit(el);if(document.fonts)document.fonts.ready.then(()=>P.storyFit(el));}
-/* the Family Pack: any three of them, the second and third at half price */
+/* the Family Pack: any three of them, the second and third $10 off each */
 function pack(){const el=document.getElementById("ad-pack"),l=found.slice(0,all).map(x=>x.g).filter(g=>!g.team&&g.id!=="from-all-of-us");if(l.length<3||a.who==="memory")return;
-  el.innerHTML=`<details class="ad-pk"><summary>Buying more than one? The second and third are half off</summary><div class="fp-list" role="group" aria-label="Choose three books">${l.map(g=>`<label class="fp-opt"><input type="checkbox" value="${g.id}"><span class="fp-art" aria-hidden="true"><img src="${root}assets/img/${g.id}-sm.webp" alt="" loading="lazy"></span><span><b>${esc(g.name)}</b></span><em>$${g.price}</em></label>`).join("")}</div><div id="ad-pks" aria-live="polite"><p class="fp-total">Pick 3.</p></div></details>`;
+  el.innerHTML=`<details class="ad-pk"><summary>Buying more than one? Each extra book is $10 off</summary><div class="fp-list" role="group" aria-label="Choose three books">${l.map(g=>`<label class="fp-opt"><input type="checkbox" value="${g.id}"><span class="fp-art" aria-hidden="true"><img src="${root}assets/img/${g.id}-sm.webp" alt="" loading="lazy"></span><span><b>${esc(g.name)}</b></span><em>$${g.price}</em></label>`).join("")}</div><div id="ad-pks" aria-live="polite"><p class="fp-total">Pick 3.</p></div></details>`;
   el.addEventListener("change",()=>{const bx=[...el.querySelectorAll("input")],gs=bx.filter(b=>b.checked).map(b=>P.gift(b.value)),out=document.getElementById("ad-pks");bx.forEach(b=>{b.disabled=!b.checked&&gs.length>2;b.closest("label").classList.toggle("on",b.checked);});
     if(gs.length<3){out.innerHTML=`<p class="fp-total">Pick ${3-gs.length}${gs.length?" more":""}.</p>`;return;}
     const t=S.packTotal(gs),q="pack="+gs.map(g=>g.id).join(",");out.innerHTML=`<p class="fp-total"><b>${S.money(t)} for all three.</b> You save ${S.money(gs.reduce((s,g)=>s+g.price,0)-t)}, and shipping is free.</p><div class="ad-row">${gs.map((g,i)=>{const u=S.giftUrl(g,given(g),null);return `<a class="btn${i?" ghost":""}" href="${esc(u+(u.includes("?")?"&":"?")+q)}">${i?"":"Start with "}${esc(g.name)}</a>`;}).join("")}</div>`;});}

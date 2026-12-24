@@ -63,7 +63,7 @@ ES.vars=function(g,o){
   return x;
 };
 
-/* Each book in Spanish: name, who it's for, the short pitch, field labels and defaults, the two half-off choices and the sample book. */
+/* Each book in Spanish: name, who it's for, the short pitch, field labels and defaults, the two extra-book choices and the sample book. */
 const g={};
 g["in-my-words"]={name:"En sus propias palabras",forLine:"Para mamá, papá o un abuelo, de parte de los niños",
  tagline:"Tu hijo describe a mamá, a papá o a un abuelo con sus propias palabras. Cada respuesta va en el libro tal como la dijo, junto a sus propios dibujos.",
@@ -132,7 +132,7 @@ g["far-youve-come"]={name:"Mira hasta dónde has llegado",forLine:"Para quien se
 g["in-loving-memory"]={name:"En su memoria",forLine:"Para una familia que extraña a un abuelo, una abuela, papá o mamá",
  tagline:"Fotos de familia y los recuerdos que todos escriben, en un libro para guardar sobre un abuelo, una abuela, papá o mamá que ya no está. Una copia para la casa de cada hermano.",
  f:{Loved:["Su nombre, como le dice la familia","Abuela Rosa"],Role:["Era"],Family:["Apellido de la familia","Álvarez"]},
- pair:[["Copias para otras familias","El mismo libro para la casa de cada hermano. Cada copia extra va a mitad de precio."],["Una copia para el librero de los nietos","Su propia copia, para que los más chiquitos crezcan conociendo a {Loved}."]],
+ pair:[["Copias para otras familias","El mismo libro para la casa de cada hermano. Cada copia extra cuesta $10 menos."],["Una copia para el librero de los nietos","Su propia copia, para que los más chiquitos crezcan conociendo a {Loved}."]],
  sample:{title:"En su memoria",caption:"Libro de muestra. {Loved}, la familia {Family} y cada recuerdo son inventados.",spreads:[
   [{art:"oldPhoto"},{html:"<h4>En su memoria</h4><p class=\"small\">{Loved}, recordad{oa} por la familia {Family}</p><p>Veintitrés personas escribieron algo. Esto es lo que {Loved} fue para todos nosotros.</p>"}],
   [{html:"<p class=\"who\">Lo que siempre decía</p><p class=\"said\">\"{Saying}\"</p><p class=\"small\">Lo escribieron cuatro de los nietos, cada uno por su lado.</p>"},{art:"kitchen"}],

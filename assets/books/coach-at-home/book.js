@@ -2,7 +2,7 @@
    The idea: the coach sees the kids a few hours a week. Every family tells one thing that happens at home because of it, and the last page is what the families saw the coach do.
    kind:"home" picks the page layouts, the spots and the message to the families in assets/team.js. */
 (window.HHBooks=window.HHBooks||{})["coach-at-home"]=(()=>{const T="../thank-you-coach/";
- const b={title:"{Coach}, You Should See Them at Home",team:true,kind:"home",styles:[["team","Team colors"]],forLine:"For {Coach}",madeBy:"the families of the {Season} {Team}",
+ const b={title:"{Coach}, You Should See Them at Home",team:true,kind:"home",pics:"",styles:[["team","Team colors"]],forLine:"For {Coach}",madeBy:"the families of the {Season} {Team}",
  /* name, what happens at home, who is telling it */
  players:[
   ["Mateo","He introduces himself to the mail carrier. Every day. It’s the same mail carrier.","his grandmother"],

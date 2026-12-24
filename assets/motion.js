@@ -286,22 +286,13 @@ ready(()=>{
   /* cards that the catalog filter or other scripts add later */
   new MutationObserver(()=>{document.querySelectorAll(groups).forEach(g=>[...g.children].forEach((c,i)=>{if(!c.classList.contains("rv")){c.classList.add("rv");c.style.setProperty("--rd",Math.min(i,8)*60+"ms");}}));watch();}).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});
 
-  /* home hero: twinkling stars over the green, and the photo drifts a little slower than the page */
-  const hero=document.querySelector(".h-hero");
-  if(hero&&!reduce){
-    const copy=hero.querySelector(".h-hero-copy");
-    const stars=[[8,14,10],[22,82,7],[64,9,12],[78,72,8],[90,30,6],[45,90,9],[35,45,5]];
-    stars.forEach(([x,y,s],i)=>{const st=document.createElement("span");st.className="h-star";st.setAttribute("aria-hidden","true");st.style.cssText=`left:${x}%;top:${y}%;width:${s*2}px;height:${s*2}px;animation-delay:${i*0.7}s,${i*0.45}s`;copy.prepend(st);});
-    const img=hero.querySelector(".h-hero-photo img");
-    if(img){let t=0;const par=()=>{t=0;const y=Math.min(scrollY,900);img.style.transform=`translate3d(0,${y*0.12}px,0) scale(1.06)`;};addEventListener("scroll",()=>{if(!t)t=requestAnimationFrame(par);},{passive:true});par();}
-  }
-
   /* product cards lean toward the mouse a little */
   if(fine&&!reduce){document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card .art");document.querySelectorAll(".card .art.tilting").forEach(a=>{if(a!==c){a.classList.remove("tilting");a.style.transform="";}});if(!c)return;const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add("tilting");c.style.transform=`perspective(900px) rotateX(${-y*5}deg) rotateY(${x*7}deg) translateY(-4px)`;},{passive:true});}
 
-  /* book carousel (home hero): every book on a ring in 3D space. The one in front is big; drag or use the arrows to bring another round. */
+  /* the opening screen: one book for each category (the first on its shelf, SHELVES in site.js), one large in the middle and the next ones small beside it.
+     Drag, use the arrows, or point at a category in the menu (Jian, Dec 23: clean, high class, only the best book of each category). */
   const stage=document.getElementById("float-stage");
-  if(stage&&window.HHGifts&&!stage.querySelector(".ring")){
+  if(stage&&window.HHGifts&&!stage.querySelector(".hs-track")){
     /* real book covers: [cover art, title on the cover, small line]. A book with no cover art yet falls back to its product photo. */
     const B="assets/books/";
     const COVERS={"you-were-right":[B+"you-were-right/cover.webp","You Were Right, Dana","A full list of corrections"],"step-over":[B+"step-over/cover.webp","We Still Step Over Biscuit","13 years, and counting"],"each-other":[B+"each-other/draw-cover.webp","Nora, Sam and June, According to Each Other","Words and drawings by all of us"],"voted-to-keep":[B+"voted-to-keep/cover-3.webp","Nora, Sam and June Voted to Keep Dad","From all the kids"],"cant-find-shoe":[B+"cant-find-shoe/cover.webp","Nobody Can Find June's Shoe","For cousins"],"slowpoke":[B+"slowpoke/cover.webp","Only Nora and Sam Can Call June Slowpoke","For the youngest"],"all-did-it":[B+"all-did-it/cover.webp","Nora Did It. So Did Sam. So Did June.","For kids who stick together"],"used-to-be-quiet":[B+"used-to-be-quiet/cover.webp","It Was Quiet Until Nora, Sam and June","For loud families"],"oldest-quits":[B+"oldest-quits/cover.webp","Nora Quits","For the oldest"],"very-old":[B+"very-old/cover-3.webp","Nora, Sam and June Are Very, Very Old","For brothers and sisters"],"goodnight":[B+"goodnight/cover.webp","Goodnight, Nora","A bedtime story"],"other-sock":[B+"other-sock/cover.webp","Nora's Other Sock","For bedtime, ages 0 to 2"],"goes-first":[B+"goes-first/cover.webp","Nora Goes First","For bedtime, ages 2 to 5"],"goodnight-goes":[B+"goodnight-goes/cover.webp","Where Nora's Goodnight Went","For bedtime, ages 4 to 6"],"big-bedtime":[B+"big-bedtime/cover.webp","Nora's Big Bedtime Book","Three stories, ages 4 to 8"],"first-big-bedtime":[B+"first-big-bedtime/cover.webp","Nora's First Big Bedtime Book","Three stories, ages 1 to 4"],"goat-reason":[B+"goat-reason/cover.webp","Nora and the Goat Who Had a Reason","For bedtime, ages 6 to 8"],"everybodys-nose":[B+"everybodys-nose/cover.webp","Nora Got Everybody's Nose","For bedtime, ages 0 to 2"],"wave":[B+"wave/cover.webp","Wave, Nora!","For bedtime, ages 0 to 2"],"good-dad":[B+"good-dad/cover.webp","Good Dad!","For bedtime, ages 0 to 2"],"disappear":[B+"disappear/cover.webp","Nora Can Make Anything Disappear","For bedtime, ages 2 to 4"],"carry":[B+"carry/cover.webp","Somebody Carry Nora","For bedtime, ages 2 to 4"],"eight-oh-one":[B+"eight-oh-one/cover.webp","What Happens at 8:01","For bedtime, ages 6 to 8"],"goodnight-warm":[B+"goodnight-warm/cover.webp","Keep This Goodnight Warm","For a grandparent on the other side of the world, ages 4 to 7"],"pretending":[B+"pretending/cover.webp","Nora and Sam Are Pretending to Be Asleep","For two kids who share a room, ages 3 to 8"],"keys-asleep":[B+"keys-asleep/cover.webp","Nora Put the Keys to Bed","For bedtime, ages 1 to 4"],"one-question":[B+"one-question/cover.webp","Nora Has One Question","For bedtime, ages 5 to 8"],"just-a-minute":[B+"just-a-minute/cover.webp","Everybody Is Asleep in Nora's Bed","For bedtime, ages 3 to 6"],"old-house":[B+"old-house/cover.webp","Grandma's House Thinks Nora Is Mom","For a sleepover, ages 4 to 7"],"boring-day":[B+"boring-day/cover.webp","The Most Boring Day in the World","For a hard school goodbye"],"loudest-no":[B+"loudest-no/cover.webp","The Loudest No on Maple Street","For big, loud feelings"],"night-shift":[B+"night-shift/cover.webp","The Night Shift","For kids scared of the dark"],"nervous-food":[B+"nervous-food/cover-home.webp","The Very Nervous Broccoli","For picky eaters"],"one-second-ouch":[B+"one-second-ouch/cover-home.webp","The One-Second Ouch","For getting a shot"],"best-loser":[B+"best-loser/cover.webp","The Best Loser in the World","For kids who hate losing"],"not-a-hat":[B+"not-a-hat/cover.webp","The Potty Went to the Bank","For learning the potty"],"red-knew":[B+"red-knew/cover.webp","Nell Knew the Whole Time","A fairy tale for one"],"in-the-hair":[B+"in-the-hair/cover.webp","Olive Found a Prince in Rapunzel's Hair","A fairy tale for one"],"fairest":[B+"fairest/cover.webp","Milo Is the Fairest of Them All","A fairy tale for one"],"uh-oh":[B+"uh-oh/cover.webp","Uh-Oh, Said Otis","A fairy tale for one"],"put-him-back":[B+"put-him-back/cover.webp","“Put Him Back,” Said Ada","A fairy tale for one"],"mitten-fits":[B+"mitten-fits/cover.webp","If the Mitten Fits, Lucy","A fairy tale for one"],"sit-down":[B+"sit-down/cover.webp","“Sit Down, Mama Bear!” Said Theo","A fairy tale for one"],"still-up":[B+"still-up/cover.webp","Gus Is Still Up There","A fairy tale for one"],"terribly":[B+"terribly/cover.webp","“Terribly, Thank You,” Said Rosie","A fairy tale for one"],"crumbs-home":[B+"crumbs-home/cover.webp","Ivy and Hugo Argued the Whole Way","A fairy tale for two"],"three-houses":[B+"three-houses/cover.webp","Three Little Pigs Named Max, Lucy and Ben","A fairy tale for three"],"never-bremen":[B+"never-bremen/cover.webp","Theo, Rosa, Finn and Birdie Will Be Here Any Minute","A fairy tale for four"],"in-my-words":[B+"in-my-words/draw-cover.webp","Dad, According to Leo","In Leo's own words"],"two-sides":[B+"two-sides/draw-cover.webp","Two Sides of Us","Marcus and Dana, ten years"],
@@ -309,83 +300,80 @@ ready(()=>{
       "far-youve-come":[B+"far-youve-come/grad-cover.webp","Look How Far You've Come, Nia","Maple Street, class of 2027"],"fridge-gallery":[B+"fridge-gallery/art-rocket.webp","Maya's Year in Art","Kindergarten, by Maya, age 5"],
       "grandpas-stories":[B+"grandpas-stories/draw-cover.webp","When Grandpa Walt Was Little","Six stories, told by Grandpa"],"from-all-of-us":[B+"from-all-of-us/draw-cover.webp","For Denise, From All of Us","22 years at Bright Path"],
       "family-epic":[B+"family-epic/draw-cover.webp","The Parkers and the Gator of Caddo Lake","A comic with your names in it"],"welcome-baby":[B+"welcome-baby/draw-cover.webp","Welcome to the World, Luna","Before you, and the day you came"],
-      "in-loving-memory":[B+"in-loving-memory/draw-cover.webp","Remembering Grandma Rose","In all of our words"],"thank-you-coach":[B+"thank-you-coach/cover.webp","Thank You, Coach Dan","From the Spring 2026 Comets"],"how-we-got-coach":[B+"how-we-got-coach/draw-cover.webp","How We Got Coach Dan","The true story, told by the Comets"],"coach-rules":[B+"thank-you-coach/huddle.webp","Coach Dan’s Rules","As remembered by the Spring 2026 Comets"],"calendar":[B+"calendar/cover.webp","Maya's Art Calendar","Twelve months of her drawings"]};
+      "in-loving-memory":[B+"in-loving-memory/draw-cover.webp","Remembering Grandma Rose","In all of our words"],"thank-you-coach":[B+"thank-you-coach/cover.webp","Thank You, Coach Dan","From the Spring 2026 Comets"],"how-we-got-coach":[B+"how-we-got-coach/draw-cover.webp","How We Got Coach Dan","The true story, told by the Comets"],"coach-at-home":[B+"coach-at-home/cover.webp","Coach Dan, You Should See Them at Home","From the families of the Spring 2026 Comets"],"coach-rules":[B+"thank-you-coach/huddle.webp","Coach Dan’s Rules","As remembered by the Spring 2026 Comets"],"calendar":[B+"calendar/cover.webp","Maya's Art Calendar","Twelve months of her drawings"]};
     /* trim shape of each printed book, width x height (8.5x8.5 square, story and comic books portrait, art book, group book and calendar landscape) */
     const SHAPE={"grandpas-stories":[.8,1.04],"family-epic":[.68,1.04],"two-sides":[.8,1],"fridge-gallery":[1.22,.95],"from-all-of-us":[1.22,.95],"calendar":[1.25,.97]};
-    const HAVE=new Set(["you-were-right","step-over","each-other","never-bremen","thank-you-coach","coach-rules","how-we-got-coach","cant-find-shoe","slowpoke","all-did-it","voted-to-keep","used-to-be-quiet","oldest-quits","very-old","goodnight","goes-first","other-sock","goodnight-goes","goat-reason","big-bedtime","first-big-bedtime","everybodys-nose","wave","good-dad","disappear","carry","eight-oh-one","goodnight-warm","pretending","keys-asleep","one-question","just-a-minute","old-house","boring-day","loudest-no","night-shift","nervous-food","one-second-ouch","best-loser","not-a-hat","grandpas-stories","from-all-of-us","family-epic","welcome-baby","in-loving-memory","in-my-words","two-sides","our-pet","big-sibling","the-year-you-were","far-youve-come","fridge-gallery"]);
-    const COLORS=["#c94f2c","#1f2a4d","#6f9282","#e0a21b","#1d5550","#b4475f","#3d5a80","#8a5a3c"];
+    const HAVE=new Set(["you-were-right","step-over","each-other","never-bremen","thank-you-coach","coach-rules","how-we-got-coach","coach-at-home","cant-find-shoe","slowpoke","all-did-it","voted-to-keep","used-to-be-quiet","oldest-quits","very-old","goodnight","goes-first","other-sock","goodnight-goes","goat-reason","big-bedtime","first-big-bedtime","everybodys-nose","wave","good-dad","disappear","carry","eight-oh-one","goodnight-warm","pretending","keys-asleep","one-question","just-a-minute","old-house","boring-day","loudest-no","night-shift","nervous-food","one-second-ouch","best-loser","not-a-hat","grandpas-stories","from-all-of-us","family-epic","welcome-baby","in-loving-memory","in-my-words","two-sides","our-pet","big-sibling","the-year-you-were","far-youve-come","fridge-gallery"]);
     const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-    /* the front of the ring shows the whole range (Jian: not too babyish): an older kid's story in front, a book for Dad and one for a couple two places to each side, where they show.
-       LEAD goes out to the right, TAIL sits on the left; every other book lands in between, at the back. */
-    const LEAD=["goat-reason","loudest-no","two-sides","best-loser","grandpas-stories","far-youve-come"],TAIL=["fridge-gallery","family-epic","one-question","in-my-words","the-year-you-were"];
-    const pick=l=>l.map(id=>window.HHGifts.find(g=>g.id===id)).filter(Boolean);
-    const shown=[...pick(LEAD),...window.HHGifts.filter(g=>!LEAD.includes(g.id)&&!TAIL.includes(g.id)),...pick(TAIL)];
-    const items=shown.map(g=>({id:g.id,name:g.name,href:"gifts/"+g.id+".html",start:"start.html?gift="+g.id,price:g.price,line:(g.forLine||"")+(HHReady.takesPhotos(g)?" · Add your photos":"")}));
-    const first=0;
-    const n=items.length,step=360/n;
-    const ring=document.createElement("div");ring.className="ring";
-    const books=items.map((it,i)=>{const cv=COVERS[it.id]||[null,it.name,""],img=HAVE.has(it.id)?cv[0]:"assets/img/"+it.id+"-sm.webp",title=cv[1],sub=cv[2];
-      const el=document.createElement("div");el.className="rb";const sh=SHAPE[it.id]||[1,1];el.style.setProperty("--bk",COLORS[i%COLORS.length]);el.style.setProperty("--aw",sh[0]);el.style.setProperty("--ah",sh[1]);
-      el.innerHTML=`<div class="b3" aria-hidden="true"><div class="f front cov"><b>${esc(title)}</b><i data-bg="${img}"></i><small>${esc(sub)}</small><em>Hero House</em></div><div class="f back"><span>${esc(it.name)}</span></div><div class="f spine"><span>${esc(it.name)}</span></div><div class="f edge"></div><div class="f top"></div><div class="f bottom"></div></div>`;
-      ring.appendChild(el);return el;});
-    stage.prepend(ring);
-    /* covers load as the ring brings them into sight, from the small copies (tools/covers); the full picture stands in if there isn't one */
+    /* the order around the circle: the first is in the middle when the page opens, the next ones to its right, the last ones to its left. Each cover has its own deep color, none of them the green behind. */
+    const CAST=[["bedtime","#1b2540"],["parents","#a8452c"],["couples","#6d7f8c"],["family","#84502c"],["siblings","#5a2f45"],["thanks","#24476e"],["hard-things","#8f2f2f"],["baby","#a5806a"],["pets","#4f5d3a"],["memory","#6b6577"],["grandparents","#3a322d"],["art","#c2892b"],["birthday","#b4566a"]];
+    /* what the big book is for, in plain words: one line per book. A book without a line shows its forLine from gifts.js. */
+    const USES={"goat-reason":"A bedtime story for ages 6 to 8, with your child in it","in-my-words":"Your child describes Mom or Dad, word for word","two-sides":"You both answer the same questions, side by side","family-epic":"A comic about a family trip, with your names in it","fridge-gallery":"A year of your child's drawings in one book","very-old":"One funny story with all of your kids in it","thank-you-coach":"A thank-you from every kid on the team","loudest-no":"A funny story for big, loud feelings, ages 3 to 7","welcome-baby":"Tells your baby what happened before they came","our-pet":"All about your dog or cat","in-loving-memory":"Everybody's memories of somebody you miss","grandpas-stories":"A grandparent's own stories, in their words","the-year-you-were":"The year your child just had, for their birthday"};
+    const items=CAST.map(([id,color])=>{const g=window.HHGifts.find(x=>x.id===HHReady.shelf(id)[0]);return g&&{id:g.id,shelf:id,kind:HHReady.shelfName(id),color,name:g.name,use:USES[g.id]||g.forLine,href:`gifts/${g.id}.html`,price:g.price};}).filter(Boolean);
+    const n=items.length,track=document.createElement("div");track.className="hs-track";
+    const books=items.map(it=>{const cv=COVERS[it.id]||[null,it.name,""],img=HAVE.has(it.id)?cv[0]:`assets/img/${it.id}-sm.webp`,sh=SHAPE[it.id]||[1,1],el=document.createElement("div");el.className=`hs-book${sh[0]>1?" wide":""}`;
+      el.style.setProperty("--bk",it.color);el.style.setProperty("--aw",sh[0]);el.style.setProperty("--ah",sh[1]);
+      el.innerHTML=`<div class="hs-shadow"></div><div class="hs-tag" aria-hidden="true">${esc(it.kind)}</div><div class="hs-b" aria-hidden="true"><div class="f page"><b>${esc(cv[1])}</b><em>Hero House</em></div><div class="f spine"></div><div class="f edge"></div><div class="f bottom"></div><div class="f front"><b>${esc(cv[1])}</b><i data-bg="${img}"></i><small>${esc(cv[2])}</small><s></s></div></div>`;
+      track.appendChild(el);return el;}),inner=books.map(b=>b.querySelector(".hs-b")),shade=books.map(b=>b.querySelector(".hs-shadow")),tags=books.map(b=>b.querySelector(".hs-tag"));
+    stage.prepend(track);
+    /* covers load as they come near the middle, from the small copies (tools/covers); the full picture stands in if there isn't one */
     const dress=b=>{const i=b.querySelector("[data-bg]");if(!i)return;const full=i.dataset.bg,sm=full.replace(/^assets\/books\/([\w-]+)\/([\w-]+)\.webp$/,"assets/covers/$1--$2.webp"),im=new Image();i.removeAttribute("data-bg");
       im.onload=()=>{i.style.backgroundImage=`url(${im.src})`;};im.onerror=()=>{im.onerror=null;i.style.backgroundImage=`url(${full})`;};im.src=sm;};
-    const info=document.createElement("div");info.className="ring-info";info.setAttribute("aria-live","polite");
-    info.innerHTML=`<button type="button" class="ring-arrow" data-d="-1" aria-label="Previous book">‹</button><div class="ring-text"><b></b><span></span><div class="ring-ctas"><a class="btn light"></a><a class="ring-link">See inside</a></div></div><button type="button" class="ring-arrow" data-d="1" aria-label="Next book">›</button>`;
+    const info=document.createElement("div");info.className="hs-info";info.setAttribute("aria-live","polite");
+    info.innerHTML=`<button type="button" class="hs-arrow" data-d="-1" aria-label="Previous book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><a class="hs-text"><small></small><b></b><span></span></a><button type="button" class="hs-arrow" data-d="1" aria-label="Next book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>`;
     stage.after(info);
-    const iT=info.querySelector(".ring-text"),iB=iT.querySelector("b"),iS=iT.querySelector("span"),iGo=iT.querySelector(".btn"),iSee=iT.querySelector(".ring-link");
-    let ang=-first*step,target=ang,vel=0,drag=null,moved=0,raf=0,cur=-1,R=300,u=150,idleT=0,hover=false,t0=performance.now();
-    const size=()=>{const W=stage.clientWidth;u=Math.round(Math.max(132,Math.min(250,W*.27)));R=Math.round(Math.min(W*.52,u*2.6));stage.style.setProperty("--u",u+"px");stage.style.setProperty("--R",R+"px");};
-    /* every book has a place on the ring: slot is where it is now, home is where it is going, order says which book is at each place */
-    let order=items.map((_,i)=>i),lit=null;const slot=items.map((_,i)=>i),home=items.map((_,i)=>i);
-    const wrap=d=>((d+n/2)%n+n)%n-n/2,place=o=>{order=o;o.forEach((b,at)=>{home[b]=at;});if(reduce)home.forEach((h,i)=>{slot[i]=h;});};
-    const idx=a=>order[((Math.round(-a/step)%n)+n)%n];
-    const showInfo=i=>{if(i===cur)return;cur=i;const it=items[i];iT.classList.remove("in");void iT.offsetWidth;
-      iB.textContent=it.name;iS.textContent=it.line;iGo.textContent=`Personalize · $${it.price}`;iGo.href=it.start;iSee.href=it.href;iT.classList.add("in");
-      books.forEach((b,k)=>b.classList.toggle("front",k===i));};
-    /* the book in front gets a little bigger still while its category is under the mouse */
-    let grow=0;
-    const paint=now=>{grow+=((lit?.16:0)-grow)*(reduce?1:.13);const sway=reduce?0:Math.sin((now-t0)/1400)*6;
-      books.forEach((b,i)=>{const far=wrap(home[i]-slot[i]);slot[i]=Math.abs(far)<.004?home[i]:slot[i]+far*.13;let th=(slot[i]*step+ang)%360;if(th>180)th-=360;if(th<-180)th+=360;const r=th*Math.PI/180;
-        const x=Math.sin(r)*R,z=(Math.cos(r)-1)*R*.9+Math.max(0,1-Math.abs(th)/step)*u*.5,y=(1-Math.cos(r))*-u*.42,near=Math.max(0,1-Math.abs(th)/step),s=1+near*(.55+grow);
-        const ry=th*.8+(near>.6?sway:0);
-        b.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) scale(${s.toFixed(3)})`;
-        b.style.zIndex=String(500+Math.round(z));const at=Math.abs(th);b.style.opacity=String(at>100?0:at>70?1-(at-70)/30:1);b.style.visibility=at>100?"hidden":"visible";if(at<=100)dress(b);});
-      showInfo(idx(ang));};
-    const loop=now=>{if(!drag){if(Math.abs(vel)>.05){ang+=vel;vel*=.93;target=Math.round(ang/step)*step;}else{vel=0;ang+=(target-ang)*.12;}}
-      paint(now);if(!drag&&Math.abs(vel)<.05&&Math.abs(target-ang)<.02&&reduce){raf=0;return;}raf=requestAnimationFrame(loop);};
-    const kick=()=>{if(!raf)raf=requestAnimationFrame(loop);};
-    const go=d=>{vel=0;target=Math.round(target/step)*step-d*step;if(reduce)ang=target;kick();bump();};
-    /* turns on its own every few seconds until someone touches it */
-    let auto=!reduce;const bump=()=>{auto=false;};
-    setInterval(()=>{if(auto&&!hover&&!lit&&!drag&&!document.hidden&&inView)go(1),auto=true;},4200);
-    let inView=true;new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;if(inView)kick();else{cancelAnimationFrame(raf);raf=0;}})).observe(stage);
-    info.querySelectorAll(".ring-arrow").forEach(btn=>btn.addEventListener("click",()=>go(+btn.dataset.d)));
-    stage.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hover=true;});stage.addEventListener("pointerleave",()=>{hover=false;});
-    stage.addEventListener("pointerdown",e=>{drag={x:e.clientX,t:performance.now(),el:e.target.closest(".rb")};moved=0;vel=0;bump();stage.setPointerCapture(e.pointerId);kick();});
-    stage.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,now=performance.now(),dt=Math.max(16,now-drag.t);moved+=Math.abs(dx);
-      const k=step/(u*1.1);ang+=dx*k;vel=dx*k*(16/dt);drag.x=e.clientX;drag.t=now;});
-    const end=()=>{if(!drag)return;const el=drag.el;drag=null;vel=Math.max(-8,Math.min(8,vel));
-      if(moved<6&&el){const i=books.indexOf(el);if(i===cur){location.href=items[i].href;return;}const d=wrap(home[i]-home[cur]);vel=0;target=Math.round(target/step)*step-d*step;if(reduce)ang=target;}
-      else target=Math.round((ang+vel*12)/step)*step;kick();};
-    stage.addEventListener("pointerup",end);stage.addEventListener("pointercancel",()=>{drag=null;target=Math.round(ang/step)*step;kick();});
-    /* a category in the menu brings its books to the front of the ring and dims the rest. The way from the menu down to the ring keeps them there; leaving both puts every book back. */
-    const light=id=>{clearTimeout(offT);if(lit===id)return;const ids=(HHReady.shelf(id)||[]).map(x=>items.findIndex(it=>it.id===x)).filter(i=>i>=0);if(!ids.length)return;
-      lit=id;vel=0;target=Math.round(target/step)*step;const c=((Math.round(-target/step)%n)+n)%n,o=Array(n).fill(-1);
-      ids.slice(0,11).forEach((b,k)=>{const at=k%2?(k+1)/2:-k/2;o[((c+at)%n+n)%n]=b;});
-      const rest=items.map((_,i)=>i).filter(i=>!o.includes(i));let r=0;for(let k=0;k<n;k++)if(o[k]<0)o[k]=rest[r++];
-      place(o);stage.classList.add("lit");books.forEach((b,i)=>b.classList.toggle("on",ids.includes(i)));kick();};
-    const unlight=()=>{if(!lit)return;lit=null;place(items.map((_,i)=>i));stage.classList.remove("lit");books.forEach(b=>b.classList.remove("on"));kick();};
-    let offT=0;const off=ms=>{clearTimeout(offT);offT=setTimeout(()=>{if(drag){off(400);return;}unlight();},ms);};
+    const txt=info.querySelector(".hs-text"),[tK,tB,tS]=txt.children;
+    /* pos = which book is in the middle, as a number that glides. A spring moves it, so a new target in mid-move bends the path instead of restarting it. */
+    let pos=0,vel=0,target=0,soft=70,drag=null,moved=0,raf=0,last=0,cur=-1,u=300,W=1200,intro=reduce?1:0,grow=0,lit=false,over=false,inView=true,auto=!reduce,tx=0,ty=0,rx=0,ry=0;
+    const wrap=d=>((d+n/2)%n+n)%n-n/2,at=p=>((Math.round(p)%n)+n)%n;
+    const size=()=>{W=stage.clientWidth;const phone=W<700;u=Math.round(phone?Math.min(W*.6,290):Math.max(230,Math.min(W*.27,innerHeight*.385,380)));stage.style.setProperty("--u",u+"px");};
+    const say=i=>{if(i===cur)return;cur=i;const it=items[i];txt.classList.remove("in");void txt.offsetWidth;tK.textContent=it.kind;tB.textContent=it.use;tS.textContent=`See ${it.name} ·\u00a0$${it.price}`;txt.href=it.href;txt.classList.add("in");books.forEach((b,k)=>b.classList.toggle("mid",k===i));};
+    /* where a book stands, d places from the middle: 1 = right next to it */
+    const mix=(a,b,t)=>a+(b-a)*t,LANES=[[0,1],[.93,.6],[1.53,.46],[2.02,.38]],lane=a=>{const i=Math.min(2,Math.floor(a)),t=Math.min(1,a-i);return[mix(LANES[i][0],LANES[i+1][0],t),mix(LANES[i][1],LANES[i+1][1],t)];};
+    /* a wide or enlarged book in the middle pushes the others out, so they never touch */
+    const wide=items.map(it=>(SHAPE[it.id]||[1])[0]);
+    const paint=()=>{const push=items.reduce((p,_,i)=>p+Math.max(0,1-Math.abs(wrap(i-pos)))*Math.max(0,wide[i]*(1+grow)-1)/2,0);books.forEach((b,i)=>{const d=wrap(i-pos),a=Math.abs(d),side=Math.sign(d),[lx,ls]=lane(a),mid=Math.max(0,1-a),op=Math.max(0,Math.min(1,2.9-a))*(a<.5?1:Math.min(1,intro*1.4));
+        if(op<=0){b.style.visibility="hidden";return;}
+        if(a<3.2)dress(b);
+        const s=ls*(1+mid*grow)*(.94+.06*intro),x=side*(lx+push*Math.min(1,a))*u*intro,turn=-side*Math.min(1,a)*24+mid*ry;
+        b.style.visibility="visible";b.style.opacity=op.toFixed(3);b.style.zIndex=String(100-Math.round(a*10));
+        b.style.transform=`translate3d(${x.toFixed(2)}px,0,0) scale(${s.toFixed(4)})`;
+        inner[i].style.transform=`rotateX(${(mid*rx).toFixed(2)}deg) rotateY(${turn.toFixed(2)}deg)`;shade[i].style.opacity=(.35+.65*mid).toFixed(2);
+        /* the collection's name under a small book: same type size at any scale, and only when all of it fits on the screen. The big book has its name below, larger. */
+        const room=W/2-Math.abs(x)-Math.max(u*ls*.5,62);tags[i].style.transform=`scale(${(1/s).toFixed(4)})`;tags[i].style.opacity=(Math.max(0,1-mid*2.2)*Math.max(0,Math.min(1,room/16+1))*Math.max(0,Math.min(1,intro*2-1))).toFixed(2);});
+      say(at(pos));};
+    const loop=now=>{const dt=Math.min(.034,(now-(last||now))/1000);last=now;
+      for(let k=0;k<2;k++){const h=dt/2;if(!drag){vel+=(soft*(target-pos)-2*Math.sqrt(soft)*vel)*h;pos+=vel*h;}}
+      const ease=1-Math.exp(-dt*9);intro+=(1-intro)*(1-Math.exp(-dt*3.6));grow+=((lit?.12:0)-grow)*ease;rx+=(tx-rx)*ease;ry+=(ty-ry)*ease;
+      const still=!drag&&Math.abs(target-pos)<.0006&&Math.abs(vel)<.002&&1-intro<.001&&Math.abs((lit?.12:0)-grow)<.0006&&Math.abs(tx-rx)+Math.abs(ty-ry)<.02;
+      if(still){pos=target;intro=1;}paint();if(still){raf=0;last=0;}else raf=requestAnimationFrame(loop);};
+    const kick=()=>{if(reduce){pos=target;vel=0;grow=lit?.12:0;paint();return;}if(!raf&&inView){last=0;raf=requestAnimationFrame(loop);}};
+    const go=(d,k=70)=>{soft=k;target=Math.round(target)+d;kick();},show=i=>go(Math.round(wrap(i-target)),46);
+    /* moves on by itself, slowly, until someone uses it */
+    setInterval(()=>{if(auto&&!over&&!lit&&!drag&&!document.hidden&&inView)go(1,16);},5200);
+    new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;if(inView)kick();else{cancelAnimationFrame(raf);raf=0;}})).observe(stage);
+    info.querySelectorAll(".hs-arrow").forEach(b=>b.addEventListener("click",()=>{auto=false;go(+b.dataset.d);}));
+    /* the book in the middle leans toward the mouse and opens its cover a little (style.css) */
+    const front=e=>{const b=e.target.closest(".hs-book");return b&&books.indexOf(b)===cur;};
+    stage.addEventListener("pointermove",e=>{
+      if(drag){const dx=e.clientX-drag.x,now=performance.now(),dt=Math.max(8,now-drag.t)/1000,k=dx/(u*.93);moved+=Math.abs(dx);pos-=k;vel=vel*.6-k/dt*.4;drag.x=e.clientX;drag.t=now;kick();return;}
+      if(e.pointerType!=="mouse"||reduce)return;const r=stage.getBoundingClientRect();ty=((e.clientX-r.left)/r.width-.5)*22;tx=-((e.clientY-r.top)/r.height-.5)*9;stage.classList.toggle("peek",!!front(e));kick();});
+    stage.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")over=true;});
+    stage.addEventListener("pointerleave",()=>{over=false;tx=ty=0;stage.classList.remove("peek");kick();});
+    stage.addEventListener("pointerdown",e=>{if(e.button||drag)return;drag={x:e.clientX,t:performance.now(),el:e.target.closest(".hs-book")};moved=0;vel=0;auto=false;stage.classList.remove("peek");stage.setPointerCapture(e.pointerId);});
+    const end=ok=>{if(!drag)return;const el=drag.el,idle=performance.now()-drag.t>90;drag=null;if(idle)vel=0;
+      if(ok&&moved<6){const i=books.indexOf(el);if(i===cur&&i>=0){location.href=items[i].href;return;}if(i>=0){show(i);return;}}
+      vel=Math.max(-9,Math.min(9,vel));soft=70;target=Math.round(pos+vel*.16);kick();};
+    stage.addEventListener("pointerup",()=>end(true));stage.addEventListener("pointercancel",()=>end(false));
+    /* a category in the menu brings its book to the middle, larger. The way down to the book keeps it that way. */
+    let offT=0;const light=id=>{const i=items.findIndex(it=>it.shelf===id);if(i<0)return;clearTimeout(offT);lit=true;show(i);},off=ms=>{clearTimeout(offT);offT=setTimeout(()=>{lit=false;kick();},ms);};
     document.querySelectorAll('.site-head .nav a[href*="#"]').forEach(a=>{const id=a.getAttribute("href").split("#")[1];let onT=0;
       a.addEventListener("pointerenter",e=>{if(e.pointerType!=="mouse")return;clearTimeout(onT);onT=setTimeout(()=>light(id),lit?40:90);});
       a.addEventListener("pointerleave",()=>{clearTimeout(onT);off(700);});
       a.addEventListener("focus",()=>{if(a.matches(":focus-visible"))light(id);});a.addEventListener("blur",()=>off(200));});
     [stage,info].forEach(el=>{el.addEventListener("pointerenter",()=>clearTimeout(offT));el.addEventListener("pointerleave",()=>off(700));});
-    size();ang=target=-first*step;paint(performance.now());kick();
-    let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{size();kick();},120);});
+    size();paint();kick();
+    let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{size();paint();kick();},120);});
   }
 });
 })();

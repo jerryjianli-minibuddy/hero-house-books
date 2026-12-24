@@ -1470,7 +1470,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"three-houses", siblings:true, set:"siblings", pick:"For three of them, and every one is right", multi:true, draft:true, sibSize:3, sibCard:["For three of them","Three little pigs with your three names. It takes all three houses to stop the wolf."], back:"Everybody knows the brick house was the good one. Everybody forgot that you can't burn a brick.", gcopy:true, name:"The Three Little Pigs You Know", short:"The Three Little Pigs You Know",
+ id:"three-houses", siblings:true, set:"siblings", pick:"For three of them, and every one is right", multi:true, sibSize:3, sibCard:["For three of them","Three little pigs with your three names. It takes all three houses to stop the wolf."], photo:"The book Three Little Pigs Named Max, Lucy and Ben on a bedroom table beside a warm lamp, with a copy open to a wolf blowing down a straw house", back:"Everybody knows the brick house was the good one. Everybody forgot that you can't burn a brick.", gcopy:true, name:"The Three Little Pigs You Know", short:"The Three Little Pigs You Know",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for three siblings, ages 3 to 8", card:"kidSun",
  tagline:"One of your three is always done first. One has the big ideas. One will not be rushed. Now they're pigs, and there's a wolf on the roof, and it's going to take all three houses to stop him.",
  price:49, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 42 pages, one story",

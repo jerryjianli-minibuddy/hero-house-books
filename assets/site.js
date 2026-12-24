@@ -1046,7 +1046,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12240815",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12240830",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});

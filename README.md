@@ -6,3 +6,8 @@ A sandbox for trying gift-book ideas. Every person, quote and drawing on it is m
 - `gifts/`: one page per gift idea, each with a sample book you can page through
 - `gallery/maya.html`: a sample kids' art gallery
 - `assets/`: styles, sample drawings (`art.js`), gift texts (`gifts.js`) and page rendering (`site.js`)
+
+## After adding or changing a book
+
+- `python3 tools/covers/make-small.py` makes the small covers the home page loads first.
+- `node tools/meta/make-meta.mjs` writes each page's title, description and shared-link picture.

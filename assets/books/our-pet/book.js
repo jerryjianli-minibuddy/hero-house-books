@@ -3,10 +3,11 @@
    {EndLines} switch for Forever. The family fills in the name, how many people the pet counts, the worst crime and the years. Biscuit is made up. */
 (window.HHBooks=window.HHBooks||{})["our-pet"]={
  title:"{Title}",
+ plot:true, forLine:"For everybody {Pet} counted", madeBy:"{Pet}’s family", /* photos and words are the family's: HHBook plotSpots */
  sampleSpreads:17,
  spreads:[
   [{t:"back",quote:"“{Pet} {Has} one job. Nobody gave it to {him}.”",who:"The family"},
-   {t:"cover",art:"pet-cover",by:"{Sub}",alt:"A scruffy little {kind} on a round red rug, with a crayon sun and pink hearts drawn on the photo"}],
+   {t:"cover",needs:"The best one you have of {Pet}. This book needs it: ours is a photo of our example dog.",art:"pet-cover",by:"{Sub}",alt:"A scruffy little {kind} on a round red rug, with a crayon sun and pink hearts drawn on the photo"}],
   [{t:"title",sub:"{Sub}"},
    {t:"tale",big:true,lines:["{Pet} {Has} a job.","We didn’t give it to {him}. It took us a long time to find out what it was."]}],
   [{t:"photo",src:"photo-first",slot:0,cap:"The first night",alt:"A small {kind} asleep in a cardboard box lined with a blanket, with crayon doodles of stars on the photo"},

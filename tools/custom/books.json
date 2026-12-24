@@ -1,0 +1,50 @@
+{
+ "best-loser": {
+  "prompts": "one-hard-thing/manuscripts/best-loser-v2.md",
+  "hero": "the CHILD",
+  "keep": "the fox-orange hoodie with the hood down, two tall floppy fox ears on a headband (the ears still show the mood), jeans and brick red sneakers",
+  "hair": "Hood down, so the child's own hair shows; the fox ears are on a headband."
+ },
+ "old-house": {
+  "prompts": "bedtime/prompts/old-house.md",
+  "hero": "the child",
+  "keep": "the nightcap and the clothes from the prompts",
+  "hair": "Keep the hood: it has a job in the story. Let the child's own hair show at its edge (fringe, curls, braids) so the child is recognizable; ignore any line in the prompts that says no hair may show."
+ },
+ "goat-reason": {
+  "prompts": "bedtime/prompts/goat-reason.md",
+  "hero": "the child",
+  "keep": "the clothes from the prompts",
+  "hair": "Keep the hood: it has a job in the story. Let the child's own hair show at its edge (fringe, curls, braids) so the child is recognizable; ignore any line in the prompts that says no hair may show."
+ },
+ "keys-asleep": {
+  "prompts": "bedtime/prompts/keys-asleep.md",
+  "hero": "the toddler",
+  "keep": "the clothes from the prompts",
+  "hair": "Keep the hood: it has a job in the story. Let the child's own hair show at its edge (fringe, curls, braids) so the child is recognizable; ignore any line in the prompts that says no hair may show."
+ },
+ "one-question": {
+  "prompts": "bedtime/prompts/one-question.md",
+  "hero": "the child",
+  "keep": "the shark suit from the prompts",
+  "hair": "Keep the hood: it has a job in the story. Let the child's own hair show at its edge (fringe, curls, braids) so the child is recognizable; ignore any line in the prompts that says no hair may show."
+ },
+ "just-a-minute": {
+  "prompts": "bedtime/prompts/just-a-minute.md",
+  "hero": "the child",
+  "keep": "the frog suit from the prompts",
+  "hair": "Keep the hood: it has a job in the story. Let the child's own hair show at its edge (fringe, curls, braids) so the child is recognizable; ignore any line in the prompts that says no hair may show."
+ },
+ "goes-first": {
+  "prompts": "bedtime/prompts/goes-first.md",
+  "hero": "the child",
+  "keep": "the clothes from the prompts",
+  "hair": "Keep the hood: it has a job in the story. Let the child's own hair show at its edge (fringe, curls, braids) so the child is recognizable; ignore any line in the prompts that says no hair may show."
+ },
+ "other-sock": {
+  "prompts": "bedtime/prompts/other-sock.md",
+  "hero": "the baby",
+  "keep": "the clothes and the striped sock from the prompts",
+  "hair": "Keep the hood: it has a job in the story. Let the child's own hair show at its edge (fringe, curls, braids) so the child is recognizable; ignore any line in the prompts that says no hair may show."
+ }
+}

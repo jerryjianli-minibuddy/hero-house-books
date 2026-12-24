@@ -1,0 +1,30 @@
+// Gives every page its own name, one-line description and picture for search results and shared links.
+// node tools/meta/make-meta.mjs            writes them into gifts/*.html and the pages listed below
+// node tools/meta/make-meta.mjs --check    changes nothing; exits 1 if a page is out of date
+// Run it after adding a book or changing its name, tagline, price or photo. When the shop gets its own address, change SITE and run it again.
+import fs from 'fs';import path from 'path';import vm from 'vm';import {fileURLToPath} from 'url';
+const SITE='https://jerryjianli-minibuddy.github.io/hero-house-books/',SHOP='Hero House Books';
+const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'../..'),check=process.argv.includes('--check');
+const w={location:{hostname:'',search:''}};w.window=w;vm.createContext(w);vm.runInContext(fs.readFileSync(path.join(root,'assets/gifts.js'),'utf8'),w);
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const cut=(t,n=155)=>{t=t.replace(/\s+/g,' ').trim();if(t.length<=n)return t;const s=t.slice(0,n+1),e=Math.max(s.lastIndexOf('. '),s.lastIndexOf('? '));return e>70?s.slice(0,e+1):s.slice(0,s.lastIndexOf(' ')).replace(/[,;:]$/,'')+'…';};
+const block=({title,desc,url,img,product})=>`<!-- meta: written by tools/meta/make-meta.mjs -->
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta property="og:site_name" content="${SHOP}"><meta property="og:type" content="${product?'product':'website'}"><meta property="og:url" content="${url}">
+<meta property="og:title" content="${esc(title.replace(` | ${SHOP}`,''))}"><meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${img}"><meta name="twitter:card" content="summary_large_image">
+<!-- /meta -->`;
+let stale=[];
+function put(file,m){const p=path.join(root,file);let s=fs.readFileSync(p,'utf8');const b=block(m);
+  const next=/<!-- meta:[\s\S]*?<!-- \/meta -->/.test(s)?s.replace(/<!-- meta:[\s\S]*?<!-- \/meta -->/,()=>b):s.replace(/<meta name="description"[^>]*>\n?/,'').replace(/<title>[\s\S]*?<\/title>/,()=>b);
+  if(next!==s){stale.push(file);if(!check)fs.writeFileSync(p,next);}}
+const photo=id=>{for(const f of [`assets/img/${id}.webp`,`assets/books/${id}/cover.webp`])if(fs.existsSync(path.join(root,f)))return SITE+f;return SITE+'assets/img/home-grandma.webp';};
+let n=0;
+for(const g of w.HHGifts){const f=`gifts/${g.id}.html`;if(!fs.existsSync(path.join(root,f)))continue;n++;
+  put(f,{title:`${g.name}, a personalized book | ${SHOP}`,desc:cut(g.tagline),url:SITE+f,img:photo(g.id),product:true});}
+put('index.html',{title:`Personalized hardcover books for the people you love | ${SHOP}`,desc:'Finished stories with their name, your words and your own photos in them. For kids, parents, grandparents and couples. See every page before you pay.',url:SITE,img:SITE+'assets/img/home-grandma.webp'});
+put('help.html',{title:`Shipping, changes and your photos | ${SHOP}`,desc:"What shipping costs, what you can change, when you get your money back, and what happens to your family's photos.",url:SITE+'help.html',img:SITE+'assets/img/home-grandma.webp'});
+put('choose.html',{title:`Find the right book for them | ${SHOP}`,desc:"Answer a few quick questions, add a photo if you like, and see the books that fit, with their name in them.",url:SITE+'choose.html',img:SITE+'assets/img/chooser.webp'});
+console.log(`${n} books checked, ${stale.length} page${stale.length===1?'':'s'} ${check?'out of date':'updated'}`);
+if(check&&stale.length){console.log(stale.join('\n'));process.exit(1);}

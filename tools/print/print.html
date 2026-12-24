@@ -11,7 +11,7 @@
      Sample names below are made up. Real orders pass their own names as URL fields. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12230256">
+<link rel="stylesheet" href="../../assets/style.css?v=12240031">
 <style>
 @page{margin:0}
 @media print{body *{visibility:visible!important}}
@@ -34,6 +34,7 @@ html,body{margin:0;background:#fff}
 .cv{position:relative;overflow:hidden}
 .cv .cvp{position:absolute;width:8.5in;height:8.5in}
 .cv .hb-pg{width:8.5in;height:8.5in;background:none!important;box-shadow:none}
+.cv .cv-full,.cv .cv-full .hb-pg{overflow:visible}.cv .tm-hband{left:-2cqw;right:-12cqw;bottom:-12cqw;padding-left:10cqw;padding-right:20cqw;padding-bottom:19cqw}
 .check .cv .board{position:absolute;outline:1px dashed red}
 .check .cv .safe{position:absolute;outline:1px solid rgba(47,111,214,.7)}
 /* The site's header and footer are not part of the book. */
@@ -56,38 +57,58 @@ body>:not(#out){display:none!important}
 .xp.x-o18{background:#f7f0e2}
 .xp.x-o18 .o18-env{width:420px}
 .xp.x-o18 .o18-letter{width:420px;box-sizing:border-box}
+.xp.x-np{background:#fffdf7}
+.x-np .xin{width:6.4in;display:flex;flex-direction:column;gap:.24in;text-align:center;color:#2b2540}
+.x-np .np-name{font-size:.95in;line-height:1.05}.x-np .np-from,.x-np .np-why-h{font-size:.2in}.x-np .np-mean{font-size:.36in;line-height:1.35}.x-np .np-why{font-size:.52in;line-height:1.25}
 .xp .xin{zoom:var(--z)}
 </style>
 </head>
 <body>
 <div id="out"></div>
-<script src="../../assets/book.js?v=12230256"></script>
-<script src="../../assets/art.js?v=12230256"></script>
-<script src="../../assets/gifts.js?v=12230256"></script>
-<script src="../../assets/es.js?v=12230256"></script>
-<script src="../../assets/site.js?v=12230256"></script>
+<script src="../../assets/book.js?v=12240031"></script><script src="../../assets/team.js?v=12240031"></script>
+<script src="../../assets/art.js?v=12240031"></script>
+<script src="../../assets/gifts.js?v=12240031"></script>
+<script src="../../assets/es.js?v=12240031"></script>
+<script src="../../assets/photos.js?v=12240031"></script><script src="order.js"></script><script src="../../assets/qr.js?v=12240031"></script><script src="listen.js"></script>
+<script src="../../assets/site.js?v=12240031"></script>
 <script>
-const q=new URLSearchParams(location.search),id=q.get("book")||"in-my-words",style=q.get("style")||"crayon",part=q.get("part")||"interior";
-const SAMPLE={"in-my-words":{Rel:"Dad",Kid:"Leo",Age:"6",he:"he",He:"He",his:"his",His:"His",rel:"dad"},
+/* window.ORDER (set by make-story-book.mjs) is one customer's order: names, own answers and photos. Without it this page prints the finished example. */
+const O=window.ORDER,q=new URLSearchParams(location.search),id=O?O.book:q.get("book")||"in-my-words",style=O&&O.style||q.get("style")||({"two-sides":"sketch","grandpas-stories":"classic","in-loving-memory":"classic","thank-you-coach":"team","coach-rules":"team","everybodys-here":"team","tell-you-something":"team","again":"team","coach-at-home":"team","how-we-got-coach":"team"}[id]||"crayon"),part=q.get("part")||"interior";
+const SAMPLE={"in-my-words":{Rel:"Dad",Kid:"Leo",Age:"6",BookTitle:"Dad, According to Leo",he:"he",He:"He",his:"his",His:"His",rel:"dad"},
  "two-sides":{A:"Marcus",B:"Dana",Years:"10"}};
-const s=document.createElement("script");s.src=`../../assets/books/${id}/book.js`;s.onload=go;document.head.appendChild(s);
+const s=document.createElement("script");s.src=`../../assets/books/${id}/book.js`;s.onload=go;
+/* a ready-made story has no book.js; its own pages come from story-book.html, and only its free pages are made here */
+s.onerror=()=>{const n=[1,2,3,4,5].filter(i=>(q.get("Sib"+i)||"").trim()).length;(window.HHBooks=window.HHBooks||{})[id]={title:"",spreads:[[{t:"cover",art:/^(voted-to-keep|very-old)$/.test(id)?`cover-${Math.max(2,Math.min(5,n||3))}`:"cover"}]]};go();};document.head.appendChild(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fill=(t,o)=>String(t).replace(/\{(\w+)\}/g,(m,k)=>k in o?esc(o[k]):m);
-function go(){
- const P=window.HHPrint,g=P.gift(id),given=Object.assign({},SAMPLE[id]||{});q.forEach((v,k)=>{if(/^[A-Z]/.test(k)||/^(he|his|rel)$/.test(k))given[k]=v;});
+const problems=[],warnings=[];
+async function go(){
+ const P=window.HHPrint,g=P.gift(id),given=O?Object.assign({},O.answers):Object.assign({},SAMPLE[id]||{});
+ P.ownSpots();
+ if(O){await HHOrder(O,g,problems,warnings);
+  g.fields.filter(f=>!f.opt&&!(f.sibling&&f.min>+(given.SibCount||3))).forEach(f=>{const v=String(given[f.k]??"").trim();if(!v)problems.push(`No answer for "${f.label}"`);else if(v.length>40)problems.push(`"${f.label}" is longer than 40 letters and would be cut`);});
+  if(g.tales&&(g.spots||[]).filter(s=>s.tale&&HHPhotos.words(s.k)).length<3)problems.push("Fewer than 3 stories written; ask before printing");
+  if(g.mem&&(g.spots||[]).filter(s=>s.by&&HHPhotos.words(s.k)).length<3)problems.push(`Fewer than 3 ${g.crowd?"notes":"memories"} written; ask before printing`);
+  if(g.team)HHTeam.check(P.vars(g,given),P.ownPages(g),problems,warnings,g);
+  /* our example answers and photos must never print in a real book; a drawing or the cover picture may stay */
+  const PV=P.vars(g,given),say=t=>P.fill(t,PV);(g.spots||[]).forEach(s=>{if(s.max?!s.opt&&!s.keep&&!s.pick&&!HHPhotos.words(s.k)&&!(s.from&&HHPhotos.words(s.from)):!s.art&&(s.must||s.k!=="cover")&&!HHPhotos.get(s.k))problems.push(s.max?`Nothing written for "${P.spotName(s,PV)}"${s.who?` (${say(s.who)})`:` (${s.k})`}`:`No picture for "${P.spotName(s,PV)}"`);});}
+ /* the words can say cat or brother before the pictures can */
+ if(O){const n=P.artNote(g,P.vars(g,given));if(/can.t print/.test(n))problems.push(n);}
+ const own=O?P.ownPages(g):null;q.forEach((v,k)=>{if(/^[A-Z]/.test(k)||/^(he|his|rel)$/.test(k))given[k]=v;});
  let book=(P.ES&&HHEs.books&&HHEs.books[id])||HHBooks[id];const wd=q.get("wd")||"";if(wd&&P.wdOk(wd))book=P.wdBook(book,wd);
- const o=Object.assign({},given),ov=P.vars(g,given);
+ const ov=P.vars(g,given),o=O||g.siblings?ov:Object.assign({},given);
  if(P.ES)document.documentElement.lang="es";
- const img=q.get("img")||`../../assets/books/${id}/`;
- const ctx={book,base:img,photos:[],drawing:null,ded:null};
+ if(book.team||book.plan||book.trim)book=HHBook.shape(book,o,own); /* a page for each player, and no page nobody filled in */
+ const img=O&&O.img||q.get("img")||`../../assets/books/${id}/`;
+ const ctx={book,base:img,photos:[],drawing:null,ded:null,own};
  const page=(p,side)=>HHBook.pageHtml?HHBook.pageHtml(p,o,ctx,side):"";
- const png=h=>q.get("img")?h.replace(/\.webp"/g,'.png"'):h;
+ const png=h=>q.get("img")&&!O?h.replace(/\.webp"/g,'.png"'):h;
  const out=document.getElementById("out");
  if(q.has("check"))document.body.classList.add("check");
  if(part==="cover"){
   const W=+q.get("w")||19,H=+q.get("h")||10.25,sp=+q.get("spine")||.25,wrap=+q.get("wrap")||.75,over=+q.get("over")||.125;
   const bw=(W-2*wrap-sp)/2,bh=H-2*wrap; /* each board as printed on the sheet */
-  const bg={crayon:"#ffd447",classic:"#1d2a52",sketch:"#e4efeb"}[style]||"#fff";
+  const bg={crayon:"#ffd447",classic:"#1d2a52",sketch:"#e4efeb",team:book.team&&HHTeam.coverInk(book,o)}[style]||"#fff";
   /* The 8.5 in face sits inside each board, away from the spine hinge. */
   const backX=wrap+(bw-8.5)/2,frontX=wrap+bw+sp+(bw-8.5)/2,y=wrap+(bh-8.5)/2;
   const s0=book.spreads[0],lny=q.get("lny")==="1";
@@ -100,22 +121,33 @@ function go(){
    <div class="cvp" style="left:${frontX}in;top:${y}in">${face(s0[1],"r")}</div>
    <div class="board" style="left:${wrap}in;top:${wrap}in;width:${bw}in;height:${bh}in"></div><div class="board" style="left:${wrap+bw+sp}in;top:${wrap}in;width:${bw}in;height:${bh}in"></div>
    <div class="safe" style="left:${wrap+.5}in;top:${wrap+.5}in;width:${bw-1}in;height:${bh-1}in"></div><div class="safe" style="left:${wrap+bw+sp+.5}in;top:${wrap+.5}in;width:${bw-1}in;height:${bh-1}in"></div></div>`);
+  /* a cover picture that fills the whole front also has to run around the edge of the board: mirrored copies of it do that, so nothing on the front is cut or zoomed */
+  const full=out.querySelector(".cvp .tm-hcover,.cvp .tm-art");if(full){full.closest(".cvp").classList.add("cv-full");[[0,-1],[0,1],[1,0],[1,-1],[1,1]].forEach(([x,y])=>{const m=full.cloneNode(true);m.setAttribute("aria-hidden","true");m.style.transform=`translate(${x*100}%,${y*100}%) scale(${x?-1:1},${y?-1:1})`;full.after(m);});}
  }else{
   document.head.insertAdjacentHTML("beforeend",`<style>@page{size:8.75in 8.75in}</style>`);
   /* Page 1 is a right-hand page on its own, so a short "For" page goes first to keep each designed spread facing.
      A colophon closes the book on the last left-hand page. */
-  const front={t:"x",html:`<div class="hb-center hb-front">${book.doodles==="ink"?`<svg class="hb-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 84C14 60 10 36 26 24c12-9 22-2 24 8 2-10 12-17 24-8 16 12 12 36-24 60z" fill="none" stroke="#c95c45" stroke-width="3" stroke-linejoin="round"/></svg>`:`<svg class="hb-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8l11 30h32l-26 19 10 31-27-19-27 19 10-31-26-19h32z" fill="#f4b400" fill-opacity=".35" stroke="#f4b400" stroke-width="3" stroke-linejoin="round"/></svg>`}<p class="hb-for">${fill(book.forLine||"For {Rel}, from {Kid}",o)}</p></div>`};
-  const colo={t:"x",html:`<div class="hb-center hb-colo"><p>Made by ${fill(book.madeBy||"{Kid}",o)} with Hero House Books.</p><p>Printed in the USA.</p><p class="hb-mark">Hero House Books</p></div>`};
+  const front={t:"x",html:`<div class="hb-center hb-front">${book.memory?"":book.doodles==="ink"?`<svg class="hb-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 84C14 60 10 36 26 24c12-9 22-2 24 8 2-10 12-17 24-8 16 12 12 36-24 60z" fill="none" stroke="#c95c45" stroke-width="3" stroke-linejoin="round"/></svg>`:`<svg class="hb-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8l11 30h32l-26 19 10 31-27-19-27 19 10-31-26-19h32z" fill="#f4b400" fill-opacity=".35" stroke="#f4b400" stroke-width="3" stroke-linejoin="round"/></svg>`}<p class="hb-for">${fill(book.forLine||"For {Rel}, from {Kid}",o)}</p></div>${HHListen.tile(P.L)}`};window.__title=fill(book.title,o);
+  const colo={t:"x",html:`<div class="hb-center hb-colo"><p>Made by ${fill(book.madeBy||"{Kid}",o)} with Hero House Books.</p><p class="hb-mark">Hero House Books</p></div>`};
   if(part==="extras"){extras(book,g,o,ov,img,out,png,colo);return finish();}
   const pages=[front,...book.spreads.slice(1).flat(),colo];
   if(pages.length%2)pages.push({t:"x",html:""});
-  out.innerHTML=png(pages.map((p,i)=>`<div class="ppg hb-book hb-${style}">${p.t==="x"?`<div class="hb-pg ${i%2?"l":"r"}">${p.html}</div>`:page(p,i%2?"l":"r")}</div>`).join(""));
+  out.innerHTML=png(pages.map((p,i)=>`<div class="ppg hb-book hb-${style}"${p.t==="x"?"":" data-read"}>${p.t==="x"?`<div class="hb-pg ${i%2?"l":"r"}">${p.html}</div>`:page(p,i%2?"l":"r")}</div>`).join(""));
  }
  finish();
 }
+function report(){let low=1e9;const raw=document.getElementById("out").innerText.match(/\{[A-Za-z]\w*(\|[^}]*)?\}|\bundefined\b/);if(raw)problems.push(`The page still says "${raw[0]}" where a word belongs`);document.querySelectorAll("#out img").forEach(i=>{const r=i.getBoundingClientRect(),w=r.width/96,h=r.height/96;if(!i.naturalWidth)problems.push("Missing picture "+i.src.split("/").slice(-2).join("/"));else if(w)low=Math.min(low,Math[getComputedStyle(i).objectFit==="contain"?"max":"min"](i.naturalWidth/w,i.naturalHeight/h));});
+ if(low<150)problems.push(`Pictures are ${Math.round(low)} ppi where they print; the printer needs 150 or more (put larger ones in a folder and pass "img")`);else if(low<200)warnings.push(`Pictures are ${Math.round(low)} ppi`);
+ window.__report={status:problems.length?"needs_you":"ready",pages:document.querySelectorAll(".ppg").length||1,ppi:Math.round(low),problems:[...new Set(problems)],warnings};}
+/* A drawing with the team's color laid over it through a mask (.tm-art) is made into one flat picture first. In a PDF the mask lands a little higher than the drawing, so the color would miss its edges. */
+const baked={};
+function bake(){return Promise.all([...document.querySelectorAll("#out .tm-art")].map(async a=>{const i=a.querySelector("img"),c=a.querySelector("i");if(!i||!c||!i.naturalWidth)return;const st=getComputedStyle(c),m=(st.maskImage||st.webkitMaskImage).replace(/^url\(["']?|["']?\)$/g,""),ink=st.backgroundColor;
+ try{i.src=await(baked[i.src+m+ink]=baked[i.src+m+ink]||(async()=>{const k=new Image();k.src=m;await k.decode();const w=i.naturalWidth,h=i.naturalHeight,cv=()=>{const x=document.createElement("canvas");x.width=w;x.height=h;return x.getContext("2d");},t=cv(),b=cv();
+   t.drawImage(k,0,0,w,h);t.globalCompositeOperation="source-in";t.fillStyle=ink;t.fillRect(0,0,w,h);b.drawImage(i,0,0);b.globalCompositeOperation="multiply";b.drawImage(t.canvas,0,0);return b.canvas.toDataURL("image/jpeg",.95);})());c.remove();await i.decode();}
+ catch(e){problems.push(`The team's color can't be put on ${i.src.split("/").slice(-1)[0].slice(0,40)}`);}}));}
 function finish(){
  document.querySelectorAll("img").forEach(i=>{i.loading="eager";i.decoding="sync";});
- Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;}))]).then(()=>{window.__ready=document.querySelectorAll(".ppg").length||1;});
+ Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;}))]).then(bake).then(()=>{const k=HHBook.fit(document.getElementById("out"));if(k<=.47)problems.push("An answer is too long for its page");else if(k<.75)warnings.push(`An answer was shrunk to ${Math.round(k*100)}% to fit; look at it`);if(O)report();window.__ready=document.querySelectorAll(".ppg").length||1;});
 }
 /* The free pages a buyer picked, rendered on their own. merge.mjs puts them into the finished interior:
    first replaces page 1 (the old page 1 moves into the front block), front goes after page 1, back goes before the colophon, last ends the book. */
@@ -126,6 +158,10 @@ function extras(book,g,o,ov,img,out,png,colo){
   plan.first=add("x-pat",P.patPage(g,keys,pal,nm,true));plan.last=add("x-pat",P.patPage(g,keys,pal,nm,false));}
  if(q.get("lny")==="1")plan.front.push(add("x-lny",P.lnyWishHtml(P.rhWho(g,ov)||g.name,(q.get("lw")||"").slice(0,200)),1.55));
  if(q.get("ac")==="1"&&P.AC_KEY[id]){const w=P.acWord(ov[P.AC_KEY[id]]),ls=P.acLetters(w);if(ls.length)plan.front.push(add("x-ac",P.acPage(w,ls,(q.get("acl")||"").split("|").map(x=>x.slice(0,40)))));}
+ /* what the name means, left page and right page; always the last two of the front block so they face each other */
+ if(q.get("np")==="1"&&P.npOk(g)){const t=document.createElement("div");t.innerHTML=P.namePageHtml(g,ov,(q.get("why")||"").slice(0,140));
+  t.querySelectorAll(".np-page").forEach((x,i)=>{const miss=x.querySelector(".np-todo");if(miss&&!i||miss&&x.querySelector(".np-name"))problems.push(`Look up what "${(x.querySelector(".np-name")||{}).textContent||"the name"}" means before printing`);
+   plan.front.push(add("x-np",miss?"":x.innerHTML,1));});}
  if(q.get("o18")==="1"&&P.o18Ok(g)){const t=document.createElement("div"),txt=(q.get("o18t")||"").slice(0,600);t.innerHTML=P.o18Html(ov[P.O18_HERO[g.id]]||"",(q.get("o18f")||"").slice(0,40),txt);
   const fs=txt.length>420?15:txt.length>260?17.5:21;t.querySelector(".o18-letter .hand").style.fontSize=fs+"px";
   plan.back.push(add("x-o18",t.querySelector(".o18-env").outerHTML,1.55),add("x-o18",t.querySelector(".o18-letter").outerHTML,1.5));}
@@ -133,7 +169,7 @@ function extras(book,g,o,ov,img,out,png,colo){
   /* In a finished book the drawn side is the book's own cover picture. */
   const cv=(book.spreads[0]||[]).find(p=>p.t==="cover");if(cv&&cv.art&&HHBooks[id]){t.querySelector(".rh-drawn .rh-frame").innerHTML=`<img src="${img}${cv.art}.${q.get("img")?"png":"webp"}" alt="">`;}
   plan.back.push(add("x-rh",t.innerHTML,1.5));}
- out.innerHTML=png(pages.join(""));window.__plan=plan;
+ out.innerHTML=png(pages.join(""));plan.problems=[...new Set(problems)];window.__plan=plan;
 }
 </script>
 </body></html>

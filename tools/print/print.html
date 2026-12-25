@@ -11,7 +11,7 @@
      Sample names below are made up. Real orders pass their own names as URL fields. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12252345">
+<link rel="stylesheet" href="../../assets/style.css?v=12252256">
 <style>
 @page{margin:0}
 @media print{body *{visibility:visible!important}}
@@ -65,12 +65,12 @@ body>:not(#out){display:none!important}
 </head>
 <body>
 <div id="out"></div>
-<script src="../../assets/book.js?v=12252345"></script><script src="../../assets/team.js?v=12252345"></script>
-<script src="../../assets/art.js?v=12252345"></script>
-<script src="../../assets/gifts.js?v=12252345"></script>
-<script src="../../assets/es.js?v=12252345"></script>
-<script src="../../assets/photos.js?v=12252345"></script><script src="order.js"></script><script src="../../assets/qr.js?v=12252345"></script><script src="listen.js"></script>
-<script src="../../assets/site.js?v=12252345"></script>
+<script src="../../assets/book.js?v=12252256"></script><script src="../../assets/team.js?v=12252256"></script>
+<script src="../../assets/art.js?v=12252256"></script>
+<script src="../../assets/gifts.js?v=12252256"></script>
+<script src="../../assets/es.js?v=12252256"></script>
+<script src="../../assets/photos.js?v=12252256"></script><script src="order.js"></script><script src="../../assets/qr.js?v=12252256"></script><script src="listen.js"></script>
+<script src="../../assets/site.js?v=12252256"></script>
 <script>
 /* window.ORDER (set by make-story-book.mjs) is one customer's order: names, own answers and photos. Without it this page prints the finished example. */
 const O=window.ORDER,q=new URLSearchParams(location.search),id=O?O.book:q.get("book")||"in-my-words",style=O&&O.style||q.get("style")||({"two-sides":"sketch","grandpas-stories":"classic","in-loving-memory":"classic","thank-you-coach":"team","coach-rules":"team","everybodys-here":"team","tell-you-something":"team","again":"team","coach-at-home":"team","how-we-got-coach":"team"}[id]||"crayon"),part=q.get("part")||"interior";
@@ -167,7 +167,7 @@ function extras(book,g,o,ov,img,out,png,colo){
   plan.back.push(add("x-o18",t.querySelector(".o18-env").outerHTML,1.55),add("x-o18",t.querySelector(".o18-letter").outerHTML,1.5));}
  if(q.get("rh")==="1"){const t=document.createElement("div");t.innerHTML=P.rhPageHtml(g,ov,q.get("rhimg")||"");
   /* In a finished book the drawn side is the book's own cover picture. */
-  const cv=(book.spreads[0]||[]).find(p=>p.t==="cover");if(cv&&cv.art&&HHBooks[id]){t.querySelector(".rh-drawn .rh-frame").innerHTML=`<img src="${img}${cv.art}.${q.get("img")?"png":"webp"}" alt="">`;}
+  const cv=(book.spreads[0]||[]).find(p=>p.t==="cover");if(cv&&cv.art&&HHBooks[id]){t.querySelector(".rh-drawn .rh-frame").innerHTML=`<img src="${img}${fill(cv.art,o)}.${q.get("img")?"png":"webp"}" alt="">`;}
   plan.back.push(add("x-rh",t.innerHTML,1.5));}
  out.innerHTML=png(pages.join(""));plan.problems=[...new Set(problems)];window.__plan=plan;
 }

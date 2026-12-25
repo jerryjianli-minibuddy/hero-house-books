@@ -80,8 +80,14 @@ function kidSpots(book,sp){const S={cover:[],a:[],draw:[],pics:[]},Q=[],E=(i,j)=
 const low1=t=>/^[A-Z][a-z]/.test(t)?t[0].toLowerCase()+t.slice(1):t;
 /* A story with a fixed plot about a real pet, baby or big kid (plot): the family's photos, the words under them, and any page of our words they'd rather say their own way.
    Our words print as they are when nobody changes them. Our example photos and guests never do: an empty photo page is a place to glue a print, and an empty guest page has lines. */
+/* versions = the same story told for another age (Big Sister, Big Brother): only the pages that change, keyed by spread number and l or r.
+   Which one a family gets is {Stage}, like plan. Each version of a page keeps its own spot, so words written for one age never land in another. */
+const verPages=new WeakMap(),verPage=(book,p,ver,id)=>{const c=(book.versions[ver]||{})[id];if(!c)return p;if(!verPages.has(c))verPages.set(c,Object.assign({},p,c));return verPages.get(c);};
+const pageForms=(book,p,i,j)=>{if(!book.versions)return [[p,null,""]];const id=i+"lr"[j],V=Object.keys(book.versions),own=V.filter(v=>book.versions[v][id]);
+  return own.length?[[p,[book.baseVersion,...V.filter(v=>!own.includes(v))],""],...own.map(v=>[verPage(book,p,v,id),[v],"v"+V.indexOf(v)])]:[[p,null,""]];};
+const versioned=(book,o)=>book.versions[o.Stage]?Object.assign({},book,{spreads:book.spreads.map((s,i)=>s.map((p,j)=>verPage(book,p,o.Stage,i+"lr"[j])))}):book;
 function plotSpots(book,sp){const S={cover:[],facts:[],pics:[],wish:[],words:[]},E=(i,j)=>sp&&sp.spreads[i]&&sp.spreads[i][j]||{},key=(p,e,f,k)=>{p[f]=k;e[f]=k;return k;},P={chip:"Your photo",chipEs:"Tu foto"},K={keep:true,multi:true},txt=l=>(l||[]).join("\n").replace(/<[^>]+>/g,"");
-  book.spreads.forEach((s,i)=>s.forEach((p,j)=>{const e=E(i,j),id=`${i}${"lr"[j]}`,n=i*2-1+j,on=book.plan?Object.keys(book.plan).filter(k=>book.plan[k].includes(i)):null,first=[S.pics.length,S.facts.length,S.words.length],pic=(name,nameEs,note,noteEs,inch)=>S.pics.push({k:key(p,e,"pk","p"+id),ratio:1,inch,art:true,src:null,...P,name,nameEs,note,noteEs});
+  book.spreads.forEach((s,i)=>s.forEach((p0,j)=>pageForms(book,p0,i,j).forEach(([p,ver,tag])=>{const e=tag?{}:E(i,j),id=`${i}${"lr"[j]}${tag}`,n=i*2-1+j,on=ver||(book.plan?Object.keys(book.plan).filter(k=>book.plan[k].includes(i)):null),first=[S.pics.length,S.facts.length,S.words.length],pic=(name,nameEs,note,noteEs,inch)=>S.pics.push({k:key(p,e,"pk","p"+id),ratio:1,inch,art:true,src:null,...P,name,nameEs,note,noteEs});
     if(p.t==="cover"&&!p.fixed)S.cover.push({k:key(p,e,"pk","cover"),src:p.art,ratio:1,inch:6,art:!p.needs,must:!!p.needs,...P,name:"A photo on the cover",nameEs:"Una foto en la portada",note:p.needs||"Leave it out and the picture stays.",noteEs:p.needs?"Este libro necesita una.":"Si la dejas vacía, se queda el dibujo."});
     if(p.t==="photo"||p.t==="frame"&&p.slot!==undefined){pic(book.plan?`Your photo: ${p.cap}`:`The photo on page ${n}`,`La foto de la página ${n}`,p.t==="photo"?"It fills the whole page. Leave it out and the page has a place to glue in a print.":"It goes in the frame. Leave it out and the frame is empty, to glue in a print.",p.t==="photo"?"Llena toda la página. Si la dejas vacía, la página tiene un lugar para pegar una foto.":"Va en el marco. Si la dejas vacía, el marco queda libre para pegar una foto.",p.t==="photo"?8.75:5.4);
       S.pics.push({k:key(p,e,"wk","c"+id),max:44,keep:true,name:"The words under that photo",nameEs:"Las palabras debajo de esa foto",note:"Leave it empty to keep ours.",noteEs:"Déjalas vacías para conservar las nuestras.",def:p.cap,defEs:e.cap});}
@@ -95,7 +101,7 @@ function plotSpots(book,sp){const S={cover:[],facts:[],pics:[],wish:[],words:[]}
     if(!p.ask&&(p.t==="tale"||p.t==="note"))S.words.push({k:key(p,e,"wk","w"+id),max:p.big?150:p.img?260:420,...K,name:p.t==="note"?"The letter at the end":p.say||`The words on page ${n}`,nameEs:p.t==="note"?"La carta del final":p.say||`Las palabras de la página ${n}`,note:p.t==="note"?"This one is best in your own words.":"",noteEs:p.t==="note"?"Esta queda mejor con tus propias palabras.":"",def:txt(p.yours||p.lines),defEs:txt(e.yours||e.lines)});
     /* a line of ours on a big page or the back cover that a family can swap for its own */
     if(p.edit)S.words.push({k:key(p,e,"wk","w"+id),max:p.edit.max||90,keep:true,wrap:true,name:p.edit.name,nameEs:p.edit.name,note:p.edit.note||"",noteEs:"",def:unq(p.t==="back"?p.quote:p.a),defEs:unq(p.t==="back"?e.quote:e.a)});
-    if(on)[S.pics,S.facts,S.words].forEach((l,x)=>l.slice(first[x]).forEach(s=>s.on=on));}));
+    if(on)[S.pics,S.facts,S.words].forEach((l,x)=>l.slice(first[x]).forEach(s=>s.on=on));})));
   return Object.entries(S).flatMap(([grp,l])=>l.map(x=>Object.assign(x,{grp})));}
 /* the lines of a story page: the family's when they wrote some, else ours */
 const lines=(p,o,ctx)=>{const w=ctx.book.plot&&ctx.own&&p.wk?ctx.own:null,t=w&&w.has(p.wk);return (t?t.split(/\n+/).filter(x=>x.trim()).map(esc):(w&&w.real&&p.yours||p.lines).map(l=>fill(l,o))).map(h=>`<p>${w?w.tap(p.wk,h,o):h}</p>`).join("");};
@@ -252,7 +258,7 @@ function trimmed(book,o,own){const all=book.spreads,only=s=>s.every(p=>p.t==="no
   for(let i=all.length-1;i>0&&have-2>=need;i--)if(only(all[i])){out.add(i);have-=2;}
   let n=0;return Object.assign({},book,{notePages:have,spreads:all.filter((_,i)=>!out.has(i)).map(s=>s.map(p=>p.t==="notes"?Object.assign({},p,{n:n++}):p))});}
 /* plan = which pages each edition has (Look How Far: a page or half a page for each school year). The finished example always shows the longest one. */
-const planned=new Map(),shape=(book,o,own)=>{if(book.team&&window.HHTeam)return HHTeam.shape(book,o,own);if(book.trim&&own&&own.real)return trimmed(book,o,own);const l=book.plan&&own&&own.real&&book.plan[o.Stage];if(!l)return book;
+const planned=new Map(),shape=(book,o,own)=>{if(book.team&&window.HHTeam)return HHTeam.shape(book,o,own);if(book.versions)return versioned(book,o);if(book.trim&&own&&own.real)return trimmed(book,o,own);const l=book.plan&&own&&own.real&&book.plan[o.Stage];if(!l)return book;
   const k=book.title+o.Stage;if(!planned.has(k))planned.set(k,Object.assign({},book,{spreads:l.map(i=>book.spreads[i])}));return planned.get(k);};
 function pageHtml(p,o,ctx,side){if(ctx.book.team)return HHTeam.pageHtml(p,o,ctx,side);let f=ctx.book.pages&&ctx.book.pages[p.t]||T[p.t]||T.note;if(ctx.book.memory&&M[p.t]){f=M[p.t];ctx=Object.assign({},ctx,{own:Object.assign({},ctx.own||noOwn,{print:!!ctx.own&&printing()})});}
   return `<div class="hb-pg ${side} t-${p.t}">${f(p,o,ctx)}</div>`;}
@@ -292,7 +298,7 @@ function mount(el,opt){
   const step=(d,instant)=>{if(!one)return go(i+d,instant);const q=Math.max(0,Math.min(P-1,p+d));if(q===p)return;const old=pages().map(x=>x.cloneNode(true));p=q;i=p2sp(q);show();anim(old,d>0,instant);};
   el.querySelector(".prev").onclick=()=>step(-1);el.querySelector(".next").onclick=()=>step(1);
   jumpBox.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)go(+b.dataset.i);});
-  const resize=()=>{const b=shape(opt.book,o,opt.own);if(b===book||b.spreads.length===n)return;book=ctx.book=b;n=b.spreads.length;P=1+2*(n-1);if(i>n-1){i=n-1;p=sp2p(i);}jumpBox.innerHTML=jumps();jump=[...jumpBox.children];};
+  const resize=()=>{const b=shape(opt.book,o,opt.own);if(b===book)return;const same=b.spreads.length===n;if(same&&!b.versions)return;book=ctx.book=b;if(same)return;n=b.spreads.length;P=1+2*(n-1);if(i>n-1){i=n-1;p=sp2p(i);}jumpBox.innerHTML=jumps();jump=[...jumpBox.children];};
   stage.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){step(-1,true);e.preventDefault();}if(e.key==="ArrowRight"){step(1,true);e.preventDefault();}});
   const hook=()=>{if(window.HHMotion){HHMotion.turnGestures(pg,d=>step(d));pg.style.cursor="pointer";if(HHMotion.soundButton&&!el.querySelector(".hb-sound"))el.querySelector(".look-bar").prepend(HHMotion.soundButton());if(HHMotion.fullButton&&!el.querySelector(".hb-full"))el.querySelector(".look-bar").prepend(HHMotion.fullButton(el));}};if(window.HHMotion||document.readyState!=="loading")hook();else document.addEventListener("DOMContentLoaded",hook);
   const slots=book.spreads.flat().filter(p=>p.slot!==undefined).sort((a,b)=>a.slot-b.slot);

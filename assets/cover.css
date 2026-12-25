@@ -42,3 +42,5 @@
 .cv .sp span{writing-mode:vertical-rl;text-orientation:sideways;font:600 .13in/1 var(--display);white-space:nowrap}
 /* white tile, blue brush */
 .cv.tile .back,.cv.tile .sp{background:#f1f1ec;color:#1f3157}.cv.tile .front h1{color:#1f4a9a}
+/* striped wallpaper: the title on a pasted paper label */
+.cv.wall .back,.cv.wall .sp{background:#f5ead3;color:#3b2b25}.cv.wall .front h1{color:#b32a1c;background:#f5ead3;padding:.42em .5em .5em;box-shadow:0 .02in .05in rgba(50,30,20,.45)}

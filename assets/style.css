@@ -1421,6 +1421,12 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .tile-book .spread,.tile-book .spread .page{background:#f1f1ec;color:#1f3157}
 .tile-book .page.art-page svg.name-tags{filter:none}
 .tile-book .page h4,.tile-book .page .gn-last{color:#1f4a9a}.tile-book .page .small{color:#55617c}
+/* old wallpaper: the word pages are the plain back of the paper */
+.wall-book .spread,.wall-book .spread .page{background:#f5ead3;color:#3b2b25}
+.wall-book .page.art-page svg.name-tags{filter:none}
+.wall-book .page h4,.wall-book .page .gn-last{color:#6b3a54}.wall-book .page .small{color:#76614f}
+.wall-book .page .wt.at-t{top:5.5%;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:92%;background:#f5ead3;color:#3b2b25;padding:.5em .7em .55em;gap:.3em;box-shadow:0 1px 3px rgba(50,30,20,.45);text-wrap:wrap}
+.wall-book .page.wide-r .wt.at-t:has(.hall){left:44%}
 /* chalk on black paper: the word pages take the black of the pictures */
 .chalk-book .spread,.chalk-book .spread .page{background:#141414;color:#f3ead6}
 .chalk-book .page h4{color:#f2c65a}.chalk-book .page .small{color:#cfc6b2}

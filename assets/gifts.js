@@ -1475,7 +1475,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"three-houses", siblings:true, set:"siblings", pick:"For three of them, and every one is right", multi:true, sibSize:3, sibCard:["For three of them","Three little pigs with your three names. It takes all three houses to stop the wolf."], photo:"The book Three Little Pigs Named Max, Lucy and Ben on a bedroom table beside a warm lamp, with a copy open to a wolf blowing down a straw house", back:"Everybody knows the brick house was the good one. Everybody forgot that you can't burn a brick.", gcopy:true, name:"The Three Little Pigs You Know", short:"The Three Little Pigs You Know",
+ id:"three-houses", draft:true, siblings:true, set:"siblings", pick:"For three of them, and every one is right", multi:true, sibSize:3, sibCard:["For three of them","Three little pigs with your three names. It takes all three houses to stop the wolf."], photo:"The book Three Little Pigs Named Max, Lucy and Ben on a bedroom table beside a warm lamp, with a copy open to a wolf blowing down a straw house", back:"Everybody knows the brick house was the good one. Everybody forgot that you can't burn a brick.", gcopy:true, name:"The Three Little Pigs You Know", short:"The Three Little Pigs You Know",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for three siblings, ages 3 to 8", card:"kidSun",
  tagline:"One of your three is always done first. One has the big ideas. One will not be rushed. Now they're pigs, and there's a wolf on the roof, and it's going to take all three houses to stop him.",
  price:49, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 42 pages, one story",
@@ -1516,7 +1516,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"never-bremen", siblings:true, set:"siblings", pick:"For four of them, on the way to a concert", multi:true, sibSize:4, sibCard:["For four of them","A donkey, a dog, a cat and a rooster, on their way to a concert. The audience is still waiting."], photo:"The book Theo, Rosa, Finn and Birdie Will Be Here Any Minute on a bedroom table beside a warm lamp, with a copy open to a paper theater and its worried director", back:"The hall is full. The lamps are lit. The band is having pie.", gcopy:true, name:"They'll Be Here Any Minute", short:"They'll Be Here Any Minute",
+ id:"never-bremen", draft:true, siblings:true, set:"siblings", pick:"For four of them, on the way to a concert", multi:true, sibSize:4, sibCard:["For four of them","A donkey, a dog, a cat and a rooster, on their way to a concert. The audience is still waiting."], photo:"The book Theo, Rosa, Finn and Birdie Will Be Here Any Minute on a bedroom table beside a warm lamp, with a copy open to a paper theater and its worried director", back:"The hall is full. The lamps are lit. The band is having pie.", gcopy:true, name:"They'll Be Here Any Minute", short:"They'll Be Here Any Minute",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for four siblings, ages 4 to 9", card:"kidSun",
  tagline:"A full concert hall in Bremen is waiting for a donkey, a dog, a cat and a rooster. The band sends letters. The band has been delayed. The Bremen Town Musicians, with your four in the band, told by the poor man who has to keep the audience in their seats.",
  price:49, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 42 pages, one story",
@@ -1557,7 +1557,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"in-the-hair", tale:true, pick:"For whoever screams when the brush comes out", photo:"The book Ada Found a Prince in Rapunzel's Hair on a bedroom table beside a warm lamp, with a copy open to a prince upside down in the hair, holding a sandwich", back:"There are twenty yards of hair. {Kid} has a brush. Something in there just said ow.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Same hair, with their own name and their own lost thing."], name:"There's a Prince in Rapunzel's Hair", short:"A Prince in Rapunzel's Hair",
+ id:"in-the-hair", draft:true, tale:true, pick:"For whoever screams when the brush comes out", photo:"The book Ada Found a Prince in Rapunzel's Hair on a bedroom table beside a warm lamp, with a copy open to a prince upside down in the hair, holding a sandwich", back:"There are twenty yards of hair. {Kid} has a brush. Something in there just said ow.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Same hair, with their own name and their own lost thing."], name:"There's a Prince in Rapunzel's Hair", short:"A Prince in Rapunzel's Hair",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for one child, ages 3 to 8", card:"kidSun",
  tagline:"Nobody goes out to play until that hair is brushed, and there are twenty yards of it. Your child starts at the bottom and finds two spoons, a bird, a prince, and the thing you've been looking for at your house. Rapunzel, told by the witch, whose arm hurts.",
  price:49, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 42 pages, one story",
@@ -1598,7 +1598,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"fairest", tale:true, pick:"For whoever says it isn't fair", photo:"The book Ada Is the Fairest of Them All on a bedroom table beside a warm lamp, with a copy open to a small carved wooden house in the woods at night", back:"The mirror says {Kid} is the fairest of them all. The queen would like to know why.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Two copies. It's only fair."], name:"The Fairest of Them All", short:"The Fairest of Them All",
+ id:"fairest", draft:true, tale:true, pick:"For whoever says it isn't fair", photo:"The book Ada Is the Fairest of Them All on a bedroom table beside a warm lamp, with a copy open to a small carved wooden house in the woods at night", back:"The mirror says {Kid} is the fairest of them all. The queen would like to know why.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Two copies. It's only fair."], name:"The Fairest of Them All", short:"The Fairest of Them All",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for one child, ages 4 to 8", card:"kidSun",
  tagline:"Seven brothers in the woods share one pie, and the seventh brother always gets the pan. Then your child moves in and makes a rule: whoever cuts, picks last. It works on pie. It works even better on a queen with an apple. Snow White, told by the seventh brother.",
  price:49, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 42 pages, one story",
@@ -1639,7 +1639,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"uh-oh", tale:true, pick:"For whoever is up at ten to six", photo:"The book Uh-Oh, Said Ada on a bedroom table beside a warm lamp, with a copy open to a child in a blue hood among gold plates while the whole castle wakes up shouting", back:"Trumpets don't wake them. Sunshine doesn't wake them. {Kid} knows two small words that will.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Same castle, with their own name on the plate."], name:"Uh-Oh, Sleeping Beauty", short:"Uh-Oh, Sleeping Beauty",
+ id:"uh-oh", draft:true, tale:true, pick:"For whoever is up at ten to six", photo:"The book Uh-Oh, Said Ada on a bedroom table beside a warm lamp, with a copy open to a child in a blue hood among gold plates while the whole castle wakes up shouting", back:"Trumpets don't wake them. Sunshine doesn't wake them. {Kid} knows two small words that will.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Same castle, with their own name on the plate."], name:"Uh-Oh, Sleeping Beauty", short:"Uh-Oh, Sleeping Beauty",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for one child, ages 3 to 7", card:"kidSun",
  tagline:"It's ten to six on a Saturday morning. Everybody in the castle has been asleep for a hundred years, your child is hungry, and nobody will get up. Sleeping Beauty, told by the fly on the wall.",
  price:49, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 42 pages, one story",
@@ -1680,7 +1680,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"put-him-back", tale:true, pick:"For everybody who liked the Beast better", photo:"The book Put Him Back, Said Ada on a bedroom table beside a warm lamp, with a copy open to a child in a bear hood roaring at a snowy wall", back:"The spell is broken. The Beast is a handsome prince. {Kid} would like to speak to somebody about it.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Same Beast, with their own name and their own scary thing."], name:"Put the Beast Back", short:"Put the Beast Back",
+ id:"put-him-back", draft:true, tale:true, pick:"For everybody who liked the Beast better", photo:"The book Put Him Back, Said Ada on a bedroom table beside a warm lamp, with a copy open to a child in a bear hood roaring at a snowy wall", back:"The spell is broken. The Beast is a handsome prince. {Kid} would like to speak to somebody about it.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Same Beast, with their own name and their own scary thing."], name:"Put the Beast Back", short:"Put the Beast Back",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for one child, ages 4 to 8", card:"kidSun",
  tagline:"The Beast blows out candles when he sneezes and eats soup with his whole face. He's your child's favorite person in the world. Then the spell breaks, and there stands a prince with very nice hair. Beauty and the Beast, for everybody who liked him better before.",
  price:49, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 42 pages, one story",
@@ -1720,7 +1720,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{cls:"doing",html:`<h4>A roaring lesson</h4><ol><li>Stand like something with a tail.</li><li>Breathe in until your ears move.</li><li>From the stomach.</li></ol><table><tr><th>Who roared</th><th>What fell off the shelf</th></tr><tr><td>{Kid}</td><td><i></i></td></tr><tr><td>{Grown}</td><td><i></i></td></tr><tr><td><i></i></td><td><i></i></td></tr></table>`},{cls:"doing",html:`<h4>Questions for supper</h4><p>Everybody answers. Nobody laughs until the end.</p><ol><li>What are you scared of?</li><li>What were you scared of when you were {Kid}'s age?</li><li>If a spell turned me into somebody with nice hair, how would you know it was me?</li></ol><p class="small"><b>About the old story:</b> it was written down in France, and the best-known version is from 1756. Beauty doesn't even want a rose. She asks for one so her sisters won't look greedy. And when the Beast becomes a prince, she can't help asking where the Beast is.</p>`}]
  ]}
 },{
- id:"mitten-fits", tale:true, pick:"For whoever comes home with one mitten", photo:"The book If the Mitten Fits, Lucy on a bedroom table beside a warm lamp, with a copy open to a girl in a green headscarf running down snowy palace stairs at midnight", back:"The glass slipper fits the baker. It fits the baker's mother. {Kid} has one cold hand and a very good question.", gcopy:true, sibIdx:1, sib:["A book for {Kid}’s brother, sister or cousin","Same prince, with their own name and their own mitten."], name:"If the Mitten Fits, Cinderella", short:"If the Mitten Fits",
+ id:"mitten-fits", draft:true, tale:true, pick:"For whoever comes home with one mitten", photo:"The book If the Mitten Fits, Lucy on a bedroom table beside a warm lamp, with a copy open to a girl in a green headscarf running down snowy palace stairs at midnight", back:"The glass slipper fits the baker. It fits the baker's mother. {Kid} has one cold hand and a very good question.", gcopy:true, sibIdx:1, sib:["A book for {Kid}’s brother, sister or cousin","Same prince, with their own name and their own mitten."], name:"If the Mitten Fits, Cinderella", short:"If the Mitten Fits",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for one child, ages 3 to 8", card:"kidSun",
  tagline:"The whole kingdom is looking for a girl whose foot fits a glass slipper, and it fits twenty people. Nobody is looking for your child's mitten. Then your child asks the one thing you ask at home every single day. Cinderella, told by the footman, who was kneeling at the time.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one story",
@@ -1761,7 +1761,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"sit-down", tale:true, pick:"For whoever never sits down at supper", photo:"The book Sit Down, Mama Bear! on a bedroom table beside a warm lamp, with a copy open to a child in a checked cap standing on a chair and pointing", back:"One pot. Three bowls. One is always cold. {Kid} is going to find out why, if everybody will please sit down.", gcopy:true, sibIdx:1, sib:["A book for {Kid}’s brother, sister or cousin","Same porridge, with their own name and their own cold cup."], name:"Sit Down, Mama Bear!", short:"Sit Down, Mama Bear!",
+ id:"sit-down", draft:true, tale:true, pick:"For whoever never sits down at supper", photo:"The book Sit Down, Mama Bear! on a bedroom table beside a warm lamp, with a copy open to a child in a checked cap standing on a chair and pointing", back:"One pot. Three bowls. One is always cold. {Kid} is going to find out why, if everybody will please sit down.", gcopy:true, sibIdx:1, sib:["A book for {Kid}’s brother, sister or cousin","Same porridge, with their own name and their own cold cup."], name:"Sit Down, Mama Bear!", short:"Sit Down, Mama Bear!",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for one child, ages 3 to 8", card:"kidSun",
  tagline:"It all comes out of the same pot, so why is Mama Bear's porridge always cold? Your child comes to breakfast with the three bears to find out. Goldilocks and the Three Bears, for everybody who has ever eaten supper standing up.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one story",
@@ -1802,7 +1802,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"still-up", tale:true, pick:"For anybody with a pocket full of treasure", photo:"The book Ada Is Still Up There on a bedroom table beside a warm lamp, with a copy open to a black and white cow and a child in a flying cap at the bottom of a beanstalk", back:"Something is falling out of the sky. {Kid} is up there, on a rope. The cow has a few guesses. The cow is wrong.", gcopy:true, sibIdx:1, sib:["A book for {Kid}’s brother, sister or cousin","Same beanstalk, with their own name and what's in their own pocket."], name:"Still Up the Beanstalk", short:"Still Up the Beanstalk",
+ id:"still-up", draft:true, tale:true, pick:"For anybody with a pocket full of treasure", photo:"The book Ada Is Still Up There on a bedroom table beside a warm lamp, with a copy open to a black and white cow and a child in a flying cap at the bottom of a beanstalk", back:"Something is falling out of the sky. {Kid} is up there, on a rope. The cow has a few guesses. The cow is wrong.", gcopy:true, sibIdx:1, sib:["A book for {Kid}’s brother, sister or cousin","Same beanstalk, with their own name and what's in their own pocket."], name:"Still Up the Beanstalk", short:"Still Up the Beanstalk",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for one child, ages 3 to 8", card:"kidSun",
  tagline:"Jack swapped his cow for five beans, and nobody asked the cow. Now she stands at the bottom of the beanstalk and tells you what's happening to your child up there. She's wrong about all of it, and only the pictures know. For anybody with a pocket full of treasure.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one story",
@@ -1843,7 +1843,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"terribly", tale:true, pick:"For whoever feels every crumb in the bed", photo:"The book Terribly, Thank You, Said Ada on a bedroom table beside a warm lamp, with a copy open to a queen with feathers in her hair shaking the child’s hand", back:"Everybody slept beautifully. Nobody slept at all. The queen is about to ask {Kid}.", gcopy:true, sibIdx:1, sib:["A book for {Kid}’s brother, sister or cousin","Same twenty mattresses, with their own name."], name:"Terribly, Thank You", short:"Terribly, Thank You",
+ id:"terribly", draft:true, tale:true, pick:"For whoever feels every crumb in the bed", photo:"The book Terribly, Thank You, Said Ada on a bedroom table beside a warm lamp, with a copy open to a queen with feathers in her hair shaking the child’s hand", back:"Everybody slept beautifully. Nobody slept at all. The queen is about to ask {Kid}.", gcopy:true, sibIdx:1, sib:["A book for {Kid}’s brother, sister or cousin","Same twenty mattresses, with their own name."], name:"Terribly, Thank You", short:"Terribly, Thank You",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for one child, ages 4 to 8", card:"kidSun",
  tagline:"Two hundred guests have slept on the queen's twenty mattresses, and every one of them said, “Beautifully, thank you.” Then she asks your child. The Princess and the Pea, for anybody who has ever called down the hall that there's something in this bed.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one story",

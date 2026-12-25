@@ -483,7 +483,7 @@ function home(){
   const q=document.getElementById("quote-art");if(q)q.innerHTML=img("fridge-gallery","A fridge covered in children's drawings, with an open hardcover book of the same drawings on the counter below");
   const box=document.querySelector("#gifts .chips");
   if(!box)return;
-  box.innerHTML=[["all","Everyone"],...SHELVES.map(s=>[s.id,s.name]),["ready","Ready-made"],["made","Made for you"]].map(([t,n])=>`<button type="button" data-tag="${t}" aria-pressed="false">${esc(n)}</button>`).join("");
+  box.innerHTML=[["all","Everyone"],...SHELVES.filter(s=>s.extra||onShelf(s).length).map(s=>[s.id,s.name]),["ready","Ready-made"],["made","Made for you"]].map(([t,n])=>`<button type="button" data-tag="${t}" aria-pressed="false">${esc(n)}</button>`).join("");
   const chips=box.querySelectorAll("button"),shelved=Object.fromEntries(SHELVES.map(s=>[s.id,onShelf(s).map(g=>g.id)])),OLD={partner:"couples",coworkers:"thanks"},cardId=k=>k.getAttribute("href").match(/([\w-]+)\.html/)[1];
   const fits=(k,t)=>shelved[t]?shelved[t].includes(cardId(k)):k.dataset.tags.split(" ").includes(t);
   /* the first dozen, with the rest one tap away; a filter always shows everything that fits it */

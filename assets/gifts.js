@@ -973,7 +973,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"a9"},{html:`<p>Thirty-seven steps is nothing when you're mad.</p><p>"What did you call {KL}?" said {E1}.</p><p>"{SlowCap}," said the boy. "So what? You do it. I heard you at the gate. The whole park heard you."</p>`}],
   [{img:"a10"},{html:`<p>That was true.</p><p>"That's different," said {E3}.</p><p>"How?" said the boy.</p><p>{E1} started to say how, and stopped. It was different. It was so different. It just wouldn't turn into words.</p>`}],
   [{img:"a11"},{html:`<p class="snd">"{TheyWait},"</p><p>said {KL}.</p>`}],
-  [{img:"a12"},{html:`<p>The boy in the red boots turned around.</p><p>There were five people on the ladder, and none of them were waiting for him.</p><p>They were only waiting for the slide.</p>`}],
+  [{img:"a12"},{html:`<p>The boy in the red boots turned around.</p><p>There were three people on the ladder, and none of them were waiting for him.</p><p>They were only waiting for the slide.</p>`}],
   [{img:"a13"},{html:`<p>"What's your name?" said {KL}.</p><p>"Boone."</p><p>{KL} took one last look, at all of it. Then {KL} moved over.</p><p>"We're about to go, Boone," said {KL}. "We were just waiting for you."</p>`}],
   [{img:"a14-{nn}",wide:"l"},{img:"a14-{nn}",wide:"r",html:`<p>{KidsBoone}.</p><p>All at once.</p>`,at:"t",ink:"dark"}],
   [{img:"a15"},{html:`<p>When it was time to go home, Boone waved with both arms.</p><p>"Bye, {slow}!"</p><p>"<b>NO!</b>" yelled {Elders}.</p><p>Boone tried again. "Bye, {KL}!"</p><p>"Bye, Boots!" yelled {E4}, and Boone stamped all the way to the car.</p>`}],

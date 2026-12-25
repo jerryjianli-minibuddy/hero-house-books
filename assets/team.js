@@ -101,7 +101,7 @@ const P={
     if(k==="tell")return `<div class="tm-tcover"><h3 class="hb-booktitle"><span>${esc(o.Coach)},</span> Can I Tell You Something?</h3><p class="hb-by">${fill(p.by,o)}</p></div>`;
     if(k==="home")return `<div class="tm-hcover">${shot(p.pk,p.art,p.alt,o,c)}</div><div class="tm-hband tm-fit"><h3 class="hb-booktitle">${T}</h3><p class="hb-by">${fill(p.by,o)}</p></div>`;
     if(k==="story")return `${art({src:p.scene,alt:p.alt},o,c,"r")}<div class="tm-scover"><h3 class="hb-booktitle">${T}</h3><p class="hb-by">${fill(p.by,o)}</p></div>`;return `<div class="hb-cover${T.length>26?" long":""}"><h3 class="hb-booktitle">${T}</h3><div class="hb-window">${shot(p.pk,p.art,p.alt,o,c)}</div><p class="hb-by">${fill(p.by,o)}</p></div>`;},
-  title(p,o,c){return `<div class="hb-center"><h3 class="hb-booktitle">${named(c.book,o)}</h3><p class="hb-sub">${fill(p.sub,o)}</p></div>`;},
+  title(p,o,c){return `<div class="hb-center imprint"><h3 class="hb-booktitle">${named(c.book,o)}</h3><p class="hb-sub">${fill(p.sub,o)}</p></div>`;},
   note(p,o){return `<div class="hb-center tm-say">${p.lines.map(l=>`<p>${fill(l,o)}</p>`).join("")}</div>`;},
   last(p,o){return P.note(p,o);},
   list(p,o,c){return `<div class="tm-lcover in">${list(o,c,true)}</div>`;},

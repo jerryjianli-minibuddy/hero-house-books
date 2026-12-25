@@ -94,7 +94,7 @@ g["grandpas-stories"]={name:"Cuéntame de cuando eras pequeño",forLine:"Para un
   [{html:"<p class=\"who\">Capítulo 5. Lo que te diría a los dieciséis, {Grandkid}</p><p>\"Aprende a cambiar una llanta. Escribe tus notas de agradecimiento a mano. Y cuando te equivoques, dilo rápido. Equivocarse despacio es lo que sale caro.\"</p>"},{art:"kitchen"}]]}};
 g["the-year-you-were"]={name:"El año en que cumpliste cinco",forLine:"Para el cumpleaños de un niño, de parte de sus papás o sus abuelos",
  tagline:"Un librito en cada cumpleaños: lo que dijo, lo que le encantó y lo que le dio miedo ese año, y una carta tuya. A los dieciocho es un librero entero de quién fue.",
- f:{Kid:["Nombre del niño o la niña"],Age:["Edad que cumple"]},
+ f:{Kid:["Nombre del niño o la niña"],Age:["Edad que cumple"],Sex:["Niña o niño"],Skin:["Su piel"],Hair:["Su pelo"]},
  pair:[["Una copia para los abuelos","El mismo libro de {Kid} a los {AgeWord}, para los abuelos."],["Uno para un hermano o una hermana","Cada niño tiene su propio año."]],
  sample:{title:"{YearTitle}",caption:"Libro de muestra. {Kid} y la familia son inventados.",spreads:[
   [{art:"cake{Age}"},{html:"<h4>{YearTitle}</h4><p class=\"small\">{Kid}, libro {Age} del librero</p><p>{Candles}.</p>"}],
@@ -718,7 +718,7 @@ ES.books["two-sides"]={
   [{t:"side",who:"{A}",q:"¿Cómo se conocieron?",a:"“En una carnita asada de un amigo. {B} le estaba explicando a toda la mesa por qué la cátsup va en el refri. No estuve de acuerdo a propósito, para seguir platicando.”"},
    {t:"side",who:"{B}",q:"¿Cómo se conocieron?",a:"“En la carnita asada de Jo. {A} perdió una discusión sobre la cátsup conmigo y luego me pidió mi número, como buen perdedor.”"}],
   [{t:"photo",src:"photo-early",slot:0,cap:"Los primeros días",alt:"Una pareja joven riéndose en una banca del parque al atardecer"},
-   {t:"art",src:"draw-ketchup",tilt:"r",alt:"Dibujo de dos personas discutiendo por una botella de cátsup, los dos sonriendo"}],
+   {t:"art",src:"draw-ketchup",tilt:"r",alt:"Dibujo de una mesa de picnic puesta para dos bajo una guirnalda de luces, con una botella de cátsup en medio"}],
   [{t:"side",who:"{A}",q:"¿Qué pensaste de {B} al principio?",a:"“Que hablaba fuerte y tenía una opinión sobre todo. Me gustó más de lo que quería.”"},
    {t:"side",who:"{B}",q:"¿Qué pensaste de {A} al principio?",a:"“Que hablaba poco, hasta que agarraba confianza. Luego ya no me dejaba hablar.”"}],
   [{t:"side",who:"{A}",q:"¿Cuándo supiste?",a:"“En nuestra segunda cita. A {B} le pusieron una multa de estacionamiento y se rio tanto que lloró. Pensé: quiero estar cerca de eso.”"},

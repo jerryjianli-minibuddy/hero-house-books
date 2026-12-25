@@ -10,7 +10,7 @@
      window.__report says whether the order can go to the printer, and what needs a person if not. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12252256"><link rel="stylesheet" href="../../assets/artbook.css?v=12252256">
+<link rel="stylesheet" href="../../assets/style.css?v=12252258"><link rel="stylesheet" href="../../assets/artbook.css?v=12252258">
 <style>
 @page{margin:0}
 /* the site hides everything but its gift card when printing */
@@ -30,6 +30,7 @@ body>:not(#out){display:none!important}
 .cl figure img{display:block;max-width:100%;max-height:100%;min-height:0;object-fit:contain;box-shadow:0 .05in .14in rgba(30,30,50,.16);background:#fff}
 .ttl{font-family:Caveat,cursive;font-size:44pt;line-height:1.05;color:#1e2a5a;margin:0}
 .sub{font-family:Inter,sans-serif;font-size:12pt;color:#5b5662;margin:0}
+.pg.imprint::after{content:"Chimney Books";position:absolute;left:0;right:0;bottom:.7in;text-align:center;font:500 10pt/1 Inter,sans-serif;color:#6b6874}
 .cl.colo p{font-family:Inter,sans-serif;font-size:10.5pt;color:#6b6874;margin:.04in 0}
 .cl .mark{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:700;font-size:14pt;color:#127b80}
 /* cover sheet: each board's color runs over its wrap, so the pages on it are see-through */
@@ -51,13 +52,13 @@ body>:not(#out){display:none!important}
 </head>
 <body>
 <div id="out"></div>
-<script src="../../assets/art.js?v=12252256"></script>
-<script src="../../assets/gifts.js?v=12252256"></script>
-<script src="../../assets/es.js?v=12252256"></script>
-<script src="../../assets/artfix.js?v=12252256"></script>
-<script src="../../assets/captions.js?v=12252256"></script><script src="../../assets/book.js?v=12252256"></script><script src="../../assets/photos.js?v=12252256"></script><script src="../../assets/artbook.js?v=12252256"></script>
-<script src="../../assets/site.js?v=12252256"></script>
-<script src="../../assets/qr.js?v=12252256"></script><script src="listen.js"></script>
+<script src="../../assets/art.js?v=12252258"></script>
+<script src="../../assets/gifts.js?v=12252258"></script>
+<script src="../../assets/es.js?v=12252258"></script>
+<script src="../../assets/artfix.js?v=12252258"></script>
+<script src="../../assets/captions.js?v=12252258"></script><script src="../../assets/book.js?v=12252258"></script><script src="../../assets/photos.js?v=12252258"></script><script src="../../assets/artbook.js?v=12252258"></script>
+<script src="../../assets/site.js?v=12252258"></script>
+<script src="../../assets/qr.js?v=12252258"></script><script src="listen.js"></script>
 <script>
 const q=new URLSearchParams(location.search),part=q.get("part")||"interior",PART={interior:"Book",cover:"Cover",calendar:"Calendar"}[part]||part;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -124,11 +125,11 @@ async function go(){
     const box=[10,7.5],pages=[];
     if(n&&n<12)report.warnings.push(`Only ${n} pieces for 12 months, so some repeat.`);
     const pick=i=>pcs[i%Math.max(1,n)];
-    pages.push(page("cl",`<div class="safe">${n?`<div class="art" style="flex:0 1 5in"><figure><img src="${pick(0).url}" alt=""></figure></div>`:""}<p class="ttl">${title}</p><p class="sub">${esc(span)}</p></div>`));
+    pages.push(page("cl imprint",`<div class="safe">${n?`<div class="art" style="flex:0 1 5in"><figure><img src="${pick(0).url}" alt=""></figure></div>`:""}<p class="ttl">${title}</p><p class="sub">${esc(span)}</p></div>`));
     for(let i=0;i<12;i++){const d=new Date(y0,m0+i,1);if(n)ppiCheck(pick(i),box);
-      pages.push(page("cl",`<div class="safe">${n?`<div class="art"><figure><img src="${pick(i).url}" alt=""></figure></div>`:""}</div>`));
+      pages.push(page("cl imprint",`<div class="safe">${n?`<div class="art"><figure><img src="${pick(i).url}" alt=""></figure></div>`:""}</div>`));
       pages.push(page("cl",`<div class="calbox"><h2>${esc(cap(P.monthName(d.getMonth())))} ${d.getFullYear()}<small>${K}</small></h2>${P.calGrid(d.getFullYear(),d.getMonth())}</div>`));}
-    pages.push(page("cl colo",`<div class="safe"><p>${L(`Art by ${K}.`,`Dibujos de ${K}.`)}</p><p class="mark">Chimney Books</p></div>`));
+    pages.push(page("cl colo",`<div class="safe"><p>${L(`Art by ${K}.`,`Dibujos de ${K}.`)}</p><p>${L("Book design","Diseño del libro")} © 2026 Chimney Books</p></div>`));
     report.warnings.push("Check the page order and size against Lulu's calendar template before the first order.");
     out.innerHTML=pages.join("");report.pages=pages.length;
   }

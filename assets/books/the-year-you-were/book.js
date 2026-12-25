@@ -7,12 +7,12 @@
  sampleSpreads:17,
  spreads:[
   [{t:"back",quote:"“Noodles with nothing on them. I worked hard on this. Don’t let them change it.”",who:"{Me}, to {Next}",ask:"One line of theirs for the back cover",hint:"The best thing they said all year, exactly the way they said it."},
-   {t:"cover",art:"draw-cover",by:"Book {Age} on {Kid}’s shelf",alt:"Cut-paper picture of a birthday cake with candles and a paper crown"}],
+   {t:"cover",art:"draw-cover",by:"Book {Age} on {Kid}’s shelf",alt:"Cut-paper picture of a birthday cake, balloons and a gold paper crown"}],
   [{t:"title",sub:"Everything {Next} needs to know, by {Me}"},
    {t:"tale",lines:["Dear {Next},","You start on our birthday. From then on, {Kid} is you.","I’ve been {Me} for a whole year and I know how everything works. You’re new, so I’m leaving you notes.","A grown-up is writing them down. I’m watching to make sure they do it right."]}],
   [{t:"photo",src:"photo-birthday",slot:0,cap:"My first day",alt:"A girl from behind at a birthday cake on a kitchen table, with crayon doodles of balloons and a crown on the photo"},
    {t:"tale",lines:["This is my first day as {Me}. That’s my crown. Everybody sang to {Kid}, and I looked around, and it was me.","{PrevNote}"],ask:"What happened on the birthday they turned {Age}?",hint:"The cake, the crown, who sang, what they said when it was over."}],
-  [{t:"art",full:true,src:"draw-handdryer",theirs:"A picture of the thing to watch out for",alt:"Cut-paper picture of a loud hand dryer with zigzag noise lines and a small girl covering her ears"},
+  [{t:"art",full:true,src:"draw-handdryer-{DryKey}",theirs:"A picture of the thing to watch out for",alt:"Cut-paper picture of a loud hand dryer with zigzag noise lines and a small child holding both hands over their ears"},
    {t:"tale",lines:["So here is a better note.","The hand dryer is in the bathroom at the store. It sounds like a dragon with a cold.","Do not dry your hands. Wipe them on a grown-up."],ask:"What should {Next} watch out for?",hint:"Something loud, itchy or just wrong. What should {Next} do about it?"}],
   [{t:"tale",lines:["Next, food.","The best food is noodles with nothing on them. At our house they’re called {Kid} noodles.","It took me all year to get them to stop adding the green stuff. I worked hard on this, {Next}. Don’t let them start again."],ask:"What does {Next} need to know about food?",hint:"The best food, the worst food, and how to defend it."},
    {t:"art",full:true,src:"draw-noodles",theirs:"A picture of the food",alt:"Cut-paper picture of a bowl of plain buttered noodles with a fork standing straight up"}],
@@ -37,7 +37,7 @@
   [{t:"tale",lines:["The grown-ups here are pretty good.","At night they come in and look at us when we’re asleep. They whisper “{Kid},” and they don’t want anything. Don’t tell them we know.","Sometimes they say, “Stop growing.” I asked. It’s not allowed."]},
    {t:"tale",lines:["So be extra nice to them on your first day.","I think they’re going to miss me.","Good luck. You’ll be good at it.","Love, {Me}"]}],
   [{t:"note",lines:["Dear {Me},","We wrote down all your notes, {Kid}. We didn’t change a word.","{MissLine}","Love, the grown-ups"]},
-   {t:"art",full:true,src:"draw-cover",alt:"Cut-paper picture of a birthday cake with candles, balloons and a gold paper crown"}],
+   {t:"art",full:true,src:"draw-cover",alt:"Cut-paper picture of a birthday cake, balloons and a gold paper crown"}],
   [{t:"reply",title:"One last note for {Next}",sub:"Ask on the night before the birthday. It will be the first page of the next book."},
    {t:"end",lines:["{Kid} was {AgeWordLow} for one whole year.","{Next} starts in the morning.","Good night, {Kid}."]}]
  ]

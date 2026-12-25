@@ -2318,7 +2318,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-our-bed .spread,.bk-our-bed .spread .page,.book.bk-our-bed .spread .page.os-name{background:#edf1ef;color:#22303f}
 .bk-our-bed .page h4{color:#22303f}.bk-our-bed .page .small{color:#4b5a68}
 .bk-our-bed .page .wt.at-bl,.bk-our-bed .page .wt.at-br{left:5%;right:5%;bottom:3.5%;font-size:.86em;text-align:center;text-wrap:balance;color:#1c2a38}
-.bk-our-bed .page .wt.at-tr{left:57%;right:3%;top:4.5%;font-size:.92em}
+.bk-our-bed .page .wt.at-tr{left:50%;right:4.5%;top:4%;font-size:.84em;text-align:right;text-wrap:balance}
 /* The Family Epic trips: the children's checks, everybody-pictures in layers, pictures still to be drawn, and who is the oldest */
 .hb-kid,.hb-panel .hb-kid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hb-window:has(.hb-kid),.hb-window:has(.hb-todo){position:relative}

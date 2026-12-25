@@ -175,12 +175,12 @@ function vars(g,given){
   if(g.id==="your-wish"){Object.assign(o,{old:WORDS[+o.Old]||o.Old,wish:wishText(o.Wish),Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});}
   if(g.id==="two-stars")Object.assign(o,{But:o.When==="The night we got home"?"But the night we got home":"But on the last night",Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});
   if(g.id==="older-than")o.Kid=o.Name;
+  /* a word that says it itself wins over the menu, so "Grandpa" is never "she" */
+  const HE=/^(grand ?(pa|father|dad)|gramps|granddaddy|papa|papi|pop|pops|poppy|opa|abuelo|abuelito|nonno|dad|daddy|dada|father|uncle\b.*|t[ií]o\b.*)$/i,
+    SHE=/^(grand ?(ma|mother|mom)|granny|grammy|nana|oma|abuela|abuelita|nonna|mom|mommy|momma|mama|mami|mum|mummy|mother|aunt\b.*|auntie\b.*|t[ií]a\b.*)$/i;
+  const man=(word="",pick)=>HE.test(word)||!SHE.test(word)&&/^A (grandfather|father|man)$/.test(pick);
   if(["has-feet","except","some-left","we-forgot","spell-it","stay-there","not-that-much"].includes(g.id)){
     const w={Girl:["she","her","hers"],Boy:["he","his","his"]}[o.Sex]||[o.Kid,o.Kid+"'s",o.Kid+"'s"];
-    /* a word that says it itself wins over the menu, so "Grandpa" is never "she" */
-    const HE=/^(grand ?(pa|father|dad)|gramps|granddaddy|papa|papi|pop|pops|poppy|opa|abuelo|abuelito|nonno|dad|daddy|dada|father|uncle\b.*|t[ií]o\b.*)$/i,
-      SHE=/^(grand ?(ma|mother|mom)|granny|grammy|nana|oma|abuela|abuelita|nonna|mom|mommy|momma|mama|mami|mum|mummy|mother|aunt\b.*|auntie\b.*|t[ií]a\b.*)$/i;
-    const man=(word="",pick)=>HE.test(word)||!SHE.test(word)&&/^A (grandfather|father|man)$/.test(pick);
     const m=man(o.Elder,o.ElderIs),d=man(o.Parent||o.Grown,o.ParentIs||o.GrownIs);
     Object.assign(o,{he:w[0],He:cap(w[0]),his:w[1],mine:w[2],she:m?"he":"she",She:m?"He":"She",hers:m?"his":"her",phe:d?"he":"she",PHe:d?"He":"She"});
   }
@@ -188,7 +188,9 @@ function vars(g,given){
   /* six sayings out of eleven, never the same one twice; words the customer wrote get the plain picture */
   if(g.id==="older-now"){const opts=g.fields.find(f=>f.k==="S1").opts,used=[];o.Kid=o.Elder;for(let i=1;i<=6;i++){let n=o["S"+i];if(used.includes(n)||!SAYINGS[n])n=opts.find(x=>!used.includes(x)&&![1,2,3,4,5,6].some(j=>j>i&&o["S"+j]===x));used.push(n);const [im,q,a,u]=SAYINGS[n],own=window.HHPhotos&&HHPhotos.book===g.id&&HHPhotos.words("q"+i).trim();Object.assign(o,{["SI"+i]:own?"plain":im,["SQ"+i]:q,["SA"+i]:own?"I get it now.":a,["SU"+i]:own?"":u});}}
   /* girl, boy, or only the name */
-  if(g.set==="jobs"&&o.Sex){const w={Girl:["she","her","her"],Boy:["he","his","him"]}[o.Sex]||[o.Kid,o.Kid+"'s",o.Kid];Object.assign(o,{he:w[0],He:cap(w[0]),his:w[1],him:w[2]});}
+  if(g.set==="jobs"&&o.Sex){const w={Girl:["she","her","her"],Boy:["he","his","him"]}[o.Sex]||[o.Kid,o.Kid+"'s",o.Kid];Object.assign(o,{he:w[0],He:cap(w[0]),his:w[1],him:w[2]});
+    /* which pictures: the child as drawn is a boy, the grown-up a woman; "-girl" and "-dad" are the other two */
+    o.KidLook=/^(Boy|Short)/.test(o.Sex)?"":"-girl";o.GrownLook=o.GrownIs&&man(o.Grown,o.GrownIs)?"-dad":"";}
   if(g.id==="picked-us"){const f=o.Sex==="Girl";Object.assign(o,{he:f?"she":"he",He:f?"She":"He",his:f?"her":"his",him:f?"her":"him",khe:{Girl:"she",Boy:"he"}[o.KidIs]||o.Kid,KHe:{Girl:"She",Boy:"He"}[o.KidIs]||o.Kid,Copy:"the shelter",CopyShort:"the shelter"});}
   /* a class list: K1 to K3 speak in the story, and everybody gets a line of their own when the drawer is emptied */
   if(g.id==="bottom-drawer"){const l=o.Names.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean).slice(0,28),d=g.fields.find(f=>f.k==="Names").def.split(", ");while(l.length<3)l.push(d.find(x=>!l.includes(x)));

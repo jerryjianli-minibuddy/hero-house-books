@@ -45,7 +45,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"two-sides", set:"couples", pick:"You each answer the same questions, separately", book:true, own:true, fillDemo:{raw:"photo-early-raw",done:"photo-early"}, bookNote:"Marcus, Dana, their answers and their photos are made up.", upload:{coverWhat:"one cover picture",coverBtn:"Add a cover picture",coverDone:"Your picture is on the cover. In a real book an artist can turn it into a watercolor sketch.",doneAlt:"The same photo with a few white ink doodles drawn on it",doneSub:"A few ink doodles drawn to fit your picture.",pageSub:"Right next to both of your answers."}, photo:"The book Two Sides of Us on a linen sofa, with a copy open to watercolor sketches of a first date and two coffee mugs beside it", name:"Two Sides of Us", short:"Marcus and Dana, Ten Years",
+ id:"two-sides", set:"couples", pick:"You each answer the same questions, separately", book:true, own:true, fillDemo:{raw:"photo-early-raw",done:"photo-early"}, bookNote:"Marcus, Dana, their answers and their photos are made up.", upload:{coverWhat:"one cover picture",coverBtn:"Add a cover picture",coverDone:"Your picture is on the cover. In a real book an artist can turn it into a watercolor sketch.",doneAlt:"The same photo with a few white ink doodles drawn on it",doneSub:"A few ink doodles drawn to fit your picture.",pageSub:"Right next to both of your answers."}, photo:"The book Two Sides of Us on a linen sofa, with a copy open to a watercolor of pancakes and both of their answers, and two coffee mugs beside it", name:"Two Sides of Us", short:"Marcus and Dana, Ten Years",
  tags:["partner"], forLine:"For a husband, wife or partner, or for your parents' anniversary", card:"couple",
  tagline:"You both answer the same questions, separately. The book puts your answers side by side, and neither of you sees the other's until it's opened.",
  price:49, priceNote:"Hardcover, 32 pages",
@@ -2353,6 +2353,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 ,
 {
  id:"found-a-hand", draft:true, set:"baby", pick:"For the first birthday: a full report on a very busy year", back:"It has been a big year for {Baby}. The lamp has been looked at. The spoon has been dropped. Hands have been found.", gcopy:true, name:"Found a Hand", short:"Luna Found a Hand",
+ photo:"The book Luna Found a Hand on a nightstand under a lamp, a baby in a white cap staring at one open hand on its cover, with a copy open to a page inside",
  tags:["parents","grandparents","kids"], forLine:"For a first birthday, ages 0 to 3", card:"kidBaby",
  tagline:"A baby's first year, written up as a very serious report. Found a hand. Lost the hand. Found it again; it may be the same one. Most of the book is funny. The last hand isn't.",
  price:49, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 42 pages, one story",
@@ -2360,7 +2361,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  facts:[["Who buys it","Parents, grandparents, and anybody who picked up the spoon"],["The moment","A first birthday, or the holiday closest to it"],["Best for","Ages 0 to 3, and the grown-ups who were there"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["birthday","baby","mothers","fathers","holidays"],to:["child","mom","dad","parents"],from:["me","family","mekids"],ages:[0,3]},
  time:{collect:0,make:3,needs:"the baby's name, who picks up the spoon, the first word and the food that came back"},
- fields:[{k:"Baby",label:"Baby's name",def:"Luna"},{k:"Grown",label:"Who picks up the spoon",def:"Dad"},{k:"Food",label:"A food that came back out",def:"Peas"},{k:"Word",label:"The first word, or the sound that counts as one",def:"Ba"},{k:"Skin",label:"The baby's skin",type:"select",opts:["Light","Tan","Brown","Deep brown"],def:"Light"}],
+ fields:[{k:"Baby",label:"Baby's name",def:"Luna"},{k:"Grown",label:"Who picks up the spoon",def:"Dad"},{k:"Food",label:"A food that came back out",note:"The food in the picture takes its color.",def:"Peas"},{k:"Word",label:"The first word, or the sound that counts as one",def:"Ba"},{k:"Skin",label:"The baby's skin",type:"select",opts:["Light","Tan","Brown","Deep brown"],def:"Light"}],
  spots:[{k:"ded",ratio:1,inch:4.7,name:"A photo on the first page",note:"The first week, or the first birthday."},
   {k:"ded",max:120,name:"Your words on the first page",note:"They go under the photo.",def:"For {Baby}. We were there for all of it, mostly awake."},
   {k:"six",ratio:1,inch:2.2,name:"A photo from the middle of the year",note:"It sits beside the words, around month six."},
@@ -2375,18 +2376,18 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  how:[["Tell us four things","The name, who picks up the spoon, the food and the word."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order."]],
  inside:["One report, about two minutes read aloud","A first year in fourteen discoveries","A disagreement with a vegetable","A game with a spoon that only one of the players knows is a game","Up to four of your own photos","A page to trace the actual hand"],
  faq:[["What if the baby isn't walking yet?","The book doesn't say so. In the last month the baby lets go of the couch and stands there. That's all that has to be true, and it can be true a little later."],["Is it for the baby or for us?","Both. The baby gets the pictures and the short words. You get the jokes."],["Can it be for a second or third child?","Yes. Nothing in it says first child."],["Does the baby look like mine?","You pick the skin. The baby wears a little knitted cap with a round top, so any hair, or none, fits under it."],["Who writes the stories?","We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
- sample:{title:"{Baby} Found a Hand", caption:"Sample book. {Baby} and the family are made up. Change a name above and the report changes.", night:true, big:true, day:true, bleed:true, spreads:[
+ sample:{title:"{Baby} Found a Hand", paper:true, log:["Everybody who has held this hand","When","Who","Where we were"], caption:"Sample book. {Baby} and the family are made up. Change a name above and the report changes.", night:true, big:true, day:true, bleed:true, spreads:[
   [{img:"cover",lay:"s"},{html:`<h4>{Baby} Found a Hand</h4><p class="small">A full report on the first year.</p>`}],
   [{img:"b1",lay:"s"},{html:`<p class="mo">Day 1</p><p>{Baby} arrived. Met everyone.</p><p>Slept through most of it.</p>`}],
   [{img:"b2",lay:"s"},{html:`<p class="mo">Week 2</p><p>{Baby} looked at the lamp.</p><p>Good lamp.</p>`}],
   [{img:"b3",lay:"s"},{html:`<p class="mo">Week 6</p><p>{Baby} smiled. {Grown} was told that it was only gas.</p><p>{Baby} smiled again, to settle it.</p>`}],
   [{img:"b4",lay:"s"},{html:`<p class="mo">Month 3</p><p>{Baby} found a hand.</p>`}],
-  [{img:"b5",lay:"s",html:`<p>Lost the hand.</p>`,at:"b",ink:"dark"},{img:"b6",lay:"s",html:`<p>Found it again. It may be the same one.</p>`,at:"b",ink:"dark"}],
+  [{img:"b5",lay:"s",html:`<p class="one">Lost the hand.</p>`,at:"t",ink:"dark"},{img:"b6",lay:"s",html:`<p class="one">Found it again. It may be the same one.</p>`,at:"t",ink:"dark"}],
   [{img:"b7",lay:"s"},{html:`<p class="mo">Month 4</p><p>Found a second hand. That makes two.</p><p>{Baby} has introduced them.</p>`}],
   [{img:"b8",lay:"s"},{html:`<p class="mo">{w:roll}</p><p>{Baby} rolled over. It wasn't planned.</p><p>Looked at the rug until help came.</p>`}],
-  [{img:"b9",lay:"s"},{cls:"ph-below",html:`<p class="mo">Month 6</p><p>{Baby} tried {food}.</p><p>Sent it all back.</p>{ph:six}`}],
+  [{img:"b9-{FoodCol}",lay:"s"},{cls:"ph-below",html:`<p class="mo">Month 6</p><p>{Baby} tried {food}.</p><p>Sent it all back.</p>{ph:six}`}],
   [{img:"b10",lay:"s"},{html:`<p class="mo">Month 7</p><p>{Baby} dropped the spoon. {Grown} picked it up.</p><p>{Baby} dropped the spoon. {Grown} picked it up.</p><p>{Grown} is getting good at this.</p>`}],
-  [{img:"b11",wide:"l",lay:"s",html:`<p class="mo">Month 8</p><p>{Grown} went into the kitchen.</p>`,at:"tl",ink:"dark"},{img:"b11",wide:"r",lay:"s",html:`<p>{Grown} was gone forever.</p>`,at:"tr",ink:"dark"}],
+  [{img:"b11",wide:"l",lay:"s",html:`<p class="mo">Month 8</p><p>{Grown} went into the kitchen.</p>`,at:"tl",ink:"light"},{img:"b11",wide:"r",lay:"s",html:`<p>{Grown} was gone forever.</p>`,at:"tl",ink:"light"}],
   [{img:"b12",lay:"s"},{html:`<p>{Grown} came back.</p><p>{Baby} has asked that this not happen again.</p>`}],
   [{img:"b13",lay:"s"},{html:`<p class="mo">{w:crawl}</p><p>{Baby} crawled. Everything that was far away is now close.</p><p>Everything that was close is now on a high shelf.</p>`}],
   [{img:"b14",lay:"s"},{cls:"ph-below",html:`<p class="mo">{w:stand}</p><p>{Baby} stood up, and could not remember the way down.</p><p>{Grown} was called. {Grown} came at once, in one sock.</p>{ph:ten}`}],

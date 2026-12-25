@@ -149,7 +149,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"far-youve-come", own:true, plot:true, asks:"One line or two for each year. These pages show our example until you write your own.", set:"graduation", pick:"Every first day of school, up to this one", gcopy:true, photo:"The book Look How Far You've Come, Nia on a desk with a graduation cap and flowers, with a copy open to watercolors of a girl walking to school", name:"Look How Far You've Come", short:"Look How Far You've Come, Nia",
+ id:"far-youve-come", own:true, plot:true, asks:"One line or two for each year. These pages show our example until you write your own.", set:"graduation", pick:"Every first day of school, up to this one", gcopy:true, photo:"The book Look How Far You've Come, Nia on a desk with a graduation cap and flowers, with a copy open to first-day photos by the front door", name:"Look How Far You've Come", short:"Look How Far You've Come, Nia",
  tags:["kids","parents"], forLine:"For a graduate, from preschool to high school", card:"grad",
  tagline:"One photo from every year, and what was going on behind the camera when you took it: the blurry ones, the brake that wasn't there, the minute somebody went inside. It ends with an empty frame, so your graduate can finally take a picture of you.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 24 to 34 pages depending on the school",

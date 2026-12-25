@@ -153,7 +153,7 @@ export async function daily(env,t=now()){
   /* started but never paid: everything goes after 3 days (a Stripe page lasts 1 day) */
   const old=(await env.DB.prepare("SELECT id FROM orders WHERE status='draft' AND created<? LIMIT 40").bind(t-3*DAY).all()).results;
   for(const {id} of old){await wipe(env,id+'/');await env.DB.batch(['files','log'].map(x=>env.DB.prepare(`DELETE FROM ${x} WHERE order_id=?`).bind(id)).concat(env.DB.prepare("DELETE FROM orders WHERE id=? AND status='draft'").bind(id)));}
-  /* photos, words and pages: 60 days after it ships, so a damaged book can still be printed again inside the 30 days we give; refunded orders after 30 */
+  /* photos, words and pages: 60 days after it ships, so a damaged book can still be printed again inside the 14 days we give; refunded orders after 30 */
   const done=(await env.DB.prepare("SELECT id FROM orders WHERE cleaned IS NULL AND ((status='shipped' AND shipped<?) OR (status='refunded' AND updated<?)) LIMIT 20").bind(t-60*DAY,t-30*DAY).all()).results;
   for(const {id} of done)await clean(env,id);
   return {drafts:old.length,cleaned:done.length};

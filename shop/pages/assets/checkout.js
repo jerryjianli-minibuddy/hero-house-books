@@ -49,7 +49,7 @@ async function draw(el,cur){
     <label class="st-ok"><input type="checkbox" id="ck-ok"> <span>I'm an adult, and I may use these photos and words. Chimney Books can use them to make this order, and for nothing else. <a href="help.html#photos">How we keep them</a></span></label>
     <div class="ck-go"><button type="button" class="btn" data-ck="pay">Continue to payment</button>${cur&&sold&&!why?`<button type="button" class="btn ghost" data-ck="more">Add another book, $${SHOP.extra_off/100} off</button>`:cur?"":`<a class="btn ghost" href="index.html#gifts">Add another book, $${SHOP.extra_off/100} off</a>`}</div>
     <p class="ck-say" role="status" aria-live="polite"></p>
-    <p class="notice">You pay now, and nothing prints until you've seen every finished page and said yes. Everything in one order ships to one address.</p>`:""}</section>`;
+    <p class="notice">You pay now, and nothing prints until you've seen every finished page and said yes. Each book is made for one family, so no returns or refunds once it prints. If we get it wrong, we fix it free. <a href="help.html#changes">Read the policy</a>. Everything in one order ships to one address.</p>`:""}</section>`;
   const say=(t,bad)=>{const s=el.querySelector(".ck-say");if(s){s.textContent=t;s.classList.toggle("bad",!!bad);}};
   el.onchange=async e=>{const c=e.target.dataset.copies;if(!c)return;const v=+e.target.value;if(c==="now")cur.copies=v;else{const b=kept.find(x=>x.id===+c);b.item.copies=v;await add(b);}draw(el,cur);};
   el.onclick=async e=>{const d=e.target.closest("[data-drop]");if(d){await drop(+d.dataset.drop);await all();draw(el,cur);return;}

@@ -8,4 +8,8 @@
 
 **Separate addresses.** Copies for grandparents or family can ship to a different address. Add each address at checkout.
 
-**Lost or damaged.** If tracking shows a problem or the book arrives damaged, email us a photo and we'll reprint it free.
+**Lost or damaged.** If your book arrives torn, bent or wet, send us a photo within 14 days of getting it. If the tracking stops or says delivered and it isn't there, write to us. Either way we'll send a new one free, or refund the order if we can't.
+
+**Wrong address.** If the address you gave us was wrong, we'll print the book again at half price, plus shipping.
+
+**If we're running late.** If we can't ship when we said we would, we email you. You can wait, or cancel for a full refund.

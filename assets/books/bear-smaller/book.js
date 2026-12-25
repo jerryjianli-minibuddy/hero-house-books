@@ -4,9 +4,10 @@
  title:"{Toy} Is Getting Smaller",
  plot:true, forLine:"For {Baby}",
  sampleSpreads:19,
+ lookNote:"Your own photos go here. The baby in this sample is made up and is never printed in your book.",
  spreads:[
   [{t:"back",quote:"“Ba.”",who:"{Baby}, about {Toy}"},
-   {t:"cover",art:"draw-cover",by:"{Baby} noticed first.",alt:"A baby frowning at a small stuffed bear"}],
+   {t:"cover",art:"draw-cover",by:"{Baby} noticed first.",alt:"A small stuffed bear, all alone on a big wooden floor"}],
   [{t:"title",sub:"{Baby} noticed first."},
    {t:"tale",lines:["When {Baby} came home, {Toy} was already there.","{Toy} was enormous."]}],
   [{t:"frame",slot:0,cap:"The first days",sub:"Your photo"},

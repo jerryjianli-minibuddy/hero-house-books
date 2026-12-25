@@ -281,7 +281,7 @@ function mount(el,opt){
   el.classList.add("hb");
   el.innerHTML=`<div class="hb-stage" tabindex="0" aria-roledescription="book" aria-label="Sample book, use the arrow keys to turn pages"><div class="hb-book hb-${style}" aria-live="polite"></div>
     <button type="button" class="look-nav prev" aria-label="Previous pages">&#8249;</button><button type="button" class="look-nav next" aria-label="Next pages">&#8250;</button></div>
-   <div class="look-bar"><span class="hb-count"></span><div class="hb-jump" role="group" aria-label="Go to pages">${jumps()}</div></div>`;
+   <div class="look-bar"><span class="hb-count"></span><div class="hb-jump" role="group" aria-label="Go to pages">${jumps()}</div>${book.lookNote?`<p class="hb-look-note">${book.lookNote}</p>`:""}</div>`;
   const pg=el.querySelector(".hb-book"),cnt=el.querySelector(".hb-count"),jumpBox=el.querySelector(".hb-jump"),stage=el.querySelector(".hb-stage");
   /* phones (and narrow columns) show one page at a time; the page turns over from the spine.
      p counts single pages: 0 = cover, then 2k-1 and 2k are the left and right pages of spread k. */

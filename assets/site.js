@@ -178,7 +178,9 @@ function vars(g,given){
   /* a word that says it itself wins over the menu, so "Grandpa" is never "she" */
   const HE=/^(grand ?(pa|father|dad)|gramps|granddaddy|papa|papi|pop|pops|poppy|opa|abuelo|abuelito|nonno|dad|daddy|dada|pap[aá]|father|uncle\b.*|t[ií]o\b.*)$/i,
     SHE=/^(grand ?(ma|mother|mom)|granny|grammy|nana|oma|abuela|abuelita|nonna|mom|mommy|momma|mam[aá]|mami|mum|mummy|mother|aunt\b.*|auntie\b.*|t[ií]a\b.*)$/i;
-  const man=(word="",pick)=>HE.test(word)||!SHE.test(word)&&/^A (grandfather|father|man)$/.test(pick);
+  /* "Grandpa Joe" counts by its first word, "Grand Pa Joe" by its first two; "Mom and Dad" is left to the menu */
+  const man=(word="",pick)=>{const t=word.trim().split(/\s+/),w=/(^|\s)(and|&|y|\+)(\s|$)/i.test(word)?[]:[word.trim(),t[0],t.slice(0,2).join(" ")],she=w.some(x=>SHE.test(x));
+    return !she&&(w.some(x=>HE.test(x))||/^A (grandfather|father|man)$/.test(pick));};
   if(g.id==="goat-reason")o.TuckImg=man(String(o.Tuck).trim(),o.TuckIs)?"dad":"mom";
   if(["has-feet","except","some-left","we-forgot","spell-it","stay-there","not-that-much"].includes(g.id)){
     const w={Girl:["she","her","hers"],Boy:["he","his","his"]}[o.Sex]||[o.Kid,o.Kid+"'s",o.Kid+"'s"];

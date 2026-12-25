@@ -1474,6 +1474,7 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .ink-book .spread .page.ink-dark{background:#494843;color:#fbfaf3}
 .ink-book .page h4{color:#23334d}.ink-book .page .small{color:#6a675e}.ink-book .page .snd{color:#8b887d}
 .pic-todo{display:flex;align-items:center;justify-content:center;text-align:center;opacity:.5}
+.day-book .page.pic-todo{opacity:1}
 
 /* Fairy tales: two readers' voices (Hansel and Gretel) and letters from the band (Bremen) */
 .spread .page p.v-a{color:#2c6a45;padding-right:12%;text-align:left}
@@ -2300,3 +2301,16 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .night-book .page.ns.fr p.cp{font-size:1.05em;margin:.9em 0 0}.night-book .page.ns.fr .mt span{font-size:.95em;color:#6b6257}
 .night-book .page.ns.fr.one .ph-in-page{left:18%;right:auto;top:18%;width:64%;aspect-ratio:1;transform:none;box-sizing:border-box;border:.55em solid #8a6a48;box-shadow:inset 0 0 0 .12em #6d5236}.night-book .page.doing h4.nf{font-size:1.08em}.night-book .page.ns p.hi.lg{font-size:1.32em}
 .night-book .page.ns.front{background:#d9d3c7;color:#23302f}.night-book .page.ns.front h4{font-size:2.9em;line-height:1.06;color:#23302f;margin:0 0 .4em}.night-book .page.ns.front p{font-size:1.15em}
+/* Mother's Day and Father's Day: how many boys, how many girls */
+.fam-row{display:flex;flex-wrap:wrap;gap:12px 36px}
+.fam-n{display:grid;grid-template-columns:auto 48px 1.6em 48px;align-items:center;gap:10px;text-align:center}
+.fam-n span{font-weight:600;min-width:3em;text-align:left}
+.fam-n b{font:600 26px/1 Fraunces,Georgia,serif}
+.fam-n button{font:600 24px/1 var(--body);width:48px;height:48px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer}
+.fam-n button:disabled{opacity:.35;cursor:default}
+#fam .fam-out{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:center}
+.fam-cover{aspect-ratio:1;background:#1d5550;color:#fff;border-radius:4px 8px 8px 4px;padding:12%;display:flex;align-items:center;font:600 clamp(26px,3vw,34px)/1.1 Fraunces,Georgia,serif;overflow-wrap:anywhere}
+.fam-pic{width:100%;height:auto;border-radius:8px}
+.fam-sw~.fields .fld:has([data-k=Are]){display:none}
+.fam-sw{display:grid;gap:10px;margin:0 0 18px}.fam-sw .fam-out{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.fam-sw .fam-out p{margin:0}
+@media(max-width:640px){#fam .fam-out{grid-template-columns:minmax(0,1fr)}.fam-cover{aspect-ratio:3/2;padding:8%}}

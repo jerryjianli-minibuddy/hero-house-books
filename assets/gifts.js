@@ -2,7 +2,7 @@
    Sample text uses {Tokens} filled from the names a shopper types; defaults come from each field's def. */
 window.HHGifts=[
 {
- id:"fridge-gallery", artUp:60, gcopy:true, sibIdx:1, sib:["A gallery for {Kid}\u2019s brother, sister or cousin","Their own art book, same frames and layout."], look:4, photo:"An open hardcover book of a child's crayon drawings on a kitchen table, next to the closed book with a rainbow cat on the cover, and a fridge full of drawings behind", name:"My First Art Book", short:"Maya's Year in Art",
+ id:"fridge-gallery", artUp:60, gcopy:true, sibIdx:1, sib:["A gallery for {Kid}\u2019s brother, sister or cousin","Their own art book, same frames and layout."], look:4, photo:"The yellow hardcover Maya's Year in Art on a kitchen table, with a copy open to a crayon rainbow cat and a taco dinosaur, and a fridge full of drawings behind", name:"My First Art Book", short:"Maya's Year in Art",
  tags:["kids","parents","grandparents"], forLine:"For the artist, and the grandparents who want copies", card:"kidRocket",
  tagline:"Snap their school art all year. We turn it into a private online gallery and, in June, a hardcover book of the year.",
  price:69, priceNote:"40-page hardcover, up to 60 pieces, online gallery included",
@@ -66,7 +66,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"grandpas-stories", set:"grandparents", pick:"Their own stories, told in their own words", book:true, own:true, tales:true, bookNote:"Grandpa Walt, his family, his stories and the photos are made up.", photo:"The book Grandpa Walt's Stories on an old oak table, with a copy open to a pencil drawing of a pickup truck and an old farmhouse photo", name:"Tell Me When You Were Little", short:"Grandpa Walt's Stories",
+ id:"grandpas-stories", set:"grandparents", pick:"Their own stories, told in their own words", book:true, own:true, tales:true, bookNote:"Grandpa Walt, his family, his stories and the photos are made up.", photo:"The navy hardcover Grandpa Walt's Stories on an old oak table, with a copy open to a pencil drawing of a house and the first chapter", name:"Tell Me When You Were Little", short:"Grandpa Walt's Stories",
  tags:["grandparents"], forLine:"For a grandparent, and for the grandkids after", card:"porch",
  tagline:"Ask the question, tap the microphone on your phone, and let them talk. Six stories in their own words, with your old family photos, in a hardcover the grandkids will fight over.",
  price:69, priceNote:"Hardcover, 40 pages",
@@ -86,7 +86,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"the-year-you-were", own:true, plot:true, set:"birthday", pick:"For a child: the whole year, on their birthday", gcopy:true, series:true, sibIdx:1, sib:["Same book starring {Kid}\u2019s brother, sister or cousin","Their own year, with the same look and keepsake pages."], photo:"The book Ava at Five on a party table with balloons and cake, with a copy open to a number five made of balloons", name:"The Year You Were Five", short:"Ava at Five",
+ id:"the-year-you-were", own:true, plot:true, set:"birthday", pick:"For a child: the whole year, on their birthday", gcopy:true, series:true, sibIdx:1, sib:["Same book starring {Kid}\u2019s brother, sister or cousin","Their own year, with the same look and keepsake pages."], photo:"The yellow hardcover Ava at Five on a party table with balloons and cake, with a copy open to a birthday photo and a note from Five", name:"The Year You Were Five", short:"Ava at Five",
  tags:["kids"], forLine:"For a child's birthday, from parents or grandparents", card:"cake",
  tagline:"\"Dear Six, you start on our birthday.\" One book every birthday, in which the age they are leaves notes for the age that takes over: the food to defend, the hand dryer to avoid, the thing they were scared of and did anyway. In their own words.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 34 pages",
@@ -107,7 +107,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"big-sibling", own:true, plot:true, set:"baby", pick:"For the other child in the house", gcopy:true, sibIdx:1, sib:["A book for another big kid","Same story, with their own name, age and song."], photo:"The book Mia Is Going to Be a Big Sister on a nursery dresser, next to a mint baby blanket and a stuffed bunny", name:"Big Sister, Big Brother", short:"Mia Is Going to Be a Big Sister",
+ id:"big-sibling", own:true, plot:true, set:"baby", pick:"For the other child in the house", gcopy:true, sibIdx:1, sib:["A book for another big kid","Same story, with their own name, age and song."], photo:"The yellow hardcover Mia Is Going to Be a Big Sister on a nursery dresser, with a girl holding a baby on the cover, next to a mint baby blanket and a stuffed bunny", name:"Big Sister, Big Brother", short:"Mia Is Going to Be a Big Sister",
  tags:["kids","grandparents"], forLine:"For a child about to become a big sister or brother", card:"bigSib",
  tagline:"Somebody is coming to your house who has never seen a door. Lucky for the baby, your child has seen all of them. A funny, tender story about the one voice a new baby already knows, with their name, the baby's name, your front door and the song they sing.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 34 pages",
@@ -128,7 +128,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"our-pet", own:true, plot:true, set:"pets", pick:"Everything about the one with the tail", photo:"The book All About Biscuit on a living room rug, with a copy open to drawings of a golden puppy, next to a dog toy and leash", name:"All About Our Pet", short:"All About Biscuit",
+ id:"our-pet", own:true, plot:true, set:"pets", pick:"Everything about the one with the tail", photo:"The yellow hardcover All About Biscuit on a living room rug, with a copy open to a photo of a puppy asleep in a box, next to a dog toy and leash", name:"All About Our Pet", short:"All About Biscuit",
  tags:["parents","kids"], forLine:"For a dog or cat the family loves, or one you're missing", card:"pet",
  tagline:"The crying on the first night. The odd end of the couch. The window. It turns out your dog or cat has had a job this whole time, and nobody gave it to them. A funny, true-to-life story with your photos and your family in it. A gentle Forever edition remembers a pet you've lost.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 34 pages",
@@ -170,7 +170,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"in-loving-memory", set:"memory", pick:"Everybody's memories of them, in one book", own:true, mem:true, book:true, bookNote:"The person, the family and every memory are made up.", gcopy:true, multi:true, photo:"Two copies of the book Remembering Grandma Rose on a side table, with reading glasses, a cup of tea and pink roses", name:"In Loving Memory", short:"Remembering Grandma Rose",
+ id:"in-loving-memory", set:"memory", pick:"Everybody's memories of them, in one book", own:true, mem:true, book:true, bookNote:"The person, the family and every memory are made up.", gcopy:true, multi:true, photo:"Two copies of the navy hardcover Remembering Grandma Rose on a side table, with reading glasses, a cup of tea and pink roses", name:"In Loving Memory", short:"Remembering Grandma Rose",
  tags:["grandparents","parents"], forLine:"For a family missing a grandparent or parent", card:"oldPhoto",
  tagline:"Family photos and the memories everyone writes in, made into one keepsake book about a grandparent or parent who has died. A copy for every brother's and sister's house.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 32 pages",
@@ -191,7 +191,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"welcome-baby", own:true, plot:true, set:"baby", pick:"For the first days: what the family wants the baby to know", gcopy:true, photo:"The book Welcome to the World, Luna on a nursery armchair, with a copy open to a watercolor moon and tiny footprints, next to a knit baby hat", name:"Welcome to the World", short:"Welcome to the World, Luna",
+ id:"welcome-baby", own:true, plot:true, set:"baby", pick:"For the first days: what the family wants the baby to know", gcopy:true, photo:"The yellow hardcover Welcome to the World, Luna on a nursery armchair, with a copy open to a baby asleep on the moon, next to a knit baby hat", name:"Welcome to the World", short:"Welcome to the World, Luna",
  tags:["kids","parents"], forLine:"For a new baby, from the parents or the shower guests", card:"kidBaby",
  tagline:"A letter that catches the baby up on everything that happened before they came. The stars. The dinosaurs. The socks in the box. The bag of flour you practiced on. With your ultrasound, your nursery and a line from everyone who's waiting.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 34 pages",
@@ -1361,7 +1361,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"from-all-of-us", own:true, mem:true, crowd:true, set:"group", pick:"A page from every person, in their own words", look:3, photo:"The book Thank You, Denise on an office desk, with a copy open to a collage of handwritten notes, next to sunflowers and coffee", name:"From All of Us", short:"Thank You, Denise",
+ id:"from-all-of-us", own:true, mem:true, crowd:true, set:"group", pick:"A page from every person, in their own words", look:3, photo:"The yellow hardcover Thank You, Denise on a desk, with a copy open to a photo of a desk and two signed notes, next to sunflowers and coffee", name:"From All of Us", short:"Thank You, Denise",
  tags:["coworkers"], forLine:"For a coworker, coach, teacher or graduate, from the whole group", card:"office",
  tagline:"Everybody writes a few lines, and it comes out as a real hardcover, signed, for a retirement, a farewell, a graduation or the end of the season.",
  price:79, priceNote:"Hardcover, 8.5 × 8.5 in, 26 to 40 pages depending on how much people write, about $4 each when 20 people chip in",
@@ -1381,7 +1381,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"family-epic", own:true, plot:true, linesNote:"The comic works as it is. These two lines can be yours.", set:"trip", pick:"A comic about a family canoe trip, with your names and an alligator", gcopy:true, photo:"The comic book The Parkers and the Gator of Caddo Lake on a lake dock, with a copy open to comic panels of a family canoe trip", name:"The Family Epic", short:"The Parkers and the Gator of Caddo Lake",
+ id:"family-epic", own:true, plot:true, linesNote:"The comic works as it is. These two lines can be yours.", set:"trip", pick:"A comic about a family canoe trip, with your names and an alligator", gcopy:true, photo:"The yellow hardcover The Parkers and the Gator of Caddo Lake on a lake dock, with a copy open to comic panels of a family loading a canoe", name:"The Family Epic", short:"The Parkers and the Gator of Caddo Lake",
  tags:["kids","parents"], forLine:"For a family that goes places together", card:"lake",
  tagline:"A comic book about a family canoe trip, with your names in it. Dad tells it, very proudly, and the pictures show what actually happened. The captions say he steered in a straight line. The pictures saw everything.",
  price:49, priceNote:"Comic book hardcover, 32 pages",

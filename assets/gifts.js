@@ -2477,7 +2477,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"t10",lay:"s"},{html:`<p>There were always two.</p><p>{Elder} would reach in and take out one. Then {Elder} would look very surprised, and reach in again, and take out another one.</p><p>"Well, would you look at that, {Kid}," {Elder} would say.</p>`}],
   [{img:"t11",wide:"l",lay:"s"},{img:"t11",wide:"r",lay:"s",html:`<p>Every single time, {Kid} had thought it was luck.</p>`,at:"tr",ink:"dark"}],
   [{img:"t12"},{html:`<p>{Kid} sat down on the floor and pulled the coat shut.</p><p>It was a good coat to cry in. There was room.</p>`}],
-  [{img:"t13",lay:"s"},{html:`<p>When {Kid} looked out, {Grown} was on the bottom stair with a box.</p><p>The box wasn't getting packed. {Grown} was only holding on to it.</p>`}],
+  [{img:"t13",lay:"s"},{html:`<p>When {Kid} looked out, {Grown} was on the bottom stair with a box.</p><p>The box wasn't getting packed. {Grown} was only keeping it company.</p>`}],
   [{img:"t14",lay:"s"},{html:`<p>{Kid} put a hand in the pocket and counted, to be sure.</p><p>There were two {candies} from {Elder} left in the whole world.</p>`}],
   [{img:"t15",lay:"s"},{html:`<p>{Kid} sat down on the stair, reached in and took out one.</p><p>Then {Kid} looked very surprised, and reached in again, and took out another one.</p><p>"Well," said {Kid}, "would you look at that."</p>`}],
   [{img:"t16{GrownImg}",wide:"l",lay:"s"},{img:"t16{GrownImg}",wide:"r",lay:"s"}],

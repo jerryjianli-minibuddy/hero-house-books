@@ -23,7 +23,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"in-my-words", set:"parents", pick:"What their own child says about them, word for word", own:true, gcopy:true, sib:["Same book by {Kid}\u2019s brother, sister or cousin","Same questions about {Rel}, their own answers and drawings."], book:true, fillDemo:{raw:"photo-steps-raw",done:"photo-steps"}, bookNote:"Leo, his dad, the answers and the drawings are made up. Whoever your book is about, the drawings and photos in it are your own child’s and your own.", photo:"The hardcover book Dad, According to Leo propped on a sunny kitchen table, with a second copy open to a crayon drawing and a box of crayons", name:"In My Words", short:"Dad, According to Leo",
+ id:"in-my-words", set:"parents", pick:"What their own child says about them, word for word", own:true, gcopy:true, sib:["Same book by {Kid}\u2019s brother, sister or cousin","Same questions about {Rel}, their own answers and drawings."], book:true, fillDemo:{raw:"photo-steps-raw",done:"photo-steps"}, bookNote:"Leo, his dad, the answers and the drawings are made up. Whoever your book is about, the drawings and photos in it are your own child’s and your own.", photo:"The hardcover book Dad, According to Leo propped on a sunny kitchen table, with a second copy open to a child’s drawing and a box of crayons", name:"In My Words", short:"Dad, According to Leo",
  tags:["parents"], forLine:"For Mom, Dad or a grandparent, from the kids", card:"kidDad",
  tagline:"Your child describes Mom, Dad or a grandparent in their own words. Every answer goes in the book exactly as they said it, next to their own drawings.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 28 pages",

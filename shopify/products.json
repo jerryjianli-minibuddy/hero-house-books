@@ -3332,10 +3332,10 @@
   }
  },
  {
-  "handle": "the-doctor-will-see-you-now",
+  "handle": "it-needs-something",
   "input": {
-   "title": "The Doctor Will See You Now",
-   "handle": "the-doctor-will-see-you-now",
+   "title": "It Needs Something",
+   "handle": "it-needs-something",
    "status": "ACTIVE",
    "vendor": "Chimney Books",
    "productType": "Personalized book",
@@ -3346,15 +3346,15 @@
     "dream jobs",
     "book"
    ],
-   "descriptionHtml": "<p>Your child is the doctor, and the whole town is in the waiting room, saying it&rsquo;s fine. The doctor finds where it hurts, every time. Only the pictures show who else has a sore knee, and who&rsquo;s being brave about it.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 3 to 8</strong></p><p>Children who play doctor are kind to everybody and never sit down. Here the doctor gets looked after, too, by the person who always does it.</p><h3>How it works</h3><ol><li><strong>Tell us four things.</strong> Their name, their skin, who kisses it better at home, and what&rsquo;s on their favorite bandages.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud</li><li>Your child as the doctor, with the name everybody uses for doctors</li><li>A sore knee that children notice long before the nurse does</li><li>Eight kinds of bandages to pick from, dinosaurs to bears</li><li>The person who kisses it better at home, right when it counts</li><li>A checkup chart for the whole family</li><li>A photo on the first page, and another at the end, if you like</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Does the child look like mine?</strong><br>You pick the skin. A doctor&rsquo;s cap covers the hair. It&rsquo;s a drawn picture, not a portrait.</p><p><strong>Are there shots or anything scary?</strong><br>No. There&rsquo;s one scraped knee, and it gets a kiss.</p><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and our words stay in its place.</p><p><strong>Is it a book about going to the doctor?</strong><br>No, your child is the doctor.</p>",
+   "descriptionHtml": "<p>Your child is the chef, on the biggest night of the year. The soup is almost right. It needs something. So the chef tastes it, and tastes it, and the only ones who can see how much soup is left are the people looking at the pictures.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 3 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tell us four things.</strong> Their name, their skin, the best cook in the family, and what that cook always puts in plenty of.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud</li><li>“It needs something,” to say together, and a big slurp</li><li>Your family&rsquo;s best cook, and the thing that saves the soup</li><li>A pot that gets emptier in every picture, and nobody says so</li><li>A real soup to make together</li><li>A photo on the first page, and another at the end, if you like</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Does the child look like mine?</strong><br>You pick the skin. A tall chef&rsquo;s hat covers the hair. It&rsquo;s a drawn picture, not a portrait.</p><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and our words stay in its place.</p>",
    "seo": {
-    "title": "The Doctor Will See You Now | Chimney Books",
-    "description": "A personalized book where your child is already the doctor, with a full waiting room, nine bandages, and one sore knee nobody has noticed."
+    "title": "It Needs Something | Chimney Books",
+    "description": "A personalized book where your child is the chef, twenty tables are waiting, and the soup needs just one more taste."
    },
    "files": [
     {
-     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/doctor-now.webp",
-     "alt": "The book Doctor Ada Will See You Now on a bedroom table beside a warm lamp, with a copy open to a small doctor in a mint cap and a full waiting room",
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/needs-something.webp",
+     "alt": "The book Chef Maya Says It Needs Something on a bedroom table beside a warm lamp, with a copy open to a small chef tipping a paper bag into a big pot of orange soup",
      "contentType": "IMAGE"
     }
    ],

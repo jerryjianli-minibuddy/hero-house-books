@@ -53,7 +53,7 @@ function vars(g,given){
     Object.assign(o,{he:f?"she":"he",He:f?"She":"He",his:f?"her":"his",His:f?"Her":"His",kind,YearsTxt:yt,him:f?"her":"him",Kept:mem?"kept it for "+yt:"has kept it ever since",Hello:dog?"The back half wags first. Then the front half falls over.":"One slow blink from the top of the fridge, then a thump, then a lot of talking.",Copy:"another family member",CopyShort:"another family member",
       Title:mem?`Forever Our Good ${f?"Girl":"Boy"}`:`All About ${P}`,
       Sub:mem?`${P}, our ${kind}. ${+o.Years<=18?cap(WORDS[+o.Years]):o.Years} good year${o.Years==="1"?"":"s"}.`:`Our ${kind}, ${yt} and counting`,
-      Has:mem?"had":"has",crime:String(o.Crime).charAt(0).toLowerCase()+String(o.Crime).slice(1),
+      Has:mem?"had":"has",know:mem?"knew":"know",likes:mem?"liked":"likes",crime:String(o.Crime).charAt(0).toLowerCase()+String(o.Crime).slice(1),
       CountLine:crew.length>1?crew.map(n=>n.replace(/\.$/,"")+".").join(" "):WORDS.slice(1,num+1).map(w=>cap(w)+".").join(" "),
       Now1:mem?`${cap(he)} did it every night for ${yt}. ${cap(he)} never lost one of us.`:"Now that we know, we help.",
       Now2:mem?"We do the counting now. Last thing at night, somebody stops at every door.":`Last thing at night, somebody goes down the hall and stops at every door, and ${P} comes along to check our work.`,

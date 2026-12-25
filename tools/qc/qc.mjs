@@ -53,7 +53,7 @@ async function look(g){
   fs.rmSync(out,{recursive:true,force:true});for(const d of ['spreads','pictures','zoom','skins'])fs.mkdirSync(path.join(out,d),{recursive:true});
   const stops=new Set(),fixes=new Set(),notes=new Set(),s=await serve(opt.img),U=`http://127.0.0.1:${s.address().port}/`,b=await chromium.launch();
   const KEY=(g.fields||[]).find(f=>/^(Kid|Sib1)$/.test(f.k)),skin=(g.fields||[]).find(f=>f.k==='Skin'),def={};(g.fields||[]).forEach(f=>{if(f.def!=null)def[f.k]=String(f.def);});
-  const text=f=>!f.opts&&f.type!=='select',mk=v=>{const a={...def};(g.fields||[]).filter(text).forEach((f,i)=>{if(/^(Kid|Sib\d|A|B|Name|Baby|Pet|Coach|Honoree|Elder|Teacher|Cook|Grown|Tuck)$/.test(f.k))a[f.k]=v[i%v.length];});return a;};
+  const text=f=>!f.opts&&f.type!=='select',mk=v=>{const a={...def};(g.fields||[]).filter(text).forEach((f,i)=>{if(/^(Kid|Sib\d?|A|B|C|D|Name|Baby|Pet|Coach|Honoree|Elder|Teacher|Cook|Grown|Tuck|Grandkid|Loved|Family|Far|Neighbor|Friend|Cat|Dog|Parent|Small|Toy|Animal|Visitor|Host|VoteFor|First|Over|Sings|Teach|PalName|FurName|Nurse|Sneezer|Pal|Bud|P1|P2|K1|K2|Caller|Near|Loud|Grand|You|G1|G2|Grad|Full)$/.test(f.k))a[f.k]=v[i%v.length];});return a;};
   const sets={default:def,long:mk(['Maximiliana-Rose','Great-Grandma Henrietta','Christopher-James']),short:mk(['Al','Jo','Bo'])};
   const open=async(part,answers,dpr=1)=>{const p=await b.newPage({viewport:{width:1700,height:1000},deviceScaleFactor:dpr});p.on('pageerror',e=>stops.add('The page breaks: '+e.message));
     if(!own)await p.addInitScript(o=>{window.ORDER=o;},{book:id,lang:'en',answers,...(opt.img?{img:'/__img/'}:{})});

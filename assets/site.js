@@ -194,8 +194,8 @@ function vars(g,given){
   if(g.id==="pretending"){const t=String(o.Snore||"").replace(/[.\s]+$/,"").replace(/^like\s+/i,"")||"a lawn mower";Object.assign(o,{snore:/^(A|An|The|My|Our|Two|Un|Una|El|La|Los|Las|Mi)\s/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t,And:ES&&/^h?i(?!e)/i.test(o.Kid2)?"e":L("and","y"),Copy:o.A,CopyShort:o.A});o.Both=`${o.Kid} ${o.And} ${o.Kid2}`;}
   if(g.siblings)siblingVars(g,o);
   if(o.Old!==undefined)o.old=WORDS[+o.Old]||String(o.Old);
-  /* color choices: a field with lay:"j:pj" paints letter j with the layers hero/pj-<picture>-<color>; its first choice is the color in the picture itself */
-  o.Lays={};g.fields.forEach(f=>{if(f.lay){const [c,p]=f.lay.split(":"),v=o[f.k];o.Lays[c]=v&&v!==f.opts[0]&&f.opts.includes(v)?[p,v.toLowerCase().replace(/ /g,"-")]:[p,""];}});
+  /* color choices: a field with lay:"j:pj" paints letter j with the layers hero/pj-<picture>-<color>; its first choice is the color in the picture itself, unless the field has all:true (then that choice has layers too) */
+  o.Lays={};g.fields.forEach(f=>{if(f.lay){const [c,p]=f.lay.split(":"),v=o[f.k];o.Lays[c]=v&&(f.all||v!==f.opts[0])&&f.opts.includes(v)?[p,v.toLowerCase().replace(/ /g,"-")]:[p,""];}});
   return o;
 }
 /* Sibling books: two to five children, oldest first. Sib2 and KL are the same child in a family of two, so in the stories those two never talk to each other. */

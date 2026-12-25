@@ -14,9 +14,9 @@
   ["Sam","He packs two snacks now. One is his. One is for whoever forgot.","his aunt"],
   ["Lily","She taught her grandmother a cartwheel. It was mostly a sit. They both counted it.","her mom"],
   ["Jamal","I went out to help with the groceries. He said, “I’ve got it. Get the door.”","his dad"],
-  ["Nora","She missed one in the yard and told herself, “Shake it off, the next one’s yours.” She didn’t know the window was open.","her mom"],
+  ["Nora","She missed one in the yard and told herself, “Shake it off, the next one’s yours.” She didn’t know I was at the window.","her mom"],
   ["Eli","He talked the whole way home. The whole way. I drove around the block again so he could finish.","his mom"],
-  ["Ava","Her little cousin’s shoe came undone. She got down on one knee, the way you do.","her dad"]],
+  ["Ava","Her little cousin’s shoe came undone. She stopped everything and tied it, the way you do.","her dad"]],
  before:[
   [{t:"back",line:"They talk about you at dinner."},
    {t:"cover",art:"cover",by:"From the families of the {Season} {Team}",name:"The cover photo",note:"A kid at home, still in uniform. Asleep is very good.",alt:"A boy asleep on the couch in his cap, his baseball glove still on"}],

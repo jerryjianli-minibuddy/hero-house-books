@@ -1400,6 +1400,27 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{html:`<p class="who">A correction from {Kid}, age {Age}</p><p class="said">"That was not a log."</p>`},{art:"kidDino"}]
  ]}
 },
+/* The Family Epic, in famous places (Jian, Dec 25, 2026): each book is one place, its title is something Dad keeps saying that isn't true, and the kids check the facts.
+   trio = one to three children, girls and boys in any order; the counter on the page picks one of these 14. The next places: /mnt/project-files/family-epic/PLACES.md */
+{
+ id:"not-lost-new-york", draft:true, trio:true, own:true, plot:true, linesNote:"The comic works as it is. These lines can be yours.", set:"trip", pick:"A comic about a day in New York, with your kids checking Dad's facts", gcopy:true, name:"The Family Epic: New York", short:"The Parkers Are Not Lost in New York",
+ mix:[["g"],["b"],["g","b"],["b","g"],["b","b"],["g","g"],["g","b","b"],["b","g","b"],["b","b","g"],["g","g","b"],["g","b","g"],["b","g","g"],["b","b","b"],["g","g","g"]],
+ tags:["kids","parents"], forLine:"For a family that goes places together", card:"lake",
+ tagline:"Dad is taking everybody to see the Statue of Liberty, first thing in the morning. It takes until sunset. He says they were never lost. Your kids check his facts, and theirs are all true.",
+ price:39.99, priceNote:"Comic book hardcover, 36 pages",
+ pair:[["A copy for the grandparents","The same day, for the house the kids visit most."],["One for the cousins","The same day, with their names in it."]],
+ facts:[["Who buys it","Families who have been to New York, or are about to go"],["The moment","Before a trip, after a trip, Father’s Day, a birthday"],["Best for kids aged","5 to 11"],["You see it first","Every page, with one free round of changes"]],
+ fit:{occ:["holidays","birthday","just","fathers"],to:["child","family"],from:["me","family","mekids"],ages:[5,11]},
+ time:{collect:0,make:3,needs:"your family name, the kids’ names, and one photo if you like"},
+ fields:[{k:"Family",label:"Family name",def:"Parkers"},{k:"Are",label:"The kids, oldest first",type:"select",opts:["One girl","One boy","Big sister, little brother","Big brother, little sister","Two brothers","Two sisters","Girl, boy, boy","Boy, girl, boy","Boy, boy, girl","Girl, girl, boy","Girl, boy, girl","Boy, girl, girl","Three brothers","Three sisters"],def:"Big sister, little brother"},{k:"Sib1",label:"The oldest, or your only child",def:"Nora"},{k:"Sib2",label:"The second child",def:"Sam",min:2,sibling:true},{k:"Sib3",label:"The third child",def:"Theo",min:3,sibling:true},{k:"Skin",label:"The family’s skin",type:"select",opts:["Light","Tan","Brown","Deep brown"],def:"Light"}],
+ why:"Every family trip has somebody who knows the way. In this book it’s Dad, and he’s wrong about nearly everything. So the kids do the checking, and by the last page they know why the Statue of Liberty is green, how a whisper crosses a train station and what 21 elephants were doing on the Brooklyn Bridge.",
+ how:[["Tell us who the kids are","How many boys, how many girls, and who is the oldest. The comic is drawn for your mix."],["Type the names","They run through the whole story."],["Read the whole comic","Every page, free, right away."],["We print it","A hardcover, made to order, with one free round of changes."]],
+ inside:["Your family’s name on the cover","One, two or three kids, girls and boys, each with a job in the story","Eight real places in New York, in one long wrong turn","More than a dozen true facts, checked by your kids","The same day again, by the kids, by Mom and by a pigeon","A frame for your own photo","A page to write down the time you got lost"],
+ faq:[["Will the people look like us?","You choose how many boys and girls there are, who is the oldest, and the family’s skin. The faces are drawn and stay the same in every copy. Your own faces go in the photo frame at the end."],["We have four kids, or more.","This comic is drawn for one, two or three. For a bigger family, look at our sibling books, which go up to five."],["Are the facts true?","Yes. Dad’s captions are jokes. Everything in a box that says “checked” is true, and we looked it up with the people who run the place, or in a good history source."],["Is it only for families with a mom and a dad?","The drawn family has a mom and a dad. We’d like to add other families too."],["Have you been to all these places in one day?","It can be done. We don’t recommend it."]],
+ sample:{title:"The {Family} Are Not Lost in New York", caption:"Sample book. The {Family} are made up. Change the names above and the book changes.", spreads:[
+  [{art:"lake"},{html:`<h4>The {Family} Are Not Lost in New York</h4><p class="small">Written by Dad. Checked by {Kids}.</p>`}]
+ ]}
+},
 /* Books that help with one hard thing (Jian, Dec 21): one worry each, plus something to practice on the last pages */
 {
  id:"red-knew", draft:true, back:"There is somebody in {Gran}'s bed. {Gran} is in the closet. {Kid} has some questions.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Same wolf, with their own name and their own grandma."], name:"Little Red Riding Hood Knew the Whole Time", short:"Red Riding Hood Knew",

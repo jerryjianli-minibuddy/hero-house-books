@@ -346,7 +346,7 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 /* The Fridge Gallery: framed pieces and the index */
 .hb-piece{margin:0;padding:7% 9%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.6em}
 .hb-frame{background:#fff;padding:5%;border:6px solid #3b2f2a;box-shadow:0 4px 10px rgba(0,0,0,.18);width:78%}
-.hb-piece.full .hb-frame{width:92%}
+.hb-piece.full .hb-frame{width:84%}
 .hb-frame img{display:block;width:100%;height:auto}
 .hb-piece figcaption{text-align:center;font-size:.8em;line-height:1.35}
 .hb-piece figcaption b{display:block}

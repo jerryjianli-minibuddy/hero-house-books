@@ -14,13 +14,24 @@ words = lambda t: [w for w in map(norm, re.sub(r"<[^>]+>", " ", t).replace("-", 
 rec = sherpa_onnx.OfflineRecognizer.from_transducer(f"{model}/encoder.int8.onnx", f"{model}/decoder.int8.onnx", f"{model}/joiner.int8.onnx",
                                                     f"{model}/tokens.txt", num_threads=4, model_type="nemo_transducer")
 
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "- - twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+def spell(w):
+    """1:15 -> one fifteen: the listener writes numbers as digits, the book spells them out"""
+    r = []
+    for g in re.findall(r"\d+", w):
+        for n in ([int(g[:-2]), int(g[-2:])] if len(g) in (3, 4) else [int(g)] if len(g) < 3 else []):
+            r += [ONES[n]] if n < 20 else [TENS[n // 10]] + ([ONES[n % 10]] if n % 10 else [])
+    return r
+
 def heard(x, sr):
     """what the recording says: [word, when it starts]"""
     s = rec.create_stream(); s.accept_waveform(sr, x); rec.decode_stream(s); W = []
     for t, at in zip(s.result.tokens, s.result.timestamps):
         if t[0] in " \u2581" or not W: W.append([t.strip(" \u2581"), at])
         else: W[-1][0] += t
-    return [[norm(a), b] for a, b in W if norm(a)]
+    return [[n, b] for a, b in W for n in ([norm(a)] if norm(a) else spell(a))]
 
 def level(x, sr):
     h = int(sr * .02); return h, np.sqrt((x[:len(x) // h * h].reshape(-1, h) ** 2).mean(1))

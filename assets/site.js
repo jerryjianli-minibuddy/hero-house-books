@@ -632,10 +632,10 @@ const SHIP2=7.90;
 /* Shipping is $7.90 an order (Jian, Dec 24). Free from $69: any two books ($39.99 + $29.99 = $69.98) and every $69.99 book ship free. One $39.99 or $54.99 book pays $7.90. */
 const SHIP=7.90,FREE_AT=69;
 const shipFee=sub=>sub>=FREE_AT?0:SHIP;
-/* the whole price up front, under the big price on a book's page */
-const shipLine=sub=>shipFee(sub)?`${money(sub+SHIP)} with shipping. Two books ship free.`:"Shipping is free.";
+/* under the big price on a book's page: only the free shipping offer (Jian, Dec 25). The shipping cost itself shows at checkout and on help.html. */
+const shipLine=sub=>shipFee(sub)?`Free shipping on orders of ${money(FREE_AT)} or more.`:"Shipping is free.";
 function shipBarHtml(sub,g){const left=+(FREE_AT-sub).toFixed(2),pct=Math.min(100,sub/FREE_AT*100);
-  return `<div class="shipbar${left<=0?" done":""}" role="status"><div class="sb-track" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></div><p>${left<=0?`<b>Free shipping.</b> Your order is ${money(sub)}.`:`<b>You're ${money(left)} away from free shipping.</b> ${g&&addOn(g)>=left?`Add a second book for ${money(addOn(g))} and the whole order ships free.`:`Shipping on this order is ${money(SHIP)}.`}`}</p></div>`;}
+  return `<div class="shipbar${left<=0?" done":""}" role="status"><div class="sb-track" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></div><p>${left<=0?`<b>Free shipping.</b> Your order is ${money(sub)}.`:`<b>You're ${money(left)} away from free shipping.</b> ${g&&addOn(g)>=left?`Add a second book for ${money(addOn(g))} and the whole order ships free.`:""}`}</p></div>`;}
 /* Add 8 more pages: Lulu charges about $1.72 more for 40 pages than 32 (premium color hardcover, 8.5 x 8.5), so most of the $9 is kept. */
 const MORE=9;
 const MORE_WHAT={"fridge-gallery":"Room for about 8 more pieces of art.","from-all-of-us":"Room for about 16 more notes.","grandpas-stories":"Room for one more story, or more family photos.","family-epic":"Room for more of the adventure, or more of your photos."};

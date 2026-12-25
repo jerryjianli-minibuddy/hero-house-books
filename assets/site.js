@@ -212,7 +212,7 @@ function siblingVars(g,o){const n=Math.max(2,Math.min(5,g.sibSize||parseInt(o.Si
     KidsBoone:list(ks.concat("Boone")),TheyWait:n>2?"They wait":ks[0]+" waits",NoGo:n>2?"nobody went":ks[0]+" didn't go",WaitLast:n>2?"They were":ks[0]+" was",
 /* the running page and the last page share their lines between the left and the right side */
     ...((run,wait)=>{const L=n<3?0:n<4?1:2;return {ComingL:run.slice(0,L).join(" "),ComingR:run.slice(L).join(" "),WaitL:wait.slice(0,2).join(" "),WaitR:wait.slice(2).map(t=>t+" ").join("")};})(
-      [`${ks[0]} let go of the swing.`,`${ks[1]} slid down the pole.`,`${ks[2]} came out of the tunnel backward.`,`${ks[3]} got off the seesaw, and the other end came down.`].slice(0,n-1),
+      [`${ks[0]} let go of the swing.`,`${ks[1]} climbed down from the bars.`,`${ks[2]} came out of the tunnel backward.`,`${ks[3]} got off the seesaw, and the other end came down.`].slice(0,n-1),
       [`${ks[0]} leaned on the light pole.`,`${ks[1]} sat down on the curb.`,`${ks[2]} counted cars.`,`${ks[3]} practiced whistling.`].slice(0,n-1)),
     DidTitle:n<4?ks[0]+" Did It. "+ks.slice(1).map(k=>`So Did ${k}.`).join(" "):`${ks[0]} Did It. So Did ${list(ks.slice(1))}.`,
     Glue:ks.slice(0,-1).map((k,i)=>`${k} did the ${["head","wings","feet","neck"][i]}.`).join(" ")+` ${ks[n-1]} did the tail.`,

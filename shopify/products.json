@@ -3220,6 +3220,62 @@
   }
  },
  {
+  "handle": "the-fairest-of-them-all",
+  "input": {
+   "title": "The Fairest of Them All",
+   "handle": "the-fairest-of-them-all",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "fairy tale",
+    "book"
+   ],
+   "descriptionHtml": "<p>Seven brothers in the woods share one pie, and the seventh brother always gets the pan. Then your child moves in and makes a rule: whoever cuts, picks last. It works on pie. It works even better on a queen with an apple. Snow White, told by the seventh brother.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 4 to 8</strong></p><p>“Mirror, mirror, on the wall, who&rsquo;s the fairest of them all?” Every child we know would hear that question and think of cake. We think the mirror did, too.</p><h3>How it works</h3><ol><li><strong>Tell us about your pie.</strong> Your child&rsquo;s name, what kind of pie it is, and who does the cutting.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about six minutes read aloud</li><li>Seven brothers, and the one who gets the pan</li><li>A queen, half an apple, and a very good rule</li><li>A mirror that was thinking of something else</li><li>Your child&rsquo;s name on the board, when it&rsquo;s their turn</li><li>A page to keep track of whose turn it is</li><li>A photo on the first page, and one of your own table at the end, if you like</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Does the child look like mine?</strong><br>You pick the skin. A miner&rsquo;s hood covers most of the hair, because the brothers lend everybody one. It&rsquo;s a drawn picture, not a portrait.</p><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and our words stay in its place.</p><p><strong>Is it scary?</strong><br>Nobody bites the apple, nobody falls asleep and nobody lies in a glass box. The queen has a bad afternoon.</p><p><strong>Does the child open the door to a stranger?</strong><br>Yes, as in the old story, and the brothers are right that it&rsquo;s a bad idea. The last page has a short note about it.</p>",
+   "seo": {
+    "title": "The Fairest of Them All | Hero House Books",
+    "description": "A personalized Snow White, about sharing. Your child moves in with seven brothers and makes a rule: whoever cuts, picks last."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/fairest.webp",
+     "alt": "The book Ada Is the Fairest of Them All on a bedroom table beside a warm lamp, with a copy open to a small carved wooden house in the woods at night",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "the-dictionary-of-us",
   "input": {
    "title": "The Dictionary of Us",

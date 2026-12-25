@@ -168,7 +168,7 @@ function vars(g,given){
   if(g.id==="stork"||g.id==="bear-smaller")Object.assign(o,gp(),{Kid:o.Baby});
   if(g.id==="stork"){const w=String(o.Weight).trim().replace(/[.!\s]+$/,"");o.WeightText=!w||/know/i.test(w)?"The needle went up, and up, and up.":w+"!";}
   if(g.id==="nothing-to-see"){const I=o.How==="I";Object.assign(o,{Kid:o.To,Owner:o.To,Copy:"the other grandparents",CopyShort:"the other grandparents",We:I?"I":"We",we:I?"I":"we",our:I?"my":"our",us:I?"me":"us",dont:"don't",Were:I?"I'm":"We're",were:I?"I'm":"we're",
-    Cloud1:I?"a big cloud":"a big cloud, and another big cloud",it:I?"it":"them",Both:I?"I said it very loudly.":"We both said it at the same time, very loudly."});}
+    Cloud1:I?"a big cloud":"a big cloud, and another big cloud",it:I?"it":"them",HiFit:String(o.New).split(/[ -]/).some(w=>w.length>12)?"lg":"",Both:I?"I said it very loudly.":"We both said it at the same time, very loudly."});}
   if(g.id==="our-words")Object.assign(o,gp(),{Kid:o.Fam,Us:o.Fam.trim().replace(/^The /,"the ")});
   if(g.id==="stay-there")o.Owner=o.Elder,o.E1=(o.Elder.trim().charAt(0)||"M").toUpperCase();
   if(g.id==="we-forgot")o.place=o.Place.trim().replace(/[.!\s]+$/,"").replace(/^(The|A|My|Our) /,x=>x.toLowerCase());
@@ -306,7 +306,7 @@ const SHELVES=[
  {id:"couples",name:"Couples",nav:"Couples",line:"For a husband, a wife, a partner, or your parents' anniversary.",pic:"two-sides",lead:["two-sides","you-asleep","our-words"],sets:["couples"],after:[["valentines","Valentine's Day"],["paper-anniversary","1st anniversary"]]},
  {id:"art",name:"Art gallery",nav:"Art gallery",line:"Your child's drawings in a hardcover book, in an online gallery for the grandparents, or on the wall all year.",pic:"fridge-gallery",lead:["fridge-gallery"],has:g=>g.id==="fridge-gallery",
   extra:[{href:"gallery/maya.html",pic:"art-gallery",name:"The online art gallery",line:"Every drawing framed in one place, with a private link to share.",price:"Included",small:"with the art book",count:"1 gallery"},{href:"calendar.html",pic:"calendar",name:"The art calendar",line:"Twelve of their drawings, one for each month.",price:"$39",small:"$29 with the art book",count:"1 calendar"}],after:[["art-box","Save their art all year, free"]]},
- {id:"baby",name:"New baby",nav:"New baby",line:"For the one who just got here, and the one who was here first.",pic:"welcome-baby",lead:["welcome-baby","big-sibling","clang","other-sock","wave","first-big-bedtime"],sets:["baby"]},
+ {id:"baby",name:"New baby",nav:"New baby",line:"For the one who just got here, and the one who was here first.",pic:"welcome-baby",lead:["welcome-baby","big-sibling","nothing-to-see","clang","other-sock","wave","first-big-bedtime"],sets:["baby"]},
  {id:"fairy-tales",name:"Fairy tales",line:"The old stories, with your child in the middle of them, asking what everybody always wanted to ask.",pic:"put-him-back",lead:["put-him-back","in-the-hair","three-houses","terribly","uh-oh","sit-down","fairest","still-up","mitten-fits","never-bremen"],has:g=>g.tale||g.id==="red-knew"||g.id==="crumbs-home"},
  {id:"jobs",name:"Dream jobs",line:"Not someday. In these books your child already has the job, and the hat.",pic:"needs-something",lead:["doctor-now","not-yet-hose","needs-something","lost-grown-ups"],sets:["jobs"]},
  {id:"hard-things",name:"Big feelings & firsts",line:"A funny story about the one thing they're stuck on, with something to practice at the end.",pic:"loudest-no",lead:["loudest-no","best-loser","night-shift"],has:g=>!g.set&&g.sample&&g.sample.night&&!/bedtime/i.test(g.forLine)},
@@ -505,7 +505,7 @@ function home(){
   const rank=g=>isReady(g)?(takesPhotos(g)?0:1):2;
   /* the first dozen shows the whole range (Jian: not too babyish), then the rest in order */
   const TOP=["goat-reason","in-my-words","two-sides","very-old","best-loser","grandpas-stories","old-house","fridge-gallery","far-youve-come","one-second-ouch","our-pet","thank-you-coach"],top=g=>{const i=TOP.indexOf(g.id);return i<0?99:i;};
-  grid.innerHTML=[...G].sort((a,b)=>top(a)-top(b)||rank(a)-rank(b)||(isReady(a)?b.fit.ages[1]-a.fit.ages[1]:0)).map(card).join("");
+  grid.innerHTML=[...G].sort((a,b)=>top(a)-top(b)||rank(a)-rank(b)||(isReady(a)?(b.fit.ages||[0,99])[1]-(a.fit.ages||[0,99])[1]:0)).map(card).join("");
   shelves();
   const q=document.getElementById("quote-art");if(q)q.innerHTML=img("fridge-gallery","A fridge covered in children's drawings, with an open hardcover book of the same drawings on the counter below");
   const box=document.querySelector("#gifts .chips");

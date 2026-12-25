@@ -23,7 +23,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"in-my-words", set:"parents", pick:"What their own child says about them, word for word", own:true, gcopy:true, sib:["Same book by {Kid}\u2019s brother, sister or cousin","Same questions about {Rel}, their own answers and drawings."], book:true, fillDemo:{raw:"photo-steps-raw",done:"photo-steps"}, bookNote:"Leo, his dad, the answers and the drawings are made up.", photo:"The hardcover book Dad, According to Leo propped on a sunny kitchen table, with a second copy open to a crayon drawing and a box of crayons", name:"In My Words", short:"Dad, According to Leo",
+ id:"in-my-words", set:"parents", pick:"What their own child says about them, word for word", own:true, gcopy:true, sib:["Same book by {Kid}\u2019s brother, sister or cousin","Same questions about {Rel}, their own answers and drawings."], book:true, fillDemo:{raw:"photo-steps-raw",done:"photo-steps"}, bookNote:"Leo, his dad, the answers and the drawings are made up. Whoever your book is about, the drawings and photos in it are your own child’s and your own.", photo:"The hardcover book Dad, According to Leo propped on a sunny kitchen table, with a second copy open to a crayon drawing and a box of crayons", name:"In My Words", short:"Dad, According to Leo",
  tags:["parents"], forLine:"For Mom, Dad or a grandparent, from the kids", card:"kidDad",
  tagline:"Your child describes Mom, Dad or a grandparent in their own words. Every answer goes in the book exactly as they said it, next to their own drawings.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 28 pages",
@@ -66,7 +66,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"grandpas-stories", set:"grandparents", pick:"Their own stories, told in their own words", book:true, own:true, tales:true, bookNote:"Grandpa Walt, his family, his stories and the photos are made up.", photo:"The navy hardcover Grandpa Walt's Stories on an old oak table, with a copy open to a pencil drawing of a house and the first chapter", name:"Tell Me When You Were Little", short:"Grandpa Walt's Stories",
+ id:"grandpas-stories", set:"grandparents", pick:"Their own stories, told in their own words", book:true, own:true, tales:true, bookNote:"Grandpa Walt, his family, his stories and the photos are made up. Your book has your own grandparent’s stories and photos.", photo:"The navy hardcover Grandpa Walt's Stories on an old oak table, with a copy open to a pencil drawing of a house and the first chapter", name:"Tell Me When You Were Little", short:"Grandpa Walt's Stories",
  tags:["grandparents"], forLine:"For a grandparent, and for the grandkids after", card:"porch",
  tagline:"Ask the question, tap the microphone on your phone, and let them talk. Six stories in their own words, with your old family photos, in a hardcover the grandkids will fight over.",
  price:69, priceNote:"Hardcover, 40 pages",

@@ -5,6 +5,7 @@
 - Interior: 8.75 x 8.75 in pages (8.5 x 8.5 in trim plus 0.125 in bleed), text and art kept 0.5 in inside the trim. Page 1 is a "For" page and the last page a short colophon, so every designed spread faces the right way.
 - Cover: one sheet, back board, spine, front board. Default 19 x 10.25 in with a 0.25 in spine (24 to 84 pages). Take the exact sheet size from the printer's own template at order time and pass `w`, `h` and `spine`.
 - `&check=1` draws the trim line (red) and the 0.5 in safety area (blue).
+- Credits (Jian, Dec 25, 2026): Chimney Books only, never a writer, illustrator or personal name. The title page has "Chimney Books" at its foot (class `imprint`, written by the style sheet so the voice and the word checks don't see it); the last page says who it was made for or by, and "© 2026 Chimney Books". A credit that is part of the gift ("Words and drawings by Leo, age 6") stays.
 - Pictures need 300 ppi at print size, so pass `img=` a folder of 3x upscaled PNGs named like the web pictures.
 - Use static (non-variable) fonts so the PDF embeds TrueType fonts; `render.mjs` takes a fonts.css URL for that.
 

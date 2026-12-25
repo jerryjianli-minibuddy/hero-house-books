@@ -157,7 +157,7 @@ const T={
     return `<div class="hb-cover${tt.length>30?" long":""}"><h3 class="hb-booktitle">${tt}</h3><div class="hb-window">${pic(ctx,p.pk,no?blank("",es()?`Aquí va el dibujo de ${fill("{Kid}",o)}`:`${fill("{Kid}",o)}\u2019s drawing goes here`):`<img src="${esc(d)}" alt="${own||ctx.drawing?"Your picture on the cover":esc(fill(p.alt||"A child's crayon drawing of Dad with the child on his shoulders",o))}">`,o)}</div><p class="hb-by">${fill(p.by,o)}</p></div>`;},
   back(p,o,ctx){const t1=taleOn(ctx)&&!ctx.own.has(p.wk)&&[1,2,3,4,5,6].map(n=>ctx.own.has("s"+n)).find(Boolean);
     return `<div class="hb-back"><p class="hb-pull">${t1?ctx.own.tap(p.wk,`\u201c${esc(lastLine(t1))}\u201d`,o):say(ctx,p.wk,p.quote,o)}</p><p class="hb-pullwho">${fill(ctx.own&&ctx.own.real&&p.whose||p.who,o)}</p><p class="hb-mark">Chimney Books</p></div>`;},
-  title(p,o,ctx){return `<div class="hb-center${ctx.ded?" has-ded":""}"><h3 class="hb-booktitle">${fill(ctx.book.title,o)}</h3><p class="hb-sub">${fill(p.sub,o)}</p>${ctx.ded?`<figure class="hb-ded"><img src="${esc(ctx.ded)}" alt="Your handwritten note"></figure>`:""}</div>`;},
+  title(p,o,ctx){return `<div class="hb-center imprint${ctx.ded?" has-ded":""}"><h3 class="hb-booktitle">${fill(ctx.book.title,o)}</h3><p class="hb-sub">${fill(p.sub,o)}</p>${ctx.ded?`<figure class="hb-ded"><img src="${esc(ctx.ded)}" alt="Your handwritten note"></figure>`:""}</div>`;},
   note(p,o,ctx){return `<div class="hb-center hb-note">${lines(p,o,ctx)}</div>`;},
   qa(p,o,ctx){if(taleOn(ctx)&&p.sk){const w=ctx.own,s=w.has(p.sk),mine=w.has(p.wk);if(printing()&&!s&&!mine)return lined("story","");
       if(s||mine)return `<div class="hb-qa big"><p class="hb-q">${w.has(p.qk)?esc(w.has(p.qk)):w.def(p.qk,o)}</p><p class="hb-a">${mine?say(ctx,p.wk,p.a,o):w.tap(p.wk,`\u201c${esc(lastLine(s))}\u201d`,o)}</p></div>`;}
@@ -240,7 +240,7 @@ const noOwn={has:()=>"",url:()=>"",tap:(k,h)=>h,photo:(k,h)=>h,real:false};
 const M={
   cover:(p,o,c)=>T.cover(p,o,Object.assign({},c)),
   back(p,o,c){const s=c.own.has("said");return `<div class="hb-back"><p class="hb-pull">${s?c.own.tap("said",`\u201c${esc(unq(s))}\u201d`,o):c.own.print?"":c.own.tap("said",fill(p.quote,o),o,true)}</p><p class="hb-pullwho">${fill(p.who,o)}</p><p class="hb-mark">Chimney Books</p></div>`;},
-  title(p,o,c){const y=c.own.has(p.wk);return `<div class="hb-center"><h3 class="hb-booktitle">${fill(c.book.title,o)}</h3>${p.years&&(y||!c.own.print)?`<p class="hb-years">${c.own.tap(p.wk,y?esc(y):fill(p.years,o),o,!y)}</p>`:""}<p class="hb-sub">${fill(p.sub,o)}</p></div>`;},
+  title(p,o,c){const y=c.own.has(p.wk);return `<div class="hb-center imprint"><h3 class="hb-booktitle">${fill(c.book.title,o)}</h3>${p.years&&(y||!c.own.print)?`<p class="hb-years">${c.own.tap(p.wk,y?esc(y):fill(p.years,o),o,!y)}</p>`:""}<p class="hb-sub">${fill(p.sub,o)}</p></div>`;},
   note(p,o,c){const l=memories(c,o),ppl=new Set(l.map((x,i)=>x[2]||i)).size,Count=(es()?NUMES:NUM)[ppl]||ppl;return T.note({lines:[ppl>1?p.many:ppl?p.one:p.none,...(ppl?p.lines:p.lines.slice(1))]},Object.assign({},o,{Count}),c);},
   words(k,def,o,c){const t=c.own.has(k);return t?c.own.tap(k,esc(t),o):c.own.print?"":c.own.tap(k,fill(def,o),o,true);},
   qa(p,o,c){const t=c.own.has(p.wk),q=c.own.has(p.qk),h=q?esc(q):fill(p.q,o);if(!t&&c.own.print)return lined("story",`<h4>${h}</h4>`);

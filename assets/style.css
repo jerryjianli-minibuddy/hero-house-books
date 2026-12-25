@@ -2171,6 +2171,18 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .hs-b .front i{flex:1;width:100%;min-height:0;background:rgba(255,248,234,.12) center/cover;border-radius:2px;box-shadow:0 0 0 1px rgba(255,248,234,.35)}
 .wide .front b{min-height:1.1em}.wide .front{gap:4%;padding-block:5% 4%}
 .hs-b .front small{font:500 calc(var(--u)*.042)/1.25 var(--body);color:rgba(255,248,234,.8);text-wrap:balance}
+/* the printed cover, edge to edge, with the title on the art (FACE in motion.js) */
+.hs-b .front.real{display:block;padding:0}
+.hs-b .front.real::before{z-index:1}
+.hs-b .front.real i{position:absolute;inset:var(--down) 0 calc(var(--down)*-1);background-color:transparent;border-radius:0;box-shadow:none}
+.hs-b .front.real b{position:absolute;display:block;min-height:0;width:var(--tw);font-size:calc(var(--u)*var(--fs));line-height:1.04;color:var(--ink)}
+.hs-b .front.at-t b{left:calc(52% - var(--tw)/2);top:7.5%;text-align:center}
+.hs-b .front.at-l b{left:10%;top:9%;text-align:left}
+.hs-b .front.at-b b{left:11%;bottom:8%;text-align:left}
+.hs-b .front.sans b{font-family:"Bricolage Grotesque",var(--body);font-weight:700;letter-spacing:-.03em}
+.hs-b .front.real em{position:absolute;left:11%;top:8%;font:italic 500 calc(var(--u)*.048) var(--display);color:var(--ink)}
+.hs-b .front.real u{position:absolute;translate:-50% -50%;font:700 calc(var(--u)*.045)/1 var(--hand);color:#2a2320;text-decoration:none}
+.hs-b .front.ink b{color:#2a2005}.hs-b .front.ink small{color:#4a3a10}.hs-b .front.ink i{box-shadow:none}
 /* light passes over a cover once when it reaches the middle */
 .hs-b .front s{position:absolute;inset:-10% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.2) 50%,transparent 58%);transform:translateX(-60%);pointer-events:none}
 .hs-book.mid .front s{transform:translateX(60%);transition:transform 1.3s .15s var(--ease-in-out)}

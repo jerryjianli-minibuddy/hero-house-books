@@ -1,0 +1,12 @@
+{
+  "comment": "What Jian approved. The check compares the site with this file, not with the site's own code. Change it only when Jian changes the rule.",
+  "shopName": "Chimney Books",
+  "oldNames": ["Hero House Books", "Hero House"],
+  "domain": "https://chimneybooks.com",
+  "bookPrices": [49, 69, 79, 89],
+  "shipping": 7.9,
+  "freeShippingFrom": 69,
+  "extraBookOff": 10,
+  "hiddenFromSearch": true,
+  "outsideHosts": ["fonts.googleapis.com", "fonts.gstatic.com"]
+}

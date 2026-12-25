@@ -295,9 +295,10 @@ ready(()=>{
   document.querySelectorAll(groups).forEach(g=>[...g.children].forEach((c,i)=>{c.classList.add("rv");c.style.setProperty("--rd",Math.min(i,8)*60+(i%2?15:0)+"ms");}));
   document.querySelectorAll(".h-sec-head,.h-split,.h-try-form,.h-faq details,.p-hero > *,.look,.why,.faq details").forEach(e=>e.classList.add("rv"));
   document.querySelectorAll(".h-split figure,.p-photo").forEach(e=>e.classList.add("rv-clip"));
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{rootMargin:"0px 0px -60px 0px",threshold:.08});
+  // threshold 0: a block many screens tall can never show 8% of itself on a phone, and would stay invisible
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{rootMargin:"0px 0px -60px 0px",threshold:0});
   /* a fully clipped element never counts as on screen, so watch its parent for the photo wipes */
-  const clipIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll(":scope > .rv-clip,:scope > .rv").forEach(c=>c.classList.add("in"));clipIo.unobserve(e.target);}}),{rootMargin:"0px 0px -60px 0px",threshold:.05});
+  const clipIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll(":scope > .rv-clip,:scope > .rv").forEach(c=>c.classList.add("in"));clipIo.unobserve(e.target);}}),{rootMargin:"0px 0px -60px 0px",threshold:0});
   const watch=()=>{document.querySelectorAll(".rv:not(.in)").forEach(e=>{const pr=e.parentElement;if(pr&&/auto|scroll/.test(getComputedStyle(pr).overflowX))clipIo.observe(pr);else io.observe(e);});document.querySelectorAll(".rv-clip:not(.in)").forEach(e=>clipIo.observe(e.parentElement));};watch();
   /* cards that the catalog filter or other scripts add later */
   new MutationObserver(()=>{document.querySelectorAll(groups).forEach(g=>[...g.children].forEach((c,i)=>{if(!c.classList.contains("rv")){c.classList.add("rv");c.style.setProperty("--rd",Math.min(i,8)*60+"ms");}}));watch();}).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});
@@ -333,7 +334,7 @@ ready(()=>{
       track.appendChild(el);return el;}),inner=books.map(b=>b.querySelector(".hs-b")),shade=books.map(b=>b.querySelector(".hs-shadow")),tags=books.map(b=>b.querySelector(".hs-tag"));
     stage.prepend(track);
     /* covers load as they come near the middle, from the small copies (tools/covers); the full picture stands in if there isn't one */
-    const dress=b=>{const i=b.querySelector("[data-bg]");if(!i)return;const full=i.dataset.bg,sm=full.replace(/^assets\/books\/([\w-]+)\/([\w-]+)\.webp$/,"assets/covers/$1--$2.webp"),im=new Image();i.removeAttribute("data-bg");
+    const dress=b=>{const i=b.querySelector("[data-bg]");if(!i)return;const full=i.dataset.bg,sm=full.replace(/^assets\/books\/([\w-]+)\/([\w-]+)\.webp$/,"assets/covers/$1--$2.webp"),im=new Image();im.fetchPriority="high";i.removeAttribute("data-bg"); /* before the small pictures further down the page */
       im.onload=()=>{i.style.backgroundImage=`url(${im.src})`;};im.onerror=()=>{im.onerror=null;i.style.backgroundImage=`url(${full})`;};im.src=sm;};
     const info=document.createElement("div");info.className="hs-info";info.setAttribute("aria-live","polite");
     info.innerHTML=`<button type="button" class="hs-arrow" data-d="-1" aria-label="Previous book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><a class="hs-text"><small></small><b></b><span></span></a><button type="button" class="hs-arrow" data-d="1" aria-label="Next book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>`;

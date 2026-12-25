@@ -1994,7 +1994,7 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .night-book .page.hd p.v{max-width:88%;margin:0}.night-book .page.hd p.va{color:#ff9a6b;font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:600;font-size:1.4em;line-height:1.25;margin:auto auto 13% 0}.night-book .page.hd p.vb{color:#8be0b8;font-family:"Fraunces",serif;font-weight:600;font-size:2em;line-height:1.12;margin:0 0 auto auto;text-align:right}.night-book .page.hd p.vc{color:#a9cdfb;font-style:italic;font-weight:400;font-size:1.25em;margin:auto 0 0 auto;text-align:right}.night-book .page.hd p.vx{color:#fff}
 .night-book .page.hd.lit{background:#ffd24a;color:#3a1c2c}.night-book .page.hd svg.big{position:absolute;top:9%;height:82%;width:87%;overflow:visible}.night-book .page.hd svg.big text{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:700;fill:#d6304a}
 .night-book .page.hd.rt svg.big{right:8.4%}.night-book .page.hd.lf svg.big{left:8.4%}
-.night-book .page.hd.front h4{font-size:3.5em;line-height:1;color:#ffd24a;margin:0}.night-book .page.hd.front p.how{font-size:1em;font-weight:400;line-height:1.45;margin:1.4em 0 0;color:#fff}
+.night-book .page.hd.front h4{font-size:3.5em;line-height:1;color:#ffd24a;margin:0}.night-book .page.hd.front p.how{font-size:1em;font-weight:400;line-height:1.45;margin:1.4em 0 0;color:#fff;display:block}
 @media (min-width:760px){.opts[aria-label="What you have"]{grid-template-columns:repeat(3,1fr)}}
 
 /* ---------- The book helper (choose.html, assets/advisor.js) ---------- */
@@ -2235,3 +2235,33 @@ html.motion-full .hs .lede{animation:fadeUp .8s .35s var(--ease-out) both}html.m
 .bk-needs-something .page.wide-l:has(img[src*="/s10"]) .wt.at-tl{left:32%;max-width:62%}
 .bk-needs-something .page .wt p{text-wrap:balance}
 .bk-needs-something .spread .page:has(img[src*="/s2."]) .wt{font-size:.72em;color:#221d2b}
+
+/* Website check, Dec 25: what the first full run found */
+.offerbar{background:#bf4a1f} /* white words on the old orange were too faint to read easily */
+.eyebrow,.card h3{text-wrap:balance} /* never one short word or a lone "8" on a line of its own */
+.card .for{white-space:normal;overflow:visible;text-wrap:balance} /* card labels show in full, ages too */
+.p-sample-top .pager,.p-sample-top .look-bar{margin-top:14px} /* Back and Next stand clear of the book */
+/* under 16px an iPhone zooms the whole page in when the box is tapped */
+@media (max-width:860px){#hint-msg,.ref textarea,.pp-hero input,#biz-line,#biz-msg,#rx-cap,#rx-where,.lny-box textarea,.o18-box textarea,.afx-own textarea,.pv-act textarea{font-size:16px}}
+.ad-say,.ad-say>*{min-width:0} /* the book helper's Go button stays on small phones */
+@media (max-width:900px){.pp-offers{grid-template-columns:minmax(0,1fr)}}
+.cal-grid th{font-size:11px}
+/* the top bars are drawn by site.js: keep their place from the start, so the page doesn't jump down when they arrive */
+body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:141px}
+@media (max-width:1100px){body:has(>#app):not(:has(>.site-head))::before{height:149px}}
+@media (max-width:900px){body:has(>#app):not(:has(>.site-head))::before{height:162px}}
+#advisor:empty{min-height:900px}
+.ph-card-pic img{object-fit:cover} /* a wide picture in a square frame is trimmed, not squeezed */
+.md-book .hb-spread::after{display:none} /* a cover on its own has no fold down the middle */
+.fld input[type=checkbox],.fld input[type=radio]{width:auto;flex:none}
+.chk input[type=checkbox]{width:auto;flex:none}
+.hb-mark{opacity:1}.rv-mark{opacity:.8}
+.ws-q summary{padding:5px 0}
+#rx-where{font-size:16px!important}
+@media (min-width:861px) and (max-width:1100px){.hb-stage .look-nav.prev{left:-14px}.hb-stage .look-nav.next{right:-14px}} /* small laptops have no margin for the arrow to hang into */
+.ph-card-pic .ph-over{border:1.5px dashed var(--line);border-radius:8px;background:var(--surface-2,#f6f1e6)} /* on a card there is no painting behind it to show where the photo goes */
+.chips button{text-wrap:balance}
+.tapset button{text-wrap:balance}
+.st-sum dt.notice{text-transform:none;letter-spacing:0;font-size:13px}
+.fld textarea,#biz-line,#biz-msg{width:100%;box-sizing:border-box;font-family:var(--body);line-height:1.4;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+@media (min-width:861px){#biz-line,#biz-msg{font-size:15px}}

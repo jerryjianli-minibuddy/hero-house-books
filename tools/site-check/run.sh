@@ -1,0 +1,19 @@
+#!/bin/bash
+# The whole weekly check: two halves side by side, then speed on its own so the numbers are fair.
+# Usage: bash tools/site-check/run.sh OUTFOLDER [LAST_WEEK_FOLDER]
+cd "$(dirname "$0")/../.." || exit 1
+OUT="${1:-/tmp/qc}"
+LAST="${2:-/tmp/no-earlier-run}"
+DEPS="${QC_DEPS:-/tmp/qc-deps}"
+mkdir -p "$OUT" "$DEPS"
+test -f "$DEPS/node_modules/axe-core/axe.min.js" || npm install --silent --prefix "$DEPS" axe-core@4
+export NODE_PATH="$(npm root -g)"
+AXE="$DEPS/node_modules/axe-core/axe.min.js"
+node tools/site-check/site-qc.mjs --only files,pages --workers 3 --axe "$AXE" --out "$OUT/pages" --previous "$LAST/pages/report.json" > "$OUT/pages.log" 2>&1 &
+A=$!
+node tools/site-check/site-qc.mjs --only books,orders --workers 4 --out "$OUT/books" --previous "$LAST/books/report.json" > "$OUT/books.log" 2>&1 &
+B=$!
+wait $A
+wait $B
+node tools/site-check/site-qc.mjs --only speed --out "$OUT/speed" --previous "$LAST/speed/report.json" > "$OUT/speed.log" 2>&1
+cat "$OUT/pages.log" "$OUT/books.log" "$OUT/speed.log"

@@ -45,7 +45,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"two-sides", set:"couples", pick:"You each answer the same questions, separately", book:true, own:true, fillDemo:{raw:"photo-early-raw",done:"photo-early"}, bookNote:"Marcus, Dana, their answers and their photos are made up.", upload:{coverWhat:"one cover picture",coverBtn:"Add a cover picture",coverDone:"Your picture is on the cover. In a real book an artist can turn it into a watercolor sketch.",doneAlt:"The same photo with a few white ink doodles drawn on it",doneSub:"A few ink doodles drawn to fit your picture.",pageSub:"Right next to both of your answers."}, photo:"The book Two Sides of Us on a linen sofa, with a copy open to watercolor sketches of a first date and two coffee mugs beside it", name:"Two Sides of Us", short:"Marcus and Dana, Ten Years",
+ id:"two-sides", set:"couples", pick:"You each answer the same questions, separately", book:true, own:true, fillDemo:{raw:"photo-early-raw",done:"photo-early"}, bookNote:"Marcus, Dana, their answers and their photos are made up.", upload:{coverWhat:"one cover picture",coverBtn:"Add a cover picture",coverDone:"Your picture is on the cover. In a real book an artist can turn it into a watercolor sketch.",doneAlt:"The same photo with a few white ink doodles drawn on it",doneSub:"A few ink doodles drawn to fit your picture.",pageSub:"Right next to both of your answers."}, photo:"The book Two Sides of Us on a linen sofa, with a copy open to a watercolor of pancakes and both of their answers, and two coffee mugs beside it", name:"Two Sides of Us", short:"Marcus and Dana, Ten Years",
  tags:["partner"], forLine:"For a husband, wife or partner, or for your parents' anniversary", card:"couple",
  tagline:"You both answer the same questions, separately. The book puts your answers side by side, and neither of you sees the other's until it's opened.",
  price:49, priceNote:"Hardcover, 32 pages",
@@ -1475,7 +1475,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"three-houses", siblings:true, set:"siblings", pick:"For three of them, and every one is right", multi:true, sibSize:3, sibCard:["For three of them","Three little pigs with your three names. It takes all three houses to stop the wolf."], photo:"The book Three Little Pigs Named Max, Lucy and Ben on a bedroom table beside a warm lamp, with a copy open to a wolf blowing down a straw house", back:"Everybody knows the brick house was the good one. Everybody forgot that you can't burn a brick.", gcopy:true, name:"The Three Little Pigs You Know", short:"The Three Little Pigs You Know",
+ id:"three-houses", draft:true, siblings:true, set:"siblings", pick:"For three of them, and every one is right", multi:true, sibSize:3, sibCard:["For three of them","Three little pigs with your three names. It takes all three houses to stop the wolf."], photo:"The book Three Little Pigs Named Max, Lucy and Ben on a bedroom table beside a warm lamp, with a copy open to a wolf blowing down a straw house", back:"Everybody knows the brick house was the good one. Everybody forgot that you can't burn a brick.", gcopy:true, name:"The Three Little Pigs You Know", short:"The Three Little Pigs You Know",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for three siblings, ages 3 to 8", card:"kidSun",
  tagline:"One of your three is always done first. One has the big ideas. One will not be rushed. Now they're pigs, and there's a wolf on the roof, and it's going to take all three houses to stop him.",
  price:49, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 42 pages, one story",
@@ -1516,7 +1516,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"never-bremen", siblings:true, set:"siblings", pick:"For four of them, on the way to a concert", multi:true, sibSize:4, sibCard:["For four of them","A donkey, a dog, a cat and a rooster, on their way to a concert. The audience is still waiting."], photo:"The book Theo, Rosa, Finn and Birdie Will Be Here Any Minute on a bedroom table beside a warm lamp, with a copy open to a paper theater and its worried director", back:"The hall is full. The lamps are lit. The band is having pie.", gcopy:true, name:"They'll Be Here Any Minute", short:"They'll Be Here Any Minute",
+ id:"never-bremen", draft:true, siblings:true, set:"siblings", pick:"For four of them, on the way to a concert", multi:true, sibSize:4, sibCard:["For four of them","A donkey, a dog, a cat and a rooster, on their way to a concert. The audience is still waiting."], photo:"The book Theo, Rosa, Finn and Birdie Will Be Here Any Minute on a bedroom table beside a warm lamp, with a copy open to a paper theater and its worried director", back:"The hall is full. The lamps are lit. The band is having pie.", gcopy:true, name:"They'll Be Here Any Minute", short:"They'll Be Here Any Minute",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for four siblings, ages 4 to 9", card:"kidSun",
  tagline:"A full concert hall in Bremen is waiting for a donkey, a dog, a cat and a rooster. The band sends letters. The band has been delayed. The Bremen Town Musicians, with your four in the band, told by the poor man who has to keep the audience in their seats.",
  price:49, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 42 pages, one story",
@@ -1557,7 +1557,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"in-the-hair", tale:true, pick:"For whoever screams when the brush comes out", photo:"The book Ada Found a Prince in Rapunzel's Hair on a bedroom table beside a warm lamp, with a copy open to a prince upside down in the hair, holding a sandwich", back:"There are twenty yards of hair. {Kid} has a brush. Something in there just said ow.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Same hair, with their own name and their own lost thing."], name:"There's a Prince in Rapunzel's Hair", short:"A Prince in Rapunzel's Hair",
+ id:"in-the-hair", draft:true, tale:true, pick:"For whoever screams when the brush comes out", photo:"The book Ada Found a Prince in Rapunzel's Hair on a bedroom table beside a warm lamp, with a copy open to a prince upside down in the hair, holding a sandwich", back:"There are twenty yards of hair. {Kid} has a brush. Something in there just said ow.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Same hair, with their own name and their own lost thing."], name:"There's a Prince in Rapunzel's Hair", short:"A Prince in Rapunzel's Hair",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for one child, ages 3 to 8", card:"kidSun",
  tagline:"Nobody goes out to play until that hair is brushed, and there are twenty yards of it. Your child starts at the bottom and finds two spoons, a bird, a prince, and the thing you've been looking for at your house. Rapunzel, told by the witch, whose arm hurts.",
  price:49, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 42 pages, one story",
@@ -1598,7 +1598,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"fairest", tale:true, pick:"For whoever says it isn't fair", photo:"The book Ada Is the Fairest of Them All on a bedroom table beside a warm lamp, with a copy open to a small carved wooden house in the woods at night", back:"The mirror says {Kid} is the fairest of them all. The queen would like to know why.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Two copies. It's only fair."], name:"The Fairest of Them All", short:"The Fairest of Them All",
+ id:"fairest", draft:true, tale:true, pick:"For whoever says it isn't fair", photo:"The book Ada Is the Fairest of Them All on a bedroom table beside a warm lamp, with a copy open to a small carved wooden house in the woods at night", back:"The mirror says {Kid} is the fairest of them all. The queen would like to know why.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Two copies. It's only fair."], name:"The Fairest of Them All", short:"The Fairest of Them All",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for one child, ages 4 to 8", card:"kidSun",
  tagline:"Seven brothers in the woods share one pie, and the seventh brother always gets the pan. Then your child moves in and makes a rule: whoever cuts, picks last. It works on pie. It works even better on a queen with an apple. Snow White, told by the seventh brother.",
  price:49, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 42 pages, one story",
@@ -1639,7 +1639,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"uh-oh", tale:true, pick:"For whoever is up at ten to six", photo:"The book Uh-Oh, Said Ada on a bedroom table beside a warm lamp, with a copy open to a child in a blue hood among gold plates while the whole castle wakes up shouting", back:"Trumpets don't wake them. Sunshine doesn't wake them. {Kid} knows two small words that will.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Same castle, with their own name on the plate."], name:"Uh-Oh, Sleeping Beauty", short:"Uh-Oh, Sleeping Beauty",
+ id:"uh-oh", draft:true, tale:true, pick:"For whoever is up at ten to six", photo:"The book Uh-Oh, Said Ada on a bedroom table beside a warm lamp, with a copy open to a child in a blue hood among gold plates while the whole castle wakes up shouting", back:"Trumpets don't wake them. Sunshine doesn't wake them. {Kid} knows two small words that will.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Same castle, with their own name on the plate."], name:"Uh-Oh, Sleeping Beauty", short:"Uh-Oh, Sleeping Beauty",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for one child, ages 3 to 7", card:"kidSun",
  tagline:"It's ten to six on a Saturday morning. Everybody in the castle has been asleep for a hundred years, your child is hungry, and nobody will get up. Sleeping Beauty, told by the fly on the wall.",
  price:49, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 42 pages, one story",
@@ -1680,7 +1680,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"put-him-back", tale:true, pick:"For everybody who liked the Beast better", photo:"The book Put Him Back, Said Ada on a bedroom table beside a warm lamp, with a copy open to a child in a bear hood roaring at a snowy wall", back:"The spell is broken. The Beast is a handsome prince. {Kid} would like to speak to somebody about it.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Same Beast, with their own name and their own scary thing."], name:"Put the Beast Back", short:"Put the Beast Back",
+ id:"put-him-back", draft:true, tale:true, pick:"For everybody who liked the Beast better", photo:"The book Put Him Back, Said Ada on a bedroom table beside a warm lamp, with a copy open to a child in a bear hood roaring at a snowy wall", back:"The spell is broken. The Beast is a handsome prince. {Kid} would like to speak to somebody about it.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Same Beast, with their own name and their own scary thing."], name:"Put the Beast Back", short:"Put the Beast Back",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for one child, ages 4 to 8", card:"kidSun",
  tagline:"The Beast blows out candles when he sneezes and eats soup with his whole face. He's your child's favorite person in the world. Then the spell breaks, and there stands a prince with very nice hair. Beauty and the Beast, for everybody who liked him better before.",
  price:49, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 42 pages, one story",
@@ -1720,7 +1720,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{cls:"doing",html:`<h4>A roaring lesson</h4><ol><li>Stand like something with a tail.</li><li>Breathe in until your ears move.</li><li>From the stomach.</li></ol><table><tr><th>Who roared</th><th>What fell off the shelf</th></tr><tr><td>{Kid}</td><td><i></i></td></tr><tr><td>{Grown}</td><td><i></i></td></tr><tr><td><i></i></td><td><i></i></td></tr></table>`},{cls:"doing",html:`<h4>Questions for supper</h4><p>Everybody answers. Nobody laughs until the end.</p><ol><li>What are you scared of?</li><li>What were you scared of when you were {Kid}'s age?</li><li>If a spell turned me into somebody with nice hair, how would you know it was me?</li></ol><p class="small"><b>About the old story:</b> it was written down in France, and the best-known version is from 1756. Beauty doesn't even want a rose. She asks for one so her sisters won't look greedy. And when the Beast becomes a prince, she can't help asking where the Beast is.</p>`}]
  ]}
 },{
- id:"mitten-fits", tale:true, pick:"For whoever comes home with one mitten", photo:"The book If the Mitten Fits, Lucy on a bedroom table beside a warm lamp, with a copy open to a girl in a green headscarf running down snowy palace stairs at midnight", back:"The glass slipper fits the baker. It fits the baker's mother. {Kid} has one cold hand and a very good question.", gcopy:true, sibIdx:1, sib:["A book for {Kid}’s brother, sister or cousin","Same prince, with their own name and their own mitten."], name:"If the Mitten Fits, Cinderella", short:"If the Mitten Fits",
+ id:"mitten-fits", draft:true, tale:true, pick:"For whoever comes home with one mitten", photo:"The book If the Mitten Fits, Lucy on a bedroom table beside a warm lamp, with a copy open to a girl in a green headscarf running down snowy palace stairs at midnight", back:"The glass slipper fits the baker. It fits the baker's mother. {Kid} has one cold hand and a very good question.", gcopy:true, sibIdx:1, sib:["A book for {Kid}’s brother, sister or cousin","Same prince, with their own name and their own mitten."], name:"If the Mitten Fits, Cinderella", short:"If the Mitten Fits",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for one child, ages 3 to 8", card:"kidSun",
  tagline:"The whole kingdom is looking for a girl whose foot fits a glass slipper, and it fits twenty people. Nobody is looking for your child's mitten. Then your child asks the one thing you ask at home every single day. Cinderella, told by the footman, who was kneeling at the time.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one story",
@@ -1761,7 +1761,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"sit-down", tale:true, pick:"For whoever never sits down at supper", photo:"The book Sit Down, Mama Bear! on a bedroom table beside a warm lamp, with a copy open to a child in a checked cap standing on a chair and pointing", back:"One pot. Three bowls. One is always cold. {Kid} is going to find out why, if everybody will please sit down.", gcopy:true, sibIdx:1, sib:["A book for {Kid}’s brother, sister or cousin","Same porridge, with their own name and their own cold cup."], name:"Sit Down, Mama Bear!", short:"Sit Down, Mama Bear!",
+ id:"sit-down", draft:true, tale:true, pick:"For whoever never sits down at supper", photo:"The book Sit Down, Mama Bear! on a bedroom table beside a warm lamp, with a copy open to a child in a checked cap standing on a chair and pointing", back:"One pot. Three bowls. One is always cold. {Kid} is going to find out why, if everybody will please sit down.", gcopy:true, sibIdx:1, sib:["A book for {Kid}’s brother, sister or cousin","Same porridge, with their own name and their own cold cup."], name:"Sit Down, Mama Bear!", short:"Sit Down, Mama Bear!",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for one child, ages 3 to 8", card:"kidSun",
  tagline:"It all comes out of the same pot, so why is Mama Bear's porridge always cold? Your child comes to breakfast with the three bears to find out. Goldilocks and the Three Bears, for everybody who has ever eaten supper standing up.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one story",
@@ -1802,7 +1802,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"still-up", tale:true, pick:"For anybody with a pocket full of treasure", photo:"The book Ada Is Still Up There on a bedroom table beside a warm lamp, with a copy open to a black and white cow and a child in a flying cap at the bottom of a beanstalk", back:"Something is falling out of the sky. {Kid} is up there, on a rope. The cow has a few guesses. The cow is wrong.", gcopy:true, sibIdx:1, sib:["A book for {Kid}’s brother, sister or cousin","Same beanstalk, with their own name and what's in their own pocket."], name:"Still Up the Beanstalk", short:"Still Up the Beanstalk",
+ id:"still-up", draft:true, tale:true, pick:"For anybody with a pocket full of treasure", photo:"The book Ada Is Still Up There on a bedroom table beside a warm lamp, with a copy open to a black and white cow and a child in a flying cap at the bottom of a beanstalk", back:"Something is falling out of the sky. {Kid} is up there, on a rope. The cow has a few guesses. The cow is wrong.", gcopy:true, sibIdx:1, sib:["A book for {Kid}’s brother, sister or cousin","Same beanstalk, with their own name and what's in their own pocket."], name:"Still Up the Beanstalk", short:"Still Up the Beanstalk",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for one child, ages 3 to 8", card:"kidSun",
  tagline:"Jack swapped his cow for five beans, and nobody asked the cow. Now she stands at the bottom of the beanstalk and tells you what's happening to your child up there. She's wrong about all of it, and only the pictures know. For anybody with a pocket full of treasure.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one story",
@@ -1843,7 +1843,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"terribly", tale:true, pick:"For whoever feels every crumb in the bed", photo:"The book Terribly, Thank You, Said Ada on a bedroom table beside a warm lamp, with a copy open to a queen with feathers in her hair shaking the child’s hand", back:"Everybody slept beautifully. Nobody slept at all. The queen is about to ask {Kid}.", gcopy:true, sibIdx:1, sib:["A book for {Kid}’s brother, sister or cousin","Same twenty mattresses, with their own name."], name:"Terribly, Thank You", short:"Terribly, Thank You",
+ id:"terribly", draft:true, tale:true, pick:"For whoever feels every crumb in the bed", photo:"The book Terribly, Thank You, Said Ada on a bedroom table beside a warm lamp, with a copy open to a queen with feathers in her hair shaking the child’s hand", back:"Everybody slept beautifully. Nobody slept at all. The queen is about to ask {Kid}.", gcopy:true, sibIdx:1, sib:["A book for {Kid}’s brother, sister or cousin","Same twenty mattresses, with their own name."], name:"Terribly, Thank You", short:"Terribly, Thank You",
  tags:["kids","parents","grandparents"], forLine:"A fairy tale for one child, ages 4 to 8", card:"kidSun",
  tagline:"Two hundred guests have slept on the queen's twenty mattresses, and every one of them said, “Beautifully, thank you.” Then she asks your child. The Princess and the Pea, for anybody who has ever called down the hall that there's something in this bed.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one story",
@@ -2353,6 +2353,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 ,
 {
  id:"found-a-hand", draft:true, set:"baby", pick:"For the first birthday: a full report on a very busy year", back:"It has been a big year for {Baby}. The lamp has been looked at. The spoon has been dropped. Hands have been found.", gcopy:true, name:"Found a Hand", short:"Luna Found a Hand",
+ photo:"The book Luna Found a Hand on a nightstand under a lamp, a baby in a white cap staring at one open hand on its cover, with a copy open to a page inside",
  tags:["parents","grandparents","kids"], forLine:"For a first birthday, ages 0 to 3", card:"kidBaby",
  tagline:"A baby's first year, written up as a very serious report. Found a hand. Lost the hand. Found it again; it may be the same one. Most of the book is funny. The last hand isn't.",
  price:49, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 42 pages, one story",
@@ -2360,7 +2361,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  facts:[["Who buys it","Parents, grandparents, and anybody who picked up the spoon"],["The moment","A first birthday, or the holiday closest to it"],["Best for","Ages 0 to 3, and the grown-ups who were there"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["birthday","baby","mothers","fathers","holidays"],to:["child","mom","dad","parents"],from:["me","family","mekids"],ages:[0,3]},
  time:{collect:0,make:3,needs:"the baby's name, who picks up the spoon, the first word and the food that came back"},
- fields:[{k:"Baby",label:"Baby's name",def:"Luna"},{k:"Grown",label:"Who picks up the spoon",def:"Dad"},{k:"Food",label:"A food that came back out",def:"Peas"},{k:"Word",label:"The first word, or the sound that counts as one",def:"Ba"},{k:"Skin",label:"The baby's skin",type:"select",opts:["Light","Tan","Brown","Deep brown"],def:"Light"}],
+ fields:[{k:"Baby",label:"Baby's name",def:"Luna"},{k:"Grown",label:"Who picks up the spoon",def:"Dad"},{k:"Food",label:"A food that came back out",note:"The food in the picture takes its color.",def:"Peas"},{k:"Word",label:"The first word, or the sound that counts as one",def:"Ba"},{k:"Skin",label:"The baby's skin",type:"select",opts:["Light","Tan","Brown","Deep brown"],def:"Light"}],
  spots:[{k:"ded",ratio:1,inch:4.7,name:"A photo on the first page",note:"The first week, or the first birthday."},
   {k:"ded",max:120,name:"Your words on the first page",note:"They go under the photo.",def:"For {Baby}. We were there for all of it, mostly awake."},
   {k:"six",ratio:1,inch:2.2,name:"A photo from the middle of the year",note:"It sits beside the words, around month six."},
@@ -2375,18 +2376,18 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  how:[["Tell us four things","The name, who picks up the spoon, the food and the word."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order."]],
  inside:["One report, about two minutes read aloud","A first year in fourteen discoveries","A disagreement with a vegetable","A game with a spoon that only one of the players knows is a game","Up to four of your own photos","A page to trace the actual hand"],
  faq:[["What if the baby isn't walking yet?","The book doesn't say so. In the last month the baby lets go of the couch and stands there. That's all that has to be true, and it can be true a little later."],["Is it for the baby or for us?","Both. The baby gets the pictures and the short words. You get the jokes."],["Can it be for a second or third child?","Yes. Nothing in it says first child."],["Does the baby look like mine?","You pick the skin. The baby wears a little knitted cap with a round top, so any hair, or none, fits under it."],["Who writes the stories?","We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
- sample:{title:"{Baby} Found a Hand", caption:"Sample book. {Baby} and the family are made up. Change a name above and the report changes.", night:true, big:true, day:true, bleed:true, spreads:[
+ sample:{title:"{Baby} Found a Hand", paper:true, log:["Everybody who has held this hand","When","Who","Where we were"], caption:"Sample book. {Baby} and the family are made up. Change a name above and the report changes.", night:true, big:true, day:true, bleed:true, spreads:[
   [{img:"cover",lay:"s"},{html:`<h4>{Baby} Found a Hand</h4><p class="small">A full report on the first year.</p>`}],
   [{img:"b1",lay:"s"},{html:`<p class="mo">Day 1</p><p>{Baby} arrived. Met everyone.</p><p>Slept through most of it.</p>`}],
   [{img:"b2",lay:"s"},{html:`<p class="mo">Week 2</p><p>{Baby} looked at the lamp.</p><p>Good lamp.</p>`}],
   [{img:"b3",lay:"s"},{html:`<p class="mo">Week 6</p><p>{Baby} smiled. {Grown} was told that it was only gas.</p><p>{Baby} smiled again, to settle it.</p>`}],
   [{img:"b4",lay:"s"},{html:`<p class="mo">Month 3</p><p>{Baby} found a hand.</p>`}],
-  [{img:"b5",lay:"s",html:`<p>Lost the hand.</p>`,at:"b",ink:"dark"},{img:"b6",lay:"s",html:`<p>Found it again. It may be the same one.</p>`,at:"b",ink:"dark"}],
+  [{img:"b5",lay:"s",html:`<p class="one">Lost the hand.</p>`,at:"t",ink:"dark"},{img:"b6",lay:"s",html:`<p class="one">Found it again. It may be the same one.</p>`,at:"t",ink:"dark"}],
   [{img:"b7",lay:"s"},{html:`<p class="mo">Month 4</p><p>Found a second hand. That makes two.</p><p>{Baby} has introduced them.</p>`}],
   [{img:"b8",lay:"s"},{html:`<p class="mo">{w:roll}</p><p>{Baby} rolled over. It wasn't planned.</p><p>Looked at the rug until help came.</p>`}],
-  [{img:"b9",lay:"s"},{cls:"ph-below",html:`<p class="mo">Month 6</p><p>{Baby} tried {food}.</p><p>Sent it all back.</p>{ph:six}`}],
+  [{img:"b9-{FoodCol}",lay:"s"},{cls:"ph-below",html:`<p class="mo">Month 6</p><p>{Baby} tried {food}.</p><p>Sent it all back.</p>{ph:six}`}],
   [{img:"b10",lay:"s"},{html:`<p class="mo">Month 7</p><p>{Baby} dropped the spoon. {Grown} picked it up.</p><p>{Baby} dropped the spoon. {Grown} picked it up.</p><p>{Grown} is getting good at this.</p>`}],
-  [{img:"b11",wide:"l",lay:"s",html:`<p class="mo">Month 8</p><p>{Grown} went into the kitchen.</p>`,at:"tl",ink:"dark"},{img:"b11",wide:"r",lay:"s",html:`<p>{Grown} was gone forever.</p>`,at:"tr",ink:"dark"}],
+  [{img:"b11",wide:"l",lay:"s",html:`<p class="mo">Month 8</p><p>{Grown} went into the kitchen.</p>`,at:"tl",ink:"light"},{img:"b11",wide:"r",lay:"s",html:`<p>{Grown} was gone forever.</p>`,at:"tl",ink:"light"}],
   [{img:"b12",lay:"s"},{html:`<p>{Grown} came back.</p><p>{Baby} has asked that this not happen again.</p>`}],
   [{img:"b13",lay:"s"},{html:`<p class="mo">{w:crawl}</p><p>{Baby} crawled. Everything that was far away is now close.</p><p>Everything that was close is now on a high shelf.</p>`}],
   [{img:"b14",lay:"s"},{cls:"ph-below",html:`<p class="mo">{w:stand}</p><p>{Baby} stood up, and could not remember the way down.</p><p>{Grown} was called. {Grown} came at once, in one sock.</p>{ph:ten}`}],

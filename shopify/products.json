@@ -145,7 +145,7 @@
    "files": [
     {
      "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/two-sides.webp",
-     "alt": "The book Two Sides of Us on a linen sofa, with a copy open to watercolor sketches of a first date and two coffee mugs beside it",
+     "alt": "The book Two Sides of Us on a linen sofa, with a copy open to a watercolor of pancakes and both of their answers, and two coffee mugs beside it",
      "contentType": "IMAGE"
     }
    ],
@@ -2943,7 +2943,7 @@
   "input": {
    "title": "The Three Little Pigs You Know",
    "handle": "the-three-little-pigs-you-know",
-   "status": "ACTIVE",
+   "status": "DRAFT",
    "vendor": "Chimney Books",
    "productType": "Personalized book",
    "tags": [
@@ -3000,7 +3000,7 @@
   "input": {
    "title": "Put the Beast Back",
    "handle": "put-the-beast-back",
-   "status": "ACTIVE",
+   "status": "DRAFT",
    "vendor": "Chimney Books",
    "productType": "Personalized book",
    "tags": [
@@ -3056,7 +3056,7 @@
   "input": {
    "title": "There's a Prince in Rapunzel's Hair",
    "handle": "a-prince-in-rapunzels-hair",
-   "status": "ACTIVE",
+   "status": "DRAFT",
    "vendor": "Chimney Books",
    "productType": "Personalized book",
    "tags": [
@@ -3112,7 +3112,7 @@
   "input": {
    "title": "Terribly, Thank You",
    "handle": "terribly-thank-you",
-   "status": "ACTIVE",
+   "status": "DRAFT",
    "vendor": "Chimney Books",
    "productType": "Personalized book",
    "tags": [
@@ -3168,7 +3168,7 @@
   "input": {
    "title": "Uh-Oh, Sleeping Beauty",
    "handle": "uh-oh-sleeping-beauty",
-   "status": "ACTIVE",
+   "status": "DRAFT",
    "vendor": "Chimney Books",
    "productType": "Personalized book",
    "tags": [
@@ -3224,7 +3224,7 @@
   "input": {
    "title": "Sit Down, Mama Bear!",
    "handle": "sit-down-mama-bear",
-   "status": "ACTIVE",
+   "status": "DRAFT",
    "vendor": "Chimney Books",
    "productType": "Personalized book",
    "tags": [
@@ -3280,7 +3280,7 @@
   "input": {
    "title": "The Fairest of Them All",
    "handle": "the-fairest-of-them-all",
-   "status": "ACTIVE",
+   "status": "DRAFT",
    "vendor": "Chimney Books",
    "productType": "Personalized book",
    "tags": [
@@ -3336,7 +3336,7 @@
   "input": {
    "title": "Still Up the Beanstalk",
    "handle": "still-up-the-beanstalk",
-   "status": "ACTIVE",
+   "status": "DRAFT",
    "vendor": "Chimney Books",
    "productType": "Personalized book",
    "tags": [
@@ -3392,7 +3392,7 @@
   "input": {
    "title": "If the Mitten Fits, Cinderella",
    "handle": "if-the-mitten-fits-cinderella",
-   "status": "ACTIVE",
+   "status": "DRAFT",
    "vendor": "Chimney Books",
    "productType": "Personalized book",
    "tags": [

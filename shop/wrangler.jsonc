@@ -1,0 +1,13 @@
+{
+  // Chimney Books: the site's files plus the small order service behind /api/. See README.md.
+  "name": "chimney-books",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "chimney-orders", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "chimney-order-files" }],
+  "triggers": { "crons": ["17 9 * * *"] },
+  // MODE demo: no Stripe, a pretend payment page. MODE live: real Stripe, and the service refuses to start an order without its keys.
+  // Secrets, never in this file: ORDER_KEY, ADMIN_KEY, STRIPE_KEY, STRIPE_HOOK
+  "vars": { "MODE": "demo", "SITE": "http://localhost:8787", "TAX": "off", "CODES": "on", "MAIL_FROM": "", "OWNER_MAIL": "", "CUSTOMER_MAIL": "off" }
+}

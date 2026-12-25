@@ -1,0 +1,17 @@
+/* order pages and the order box on the last step (only in the build that takes orders) */
+.shop-on #p-extras,.shop-on #savep,.shop-on [href="#savep"],.shop-on .split-line,.shop-on #split-at{display:none}
+.ck{display:grid;gap:16px;border-top:1px solid var(--line);padding-top:22px}
+.ck>*{margin:0}
+.ck-list{list-style:none;margin:0;padding:0;display:grid}
+.ck-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ck-row>div{flex:1 1 200px;min-width:0}.ck-row b,.ck-row small{display:block;overflow-wrap:anywhere}.ck-row small{color:var(--muted)}
+.ck-n{display:flex;align-items:center;gap:8px;font-size:14px}.ck-n select{font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.ck .linkish,.wrap>section .linkish{min-height:44px}
+.ck-go{display:flex;flex-wrap:wrap;gap:12px}.ck-say:empty{margin-top:-16px}.ck-say{margin:0;font-weight:600}.ck-say.bad{color:#a5281b}
+.od-top{padding-top:44px}.od-steps{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.od-steps li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted)}.od-steps .done{color:var(--ink)}.od-steps .done::before{content:"✓ "}.od-steps .now{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.od-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.od-pages figure{margin:0}.od-pages img,.od-ph{display:block;width:100%;border:1px solid var(--line);background:var(--surface)}.od-ph{aspect-ratio:1;display:grid;place-items:center}.od-pages figcaption{font-size:14px;color:var(--muted);padding-top:4px}
+.od-note{white-space:pre-wrap;overflow-wrap:anywhere}.od-mail{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+#cart,#order,#orders{padding-block:36px 72px;display:grid;gap:28px}
+@media(max-width:860px){.nav-order+.nav-cta{display:none}}

@@ -1,0 +1,380 @@
+{
+ "fridge-gallery": {
+  "name": "My First Art Book",
+  "price": 5499
+ },
+ "in-my-words": {
+  "name": "In My Words",
+  "price": 3999
+ },
+ "two-sides": {
+  "name": "Two Sides of Us",
+  "price": 3999
+ },
+ "grandpas-stories": {
+  "name": "Tell Me When You Were Little",
+  "price": 5499
+ },
+ "the-year-you-were": {
+  "name": "The Year You Were Five",
+  "price": 3999
+ },
+ "big-sibling": {
+  "name": "Big Sister, Big Brother",
+  "price": 3999
+ },
+ "our-pet": {
+  "name": "All About Our Pet",
+  "price": 3999
+ },
+ "far-youve-come": {
+  "name": "Look How Far You've Come",
+  "price": 3999
+ },
+ "in-loving-memory": {
+  "name": "In Loving Memory",
+  "price": 3999
+ },
+ "welcome-baby": {
+  "name": "Welcome to the World",
+  "price": 3999
+ },
+ "goodnight": {
+  "name": "Goodnight, Little Hero",
+  "price": 3999
+ },
+ "other-sock": {
+  "name": "The Other Sock",
+  "price": 3999
+ },
+ "goes-first": {
+  "name": "Somebody Has to Go First",
+  "price": 3999
+ },
+ "goodnight-goes": {
+  "name": "Where Goodnight Goes",
+  "price": 3999
+ },
+ "goat-reason": {
+  "name": "The Goat Who Had a Reason",
+  "price": 3999
+ },
+ "everybodys-nose": {
+  "name": "Nora Got Everybody's Nose",
+  "price": 3999
+ },
+ "big-bedtime": {
+  "name": "The Big Bedtime Book",
+  "price": 6999
+ },
+ "first-big-bedtime": {
+  "name": "The First Big Bedtime Book",
+  "price": 6999
+ },
+ "wave": {
+  "name": "Wave, Nora!",
+  "price": 3999
+ },
+ "good-dad": {
+  "name": "Good Dad!",
+  "price": 3999
+ },
+ "disappear": {
+  "name": "Nora Can Make Anything Disappear",
+  "price": 3999
+ },
+ "carry": {
+  "name": "Somebody Carry Nora",
+  "price": 3999
+ },
+ "eight-oh-one": {
+  "name": "What Happens at 8:01",
+  "price": 3999
+ },
+ "keys-asleep": {
+  "name": "The Keys Are Asleep",
+  "price": 3999
+ },
+ "heard-half": {
+  "name": "Nora Heard Half",
+  "price": 3999
+ },
+ "one-question": {
+  "name": "One Question",
+  "price": 3999
+ },
+ "just-a-minute": {
+  "name": "Just for a Minute",
+  "price": 3999
+ },
+ "old-house": {
+  "name": "Grandma's House Thinks I'm Mom",
+  "price": 3999
+ },
+ "slowpoke": {
+  "name": "Only We Can Say That",
+  "price": 3999
+ },
+ "all-did-it": {
+  "name": "Everybody Did It",
+  "price": 3999
+ },
+ "cant-find-shoe": {
+  "name": "Nobody Can Find the Shoe",
+  "price": 3999
+ },
+ "each-other": {
+  "name": "According to Each Other",
+  "price": 3999
+ },
+ "voted-to-keep": {
+  "name": "We Voted to Keep You",
+  "price": 3999
+ },
+ "used-to-be-quiet": {
+  "name": "It Was Quiet Until",
+  "price": 3999
+ },
+ "oldest-quits": {
+  "name": "The Oldest Quits",
+  "price": 3999
+ },
+ "very-old": {
+  "name": "Very, Very Old",
+  "price": 3999
+ },
+ "everybodys-here": {
+  "name": "Everybody's Here",
+  "price": 6999,
+  "bulk": [
+   [
+    1,
+    2999
+   ],
+   [
+    5,
+    2799
+   ],
+   [
+    10,
+    2499
+   ]
+  ]
+ },
+ "tell-you-something": {
+  "name": "Can I Tell You Something?",
+  "price": 6999,
+  "bulk": [
+   [
+    1,
+    2999
+   ],
+   [
+    5,
+    2799
+   ],
+   [
+    10,
+    2499
+   ]
+  ]
+ },
+ "again": {
+  "name": "Again, Miss Kate",
+  "price": 6999,
+  "bulk": [
+   [
+    1,
+    2999
+   ],
+   [
+    5,
+    2799
+   ],
+   [
+    10,
+    2499
+   ]
+  ]
+ },
+ "thank-you-coach": {
+  "name": "Thank You, Coach",
+  "price": 6999,
+  "bulk": [
+   [
+    1,
+    2999
+   ],
+   [
+    5,
+    2799
+   ],
+   [
+    10,
+    2499
+   ]
+  ]
+ },
+ "coach-rules": {
+  "name": "Coach's Rules",
+  "price": 6999,
+  "bulk": [
+   [
+    1,
+    2999
+   ],
+   [
+    5,
+    2799
+   ],
+   [
+    10,
+    2499
+   ]
+  ]
+ },
+ "coach-at-home": {
+  "name": "Coach, You Should See Them at Home",
+  "price": 6999,
+  "bulk": [
+   [
+    1,
+    2999
+   ],
+   [
+    5,
+    2799
+   ],
+   [
+    10,
+    2499
+   ]
+  ]
+ },
+ "how-we-got-coach": {
+  "name": "How We Got Coach",
+  "price": 3999,
+  "bulk": [
+   [
+    1,
+    2950
+   ],
+   [
+    5,
+    2700
+   ],
+   [
+    10,
+    2500
+   ]
+  ]
+ },
+ "from-all-of-us": {
+  "name": "From All of Us",
+  "price": 6999
+ },
+ "family-epic": {
+  "name": "The Family Epic",
+  "price": 3999
+ },
+ "boring-day": {
+  "name": "The Most Boring Day in the World",
+  "price": 3999
+ },
+ "loudest-no": {
+  "name": "The Loudest No on Maple Street",
+  "price": 3999
+ },
+ "night-shift": {
+  "name": "The Night Shift",
+  "price": 3999
+ },
+ "nervous-food": {
+  "name": "The Very Nervous Broccoli",
+  "price": 3999
+ },
+ "one-second-ouch": {
+  "name": "The One-Second Ouch",
+  "price": 3999
+ },
+ "best-loser": {
+  "name": "The Best Loser in the World",
+  "price": 3999
+ },
+ "not-a-hat": {
+  "name": "The Potty Went to the Bank",
+  "price": 3999
+ },
+ "illustrator": {
+  "name": "The Illustrator Ran Away",
+  "price": 3999
+ },
+ "same-age": {
+  "name": "Dad Is Six, Too",
+  "price": 3999
+ },
+ "you-were-right": {
+  "name": "You Were Right",
+  "price": 3999
+ },
+ "found-a-hand": {
+  "name": "Found a Hand",
+  "price": 3999
+ },
+ "step-over": {
+  "name": "We Still Step Over You",
+  "price": 3999
+ },
+ "two-mints": {
+  "name": "Two Butterscotches",
+  "price": 3999
+ },
+ "our-bed": {
+  "name": "A Short History of Our Bed",
+  "price": 3999
+ },
+ "our-words": {
+  "name": "The Dictionary of Us",
+  "price": 3999
+ },
+ "call-back": {
+  "name": "You Don't Have to Call Back",
+  "price": 3999
+ },
+ "you-asleep": {
+  "name": "Are You Asleep?",
+  "price": 3999
+ },
+ "clang": {
+  "name": "Clang",
+  "price": 3999
+ },
+ "a-pear": {
+  "name": "Once There Was a Pear",
+  "price": 3999
+ },
+ "socks": {
+  "name": "Biscuit Can Explain the Socks",
+  "price": 3999
+ },
+ "shh": {
+  "name": "Shh, Here Comes Sam",
+  "price": 3999
+ },
+ "starts-with-u": {
+  "name": "Something That Starts with U",
+  "price": 3999
+ },
+ "applause": {
+  "name": "Please Hold Your Applause",
+  "price": 3999
+ },
+ "needs-something": {
+  "name": "The Chef Says It Needs Something",
+  "price": 3999
+ },
+ "nothing-to-see": {
+  "name": "There Is Nothing to See Here",
+  "price": 3999
+ }
+}

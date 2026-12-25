@@ -2214,7 +2214,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  tags:["parents","kids"], forLine:"For a parent, from a kid aged 4 to 9", card:"kidSun",
  tagline:"Your child has worked it out. You became their dad on the day they were born, so you're exactly the same age. A patient six-year-old explains what a six-year-old dad can and can't do yet.",
  price:39.99, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 44 pages, one story",
- pair:[["A copy for {Copy}","They were new at it once, too."],["The same book about the other parent","Also {AgeWord}."]],
+ pair:[["A copy for {Copy}","They were new at it once, too."],["A book from a brother or sister","Same {Grown}, different age."]],
  facts:[["Who buys it","One parent, for the other one, from the kid"],["The moment","Father's Day, a birthday you both share"],["Best for kids aged","4 to 9"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["fathers","birthday","holidays","just"],to:["dad"],from:["me","mekids","kids","family"],ages:[4,9]},
  time:{collect:0,make:3,needs:"your child's name and age, and what they call you. A photo from the first days is nice to have"},

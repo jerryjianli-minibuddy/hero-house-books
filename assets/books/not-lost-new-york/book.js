@@ -7,7 +7,7 @@
 (window.HHBooks=window.HHBooks||{})["not-lost-new-york"]={
  title:"The {Family} Are Not Lost in New York",
  forLine:"For the {Family}", madeBy:"the {Family}",
- sampleSpreads:17, plot:true, skin:true, todo:/^(?!face-(dad|mom)$)/,
+ sampleSpreads:17, plot:true, skin:true, todo:/./,
  spreads:[
   [{t:"back",quote:"“We were never lost. We were early for other things.”",who:"Dad, guide",edit:{name:"Dad’s official statement (back cover)",note:"Something the driver in your family would say. Leave it empty to keep ours."}},
    {t:"cover",art:"cover",fixed:true,kids:true,by:"A Family Epic",alt:"Dad points left, proudly. Mom and the kids look right, at the Statue of Liberty. A pigeon has the hot dog."}],

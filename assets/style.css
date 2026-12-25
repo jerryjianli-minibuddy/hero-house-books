@@ -2184,6 +2184,7 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .hs-b .front.real em{position:absolute;left:11%;top:8%;font:italic 500 calc(var(--u)*.048) var(--display);color:var(--ink)}
 .hs-b .front.real u{position:absolute;translate:-50% -50%;font:700 calc(var(--u)*.045)/1 var(--hand);color:#2a2320;text-decoration:none}
 .hs-b .front.ink b{color:#2a2005}.hs-b .front.ink small{color:#4a3a10}.hs-b .front.ink i{box-shadow:none}
+.hs-b .front.taped i{flex:none;width:72%;aspect-ratio:1;border:calc(var(--u)*.018) solid #fff;background-origin:content-box;background-color:#fff;rotate:-1.5deg;box-shadow:0 2px 8px rgba(70,45,0,.28)}.hs-b .front.taped b{font-size:calc(var(--u)*.086);color:#1d2440;min-height:0}.hs-b .front.taped small{font:600 calc(var(--u)*.038)/1.2 var(--display);color:#1d2440}.hs-b .front.taped{justify-content:center;gap:4%;padding:4% 5% 3% 9%}
 /* light passes over a cover once when it reaches the middle */
 .hs-b .front s{position:absolute;inset:-10% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.2) 50%,transparent 58%);transform:translateX(-60%);pointer-events:none}
 .hs-book.mid .front s{transform:translateX(60%);transition:transform 1.3s .15s var(--ease-in-out)}

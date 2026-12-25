@@ -2352,7 +2352,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 }
 ,
 {
- id:"found-a-hand", draft:true, set:"baby", pick:"For the first birthday: a full report on a very busy year", back:"It has been a big year for {Baby}. The lamp has been looked at. The spoon has been dropped. Hands have been found.", gcopy:true, name:"Found a Hand", short:"Luna Found a Hand",
+ id:"found-a-hand", set:"baby", pick:"For the first birthday: a full report on a very busy year", back:"It has been a big year for {Baby}. The lamp has been looked at. The spoon has been dropped. Hands have been found.", gcopy:true, name:"Found a Hand", short:"Luna Found a Hand",
  photo:"The book Luna Found a Hand on a nightstand under a lamp, a baby in a white cap staring at one open hand on its cover, with a copy open to a page inside",
  tags:["parents","grandparents","kids"], forLine:"For a first birthday, ages 0 to 3", card:"kidBaby",
  tagline:"A baby's first year, written up as a very serious report. Found a hand. Lost the hand. Found it again; it may be the same one. Most of the book is funny. The last hand isn't.",

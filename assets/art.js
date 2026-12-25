@@ -1,11 +1,11 @@
-/* Hero House Books sample art. Every person and drawing here is made up. */
+/* Chimney Books sample art. Every person and drawing here is made up. */
 (function(){
 const P={red:"#e5484d",org:"#f28c28",yel:"#f5c518",grn:"#3fa34d",blu:"#2f6fdb",pur:"#8a4fd1",brn:"#8a5a33",blk:"#2b2540",pnk:"#f26fa8",sky:"#8fd3ff",
   skin1:"#f1c7a3",skin2:"#c98d5f",skin3:"#8d5a3b",hair1:"#3b2a20",hair2:"#c9a26b",hair3:"#7a7a7a",teal:"#0f7c86",sun:"#f2a900",cream:"#fffdf7",navy:"#1c2340",sea:"#7cc6d6",sand:"#f3dcae",leaf:"#5aa469",dusk:"#f6b8a0",night:"#26305e"};
 let fid=0;
 function crayon(inner,vb){const id="cr"+(++fid);vb=vb||"0 0 400 300";
-  return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img"><defs><filter id="${id}"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="${fid%7+1}"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs><rect width="100%" height="100%" fill="${P.cream}"/><g filter="url(#${id})" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="5">${inner}</g></svg>`;}
-function flat(inner,vb,bg){vb=vb||"0 0 400 400";return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img"><rect width="100%" height="100%" fill="${bg||P.cream}"/>${inner}</svg>`;}
+  return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><filter id="${id}"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="${fid%7+1}"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs><rect width="100%" height="100%" fill="${P.cream}"/><g filter="url(#${id})" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="5">${inner}</g></svg>`;}
+function flat(inner,vb,bg){vb=vb||"0 0 400 400";return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="100%" height="100%" fill="${bg||P.cream}"/>${inner}</svg>`;}
 // simple storybook person: x,y = feet center, s = scale
 function person(x,y,s,o){o=o||{};const sk=o.skin||P.skin1,hr=o.hair||P.hair1,sh=o.shirt||P.teal,pa=o.pants||P.navy;const h=110*s;
   return `<g transform="translate(${x},${y}) scale(${s})">

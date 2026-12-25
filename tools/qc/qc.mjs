@@ -1,0 +1,142 @@
+#!/usr/bin/env node
+// Quality check for finished books. The rules and the order of work are in the "book-qc" skill; README.md here is the short version.
+//   node tools/qc/qc.mjs look <book id> [--out dir] [--img print-size folder] [--reviews dir]
+//     draws every spread as the customer gets it, crops every picture for a close look, runs the checks a computer can do,
+//     and writes an empty review for the checks it can't.
+//   node tools/qc/qc.mjs gate <book id ...|--live> [--reviews dir]
+//     says whether a book is ready. A book passes only if every picture was looked at, nothing is open,
+//     and neither the pictures nor the words changed since. Exit code 0 = ready, 2 = not ready.
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
+import {fileURLToPath} from 'node:url'; import {createRequire} from 'node:module';
+const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+const argv=process.argv.slice(2),cmd=argv.shift(),opt={},ids=[];
+while(argv.length){const a=argv.shift();if(a==='--live')opt.live=true;else if(a.startsWith('--'))opt[a.slice(2)]=argv.shift();else ids.push(a);}
+const REVIEWS=opt.reviews||'/mnt/project-files/qc/reviews';
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex').slice(0,16),bookDir=id=>path.join(ROOT,'assets/books',id);
+
+/* ---------- the books, read the way the site reads them ---------- */
+function gifts(){const win={ORDER:{}};new Function('window','document',fs.readFileSync(path.join(ROOT,'assets/gifts.js'),'utf8'))(win,{});return win.HHGifts;}
+function wordsOf(g){const f=path.join(bookDir(g.id),'book.js');return JSON.stringify([g.sample&&g.sample.title,g.sample&&g.sample.spreads,fs.existsSync(f)?fs.readFileSync(f,'utf8'):''].concat(g.parts?g.parts.map(x=>wordsOf(gifts().find(y=>y.id===x.id))):[]));}
+/* a thick book (parts) keeps only its cover in its own folder, the stories stay in theirs */
+let shelf;const picHash=(id,n)=>{const g=(shelf=shelf||gifts()).find(x=>x.id===id),dirs=[id,...((g&&g.parts)||[]).map(x=>x.id)],f=dirs.map(d=>path.join(bookDir(d),n)).find(x=>fs.existsSync(x))||'';return fs.existsSync(f)?sha(fs.readFileSync(f)):'missing';};
+
+/* ---------- gate ---------- */
+const STATUS=['open','fixed','accepted'],LEVEL=['stop','fix','note'];
+function gate(g){
+  const f=path.join(REVIEWS,g.id+'.json'),no=[];if(!fs.existsSync(f))return ['never reviewed'];
+  let r;try{r=JSON.parse(fs.readFileSync(f,'utf8'));}catch(e){return ['the review file is broken: '+e.message];}
+  if(r.words!==sha(wordsOf(g)))no.push('the words or the layout changed since the review');
+  const list=(where,a)=>{if(!Array.isArray(a)){no.push(`${where}: no list of problems`);return;}a.forEach(p=>{
+    if(!p.what||!LEVEL.includes(p.level)||!STATUS.includes(p.status))no.push(`${where}: a problem needs what, level (${LEVEL.join(', ')}) and status (${STATUS.join(', ')})`);
+    else if(p.status==='open'&&p.level!=='note')no.push(`${where}: ${p.level}: ${p.what}`);
+    else if(p.status==='accepted'&&p.level==='stop'&&!/jian/i.test(p.by||''))no.push(`${where}: only Jian can accept a "stop" ("by"): ${p.what}`);});};
+  if(!Object.keys(r.pictures||{}).length&&!r.no_pictures)no.push('the review lists no pictures');
+  for(const [n,p] of Object.entries(r.pictures||{})){
+    if(picHash(g.id,n)!==p.hash)no.push(`${n}: the picture changed since the review`);
+    if(!p.saw||p.saw.length<60)no.push(`${n}: "saw" is missing: say what is really in the picture`);
+    if(!Array.isArray(p.figures))no.push(`${n}: "figures" is missing`);else p.figures.forEach(x=>{if(!x.who||x.heads==null||x.hands==null||!x.on)no.push(`${n}: a figure needs who, heads, hands and on`);});
+    if(!Array.isArray(p.claims))no.push(`${n}: "claims" is missing`);else p.claims.forEach(c=>{if(!c.words||!c.where)no.push(`${n}: a claim needs words and where`);});
+    list(n,p.problems);}
+  for(const k of ['lineup','read_aloud','skins','names','cover','print_file']){const b=(r.book||{})[k];if(!b||!b.saw||b.saw.length<30)no.push(`book: "${k}" was not checked`);else list('book, '+k,b.problems);}
+  const m=r.machine||{};if(!m.date)no.push('run "look" first');(m.stops||[]).forEach(s=>{if(!(r.cleared||{})[s])no.push('computer check: '+s);});
+  return no;}
+
+/* ---------- look ---------- */
+const TYPES={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.mp3':'audio/mpeg'};
+function serve(img){return new Promise(ok=>{const s=http.createServer((q,r)=>{let p=decodeURIComponent(new URL(q.url,'http://x').pathname),base=ROOT;if(img&&p.startsWith('/__img/')){base=path.resolve(img);p=p.slice(6);}
+  const f=path.join(base,p);if((f!==base&&!f.startsWith(base+path.sep))||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':TYPES[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);}).listen(0,'127.0.0.1',()=>ok(s));});}
+const RETIRED=[/\beleven\b/i,/for a long time/i,/for a while/i,/thought about that/i,/it turned out/i,/nobody said anything/i];
+const NUM=/\b(one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|forty|fifty|hundred|\d+)\b/i;
+
+async function look(g){
+  const {chromium}=createRequire(import.meta.url)('playwright'),id=g.id,out=path.resolve(opt.out||path.join('/tmp/qc',id)),own=fs.existsSync(path.join(bookDir(id),'book.js'))&&!(g.sample&&g.sample.spreads.flat().some(p=>p.img));
+  fs.rmSync(out,{recursive:true,force:true});for(const d of ['spreads','pictures','zoom','skins'])fs.mkdirSync(path.join(out,d),{recursive:true});
+  const stops=new Set(),fixes=new Set(),notes=new Set(),s=await serve(opt.img),U=`http://127.0.0.1:${s.address().port}/`,b=await chromium.launch();
+  const KEY=(g.fields||[]).find(f=>/^(Kid|Sib1)$/.test(f.k)),skin=(g.fields||[]).find(f=>f.k==='Skin'),def={};(g.fields||[]).forEach(f=>{if(f.def!=null)def[f.k]=String(f.def);});
+  const text=f=>!f.opts&&f.type!=='select',mk=v=>{const a={...def};(g.fields||[]).filter(text).forEach((f,i)=>{if(/^(Kid|Sib\d?|A|B|C|D|Name|Baby|Pet|Coach|Honoree|Elder|Teacher|Cook|Grown|Tuck|Grandkid|Loved|Family|Far|Neighbor|Friend|Cat|Dog|Parent|Small|Toy|Animal|Visitor|Host|VoteFor|First|Over|Sings|Teach|PalName|FurName|Nurse|Sneezer|Pal|Bud|P1|P2|K1|K2|Caller|Near|Loud|Grand|You|G1|G2|Grad|Full)$/.test(f.k))a[f.k]=v[i%v.length];});return a;};
+  const sets={default:def,long:mk(['Maximiliana-Rose','Great-Grandma Henrietta','Christopher-James']),short:mk(['Al','Jo','Bo'])};
+  const open=async(part,answers,dpr=1)=>{const p=await b.newPage({viewport:{width:1700,height:1000},deviceScaleFactor:dpr});p.on('pageerror',e=>stops.add('The page breaks: '+e.message));
+    if(!own)await p.addInitScript(o=>{window.ORDER=o;},{book:id,lang:'en',answers,...(opt.img?{img:'/__img/'}:{})});
+    await p.goto(`${U}tools/print/${own?'print':'story-book'}.html?part=${part}&book=${id}${own?'&'+new URLSearchParams(answers):''}`);await p.waitForFunction(own?`document.querySelector('.ppg,.cv')&&[...document.images].every(i=>i.complete)`:'window.__report',null,{timeout:60000}).catch(()=>stops.add(`The ${part} never finished loading`));
+    await p.evaluate(()=>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]));return p;};
+  let pics=[],spreads=[];
+  for(const [n,a] of Object.entries(own?{default:def}:sets)){
+    const p=await open('interior',a,n==='default'?1.3:.6);
+    const rep=await p.evaluate(()=>window.__report||{problems:[],warnings:[]});
+    rep.problems.forEach(x=>{if(/draft/i.test(x))return;if(/^Nobody has chosen the words/.test(x)){if(n==='default')notes.add(x);return;}(/ppi/.test(x)&&!opt.img?notes:stops).add((n==='default'?'':n+' names: ')+x+(/ppi/.test(x)&&!opt.img?' (run again with --img and the print-size folder)':''));});rep.warnings.forEach(x=>notes.add((n==='default'?'':n+' names: ')+x));
+    await p.addStyleTag({content:'#out{display:grid!important;grid-template-columns:repeat(2,8.75in);width:17.5in}#out>.ppg:first-child{grid-column:2}body{width:17.5in}'});
+    const pages=await p.evaluate(()=>[...document.querySelectorAll('.ppg')].map((x,i)=>{const r=x.getBoundingClientRect(),w=x.querySelector('.wt'),e=x.querySelector('.page,.hb-pg');return {n:i+1,y:r.top+scrollY,h:r.height,text:(x.innerText||'').trim(),fit:e?+getComputedStyle(e).getPropertyValue('--fit')||1:1,
+      wt:w?(z=>({x:z.left,y:z.top+scrollY,width:z.width,height:z.height,ink:getComputedStyle(w).color}))(w.getBoundingClientRect()):null,
+      imgs:[...x.querySelectorAll('img')].map(m=>({src:m.getAttribute('src'),lay:m.classList.contains('lay'),w:m.naturalWidth,h:m.naturalHeight,box:m.getBoundingClientRect().width}))};}));
+    const mark=n==='default'?'':n+' names, ';
+    for(const q of pages){
+      const t=q.text;(t.match(/\{\w+[^}]*\}|\bundefined\b|\bNaN\b/g)||[]).forEach(x=>(own?notes:stops).add(`${mark}page ${q.n}: "${x}" is left in the words${own?' of the sample; check it with a real order':''}`));
+      const dd=/\b(\p{L}+) \1\b/iu.exec(t);if(dd&&!/^(no|very|so|ha|wait|knock|tap|more|never|that|had|night|bye|yes|please|now)$/i.test(dd[1]))notes.add(`page ${q.n}: "${dd[0]}" twice in a row, on purpose?`);
+      if(q.fit<.8)fixes.add(`${mark}page ${q.n}: the words had to shrink to ${Math.round(q.fit*100)}%`);
+      if(q.wt&&n!=='short'){ // can the words on a picture be read?
+        const png=await(async()=>{const hide=await p.addStyleTag({content:'.wt,.wt *{color:transparent!important}'});const z=await p.screenshot({fullPage:true,clip:{x:q.wt.x,y:q.wt.y,width:q.wt.width,height:q.wt.height}});await hide.evaluate(e=>e.remove());return z.toString('base64');})();
+        const c=await p.evaluate(async([src,ink])=>{const i=new Image();i.src='data:image/png;base64,'+src;await i.decode();const v=document.createElement('canvas');v.width=64;v.height=64;const x=v.getContext('2d');x.drawImage(i,0,0,64,64);const d=x.getImageData(0,0,64,64).data,l=(r,g,b)=>{const f=u=>(u/=255)<=.03928?u/12.92:((u+.055)/1.055)**2.4;return .2126*f(r)+.7152*f(g)+.0722*f(b);},k=ink.match(/[\d.]+/g).map(Number),t=l(...k),a=[];for(let j=0;j<d.length;j+=4){const m=l(d[j],d[j+1],d[j+2]);a.push((Math.max(m,t)+.05)/(Math.min(m,t)+.05));}a.sort((p,q)=>p-q);return a[Math.floor(a.length*.05)];},[png,q.wt.ink]);
+        if(c<3)fixes.add(`${mark}page ${q.n}: words on the picture are hard to read in places (contrast ${c.toFixed(1)}, want 3 or more)`);}
+    }
+    for(let i=-1;i<pages.length;i+=2){const L=pages[i],R=pages[i+1],y=(R||L).y,h=(R||L).h;if(!L&&!R)continue;const k=String((i+1)/2+1).padStart(2,'0');
+      if(n==='default'){spreads.push({k,text:[L,R].filter(Boolean).map(q=>q.text).join('\n'),pics:[...new Set([L,R].filter(Boolean).flatMap(q=>q.imgs.filter(m=>!m.lay).map(m=>m.src)))]});}
+      await p.screenshot({path:path.join(out,'spreads',`${k}${n==='default'?'':'-'+n}.jpg`),type:'jpeg',quality:88,fullPage:true,clip:{x:0,y,width:1680,height:h}});}
+    if(n==='default'){const m=new Map();for(const q of pages)for(const im of q.imgs.filter(z=>!z.lay&&z.src&&!z.src.startsWith('data:'))){const nm=opt.img&&im.src.startsWith('/__img/')?im.src.slice(7):(/assets\/books\/[^/]+\/(.+)$/.exec(im.src)||[])[1];if(!nm)continue;
+        if(!m.has(nm))m.set(nm,{name:nm,src:im.src,w:im.w,h:im.h,pages:[],ppi:Math.round(im.w/(im.box/96))});m.get(nm).pages.push(q.n);}pics=[...m.values()];}
+    await p.close();}
+  // the cover, also with long names
+  for(const n of own?['default']:['default','long']){const p=await open('cover',sets[n],1);const z=await p.evaluate(()=>{const e=document.querySelector('#out>*');const r=e&&e.getBoundingClientRect();return {p:(window.__report||{}).problems||[],r:r?{x:r.x,y:r.y,width:r.width,height:r.height}:null};});
+    z.p.filter(x=>!/draft|^Nobody has chosen/i.test(x)&&!(/ppi/.test(x)&&!opt.img)).forEach(x=>stops.add('cover: '+x));if(z.r)await p.screenshot({path:path.join(out,`cover${n==='default'?'':'-'+n}.jpg`),type:'jpeg',quality:88,fullPage:true,clip:z.r});await p.close();}
+  if(!own&&!pics.some(x=>x.name==='cover.webp')&&fs.existsSync(path.join(bookDir(id),'cover.webp')))pics.unshift({name:'cover.webp',src:opt.img?'/__img/cover.webp':`/assets/books/${id}/cover.webp`,w:0,h:0,pages:['cover'],ppi:0});
+  // every picture: whole, in six overlapping crops, and the numbers a computer can check
+  const p=await b.newPage({viewport:{width:1000,height:1000}});await p.goto(U+'tools/qc/blank.html');
+  const save=(f,d)=>fs.writeFileSync(path.join(out,f),Buffer.from(d.split(',')[1],'base64')),tones=skin?skin.opts.slice(1).map(x=>x.split(' ')[0].toLowerCase()):[];
+  for(const im of pics){
+    const u=new URL(im.src.replace(/^\.\.\/\.\.\//,'/'),U).href,short=im.name.replace(/\.\w+$/,'').replace(/\W+/g,'-');
+    const r=await p.evaluate(async u=>{const i=new Image();i.src=u;try{await i.decode();}catch{return null;}
+      const W=i.naturalWidth,H=i.naturalHeight,draw=(sx,sy,sw,sh,w)=>{const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(w*sh/sw);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,sx,sy,sw,sh,0,0,c.width,c.height);return c;};
+      const wide=W>H*1.5,cols=wide?4:2,cw=W/cols*1.24,ch=H*.62,zoom=[];for(let y=0;y<2;y++)for(let x=0;x<cols;x++)zoom.push(draw((W-cw)*x/(cols-1),(H-ch)*y,cw,ch,1100).toDataURL('image/jpeg',.9));
+      const e=draw(0,0,W,H,200),d=e.getContext('2d').getImageData(0,0,e.width,e.height).data,ew=e.width,eh=e.height,spread=at=>{let a=[0,0,0],z=[255,255,255];at.forEach(j=>{for(let k=0;k<3;k++){a[k]=Math.max(a[k],d[j*4+k]);z[k]=Math.min(z[k],d[j*4+k]);}});return Math.max(a[0]-z[0],a[1]-z[1],a[2]-z[2]);};
+      const run=(n,f)=>[...Array(n).keys()].map(f),flat={top:spread(run(ew,x=>x)),bottom:spread(run(ew,x=>(eh-1)*ew+x)),left:spread(run(eh,y=>y*ew)),right:spread(run(eh,y=>y*ew+ew-1))};
+      const g=draw(0,0,W,H,9),gd=(()=>{const c=document.createElement('canvas');c.width=9;c.height=8;c.getContext('2d').drawImage(g,0,0,9,8);return c.getContext('2d').getImageData(0,0,9,8).data;})(),lum=j=>gd[j*4]*.3+gd[j*4+1]*.59+gd[j*4+2]*.11;let dh='';for(let y=0;y<8;y++)for(let x=0;x<8;x++)dh+=lum(y*9+x)>lum(y*9+x+1)?'1':'0';
+      return {W,H,flat,dh,zoom,full:draw(0,0,W,H,Math.min(W,wide?2000:1400)).toDataURL('image/jpeg',.92),fold:wide?draw(W*.44,0,W*.12,H,400).toDataURL('image/jpeg',.9):null};},u);
+    if(!r){(own?notes:stops).add(`${im.name}: the picture is missing or broken${own?' in our sample; fine only if every customer brings their own':''}`);continue;}
+    im.w=r.W;im.h=r.H;im.dh=r.dh;save(`pictures/${short}.jpg`,r.full);r.zoom.forEach((d,i)=>save(`zoom/${short}-${i+1}.jpg`,d));if(r.fold)save(`zoom/${short}-fold.jpg`,r.fold);
+    const ar=r.W/r.H;if(!own&&Math.abs(ar-1)>.02&&Math.abs(ar-2)>.04)notes.add(`${im.name}: shape is ${ar.toFixed(2)} to 1, pages are 1 or 2 to 1, so something is cut off`);
+    const f=Object.entries(r.flat).filter(x=>x[1]<6).map(x=>x[0]);if(f.length&&f.length<4)notes.add(`${im.name}: flat strip along the ${f.join(' and ')} edge, a leftover border?`);
+    // skin tones: all there, same place, and laid out side by side
+    if(tones.length){const lay=tones.map(t=>`hero/sk-${short}-${t}.webp`),have=lay.filter(x=>fs.existsSync(path.join(bookDir(id),x)));
+      if(have.length&&have.length<tones.length)stops.add(`${im.name}: skin tones missing: ${lay.filter(x=>!have.includes(x)).join(', ')}`);
+      if(have.length){const z=await p.evaluate(async([u,ls])=>{const L=async s=>{const i=new Image();i.src=s;await i.decode();return i;},base=await L(u),w=base.naturalWidth>base.naturalHeight*1.5?1000:700,h=Math.round(w*base.naturalHeight/base.naturalWidth),c=document.createElement('canvas');c.width=w*2;c.height=h*Math.ceil((ls.length+1)/2);const x=c.getContext('2d'),cov=[],off=[];
+          for(let k=0;k<=ls.length;k++){const X=k%2*w,Y=(k>>1)*h;x.drawImage(base,X,Y,w,h);if(k){const l=await L(ls[k-1]);if(Math.abs(l.naturalWidth/l.naturalHeight-base.naturalWidth/base.naturalHeight)>.02)off.push(ls[k-1]);x.drawImage(l,X,Y,w,h);const t=document.createElement('canvas');t.width=t.height=200;const y=t.getContext('2d');y.drawImage(l,0,0,200,200);const d=y.getImageData(0,0,200,200).data;let n=0;for(let j=3;j<d.length;j+=4)if(d[j]>40)n++;cov.push(n/40000);}}
+          return {d:c.toDataURL('image/jpeg',.88),cov,off};},[u,have.map(x=>`${U}assets/books/${id}/${x}`)]);
+        save(`skins/${short}.jpg`,z.d);z.off.forEach(x=>stops.add(`${x.split('/').pop()}: not the same shape as its picture`));if(Math.max(...z.cov)>Math.min(...z.cov)*1.25+.001)fixes.add(`${im.name}: the skin tones don't cover the same area`);}}
+  }
+  const ham=(a,c)=>[...a].filter((x,i)=>x!==c[i]).length;pics.forEach((x,i)=>{const y=pics.slice(i+1).filter(z=>x.dh&&z.dh&&ham(x.dh,z.dh)<=6);if(y.length)notes.add(`${x.name} looks almost like ${y.map(z=>z.name).join(', ')}: the same shot twice?`);});
+  // all pictures in reading order on one sheet: only for comparing people, places and sizes, never for finding mistakes
+  if(pics.length){const cells=pics.map(x=>`<figure style="margin:0;flex:0 0 ${x.w>x.h*1.5?964:480}px"><img style="width:100%;display:block" src="${new URL(x.src.replace(/^\.\.\/\.\.\//,'/'),U).href}"><figcaption style="font:16px sans-serif">${x.name}, page ${x.pages.join(' and ')}</figcaption></figure>`);
+    for(let i=0;i<cells.length;i+=9){await p.setViewportSize({width:1460,height:900});await p.setContent(`<div style="display:flex;flex-wrap:wrap;gap:4px;width:1460px">${cells.slice(i,i+9).join('')}</div>`,{waitUntil:'load'});await p.screenshot({path:path.join(out,`lineup-${i/9+1}.jpg`),type:'jpeg',quality:85,fullPage:true});}}
+  await p.close();
+  // the words
+  const kid=KEY&&def[KEY.k],kids=[1,2,3,4,5].map(i=>def['Sib'+i]).filter(Boolean),named=t=>(kids.length?kids:[kid]).some(k=>t.includes(k)),story=spreads.filter(x=>x.text.replace(/\s/g,'').length>12);
+  if(kid&&!own){const body=story.slice(2),has=body.map(x=>named(x.text));const n=has.filter(Boolean).length;if(body.length&&n/body.length<.8)fixes.add(`A child's name is on ${n} of ${body.length} spreads with words; the standard is 4 of 5`);has.forEach((x,i)=>{if(!x&&has[i+1]===false)fixes.add(`No name on spreads ${body[i].k} and ${body[i+1].k}, two in a row`);});}
+  const all=story.map(x=>x.text).join('\n');RETIRED.forEach(x=>{const m=x.exec(all);if(m)notes.add(`Retired phrase: "${m[0]}"`);});const very=(all.match(/\bvery\b/gi)||[]).length;if(very>2)notes.add(`"very" ${very} times, the standard is 2`);
+  await b.close();s.close();
+  // the review to fill in: keeps the answers for pictures that did not change
+  const f=path.join(REVIEWS,id+'.json');let old={};try{old=JSON.parse(fs.readFileSync(f,'utf8'));}catch{}
+  const seen=(old.pictures)||{},pictures={};pics.forEach(x=>{const h=picHash(id,x.name),was=seen[x.name],i=spreads.filter(y=>y.pics.includes(x.src)),w=i.map(y=>y.text.replace(/\s+/g,' ')).join(' ');
+    pictures[x.name]=was&&was.hash===h?{...was,page_words:w}:{hash:h,page_words:w,count_in_words:w.split(/(?<=[.!?”])\s/).filter(t=>NUM.test(t)),saw:'',figures:[],claims:null,problems:(was&&was.problems||[]).map(y=>y.status==='open'?{...y,was_open_before_redraw:true}:y)};});
+  const review={title:g.sample&&g.sample.title||g.name,words:sha(wordsOf(g)),machine:{date:new Date().toISOString().slice(0,10),print_size:!!opt.img,stops:[...stops],fixes:[...fixes],notes:[...notes]},cleared:old.cleared||{},...(pics.length?{}:{no_pictures:true}),pictures,
+    };
+  review.id=id;review.book=old.book&&typeof old.book==='object'&&old.words===review.words?old.book:Object.fromEntries(['lineup','read_aloud','skins','names','cover','print_file'].map(k=>[k,{saw:'',problems:[]}]));
+  fs.mkdirSync(REVIEWS,{recursive:true});fs.writeFileSync(f,JSON.stringify(review,null,1));
+  console.log(`${id}: ${spreads.length} spreads, ${pics.length} pictures. Look at them in ${out}`);
+  for(const [t,x] of [['STOP',stops],['FIX',fixes],['LOOK AT',notes]])[...x].forEach(y=>console.log(`${t}: ${y}`));
+  console.log(`Now look at every picture and fill in ${f}`);
+}
+
+const books=gifts();
+const want=opt.live?books.filter(g=>!g.draft):ids.map(i=>books.find(g=>g.id===i)||(console.error('No book called '+i),process.exit(1)));
+if(!want.length||!['look','gate'].includes(cmd)){console.error('usage: qc.mjs look <book id> [--out dir] [--img folder] | gate <book id ...|--live>  [--reviews dir]');process.exit(1);}
+if(cmd==='look'){for(const g of want)await look(g);}
+else{let bad=0;for(const g of want){const no=gate(g);if(no.length){bad++;console.log(`NOT READY ${g.id}: ${no.length} open`);(opt.live?no.slice(0,2):no).forEach(x=>console.log('  - '+x));}else console.log(`READY ${g.id}`);}console.log(`${want.length-bad} of ${want.length} ready`);process.exit(bad?2:0);}

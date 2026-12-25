@@ -1,4 +1,4 @@
-/* Hero House book templates.
+/* Chimney book templates.
    Renders a finished example book as HTML spreads, in two styles (Crayon, Classic).
    The same pages serve the Look inside viewer, the "try it with your photos" preview and the print export.
    A book's content lives in assets/books/<gift>/book.js as window.HHBooks[<gift>]. */
@@ -80,8 +80,14 @@ function kidSpots(book,sp){const S={cover:[],a:[],draw:[],pics:[]},Q=[],E=(i,j)=
 const low1=t=>/^[A-Z][a-z]/.test(t)?t[0].toLowerCase()+t.slice(1):t;
 /* A story with a fixed plot about a real pet, baby or big kid (plot): the family's photos, the words under them, and any page of our words they'd rather say their own way.
    Our words print as they are when nobody changes them. Our example photos and guests never do: an empty photo page is a place to glue a print, and an empty guest page has lines. */
+/* versions = the same story told for another age (Big Sister, Big Brother): only the pages that change, keyed by spread number and l or r.
+   Which one a family gets is {Stage}, like plan. Each version of a page keeps its own spot, so words written for one age never land in another. */
+const verPages=new WeakMap(),verPage=(book,p,ver,id)=>{const c=(book.versions[ver]||{})[id];if(!c)return p;if(!verPages.has(c))verPages.set(c,Object.assign({},p,c));return verPages.get(c);};
+const pageForms=(book,p,i,j)=>{if(!book.versions)return [[p,null,""]];const id=i+"lr"[j],V=Object.keys(book.versions),own=V.filter(v=>book.versions[v][id]);
+  return own.length?[[p,[book.baseVersion,...V.filter(v=>!own.includes(v))],""],...own.map(v=>[verPage(book,p,v,id),[v],"v"+V.indexOf(v)])]:[[p,null,""]];};
+const versioned=(book,o)=>book.versions[o.Stage]?Object.assign({},book,{spreads:book.spreads.map((s,i)=>s.map((p,j)=>verPage(book,p,o.Stage,i+"lr"[j])))}):book;
 function plotSpots(book,sp){const S={cover:[],facts:[],pics:[],wish:[],words:[]},E=(i,j)=>sp&&sp.spreads[i]&&sp.spreads[i][j]||{},key=(p,e,f,k)=>{p[f]=k;e[f]=k;return k;},P={chip:"Your photo",chipEs:"Tu foto"},K={keep:true,multi:true},txt=l=>(l||[]).join("\n").replace(/<[^>]+>/g,"");
-  book.spreads.forEach((s,i)=>s.forEach((p,j)=>{const e=E(i,j),id=`${i}${"lr"[j]}`,n=i*2-1+j,on=book.plan?Object.keys(book.plan).filter(k=>book.plan[k].includes(i)):null,first=[S.pics.length,S.facts.length,S.words.length],pic=(name,nameEs,note,noteEs,inch)=>S.pics.push({k:key(p,e,"pk","p"+id),ratio:1,inch,art:true,src:null,...P,name,nameEs,note,noteEs});
+  book.spreads.forEach((s,i)=>s.forEach((p0,j)=>pageForms(book,p0,i,j).forEach(([p,ver,tag])=>{const e=tag?{}:E(i,j),id=`${i}${"lr"[j]}${tag}`,n=i*2-1+j,on=ver||(book.plan?Object.keys(book.plan).filter(k=>book.plan[k].includes(i)):null),first=[S.pics.length,S.facts.length,S.words.length],pic=(name,nameEs,note,noteEs,inch)=>S.pics.push({k:key(p,e,"pk","p"+id),ratio:1,inch,art:true,src:null,...P,name,nameEs,note,noteEs});
     if(p.t==="cover"&&!p.fixed)S.cover.push({k:key(p,e,"pk","cover"),src:p.art,ratio:1,inch:6,art:!p.needs,must:!!p.needs,...P,name:"A photo on the cover",nameEs:"Una foto en la portada",note:p.needs||"Leave it out and the picture stays.",noteEs:p.needs?"Este libro necesita una.":"Si la dejas vacía, se queda el dibujo."});
     if(p.t==="photo"||p.t==="frame"&&p.slot!==undefined){pic(book.plan?`Your photo: ${p.cap}`:`The photo on page ${n}`,`La foto de la página ${n}`,p.t==="photo"?"It fills the whole page. Leave it out and the page has a place to glue in a print.":"It goes in the frame. Leave it out and the frame is empty, to glue in a print.",p.t==="photo"?"Llena toda la página. Si la dejas vacía, la página tiene un lugar para pegar una foto.":"Va en el marco. Si la dejas vacía, el marco queda libre para pegar una foto.",p.t==="photo"?8.75:5.4);
       S.pics.push({k:key(p,e,"wk","c"+id),max:44,keep:true,name:"The words under that photo",nameEs:"Las palabras debajo de esa foto",note:"Leave it empty to keep ours.",noteEs:"Déjalas vacías para conservar las nuestras.",def:p.cap,defEs:e.cap});}
@@ -95,7 +101,7 @@ function plotSpots(book,sp){const S={cover:[],facts:[],pics:[],wish:[],words:[]}
     if(!p.ask&&(p.t==="tale"||p.t==="note"))S.words.push({k:key(p,e,"wk","w"+id),max:p.big?150:p.img?260:420,...K,name:p.t==="note"?"The letter at the end":p.say||`The words on page ${n}`,nameEs:p.t==="note"?"La carta del final":p.say||`Las palabras de la página ${n}`,note:p.t==="note"?"This one is best in your own words.":"",noteEs:p.t==="note"?"Esta queda mejor con tus propias palabras.":"",def:txt(p.yours||p.lines),defEs:txt(e.yours||e.lines)});
     /* a line of ours on a big page or the back cover that a family can swap for its own */
     if(p.edit)S.words.push({k:key(p,e,"wk","w"+id),max:p.edit.max||90,keep:true,wrap:true,name:p.edit.name,nameEs:p.edit.name,note:p.edit.note||"",noteEs:"",def:unq(p.t==="back"?p.quote:p.a),defEs:unq(p.t==="back"?e.quote:e.a)});
-    if(on)[S.pics,S.facts,S.words].forEach((l,x)=>l.slice(first[x]).forEach(s=>s.on=on));}));
+    if(on)[S.pics,S.facts,S.words].forEach((l,x)=>l.slice(first[x]).forEach(s=>s.on=on));})));
   return Object.entries(S).flatMap(([grp,l])=>l.map(x=>Object.assign(x,{grp})));}
 /* the lines of a story page: the family's when they wrote some, else ours */
 const lines=(p,o,ctx)=>{const w=ctx.book.plot&&ctx.own&&p.wk?ctx.own:null,t=w&&w.has(p.wk);return (t?t.split(/\n+/).filter(x=>x.trim()).map(esc):(w&&w.real&&p.yours||p.lines).map(l=>fill(l,o))).map(h=>`<p>${w?w.tap(p.wk,h,o):h}</p>`).join("");};
@@ -133,7 +139,7 @@ const taleOn=ctx=>!!(ctx.own&&ctx.book.tales),printing=()=>!!window.HHPrintRun;
 const taleTitle=(p,o,ctx)=>{const w=ctx.own,t=w.has(p.qk),s=w.has(p.wk);return w.tap(p.qk,t?esc(t):s||printing()?w.def(p.qk,o):fill(p.title,o),o,!t&&!s);};
 const say=(ctx,k,t,o)=>ctx.own&&k?ctx.own.words(k,o):fill(t,o);
 /* long answers (or big print) shrink until the page has room for them; returns the smallest size used, 1 = full size */
-function fit(root){let least=window.HHTeam?HHTeam.fit(root):1;root.querySelectorAll(".hb-qa,.hb-back,.hb-story,.hb-chapter,.hb-notes,.hb-small,.hb-tale,.hb-note").forEach(q=>{const pg=q.closest(".hb-pg").getBoundingClientRect(),as=[...q.querySelectorAll(q.matches(".hb-small")?"dt,dd":q.matches(".hb-story,.hb-chapter,.hb-notes,.hb-tale,.hb-note")?"p:not(.hb-chn)":".hb-a,.hb-pull")];if(!as.length||!pg.height)return;
+function fit(root){let least=Math.min(window.HHTeam?HHTeam.fit(root):1,window.HHArtBook?HHArtBook.fit(root):1);root.querySelectorAll(".hb-qa,.hb-back,.hb-story,.hb-chapter,.hb-notes,.hb-small,.hb-tale,.hb-note").forEach(q=>{const pg=q.closest(".hb-pg").getBoundingClientRect(),as=[...q.querySelectorAll(q.matches(".hb-small")?"dt,dd":q.matches(".hb-story,.hb-chapter,.hb-notes,.hb-tale,.hb-note")?"p:not(.hb-chn)":".hb-a,.hb-pull")];if(!as.length||!pg.height)return;
   const m=q.closest(".hb-classic")&&q.matches(".hb-qa")?.115:.055,mk=[...q.children].find(x=>x.matches(".hb-mark")&&getComputedStyle(x).position==="absolute"),kids=[...q.children].filter(x=>x.offsetHeight&&x!==mk),end=mk?mk.getBoundingClientRect().top-pg.height*.02:pg.bottom-pg.height*m,over=()=>kids[0].getBoundingClientRect().top<pg.top+pg.height*m||kids[kids.length-1].getBoundingClientRect().bottom>end;
   as.forEach(a=>a.style.fontSize="");const px=as.map(a=>parseFloat(getComputedStyle(a).fontSize));let k=1;while(k>.45&&over()){k-=.04;as.forEach((a,i)=>a.style.fontSize=(px[i]*k/pg.width*100).toFixed(3)+"cqw");}least=Math.min(least,k);});return least;}
 const pic=(ctx,k,h,o)=>ctx.own&&k?ctx.own.photo(k,h,o):h;
@@ -145,12 +151,13 @@ const blank=(cls,t)=>`<span class="hb-blank ${cls}"><em>${t}</em></span>`;
 /* ---------- page templates ---------- */
 function photoSrc(p,ctx){const mine=ctx.own&&p.pk&&ctx.own.url(p.pk);if(mine)return {src:mine,mine:true};const u=ctx.photos&&ctx.photos[p.slot];return u?{src:u,mine:true}:{src:ctx.base+p.src+".webp",mine:false};}
 const T={
-  cover(p,o,ctx){const own=ctx.own&&p.pk&&ctx.own.url(p.pk),d=own?own:ctx.drawing?ctx.drawing:ctx.base+p.art+".webp";
-    const T=fill(ctx.book.title,o),no=bare(ctx,p.pk,!!p.art)&&!ctx.drawing;
-    return `<div class="hb-cover${T.length>30?" long":""}"><h3 class="hb-booktitle">${T}</h3><div class="hb-window">${pic(ctx,p.pk,no?blank("",es()?`Aquí va el dibujo de ${fill("{Kid}",o)}`:`${fill("{Kid}",o)}\u2019s drawing goes here`):`<img src="${esc(d)}" alt="${own||ctx.drawing?"Your picture on the cover":esc(fill(p.alt||"A child's crayon drawing of Dad with the child on his shoulders",o))}">`,o)}</div><p class="hb-by">${fill(p.by,o)}</p></div>`;},
+  cover(p,o,ctx){if(p.kids)return `<div class="hb-cover${fill(ctx.book.title,o).length>30?" long":""}"><h3 class="hb-booktitle">${fill(ctx.book.title,o)}</h3><div class="hb-window">${T.shot(Object.assign({src:p.art},p),o,ctx)}</div><p class="hb-by">${fill(p.by,o)}</p></div>`;
+    const own=ctx.own&&p.pk&&ctx.own.url(p.pk),d=own?own:ctx.drawing?ctx.drawing:ctx.base+fill(p.art,o)+".webp";
+    const tt=fill(ctx.book.title,o),no=bare(ctx,p.pk,!!p.art)&&!ctx.drawing;
+    return `<div class="hb-cover${tt.length>30?" long":""}"><h3 class="hb-booktitle">${tt}</h3><div class="hb-window">${pic(ctx,p.pk,no?blank("",es()?`Aquí va el dibujo de ${fill("{Kid}",o)}`:`${fill("{Kid}",o)}\u2019s drawing goes here`):`<img src="${esc(d)}" alt="${own||ctx.drawing?"Your picture on the cover":esc(fill(p.alt||"A child's crayon drawing of Dad with the child on his shoulders",o))}">`,o)}</div><p class="hb-by">${fill(p.by,o)}</p></div>`;},
   back(p,o,ctx){const t1=taleOn(ctx)&&!ctx.own.has(p.wk)&&[1,2,3,4,5,6].map(n=>ctx.own.has("s"+n)).find(Boolean);
-    return `<div class="hb-back"><p class="hb-pull">${t1?ctx.own.tap(p.wk,`\u201c${esc(lastLine(t1))}\u201d`,o):say(ctx,p.wk,p.quote,o)}</p><p class="hb-pullwho">${fill(ctx.own&&ctx.own.real&&p.whose||p.who,o)}</p><p class="hb-mark">Hero House Books</p></div>`;},
-  title(p,o,ctx){return `<div class="hb-center${ctx.ded?" has-ded":""}"><h3 class="hb-booktitle">${fill(ctx.book.title,o)}</h3><p class="hb-sub">${fill(p.sub,o)}</p>${ctx.ded?`<figure class="hb-ded"><img src="${esc(ctx.ded)}" alt="Your handwritten note"></figure>`:""}</div>`;},
+    return `<div class="hb-back"><p class="hb-pull">${t1?ctx.own.tap(p.wk,`\u201c${esc(lastLine(t1))}\u201d`,o):say(ctx,p.wk,p.quote,o)}</p><p class="hb-pullwho">${fill(ctx.own&&ctx.own.real&&p.whose||p.who,o)}</p><p class="hb-mark">Chimney Books</p></div>`;},
+  title(p,o,ctx){return `<div class="hb-center imprint${ctx.ded?" has-ded":""}"><h3 class="hb-booktitle">${fill(ctx.book.title,o)}</h3><p class="hb-sub">${fill(p.sub,o)}</p>${ctx.ded?`<figure class="hb-ded"><img src="${esc(ctx.ded)}" alt="Your handwritten note"></figure>`:""}</div>`;},
   note(p,o,ctx){return `<div class="hb-center hb-note">${lines(p,o,ctx)}</div>`;},
   qa(p,o,ctx){if(taleOn(ctx)&&p.sk){const w=ctx.own,s=w.has(p.sk),mine=w.has(p.wk);if(printing()&&!s&&!mine)return lined("story","");
       if(s||mine)return `<div class="hb-qa big"><p class="hb-q">${w.has(p.qk)?esc(w.has(p.qk)):w.def(p.qk,o)}</p><p class="hb-a">${mine?say(ctx,p.wk,p.a,o):w.tap(p.wk,`\u201c${esc(lastLine(s))}\u201d`,o)}</p></div>`;}
@@ -193,9 +200,14 @@ const T={
   tally(p,o){const max=Math.max(...p.rows.map(r=>r[1]));return `<div class="hb-tally"><h4>${fill(p.title,o)}</h4><p class="hb-sub">${fill(p.sub,o)}</p><ul>${p.rows.map(r=>`<li><span>${fill(r[0],o)}</span><i style="width:${Math.round(r[1]/max*100)}%"></i><b>${r[1]}</b></li>`).join("")}</ul></div>`;},
   sigs(p,o){return `<div class="hb-sigs"><h4>${fill(p.title,o)}</h4><ul>${p.names.map((n,i)=>`<li class="s${i%5}">${fill(n,o)}</li>`).join("")}</ul></div>`;},
   /* Family Epic: a comic page of 1 to 4 panels (caption box, speech bubbles, sound effect) and a cast page. */
-  panels(p,o,ctx){return `<div class="hb-panels n${p.items.length}">${p.items.map(x=>`<div class="hb-panel${x.wide?" wide":""}${x.tall?" tall":""}"><img src="${ctx.base}${x.src}.webp" alt="" loading="lazy" decoding="async">${x.cap?`<p class="hb-cap">${fill(x.cap,o)}</p>`:""}${(x.say||[]).map((s,i)=>`<p class="hb-bub b${i}"><b>${fill(s[0],o)}</b>${fill(s[1],o)}</p>`).join("")}${x.sfx?`<span class="hb-sfx">${fill(x.sfx,o)}</span>`:""}</div>`).join("")}</div>`;},
-  cast(p,o,ctx){return `<div class="hb-cast"><h4>${fill(p.title,o)}</h4><ul>${p.items.map(x=>`<li><span class="hb-face" aria-hidden="true">${x[3]?`<img src="${ctx.base}${x[3]}.webp" alt="">`:""}</span><div><b>${fill(x[0],o)}</b><em>${fill(x[1],o)}</em><small>${fill(x[2],o)}</small></div></li>`).join("")}</ul></div>`;},
-  end(p,o,ctx){return `<div class="hb-center hb-end">${p.lines.map(l=>`<p>${fill(l,o)}</p>`).join("")}${p.when&&!(window.HHPrintRun&&ctx.own&&!ctx.own.has(p.wk))?`<p>${say(ctx,p.wk,p.when,o)}</p>`:""}<p class="hb-mark">Hero House Books</p></div>`;}
+  /* kids:true = everybody is in it: the picture without children, and one see-through layer for each child (o.kidPics: 1g, 2b ...). A fact is a note from a child on squared paper.
+     A number at the end of a cast line = only with that many children. book.skin = every picture also exists as -tan, -brown and -deep, except bare:true (nobody in it).
+     book.todo = the names of the pictures that aren't drawn yet: the panel says what it will show. */
+  shot(x,o,ctx){const B=ctx.book,sk=B.skin&&!x.bare&&o.sk||"",alt=x.alt||(B.spreads.flat().flatMap(p=>p.items||[]).find(y=>y.src===x.src&&y.alt)||{}).alt||"",ks=o.kidPics||[],close=x.kids==="close"?"-"+ks.length:"",src=fill(x.src,o)+close+sk;if(B.todo&&!printing()&&B.todo.test(src))return `<span class="hb-todo">${fill(alt,o)}</span>`;
+    const pic=[src,...(close?ks.filter(k=>k[1]==="b").map(k=>`${fill(x.src,o)}${close}-${k}`):x.kids?ks.map(k=>`${fill(x.src,o)}-${k}${sk}`):[])].map((u,i)=>`<img${i?' class="hb-kid"':""} src="${ctx.base}${u}.webp" alt="${i?"":fill(alt,o)}" loading="lazy" decoding="async">`).join("");return x.crop?`<span class="hb-crop" style="transform-origin:${x.crop[0]}% ${x.crop[1]}%;transform:scale(${x.crop[2]})">${pic}</span>`:pic;},
+  panels(p,o,ctx){return `<div class="hb-panels n${p.items.length}${p.head?" headed":""}">${p.head?`<h4 class="hb-head">${fill(p.head[0],o)} <span>${fill(p.head[1],o)}</span></h4>`:""}${p.items.map(x=>`<div class="hb-panel${x.wide?" wide":""}${x.tall?" tall":""}${x.fact?` fact${x.big?" big":""}`:""}">${x.fact?`<b>${fill(x.by,o)} checked</b>${[].concat(x.fact).map(t=>`<p>${fill(t,o)}</p>`).join("")}`:T.shot(x,o,ctx)}${x.cap?`<p class="hb-cap">${x.who?`<b>${fill(x.who,o)}</b>`:""}${fill(x.cap,o)}</p>`:""}${(x.say||[]).map((s,i)=>`<p class="hb-bub b${i}"><b>${fill(s[0],o)}</b>${fill(s[1],o)}</p>`).join("")}${x.sfx?`<span class="hb-sfx">${fill(x.sfx,o)}</span>`:""}</div>`).join("")}</div>`;},
+  cast(p,o,ctx){const l=p.items.filter(x=>!x[4]||x[4]<=(o.kidPics||[]).length);return `<div class="hb-cast${l.length>4?" many":""}"><h4>${fill(p.title,o)}</h4><ul>${l.map(x=>`<li><span class="hb-face" aria-hidden="true">${x[3]?T.shot({src:x[3]},o,ctx):""}</span><div><b>${fill(x[0],o)}</b><em>${fill(x[1],o)}</em><small>${fill(x[2],o)}</small></div></li>`).join("")}</ul></div>`;},
+  end(p,o,ctx){return `<div class="hb-center hb-end">${p.lines.map(l=>`<p>${fill(l,o)}</p>`).join("")}${p.when&&!(window.HHPrintRun&&ctx.own&&!ctx.own.has(p.wk))?`<p>${say(ctx,p.wk,p.when,o)}</p>`:""}<p class="hb-mark">Chimney Books</p></div>`;}
 };
 /* A family's book about somebody who died (memory): one list of signed memories dealt out over the notes pages, and a few answers and photos.
    Nothing is required and none of our example prints: an empty photo page becomes a place to glue in a print, and empty words become lines, so the book can lie open for people to write in. */
@@ -227,8 +239,8 @@ const noOwn={has:()=>"",url:()=>"",tap:(k,h)=>h,photo:(k,h)=>h,real:false};
 /* the pages of a memory book, used instead of the ones in T */
 const M={
   cover:(p,o,c)=>T.cover(p,o,Object.assign({},c)),
-  back(p,o,c){const s=c.own.has("said");return `<div class="hb-back"><p class="hb-pull">${s?c.own.tap("said",`\u201c${esc(unq(s))}\u201d`,o):c.own.print?"":c.own.tap("said",fill(p.quote,o),o,true)}</p><p class="hb-pullwho">${fill(p.who,o)}</p><p class="hb-mark">Hero House Books</p></div>`;},
-  title(p,o,c){const y=c.own.has(p.wk);return `<div class="hb-center"><h3 class="hb-booktitle">${fill(c.book.title,o)}</h3>${p.years&&(y||!c.own.print)?`<p class="hb-years">${c.own.tap(p.wk,y?esc(y):fill(p.years,o),o,!y)}</p>`:""}<p class="hb-sub">${fill(p.sub,o)}</p></div>`;},
+  back(p,o,c){const s=c.own.has("said");return `<div class="hb-back"><p class="hb-pull">${s?c.own.tap("said",`\u201c${esc(unq(s))}\u201d`,o):c.own.print?"":c.own.tap("said",fill(p.quote,o),o,true)}</p><p class="hb-pullwho">${fill(p.who,o)}</p><p class="hb-mark">Chimney Books</p></div>`;},
+  title(p,o,c){const y=c.own.has(p.wk);return `<div class="hb-center imprint"><h3 class="hb-booktitle">${fill(c.book.title,o)}</h3>${p.years&&(y||!c.own.print)?`<p class="hb-years">${c.own.tap(p.wk,y?esc(y):fill(p.years,o),o,!y)}</p>`:""}<p class="hb-sub">${fill(p.sub,o)}</p></div>`;},
   note(p,o,c){const l=memories(c,o),ppl=new Set(l.map((x,i)=>x[2]||i)).size,Count=(es()?NUMES:NUM)[ppl]||ppl;return T.note({lines:[ppl>1?p.many:ppl?p.one:p.none,...(ppl?p.lines:p.lines.slice(1))]},Object.assign({},o,{Count}),c);},
   words(k,def,o,c){const t=c.own.has(k);return t?c.own.tap(k,esc(t),o):c.own.print?"":c.own.tap(k,fill(def,o),o,true);},
   qa(p,o,c){const t=c.own.has(p.wk),q=c.own.has(p.qk),h=q?esc(q):fill(p.q,o);if(!t&&c.own.print)return lined("story",`<h4>${h}</h4>`);
@@ -244,7 +256,7 @@ const M={
     if(!N.length)return lined("story",`<h4>${fill(p.title,o)}</h4>`);return `<div class="hb-sigs${N.length>15?" many":""}"><h4>${fill(p.title,o)}</h4><ul>${N.map((n,i)=>`<li class="s${i%5}">${esc(n)}</li>`).join("")}</ul>${c.own.print||c.own===noOwn?"":`<p class="hb-add">${c.own.tap(p.wk,es()?"+ Agregar nombres":"+ Add names",o)}</p>`}</div>`;},
   long:(p,o,c)=>M.letter(p,o,c),
   letter(p,o,c){const t=c.own.has(p.wk),q=p.qk&&c.own.has(p.qk),h0=q?esc(q):fill(p.title,o),h=`<h4>${p.qk?c.own.tap(p.qk,h0,o):h0}</h4>`;if(!t&&c.own.print)return lined("story",h);return `<div class="hb-story hb-letter">${h}${(t||p.a).split(/\n+/).filter(x=>x.trim()).map(x=>`<p>${c.own.tap(p.wk,t?esc(x):fill(x,o),o,!t)}</p>`).join("")}</div>`;},
-  end(p,o,c){const b=M.words(p.wk,p.bye,o,c);return `<div class="hb-center hb-end">${b?`<p>${b}</p>`:""}${p.lines.map(l=>`<p>${fill(l,o)}</p>`).join("")}<p class="hb-mark">Hero House Books</p></div>`;}
+  end(p,o,c){const b=M.words(p.wk,p.bye,o,c);return `<div class="hb-center hb-end">${b?`<p>${b}</p>`:""}${p.lines.map(l=>`<p>${fill(l,o)}</p>`).join("")}<p class="hb-mark">Chimney Books</p></div>`;}
 };
 /* a team's book has a page for each player, so its pages depend on the answers */
 /* trim: a group book is as long as what people wrote. Spreads that would hold no note come out, and the notes are dealt out again over the rest. */
@@ -252,23 +264,24 @@ function trimmed(book,o,own){const all=book.spreads,only=s=>s.every(p=>p.t==="no
   for(let i=all.length-1;i>0&&have-2>=need;i--)if(only(all[i])){out.add(i);have-=2;}
   let n=0;return Object.assign({},book,{notePages:have,spreads:all.filter((_,i)=>!out.has(i)).map(s=>s.map(p=>p.t==="notes"?Object.assign({},p,{n:n++}):p))});}
 /* plan = which pages each edition has (Look How Far: a page or half a page for each school year). The finished example always shows the longest one. */
-const planned=new Map(),shape=(book,o,own)=>{if(book.team&&window.HHTeam)return HHTeam.shape(book,o,own);if(book.trim&&own&&own.real)return trimmed(book,o,own);const l=book.plan&&own&&own.real&&book.plan[o.Stage];if(!l)return book;
+const planned=new Map(),shape=(book,o,own)=>{if(book.team&&window.HHTeam)return HHTeam.shape(book,o,own);if(book.versions)return versioned(book,o);if(book.trim&&own&&own.real)return trimmed(book,o,own);const l=book.plan&&own&&own.real&&book.plan[o.Stage];if(!l)return book;
   const k=book.title+o.Stage;if(!planned.has(k))planned.set(k,Object.assign({},book,{spreads:l.map(i=>book.spreads[i])}));return planned.get(k);};
-function pageHtml(p,o,ctx,side){if(ctx.book.team)return HHTeam.pageHtml(p,o,ctx,side);let f=T[p.t]||T.note;if(ctx.book.memory&&M[p.t]){f=M[p.t];ctx=Object.assign({},ctx,{own:Object.assign({},ctx.own||noOwn,{print:!!ctx.own&&printing()})});}
+function pageHtml(p,o,ctx,side){if(ctx.book.team)return HHTeam.pageHtml(p,o,ctx,side);let f=ctx.book.pages&&ctx.book.pages[p.t]||T[p.t]||T.note;if(ctx.book.memory&&M[p.t]){f=M[p.t];ctx=Object.assign({},ctx,{own:Object.assign({},ctx.own||noOwn,{print:!!ctx.own&&printing()})});}
   return `<div class="hb-pg ${side} t-${p.t}">${f(p,o,ctx)}</div>`;}
 function spreadHtml(book,i,o,ctx){const s=book.spreads[i];return `<div class="hb-spread${i===0?" is-cover":""}">${pageHtml(s[0],o,ctx,"l")}${pageHtml(s[1],o,ctx,"r")}</div>`;}
-const label=i=>i===0?(es()?"Portada":"Cover"):es()?`Páginas ${i*2-1} y ${i*2}`:`Pages ${i*2-1} and ${i*2}`;
+/* face: page 1 sits alone on the right, as in the printed book (the art book from a family's own pieces) */
+const label=(i,book)=>i===0?(es()?"Portada":"Cover"):book&&book.face?i===1||i===book.spreads.length-1&&book.count%2===0?`${es()?"Página":"Page"} ${i===1?1:book.count}`:es()?`Páginas ${i*2-2} y ${i*2-1}`:`Pages ${i*2-2} and ${i*2-1}`:es()?`Páginas ${i*2-1} y ${i*2}`:`Pages ${i*2-1} and ${i*2}`;
 
 /* ---------- viewer ---------- */
 function mount(el,opt){
   let book=shape(opt.book,opt.vars(),opt.own),n=book.spreads.length;
   const ctx={book,base:opt.base,photos:[],drawing:null,ded:null,own:opt.own||null};
-  const styles=book.styles||STYLES;let i=0,o=opt.vars(),style=styles[0][0];
-  const jumps=()=>book.spreads.map((_,k)=>`<button type="button" data-i="${k}">${k===0?(es()?"Portada":"Cover"):k*2-1}</button>`).join("");
+  const styles=book.styles||STYLES;let i=0,o=opt.vars(),style=styles.some(s=>s[0]===opt.style)?opt.style:styles[0][0];ctx.style=style;
+  const jumps=()=>book.spreads.map((_,k)=>`<button type="button" data-i="${k}">${k===0?(es()?"Portada":"Cover"):book.face?Math.max(1,k*2-2):k*2-1}</button>`).join("");
   el.classList.add("hb");
   el.innerHTML=`<div class="hb-stage" tabindex="0" aria-roledescription="book" aria-label="Sample book, use the arrow keys to turn pages"><div class="hb-book hb-${style}" aria-live="polite"></div>
     <button type="button" class="look-nav prev" aria-label="Previous pages">&#8249;</button><button type="button" class="look-nav next" aria-label="Next pages">&#8250;</button></div>
-   <div class="look-bar"><span class="hb-count"></span><div class="hb-jump" role="group" aria-label="Go to pages">${jumps()}</div></div>`;
+   <div class="look-bar"><span class="hb-count"></span><div class="hb-jump" role="group" aria-label="Go to pages">${jumps()}</div>${book.lookNote?`<p class="hb-look-note">${book.lookNote}</p>`:""}</div>`;
   const pg=el.querySelector(".hb-book"),cnt=el.querySelector(".hb-count"),jumpBox=el.querySelector(".hb-jump"),stage=el.querySelector(".hb-stage");
   /* phones (and narrow columns) show one page at a time; the page turns over from the spine.
      p counts single pages: 0 = cover, then 2k-1 and 2k are the left and right pages of spread k. */
@@ -281,7 +294,7 @@ function mount(el,opt){
   function show(){setNote();pg.className=`hb-book hb-${style}`;
     if(one){const s=book.spreads[i],side=p===0?"r":(p%2?"l":"r");pg.innerHTML=`<div class="hb-spread one${p===0?" is-cover":""}">${pageHtml(p===0?s[1]:s[p%2?0:1],o,ctx,side)}</div>`;
       cnt.textContent=p===0?label(0):(es()?`Página ${p} de ${P-1}`:`Page ${p} of ${P-1}`);}
-    else{pg.innerHTML=spreadHtml(book,i,o,ctx);fit(pg);cnt.textContent=i===0?label(0):`${label(i)} ${es()?"de":"of"} ${n*2-2}`;}
+    else{pg.innerHTML=spreadHtml(book,i,o,ctx);fit(pg);cnt.textContent=i===0?label(0):`${label(i,book)} ${es()?"de":"of"} ${book.face?book.count:n*2-2}`;}
     jump.forEach((b,k)=>b.setAttribute("aria-current",k===i?"true":"false"));if(opt.onShow)opt.onShow(i);}
   const pages=()=>{const sp=pg.querySelector(".hb-spread");return sp?[...sp.querySelectorAll(":scope > .hb-pg")]:[];};
   const anim=(old,fwd,instant)=>{if(instant||!window.HHMotion)return;const sp=pg.querySelector(".hb-spread");if(!sp)return;
@@ -291,17 +304,23 @@ function mount(el,opt){
   const step=(d,instant)=>{if(!one)return go(i+d,instant);const q=Math.max(0,Math.min(P-1,p+d));if(q===p)return;const old=pages().map(x=>x.cloneNode(true));p=q;i=p2sp(q);show();anim(old,d>0,instant);};
   el.querySelector(".prev").onclick=()=>step(-1);el.querySelector(".next").onclick=()=>step(1);
   jumpBox.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)go(+b.dataset.i);});
-  const resize=()=>{const b=shape(opt.book,o,opt.own);if(b===book||b.spreads.length===n)return;book=ctx.book=b;n=b.spreads.length;P=1+2*(n-1);if(i>n-1){i=n-1;p=sp2p(i);}jumpBox.innerHTML=jumps();jump=[...jumpBox.children];};
+  const resize=()=>{const b=shape(opt.book,o,opt.own);if(b===book)return;const same=b.spreads.length===n;if(same&&!b.versions)return;book=ctx.book=b;if(same)return;n=b.spreads.length;P=1+2*(n-1);if(i>n-1){i=n-1;p=sp2p(i);}jumpBox.innerHTML=jumps();jump=[...jumpBox.children];};
   stage.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){step(-1,true);e.preventDefault();}if(e.key==="ArrowRight"){step(1,true);e.preventDefault();}});
   const hook=()=>{if(window.HHMotion){HHMotion.turnGestures(pg,d=>step(d));pg.style.cursor="pointer";if(HHMotion.soundButton&&!el.querySelector(".hb-sound"))el.querySelector(".look-bar").prepend(HHMotion.soundButton());if(HHMotion.fullButton&&!el.querySelector(".hb-full"))el.querySelector(".look-bar").prepend(HHMotion.fullButton(el));}};if(window.HHMotion||document.readyState!=="loading")hook();else document.addEventListener("DOMContentLoaded",hook);
   const slots=book.spreads.flat().filter(p=>p.slot!==undefined).sort((a,b)=>a.slot-b.slot);
   const firstSpread=slot=>book.spreads.findIndex(s=>s.some(p=>p.slot===slot));
+  /* a book with its own looks (assets/artbook.js) shows a row of small covers to choose from */
+  const pickBox=opt.pick&&window.HHArtBook?document.createElement("div"):null,looks=()=>{if(pickBox)pickBox.querySelectorAll("[data-look]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.look===style?"true":"false"));const f=pickBox&&pickBox.querySelector(".ab-own");if(f)f.hidden=style!=="hold";};
+  const covers=()=>{if(pickBox){const at=pickBox.querySelector(".ab-pick>div"),x=at?at.scrollLeft:0;pickBox.innerHTML=HHArtBook.picker(book,o,opt.base,style);HHArtBook.fit(pickBox);pickBox.querySelector(".ab-pick>div").scrollLeft=x;}};
+  if(pickBox){pickBox.className="ab-looks";el.append(pickBox);covers();pickBox.addEventListener("click",e=>{const f=e.target.closest("[data-face]");if(f)return HHArtBook.onFace(f);const b=e.target.closest("[data-look]");if(!b||b.dataset.look===style)return;style=ctx.style=b.dataset.look;show();looks();opt.pick(style);});
+    const face=()=>{if(!pg.isConnected)return document.removeEventListener("hh-photo",face);show();covers();};document.addEventListener("hh-photo",face);}
   show();
+  if((book.pages||pickBox)&&document.fonts)document.fonts.ready.then(()=>{if(!pg.isConnected)return;fit(pg);if(pickBox)HHArtBook.fit(pickBox);});
   if(opt.own){const on=()=>{if(!pg.isConnected){document.removeEventListener("hh-photo",on);return;}resize();show();};document.addEventListener("hh-photo",on);}
   return {
     go,get index(){return i;},count:n,slots:slots.length,
-    update(){o=opt.vars();resize();show();},
-    style(s){style=s;show();},
+    update(){o=opt.vars();resize();show();covers();},
+    style(s){style=ctx.style=s;show();looks();},get look(){return style;},
     photos(files){ctx.photos.forEach(u=>u&&URL.revokeObjectURL(u));ctx.photos=[];[...files].slice(0,slots.length).forEach((f,k)=>ctx.photos[k]=URL.createObjectURL(f));go(firstSpread(0));return ctx.photos.length;},
     drawing(file){if(ctx.drawing)URL.revokeObjectURL(ctx.drawing);ctx.drawing=file?URL.createObjectURL(file):null;go(0);},
     dedication(file){if(ctx.ded)URL.revokeObjectURL(ctx.ded);ctx.ded=file?URL.createObjectURL(file):null;go(1);},

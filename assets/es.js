@@ -1,11 +1,11 @@
-/* Hero House Books in Spanish (Jian, Dec 7): every book also written fully in Spanish, same $49.
+/* Chimney Books in Spanish (Jian, Dec 7): every book also written fully in Spanish, same price.
    NOT YET CHECKED by a native speaker. Every line here waits on that check before launch.
    Loaded only on Spanish pages (es.html, and start.html?lang=es). Token rules match gifts.js: {Tokens} are filled from the names typed. */
 (function(){
 const ES={};
 const W=["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho"];
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const OPT={Yellow:"Amarillo",Orange:"Naranja",Cream:"Crema",Golden:"Dorado",Gray:"Gris","A roar":"Un rugido","A wiggle":"Un meneíto","A big stomp":"Un pisotón","A high five":"Un choca esos cinco","A dog":"Un perro","A cat":"Un gato","A teddy bear":"Un osito de peluche",Light:"Clara",Tan:"Trigueña",Brown:"Morena","Deep brown":"Morena oscura",Black:"Negro","Dark brown":"Castaño",Blond:"Rubio",Red:"Pelirrojo","My sock feels funny.":"Siento raro el calcetín.","I need some water.":"Necesito agua.","One more story?":"¿Otro cuento?","I forgot to tell you something.":"Se me olvidó decirte algo.","A kiss on the nose":"Un beso en la nariz","One quiet song":"Una canción bajita","Three hand squeezes":"Tres apretones de mano","A very long hug":"Un abrazo larguísimo",Bunny:"Conejito",Teddy:"Osito",Puppy:"Perrito",Dinosaur:"Dinosaurio",Elephant:"Elefante",Green:"Verde",Blue:"Azul",Pink:"Rosa",Purple:"Morada",Short:"Corto",Long:"Largo",Curly:"Rizado","Two puffs":"Dos chonguitos",Dragon:"Dragoncito",Space:"El espacio","The ocean":"El mar",Dinosaurs:"Los dinosaurios","Mom and Dad":"Mamá y Papá",Dad:"Papá",Mom:"Mamá",Grandpa:"Abuelo",Grandma:"Abuela",Sister:"Hermana",Brother:"Hermano",Dog:"Perro",Cat:"Gato",Boy:"Macho",Girl:"Hembra","All About":"Todo sobre","Forever (in memory)":"Para siempre (en su memoria)",Preschool:"Preescolar",Kindergarten:"Kínder","8th grade":"8.º grado","High school":"Preparatoria","Coming soon":"Viene en camino","Already here":"Ya llegó"};
+const OPT={"A woman":"Una mujer","A man":"Un hombre",Yellow:"Amarillo",Orange:"Naranja",Cream:"Crema",Golden:"Dorado",Gray:"Gris","A roar":"Un rugido","A wiggle":"Un meneíto","A big stomp":"Un pisotón","A high five":"Un choca esos cinco","A dog":"Un perro","A cat":"Un gato","A teddy bear":"Un osito de peluche",Light:"Clara",Tan:"Trigueña",Brown:"Morena","Deep brown":"Morena oscura",Black:"Negro","Dark brown":"Castaño",Blond:"Rubio",Red:"Pelirrojo","My sock feels funny.":"Siento raro el calcetín.","I need some water.":"Necesito agua.","One more story?":"¿Otro cuento?","I forgot to tell you something.":"Se me olvidó decirte algo.","A kiss on the nose":"Un beso en la nariz","One quiet song":"Una canción bajita","Three hand squeezes":"Tres apretones de mano","A very long hug":"Un abrazo larguísimo",Bunny:"Conejito",Teddy:"Osito",Puppy:"Perrito",Dinosaur:"Dinosaurio",Elephant:"Elefante",Green:"Verde",Blue:"Azul",Pink:"Rosa",Purple:"Morada",Short:"Corto",Long:"Largo",Curly:"Rizado","Two puffs":"Dos chonguitos",Dragon:"Dragoncito",Space:"El espacio","The ocean":"El mar",Dinosaurs:"Los dinosaurios","Mom and Dad":"Mamá y Papá",Dad:"Papá",Mom:"Mamá",Grandpa:"Abuelo",Grandma:"Abuela",Sister:"Hermana",Brother:"Hermano",Dog:"Perro",Cat:"Gato",Boy:"Macho",Girl:"Hembra","All About":"Todo sobre","Forever (in memory)":"Para siempre (en su memoria)",Preschool:"Preescolar",Kindergarten:"Kínder","8th grade":"8.º grado","High school":"Preparatoria","Coming soon":"Viene en camino","Already here":"Ya llegó"};
 ES.opt=v=>OPT[v]||v;
 ES.W=W;
 
@@ -63,7 +63,7 @@ ES.vars=function(g,o){
   return x;
 };
 
-/* Each book in Spanish: name, who it's for, the short pitch, field labels and defaults, the two half-off choices and the sample book. */
+/* Each book in Spanish: name, who it's for, the short pitch, field labels and defaults, the two extra-book choices and the sample book. */
 const g={};
 g["in-my-words"]={name:"En sus propias palabras",forLine:"Para mamá, papá o un abuelo, de parte de los niños",
  tagline:"Tu hijo describe a mamá, a papá o a un abuelo con sus propias palabras. Cada respuesta va en el libro tal como la dijo, junto a sus propios dibujos.",
@@ -94,7 +94,7 @@ g["grandpas-stories"]={name:"Cuéntame de cuando eras pequeño",forLine:"Para un
   [{html:"<p class=\"who\">Capítulo 5. Lo que te diría a los dieciséis, {Grandkid}</p><p>\"Aprende a cambiar una llanta. Escribe tus notas de agradecimiento a mano. Y cuando te equivoques, dilo rápido. Equivocarse despacio es lo que sale caro.\"</p>"},{art:"kitchen"}]]}};
 g["the-year-you-were"]={name:"El año en que cumpliste cinco",forLine:"Para el cumpleaños de un niño, de parte de sus papás o sus abuelos",
  tagline:"Un librito en cada cumpleaños: lo que dijo, lo que le encantó y lo que le dio miedo ese año, y una carta tuya. A los dieciocho es un librero entero de quién fue.",
- f:{Kid:["Nombre del niño o la niña"],Age:["Edad que cumple"]},
+ f:{Kid:["Nombre del niño o la niña"],Age:["Edad que cumple"],Sex:["Niña o niño"],Skin:["Su piel"],Hair:["Su pelo"]},
  pair:[["Una copia para los abuelos","El mismo libro de {Kid} a los {AgeWord}, para los abuelos."],["Uno para un hermano o una hermana","Cada niño tiene su propio año."]],
  sample:{title:"{YearTitle}",caption:"Libro de muestra. {Kid} y la familia son inventados.",spreads:[
   [{art:"cake{Age}"},{html:"<h4>{YearTitle}</h4><p class=\"small\">{Kid}, libro {Age} del librero</p><p>{Candles}.</p>"}],
@@ -132,7 +132,7 @@ g["far-youve-come"]={name:"Mira hasta dónde has llegado",forLine:"Para quien se
 g["in-loving-memory"]={name:"En su memoria",forLine:"Para una familia que extraña a un abuelo, una abuela, papá o mamá",
  tagline:"Fotos de familia y los recuerdos que todos escriben, en un libro para guardar sobre un abuelo, una abuela, papá o mamá que ya no está. Una copia para la casa de cada hermano.",
  f:{Loved:["Su nombre, como le dice la familia","Abuela Rosa"],Role:["Era"],Family:["Apellido de la familia","Álvarez"]},
- pair:[["Copias para otras familias","El mismo libro para la casa de cada hermano. Cada copia extra va a mitad de precio."],["Una copia para el librero de los nietos","Su propia copia, para que los más chiquitos crezcan conociendo a {Loved}."]],
+ pair:[["Copias para otras familias","El mismo libro para la casa de cada hermano. Cada copia extra cuesta $10 menos."],["Una copia para el librero de los nietos","Su propia copia, para que los más chiquitos crezcan conociendo a {Loved}."]],
  sample:{title:"En su memoria",caption:"Libro de muestra. {Loved}, la familia {Family} y cada recuerdo son inventados.",spreads:[
   [{art:"oldPhoto"},{html:"<h4>En su memoria</h4><p class=\"small\">{Loved}, recordad{oa} por la familia {Family}</p><p>Veintitrés personas escribieron algo. Esto es lo que {Loved} fue para todos nosotros.</p>"}],
   [{html:"<p class=\"who\">Lo que siempre decía</p><p class=\"said\">\"{Saying}\"</p><p class=\"small\">Lo escribieron cuatro de los nietos, cada uno por su lado.</p>"},{art:"kitchen"}],
@@ -162,7 +162,7 @@ g["goodnight"]={name:"Buenas noches, pequeño héroe",forLine:"Para la hora de d
   [{html:`<p class="gn-last">Buenas noches, {Kid}.</p><p>La Hora de Dormir vuelve mañana.</p><p>Ya sabes qué decirle.</p>`},{img:"p16"}]]}};
 g["big-bedtime"]={name:"El gran libro para dormir",forLine:"Tres cuentos para dormir, de 4 a 8 años",
  tagline:"Tres cuentos completos en un solo libro: una cabra explica un sueño, la casa de la abuela se confunde y la Hora de Dormir por fin se duerme. Para quien siempre pide uno más.",
- f:{Kid:["Nombre del niño o la niña"],Old:["Cuántos años tiene"],Skin:["Su piel"],Hair:["Su cabello"],Fav:["Su color favorito, para el chaleco de una cabra y un gorro de dormir",null,{Purple:"Morado",Red:"Rojo"}],Tuck:["Quién le lee antes de dormir","Papá"],Say:["Qué le dice esa persona desde la puerta","Que sueñes bonito"],Buddy:["Con quién duerme"],Elder:["En casa de qué abuelo o abuela se queda a dormir","Abuela"],Place:["En qué ciudad vive","Tucson"],Parent:["Quién creció en esa casa","Mamá"],Small:["Cómo le decían de niña o de niño","Cata"],Friend:["Una amistad"],Teacher:["Alguien que le da clases","La maestra Pell"],Cat:["Cómo se llama el gato","Pepino"],Coat:["De qué color es el gato",null,{Brown:"Café"}]},
+ f:{Kid:["Nombre del niño o la niña"],Old:["Cuántos años tiene"],Skin:["Su piel"],Hair:["Su cabello"],Fav:["Su color favorito, para el chaleco de una cabra y un gorro de dormir",null,{Purple:"Morado",Red:"Rojo"}],Tuck:["Quién le lee antes de dormir","Papá"],TuckIs:["Quien le lee es"],Say:["Qué le dice esa persona desde la puerta","Que sueñes bonito"],Buddy:["Con quién duerme"],Elder:["En casa de qué abuelo o abuela se queda a dormir","Abuela"],Place:["En qué ciudad vive","Tucson"],Parent:["Quién creció en esa casa","Mamá"],Small:["Cómo le decían de niña o de niño","Cata"],Friend:["Una amistad"],Teacher:["Alguien que le da clases","La maestra Pell"],Cat:["Cómo se llama el gato","Pepino"],Coat:["De qué color es el gato",null,{Brown:"Café"}]},
  pair:[["Una copia para {Copy}", "Los mismos tres cuentos, para cuando se queda a dormir allá."], ["Un libro para un hermano o una hermana", "Los mismos tres cuentos, con su nombre."]],
  sample:{title:"El gran libro para dormir de {Kid}",caption:"Libro de muestra. {Kid} y la familia son inventados. Cambia los nombres y cambian los tres cuentos.",night:true,day:true,bleed:true,coverInk:"light",coverMax:2.05,coverSize:.95,spine:.5,spreads:[
   [{img:"cover",lay:"shj"},{html:`<h4>El gran libro para dormir de {Kid}</h4><p class="small">Tres cuentos. Quedamos en uno.</p>`}],
@@ -247,7 +247,7 @@ g["goodnight-goes"]={name:"A dónde van las buenas noches",forLine:"Para la hora
   [{html:`<p>"Buenos días", dijo {Tuck}.</p><p>Y {extra}.</p><p>{Kid} abrió un ojo.</p><p>Eso le sonaba.</p>`},{img:"w14"}]]}};
 g["goat-reason"]={name:"La cabra que sí tenía un motivo",forLine:"Para la hora de dormir, de 6 a 8 años",
  tagline:"Los sueños tienen todo el sentido del mundo. Lo que pasa es que llegas tarde y te pierdes el principio. Esta noche, una cabra con una escalera viene por tu hijo para que lo vea, por una vez, a tiempo.",
- f:{Kid:["Nombre del niño o la niña"],Old:["Cuántos años tiene"],Fav:["Su color favorito, para el chaleco de la cabra y un guante perdido",null,{Purple:"Morado",Red:"Rojo"}],Cat:["Cómo se llama el gato","Pepino"],Coat:["De qué color es el gato",null,{Brown:"Café"}],Tuck:["Quién se asoma a verlo en la noche","Mamá"],Say:["Qué le dice esa persona desde la puerta","Que sueñes bonito"],Friend:["Una amistad"],Teacher:["Alguien que le da clases","La maestra Pell"],Skin:["Su piel"]},
+ f:{Kid:["Nombre del niño o la niña"],Old:["Cuántos años tiene"],Fav:["Su color favorito, para el chaleco de la cabra y un guante perdido",null,{Purple:"Morado",Red:"Rojo"}],Cat:["Cómo se llama el gato","Pepino"],Coat:["De qué color es el gato",null,{Brown:"Café"}],Tuck:["Quién se asoma a verlo en la noche","Mamá"],TuckIs:["Quien se asoma es"],Say:["Qué le dice esa persona desde la puerta","Que sueñes bonito"],Friend:["Una amistad"],Teacher:["Alguien que le da clases","La maestra Pell"],Skin:["Su piel"]},
  pair:[["Una copia para {Copy}","La misma cabra, para cuando se queda a dormir con los abuelos."],["Un libro para un hermano o una hermana","La misma cabra, con su nombre y su amistad."]],
  sample:{title:"{Kid} y la cabra que sí tenía un motivo",caption:"Libro de muestra. {Kid}, {Friend} y {Teacher} son inventados. La cabra sostiene todo lo que dijo.",night:true,bleed:true,spreads:[
   [{img:"cover",lay:"sju"},{html:`<h4>{Kid} y la cabra que sí tenía un motivo</h4><p class="small">Un cuento para dormir con {Kid} de protagonista</p>`}],
@@ -260,7 +260,7 @@ g["goat-reason"]={name:"La cabra que sí tenía un motivo",forLine:"Para la hora
   [{img:"g6",lay:"sj"},{cls:"goat-qa",html:`<p class="q">¿Por qué estaba en la escuela en piyama?</p><p>"Venías directo de la cama. Los demás sí se vistieron."</p><p class="q">¿{Teacher} sabe manejar un camión de helados?</p><p>"Pregunté quién tenía licencia."</p><p class="q">¿Por qué {Friend} tenía un pez?</p><p>"Es el pez de {Friend}."</p><p class="q">¿Por qué corro y corro y nunca llego?</p><p>"Ya no hay camino. Lo avisamos al principio."</p>`}],
   [{img:"g7",lay:"sj",ph:[{k:"tree",x:40,y:7,w:20,h:20}]},{html:`<p>"¿Y la escalera?", dijo {Kid}.</p><p>"Ya voy a llegar a la escalera", dijo la cabra.</p><p>Pasaron junto a un árbol lleno de cosas. Botones. Un libro de la biblioteca. {if:tree|Una foto. }Un guante {fav}.</p><p>"¡Oye! ¡Eso se me perdió!"</p><p>"No está perdido", dijo la cabra. "Viene aquí todas las noches. Le gusta estar donde estás tú."</p><p>{Kid} lo saludó con la mano.</p>`}],
   [{img:"g8",lay:"sj",wide:"l"},{img:"g8",lay:"sj",wide:"r",html:`<p>"Shh", dijo la cabra. "Es aquí."</p><p>{Kid} se sentó en el pasto.</p><p>Y el principio<br>era una puerta.</p>`,at:"tl",ink:"light"}],
-  [{img:"g9",lay:"su"},{html:`<p>Se abrió apenas, como se abre una puerta cuando alguien no te quiere despertar.</p><p>Y ahí estaba {Tuck}.</p><p>{Tuck} acomodó la cobija. {Tuck} encontró la linterna y la puso donde {Kid} la pudiera alcanzar.</p><p>Luego {Tuck} dijo, muy bajito, a {Kid}, que ya dormía:</p><p class="snd">{Say}.</p>`}],
+  [{img:"g9-{TuckImg}",lay:"su",whole:true},{html:`<p>Se abrió apenas, como se abre una puerta cuando alguien no te quiere despertar.</p><p>Y ahí estaba {Tuck}.</p><p>{Tuck} acomodó la cobija. {Tuck} encontró la linterna y la puso donde {Kid} la pudiera alcanzar.</p><p>Luego {Tuck} dijo, muy bajito, a {Kid}, que ya dormía:</p><p class="snd">{Say}.</p>`}],
   [{img:"g10",lay:"sj"},{html:`<p>"¿Cuándo fue eso?", susurró {Kid}.</p><p>"Ahorita", dijo la cabra. "Y anoche."</p><p>"¿<i>Todas</i> las noches?"</p><p>"La noche que te enojaste con {Tuck}. La noche que {Tuck} se enojó contigo. La noche que tuviste fiebre, como una vez cada hora. {w:night}"</p><p>"Me lo perdí", dijo {Kid}.</p><p>"Llegaste tarde", dijo la cabra, pero lo dijo con cariño.</p>`}],
   [{img:"dark",wide:"l",html:`<p>Luego la puerta se cerró, y todo quedó oscuro, hasta las orillas.</p>`,at:"t",ink:"light"},{img:"dark",wide:"r",html:`<p>"Con permiso, {Kid}", dijo la cabra. "Esta parte me toca a mí."</p><p>Y levantó la escalera.</p>`,at:"b",ink:"light"}],
   [{img:"g11",lay:"sj",wide:"l"},{img:"g11",lay:"sj",wide:"r"}],
@@ -272,16 +272,16 @@ g["everybodys-nose"]={name:"Les quitó la nariz a todos",forLine:"Para la hora d
  pair:[["Una copia para {Copy}","El mismo cuento, para las noches en su casa."],["Un libro para un hermano o una hermana","El mismo cuento, con su nombre."]],
  sample:{title:"{Kid} les quitó la nariz a todos",caption:"Libro de muestra. {Kid} y la familia son inventados. Cambia los nombres y alguien más pierde la nariz.",night:true,day:true,big:true,bleed:true,spreads:[
   [{img:"cover",lay:"s"},{html:`<h4>{Kid} les quitó la nariz a todos</h4><p class="small">Para quien lee: cada vez que el libro dice Bop, toca una nariz. Una de verdad.</p>`}],
-  [{img:"n1",lay:"s"},{html:`<p>"¡Te quité la nariz!", dijo {A}.</p><p>Ay, {Kid}.</p>`}],
+  [{img:"n1",lay:"s",tags:[{t:"{Kid}",x:53,y:83.5,w:30,h:13,ink:"#b23a26",f:"hand",fit:true}]},{html:`<p>"¡Te quité la nariz!", dijo {A}.</p><p>Ay, {Kid}.</p>`}],
   [{img:"n2",lay:"s"},{html:`<p>Entonces {Kid} le quitó la nariz a {A}.</p><p class="snd">¡Bop!</p>`}],
   [{img:"n3",lay:"s"},{html:`<p>{Kid} le quitó la nariz a {C}.</p><p class="snd">¡Bop!</p>`}],
   [{img:"n4{PetImg}",lay:"s"},{html:`<p>{Kid} le quitó la nariz a {D}.</p><p class="snd">¡Bop!</p><p>{PetNose}</p>`}],
   [{img:"n5",lay:"s",wide:"l"},{img:"n5",lay:"s",wide:"r",html:`<p>¡Todas las narices!</p><p>"{Grab}", dijo {Kid}.</p>`,at:"tr",ink:"dark"}],
-  [{img:"n6",lay:"s",wide:"l",html:`<p>Pero ya era de noche.</p>`,at:"tl",ink:"light"},{img:"n6",lay:"s",wide:"r",html:`<p>¿Y quién puede roncar sin nariz?</p>`,at:"tl",ink:"light"}],
+  [{img:"n6{PetImg}",lay:"s",wide:"l",html:`<p>Pero ya era de noche.</p>`,at:"tl",ink:"light"},{img:"n6{PetImg}",lay:"s",wide:"r",html:`<p>¿Y quién puede roncar sin nariz?</p>`,at:"tl",ink:"light"}],
   [{html:`<p>{A}, no.</p><p>{C}, no.</p><p>{D}, tampoco.</p>`},{img:"n7",lay:"s"}],
   [{img:"n8{TedKey}",lay:"s"},{html:`<p>Ten, {A}. <i>Bop.</i></p><p>Ten, {C}. <i>Bop.</i></p><p>Ten, {D}. <i>Bop.</i></p>`}],
   [{img:"n9",lay:"s"},{html:`<p>"Ten, {Kid}", dijo {A}.</p><p class="snd bd-soft">Bop.</p>`}],
-  [{img:"n10",lay:"s"},{html:`<p><i>Ronc,</i> hizo {A}.<br><i>Ronc,</i> hizo {C}.<br><i>Ronc,</i> hizo {D}.</p><p>Buenas noches, nariz de {Kid}.</p>`}]]}};
+  [{img:"n10",lay:"s",tags:[{t:"{Kid}",x:49.7,y:88.5,w:56,h:14,ink:"#8a5a3c",f:"hand",fit:true}]},{html:`<p><i>Ronc,</i> hizo {A}.<br><i>Ronc,</i> hizo {C}.<br><i>Ronc,</i> hizo {D}.</p><p>Buenas noches, nariz de {Kid}.</p>`}]]}};
 g["wave"]={name:"¡Di adiós!",forLine:"Para la hora de dormir, de 0 a 2 años",
  tagline:"Todos le piden al bebé que diga adiós con la mano, y siempre lo hace, cuando ya se fueron. Hasta que alguien espera en la puerta.",
  f:{Kid:["Nombre del bebé"],Skin:["Su piel"],C:["Quién se va a su casa después de la visita","Abuela"],A:["Quién le acuesta","Mamá"],Night:["Cómo dicen buenas noches en tu casa","A mimir"]},
@@ -305,22 +305,22 @@ g["good-dad"]={name:"¡Muy bien, Papá!",forLine:"Para la hora de dormir, de 0 a
  pair:[["Una copia para {Copy}","El mismo cuento, para las noches en su casa."],["Un libro para un hermano o una hermana","El mismo cuento, con su nombre."]],
  sample:{title:"¡Muy bien, {A}!",caption:"Libro de muestra. {Kid} y {A} son inventados. Cambia los nombres y alguien más va por la cuchara.",night:true,day:true,big:true,bleed:true,spreads:[
   [{img:"cover",lay:"s"},{html:`<h4>¡Muy bien, {A}!</h4><p class="small">Manual de entrenamiento, por {Kid}.</p>`}],
-  [{img:"g1",lay:"s"},{html:`<p>{Kid} tiene una cuchara.</p><p class="snd">Plin.</p><p>¡Ve por ella, {A}!</p>`}],
+  [{img:"g1",lay:"s",tags:[{t:"{Kid}",x:50.4,y:71,w:48,h:16,ink:"#35732c",f:"hand",fit:true}]},{html:`<p>{Kid} tiene una cuchara.</p><p class="snd">Plin.</p><p>¡Ve por ella, {A}!</p>`}],
   [{img:"g1b",lay:"s"},{cls:"bd-one",html:`<p>¡Muy bien, {A}!</p>`}],
   [{img:"g2",lay:"s"},{html:`<p>{Kid} tiene un pato.</p><p class="snd">¡Splash!</p><p>¡Ve por él, {A}!</p>`}],
   [{img:"g2b",lay:"s"},{cls:"bd-one",html:`<p>¡Muy bien, {A}!</p>`}],
-  [{img:"g3",lay:"s",wide:"l"},{img:"g3",lay:"s",wide:"r",html:`<p>{Kid} tiene un zapato.</p><p><i>Pum, pum, pum, pum.</i></p><p>¡Ve por él, {A}!</p>`,at:"tr",ink:"dark"}],
+  [{img:"g3",lay:"s",wide:"l"},{img:"g3",lay:"s",wide:"r",html:`<p>{Kid} tiene un zapato.</p><p class="snd">Pum, pum, pum, pum.</p><p>¡Ve por él, {A}!</p>`,at:"tr",ink:"dark"}],
   [{img:"g3b",lay:"s"},{cls:"bd-one",html:`<p>Muuuuy bien, {A}.</p>`}],
-  [{img:"g4"},{html:`<p>¡Cuchara! ¡Pato! ¡Zapato!<br>¡Cuchara! ¡Zapato! ¡Pato!</p><p>¡Ve, ve, ve, {A}!</p>`}],
-  [{img:"g5",lay:"s"},{html:`<p>Ahora {Kid} tiene una cuna.</p><p>Y nada que tirar.</p>`}],
+  [{img:"g4",lay:"s"},{html:`<p>¡Cuchara! ¡Pato! ¡Zapato!<br>¡Cuchara! ¡Zapato! ¡Pato!</p><p>¡Ve, ve, ve, {A}!</p>`}],
+  [{img:"g5",lay:"s",tags:[{t:"{Kid}",x:37.4,y:80.2,w:50,h:18,r:4.8,ink:"#35732c",f:"hand",fit:true}]},{html:`<p>Ahora {Kid} tiene una cuna.</p><p>Y nada que tirar.</p>`}],
   [{img:"g6",lay:"s"},{html:`<p>Y {A} está en la alfombra.</p><p>Como un tapete.</p><p>Abajo, {A}.<br>Ahí.</p>`}],
   [{img:"g7",lay:"s"},{html:`<p>{Kid} se mira una mano.<br>Nada.</p><p>{Kid} se mira la otra mano.<br>Nada.</p>`}],
-  [{img:"g8",lay:"s"},{html:`<p class="snd bd-soft">Muá.</p><p>{Kid} lo tiró de todos modos.</p>`}],
+  [{img:"g8",lay:"s"},{html:`<p class="snd">Muá.</p><p>{Kid} lo tiró de todos modos.</p>`}],
   [{img:"g9",lay:"s",wide:"l"},{img:"g9",lay:"s",wide:"r"}],
   [{img:"g10",lay:"s"},{html:`<p>{A} lo atrapó.</p><p>Muy bien, {A}.</p><p>Buenas noches, {Kid}.</p>`}]]}};
 g["disappear"]={name:"Puede desaparecer lo que sea",forLine:"Para la hora de dormir, de 2 a 4 años",
  tagline:"Dos manos en dos ojos, y ya no hay cepillo de dientes. Ni mamá, ni casa. Luego se apaga la luz, y eso no es un truco.",
- f:{Kid:["Nombre del niño o la niña"],Old:["Cuántos años tiene"],Skin:["Su piel"],A:["Quién apaga la luz","Mamá"],B:["Quién más vive ahí","Papá"],D:["Cómo se llama su perro, de verdad o de peluche"]},
+ f:{Kid:["Nombre del niño o la niña"],Old:["Cuántos años tiene"],Skin:["Su piel"],A:["Quién apaga la luz","Mamá"],AIs:["Quien apaga la luz es"],B:["Otra persona adulta de la casa","Papá"],BIs:["La otra persona adulta es"],D:["Cómo se llama su perro, de verdad o de peluche"]},
  pair:[["Una copia para {Copy}","El mismo cuento, para las noches en su casa."],["Un libro para un hermano o una hermana","El mismo cuento, con su nombre."]],
  sample:{title:"{Kid} puede desaparecer lo que sea",caption:"Libro de muestra. {Kid} y la familia son inventados. Cambia los nombres y desaparece alguien más.",night:true,day:true,big:true,bleed:true,coverInk:"light",spreads:[
   [{img:"cover",lay:"s"},{html:`<h4>{Kid} puede desaparecer lo que sea</h4><p class="small">Solo por esta noche, y todas las noches.</p>`}],
@@ -328,9 +328,9 @@ g["disappear"]={name:"Puede desaparecer lo que sea",forLine:"Para la hora de dor
   [{img:"d2",lay:"s"},{html:`<p>{Kid} puede desaparecer lo que sea. Sin varita. Sin sombrero. Con dos manos.</p><p>Primero, un cepillo de dientes.</p><p>Una mano, un ojo.<br>Dos manos, dos ojos.</p>`}],
   [{img:"d2b",lay:"s"},{cls:"bd-dark",html:`<p class="snd bd-soft">Nada.</p><p>"Abre grande, {Kid}", dijo nada de nada.</p>`}],
   [{img:"d4",lay:"s"},{html:`<p>Y... <b class="bd-back">¡de vuelta!</b></p><p>Lo he visto todas las noches, y todavía no sé cómo lo hace {Kid}.</p><p>La semana pasada desaparecimos {w:gone}. Yo sigo buscando debajo de la mesa.</p>`}],
-  [{img:"d5",lay:"s"},{html:`<p>Ahora algo más grande.</p><p>{A}.</p><p>Una mano, un ojo.<br>Dos manos, dos ojos.</p>`}],
+  [{img:"d5-{AImg}",lay:"s",whole:true},{html:`<p>Ahora algo más grande.</p><p>{A}.</p><p>Una mano, un ojo.<br>Dos manos, dos ojos.</p>`}],
   [{cls:"bd-dark bd-one",html:`<p class="snd bd-soft">Nada.</p>`},{cls:"bd-dark",html:`<p>"{Kid}, te estoy viendo", dijo nadie.</p>`}],
-  [{img:"d7",lay:"s"},{html:`<p>Y... <b class="bd-back">¡de vuelta!</b></p><p>Con la pijama. Y la cabeza de {Kid} ya estaba adentro.</p><p>Eso no lo ensayamos.</p>`}],
+  [{img:"d7-{AImg}",lay:"s",whole:true},{html:`<p>Y... <b class="bd-back">¡de vuelta!</b></p><p>Con la pijama. Y la cabeza de {Kid} ya estaba adentro.</p><p>Eso no lo ensayamos.</p>`}],
   [{img:"d8",lay:"s",wide:"l",html:`<p>Y ahora el truco grande. Siempre me da nervios.</p>`,at:"t",ink:"light"},{img:"d8",lay:"s",wide:"r",html:`<p>La escalera. La tina. {B}. La casa entera, por favor, {Kid}.</p>`,at:"t",ink:"light"}],
   [{cls:"bd-dark",html:`<p>Una mano, un ojo.<br>Dos manos, dos ojos.</p><p class="snd bd-soft">Nada.</p>`},{cls:"bd-dark",html:`<p>"¿Alguien ha visto a {Kid}?", dijo nadie.</p><p>"{Kid} estaba aquí", dijo nadie más.</p>`}],
   [{img:"d10",lay:"s",wide:"l",html:`<p>Y... <b class="bd-back">¡de vuelta!</b> ¡Todo! Hasta el cepillo.</p>`,at:"t",ink:"light"},{img:"d10",lay:"s",wide:"r",html:`<p>Una reverencia, {Kid}.</p>`,at:"t",ink:"light"}],
@@ -338,7 +338,7 @@ g["disappear"]={name:"Puede desaparecer lo que sea",forLine:"Para la hora de dor
   [{img:"d12",lay:"s"},{cls:"bd-dark",html:`<p class="snd bd-soft">Nada.</p><p>Eso no fue {Kid}.</p><p>Yo le estaba viendo las manos a {Kid} todo el tiempo.</p>`}],
   [{img:"d13",lay:"s"},{cls:"bd-dark",html:`<p>Una mano, un ojo.<br>Dos manos, dos ojos.</p><p>No volvió nada.</p><p>Para esto no tengo página.</p>`}],
   [{cls:"bd-dark",html:`<p>"¿{A}?", dijo {Kid}.</p>`},{cls:"bd-dark",html:`<p>"Aquí, {Kid}", dijo {A}.</p><p>"¿{B}?"</p><p>"Aquí, {Kid}", dijo {B}.</p>`}],
-  [{img:"d15",lay:"s",wide:"l",html:`<p>"¿{D}?"</p><p><i>Pum, pum.</i></p><p>Ese ruido fui yo.</p>`,at:"tl",ink:"light"},{img:"d15",lay:"s",wide:"r"}],
+  [{img:"d15-{AImg}-{BImg}",lay:"s",whole:true,wide:"l",html:`<p>"¿{D}?"</p><p><i>Pum, pum.</i></p><p>Ese ruido fui yo.</p>`,at:"tl",ink:"light"},{img:"d15-{AImg}-{BImg}",lay:"s",whole:true,wide:"r"}],
   [{img:"d16",lay:"s"},{html:`<p>Y entonces {Kid} hizo el truco más difícil que hay.</p><p>Nadie lo ha hecho estando despierto.</p><p>Sin manos.</p><p>Un ojo.<br>Dos ojos.</p>`}],
   [{cls:"bd-dark bd-one",html:`<p class="snd bd-soft">Nada.</p>`},{cls:"bd-dark",html:`<p>Yo me quedé aquí mismo.</p><p>Para eso estamos.</p>`}],
   [{img:"d18",lay:"s"},{cls:"bd-one",html:`<p>Y...</p><p class="snd bd-two">¡DE VUELTA!</p>`}],
@@ -355,17 +355,17 @@ g["carry"]={name:"Que alguien le cargue",forLine:"Para la hora de dormir, de 2 a
   [{img:"c4",lay:"s"},{html:`<p>{A} cargó a {Kid}, y {Kid} cargó a {Toy}, y {Toy} cargó al pato.</p><p><i>Arriba.</i> Un escalón. Dos escalones.</p><p>"Espera", dijo {Kid}. "El pato tiene sed."</p>`}],
   [{img:"c5",lay:"s"},{html:`<p>{A} cargó a {Kid}, y {Kid} cargó a {Toy}, y {Toy} cargó al pato, y el pato cargó un vaso de agua. Lleno.</p><p>Que nadie respire.</p><p>Un. Escalón. <i>Plic.</i></p>`}],
   [{img:"c6{PetImg}",lay:"s"},{html:`<p>"Espera", dijo {Kid}.</p><p>"Qué", dijo {A}.</p><p>{D} estaba al pie de la escalera. {D} también tenía demasiado sueño para caminar.</p>`}],
-  [{img:"c7",lay:"s",wide:"l",html:`<p><i>Arriba.</i></p><p>Uno.</p><p>Dos.</p><p>Tres.</p>`,at:"tl",ink:"dark"},{img:"c7",lay:"s",wide:"r",html:`<p>...</p><p>Cuatro.</p>`,at:"tl",ink:"dark"}],
-  [{img:"c8",lay:"s",wide:"l",html:`<p>Alto. Paren todo.</p><p>{A} se sentó en el escalón cuatro.</p>`,at:"t",ink:"dark"},{img:"c8",lay:"s",wide:"r"}],
+  [{img:"c7{PetImg}",lay:"s",wide:"l"},{img:"c7{PetImg}",lay:"s",wide:"r",html:`<p class="snd">Arriba.</p><p>Uno. Dos. Tres.</p><p>... Cuatro.</p>`,at:"tl",ink:"dark"}],
+  [{img:"c8{PetImg}",lay:"s",wide:"l"},{img:"c8{PetImg}",lay:"s",wide:"r",html:`<p>—Paren todo —dijo {Kid}.</p><p>{A} se&nbsp;sentó.</p>`,at:"tl",ink:"dark"}],
   [{html:`<p>"{Kid}", dijo {A}, "tengo demasiado sueño para caminar."</p>`},{img:"c9",lay:"s"}],
   [{img:"c10",lay:"s"},{html:`<p>{Kid} se bajó.</p><p>{Kid} se tomó el agua. Ya pesaba menos.</p><p>"A ver, equipo", dijo {Kid}. "Un paquete, {A}, para la cama. Doblen bien las rodillas."</p>`}],
   [{img:"c11{PetImg}",lay:"s",wide:"l"},{img:"c11{PetImg}",lay:"s",wide:"r"}],
   [{html:`<p>{Kid} jaló a {A}, y {A} cargó al pato, y el pato se puso el vaso de sombrero, y {Toy} se subió a la espalda de {A}, con cinta.</p><p>{PetWalk}</p>`},{html:`<p class="snd">¡Arriba!</p><p>¡Cinco escalones!</p><p>¡Seis escalones!</p>`}],
-  [{img:"c12",lay:"s",tags:[{t:"{Kid}",x:62,y:25,w:20,h:8,ink:"#3a2a1c",f:"hand"}]},{html:`<p>Siete.</p><p>Ocho.</p><p>Nueve.</p><p class="snd">¡DIEZ!</p>`}],
-  [{html:`<p>Entregado al final de la escalera:</p><p>{Toy}. Un pato. Un vaso, vacío. {D}. {A}, con la espalda un poco torcida.</p><p>{w:item}</p><p>Firme aquí, por favor.</p>`},{img:"c13",lay:"s",tags:[{t:"{Kid}",x:50,y:60,w:46,h:18,r:-3,ink:"#2b2b2b",f:"hand"}]}],
+  [{img:"c12",lay:"s",tags:[{t:"{Kid}",x:72.7,y:57,w:16.5,h:11,r:2,ink:"#2e1d10",f:"hand",fit:true}]},{html:`<p>Siete.</p><p>Ocho.</p><p>Nueve.</p><p class="snd">¡DIEZ!</p>`}],
+  [{html:`<p>Entregado al final de la escalera:</p><p>{Toy}. Un pato. Un vaso, vacío. {D}. {A}, con la espalda un poco torcida.</p><p>{w:item}</p><p>Firme aquí, por favor.</p>`},{img:"c13",lay:"s",tags:[{t:"{Kid}",x:49,y:66,w:36,h:19,r:-4,ink:"#2b2b2b",f:"hand",fit:true}]}],
   [{img:"c14",lay:"s"},{html:`<p>Luego {A} acostó a {Kid}, con este lado hacia arriba.</p><p>"Buenas noches, {Kid}."</p><p><i>Arriba,</i> dijo {Kid}, muy bajito. Todavía tenía los dos brazos en el aire.</p>`}],
   [{img:"c15",lay:"s"},{html:`<p>Una carga más.</p><p>Esta va gratis.</p>`}],
-  [{img:"c16",lay:"s",wide:"l",html:`<p>Listo, equipo. Hasta mañana.</p><p>{A} solo llegó hasta el escalón cuatro.</p>`,at:"tl",ink:"dark"},{img:"c16",lay:"s",wide:"r",html:`<p>Frágil. Manejar con cuidado.</p><p>Buenas noches, {Kid}.</p>`,at:"t",ink:"dark"}]]}};
+  [{img:"c16",lay:"s",wide:"l",html:`<p>Listo, equipo. Hasta mañana.</p><p>{A} solo llegó hasta el escalón cuatro.</p><p>Manejar con cuidado.</p>`,at:"tl",ink:"dark"},{img:"c16",lay:"s",wide:"r",html:`<p>Buenas noches, {Kid}.</p>`,at:"tl",ink:"dark"}]]}};
 g["eight-oh-one"]={name:"Qué pasa a las 8:01",forLine:"Para la hora de dormir, de 6 a 8 años",
  tagline:"A las ocho hay que acostarse. A las 8:01, abajo empiezan las risas. Tu hijo o hija abre una investigación, y la respuesta está en un teléfono.",
  f:{Kid:["Nombre del niño o la niña"],Old:["Cuántos años tiene"],Skin:["Su piel"],Bed:["Hora de acostarse"],A:["Quién se ríe más fuerte abajo","Papá"],B:["Quién más está en el sillón","Mamá"]},
@@ -445,7 +445,7 @@ g["keys-asleep"]={name:"Las llaves están dormidas",forLine:"Para la hora de dor
   [{img:"k5",lay:"sj"},{html:`<p>El control estaba en la caja del pan, entre dos rebanadas.</p><p>"Shh", dijo {Kid}.</p><p>"¡Lo encontré!", dijo {B}.</p><p class="snd">¡Bla bla bla BLA!</p>`}],
   [{img:"k6",lay:"sj"},{html:`<p>Nadie encontraba la cuchara grande.</p><p>{A} movió la sopa con una regla.</p><p>La sopa medía doce centímetros.</p>`}],
   [{img:"k7",lay:"sj"},{html:`<p>La cuchara estaba en un guante. Le quedaba bien.</p><p>"<i>¡Shh!</i>", dijo {Kid}.</p><p class="snd">¡CLANG!</p><p>hizo la cuchara.</p>`}],
-  [{img:"k8",lay:"sj",ph:[{k:"proof",x:61,y:5,w:26,h:32.5,r:4}],tags:[{t:"{Kid}",x:65.6,y:54.6,w:13,h:8,ink:"#a8402f",f:"hand"}]},{html:`<p>"{Kid}", dijo {A}. "¿Por qué hay una papa en mi gorro?"</p><p>La semana pasada fue {thing}.{if:proof| Había una foto.}</p><p>{Kid} se llevó la papa.</p>`}],
+  [{img:"k8",lay:"sj",ph:[{k:"proof",x:61,y:5,w:26,h:32.5,r:4}],tags:[{t:"{Kid}",x:65.8,y:57.6,w:9.4,h:6.4,ink:"#a8402f",f:"hand",fit:true}]},{html:`<p>"{Kid}", dijo {A}. "¿Por qué hay una papa en mi gorro?"</p><p>La semana pasada fue {thing}.{if:proof| Había una foto.}</p><p>{Kid} se llevó la papa.</p>`}],
   [{cls:"ka-noise",html:`<p class="snd">¡Tilín tilín!</p><p class="snd">¡Bla bla BLA!</p><p class="snd">¡CLANG!</p>`},{html:`<p>Ya todos estaban despiertos. Y era tardísimo.</p><p>Las llaves habían ido hasta el trabajo, y luego otra vez hasta la casa.</p><p>El control llevaba hablando desde las seis.</p><p>Y {Kid} tenía {old}, y solo dos manos.</p>`}],
   [{img:"k9",lay:"sj",wide:"l"},{img:"k9",lay:"sj",wide:"r"}],
   [{img:"k10",lay:"sj"},{html:`<p>Así que {Kid} lo hizo todo otra vez.</p><p>Las llaves, al zapato. <i>Pat, pat.</i></p><p>El control, al pan. <i>Pat, pat.</i></p><p>La cuchara, al guante. <i>Pat, pat.</i></p><p>La papa. <i>Pat, pat, pat.</i></p>`}],
@@ -589,18 +589,18 @@ ES.books["in-my-words"]={
  title:"{BookTitle}",forLine:"Para {Rel}, de {Kid}",
  spreads:[
   [{t:"back",quote:"“Hasta la luna y de regreso. Y otra vez a la luna. Y luego a casa de la abuela.”",who:"{Kid}, {Age} años"},
-   {t:"cover",art:"draw-cover",by:"Palabras y dibujos de {Kid}, {Age} años",alt:"Dibujo en crayón de {Rel} con {Kid} en los hombros"}],
+   {t:"cover",art:"draw-cover",by:"Palabras y dibujos de {Kid}, {Age} años",alt:"Dibujo infantil con marcador de {Rel} de la mano de {Kid}"}],
   [{t:"title",sub:"Palabras y dibujos de {Kid}, {Age} años"},
    {t:"note",lines:["Cada palabra de este libro es de {Kid}.","Los grandes hicieron las preguntas. {Kid} contestó, y lo escribimos tal como lo dijo.","Los dibujos también son de {Kid}."]}],
   [{t:"photo",src:"photo-steps",word:"MI HÉROE",slot:0,cap:"{Este} es mi {rel}.",alt:"Un papá y su hijo en los escalones de atrás, con dibujos en crayón de una corona, una capa, un sol y un dinosaurio"},
    {t:"qa",q:"¿Quién es tu {rel}?",a:"“Es mi {rel}. Es muy alt{oa} y sus abrazos son de los apachurrados.”"}],
   [{t:"qa",q:"¿Qué hace {Rel} todo el día?",a:"“Se va a trabajar, escribe en la computadora y toma café. Luego vuelve a casa y otra vez es mi {rel}.”"},
-   {t:"art",src:"draw-work",tilt:"r",alt:"Dibujo en crayón de papá en la computadora con una taza de café"}],
+   {t:"art",src:"draw-work",tilt:"r",alt:"Dibujo infantil de papá en una computadora pequeña, junto a una taza de café tan grande como él"}],
   [{t:"photo",src:"photo-kitchen",word:"¡ÑAM!",slot:1,alt:"Papá e hijo volteando hot cakes, con un gorro de chef en crayón dibujado en la foto"},
    {t:"qa",q:"¿En qué es muy buen{oa} {Rel}?",a:"“En los hot cakes. Y en encontrar cosas. Y en estornudar súper fuerte.”"}],
   [{t:"qa",q:"¿En qué es mal{oa} {Rel}?",a:"“En las escondidas. Se le ven los pies.”"},
-   {t:"art",src:"draw-hideseek",tilt:"l",alt:"Dibujo en crayón de unos pies asomándose debajo de una cortina"}],
-  [{t:"art",src:"draw-chicken",tilt:"r",alt:"Dibujo en crayón de un papá y un niño bailando el baile del pollito"},
+   {t:"art",src:"draw-hideseek",tilt:"l",alt:"Dibujo infantil de dos pies muy grandes asomándose debajo de una cortina azul"}],
+  [{t:"art",src:"draw-chicken",tilt:"r",alt:"Dibujo infantil de un papá y un niño pequeño verde bailando el baile del pollito"},
    {t:"qa",q:"¿Qué hace reír a {Rel}?",a:"“Cuando bailo el baile del pollito. Siempre. Hasta la vez número cien.”"}],
   [{t:"qa",big:true,q:"¿Cuántos años tiene {Rel}?",a:"“Treinta y algo. O a lo mejor cien.”"},
    {t:"qa",big:true,q:"¿Qué es lo que más dice {Rel}?",a:"“‘Cinco minutitos más.’ Y ‘¿Dónde están mis llaves?’”"}],
@@ -608,10 +608,10 @@ ES.books["in-my-words"]={
    {t:"qa",q:"¿Qué es lo que más te gusta hacer con {Rel}?",a:"“Ir al lago a aventar piedras. Sus piedras rebotan cuatro veces. Las mías se hunden.”"}],
   [{t:"qa",q:"¿Qué hace {Rel} cuando tienes miedo?",a:"“Se sienta en el piso junto a mi cama hasta que me duermo. Cree que no sé que está ahí, pero sí sé.”"},
    {t:"photo",src:"photo-bedtime",word:"Zzz",slot:3,alt:"Papá sentado en el piso junto a la cama de su hijo dormido, con una luna en crayón dibujada en la foto"}],
-  [{t:"art",src:"draw-bear",tilt:"l",alt:"Dibujo en crayón de un oso grande y amigable abrazando a un niño"},
+  [{t:"art",src:"draw-bear",tilt:"l",alt:"Dibujo infantil de un oso grande y café abrazando a un niño pequeño verde"},
    {t:"qa",q:"Si {Rel} fuera un animal, ¿qué sería?",a:"“Un oso. Uno bueno. Gruñe en las mañanas, pero da los mejores abrazos.”"}],
   [{t:"qa",q:"¿Cuánto quieres a {Rel}?",a:"“Hasta la luna y de regreso. Y otra vez a la luna. Y luego a casa de la abuela.”"},
-   {t:"art",src:"draw-moon",tilt:"r",alt:"Dibujo en crayón de papá e hijo volando a la luna"}],
+   {t:"art",src:"draw-moon",tilt:"r",alt:"Dibujo infantil de papá e hijo, con líneas que van a la luna, de regreso, otra vez a la luna y a casa de la abuela"}],
   [{t:"hand",src:"handprint",cap:"La mano de {Kid}, a los {Age} años"},
    {t:"qa",big:true,q:"¿Qué le quieres decir a {Rel}?",a:"“Gracias por los hot cakes. Eres {elMejor} {rel} de todo el mundo y también de América.”"}],
   [{t:"reply",title:"Ahora te toca a ti, {Rel}",sub:"Escríbele a {Kid} aquí. Algún día tendrá edad para leerlo."},
@@ -718,7 +718,7 @@ ES.books["two-sides"]={
   [{t:"side",who:"{A}",q:"¿Cómo se conocieron?",a:"“En una carnita asada de un amigo. {B} le estaba explicando a toda la mesa por qué la cátsup va en el refri. No estuve de acuerdo a propósito, para seguir platicando.”"},
    {t:"side",who:"{B}",q:"¿Cómo se conocieron?",a:"“En la carnita asada de Jo. {A} perdió una discusión sobre la cátsup conmigo y luego me pidió mi número, como buen perdedor.”"}],
   [{t:"photo",src:"photo-early",slot:0,cap:"Los primeros días",alt:"Una pareja joven riéndose en una banca del parque al atardecer"},
-   {t:"art",src:"draw-ketchup",tilt:"r",alt:"Dibujo de dos personas discutiendo por una botella de cátsup, los dos sonriendo"}],
+   {t:"art",src:"draw-ketchup",tilt:"r",alt:"Dibujo de una mesa de picnic puesta para dos bajo una guirnalda de luces, con una botella de cátsup en medio"}],
   [{t:"side",who:"{A}",q:"¿Qué pensaste de {B} al principio?",a:"“Que hablaba fuerte y tenía una opinión sobre todo. Me gustó más de lo que quería.”"},
    {t:"side",who:"{B}",q:"¿Qué pensaste de {A} al principio?",a:"“Que hablaba poco, hasta que agarraba confianza. Luego ya no me dejaba hablar.”"}],
   [{t:"side",who:"{A}",q:"¿Cuándo supiste?",a:"“En nuestra segunda cita. A {B} le pusieron una multa de estacionamiento y se rio tanto que lloró. Pensé: quiero estar cerca de eso.”"},

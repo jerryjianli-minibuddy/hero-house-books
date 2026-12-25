@@ -11,7 +11,7 @@
      Sample names below are made up. Real orders pass their own names as URL fields. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12240640">
+<link rel="stylesheet" href="../../assets/style.css?v=12252340">
 <style>
 @page{margin:0}
 @media print{body *{visibility:visible!important}}
@@ -65,12 +65,12 @@ body>:not(#out){display:none!important}
 </head>
 <body>
 <div id="out"></div>
-<script src="../../assets/book.js?v=12240640"></script><script src="../../assets/team.js?v=12240640"></script>
-<script src="../../assets/art.js?v=12240640"></script>
-<script src="../../assets/gifts.js?v=12240640"></script>
-<script src="../../assets/es.js?v=12240640"></script>
-<script src="../../assets/photos.js?v=12240640"></script><script src="order.js"></script><script src="../../assets/qr.js?v=12240640"></script><script src="listen.js"></script>
-<script src="../../assets/site.js?v=12240640"></script>
+<script src="../../assets/book.js?v=12252340"></script><script src="../../assets/team.js?v=12252340"></script>
+<script src="../../assets/art.js?v=12252340"></script>
+<script src="../../assets/gifts.js?v=12252340"></script>
+<script src="../../assets/es.js?v=12252340"></script>
+<script src="../../assets/photos.js?v=12252340"></script><script src="order.js"></script><script src="../../assets/qr.js?v=12252340"></script><script src="listen.js"></script>
+<script src="../../assets/site.js?v=12252340"></script>
 <script>
 /* window.ORDER (set by make-story-book.mjs) is one customer's order: names, own answers and photos. Without it this page prints the finished example. */
 const O=window.ORDER,q=new URLSearchParams(location.search),id=O?O.book:q.get("book")||"in-my-words",style=O&&O.style||q.get("style")||({"two-sides":"sketch","grandpas-stories":"classic","in-loving-memory":"classic","thank-you-coach":"team","coach-rules":"team","everybodys-here":"team","tell-you-something":"team","again":"team","coach-at-home":"team","how-we-got-coach":"team"}[id]||"crayon"),part=q.get("part")||"interior";
@@ -86,7 +86,7 @@ async function go(){
  const P=window.HHPrint,g=P.gift(id),given=O?Object.assign({},O.answers):Object.assign({},SAMPLE[id]||{});
  P.ownSpots();
  if(O){await HHOrder(O,g,problems,warnings);
-  g.fields.filter(f=>!f.opt&&!(f.sibling&&f.min>+(given.SibCount||3))).forEach(f=>{const v=String(given[f.k]??"").trim();if(!v)problems.push(`No answer for "${f.label}"`);else if(v.length>40)problems.push(`"${f.label}" is longer than 40 letters and would be cut`);});
+  g.fields.filter(f=>!f.opt&&!(f.sibling&&f.min>+(given.SibCount||(g.trio&&(g.mix[(g.fields.find(x=>x.k==="Are").opts||[]).indexOf(given.Are)]||[]).length)||3))).forEach(f=>{const v=String(given[f.k]??"").trim();if(!v)problems.push(`No answer for "${f.label}"`);else if(v.length>40)problems.push(`"${f.label}" is longer than 40 letters and would be cut`);});
   if(g.tales&&(g.spots||[]).filter(s=>s.tale&&HHPhotos.words(s.k)).length<3)problems.push("Fewer than 3 stories written; ask before printing");
   if(g.mem&&(g.spots||[]).filter(s=>s.by&&HHPhotos.words(s.k)).length<3)problems.push(`Fewer than 3 ${g.crowd?"notes":"memories"} written; ask before printing`);
   if(g.team)HHTeam.check(P.vars(g,given),P.ownPages(g),problems,warnings,g);
@@ -96,9 +96,9 @@ async function go(){
  if(O){const n=P.artNote(g,P.vars(g,given));if(/can.t print/.test(n))problems.push(n);}
  const own=O?P.ownPages(g):null;q.forEach((v,k)=>{if(/^[A-Z]/.test(k)||/^(he|his|rel)$/.test(k))given[k]=v;});
  let book=(P.ES&&HHEs.books&&HHEs.books[id])||HHBooks[id];const wd=q.get("wd")||"";if(wd&&P.wdOk(wd))book=P.wdBook(book,wd);
- const ov=P.vars(g,given),o=O||g.siblings?ov:Object.assign({},given);
+ const ov=P.vars(g,given),o=O||g.siblings?ov:Object.assign({},ov,given); /* the finished example needs the worked-out words too: grade, his or her, the title */
  if(P.ES)document.documentElement.lang="es";
- if(book.team||book.plan||book.trim)book=HHBook.shape(book,o,own); /* a page for each player, and no page nobody filled in */
+ if(book.team||book.plan||book.trim||book.versions)book=HHBook.shape(book,o,own); /* a page for each player, and no page nobody filled in */
  const img=O&&O.img||q.get("img")||`../../assets/books/${id}/`;
  const ctx={book,base:img,photos:[],drawing:null,ded:null,own};
  const page=(p,side)=>HHBook.pageHtml?HHBook.pageHtml(p,o,ctx,side):"";
@@ -114,7 +114,7 @@ async function go(){
   const s0=book.spreads[0],lny=q.get("lny")==="1";
   document.head.insertAdjacentHTML("beforeend",`<style>@page{size:${W}in ${H}in}</style>`);
   /* Lunar New Year: the red and gold cover from the site, kept 0.3 in inside the board so its gold frame clears the trim. */
-  const cvr=s0.find(p=>p.t==="cover")||{},lnyBack=`<svg viewBox="0 0 400 400" style="width:7.9in;height:7.9in;margin:.3in" aria-hidden="true"><rect width="400" height="400" fill="#b3141c"/><rect x="14" y="14" width="372" height="372" fill="none" stroke="#e2b23c" stroke-width="3"/><rect x="22" y="22" width="356" height="356" fill="none" stroke="#e2b23c" stroke-width="1.2"/><g transform="translate(200 170)"><circle r="40" fill="#e2b23c"/><circle r="34" fill="none" stroke="#b3141c" stroke-width="2"/><text y="15" text-anchor="middle" font-size="42" font-weight="700" fill="#b3141c" font-family="'Noto Serif SC','Songti SC','PingFang SC',serif">福</text></g><text x="200" y="262" text-anchor="middle" font-family="Caveat,cursive" font-size="26" fill="#fff6e0">${P.L("Lucky wishes for the Year of the Goat","Buenos deseos para el Año de la Cabra")}</text><text x="200" y="352" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="15" letter-spacing="1" fill="#e2b23c">Hero House Books</text></svg>`;
+  const cvr=s0.find(p=>p.t==="cover")||{},lnyBack=`<svg viewBox="0 0 400 400" style="width:7.9in;height:7.9in;margin:.3in" aria-hidden="true"><rect width="400" height="400" fill="#b3141c"/><rect x="14" y="14" width="372" height="372" fill="none" stroke="#e2b23c" stroke-width="3"/><rect x="22" y="22" width="356" height="356" fill="none" stroke="#e2b23c" stroke-width="1.2"/><g transform="translate(200 170)"><circle r="40" fill="#e2b23c"/><circle r="34" fill="none" stroke="#b3141c" stroke-width="2"/><text y="15" text-anchor="middle" font-size="42" font-weight="700" fill="#b3141c" font-family="'Noto Serif SC','Songti SC','PingFang SC',serif">福</text></g><text x="200" y="262" text-anchor="middle" font-family="Caveat,cursive" font-size="26" fill="#fff6e0">${P.L("Lucky wishes for the Year of the Goat","Buenos deseos para el Año de la Cabra")}</text><text x="200" y="352" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="15" letter-spacing="1" fill="#e2b23c">Chimney Books</text></svg>`;
   const face=(p,side)=>lny?(side==="l"?lnyBack:`<div style="width:7.9in;height:7.9in;margin:.3in">${P.lnyAnyCover(fill(book.title,o),fill(cvr.by||"",o)).replace('class="md-cover lny-any"','style="width:100%;height:100%;display:block"')}</div>`):page(p,side);
   out.innerHTML=png(`<div class="cv hb-${style}" style="width:${W}in;height:${H}in;background:${lny?"#b3141c":bg}">
    <div class="cvp" style="left:${backX}in;top:${y}in">${face(s0[0],"l")}</div>
@@ -128,7 +128,7 @@ async function go(){
   /* Page 1 is a right-hand page on its own, so a short "For" page goes first to keep each designed spread facing.
      A colophon closes the book on the last left-hand page. */
   const front={t:"x",html:`<div class="hb-center hb-front">${book.memory?"":book.doodles==="ink"?`<svg class="hb-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 84C14 60 10 36 26 24c12-9 22-2 24 8 2-10 12-17 24-8 16 12 12 36-24 60z" fill="none" stroke="#c95c45" stroke-width="3" stroke-linejoin="round"/></svg>`:`<svg class="hb-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8l11 30h32l-26 19 10 31-27-19-27 19 10-31-26-19h32z" fill="#f4b400" fill-opacity=".35" stroke="#f4b400" stroke-width="3" stroke-linejoin="round"/></svg>`}<p class="hb-for">${fill(book.forLine||"For {Rel}, from {Kid}",o)}</p></div>${HHListen.tile(P.L)}`};window.__title=fill(book.title,o);
-  const colo={t:"x",html:`<div class="hb-center hb-colo"><p>Made by ${fill(book.madeBy||"{Kid}",o)} with Hero House Books.</p><p class="hb-mark">Hero House Books</p></div>`};
+  const colo={t:"x",html:`<div class="hb-center hb-colo"><p>${P.L("Made by","Hecho por")} ${fill(book.madeBy||"{Kid}",o)}.</p><p>© 2026 Chimney Books<br>${P.L("Personal words, photos and drawings belong to the people who made them.","Las palabras, fotos y dibujos personales son de quienes los hicieron.")}</p></div>`};
   if(part==="extras"){extras(book,g,o,ov,img,out,png,colo);return finish();}
   const pages=[front,...book.spreads.slice(1).flat(),colo];
   if(pages.length%2)pages.push({t:"x",html:""});
@@ -167,7 +167,7 @@ function extras(book,g,o,ov,img,out,png,colo){
   plan.back.push(add("x-o18",t.querySelector(".o18-env").outerHTML,1.55),add("x-o18",t.querySelector(".o18-letter").outerHTML,1.5));}
  if(q.get("rh")==="1"){const t=document.createElement("div");t.innerHTML=P.rhPageHtml(g,ov,q.get("rhimg")||"");
   /* In a finished book the drawn side is the book's own cover picture. */
-  const cv=(book.spreads[0]||[]).find(p=>p.t==="cover");if(cv&&cv.art&&HHBooks[id]){t.querySelector(".rh-drawn .rh-frame").innerHTML=`<img src="${img}${cv.art}.${q.get("img")?"png":"webp"}" alt="">`;}
+  const cv=(book.spreads[0]||[]).find(p=>p.t==="cover");if(cv&&cv.art&&HHBooks[id]){t.querySelector(".rh-drawn .rh-frame").innerHTML=`<img src="${img}${fill(cv.art,o)}.${q.get("img")?"png":"webp"}" alt="">`;}
   plan.back.push(add("x-rh",t.innerHTML,1.5));}
  out.innerHTML=png(pages.join(""));plan.problems=[...new Set(problems)];window.__plan=plan;
 }

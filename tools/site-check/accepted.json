@@ -1,0 +1,40 @@
+{
+ "comment": "Findings Jian or a run decided to live with. kind = exact kind, match = part of the page and detail, why = the reason and date. Keep this list short.",
+ "accepted": [
+  {
+   "kind": "live book is not in the shop list",
+   "match": "never-bremen",
+   "why": "Known: its pictures are too small to print, so it stays out of the shop until larger ones exist (Dec 25, 2026)."
+  },
+  {
+   "kind": "text smaller than 11px",
+   "match": "reveal.html",
+   "why": "Small print on a picture of a printed card, not text to read on the page (Dec 25, 2026)."
+  },
+  {
+   "kind": "text smaller than 11px",
+   "match": "teacher.html",
+   "why": "A small picture of the sheet to print; the real sheet has normal letters (Dec 25, 2026)."
+  },
+  {
+   "kind": "hard to use for some people: Elements must meet minimum color contrast ratio thresholds",
+   "match": "gifts/again.html",
+   "why": "The fading \"Again\" on the book cover is the design (Dec 25, 2026)."
+  },
+  {
+   "kind": "text shortened with dots",
+   "match": "es.html",
+   "why": "The Spanish page isn't linked and waits for a native speaker (Dec 25, 2026)."
+  },
+  {
+   "kind": "unfinished text",
+   "match": "es.html",
+   "why": "\"Todo\" is a Spanish word (Dec 25, 2026)."
+  },
+  {
+   "kind": "hard to use for some people: Elements must meet minimum color contrast ratio thresholds",
+   "match": "gifts/how-we-got-coach.html",
+   "why": "False alarm: dark title on a pale painted cover, the tool can't read the paint (Dec 25, 2026)."
+  }
+ ]
+}

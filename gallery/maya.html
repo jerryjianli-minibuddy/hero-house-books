@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Maya's Art Gallery</title>
+<meta name="description" content="A sample online gallery of one child's drawings, the kind that comes with My First Art Book.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600&family=Patrick+Hand&display=swap">
 <style>
@@ -52,7 +53,7 @@ dialog::backdrop{background:rgba(15,10,35,.6)}
 .dlg-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .close{font:600 14px var(--body);background:var(--accent-soft);color:var(--ink);border:none;border-radius:99px;padding:6px 12px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.frame{transition:none}.art:hover .frame{transform:none}}
-.backbar{background:#fff3cf;color:#1c2340;font-size:13px;text-align:center;padding:7px 12px;font-family:Inter,system-ui,sans-serif}.backbar a{color:#0f7c86;font-weight:600}
+.backbar{background:#fff3cf;color:#1c2340;font-size:13px;text-align:center;padding:7px 12px;font-family:Inter,system-ui,sans-serif}.backbar a{color:#0a5a62;font-weight:600}
 body{margin:0}
 /* Premium display: frames, wall colors, salon hang, museum room, slideshow */
 .toolbar{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;background:var(--frame);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
@@ -120,7 +121,7 @@ body[data-frame="float"] .mat{box-shadow:none}
 .show:fullscreen{border-radius:0;height:100vh}
 @media (prefers-reduced-motion:reduce){.scene{animation:none}.slide.on .frame{animation:none}.slide{transition:none}}
 </style></head><body data-frame="oak">
-<div class="backbar">Test site: Maya and her drawings are made up. <a href="../index.html">Hero House Books home</a> · <a href="../gifts/fridge-gallery.html">My First Art Book gift</a></div>
+<div class="backbar">Test site: Maya and her drawings are made up. <a href="../index.html">Chimney Books home</a> · <a href="../gifts/fridge-gallery.html">My First Art Book gift</a></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="crayon"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
@@ -165,7 +166,7 @@ body[data-frame="float"] .mat{box-shadow:none}
 </dialog>
 <script>
 const C={red:"#e5484d",org:"#f28c28",yel:"#f5c518",grn:"#3fa34d",blu:"#2f6fdb",pur:"#8a4fd1",brn:"#8a5a33",blk:"#2b2540",pnk:"#f26fa8",sky:"#8fd3ff"};
-const g=(s)=>`<svg viewBox="0 0 400 300" role="img"><g filter="url(#crayon)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="5">${s}</g></svg>`;
+const g=(s)=>`<svg viewBox="0 0 400 300" aria-hidden="true"><g filter="url(#crayon)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="5">${s}</g></svg>`;
 const art=[
  {y:"1st",t:"My Rocket to the Moon",d:"October, age 6",q:"\"The rocket has three windows so Mom, Dad and me can all look out. The moon is waiting.\"",s:g(`
   <circle cx="320" cy="70" r="40" stroke="${C.yel}" fill="${C.yel}" fill-opacity=".35"/>

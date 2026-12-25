@@ -1,4 +1,4 @@
-# Hero House Books on Shopify
+# Chimney Books on Shopify
 
 Everything the real store needs lives here and on the `shopify-theme` branch, so moving into a new Shopify store is a theme upload and one product import. Nothing here needs a Shopify account until move day.
 
@@ -16,12 +16,12 @@ Everything the real store needs lives here and on the `shopify-theme` branch, so
 ## Move day, in order
 
 1. **Make the Shopify account** (free trial: 3 days free, then $1 a month for 3 months, then Basic at $39 a month, or $29 a month billed yearly, per shopify.com/pricing on Dec 20, 2026). Use the free myshopify address. No domain yet.
-2. **Theme:** Online Store > Themes > Add theme > Upload zip file > `hero-house-theme.zip` > Publish. (Or Connect from GitHub, repo `hero-house-books`, branch `shopify-theme`, which keeps the store in sync with GitHub.)
+2. **Theme:** Online Store > Themes > Add theme > Upload zip file > `hero-house-theme.zip` > Publish. (Or Connect from GitHub, repo `hero-house-books`, branch `shopify-theme`, which keeps the store in sync with GitHub. That branch still says "Second book half off" in three places, in `sections/header-group.json` and `templates/index.json`; the zip is already corrected.)
 3. **Products:** Products > Import > `products.csv`. This also makes the Books and Calendars collections.
 4. **Menus:** Main menu: Home, Books (`/collections/books`), Art Calendar (`/products/art-calendar`), Contact. Footer menu: Refund policy, Shipping policy, Privacy policy, Contact.
 5. **Policies:** Settings > Policies: paste `refund-policy.md` and `shipping-policy.md`; let Shopify make privacy and terms, then add `privacy-note.md` to privacy. The same words are on `help.html`; change both together.
-6. **Shipping:** Settings > Shipping: US only; free shipping on orders $69 and up; a flat $12.90 rate below that (Jian, Dec 21).
-7. **Second book half off:** Discounts > Automatic > Buy X get Y: buy 1 from Books, get 1 from Books at 50% off. Leave the coach books and the three class books for a teacher (Thank You, Coach, Coach's Rules, How We Got Coach, Coach, You Should See Them at Home, Everybody's Here, Can I Tell You Something? and Again, Miss Kate) out of this one, or their team price is taken off twice. Each gets its own automatic discounts on the "Family copy" variant: $39.50 each for 1 to 4, $35 each for 5 to 9, $32 each for 10 or more.
+6. **Shipping:** Settings > Shipping: US only; free shipping on orders $69 and up; a flat $7.90 rate below that (Jian, Dec 24).
+7. **$10 off every extra book:** three automatic discounts of the type Amount off products, on Books, a fixed amount taken once per order: $10 off with at least 2 books, $20 off with at least 3, $30 off with at least 4. Don't let them combine with each other, so only the biggest one counts. Check it with a cart of 1, 2, 3 and 4 books: at $39.99 a book that is $39.99, $69.98, $99.97 and $129.96 before shipping. Leave the coach books and the three class books for a teacher (Thank You, Coach, Coach's Rules, How We Got Coach, Coach, You Should See Them at Home, Everybody's Here, Can I Tell You Something? and Again, Miss Kate) out of this one, or their team price is taken off twice. Each gets its own automatic discounts on the "Family copy" variant: $29.99 each for 1 to 4, $27.99 each for 5 to 9, $24.99 each for 10 or more (How We Got Coach: $29.50, $27 and $25).
 8. **Payments:** Settings > Payments > Shopify Payments (needs the owner's bank account and tax details).
 9. **Before opening:** place one test order with Shopify's test payment mode and check the names and taps show on the order.
 

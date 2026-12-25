@@ -2,9 +2,9 @@
 
 Every book is made for one family, so we can't take returns or give refunds once it prints. If we or the printer get it wrong, we fix it free.
 
-**Before we print.** You see every page with your names in it, and you get one free round of changes. You can change or cancel your order for 24 hours after you pay. If we're making new pages for you, you have until you say yes to them, and nothing prints before that. Cancel in time and you get the full order back. If we send you pages and don't hear from you for 30 days, we cancel the order and refund it.
+**Before we print.** You see every page with your names in it, and you get one free round of changes. Nothing prints until you say yes to the pages. You can change or cancel your order until then, and if you cancel you get the full order back. If we send you pages and don't hear from you for 30 days, we cancel the order and refund it.
 
-**After we print.** All sales are final. We don't take returns or give refunds or exchanges for a book that matches the pages you approved. That includes a change of mind, or a name or word that was already spelled that way in the pages. So please read every name out loud first.
+**After we print.** Once you say yes, the book goes to the printer and the order can't be cancelled. All sales are final. We don't take returns or give refunds or exchanges for a book that matches the pages you approved. That includes a change of mind, or a name or word that was already spelled that way in the pages. So please read every name out loud first.
 
 **A small flaw.** For something like a light mark or a scuffed corner, send us a photo and we'll give you $5 or $10 in store credit, depending on how much it shows. The book is yours to keep. Colors in print always look a little different from a screen, so that isn't a flaw.
 

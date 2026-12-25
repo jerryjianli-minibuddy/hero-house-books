@@ -1,4 +1,4 @@
-/* Hero House Books: a bookshop with a front window. Wide margins, books shown open as spreads, quotes in the speaker's own hand. */
+/* Chimney Books: a bookshop with a front window. Wide margins, books shown open as spreads, quotes in the speaker's own hand. */
 :root{
   --bg:#f6f7fb; --surface:#ffffff; --ink:#1c2340; --muted:#5d6482; --line:#dfe2ee;
   --accent:#0f7c86; --accent-ink:#ffffff; --sun:#f2a900; --sun-soft:#fff3cf; --teal-soft:#dff2f3; --paper:#fffdf7;
@@ -149,12 +149,12 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 /* buy one, get the second half off */
 .offerbar{background:var(--ink);color:var(--bg);font-size:14px;text-align:center;padding:8px 12px}
 .card .price small{font-weight:400;color:var(--accent);font-size:13px;margin-left:4px}
-.pair{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 12px;margin:0;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.pair{min-width:0;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 12px;margin:0;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
 .pair legend{font-family:var(--display);font-weight:700;font-size:17px;padding:0 6px}
 .pair-opt{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg)}
 .pair-opt.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .pair-opt input{margin-top:4px;accent-color:var(--accent)}
-.pair-opt span{flex:1;display:flex;flex-direction:column;gap:2px}
+.pair-opt span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .pair-opt small{color:var(--muted);font-size:13px}
 .pair-opt em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
 .pair-total{margin:4px 0 0}
@@ -182,7 +182,11 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 @media (max-width:600px){.look-nav{width:36px;height:36px;font-size:24px}.look-thumbs img{width:72px;height:36px}}
 
 /* ---------- finished example book (assets/book.js) ---------- */
+#mine{scroll-margin-top:110px}
 .hb-stage{position:relative;outline:none}
+/* the turn arrows hang off the edge of the book, so they never cover the words on a page */
+.hb-stage .look-nav.prev{left:-28px}.hb-stage .look-nav.next{right:-28px}
+@media (max-width:860px){.hb-stage .look-nav{width:36px;height:36px;font-size:24px}.hb-stage .look-nav.prev{left:-18px}.hb-stage .look-nav.next{right:-18px}}
 .hb-stage:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-radius:6px}
 .hb-book{filter:drop-shadow(0 14px 28px rgba(20,24,48,.18))}
 .hb-spread{display:grid;grid-template-columns:1fr 1fr;width:100%}
@@ -217,8 +221,11 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .hb-reply{position:absolute;inset:0;padding:11cqw;display:flex;flex-direction:column;gap:2.4cqw}
 .hb-reply h4{margin:0;font-family:var(--display);font-size:6.4cqw;line-height:1.1}
 .hb-lines{flex:1;margin-top:4cqw;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(8.6cqw - 1px),rgba(28,35,64,.22) calc(8.6cqw - 1px),rgba(28,35,64,.22) 8.6cqw)}
-.hb-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9cqw 9cqw 8cqw;text-align:center}
+.hb-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4.6cqw;padding:8cqw 9cqw 7cqw;text-align:center}
 .hb-cover .hb-booktitle{font-size:9.6cqw}
+.hb-cover .hb-booktitle,.hb-cover .hb-by{flex:none}
+/* the cover picture takes the room the title leaves, so a two-line title never runs into it */
+.hb-cover .hb-window{flex:0 1 auto;min-height:0;width:auto;height:72cqw}
 .hb-window{width:72%;aspect-ratio:1;background:#fff;padding:2.6cqw;box-shadow:0 1.6cqw 3.4cqw rgba(0,0,0,.22)}
 .hb-window img{width:100%;height:100%;object-fit:cover;display:block}
 .hb-by{font-family:var(--display);font-weight:600;font-size:3.6cqw}
@@ -257,6 +264,7 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 /* the viewer around the book */
 .hb .look-bar{margin-top:14px}
 .hb-jump{display:flex;gap:6px;flex-wrap:wrap}
+.look-bar .hb-look-note{flex-basis:100%;margin:0;font:600 15px/1.45 var(--body);color:var(--ink)}
 .hb-jump button{min-width:38px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 13px/1 var(--body);cursor:pointer;padding:0 8px}
 .hb-jump button[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .hb-tools{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start}
@@ -282,7 +290,7 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .gcopy.on{border-style:solid;box-shadow:0 0 0 1px var(--accent)}
 .gcopy input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:0}
 .gcopy img{width:52px;height:52px;object-fit:cover;border-radius:8px;flex:none}
-.gcopy span{flex:1;display:flex;flex-direction:column;gap:2px}
+.gcopy span{min-width:0;overflow-wrap:anywhere;flex:1;display:flex;flex-direction:column;gap:2px}
 .gcopy small{color:var(--muted);font-size:13px}
 .gcopy em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
 
@@ -313,6 +321,7 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .hb-sketch .hb-a{color:#262b40}
 .hb-sketch .hb-who{color:#c95c45}
 .hb-sketch .r .hb-side .hb-who{color:#2f6f6b}
+.hb-sketch .hb-pair .hb-a~.hb-who{color:#2f6f6b}
 .hb-sketch .t-cover,.hb-sketch .t-back{background:#e4efeb radial-gradient(circle at 75% 18%,rgba(255,255,255,.55),transparent 60%)}
 .hb-sketch .hb-booktitle{font-family:var(--story);font-weight:600;letter-spacing:-.01em;color:#262b40}
 .hb-sketch .hb-window{background:#fbf8f2;padding:1.6cqw;box-shadow:0 1cqw 2.6cqw rgba(30,40,50,.16)}
@@ -338,7 +347,7 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 /* The Fridge Gallery: framed pieces and the index */
 .hb-piece{margin:0;padding:7% 9%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.6em}
 .hb-frame{background:#fff;padding:5%;border:6px solid #3b2f2a;box-shadow:0 4px 10px rgba(0,0,0,.18);width:78%}
-.hb-piece.full .hb-frame{width:92%}
+.hb-piece.full .hb-frame{width:84%}
 .hb-frame img{display:block;width:100%;height:auto}
 .hb-piece figcaption{text-align:center;font-size:.8em;line-height:1.35}
 .hb-piece figcaption b{display:block}
@@ -570,6 +579,28 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .tc-page .who{margin:0;font-size:12px;color:#6b6f86;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .tc-copy{text-transform:none;letter-spacing:0;font-size:12px;background:var(--teal-soft);color:var(--ink);padding:2px 8px;border-radius:999px}
 .tc-tally{margin:0}
+/* printable drawing sheet: sized in cqw so the preview and the letter page match */
+.tc-paper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:36px;align-items:center}
+.tc-sheet{container-type:inline-size;background:#fff;color:#1c2340;box-shadow:0 10px 30px rgba(28,35,64,.16);border-radius:4px}
+.tcs-in{height:131cqw;box-sizing:border-box;padding:4cqw 5cqw 3cqw;display:flex;flex-direction:column;gap:2.4cqw;font-family:var(--body);font-size:2.1cqw;line-height:1.4}
+.tcs-in p,.tcs-in h3{margin:0}
+.tcs-top h3{font-family:var(--display);font-weight:600;font-size:5.2cqw;line-height:1.1;margin-bottom:1cqw;overflow-wrap:anywhere}
+.tcs-shh{border:.3cqw dashed #1c2340;border-radius:1.4cqw;padding:1cqw 2cqw;font-weight:600;text-align:center}
+.tcs-frame{flex:0 1 auto;min-height:0;width:auto;height:67.5cqw;max-width:100%;aspect-ratio:4/3;align-self:center;border:.5cqw solid #1c2340;border-radius:2cqw;box-sizing:border-box}
+.tcs-row{display:flex;align-items:flex-end;gap:2cqw;min-height:5cqw}
+.tcs-row b{flex:0 1 auto;font-weight:600}
+.tcs-row i{flex:1 1 30cqw;border-bottom:.25cqw solid #1c2340}
+.tcs-how{border-top:.25cqw solid #c9ccd8;padding-top:1.6cqw}
+.tcs-mark{margin-top:auto!important;text-align:center;font-family:var(--display);font-size:1.7cqw;color:#6b6f86}
+#tc-print-out{display:none}
+@media (max-width:760px){.tc-paper{grid-template-columns:minmax(0,1fr)}}
+@media print{
+ .tc-printing,.tc-printing body{background:#fff!important;margin:0!important;padding:0!important}
+ .tc-printing body>*{display:none!important}
+ .tc-printing body>#tc-print-out{display:block!important}
+ .tc-printing #tc-print-out *{visibility:visible!important}
+ .tc-printing .tc-sheet{width:7.6in;margin:0 auto;box-shadow:none;border-radius:0}
+}
 #tc-msg,#tc-line{font:inherit;font-size:15px;line-height:1.45}
 .fd-band{background:#e6f1fb}
 .ab-fig{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;background:#f3e3c8;border-radius:14px;box-shadow:inset 0 0 0 6px #e2c99f}
@@ -708,6 +739,7 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .bigprint .hb-classic .hb-q{font-size:3.8cqw}
 .bigprint .hb-classic .hb-a{font-size:7.6cqw}
 .bigprint .hb-sub{font-size:4.6cqw}
+.bigprint .ab-piece .ab-n{font-size:calc(4cqw*var(--k))}.bigprint .ab-piece .ab-l{font-size:calc(3cqw*var(--k))}
 .bigprint .hb-pull{font-size:9.4cqw}
 .bigprint .page{font-size:clamp(14px,2.1vw,22px)}
 .bp-box .st-ok{font-weight:400;align-items:flex-start}.bp-box .st-ok input{margin-top:4px}
@@ -1125,6 +1157,7 @@ a{color:var(--brand)}
 /* gift page v2 */
 .p-hero h1{font-size:clamp(34px,4.4vw,52px)}
 .price-big{font-family:var(--body);font-weight:700;font-size:30px}
+.price-ship{font-weight:600;margin:2px 0 0}
 .p-photo{border-radius:12px;overflow:hidden}
 .p-benefits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:15.5px}
 .p-benefits li{display:flex;gap:10px;align-items:center}
@@ -1233,7 +1266,7 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 
 /* Covers with long titles: smaller title, smaller window, so the byline fits */
 .hb-cover.long .hb-booktitle{font-size:8cqw;line-height:1.05}
-.hb-cover.long .hb-window{width:62%}
+.hb-cover.long .hb-window{height:62cqw}
 
 /* Phones (Jian, Dec 21): one page at a time that turns over from the spine, with a soft paper sound;
    the sample sits right under the book's name; the top bar is always one row */
@@ -1299,6 +1332,7 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .hb-full span{color:inherit!important;min-width:0!important;font-size:inherit!important}
 .pager span{white-space:nowrap}
 @media (max-width:640px){.pager{flex-wrap:wrap;gap:8px}.pager .hb-full{margin-left:auto}}
+@media (max-width:640px){.pager+.notice{margin-top:10px}}
 .pager .hb-full{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 /* Bedtime books by age (Dec 21): The Other Sock (0 to 2, big words) and The Goat Who Had a Reason (6 to 8, the goat's own paperwork) */
@@ -1368,7 +1402,7 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .hb-frame-empty{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw}
 .hb-frame-empty div{width:66cqw;aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:8cqw;box-sizing:border-box;border:.5cqw dashed rgba(28,35,64,.4);background:rgba(255,255,255,.6)}
 .hb-frame-empty span{font-family:var(--story);font-size:4.2cqw;opacity:.7}
-.hb-frame-empty figcaption{font-family:var(--hand);font-size:7cqw;line-height:1}
+.hb-frame-empty figcaption{font-family:var(--hand);font-size:7cqw;line-height:1;max-width:80%;text-align:center;text-wrap:balance}
 .hb-frame-empty img{width:100%;height:100%;object-fit:cover;display:block;grid-area:1/1}
 .hb-frame-empty div:has(img){padding:1.8cqw;border:0;background:#fff;box-shadow:0 1.2cqw 2.6cqw rgba(30,30,50,.2)}
 .hb-artnote{margin:10px 0 0;padding:10px 14px;border-left:4px solid #e0a21b;background:#fff6df;color:#3b2f10;font-size:15px;line-height:1.45}
@@ -1415,6 +1449,21 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .fld[hidden]{display:none!important}
 .sib-lines{display:flex;flex-direction:column;gap:.55em;margin-top:1em}
 .sib-lines span{display:flex;align-items:flex-end;gap:.5em;font-size:.8em;line-height:1.1}.sib-lines i{flex:1;order:2;min-width:35%;border-bottom:1.5px solid currentColor;opacity:.55}
+/* white glazed tile: the word pages take the white of the pictures, the words the blue of the brush */
+.tile-book .spread,.tile-book .spread .page{background:#f1f1ec;color:#1f3157}
+.tile-book .page.art-page svg.name-tags{filter:none}
+.tile-book .page h4,.tile-book .page .gn-last{color:#1f4a9a}.tile-book .page .small{color:#55617c}
+/* white tissue paper */
+.tissue-book .spread,.tissue-book .spread .page{background:#f1f3f5;color:#2b3640}
+.tissue-book .page.art-page svg.name-tags{filter:none}
+.tissue-book .page h4,.tissue-book .page .gn-last{color:#157281}.tissue-book .page .small{color:#5d6a74}
+.tissue-book .page .wt.at-t{top:4.5%;left:5%;right:5%}.tissue-book .page .wt.at-tr{top:4.5%;left:46%;right:2%}
+/* old wallpaper: the word pages are the plain back of the paper */
+.wall-book .spread,.wall-book .spread .page{background:#f5ead3;color:#3b2b25}
+.wall-book .page.art-page svg.name-tags{filter:none}
+.wall-book .page h4,.wall-book .page .gn-last{color:#6b3a54}.wall-book .page .small{color:#76614f}
+.wall-book .page .wt.at-t{top:5.5%;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:92%;background:#f5ead3;color:#3b2b25;padding:.5em .7em .55em;gap:.3em;box-shadow:0 1px 3px rgba(50,30,20,.45);text-wrap:wrap}
+.wall-book .page.wide-r .wt.at-t:has(.hall){left:44%}
 /* chalk on black paper: the word pages take the black of the pictures */
 .chalk-book .spread,.chalk-book .spread .page{background:#141414;color:#f3ead6}
 .chalk-book .page h4{color:#f2c65a}.chalk-book .page .small{color:#cfc6b2}
@@ -1426,6 +1475,7 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .ink-book .spread .page.ink-dark{background:#494843;color:#fbfaf3}
 .ink-book .page h4{color:#23334d}.ink-book .page .small{color:#6a675e}.ink-book .page .snd{color:#8b887d}
 .pic-todo{display:flex;align-items:center;justify-content:center;text-align:center;opacity:.5}
+.day-book .page.pic-todo{opacity:1}
 
 /* Fairy tales: two readers' voices (Hansel and Gretel) and letters from the band (Bremen) */
 .spread .page p.v-a{color:#2c6a45;padding-right:12%;text-align:left}
@@ -1447,6 +1497,52 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 /* They'll Be Here Any Minute: pages from the concert hall and pages from the road have their own paper, and each animal its own ink */
 .day-book .spread .page.hall{background:#f1e6d1}
 .day-book .spread .page.road{background:#fdf6e6}
+.bk-three-houses{--bb-hot:#a8322a}
+.bk-three-houses.day-book .page :is(h4,.gn-last){color:var(--bb-hot)}
+.bk-three-houses .page .wt.at-t{top:4%;gap:.12em}
+.bk-terribly .page .wt.at-t{top:4.5%;gap:.25em}
+.bk-still-up{--bb-hot:#a83262}
+.bk-still-up.day-book .page :is(h4,.gn-last,.snd),.bk-still-up .page .wt .snd{color:var(--bb-hot)!important}
+.bk-still-up .page .wt.at-tl{right:18%}
+.bk-still-up .page .wt.at-tr{left:34%;top:6%}
+.bk-still-up .page .wt.at-t{top:52%}
+.bk-still-up .page .wt.at-b{left:5%;right:5%;bottom:5%}
+.bk-fairest{--bb-hot:#8f1a1c}
+.bk-fairest.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
+.bk-fairest .page .wt.at-tl{right:14%}
+.bk-mitten-fits{--bb-hot:#8a1f56}
+.bk-mitten-fits.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
+.bk-mitten-fits .page .wt:has(.run){left:7%;right:6%;top:4%;font-size:.94em;gap:.3em}
+.bk-mitten-fits .page .wt:has(.roof){left:36%;right:4%;top:5%;color:#14202a;font-size:.9em}
+.bk-mitten-fits .page .wt:has(.tall){left:6%;right:32%;top:5%;color:#14202a;font-size:.9em;gap:.3em}
+.bk-sit-down{--bb-hot:#2b5a8f}
+.bk-sit-down.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
+.bk-sit-down .page .wt.at-t{top:7%;left:5%;right:5%}
+.bk-sit-down .page .wt:not(.lt){color:#2a1a10}
+.bk-sit-down .page .wt.at-tl{right:12%}
+.bk-sit-down .page .wt.at-tl:has(.treel){left:20%;right:8%}
+.bk-sit-down .page .wt.at-tr:has(.treer){left:10%;right:34%}
+.bk-uh-oh{--bb-hot:#1c5f6b}
+.bk-uh-oh.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
+.bk-uh-oh .page .wt.at-t{top:5%;gap:.25em}
+.bk-uh-oh .page .wt.at-t{left:5%;right:5%}
+.bk-uh-oh .page .wt:not(.lt){color:#141b1a}
+.bk-uh-oh .page .wt.at-tl:has(.hall){right:14%}
+.bk-uh-oh .page .wt.at-tr:has(.hall){left:8%;right:5%}
+.bk-uh-oh .page .wt.at-t:has(.sky){top:3.5%;left:3%;right:3%;gap:.12em;font-size:.9em}
+.bk-uh-oh .page .wt.at-tr:has(.song){left:36%;right:3%;top:4.5%;font-size:.95em}
+.bk-uh-oh .page .wt:has(.arch){left:9%;right:45%;top:47%}
+.bk-uh-oh .page .wt.lt{color:#fff;font-weight:500;text-shadow:0 0 .2em rgba(28,34,28,.8),0 0 .5em rgba(28,34,28,.6)}
+.bk-terribly{--bb-hot:#a8301f}
+.bk-terribly.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
+.bk-put-him-back{--bb-hot:#5a2f78}
+.bk-put-him-back.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
+.bk-put-him-back .page .wt.at-t{top:5%;gap:.25em}
+.bk-in-the-hair{--bb-hot:#8a3212}
+.bk-in-the-hair.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
+.bk-in-the-hair .page .wt.at-t{top:5%;gap:.25em}
+.bk-in-the-hair .page .wt:is(.at-tl,.at-tr){top:4.5%;gap:.15em;font-size:.95em}
+.bk-in-the-hair .page .wt.at-tr{left:22%}
 .bk-never-bremen{--bb-hot:#7a2142}
 .bk-never-bremen.day-book .page :is(h4,.gn-last){color:var(--bb-hot)}
 .night-book .page .gn-last.cries{font-size:1.4em;white-space:nowrap}
@@ -1708,9 +1804,9 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 /* The six bedtime books added Dec 23: each has its own paper, ink and accent; one rule set for all */
 .bk-everybodys-nose{--bb-bg:#f9f0dc;--bb-ink:#2c3a4a;--bb-hot:#b23a26}
 .bk-wave{--bb-bg:#fff;--bb-ink:#1d4668;--bb-hot:#1d4668;--bd-dark:#183859}
-.bk-good-dad{--bb-bg:#f8dfe0;--bb-ink:#1f1c1d;--bb-hot:#35732c}
+.bk-good-dad{--bb-bg:#ffe1dd;--bb-ink:#1f1c1d;--bb-hot:#35732c}
 .bk-disappear{--bb-bg:#f7ecd3;--bb-ink:#123f4f;--bb-hot:#bc3820;--bd-dark:#0f4a5f}
-.bk-carry{--bb-bg:#dcbd94;--bb-ink:#2a1c10;--bb-hot:#9a3d08}
+.bk-carry{--bb-bg:#cfab83;--bb-ink:#24170c;--bb-hot:#852f04}
 .bk-goodnight-warm{--bb-bg:#f7f0e1;--bb-ink:#22335a;--bb-hot:#a86a00}
 .bk-pretending{--bb-bg:#f8efdc;--bb-ink:#1f2c50;--bb-hot:#c2560f}
 .bk-eight-oh-one{--bb-bg:#f6f7f1;--bb-ink:#22367c;--bb-hot:#22367c}
@@ -1736,6 +1832,16 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .bk-disappear.day-book .page.bd-one:not(.bd-dark) .snd{font-size:3.7em;line-height:1.05}
 .bk-disappear.day-book .page.bd-one:not(.bd-dark) .snd.bd-two{font-size:2.7em}
 .bk-disappear .page .bd-back{font:700 2em/.8 var(--hand);color:var(--bb-hot);margin-right:.12em}
+.big-words.bk-everybodys-nose:not(.ppg) .page .wt.at-tl{left:5%;right:3%;font-size:.86em}.bk-everybodys-nose .page .wt.at-tl{right:5%;top:4.5%}.bk-everybodys-nose .spread .page .wt.at-tl p{line-height:1.18}
+.big-words.bk-good-dad .page .wt.at-tr{left:7%;right:6.5%;top:4%}.big-words.bk-good-dad .spread .page .wt.at-tr p{font-size:1.16em;line-height:1.1}.big-words.bk-good-dad .spread .page .wt.at-tr p.snd{font-size:1.12em;line-height:1.05;text-wrap:balance}
+.bk-carry.big-words .page:not(.has-wt):not(.ph-page){font-size:calc(4.9cqi*var(--fit,1))}.bk-carry.big-words .page:not(.has-wt) p{line-height:1.28}.bk-carry .spread .page .small{color:var(--bb-ink)}
+.night-book.bk-carry .spread .page.os-name p{color:var(--bb-ink)}.night-book.bk-carry .spread .page.os-name :is(.nm,.yr){color:var(--bb-hot)}
+.bk-carry.day-book .page.bd-one p{font-size:1.4em}.bk-carry.day-book .page .snd{font-size:1.9em;line-height:1.05}
+.big-words.bk-carry .page .wt{color:var(--bb-ink);gap:.2em}.big-words.bk-carry .spread .page .wt p{font-size:1.3em;line-height:1.2}.big-words.bk-carry .spread .page .wt p.snd{font-size:1.9em;line-height:1}
+.big-words.bk-carry .page .wt.at-tl{left:7%;right:38%;top:5%}.big-words.bk-carry .spread .page.wide-r .wt p:not(.snd){font-size:1.06em}.big-words.bk-carry .page.wide-l .wt.at-tl{left:6.5%;right:9%}.bk-carry .page.wide-r:has(img[src*="/c16"]) .wt.at-tl{right:49%}
+.book:not(.ppg).big-words.bk-carry .spread .page.wide-r .wt p:not(.snd){font-size:.85em}.book:not(.ppg).big-words.bk-carry .spread .page.wide-l .wt p:not(.snd){font-size:.98em}.book:not(.ppg).big-words.bk-carry .spread .page.wide-r .wt p.snd{font-size:1.45em}.book:not(.ppg).big-words.bk-carry .page.wide-r:not(:has(img[src*="/c16"])) .wt.at-tl{right:36%}
+.bk-carry .page.wide-r:has(img[src*="/c8"]) .wt p:last-child{max-width:7.3em}
+.ppg.big-words.bk-carry .spread .page.wide-r:has(img[src*="/c8"]) .wt.at-tl{left:9.5%;top:4.6%}.ppg.big-words.bk-carry .spread .page.wide-r:has(img[src*="/c8"]) .wt p:not(.snd){font-size:.98em}
 .bk-disappear .page .wt .bd-back{font-size:1.75em;color:inherit}
 .bk-disappear.big-words .page .wt.at-tl p{font-size:1.35em}
 .bk-disappear.day-book .page.ph-page p{font-size:1.6em}
@@ -1906,7 +2012,7 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .night-book .page.hd p.v{max-width:88%;margin:0}.night-book .page.hd p.va{color:#ff9a6b;font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:600;font-size:1.4em;line-height:1.25;margin:auto auto 13% 0}.night-book .page.hd p.vb{color:#8be0b8;font-family:"Fraunces",serif;font-weight:600;font-size:2em;line-height:1.12;margin:0 0 auto auto;text-align:right}.night-book .page.hd p.vc{color:#a9cdfb;font-style:italic;font-weight:400;font-size:1.25em;margin:auto 0 0 auto;text-align:right}.night-book .page.hd p.vx{color:#fff}
 .night-book .page.hd.lit{background:#ffd24a;color:#3a1c2c}.night-book .page.hd svg.big{position:absolute;top:9%;height:82%;width:87%;overflow:visible}.night-book .page.hd svg.big text{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:700;fill:#d6304a}
 .night-book .page.hd.rt svg.big{right:8.4%}.night-book .page.hd.lf svg.big{left:8.4%}
-.night-book .page.hd.front h4{font-size:3.5em;line-height:1;color:#ffd24a;margin:0}.night-book .page.hd.front p.how{font-size:1em;font-weight:400;line-height:1.45;margin:1.4em 0 0;color:#fff}
+.night-book .page.hd.front h4{font-size:3.5em;line-height:1;color:#ffd24a;margin:0}.night-book .page.hd.front p.how{font-size:1em;font-weight:400;line-height:1.45;margin:1.4em 0 0;color:#fff;display:block}
 @media (min-width:760px){.opts[aria-label="What you have"]{grid-template-columns:repeat(3,1fr)}}
 
 /* ---------- The book helper (choose.html, assets/advisor.js) ---------- */
@@ -2066,6 +2172,19 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .hs-b .front i{flex:1;width:100%;min-height:0;background:rgba(255,248,234,.12) center/cover;border-radius:2px;box-shadow:0 0 0 1px rgba(255,248,234,.35)}
 .wide .front b{min-height:1.1em}.wide .front{gap:4%;padding-block:5% 4%}
 .hs-b .front small{font:500 calc(var(--u)*.042)/1.25 var(--body);color:rgba(255,248,234,.8);text-wrap:balance}
+/* the printed cover, edge to edge, with the title on the art (FACE in motion.js) */
+.hs-b .front.real{display:block;padding:0}
+.hs-b .front.real::before{z-index:1}
+.hs-b .front.real i{position:absolute;inset:var(--down) 0 calc(var(--down)*-1);background-color:transparent;border-radius:0;box-shadow:none}
+.hs-b .front.real b{position:absolute;display:block;min-height:0;width:var(--tw);font-size:calc(var(--u)*var(--fs));line-height:1.04;color:var(--ink)}
+.hs-b .front.at-t b{left:calc(52% - var(--tw)/2);top:7.5%;text-align:center}
+.hs-b .front.at-l b{left:10%;top:9%;text-align:left}
+.hs-b .front.at-b b{left:11%;bottom:8%;text-align:left}
+.hs-b .front.sans b{font-family:"Bricolage Grotesque",var(--body);font-weight:700;letter-spacing:-.03em}
+.hs-b .front.real em{position:absolute;left:11%;top:8%;font:italic 500 calc(var(--u)*.048) var(--display);color:var(--ink)}
+.hs-b .front.real u{position:absolute;translate:-50% -50%;font:700 calc(var(--u)*.045)/1 var(--hand);color:#2a2320;text-decoration:none}
+.hs-b .front.ink b{color:#2a2005}.hs-b .front.ink small{color:#4a3a10}.hs-b .front.ink i{box-shadow:none}
+.hs-b .front.taped i{flex:none;width:72%;aspect-ratio:1;border:calc(var(--u)*.018) solid #fff;background-origin:content-box;background-color:#fff;rotate:-1.5deg;box-shadow:0 2px 8px rgba(70,45,0,.28)}.hs-b .front.taped b{font-size:calc(var(--u)*.086);color:#1d2440;min-height:0}.hs-b .front.taped small{font:600 calc(var(--u)*.038)/1.2 var(--display);color:#1d2440}.hs-b .front.taped{justify-content:center;gap:4%;padding:4% 5% 3% 9%}
 /* light passes over a cover once when it reaches the middle */
 .hs-b .front s{position:absolute;inset:-10% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.2) 50%,transparent 58%);transform:translateX(-60%);pointer-events:none}
 .hs-book.mid .front s{transform:translateX(60%);transition:transform 1.3s .15s var(--ease-in-out)}
@@ -2093,3 +2212,150 @@ html.motion-full .hs-text.in>*{animation:fadeUp .5s var(--ease-out) both}html.mo
 html.motion-full .hs .lede{animation:fadeUp .8s .35s var(--ease-out) both}html.motion-full .hs-ctas{animation:fadeUp .8s .5s var(--ease-out) both}
 @media (max-width:700px){.home2 .hs{padding-top:26px}.hs h1{font-size:clamp(31px,8.8vw,42px)}.hs-stage{height:calc(var(--u)*1.26)}.hs-info{gap:6px}.hs-arrow{width:42px;height:42px}.hs-text{width:min(250px,64vw);min-height:134px}}
 @media (prefers-reduced-motion:reduce){.hs-b .front,.hs-book.mid .front s{transition:none}}
+
+/* ---------- how big the book is: a shadow person holding it, to scale (assets/size.js) ---------- */
+.sz{display:flex;flex-direction:column;gap:12px;scroll-margin-top:90px}
+.sz h2{font-size:22px}
+.sz .notice{margin:0}
+.sz-fig{position:relative;aspect-ratio:320/336;width:100%;max-width:480px;background:#f3ede1;border-radius:12px;overflow:hidden}
+.sz-fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sz-book{position:absolute;overflow:hidden;border-radius:1px 2px 2px 1px;background:#1b2540;box-shadow:0 5px 14px -3px rgba(0,0,0,.5),0 0 0 .5px rgba(0,0,0,.25)}
+.sz-book::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.16) 2.5%,rgba(0,0,0,.14) 5%,transparent 8%)}
+.sz-real{transform-origin:0 0;width:max-content}
+.sz-ext path,.sz-rule path{fill:none;stroke:#2c4a46;stroke-width:1;vector-effect:non-scaling-stroke}
+.sz-ext path{stroke-dasharray:3 3;opacity:.55}
+.sz-ext.in path,.sz-rule.in path{stroke:#f3ede1}
+.sz-rule text{font:600 14px var(--body);fill:#2c4a46;text-anchor:middle}
+.sz-rule.in text{fill:#f3ede1}
+.sz-book .ph-chip{display:none}
+.s-card .price small{font-weight:500;color:var(--muted);margin-left:5px}
+/* nine tabs in the header: a little closer together, so they stay on one line */
+@media (min-width:901px){.site-head .nav{gap:4px 16px}}
+/* Two Butterscotches: the cream paper of its drawings; the shopping list is written on the drawn sheet */
+.bk-two-mints .spread,.bk-two-mints .spread .page,.book.bk-two-mints .spread .page.os-name{background:#fdf6e4}
+.bk-two-mints .page.wide-l .wt.at-tl{right:6%}
+.bk-two-mints .page.wide-r .wt.at-tr:has(.pcl){left:9%;right:43%;top:36%}
+.bk-two-mints .page .wt p.pcl{font-size:1.5em;line-height:1.35}
+
+/* Chimney Books logo: the brick chimney with one yellow book, and its lettering, both drawn as shapes */
+.brand{gap:.42em;font-size:23px;color:var(--brand)}
+.brand svg.bm{width:auto;height:1.85em;flex:none;filter:none}
+.brand svg.bw{width:auto;height:1.53em;flex:none;margin-top:.38em}
+.foot-brand .brand{color:var(--cream)}
+.site-head .brand svg.bm{width:auto;height:1.85em}.site-head .brand svg.bw{width:auto;height:1.53em}
+/* Dad Is Six, Too: the sky-blue paper of its drawings */
+.bk-same-age .spread,.bk-same-age .spread .page,.book.bk-same-age .spread .page.os-name{background:#c0dde7;color:#1f2a3c}
+.bk-same-age .page h4{color:#a8322a}.bk-same-age .page .small{color:#3f4f63}
+.bk-same-age .page.wide-l .wt.at-tl{right:5%}.bk-same-age .page.wide-r .wt.at-tr{left:7%}
+.bk-same-age .page .wt.at-t p.gn-last{font-size:2.8em;line-height:1;font-weight:700;margin-top:11%!important;color:#b3261e}
+.bk-same-age .page .wt.at-tl p,.bk-same-age .page .wt.at-tr p{font-size:.84em;line-height:1.32;margin-bottom:.4em}
+.bk-same-age .page h4.older{font-size:1.02em;white-space:nowrap}
+.bk-doctor-now{--bb-hot:#1f6a5c}
+.bk-doctor-now.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
+.bk-doctor-now .page .wt:is(.at-tl,.at-tr){top:5%;font-size:.95em}
+.bk-doctor-now .page.wide-l .wt.at-tl{left:24%;right:5%}
+.bk-doctor-now .page.wide-r .wt.at-tr{left:12%;right:30%}
+.bk-doctor-now .page.wide-r:has(img[src*="/r12"]) .wt.at-tr{left:9%;right:10%}
+.bk-doctor-now .page.wide-r:has(img[src*="/r12"]) .wt.at-tr p:last-child{margin-right:19%}
+.bk-needs-something{--bb-hot:#c2410c}
+.bk-needs-something.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
+.bk-needs-something .page .wt:is(.at-tl,.at-tr){top:3.6%;font-size:.88em}
+.bk-needs-something .page.wide-l .wt.at-tl{left:6%;right:5%}
+.bk-needs-something .page.wide-r .wt.at-tr{left:6%;right:5%}
+.bk-needs-something .page:has(img[src*="/s10"]) .wt{font-size:.92em;top:4%;width:max-content;max-width:80%;right:auto;background:#fbf1da;color:#3b2b25;padding:.4em .7em .5em;box-shadow:0 2px 5px rgba(50,30,20,.45)}
+.bk-needs-something .page.wide-l:has(img[src*="/s10"]) .wt.at-tl{left:32%;max-width:62%}
+.bk-needs-something .page.wide-r:has(img[src*="/s10"]) .wt.at-tr{max-width:56%}
+.bk-needs-something .page .wt p{text-wrap:balance}
+.bk-needs-something .spread .page:has(img[src*="/s2."]) .wt{font-size:.72em;color:#221d2b}
+
+/* Website check, Dec 25: what the first full run found */
+.offerbar{background:#bf4a1f} /* white words on the old orange were too faint to read easily */
+.eyebrow,.card h3{text-wrap:balance} /* never one short word or a lone "8" on a line of its own */
+.card .for{white-space:normal;overflow:visible;text-wrap:balance} /* card labels show in full, ages too */
+.p-sample-top .pager,.p-sample-top .look-bar{margin-top:14px} /* Back and Next stand clear of the book */
+/* under 16px an iPhone zooms the whole page in when the box is tapped */
+@media (max-width:860px){#hint-msg,.ref textarea,.pp-hero input,#biz-line,#biz-msg,#rx-cap,#rx-where,.lny-box textarea,.o18-box textarea,.afx-own textarea,.pv-act textarea{font-size:16px}}
+.ad-say,.ad-say>*{min-width:0} /* the book helper's Go button stays on small phones */
+@media (max-width:900px){.pp-offers{grid-template-columns:minmax(0,1fr)}}
+.cal-grid th{font-size:11px}
+/* the top bars are drawn by site.js: keep their place from the start, so the page doesn't jump down when they arrive */
+body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:141px}
+@media (max-width:1100px){body:has(>#app):not(:has(>.site-head))::before{height:149px}}
+@media (max-width:900px){body:has(>#app):not(:has(>.site-head))::before{height:162px}}
+#advisor:empty{min-height:900px}
+.ph-card-pic img{object-fit:cover} /* a wide picture in a square frame is trimmed, not squeezed */
+.md-book .hb-spread::after{display:none} /* a cover on its own has no fold down the middle */
+.fld input[type=checkbox],.fld input[type=radio]{width:auto;flex:none}
+.chk input[type=checkbox]{width:auto;flex:none}
+.hb-mark{opacity:1}.rv-mark{opacity:.8}
+.ws-q summary{padding:5px 0}
+#rx-where{font-size:16px!important}
+@media (min-width:861px) and (max-width:1100px){.hb-stage .look-nav.prev{left:-14px}.hb-stage .look-nav.next{right:-14px}} /* small laptops have no margin for the arrow to hang into */
+.ph-card-pic .ph-over{border:1.5px dashed var(--line);border-radius:8px;background:var(--surface-2,#f6f1e6)} /* on a card there is no painting behind it to show where the photo goes */
+.chips button{text-wrap:balance}
+.tapset button{text-wrap:balance}
+.st-sum dt.notice{text-transform:none;letter-spacing:0;font-size:13px}
+.fld textarea,#biz-line,#biz-msg{width:100%;box-sizing:border-box;font-family:var(--body);line-height:1.4;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+@media (min-width:861px){#biz-line,#biz-msg{font-size:15px}}
+/* Found a Hand: warm cream paper, the dark green of the drawings for the words */
+.bk-found-a-hand .spread,.bk-found-a-hand .spread .page,.book.bk-found-a-hand .spread .page.os-name{background:#f7ecd2;color:#17403c}
+.bk-found-a-hand .page h4{color:#17403c}.bk-found-a-hand .page .small{color:#3d5a54}
+.bk-found-a-hand .page .mo{color:#a33f0c;font-weight:700;opacity:1}
+.bk-found-a-hand .page .wt.at-t p.one{font-size:.66em;white-space:nowrap;color:#17302e}
+.bk-found-a-hand .page .wt.at-t:has(.one){left:2%;right:2%}
+.bk-found-a-hand .page.wide-r .wt.at-tl{right:40%}
+.bk-found-a-hand .page .wt.ink-light .mo{color:#f6b58f}
+/* There Is Nothing to See Here: a book that has taken its own pictures out. The frames are empty until the family's one picture. */
+.night-book .page.ns{position:relative;justify-content:center;background:#f7f4ee;color:#23302f}.night-book .page.ns p{font-size:1.45em;line-height:1.36;margin:0 0 .6em}.night-book .page.ns p.sm{font-size:.92em}
+.night-book .page.ns.c1{background:#e6ddd0;color:#3b3129}.night-book .page.ns.c2{background:#cfe0ea;color:#17364a}.night-book .page.ns.c3{background:#f2b632;color:#2d2105}.night-book .page.ns.c4{background:#1f4a5e;color:#ffd86b}
+.night-book .page.ns p.bg{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:3em;line-height:1;letter-spacing:-.02em;margin:0}
+.night-book .page.ns p.hi{font-family:"Fraunces",serif;font-weight:500;font-size:2.55em;line-height:1.14;margin:0;overflow-wrap:anywhere}
+.night-book .page.ns.li p{font-family:"Caveat",cursive;font-size:2em;line-height:1.25;margin:0 0 .25em}
+.night-book .page.ns.fr{align-items:center}.night-book .page.ns.fr .mt{width:64%;aspect-ratio:1;border:.55em solid #8a6a48;background:#fffdf8;box-shadow:inset 0 0 0 .12em #6d5236;display:grid;place-items:center;text-align:center}
+.night-book .page.ns.fr p.cp{font-size:1.05em;margin:.9em 0 0}.night-book .page.ns.fr .mt span{font-size:.95em;color:#6b6257}
+.night-book .page.ns.fr.one .ph-in-page{left:18%;right:auto;top:18%;width:64%;aspect-ratio:1;transform:none;box-sizing:border-box;border:.55em solid #8a6a48;box-shadow:inset 0 0 0 .12em #6d5236}.night-book .page.doing h4.nf{font-size:1.08em}.night-book .page.ns p.hi.lg{font-size:1.32em}
+.night-book .page.ns.front{background:#d9d3c7;color:#23302f}.night-book .page.ns.front h4{font-size:2.9em;line-height:1.06;color:#23302f;margin:0 0 .4em}.night-book .page.ns.front p{font-size:1.15em}
+/* Mother's Day and Father's Day: how many boys, how many girls */
+.fam-row{display:flex;flex-wrap:wrap;gap:12px 36px}
+.fam-n{display:grid;grid-template-columns:auto 48px 1.6em 48px;align-items:center;gap:10px;text-align:center}
+.fam-n span{font-weight:600;min-width:3em;text-align:left}
+.fam-n b{font:600 26px/1 Fraunces,Georgia,serif}
+.fam-n button{font:600 24px/1 var(--body);width:48px;height:48px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer}
+.fam-n button:disabled{opacity:.35;cursor:default}
+#fam .fam-out{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:center}
+.fam-cover{aspect-ratio:1;background:#1d5550;color:#fff;border-radius:4px 8px 8px 4px;padding:12%;display:flex;align-items:center;font:600 clamp(26px,3vw,34px)/1.1 Fraunces,Georgia,serif;overflow-wrap:anywhere}
+.fam-pic{width:100%;height:auto;border-radius:8px}
+.fam-sw~.fields .fld:has([data-k=Are]){display:none}
+.fam-sw{display:grid;gap:10px;margin:0 0 18px}.fam-sw .fam-out{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.fam-sw .fam-out p{margin:0}
+@media(max-width:640px){#fam .fam-out{grid-template-columns:minmax(0,1fr)}.fam-cover{aspect-ratio:3/2;padding:8%}}
+/* Our Bed: pale sea-gray paper, the blue-black line of the map for the words */
+.bk-our-bed .spread,.bk-our-bed .spread .page,.book.bk-our-bed .spread .page.os-name{background:#edf1ef;color:#22303f}
+.bk-our-bed .page h4{color:#22303f}.bk-our-bed .page .small{color:#4b5a68}
+.bk-our-bed .page .wt.at-bl,.bk-our-bed .page .wt.at-br{left:5%;right:5%;bottom:3.5%;font-size:.86em;text-align:center;text-wrap:balance;color:#1c2a38}
+.bk-our-bed .page .wt.at-tr{left:50%;right:4.5%;top:4%;font-size:.84em;text-align:right;text-wrap:balance}
+/* The Family Epic trips: the children's checks, everybody-pictures in layers, pictures still to be drawn, and who is the oldest */
+.hb-kid,.hb-panel .hb-kid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hb-window:has(.hb-kid),.hb-window:has(.hb-todo){position:relative}
+.hb-panel.fact{background:#fff repeating-linear-gradient(0deg,transparent 0 3.1cqw,#d9e6f2 3.1cqw 3.3cqw);border-color:#2b6f8f;padding:2.6cqw 3.4cqw;display:flex;flex-direction:column;justify-content:center;gap:1.4cqw;color:#1c2340}
+.hb-panel.fact b{font-family:"Bricolage Grotesque",sans-serif;font-size:3.2cqw;color:#17607f}
+.hb-panel.fact p{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:3.6cqw;line-height:1.28}
+.hb-panel.fact.big{gap:3.2cqw;padding:4cqw 6cqw}.hb-panel.fact.big b{font-size:4.2cqw;line-height:1.2}.hb-panel.fact.big p{font-size:4.1cqw}
+.hb-cap b{margin-right:.5em}
+.hb-todo{display:flex;height:100%;box-sizing:border-box;align-items:center;justify-content:center;text-align:center;padding:9cqw 4cqw 4cqw;font:italic 500 3cqw/1.3 "Source Serif 4",Georgia,serif;color:#46536b}
+.hb-panel:has(.hb-bub) .hb-todo{padding-bottom:14cqw}
+.hb-cast.many{padding:5% 8%}.hb-cast.many h4{margin-bottom:2.4cqw}.hb-cast.many ul{gap:1.8cqw 4cqw}.hb-cast.many .hb-face{width:15cqw;height:15cqw}.hb-cast.many li{gap:.6cqw}
+.hb-face:empty,.hb-face:has(.hb-todo){background:#dfe7ef}
+.fam-ord{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fam-ord span{font-weight:600;margin-right:4px}
+.fam-ord button{font:inherit;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer}
+.fam-ord button[aria-pressed=true]{border-color:#1d5550;background:#1d5550;color:#fff}
+.hb-panels.n3:has(>.wide:last-child)>.hb-panel:first-child:not(.wide){grid-row:auto}
+.hb-panels.n3:has(>.fact:last-child){grid-template-rows:1fr 1.08fr;grid-auto-rows:auto}
+.hb-cast.many{padding:5% 6%}.hb-cast.many ul{gap:3.4cqw 3cqw}.hb-cast.many li{flex-direction:row;gap:2cqw;align-items:flex-start}.hb-cast.many .hb-face{flex:none;width:12cqw;height:12cqw}.hb-cast.many li>div{min-width:0;overflow-wrap:anywhere}.hb-cast.many em{font-size:2.7cqw}.hb-cast.many small{font-size:3.1cqw}
+.hb-crop{position:absolute;inset:0;display:block}
+.hb-panels.headed{grid-template-rows:auto 1fr 1fr;grid-auto-rows:auto}.hb-head{grid-column:1/-1;margin:0;font-family:"Bricolage Grotesque",sans-serif;font-size:6cqw;line-height:1.1;color:#1c2340}.hb-head span{font-size:3.6cqw;font-weight:500;margin-left:.4em}
+/* the publisher's name at the foot of the title page; the words above it keep clear */
+.page.imprint{position:relative}.spread .page.imprint{padding-bottom:12%}
+.imprint::after{content:"Chimney Books"!important;margin:0!important;position:absolute;left:8%;right:8%;bottom:6.5%;font:500 clamp(7.5px,1.35cqi,12px)/1 var(--story);letter-spacing:.05em;opacity:.7;pointer-events:none}
+.hb-center.imprint::after{font-size:2.5cqw}
+.night-book .page.rd.imprint::after{left:11%;bottom:10%}
+.ppg .spread .page.imprint{padding-bottom:1.2in}.ppg .page.imprint::after{font-size:.19in;left:.72in;right:.72in;bottom:.7in}.ppg .page.rd.imprint::after{left:.95in;bottom:.9in}

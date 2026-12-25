@@ -1,6 +1,6 @@
 # Refund policy
 
-Every Hero House book is made for one family, so we show it to you before anything is printed.
+Every Chimney book is made for one family, so we show it to you before anything is printed.
 
 **Before we print.** You see every page with your names in it, and you get one free round of changes. Nothing prints until you tell us it looks right. If you change your mind before you approve the book, we refund the full order.
 

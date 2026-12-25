@@ -1,4 +1,4 @@
-/* Hero House Books motion (Jian, Dec 20: "cool effects" for parents who like them).
+/* Chimney Books motion (Jian, Dec 20: "cool effects" for parents who like them).
    Rules: only transform/opacity/clip-path/filter; strong ease-out for entrances; nothing on keyboard actions;
    hover effects only with a real mouse; prefers-reduced-motion gets fades only. */
 (function(){
@@ -329,7 +329,7 @@ ready(()=>{
     const n=items.length,track=document.createElement("div");track.className="hs-track";
     const books=items.map(it=>{const cv=COVERS[it.id]||[null,it.name,""],img=HAVE.has(it.id)?cv[0]:`assets/img/${it.id}-sm.webp`,sh=SHAPE[it.id]||[1,1],el=document.createElement("div");el.className=`hs-book${sh[0]>1?" wide":""}`;
       el.style.setProperty("--bk",it.color);el.style.setProperty("--aw",sh[0]);el.style.setProperty("--ah",sh[1]);
-      el.innerHTML=`<div class="hs-shadow"></div><div class="hs-tag" aria-hidden="true">${esc(it.kind)}</div><div class="hs-b" aria-hidden="true"><div class="f page"><b>${esc(cv[1])}</b><em>Hero House</em></div><div class="f spine"></div><div class="f edge"></div><div class="f bottom"></div><div class="f front"><b>${esc(cv[1])}</b><i data-bg="${img}"></i><small>${esc(cv[2])}</small><s></s></div></div>`;
+      el.innerHTML=`<div class="hs-shadow"></div><div class="hs-tag" aria-hidden="true">${esc(it.kind)}</div><div class="hs-b" aria-hidden="true"><div class="f page"><b>${esc(cv[1])}</b><em>Chimney Books</em></div><div class="f spine"></div><div class="f edge"></div><div class="f bottom"></div><div class="f front"><b>${esc(cv[1])}</b><i data-bg="${img}"></i><small>${esc(cv[2])}</small><s></s></div></div>`;
       track.appendChild(el);return el;}),inner=books.map(b=>b.querySelector(".hs-b")),shade=books.map(b=>b.querySelector(".hs-shadow")),tags=books.map(b=>b.querySelector(".hs-tag"));
     stage.prepend(track);
     /* covers load as they come near the middle, from the small copies (tools/covers); the full picture stands in if there isn't one */

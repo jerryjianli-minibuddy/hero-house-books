@@ -181,7 +181,7 @@ def lock(d, r, marks):
 
 # ---------------------------------------------------------------- online
 def git(d, *a, ok=False, text=None):
-    r = subprocess.run(['git', '-C', d, '-c', 'user.name=Hero House Books', '-c', 'user.email=noreply@anthropic.com', *a], input=text, capture_output=True, text=True)
+    r = subprocess.run(['git', '-C', d, '-c', 'user.name=Chimney Books', '-c', 'user.email=noreply@anthropic.com', *a], input=text, capture_output=True, text=True)
     if r.returncode and not ok: die(f'git {a[0]}: ' + r.stderr.strip()[-300:])
     return r.stdout.strip() if not r.returncode else None
 

@@ -1,4 +1,4 @@
-/* Hero House Books: a bookshop with a front window. Wide margins, books shown open as spreads, quotes in the speaker's own hand. */
+/* Chimney Books: a bookshop with a front window. Wide margins, books shown open as spreads, quotes in the speaker's own hand. */
 :root{
   --bg:#f6f7fb; --surface:#ffffff; --ink:#1c2340; --muted:#5d6482; --line:#dfe2ee;
   --accent:#0f7c86; --accent-ink:#ffffff; --sun:#f2a900; --sun-soft:#fff3cf; --teal-soft:#dff2f3; --paper:#fffdf7;
@@ -2169,3 +2169,10 @@ html.motion-full .hs .lede{animation:fadeUp .8s .35s var(--ease-out) both}html.m
 .bk-two-mints .page.wide-l .wt.at-tl{right:6%}
 .bk-two-mints .page.wide-r .wt.at-tr:has(.pcl){left:9%;right:43%;top:36%}
 .bk-two-mints .page .wt p.pcl{font-size:1.5em;line-height:1.35}
+
+/* Chimney Books logo: the book-with-a-fireplace mark and its lettering, both drawn as shapes */
+.brand{gap:.42em;font-size:23px;color:var(--brand)}
+.brand svg.bm{width:auto;height:1.6em;flex:none;filter:none}
+.brand svg.bw{width:auto;height:1.53em;flex:none;margin-top:.12em}
+.foot-brand .brand{color:var(--cream)}
+.site-head .brand svg.bm{width:auto;height:1.6em}.site-head .brand svg.bw{width:auto;height:1.53em}

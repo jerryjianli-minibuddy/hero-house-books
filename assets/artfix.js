@@ -1,4 +1,4 @@
-/* Hero House Books: turns a parent's phone photo of a drawing into a clean, flat, gallery-ready scan.
+/* Chimney Books: turns a parent's phone photo of a drawing into a clean, flat, gallery-ready scan.
    Runs in the browser (and in Node for tests) with no libraries and nothing uploaded.
    Steps: find the paper (its color against the table), fit its four edges even when a hand or fold hides a corner,
    undo the tilt and perspective, take any hand reaching in from outside back out, flatten shadows and fold shading,

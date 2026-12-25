@@ -1,4 +1,4 @@
-/* Hero House Books: museum placards for My First Art Book. Each piece gets a title, a line like "Maya, age 5 · Crayon on paper"
+/* Chimney Books: museum placards for My First Art Book. Each piece gets a title, a line like "Maya, age 5 · Crayon on paper"
    and a short curator's note in one of three tones: funny, sweet or museum-serious. The note is built from what the art shows
    (its main colors and medium, read from the cleaned photo) and one optional tap from the parent (what it is).
    Rule for every line here: the joke is on grown-ups, critics, clocks and the art world, never on the child or the drawing. */

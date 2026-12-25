@@ -1,4 +1,4 @@
-/* Hero House Books sample art. Every person and drawing here is made up. */
+/* Chimney Books sample art. Every person and drawing here is made up. */
 (function(){
 const P={red:"#e5484d",org:"#f28c28",yel:"#f5c518",grn:"#3fa34d",blu:"#2f6fdb",pur:"#8a4fd1",brn:"#8a5a33",blk:"#2b2540",pnk:"#f26fa8",sky:"#8fd3ff",
   skin1:"#f1c7a3",skin2:"#c98d5f",skin3:"#8d5a3b",hair1:"#3b2a20",hair2:"#c9a26b",hair3:"#7a7a7a",teal:"#0f7c86",sun:"#f2a900",cream:"#fffdf7",navy:"#1c2340",sea:"#7cc6d6",sand:"#f3dcae",leaf:"#5aa469",dusk:"#f6b8a0",night:"#26305e"};

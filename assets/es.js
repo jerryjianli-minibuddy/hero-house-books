@@ -356,7 +356,7 @@ g["carry"]={name:"Que alguien le cargue",forLine:"Para la hora de dormir, de 2 a
   [{img:"c5",lay:"s"},{html:`<p>{A} cargó a {Kid}, y {Kid} cargó a {Toy}, y {Toy} cargó al pato, y el pato cargó un vaso de agua. Lleno.</p><p>Que nadie respire.</p><p>Un. Escalón. <i>Plic.</i></p>`}],
   [{img:"c6{PetImg}",lay:"s"},{html:`<p>"Espera", dijo {Kid}.</p><p>"Qué", dijo {A}.</p><p>{D} estaba al pie de la escalera. {D} también tenía demasiado sueño para caminar.</p>`}],
   [{img:"c7",lay:"s",wide:"l"},{img:"c7",lay:"s",wide:"r",html:`<p class="snd">Arriba.</p><p>Uno. Dos. Tres.</p><p>... Cuatro.</p>`,at:"tl",ink:"dark"}],
-  [{img:"c8",lay:"s",wide:"l"},{img:"c8",lay:"s",wide:"r",html:`<p>Alto. Paren todo.</p><p>{A} se sentó en el escalón cuatro.</p>`,at:"tl",ink:"dark"}],
+  [{img:"c8",lay:"s",wide:"l"},{img:"c8",lay:"s",wide:"r",html:`<p>—Paren todo —dijo {Kid}.</p><p>{A} se&nbsp;sentó.</p>`,at:"tl",ink:"dark"}],
   [{html:`<p>"{Kid}", dijo {A}, "tengo demasiado sueño para caminar."</p>`},{img:"c9",lay:"s"}],
   [{img:"c10",lay:"s"},{html:`<p>{Kid} se bajó.</p><p>{Kid} se tomó el agua. Ya pesaba menos.</p><p>"A ver, equipo", dijo {Kid}. "Un paquete, {A}, para la cama. Doblen bien las rodillas."</p>`}],
   [{img:"c11{PetImg}",lay:"s",wide:"l"},{img:"c11{PetImg}",lay:"s",wide:"r"}],

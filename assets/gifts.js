@@ -620,7 +620,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"c5",lay:"s"},{html:`<p>So {A} carried {Kid}, and {Kid} carried {Toy}, and {Toy} carried the duck, and the duck carried a cup of water. Full.</p><p>Nobody breathe.</p><p>One. Stair. <i>Drip.</i></p>`}],
   [{img:"c6{PetImg}",lay:"s"},{html:`<p>"Wait," said {Kid}.</p><p>"What," said {A}.</p><p>{D} was lying at the bottom of the stairs. {D} was too tired to walk, too.</p>`}],
   [{img:"c7",lay:"s",wide:"l"},{img:"c7",lay:"s",wide:"r",html:`<p class="snd">Hup.</p><p>One. Two. Three.</p><p>... Four.</p>`,at:"tl",ink:"dark"}],
-  [{img:"c8",lay:"s",wide:"l"},{img:"c8",lay:"s",wide:"r",html:`<p>Stop the job.</p><p>{A} sat down on stair four.</p>`,at:"tl",ink:"dark"}],
+  [{img:"c8",lay:"s",wide:"l"},{img:"c8",lay:"s",wide:"r",html:`<p>"Stop the job," said {Kid}.</p><p>{A} sat&nbsp;down.</p>`,at:"tl",ink:"dark"}],
   [{html:`<p>"{Kid}," said {A}, "I'm too tired to walk."</p>`},{img:"c9",lay:"s"}],
   [{img:"c10",lay:"s"},{html:`<p>{Kid} got down.</p><p>{Kid} drank the water. That was lighter already.</p><p>"All right, team," said {Kid}. "One {A}, going to bed. Lift with your knees."</p>`}],
   [{img:"c11{PetImg}",lay:"s",wide:"l"},{img:"c11{PetImg}",lay:"s",wide:"r"}],

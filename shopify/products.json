@@ -1422,6 +1422,62 @@
   }
  },
  {
+  "handle": "somebody-carry-nora",
+  "input": {
+   "title": "Somebody Carry Nora",
+   "handle": "somebody-carry-nora",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "bedtime",
+    "book"
+   ],
+   "descriptionHtml": "<p>Too tired to walk to bed. So somebody carries the child, who carries the bunny, who carries the duck, who carries a full cup of water, up ten stairs.</p><p><strong>Hardcover, 8.5 × 8.5 in, 40 pages, for ages 2 to 4</strong></p><p>There&rsquo;s a year when no child can climb the stairs, and every child can run back down them. This is about that year. You&rsquo;ll count to ten together, and you&rsquo;ll both know who&rsquo;s really tired.</p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name and age, who carries them, and what the bunny is called. Add your own photo and words if you like.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>Ten stairs to count, in several tries</li><li>Your own pet, too tired to walk</li><li>The bunny&rsquo;s real name</li><li>Their signature on the delivery slip</li><li>Your photo and your own words, and one more thing that has to come to bed</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and the story reads fine without it.</p><p><strong>We don&rsquo;t have stairs.</strong><br>Most children know stairs anyway, and they work fine with a couch.</p><p><strong>Does the grown-up look like us?</strong><br>The face never shows, so it can be anybody.</p><p><strong>Does the child look like mine?</strong><br>You pick the skin tone. A toy hard hat covers the hair.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p><p><strong>Is it in Spanish too?</strong><br>Yes, the whole book can be written in Spanish at the same price.</p>",
+   "seo": {
+    "title": "Somebody Carry Nora | Chimney Books",
+    "description": "A personalized bedtime book for ages 2 to 4. Somebody has to carry your child up to bed, along with a bunny, a duck, a cup of water and your own pet."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/carry.webp",
+     "alt": "The book Somebody Carry Nora on a nightstand beside a warm lamp, with a copy open to a picture from the story",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "good-dad",
   "input": {
    "title": "Good Dad!",

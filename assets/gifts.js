@@ -1059,7 +1059,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"h13"},{html:`<p>{KL} climbed up. The big chair was lumpier than usual.</p><p>"{Host}," whispered {KL}, "you're sitting on my shoe."</p><p>"I know," whispered {Host}.</p>`}],
   [{img:"h14",wide:"l"},{img:"h14",wide:"r",html:`<p class="hall">"Did you find it, {KL}?"<br>called the grown-ups.</p><p>"No," said {KL}.</p>`,at:"t",ink:"dark"}],
   [{img:"h15"},{html:`<p>They sat on it together. Outside, a car was already warming up.</p><p>{Host} stopped humming.</p>`}],
-  [{img:"h16"},{html:`<p>Then {KL} pulled out the shoe and put it on. It was the wrong foot, but it was on.</p><p>And {KL} took off one mitten, and pushed it down deep, where the shoe had been.</p><p>"I'll have to come back for that," said {KL}.</p>`}],
+  [{img:"h16"},{html:`<p>Then {KL} pulled out the shoe and put it on. It was the wrong foot, but it was on.</p><p>And {KL} took a mitten out of a pocket, and pushed it down deep, where the shoe had been.</p><p>"I'll have to come back for that," said {KL}.</p>`}],
   [{img:"h17"},{html:`<p>{Host} waved from the porch until the last car was very small.</p><p>"Good-bye, {KL}!" yelled {Host}. "Good-bye, {Elders}!"</p><p>Then it was quiet, and {Host} went in to make some toast.</p>`}],
   [{img:"h18-{nn}"},{html:`<p>{LeftThings}</p><p>{KL}'s mitten was in the big chair.</p><p>{Host} left everything right where it was.</p>`}]
  ]}},

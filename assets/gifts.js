@@ -2352,7 +2352,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 }
 ,
 {
- id:"found-a-hand", draft:true, set:"baby", pick:"For the first birthday: a full report on a very busy year", back:"It has been a big year for {Baby}. The lamp has been looked at. The spoon has been dropped. Hands have been found.", gcopy:true, name:"Found a Hand", short:"Luna Found a Hand",
+ id:"found-a-hand", set:"baby", pick:"For the first birthday: a full report on a very busy year", back:"It has been a big year for {Baby}. The lamp has been looked at. The spoon has been dropped. Hands have been found.", gcopy:true, name:"Found a Hand", short:"Luna Found a Hand",
  photo:"The book Luna Found a Hand on a nightstand under a lamp, a baby in a white cap staring at one open hand on its cover, with a copy open to a page inside",
  tags:["parents","grandparents","kids"], forLine:"For a first birthday, ages 0 to 3", card:"kidBaby",
  tagline:"A baby's first year, written up as a very serious report. Found a hand. Lost the hand. Found it again; it may be the same one. Most of the book is funny. The last hand isn't.",
@@ -2651,14 +2651,14 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 {
  id:"picked-us", draft:true, set:"pets", pick:"For an adopted cat, told by the cat, who was doing the interviews", back:"The position was: a family. It was full time. {Cat} was hiring.", gcopy:true, name:"The Cat Who Was Hiring", short:"Pickle Was Hiring",
  tags:["kids","parents"],
- forLine:"For an adopted cat and their child, ages 4 to 8",
+ forLine:"For an adopted cat and their child, ages 6 to 9",
  card:"pet",
  tagline:"People think they go to the shelter to pick out a cat. The cat would like to explain what really happened. There were interviews. Most of them went badly.",
  price:39.99,
  priceNote:"Hardcover, 8.5 × 8.5 in, 44 pages, one story",
  pair:[["A copy for the shelter","They'll want to know how it turned out."],["All About Our Pet","The book of who {he} is now."]],
- facts:[["Who buys it","Anybody who was chosen by a cat"],["The moment","Adoption day, the day a year later, a birthday"],["Best for kids aged","4 to 8, and every grown-up with cat hair on"],["You see it first","Every page, with one free round of changes"]],
- fit:{occ:["pet","birthday","holidays","just"], to:["child","family"], from:["me","family","mekids"], ages:[4,8]},
+ facts:[["Who buys it","Anybody who was chosen by a cat"],["The moment","Adoption day, the day a year later, a birthday"],["Best for kids aged","6 to 9, and every grown-up with cat hair on"],["You see it first","Every page, with one free round of changes"]],
+ fit:{occ:["pet","birthday","holidays","just"], to:["child","family"], from:["me","family","mekids"], ages:[6,9]},
  time:{collect:0, make:3, needs:"the cat's name and color, your child's name, and what the shelter called the cat"},
  fields:[{k:"Cat", label:"The cat's name", def:"Pickle"},{k:"Sex", label:"The cat is a", type:"select", opts:["Boy","Girl"], def:"Boy"},{k:"Fur", label:"The cat's color", type:"select", lay:"j:pj", opts:["Gray","Orange","Black","White"], sw:{Gray:"#8d8f94", Orange:"#d98a3d", Black:"#2f2d2e", White:"#efebe2"}, def:"Gray"},{k:"Kid", label:"Who the cat picked", def:"Nora"},{k:"Old1", label:"What the cat was called before", def:"Number 14"},{k:"Grown", label:"The grown-up who signed the papers", def:"Dad"},{k:"KidIs",label:"The one the cat picked is a",type:"select",opts:["Girl","Boy","Just use the name"],def:"Girl"},{k:"Skin", label:"The family's skin", type:"select", opts:["Light","Tan","Brown","Deep brown"], def:"Light"}],
  spots:[{k:"ded", ratio:1, inch:4.7, name:"A photo on the first page", note:"Your cat, looking like the one in charge."},{k:"ded", max:120, name:"Your words on the first page", note:"They go under the photo.", def:"Approved by {Cat}."},{k:"want", max:120, stop:true, name:"What the cat was looking for in a family", note:"The words before it: \"I wanted\".", def:"a fireplace, some fish and a quiet person with no plans."},{k:"comp", max:140, stop:true, name:"The cat's real complaints about your house", note:"The words before it: \"I have some complaints. \"", def:"The food comes in the same bowl every day. There is a door I'm not allowed behind."},{k:"end", ratio:1, inch:8.75, name:"A photo for the end", note:"{Cat} and {Kid}."},{k:"end", max:240, name:"Your last words, across from that photo", note:"Write it as the cat.", def:"You may stay."}],

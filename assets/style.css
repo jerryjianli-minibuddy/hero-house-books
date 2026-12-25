@@ -320,6 +320,7 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .hb-sketch .hb-a{color:#262b40}
 .hb-sketch .hb-who{color:#c95c45}
 .hb-sketch .r .hb-side .hb-who{color:#2f6f6b}
+.hb-sketch .hb-pair .hb-a~.hb-who{color:#2f6f6b}
 .hb-sketch .t-cover,.hb-sketch .t-back{background:#e4efeb radial-gradient(circle at 75% 18%,rgba(255,255,255,.55),transparent 60%)}
 .hb-sketch .hb-booktitle{font-family:var(--story);font-weight:600;letter-spacing:-.01em;color:#262b40}
 .hb-sketch .hb-window{background:#fbf8f2;padding:1.6cqw;box-shadow:0 1cqw 2.6cqw rgba(30,40,50,.16)}

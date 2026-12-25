@@ -6,7 +6,7 @@
 /* ---------- what each book is like ---------- */
 const list=s=>s.split(" ");
 const TONE={
-  funny:list("same-age goat-reason big-bedtime not-a-hat nervous-food best-loser loudest-no illustrator voted-to-keep oldest-quits all-did-it cant-find-shoe used-to-be-quiet never-bremen three-houses put-him-back in-the-hair terribly uh-oh sit-down fairest still-up eight-oh-one heard-half boring-day our-words call-back you-asleep clang a-pear socks shh family-epic in-my-words coach-rules you-were-right applause starts-with-u thank-you-coach each-other keys-asleep one-question wave disappear very-old just-a-minute"),
+  funny:list("same-age goat-reason big-bedtime not-a-hat nervous-food best-loser loudest-no illustrator voted-to-keep oldest-quits all-did-it cant-find-shoe used-to-be-quiet never-bremen three-houses put-him-back in-the-hair terribly uh-oh sit-down fairest still-up doctor-now eight-oh-one heard-half boring-day our-words call-back you-asleep clang a-pear socks shh family-epic in-my-words coach-rules you-were-right applause starts-with-u thank-you-coach each-other keys-asleep one-question wave disappear very-old just-a-minute"),
   warm:list("goat-reason old-house very-old call-back step-over two-mints applause starts-with-u just-a-minute voted-to-keep cant-find-shoe tell-you-something everybodys-here grandpas-stories two-sides the-year-you-were far-youve-come our-pet socks goodnight-goes welcome-baby thank-you-coach again in-my-words used-to-be-quiet"),
   calm:list("goodnight goodnight-goes goes-first other-sock keys-asleep big-bedtime first-big-bedtime night-shift old-house disappear wave")};
 /* books that only make sense for one situation: never shown unless an answer asked for them */
@@ -27,7 +27,8 @@ const NEED=[
   ["hard","Something they're stuck on","",{"boring-day":3,"loudest-no":3,"night-shift":3,"nervous-food":3,"one-second-ouch":3,"best-loser":3,"not-a-hat":3,illustrator:3}],
   ["birthday","A birthday","It works as a birthday present",{"the-year-you-were":9,shh:5,"goat-reason":3,"best-loser":2,goodnight:2,"family-epic":2}],
   ["newsib","A new baby is on the way","It's for a child who is about to be a big brother or sister",{"big-sibling":12,clang:6}],
-  ["laugh","Just to laugh together","It's a funny one",{illustrator:6,"put-him-back":5,"in-the-hair":5,terribly:4,"uh-oh":4,"sit-down":4,fairest:4,"still-up":4,"nervous-food":3,"a-pear":5,"goat-reason":5,"not-a-hat":2,"best-loser":3,"family-epic":5,"keys-asleep":4,disappear:4,"eight-oh-one":4,"boring-day":2,wave:4}],
+  ["laugh","Just to laugh together","It's a funny one",{illustrator:6,"put-him-back":5,"in-the-hair":5,terribly:4,"uh-oh":4,"sit-down":4,fairest:4,"still-up":4,"doctor-now":4,"nervous-food":3,"a-pear":5,"goat-reason":5,"not-a-hat":2,"best-loser":3,"family-epic":5,"keys-asleep":4,disappear:4,"eight-oh-one":4,"boring-day":2,wave:4}],
+  ["job","They want to be a doctor","It gives them the job right away",{"doctor-now":14}],
   ["school","The end of a school year","It fits the end of a school year",{"far-youve-come":10,"fridge-gallery":9,applause:8,"the-year-you-were":5}],
   ["art","A pile of their drawings","It's made from their drawings",{"fridge-gallery":14,illustrator:7,"in-my-words":2}],
   ["trip","A family trip","It's about a family trip",{"family-epic":14,"starts-with-u":11}],
@@ -45,7 +46,7 @@ const BED=[
   ["fine","Bedtime goes fine. We just love a story",{"goat-reason":7,goodnight:3,"other-sock":3,disappear:4,"keys-asleep":4,"heard-half":3,"goodnight-goes":3}]];
 const HARD=[
   ["bye","Saying goodbye at school",{"boring-day":14}],["no","Big feelings and a loud no",{"loudest-no":14}],["dark","The dark",{"night-shift":14,"goes-first":3}],["monster","Monsters",{illustrator:13,"night-shift":8}],
-  ["potty","The potty",{"not-a-hat":14}],["lose","Losing a game",{"best-loser":14}],["shot","A shot at the doctor's",{"one-second-ouch":14}],["food","New food",{"nervous-food":14}],["sleep","Going to sleep",{goodnight:8,"goes-first":7,"one-question":7,"just-a-minute":7,"eight-oh-one":7,"keys-asleep":6,disappear:5,"night-shift":5}],
+  ["potty","The potty",{"not-a-hat":14}],["lose","Losing a game",{"best-loser":14}],["shot","A shot at the doctor's",{"one-second-ouch":14,"doctor-now":6}],["food","New food",{"nervous-food":14}],["sleep","Going to sleep",{goodnight:8,"goes-first":7,"one-question":7,"just-a-minute":7,"eight-oh-one":7,"keys-asleep":6,disappear:5,"night-shift":5}],
   ["fight","Fighting with a brother or sister",{"very-old":13,"oldest-quits":9,"each-other":8,"best-loser":3}]];
 const TONES=[["funny","Make us laugh"],["warm","Make me tear up a little"],["calm","Slow and quiet"]];
 const OCC=[["birthday","A birthday"],["mothers","Mother's Day"],["fathers","Father's Day"],["grandparent","Grandparents Day"],["anniversary","An anniversary"],["valentines","Valentine's Day"],["holidays","The holidays"],["lunar","Lunar New Year"],["schoolyear","The end of the school year"],["retirement","A retirement or farewell"],["graduation","A graduation"],["just","Just because"]];

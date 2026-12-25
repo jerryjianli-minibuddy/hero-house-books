@@ -121,7 +121,7 @@ function vars(g,given){
     Object.assign(o,{sweet:o.Sweet.charAt(0).toLowerCase()+o.Sweet.slice(1),FightText:F[0],BackText:a("And then I saw the crooked tree.")+b(F[1])+a("{Sib2}! We'd <i>been</i> there!")+b("Birds can't eat that.")});}
   if(g.id==="red-knew"||g.id==="crumbs-home"||g.id==="old-house"||g.id==="goat-reason")o.SkinKey={Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"";
   /* one-child tales told by a bystander (tale:true in gifts.js) */
-  if(g.set==="jobs")o.KID=o.Kid.toUpperCase();
+  if(g.set==="jobs"){o.KID=o.Kid.toUpperCase();if(o.Band)o.Bands=String(o.Band).toLowerCase();}
   if(g.tale)Object.assign(o,{KID:o.Kid.toUpperCase(),pie:(o.Pie||"").toLowerCase(),apie:(/^[aeiou]/i.test(o.Pie||"")?"an ":"a ")+(o.Pie||"").toLowerCase(),breakfast:(o.Breakfast||"").toLowerCase(),where:(o.Where||"").toLowerCase(),cold:(o.Cold||"").toLowerCase(),bother:(o.Bother||"").toLowerCase(),SkinKey:{Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"",Copy:/^Grand/.test(o.Grown)?"Mom and Dad":"Grandma and Grandpa",CopyShort:/^Grand/.test(o.Grown)?"Mom & Dad":"Grandma & Grandpa"});
   if(g.id==="three-houses")o.soup=o.Soup.toLowerCase();
   if(g.id==="never-bremen")o.shush=o.Shush.toLowerCase();

@@ -125,7 +125,7 @@ In Loving Memory: `memory:true` in its book.js (and `mem:true` in gifts.js) send
 
 Print it with the same command, `node make-story-book.mjs order.json out`. The order's `words` and `photos` use the spots' keys (`HHPhotos.order()` on the site gives them), plus `"style":"sketch"` or `"classic"`. Our example answers never print: an answer, caption or photo page left empty stops the order and is listed by name. A drawing or the cover picture may stay.
 
-A sibling book with a page for every child changes length with the family: `pagesBy:{2:42,3:46,4:46,5:48}` in `gifts.js` gives the printed page count for each number of children. Without it the count comes from `priceNote`.
+A sibling book with a page for every child changes length with the family: `pagesBy:{2:40,3:44,4:46,5:48}` in `gifts.js` gives the printed page count for each number of children. Without it the count comes from `priceNote`.
 
 ## Made-for-you stories with the family's own photos and words
 

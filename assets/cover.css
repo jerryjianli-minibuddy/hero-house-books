@@ -40,3 +40,5 @@
 .cv .back p{margin:0;max-width:5.6in;font:400 .27in/1.5 var(--story)}.cv .back p.m{font-size:.18in;opacity:.8}
 .cv .sp{display:flex;align-items:center;justify-content:center}
 .cv .sp span{writing-mode:vertical-rl;text-orientation:sideways;font:600 .13in/1 var(--display);white-space:nowrap}
+/* white tile, blue brush */
+.cv.tile .back,.cv.tile .sp{background:#f1f1ec;color:#1f3157}.cv.tile .front h1{color:#1f4a9a}

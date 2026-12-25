@@ -1417,6 +1417,10 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .fld[hidden]{display:none!important}
 .sib-lines{display:flex;flex-direction:column;gap:.55em;margin-top:1em}
 .sib-lines span{display:flex;align-items:flex-end;gap:.5em;font-size:.8em;line-height:1.1}.sib-lines i{flex:1;order:2;min-width:35%;border-bottom:1.5px solid currentColor;opacity:.55}
+/* white glazed tile: the word pages take the white of the pictures, the words the blue of the brush */
+.tile-book .spread,.tile-book .spread .page{background:#f1f1ec;color:#1f3157}
+.tile-book .page.art-page svg.name-tags{filter:none}
+.tile-book .page h4,.tile-book .page .gn-last{color:#1f4a9a}.tile-book .page .small{color:#55617c}
 /* chalk on black paper: the word pages take the black of the pictures */
 .chalk-book .spread,.chalk-book .spread .page{background:#141414;color:#f3ead6}
 .chalk-book .page h4{color:#f2c65a}.chalk-book .page .small{color:#cfc6b2}

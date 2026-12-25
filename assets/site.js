@@ -404,6 +404,8 @@ function storyPage(g,o,p,base){if(p.part!==undefined&&g.parts)return storyPage(p
    Names set inside a picture stay only where the order gives their place again: order.tags = {"p17":[...]} (same form as tags). */
 function customGift(g,order){const T=order&&order.tags||{};return Object.assign({},g,{sample:Object.assign({},g.sample,{spreads:g.sample.spreads.map(s=>s.map(p=>{if(!p||!p.img)return p;const q=Object.assign({},p);delete q.lay;delete q.tags;const t=T[String(p.img).split("-")[0]]||T[p.img];if(t)q.tags=t;return q;}))})});}
 /* long names or a long answer: shrink a page's words a little so nothing is cut off; returns the smallest size used */
+/* books without a story layout of their own: shrink only a page whose words really leave it (a title with a very long name, a full page) */
+function pageFit(rootEl){rootEl.querySelectorAll(".page:not(.img-page):not(.ph-full):not(.ph-page)").forEach(x=>{if(!x.clientHeight||x.querySelector(":scope > svg.big,:scope > .huge"))return;x.style.fontSize="";const base=parseFloat(getComputedStyle(x).fontSize),r=x.getBoundingClientRect(),over=()=>{const t=document.createRange();t.selectNodeContents(x);return [...x.children].some(c=>{if(getComputedStyle(c).position==="absolute")return false;t.selectNodeContents(c);const b=t.getBoundingClientRect();return b.width&&(b.top<r.top||b.bottom>r.bottom||b.left<r.left-1||b.right>r.right-r.width*.02);});};for(let k=1;k>.6&&over();)x.style.fontSize=base*(k-=.04)+"px";});}
 function storyFit(rootEl){let least=1;rootEl.querySelectorAll(".page:not(.img-page):not(.ph-full)").forEach(x=>{x.style.removeProperty("--fit");for(let k=1;k>.6&&x.clientHeight&&x.firstElementChild&&x.firstElementChild.getBoundingClientRect().top<x.getBoundingClientRect().top+x.clientHeight*.045;){x.style.setProperty("--fit",k-=.04);least=Math.min(least,k);}});
   /* words on a picture stay in their own half of the page */
   rootEl.querySelectorAll(".page.has-wt").forEach(x=>{const w=x.querySelector(".wt");x.style.removeProperty("--fit");for(let k=1;k>.6&&x.clientHeight&&(w.offsetHeight>x.clientHeight*.5||w.scrollWidth>w.clientWidth+1);){x.style.setProperty("--fit",k-=.04);least=Math.min(least,k);}});return least;}
@@ -433,7 +435,7 @@ function book(el,g,given,opt){
   let one=false,q=0,P=n*2;
   function show(){const s=SP[i];(SP[i+1]||[]).forEach(p=>lays(p).forEach(u=>{new Image().src=u;}));if(g.parts){const m="bedtime night-book big-words day-book bleed-book pen-book paper-book ink-book chalk-book tile-book wall-book tissue-book".split(" ");el.classList.remove(...m,...[...el.classList].filter(c=>/^bk-/.test(c)));el.classList.add(...storyCls(g,s[1]).split(" "));}sp.classList.toggle("one",one);sp.innerHTML=one?page(s[q%2]||s[0]):s.map(page).join("");
     /* measured again once the story font is in: the stand-in font is wider and would shrink the words for nothing */
-    if(g.sample.night){storyFit(sp);if(document.fonts)document.fonts.ready.then(()=>storyFit(sp));}
+    const fit=()=>{if(g.sample.night)storyFit(sp);pageFit(sp);};fit();if(document.fonts)document.fonts.ready.then(fit);
     lab.textContent=one?L(`Page ${q+1} of ${P}`,`Página ${q+1} de ${P}`):L(`Spread ${i+1} of ${n}`,`Páginas ${i+1} de ${n}`);
     b.disabled=one?q===0:i===0;f.disabled=one?q===P-1:i===n-1;
     /* on a book's own page the names and choices sit under the sample, so "above" becomes a link down to them */
@@ -1021,14 +1023,14 @@ function photoPanel(el,g,given){HHPhotos.book=g.id;LAST_GIVEN=given;
       d.querySelector("summary b").textContent=GR[k]?plain(fill(GR[k],o)):`${l[0].ch}. ${spotName(l[0],o)}`;const ab=d.querySelector("[data-ask]");if(ab){const h=TM?teamAsk(o,g):askBox(o,g);if(ab._h!==h){ab._h=h;ab.innerHTML=h;}const last=l.reduce((m,s)=>HHPhotos.words(s.k)||HHPhotos.words(s.by)?s.n:m,0);d.querySelectorAll("[data-mem]").forEach(c=>c.hidden=+c.dataset.mem>Math.max(3,last+1));}
       d.querySelector("summary small").textContent=k==="team"?`${l.filter(s=>s.k[0]==="t"&&s.n<=+o.Size&&HHPhotos.words(s.k)).length} of ${o.Size} ${HHTeam.kind(g).need?`have a ${HHTeam.kind(g).need}`:"have their own line"}`:k==="mem"?L(`${n} so far`,`${n} hasta ahora`):L(`${n} of ${l.length}`,`${n} de ${l.length}`);const m=d.querySelector(":scope>.notice");if(m)m.textContent=plain(fill(GN[k],o));
       });names();};
-  const hint=()=>ws.forEach(w=>{const s=wordSpot(g,w.dataset.wk);w.placeholder=TM&&s.n?(s.def?`Like: ${plain(fill(s.def,V(g,given)))}`:""):s.tale?L("Start anywhere.","Empieza por donde quieras."):s.qk&&HHPhotos.words(s.qk)?MB?"":L("What did they say?","¿Qué dijo?"):plain(fill(L(s.def,s.defEs),V(g,given)));});const alts=()=>el.querySelectorAll("[data-alts]").forEach(d=>{const s=wordSpot(g,d.dataset.alts),now=HHPhotos.words(s.k).trim(),h=`<small>${s.pick?L("Tap the one that's true, or write your own.","Toca la que sea verdad, o escribe la tuya."):L("Or tap one of ours.","O toca una de las nuestras.")}</small>`+altsOf(g,s).map(t=>`<button type="button" aria-pressed="${t===now}" data-alt>${esc(t)}</button>`).join("");if(d._h!==h){d._h=h;d.innerHTML=h;}});draw();hint();alts();
+  const hint=()=>ws.forEach(w=>{const s=wordSpot(g,w.dataset.wk);w.placeholder=TM&&s.n?(s.def?`Like: ${plain(fill(s.def,V(g,given)))}`:""):s.tale?L("Start anywhere.","Empieza por donde quieras."):s.qk&&HHPhotos.words(s.qk)?MB?"":L("What did they say?","¿Qué dijo?"):plain(fill(L(s.def||"",s.defEs||s.def||""),V(g,given)));});const alts=()=>el.querySelectorAll("[data-alts]").forEach(d=>{const s=wordSpot(g,d.dataset.alts),now=HHPhotos.words(s.k).trim(),h=`<small>${s.pick?L("Tap the one that's true, or write your own.","Toca la que sea verdad, o escribe la tuya."):L("Or tap one of ours.","O toca una de las nuestras.")}</small>`+altsOf(g,s).map(t=>`<button type="button" aria-pressed="${t===now}" data-alt>${esc(t)}</button>`).join("");if(d._h!==h){d._h=h;d.innerHTML=h;}});draw();hint();alts();
   el.addEventListener("click",e=>{const b=e.target.closest("[data-alt]");if(b){const s=wordSpot(g,b.parentNode.dataset.alts);HHPhotos.setWords(s,b.textContent);ws.forEach(w=>{if(w.dataset.wk===s.k)w.value=b.textContent;});}});
   const players=TM?HHTeam.wire(el,g,()=>V(g,given),n=>{given.Size=String(n);document.querySelectorAll('select[data-k="Size"]').forEach(s=>{s.value=String(n);s.dispatchEvent(new Event("input",{bubbles:true}));});}):()=>{};
   document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.k&&el.isConnected){hint();draw();players();}});
   el.addEventListener("click",e=>{const b=e.target.closest("[data-unseal]");if(b)HHPhotos.unseal(sideSpots(g,b.dataset.unseal).map(s=>s.k));});
   el.addEventListener("input",async e=>{const t=e.target;if(!t.hasAttribute("data-inside")||!t.value.trim())return;const m=t.parentNode.querySelector(".side-in");try{const r=await openSide(g,t.value);HHPhotos.seal(r.words);}catch(x){m.textContent=sideErr(x);}});
   /* other questions to ask, made when the box is opened so they use the names typed so far */
-  el.addEventListener("toggle",e=>{const d=e.target;const box=d.open&&d.matches&&d.matches(".ws-q")&&d.querySelector(".ws-more:not([data-ideas])");if(!box)return;const o=V(g,given);box.innerHTML=(TL?taleQ(o):MB?memQ(o,g):moreQ(o)).map(q=>`<button type="button" class="btn ghost" data-q>${fill(q,o)}</button>`).join("");},true);
+  el.addEventListener("toggle",e=>{const d=e.target;const box=d.open&&d.matches&&d.matches(".ws-q")&&d.querySelector(".ws-more:not([data-ideas])");if(!box)return;const o=V(g,given);box.innerHTML=(TL?taleQ(o):MB?memQ(o,g):TM?moreQ(o).slice(1):moreQ(o)).map(q=>`<button type="button" class="btn ghost" data-q>${fill(q,TM?Object.assign({},o,{Rel:o.Coach}):o)}</button>`).join("");},true);
   el.addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;const i=b.closest(".ws-q").querySelector("input");i.value=b.textContent;HHPhotos.setWords(wordSpot(g,i.dataset.wk),i.value);b.closest(".ws-q").open=false;b.closest(".ws-card").querySelector("textarea").focus();});
   el.addEventListener("input",e=>{if(e.target.dataset.wk)HHPhotos.setWords(wordSpot(g,e.target.dataset.wk),e.target.value);});
   const on=()=>{if(!ul.isConnected){document.removeEventListener("hh-photo",on);return;}draw();hint();alts();};document.addEventListener("hh-photo",on);
@@ -1116,11 +1118,11 @@ function gift(){
    <figure class="look-stage"><img id="look-img" src="${root}assets/look/${g.id}-1.webp" alt="" width="1600" height="800" decoding="async">
     <button type="button" class="look-nav prev" id="look-prev" aria-label="Previous pages">&#8249;</button><button type="button" class="look-nav next" id="look-next" aria-label="Next pages">&#8250;</button></figure>
    <div class="look-bar"><span id="look-count" aria-live="polite"></span><div class="look-thumbs" role="group" aria-label="Choose pages">${Array.from({length:g.look},(_,i)=>`<button type="button" data-i="${i}" aria-label="Pages ${i*2+1} and ${i*2+2}"><img src="${root}assets/look/${g.id}-${i+1}-sm.webp" alt="" loading="lazy"></button>`).join("")}</div></div></section>`:""}
-  <section class="stack" style="padding-top:20px"><h2>Why we made it</h2><p class="why">${esc(g.why)}</p></section>
+  <section class="stack" style="padding-top:20px"><h2>Why we made it</h2><p class="why">${esc(plain(fill(g.why,V(g,given))))}</p></section>
   <section class="stack-lg" id="how"><h2>How it's made</h2><ol class="how">${g.how.map(h=>`<li><b>${esc(h[0])}</b><span>${esc(h[1])}</span></li>`).join("")}</ol><p class="notice">What we'll need from you: ${esc(g.time.needs)}.</p></section>
   <section class="stack"><h2>What's inside</h2><ul>${g.inside.map(x=>`<li>${esc(plain(fill(x,vars(g,given))))}</li>`).join("")}</ul></section>
   ${ES?"":`<section class="hear-it" id="hear"><div class="stack"><h2>It can read itself</h2><p>There's a code on the first page. Scan it with any phone and an AI voice reads your whole book aloud, with your own names in it. You hear paper when it's time to turn the page. No app, and only someone holding the book has the code.</p><p id="hear-try" hidden></p></div></section>`}
-  <section class="stack"><h2>Questions</h2><div class="faq">${g.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}${f[2]?` <a href="${root}${f[2][1]}">${esc(f[2][0])}</a>`:""}</p></details>`).join("")}</div></section>
+  <section class="stack"><h2>Questions</h2><div class="faq">${g.faq.map(f=>`<details><summary>${esc(plain(fill(f[0],V(g,given))))}</summary><p>${esc(plain(fill(f[1],V(g,given))))}${f[2]?` <a href="${root}${f[2][1]}">${esc(f[2][0])}</a>`:""}</p></details>`).join("")}</div></section>
   <section class="stack-lg"><h2>You might also like</h2><div class="cards">${others.map(card).join("")}</div></section></div>`;
   hearTry(g);
   /* a link to something inside a folded box opens the box first */
@@ -1755,7 +1757,7 @@ function clients(){
     $("biz-card").innerHTML=`<span class="biz-card-k">A gift for your family from</span><b>${esc(st.biz)}</b><p>${esc(g.name)}: a hardcover book about your family, in your own words. You'll see every page before it's printed.</p><span class="biz-code">HH-7Q4K</span><small>Start at chimneybooks.com/gift</small>`;
     $("biz-msg").value=`Hi! As a thank-you from ${st.biz}, we'd love to give your family a book: ${g.name}, a hardcover made from your own words${g.id==="our-pet"?" about your pet":""}. Use code HH-7Q4K at chimneybooks.com/gift. It takes about 15 minutes, you see every page before it prints, and it ships free.`;
     $("biz-family").href=famUrl();
-    $("biz-sum").insertAdjacentHTML("beforeend",`<p class="notice" style="grid-column:1/-1">You save ${money(save)} against ${money(g.price)} a book. Families can add extras, like a second copy, at their own cost.</p>`);};
+    $("biz-sum").insertAdjacentHTML("beforeend",`<div style="grid-column:1/-1;display:block"><dt class="notice">You save ${money(save)} against ${money(g.price)} a book. Families can add extras, like a second copy, at their own cost.</dt></div>`);};
   show();
   const sec=$("biz-order");
   sec.addEventListener("input",e=>{const t=e.target;
@@ -1835,7 +1837,7 @@ function rhPageHtml(g,o,url){const who=rhWho(g,o);
 
 /* ---------- Farewell & retirement (Jian, Dec 8): the office orders one From All of Us book; each colleague adds a page of memories
    and gets asked for a share in the same message. Same book and price as From All of Us. ---------- */
-function farewellCover(o){const n=String(o.H||"Denise"),fs=Math.max(24,Math.min(54,Math.floor(620/Math.max(7,n.length))));
+function farewellCover(o){const n=String(o.H||"Denise"),fs=Math.max(24,Math.min(54,Math.floor(620/Math.max(7,n.length)))),k=19+String(o.Org||"Bright Path").length+String(o.Years||22).length,ls=Math.max(6,Math.min(15,Math.floor((325-1.5*k)/(k*.7)*10)/10)); /* the bottom line stays inside the gold frame, however long the company name */
   return `<svg class="md-cover" viewBox="0 0 400 400" role="img" aria-label="Sample cover: We'll miss you, ${esc(n)}, from all of ${esc(o.Org||"Bright Path")}">
  <rect width="400" height="400" fill="#1f3b4d"/><rect x="18" y="18" width="364" height="364" rx="6" fill="none" stroke="#e9c46a" stroke-width="2"/>
  <text x="200" y="92" text-anchor="middle" font-family="Caveat,cursive" font-size="40" fill="#fffdf7">We'll miss you,</text>
@@ -1843,7 +1845,7 @@ function farewellCover(o){const n=String(o.H||"Denise"),fs=Math.max(24,Math.min(
  <g transform="translate(200 262)"><rect x="-70" y="-20" width="140" height="62" rx="6" fill="#fffdf7"/><path d="M-70 -14l70 38l70 -38" fill="none" stroke="#c9b98f" stroke-width="2"/>
   ${[[-110,-28,"#e5484d"],[110,-24,"#f4b400"],[-96,40,"#2fa84f"],[100,44,"#8a4fd1"]].map(([x,y,c])=>`<rect x="${x-17}" y="${y-13}" width="34" height="26" rx="3" fill="${c}" transform="rotate(${x>0?8:-8} ${x} ${y})"/>`).join("")}
   <path d="M-12 -46c-12-14 6-24 12-10c6-14 24-4 12 10l-12 12z" fill="#e5484d"/></g>
- <text x="200" y="352" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="15" letter-spacing="2" fill="#fffdf7">${esc(String(o.Years||22))} YEARS · FROM ALL OF ${esc(String(o.Org||"Bright Path").toUpperCase())}</text></svg>`;}
+ <text x="200" y="352" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="${ls}" letter-spacing="1.5" fill="#fffdf7">${esc(String(o.Years||22))} YEARS · FROM ALL OF ${esc(String(o.Org||"Bright Path").toUpperCase())}</text></svg>`;}
 function farewell(){
   if(document.body.dataset.page!=="farewell")return;
   const g=G.find(x=>x.id==="from-all-of-us");
@@ -2188,7 +2190,7 @@ function start(){
       <div class="upl">${full60?"":`<label class="btn${arts.length?" ghost":""}">${arts.length?L("Add more","Agregar más"):L("Choose photos","Escoger fotos")}<input type="file" id="st-art" accept="image/*" multiple></label>`}</div>
       <p class="notice" id="art-n" aria-live="polite">${artNote()}</p>${arts.length&&window.HHCaps?`<div class="aw-head"><h2>${L("Say a few words about each one","Di unas palabras sobre cada uno")}</h2><p class="notice">${L("Optional. Type what it is or what they told you, and we suggest funnier versions built around your words. Pick one, change it, or keep yours.","Opcional. Escribe qué es o qué te contaron, y te sugerimos versiones más graciosas con tus palabras. Elige una, cámbiala o deja la tuya.")}</p></div>`:""}<ul class="aw-list" id="art-grid">${artList()}</ul>${toneRow()}
       <p class="notice small">${L("Not all of it home yet? Order now and add pieces any time before we print.","¿Todavía no llegan todos? Pide ahora y agrega dibujos cuando quieras antes de imprimir.")}</p>
-      <div class="st-nav"><button type="button" class="btn ghost" data-st="back">${L("Back","Atrás")}</button><button type="button" class="btn" data-st="next">${arts.length?L("Show me the book","Muéstrame el libro"):L("Skip for now, show the sample","Saltar por ahora, ver la muestra")}</button></div></div>`;}
+      <div class="st-nav"><button type="button" class="btn ghost" data-st="back">${L("Back","Atrás")}</button><button type="button" class="btn" data-st="next">${arts.length?L("Show me the book","Muéstrame el libro"):L("Skip, show the sample","Saltar por ahora, ver la muestra")}</button></div></div>`;}
   async function addArt(list){const room=g.artUp-arts.length;artBusy=true;
     for(const f of list.slice(0,room)){try{arts.push(await cleanArt(f));}catch(_){artBad++;}const n=document.getElementById("art-n");if(n)n.textContent=artNote();}
     artBusy=false;if(steps[step]==="Their art")artStep();}

@@ -1,0 +1,25 @@
+# Weekly website check
+
+Opens the whole site the way a visitor would and lists what is wrong. The books themselves (pictures, story, sizes, print) are checked by `tools/qc/qc.mjs`; send anything of that kind there.
+
+    bash tools/site-check/run.sh /tmp/this-week /mnt/project-files/site-check/last
+
+About ten minutes. It reads this checkout, so run it on fresh `main`. Reports: `pages/report.md`, `books/report.md`, `speed/report.md` (`.json` has everything, `shots/` has a picture of every page on phone and computer). `NEW` marks what last week's run did not have.
+
+## What it checks
+
+- **Every page** on a phone and a computer, plus 320, 768, 1024 and 1600 pixels wide: loads, no script errors, no missing pictures or broken links, nothing slides sideways, no lone word on a line, buttons that touch or overlap, text cut off, stretched or blurry pictures, boxes that make an iPhone zoom, readable colors, leftover code, the old shop name, delivery promises, ratings we don't have.
+- **Every sample book**, hidden ones too, spread by spread, four times: our names on phone and computer, long names, tricky names. Back, Next and Full screen work, pictures load, words stay on the page, arrows stay off the words, the typed name is there and ours is gone.
+- **Ordering every live book** to the payment button: no names means no payment, the lines add up, and the total matches the approved prices in `expected.json`. Then the thank-you page.
+- **Speed** on a slow phone connection, and whether pages jump while loading.
+- **Files**: titles, descriptions, share pictures, shop prices against site prices, mixed file versions, secret keys, the web address file, the search-engine setting.
+
+`expected.json` holds what Jian approved (prices, shipping, shop name). Change it only when he changes the rule. `accepted.json` holds findings we decided to live with, each with a reason and a date.
+
+## What a script can't see
+
+Look at `shots/` yourself, every page, phone first. Things found only by eye so far: a fold down the middle of a single cover, a checkbox floating far from its words, a cover line running over its frame. When the eye finds something a script could have caught, add the check.
+
+## One part only
+
+    node tools/site-check/site-qc.mjs --only orders --ids keys-asleep,our-pet --out /tmp/x

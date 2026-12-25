@@ -2314,3 +2314,8 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .fam-sw~.fields .fld:has([data-k=Are]){display:none}
 .fam-sw{display:grid;gap:10px;margin:0 0 18px}.fam-sw .fam-out{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.fam-sw .fam-out p{margin:0}
 @media(max-width:640px){#fam .fam-out{grid-template-columns:minmax(0,1fr)}.fam-cover{aspect-ratio:3/2;padding:8%}}
+/* Our Bed: pale sea-gray paper, the blue-black line of the map for the words */
+.bk-our-bed .spread,.bk-our-bed .spread .page,.book.bk-our-bed .spread .page.os-name{background:#edf1ef;color:#22303f}
+.bk-our-bed .page h4{color:#22303f}.bk-our-bed .page .small{color:#4b5a68}
+.bk-our-bed .page .wt.at-bl,.bk-our-bed .page .wt.at-br{left:5%;right:5%;bottom:3.5%;font-size:.86em;text-align:center;text-wrap:balance;color:#1c2a38}
+.bk-our-bed .page .wt.at-tr{left:57%;right:3%;top:4.5%;font-size:.92em}

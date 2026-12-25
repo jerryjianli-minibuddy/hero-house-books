@@ -4661,5 +4661,61 @@
     }
    ]
   }
+ },
+ {
+  "handle": "a-short-history-of-our-bed",
+  "input": {
+   "title": "A Short History of Our Bed",
+   "handle": "a-short-history-of-our-bed",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "anniversary gift",
+    "couples",
+    "valentines",
+    "wedding gift",
+    "book"
+   ],
+   "descriptionHtml": "<p>Two small countries, one border, one blanket. A serious history book about the bed, from the invasion of the cold feet to the week when one of you had it all to yourself.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for grown-ups</strong></p><h3>How it works</h3><ol><li><strong>Tell us four things.</strong> Two names, how many years, and who's in the middle.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One short history, about three minutes to read</li><li>Your names on both sides of the border</li><li>The dog, the cat or the kids, as a third country</li><li>The hard part, in your words or one of ours</li><li>A treaty to fill in and sign</li><li>Up to two of your own photos</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Do we see ourselves in the pictures?</strong><br>You see a bed from above, drawn like an old map. You're the mountains. Your faces go in as photos.</p><p><strong>Is it all right for a wedding?</strong><br>It's a very good wedding present. They'll need it by November.</p><p><strong>Is there anything in it I couldn't show my mother?</strong><br>No. It's a book about a blanket.</p><p><strong>Can we pick who steals the blanket?</strong><br>Yes. You two will have to agree on it first.</p><p><strong>Who writes the books?</strong><br>We plan every book ourselves and edit every line. AI tools help us draft and draw. It's the same book for every couple, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "A Short History of Our Bed | Chimney Books",
+    "description": "A funny personalized book for couples: two small countries, one border, one blanket. With your names on the map. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/our-bed.webp",
+     "alt": "The book A Short History of Our Bed on a nightstand under a lamp, a bed drawn as an island with two pillows and a pink and green quilt on its cover, with a copy open to a page inside",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

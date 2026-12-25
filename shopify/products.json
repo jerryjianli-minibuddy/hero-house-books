@@ -4606,5 +4606,60 @@
     }
    ]
   }
+ },
+ {
+  "handle": "found-a-hand",
+  "input": {
+   "title": "Found a Hand",
+   "handle": "found-a-hand",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "first birthday",
+    "baby",
+    "new parents",
+    "book"
+   ],
+   "descriptionHtml": "<p>A baby's first year, written up as a very serious report. Found a hand. Lost the hand. Found it again; it may be the same one. Most of the book is funny. The last hand isn't.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, ages 0 to 3</strong></p><h3>How it works</h3><ol><li><strong>Tell us four things.</strong> The name, who picks up the spoon, the food and the word.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One report, about two minutes read aloud</li><li>A first year in fourteen discoveries</li><li>A disagreement with a vegetable</li><li>A game with a spoon that only one of the players knows is a game</li><li>Up to four of your own photos</li><li>A page to trace the actual hand</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>What if the baby isn't walking yet?</strong><br>The book doesn't say so. In the last month the baby lets go of the couch and stands there. That's all that has to be true, and it can be true a little later.</p><p><strong>Is it for the baby or for us?</strong><br>Both. The baby gets the pictures and the short words. You get the jokes.</p><p><strong>Can it be for a second or third child?</strong><br>Yes. Nothing in it says first child.</p><p><strong>Does the baby look like mine?</strong><br>You pick the skin. The baby wears a little knitted cap with a round top, so any hair, or none, fits under it.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Found a Hand: A First Birthday Book | Chimney Books",
+    "description": "A personalized first birthday book: your baby's first year, written up as a very serious report. Found a hand. Lost the hand. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/found-a-hand.webp",
+     "alt": "The book Luna Found a Hand on a nightstand under a lamp, a baby in a white cap staring at one open hand on its cover, with a copy open to a page inside",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

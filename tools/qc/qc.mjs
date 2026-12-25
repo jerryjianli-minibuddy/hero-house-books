@@ -16,8 +16,9 @@ const sha=b=>crypto.createHash('sha256').update(b).digest('hex').slice(0,16),boo
 
 /* ---------- the books, read the way the site reads them ---------- */
 function gifts(){const win={ORDER:{}};new Function('window','document',fs.readFileSync(path.join(ROOT,'assets/gifts.js'),'utf8'))(win,{});return win.HHGifts;}
-function wordsOf(g){const f=path.join(bookDir(g.id),'book.js');return JSON.stringify([g.sample&&g.sample.title,g.sample&&g.sample.spreads,fs.existsSync(f)?fs.readFileSync(f,'utf8'):'']);}
-const picHash=(id,n)=>{const f=path.join(bookDir(id),n);return fs.existsSync(f)?sha(fs.readFileSync(f)):'missing';};
+function wordsOf(g){const f=path.join(bookDir(g.id),'book.js');return JSON.stringify([g.sample&&g.sample.title,g.sample&&g.sample.spreads,fs.existsSync(f)?fs.readFileSync(f,'utf8'):''].concat(g.parts?g.parts.map(x=>wordsOf(gifts().find(y=>y.id===x.id))):[]));}
+/* a thick book (parts) keeps only its cover in its own folder, the stories stay in theirs */
+let shelf;const picHash=(id,n)=>{const g=(shelf=shelf||gifts()).find(x=>x.id===id),dirs=[id,...((g&&g.parts)||[]).map(x=>x.id)],f=dirs.map(d=>path.join(bookDir(d),n)).find(x=>fs.existsSync(x))||'';return fs.existsSync(f)?sha(fs.readFileSync(f)):'missing';};
 
 /* ---------- gate ---------- */
 const STATUS=['open','fixed','accepted'],LEVEL=['stop','fix','note'];

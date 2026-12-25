@@ -4383,5 +4383,61 @@
     }
    ]
   }
+ },
+ {
+  "handle": "only-we-can-say-that",
+  "input": {
+   "title": "Only We Can Say That",
+   "handle": "only-we-can-say-that",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "siblings",
+    "book"
+   ],
+   "descriptionHtml": "<p>They call the youngest slowpoke all the way to the playground. Then a boy at the top of the slide says it, and everybody comes running.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 4 to 8, two to five kids</strong></p><p>Kids say things to each other at home that nobody else is allowed to say. They can&rsquo;t tell you why it&rsquo;s different. In this book, the youngest can.</p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> The kids&rsquo; names, and what the others call the youngest.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>Your own photos on the first page and at the end, if you like</li><li>One story, about seven minutes read aloud</li><li>Every kid&rsquo;s name, and the youngest with the best line</li><li>One snail</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Isn&rsquo;t it a book about name-calling?</strong><br>It&rsquo;s a book about the difference. The word hurts when a stranger says it, and the story shows why.</p><p><strong>What if our word is a little mean?</strong><br>Pick one that the youngest laughs at. If we think it could hurt, we&rsquo;ll ask you before we print.</p><p><strong>Do the kids look like mine?</strong><br>Everybody in the pictures is one color of paper, from hat to shoes, so nobody looks wrong.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Only We Can Say That | Chimney Books",
+    "description": "A funny personalized book for brothers and sisters: they call the youngest slowpoke all day long. Then somebody else does."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/slowpoke.webp",
+     "alt": "The book Only Nora and Sam Can Call June Slowpoke on a bedroom table beside a warm lamp, with a copy open to a child in a yellow sun hat looking out from the top of a slide",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

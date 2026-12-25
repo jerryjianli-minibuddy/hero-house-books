@@ -4329,29 +4329,29 @@
   }
  },
  {
-  "handle": "dad-is-six-too",
+  "handle": "only-we-can-say-that",
   "input": {
-   "title": "Dad Is Six, Too",
-   "handle": "dad-is-six-too",
+   "title": "Only We Can Say That",
+   "handle": "only-we-can-say-that",
    "status": "ACTIVE",
    "vendor": "Chimney Books",
    "productType": "Personalized book",
    "tags": [
-    "fathers day",
-    "mothers day",
-    "dad",
-    "birthday",
+    "kids",
+    "parents",
+    "grandparents",
+    "siblings",
     "book"
    ],
-   "descriptionHtml": "<p>Your child has worked it out. You became their dad on the day they were born, so you're exactly the same age. A patient six-year-old explains what a six-year-old dad can and can't do yet.</p><p><strong>Hardcover, 8.5 × 8.5 in, 44 pages, ages 4 to 9</strong></p><h3>How it works</h3><ol><li><strong>Tell us four things.</strong> Your child's name and age, what they call you, and skin color.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud, told by your child</li><li>Your child's real age, all the way through</li><li>A monster check, done slowly, with one slipper</li><li>An apology that starts with S</li><li>Up to three of your own photos</li><li>A page for both of you to write down what you're still learning</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Does it work for a mom, a stepdad or a grandparent?</strong><br>Type whatever your child calls them. The story counts from the day your child was born, so it fits best for someone who was there from the start.</p><p><strong>What if they became a parent a little later than that?</strong><br>Pick “The day we met” and that page changes with it. The next pages are about being one and two, so it fits best if you met while your child was still a baby.</p><p><strong>He has older kids. Is he still six?</strong><br>To this one, yes. He's only been Otis's for that long.</p><p><strong>Do the pictures look like us?</strong><br>You pick the skin. The big winter hat stays on, so any hair fits under it. How the grown-up is drawn is a surprise, and it works for any parent.</p><p><strong>Is it all right that the parent yells?</strong><br>We think it's the best page. It's one word long, it's about milk, and then somebody has to find a way to say sorry.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "descriptionHtml": "<p>They call the youngest slowpoke all the way to the playground. Then a boy at the top of the slide says it, and everybody comes running.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 4 to 8, two to five kids</strong></p><p>Kids say things to each other at home that nobody else is allowed to say. They can&rsquo;t tell you why it&rsquo;s different. In this book, the youngest can.</p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> The kids&rsquo; names, and what the others call the youngest.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>Your own photos on the first page and at the end, if you like</li><li>One story, about seven minutes read aloud</li><li>Every kid&rsquo;s name, and the youngest with the best line</li><li>One snail</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Isn&rsquo;t it a book about name-calling?</strong><br>It&rsquo;s a book about the difference. The word hurts when a stranger says it, and the story shows why.</p><p><strong>What if our word is a little mean?</strong><br>Pick one that the youngest laughs at. If we think it could hurt, we&rsquo;ll ask you before we print.</p><p><strong>Do the kids look like mine?</strong><br>Everybody in the pictures is one color of paper, from hat to shoes, so nobody looks wrong.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
    "seo": {
-    "title": "Dad Is Six, Too | Chimney Books",
-    "description": "A funny personalized book for a parent, told by the child: you became a parent the day they were born, so you are exactly the same age. See the whole book free."
+    "title": "Only We Can Say That | Chimney Books",
+    "description": "A funny personalized book for brothers and sisters: they call the youngest slowpoke all day long. Then somebody else does."
    },
    "files": [
     {
-     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/same-age.webp",
-     "alt": "The book Dad Is Six, Too on a nightstand under a lamp, a child in a big gray hat and a dad exactly as small on its cover, with a copy open to a page inside",
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/slowpoke.webp",
+     "alt": "The book Only Nora and Sam Can Call June Slowpoke on a bedroom table beside a warm lamp, with a copy open to a child in a yellow sun hat looking out from the top of a slide",
      "contentType": "IMAGE"
     }
    ],
@@ -4385,29 +4385,29 @@
   }
  },
  {
-  "handle": "only-we-can-say-that",
+  "handle": "dad-is-six-too",
   "input": {
-   "title": "Only We Can Say That",
-   "handle": "only-we-can-say-that",
+   "title": "Dad Is Six, Too",
+   "handle": "dad-is-six-too",
    "status": "ACTIVE",
    "vendor": "Chimney Books",
    "productType": "Personalized book",
    "tags": [
-    "kids",
-    "parents",
-    "grandparents",
-    "siblings",
+    "fathers day",
+    "mothers day",
+    "dad",
+    "birthday",
     "book"
    ],
-   "descriptionHtml": "<p>They call the youngest slowpoke all the way to the playground. Then a boy at the top of the slide says it, and everybody comes running.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 4 to 8, two to five kids</strong></p><p>Kids say things to each other at home that nobody else is allowed to say. They can&rsquo;t tell you why it&rsquo;s different. In this book, the youngest can.</p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> The kids&rsquo; names, and what the others call the youngest.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>Your own photos on the first page and at the end, if you like</li><li>One story, about seven minutes read aloud</li><li>Every kid&rsquo;s name, and the youngest with the best line</li><li>One snail</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Isn&rsquo;t it a book about name-calling?</strong><br>It&rsquo;s a book about the difference. The word hurts when a stranger says it, and the story shows why.</p><p><strong>What if our word is a little mean?</strong><br>Pick one that the youngest laughs at. If we think it could hurt, we&rsquo;ll ask you before we print.</p><p><strong>Do the kids look like mine?</strong><br>Everybody in the pictures is one color of paper, from hat to shoes, so nobody looks wrong.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "descriptionHtml": "<p>Your child has worked it out. You became their dad on the day they were born, so you're exactly the same age. A patient six-year-old explains what a six-year-old dad can and can't do yet.</p><p><strong>Hardcover, 8.5 × 8.5 in, 44 pages, ages 4 to 9</strong></p><h3>How it works</h3><ol><li><strong>Tell us four things.</strong> Your child's name and age, what they call you, and skin color.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud, told by your child</li><li>Your child's real age, all the way through</li><li>A monster check, done slowly, with one slipper</li><li>An apology that starts with S</li><li>Up to three of your own photos</li><li>A page for both of you to write down what you're still learning</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Does it work for a mom, a stepdad or a grandparent?</strong><br>Type whatever your child calls them. The story counts from the day your child was born, so it fits best for someone who was there from the start.</p><p><strong>What if they became a parent a little later than that?</strong><br>Pick “The day we met” and that page changes with it. The next pages are about being one and two, so it fits best if you met while your child was still a baby.</p><p><strong>He has older kids. Is he still six?</strong><br>To this one, yes. He's only been Otis's for that long.</p><p><strong>Do the pictures look like us?</strong><br>You pick the skin. The big winter hat stays on, so any hair fits under it. How the grown-up is drawn is a surprise, and it works for any parent.</p><p><strong>Is it all right that the parent yells?</strong><br>We think it's the best page. It's one word long, it's about milk, and then somebody has to find a way to say sorry.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
    "seo": {
-    "title": "Only We Can Say That | Chimney Books",
-    "description": "A funny personalized book for brothers and sisters: they call the youngest slowpoke all day long. Then somebody else does."
+    "title": "Dad Is Six, Too | Chimney Books",
+    "description": "A funny personalized book for a parent, told by the child: you became a parent the day they were born, so you are exactly the same age. See the whole book free."
    },
    "files": [
     {
-     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/slowpoke.webp",
-     "alt": "The book Only Nora and Sam Can Call June Slowpoke on a bedroom table beside a warm lamp, with a copy open to a child in a yellow sun hat looking out from the top of a slide",
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/same-age.webp",
+     "alt": "The book Dad Is Six, Too on a nightstand under a lamp, a child in a big gray hat and a dad exactly as small on its cover, with a copy open to a page inside",
      "contentType": "IMAGE"
     }
    ],

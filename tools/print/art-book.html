@@ -10,7 +10,7 @@
      window.__report says whether the order can go to the printer, and what needs a person if not. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12250318"><link rel="stylesheet" href="../../assets/artbook.css?v=12250318">
+<link rel="stylesheet" href="../../assets/style.css?v=12250415"><link rel="stylesheet" href="../../assets/artbook.css?v=12250415">
 <style>
 @page{margin:0}
 /* the site hides everything but its gift card when printing */
@@ -51,13 +51,13 @@ body>:not(#out){display:none!important}
 </head>
 <body>
 <div id="out"></div>
-<script src="../../assets/art.js?v=12250318"></script>
-<script src="../../assets/gifts.js?v=12250318"></script>
-<script src="../../assets/es.js?v=12250318"></script>
-<script src="../../assets/artfix.js?v=12250318"></script>
-<script src="../../assets/captions.js?v=12250318"></script><script src="../../assets/book.js?v=12250318"></script><script src="../../assets/photos.js?v=12250318"></script><script src="../../assets/artbook.js?v=12250318"></script>
-<script src="../../assets/site.js?v=12250318"></script>
-<script src="../../assets/qr.js?v=12250318"></script><script src="listen.js"></script>
+<script src="../../assets/art.js?v=12250415"></script>
+<script src="../../assets/gifts.js?v=12250415"></script>
+<script src="../../assets/es.js?v=12250415"></script>
+<script src="../../assets/artfix.js?v=12250415"></script>
+<script src="../../assets/captions.js?v=12250415"></script><script src="../../assets/book.js?v=12250415"></script><script src="../../assets/photos.js?v=12250415"></script><script src="../../assets/artbook.js?v=12250415"></script>
+<script src="../../assets/site.js?v=12250415"></script>
+<script src="../../assets/qr.js?v=12250415"></script><script src="listen.js"></script>
 <script>
 const q=new URLSearchParams(location.search),part=q.get("part")||"interior",PART={interior:"Book",cover:"Cover",calendar:"Calendar"}[part]||part;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -128,7 +128,7 @@ async function go(){
     for(let i=0;i<12;i++){const d=new Date(y0,m0+i,1);if(n)ppiCheck(pick(i),box);
       pages.push(page("cl",`<div class="safe">${n?`<div class="art"><figure><img src="${pick(i).url}" alt=""></figure></div>`:""}</div>`));
       pages.push(page("cl",`<div class="calbox"><h2>${esc(cap(P.monthName(d.getMonth())))} ${d.getFullYear()}<small>${K}</small></h2>${P.calGrid(d.getFullYear(),d.getMonth())}</div>`));}
-    pages.push(page("cl colo",`<div class="safe"><p>${L(`Art by ${K}.`,`Dibujos de ${K}.`)}</p><p class="mark">Hero House Books</p></div>`));
+    pages.push(page("cl colo",`<div class="safe"><p>${L(`Art by ${K}.`,`Dibujos de ${K}.`)}</p><p class="mark">Chimney Books</p></div>`));
     report.warnings.push("Check the page order and size against Lulu's calendar template before the first order.");
     out.innerHTML=pages.join("");report.pages=pages.length;
   }

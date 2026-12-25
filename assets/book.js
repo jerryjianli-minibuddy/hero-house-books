@@ -1,4 +1,4 @@
-/* Hero House book templates.
+/* Chimney book templates.
    Renders a finished example book as HTML spreads, in two styles (Crayon, Classic).
    The same pages serve the Look inside viewer, the "try it with your photos" preview and the print export.
    A book's content lives in assets/books/<gift>/book.js as window.HHBooks[<gift>]. */
@@ -149,7 +149,7 @@ const T={
     const T=fill(ctx.book.title,o),no=bare(ctx,p.pk,!!p.art)&&!ctx.drawing;
     return `<div class="hb-cover${T.length>30?" long":""}"><h3 class="hb-booktitle">${T}</h3><div class="hb-window">${pic(ctx,p.pk,no?blank("",es()?`Aquí va el dibujo de ${fill("{Kid}",o)}`:`${fill("{Kid}",o)}\u2019s drawing goes here`):`<img src="${esc(d)}" alt="${own||ctx.drawing?"Your picture on the cover":esc(fill(p.alt||"A child's crayon drawing of Dad with the child on his shoulders",o))}">`,o)}</div><p class="hb-by">${fill(p.by,o)}</p></div>`;},
   back(p,o,ctx){const t1=taleOn(ctx)&&!ctx.own.has(p.wk)&&[1,2,3,4,5,6].map(n=>ctx.own.has("s"+n)).find(Boolean);
-    return `<div class="hb-back"><p class="hb-pull">${t1?ctx.own.tap(p.wk,`\u201c${esc(lastLine(t1))}\u201d`,o):say(ctx,p.wk,p.quote,o)}</p><p class="hb-pullwho">${fill(ctx.own&&ctx.own.real&&p.whose||p.who,o)}</p><p class="hb-mark">Hero House Books</p></div>`;},
+    return `<div class="hb-back"><p class="hb-pull">${t1?ctx.own.tap(p.wk,`\u201c${esc(lastLine(t1))}\u201d`,o):say(ctx,p.wk,p.quote,o)}</p><p class="hb-pullwho">${fill(ctx.own&&ctx.own.real&&p.whose||p.who,o)}</p><p class="hb-mark">Chimney Books</p></div>`;},
   title(p,o,ctx){return `<div class="hb-center${ctx.ded?" has-ded":""}"><h3 class="hb-booktitle">${fill(ctx.book.title,o)}</h3><p class="hb-sub">${fill(p.sub,o)}</p>${ctx.ded?`<figure class="hb-ded"><img src="${esc(ctx.ded)}" alt="Your handwritten note"></figure>`:""}</div>`;},
   note(p,o,ctx){return `<div class="hb-center hb-note">${lines(p,o,ctx)}</div>`;},
   qa(p,o,ctx){if(taleOn(ctx)&&p.sk){const w=ctx.own,s=w.has(p.sk),mine=w.has(p.wk);if(printing()&&!s&&!mine)return lined("story","");
@@ -195,7 +195,7 @@ const T={
   /* Family Epic: a comic page of 1 to 4 panels (caption box, speech bubbles, sound effect) and a cast page. */
   panels(p,o,ctx){return `<div class="hb-panels n${p.items.length}">${p.items.map(x=>`<div class="hb-panel${x.wide?" wide":""}${x.tall?" tall":""}"><img src="${ctx.base}${x.src}.webp" alt="" loading="lazy" decoding="async">${x.cap?`<p class="hb-cap">${fill(x.cap,o)}</p>`:""}${(x.say||[]).map((s,i)=>`<p class="hb-bub b${i}"><b>${fill(s[0],o)}</b>${fill(s[1],o)}</p>`).join("")}${x.sfx?`<span class="hb-sfx">${fill(x.sfx,o)}</span>`:""}</div>`).join("")}</div>`;},
   cast(p,o,ctx){return `<div class="hb-cast"><h4>${fill(p.title,o)}</h4><ul>${p.items.map(x=>`<li><span class="hb-face" aria-hidden="true">${x[3]?`<img src="${ctx.base}${x[3]}.webp" alt="">`:""}</span><div><b>${fill(x[0],o)}</b><em>${fill(x[1],o)}</em><small>${fill(x[2],o)}</small></div></li>`).join("")}</ul></div>`;},
-  end(p,o,ctx){return `<div class="hb-center hb-end">${p.lines.map(l=>`<p>${fill(l,o)}</p>`).join("")}${p.when&&!(window.HHPrintRun&&ctx.own&&!ctx.own.has(p.wk))?`<p>${say(ctx,p.wk,p.when,o)}</p>`:""}<p class="hb-mark">Hero House Books</p></div>`;}
+  end(p,o,ctx){return `<div class="hb-center hb-end">${p.lines.map(l=>`<p>${fill(l,o)}</p>`).join("")}${p.when&&!(window.HHPrintRun&&ctx.own&&!ctx.own.has(p.wk))?`<p>${say(ctx,p.wk,p.when,o)}</p>`:""}<p class="hb-mark">Chimney Books</p></div>`;}
 };
 /* A family's book about somebody who died (memory): one list of signed memories dealt out over the notes pages, and a few answers and photos.
    Nothing is required and none of our example prints: an empty photo page becomes a place to glue in a print, and empty words become lines, so the book can lie open for people to write in. */
@@ -227,7 +227,7 @@ const noOwn={has:()=>"",url:()=>"",tap:(k,h)=>h,photo:(k,h)=>h,real:false};
 /* the pages of a memory book, used instead of the ones in T */
 const M={
   cover:(p,o,c)=>T.cover(p,o,Object.assign({},c)),
-  back(p,o,c){const s=c.own.has("said");return `<div class="hb-back"><p class="hb-pull">${s?c.own.tap("said",`\u201c${esc(unq(s))}\u201d`,o):c.own.print?"":c.own.tap("said",fill(p.quote,o),o,true)}</p><p class="hb-pullwho">${fill(p.who,o)}</p><p class="hb-mark">Hero House Books</p></div>`;},
+  back(p,o,c){const s=c.own.has("said");return `<div class="hb-back"><p class="hb-pull">${s?c.own.tap("said",`\u201c${esc(unq(s))}\u201d`,o):c.own.print?"":c.own.tap("said",fill(p.quote,o),o,true)}</p><p class="hb-pullwho">${fill(p.who,o)}</p><p class="hb-mark">Chimney Books</p></div>`;},
   title(p,o,c){const y=c.own.has(p.wk);return `<div class="hb-center"><h3 class="hb-booktitle">${fill(c.book.title,o)}</h3>${p.years&&(y||!c.own.print)?`<p class="hb-years">${c.own.tap(p.wk,y?esc(y):fill(p.years,o),o,!y)}</p>`:""}<p class="hb-sub">${fill(p.sub,o)}</p></div>`;},
   note(p,o,c){const l=memories(c,o),ppl=new Set(l.map((x,i)=>x[2]||i)).size,Count=(es()?NUMES:NUM)[ppl]||ppl;return T.note({lines:[ppl>1?p.many:ppl?p.one:p.none,...(ppl?p.lines:p.lines.slice(1))]},Object.assign({},o,{Count}),c);},
   words(k,def,o,c){const t=c.own.has(k);return t?c.own.tap(k,esc(t),o):c.own.print?"":c.own.tap(k,fill(def,o),o,true);},
@@ -244,7 +244,7 @@ const M={
     if(!N.length)return lined("story",`<h4>${fill(p.title,o)}</h4>`);return `<div class="hb-sigs${N.length>15?" many":""}"><h4>${fill(p.title,o)}</h4><ul>${N.map((n,i)=>`<li class="s${i%5}">${esc(n)}</li>`).join("")}</ul>${c.own.print||c.own===noOwn?"":`<p class="hb-add">${c.own.tap(p.wk,es()?"+ Agregar nombres":"+ Add names",o)}</p>`}</div>`;},
   long:(p,o,c)=>M.letter(p,o,c),
   letter(p,o,c){const t=c.own.has(p.wk),q=p.qk&&c.own.has(p.qk),h0=q?esc(q):fill(p.title,o),h=`<h4>${p.qk?c.own.tap(p.qk,h0,o):h0}</h4>`;if(!t&&c.own.print)return lined("story",h);return `<div class="hb-story hb-letter">${h}${(t||p.a).split(/\n+/).filter(x=>x.trim()).map(x=>`<p>${c.own.tap(p.wk,t?esc(x):fill(x,o),o,!t)}</p>`).join("")}</div>`;},
-  end(p,o,c){const b=M.words(p.wk,p.bye,o,c);return `<div class="hb-center hb-end">${b?`<p>${b}</p>`:""}${p.lines.map(l=>`<p>${fill(l,o)}</p>`).join("")}<p class="hb-mark">Hero House Books</p></div>`;}
+  end(p,o,c){const b=M.words(p.wk,p.bye,o,c);return `<div class="hb-center hb-end">${b?`<p>${b}</p>`:""}${p.lines.map(l=>`<p>${fill(l,o)}</p>`).join("")}<p class="hb-mark">Chimney Books</p></div>`;}
 };
 /* a team's book has a page for each player, so its pages depend on the answers */
 /* trim: a group book is as long as what people wrote. Spreads that would hold no note come out, and the notes are dealt out again over the rest. */

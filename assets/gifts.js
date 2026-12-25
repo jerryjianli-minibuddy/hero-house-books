@@ -1,4 +1,4 @@
-/* Hero House Books gift lineup. Test site: every person, quote and drawing here is made up.
+/* Chimney Books gift lineup. Test site: every person, quote and drawing here is made up.
    Sample text uses {Tokens} filled from the names a shopper types; defaults come from each field's def. */
 window.HHGifts=[
 {

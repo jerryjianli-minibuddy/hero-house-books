@@ -123,14 +123,14 @@ const front=p=>{const b={x:0,y:35,w:100,h:65},H=heads(p),k={x:24,y:86,w:52,h:10}
 function pageIn(g,s,edit){
   if(g.t==="panels")return `<div class="tc-page tc-panels">${g.items.map(x=>panel(x,s,edit)).join("")}</div>`;
   if(g.t==="cover")return `<div class="tc-page tc-cover">${g.p?`<i class="tc-edge"></i><div class="tc-pic">${img(g.p,front(g.p))}</div>`:""}<h3 class="tc-title${len(family(s)+" "+foeName(s))}">${title(s)}</h3><p class="tc-based">Based on actual photos</p></div>`;
-  if(g.t==="back")return `<div class="tc-page tc-text foe tc-back"><div><p>This story was checked by everyone who was there.</p><p class="tc-last">They could not agree.</p></div><p class="tc-mark">Hero House Books</p></div>`;
+  if(g.t==="back")return `<div class="tc-page tc-text foe tc-back"><div><p>This story was checked by everyone who was there.</p><p class="tc-last">They could not agree.</p></div><p class="tc-mark">Chimney Books</p></div>`;
   if(g.t==="half")return `<div class="tc-page tc-text foe"><h3 class="tc-title in${len(family(s)+" "+foeName(s))}">${title(s)}</h3></div>`;
   if(g.t==="text"){const l=g.lines.map((t,i)=>i&&/,$/.test(g.lines[i-1])?say(t,s):up1(say(t,s)));return `<div class="tc-page tc-text ${g.look}"><div>${l.map((t,i)=>`<p${t==="The end."?' class="tc-end"':i===l.length-1&&g.look!=="home"?' class="tc-last"':""}>${esc(t)}</p>`).join("")}</div></div>`;}
   if(g.t==="cast"){const h=crew(s);return `<div class="tc-page tc-cast n${h.length}"><h4>The heroes of this story</h4><ul>${h.map(x=>`<li><b>${esc(x.name)}</b><span>${esc(x.title)}</span></li>`).join("")}</ul></div>`;}
   if(g.t==="wide"){const {v,top,z,at,fx,fxAt}=spot(g.p,s,g.own),half={x:v.x+(g.side==="r"?v.w/2:0),y:v.y,w:v.w/2,h:v.h};
     return `<div class="tc-page tc-wide ${g.side} ${top?"top":"low"}"><div class="tc-pic">${img(g.p,half)}</div>${g.side==="l"?`<p class="tc-these">${esc(W.these)}</p>`:`<p class="tc-name${len(family(s))}" style="--n:${family(s).length};--z:${z}">${esc(family(s))}.</p>`}${at&&g.side==="r"?`<p class="tc-cap ${at}">${esc(g.p.text)}</p>`:""}${fx&&g.side==="l"?`<b class="tc-sfx ${fxAt}">${esc(fx)}</b>`:""}${edit&&g.side==="r"?pen(s.shots.indexOf(g.p),(top?"b":"t")+(at[1]==="l"?"r":"l")):""}</div>`;}
   if(g.t==="oath")return `<div class="tc-page tc-oath"><h4>We swear it happened exactly like this.</h4><ul>${crew(s).slice(0,7).map(h=>`<li><i></i><span>${esc(h.name)}, ${esc(h.title)}</span></li>`).join("")}</ul></div>`;
-  if(g.t==="next")return `<div class="tc-page tc-text night tc-next"><div><p>The ${esc(family(s))} will return in</p><p class="tc-last">The ${esc(family(s))} vs.</p><i></i></div><p class="tc-mark">Hero House Books</p></div>`;
+  if(g.t==="next")return `<div class="tc-page tc-text night tc-next"><div><p>The ${esc(family(s))} will return in</p><p class="tc-last">The ${esc(family(s))} vs.</p><i></i></div><p class="tc-mark">Chimney Books</p></div>`;
   return "";}
 const vars=s=>{const c=s.foe==="own"?W.foes[W.foes.length-1].c:foe(s).c;return `--ink:#14172b;--deep:${c[0]};--hot:${c[1]};--box:${c[2]}`;};
 /* ---- reading and changing it ---- */

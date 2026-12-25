@@ -399,7 +399,7 @@ def publish(add, remove):
     for n, b in files.items(): open(os.path.join(wt, n), 'wb').write(b)
     open(os.path.join(wt, 'README.md'), 'w').write('Encrypted book previews. Each file opens only with the key in its private link. Files are removed after printing.\n')
     git('add', '-A', cwd=wt)
-    git('-c', 'user.name=Hero House Books', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', f'Previews: {len(files)} live', cwd=wt)
+    git('-c', 'user.name=Chimney Books', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', f'Previews: {len(files)} live', cwd=wt)
     url = git('remote', 'get-url', 'origin')
     for i in range(4):
         r = subprocess.run(['git', 'push', '-q', '--force', url, f'HEAD:refs/heads/{PREVIEW_BRANCH}'], cwd=wt, capture_output=True, text=True)

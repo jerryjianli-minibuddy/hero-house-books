@@ -1,4 +1,4 @@
-# Hero House Books on Shopify
+# Chimney Books on Shopify
 
 Everything the real store needs lives here and on the `shopify-theme` branch, so moving into a new Shopify store is a theme upload and one product import. Nothing here needs a Shopify account until move day.
 

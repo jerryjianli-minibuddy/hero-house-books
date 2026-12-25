@@ -34,7 +34,7 @@ async function sample(id){
 const ICON={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4.2v14H6zM13.8 5H18v14h-4.2z" fill="currentColor"/></svg>'};
 function player(B){
   const a=$("a"),M=B.marks,mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;let held=false;
-  document.title=`${B.title} | Hero House Books`;$("title").textContent=B.title;$("msg").hidden=true;$("player").hidden=false;
+  document.title=`${B.title} | Chimney Books`;$("title").textContent=B.title;$("msg").hidden=true;$("player").hidden=false;
   if(B.sample)$("by").hidden=true;if(B.sample)$("tip").textContent="This is the sample, with our sample names. Your book is read with your own names in it. The paper sound says when to turn the page.";
   a.src=URL.createObjectURL(B.sound);
   const len=()=>isFinite(a.duration)?a.duration:0,here=()=>{let i=0;M.forEach((m,k)=>{if(a.currentTime>=m[1]-.05)i=k;});return i;};
@@ -50,7 +50,7 @@ function player(B){
   ["play","pause","ended"].forEach(t=>a.addEventListener(t,icon));["timeupdate","loadedmetadata","durationchange","seeked"].forEach(t=>a.addEventListener(t,draw));
   a.onerror=()=>say("The reading won't play","Please check your connection and scan the code again.");
   /* the phone's lock screen */
-  if("mediaSession" in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:B.title,artist:"Hero House Books"});
+  if("mediaSession" in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:B.title,artist:"Chimney Books"});
     for(const [k,f] of [["play",()=>a.play()],["pause",()=>a.pause()],["previoustrack",back],["nexttrack",fwd]])try{navigator.mediaSession.setActionHandler(k,f);}catch(_){}}
   icon();
 }

@@ -1,4 +1,4 @@
-# Hero House Books (test site)
+# Chimney Books (test site)
 
 A sandbox for trying gift-book ideas. Every person, quote and drawing on it is made up. It takes no orders, stores no uploads and asks search engines not to index it.
 

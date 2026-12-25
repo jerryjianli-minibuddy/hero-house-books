@@ -93,7 +93,7 @@ const shot=(k,src,alt,o,c)=>{const u=c.own.url(k);if(u||(src&&!c.own.real))retur
 const named=(b,o)=>{const C=fill("{Coach}",o),F=fill(b.title,o);return b.kind&&C.length<13?F.replace(C,C.replace(/ /g,"\u00a0")):F;};
 const left=c=>c.own.real&&!c.own.print;
 const P={
-  back(p,o,c){if(p.line)return `<div class="hb-back"><p class="hb-pull">${fill(p.line,o)}</p><p class="hb-mark">Hero House Books</p></div>`;return `<div class="hb-back"><p class="hb-pull">${c.own.has("said")?c.own.tap("said",`\u201c${esc(unq(c.own.has("said")))}\u201d`,o):c.own.print?"Every player has a title. There was one left.":c.own.tap("said",fill(p.quote,o),o,true)}</p>${c.own.has("said")||!c.own.print?`<p class="hb-pullwho">${fill(p.who,o)}</p>`:""}<p class="hb-mark">Hero House Books</p></div>`;},
+  back(p,o,c){if(p.line)return `<div class="hb-back"><p class="hb-pull">${fill(p.line,o)}</p><p class="hb-mark">Chimney Books</p></div>`;return `<div class="hb-back"><p class="hb-pull">${c.own.has("said")?c.own.tap("said",`\u201c${esc(unq(c.own.has("said")))}\u201d`,o):c.own.print?"Every player has a title. There was one left.":c.own.tap("said",fill(p.quote,o),o,true)}</p>${c.own.has("said")||!c.own.print?`<p class="hb-pullwho">${fill(p.who,o)}</p>`:""}<p class="hb-mark">Chimney Books</p></div>`;},
   cover(p,o,c){const k=c.book.kind,T=named(c.book,o);
     if(k==="rules")return `<div class="tm-rcover"><p class="tm-no">1–${size(o)+1}</p><h3 class="hb-booktitle">${T}</h3><p class="hb-by">${fill(p.by,o)}</p></div>`;
     if(k==="here")return `<div class="tm-lcover"><h3 class="hb-booktitle">${T}</h3>${list(o,c,false)}<p class="hb-by">${fill(p.by,o)}</p></div>`;
@@ -127,7 +127,7 @@ const P={
   award(p,o,c){if(p.ours){const w=(k,d)=>c.own.has(k)||!c.own.print?words(k,d,o,c):fill(d,o);return `<div class="tm-award tm-fit">${p.call?`<p class="tm-call">${esc(o.Coach)}?</p>`:""}<h4>${w(p.wk,p.a)}</h4><p class="tm-why">${w(p.yk,p.why)}</p></div>`;}
     const y=words(p.yk,p.why,o,c);return `<div class="tm-award tm-fit"><p class="tm-name">${c.book.kind==="rules"?`Rule ${o.Next}`:esc(o.Coach)}</p><h4>${words(p.wk,p.a,o,c)}</h4>${y?`<p class="tm-why">${y}</p>`:""}</div>`;},
   sign(p,o){return `<div class="tm-sign"><h4>${fill(p.title,o)}</h4><p>${fill(p.sub,o)}</p></div>`;},
-  end(p,o,c){const b=words(p.wk,p.bye,o,c);return `<div class="hb-center hb-end">${b?`<p>${b}</p>`:""}${p.lines.map(l=>`<p>${fill(l,o)}</p>`).join("")}<p class="hb-mark">Hero House Books</p></div>`;}
+  end(p,o,c){const b=words(p.wk,p.bye,o,c);return `<div class="hb-center hb-end">${b?`<p>${b}</p>`:""}${p.lines.map(l=>`<p>${fill(l,o)}</p>`).join("")}<p class="hb-mark">Chimney Books</p></div>`;}
 };
 /* a drawn page of the story. The picture is gray; -c.webp marks what the coach wears and carries, and takes the team's color. wide = one 2:1 picture across both pages */
 function art(p,o,c,side){const b=c.base+p.src,w=p.wide?" w"+p.wide:"",u=esc(b);

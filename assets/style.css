@@ -1829,8 +1829,9 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .night-book.bk-carry .spread .page.os-name p{color:var(--bb-ink)}.night-book.bk-carry .spread .page.os-name :is(.nm,.yr){color:var(--bb-hot)}
 .bk-carry.day-book .page.bd-one p{font-size:1.4em}.bk-carry.day-book .page .snd{font-size:1.9em;line-height:1.05}
 .big-words.bk-carry .page .wt{color:var(--bb-ink);gap:.2em}.big-words.bk-carry .spread .page .wt p{font-size:1.3em;line-height:1.2}.big-words.bk-carry .spread .page .wt p.snd{font-size:1.9em;line-height:1}
-.big-words.bk-carry .page .wt.at-tl{left:7%;right:38%;top:5%}.big-words.bk-carry .spread .page.wide-r .wt p:not(.snd){font-size:1.16em}.big-words.bk-carry .page.wide-l .wt.at-tl{left:6.5%;right:9%}.bk-carry .page.wide-r:has(img[src*="/c16"]) .wt.at-tl{right:49%}
-.book.big-words.bk-carry .spread .page.wide-r .wt p:not(.snd){font-size:.85em}.book.big-words.bk-carry .spread .page.wide-l .wt p:not(.snd){font-size:.98em}.book.big-words.bk-carry .spread .page.wide-r .wt p.snd{font-size:1.45em}.book.big-words.bk-carry .page.wide-r:not(:has(img[src*="/c16"])) .wt.at-tl{right:36%}
+.big-words.bk-carry .page .wt.at-tl{left:7%;right:38%;top:5%}.big-words.bk-carry .spread .page.wide-r .wt p:not(.snd){font-size:1.06em}.big-words.bk-carry .page.wide-l .wt.at-tl{left:6.5%;right:9%}.bk-carry .page.wide-r:has(img[src*="/c16"]) .wt.at-tl{right:49%}
+.book:not(.ppg).big-words.bk-carry .spread .page.wide-r .wt p:not(.snd){font-size:.85em}.book:not(.ppg).big-words.bk-carry .spread .page.wide-l .wt p:not(.snd){font-size:.98em}.book:not(.ppg).big-words.bk-carry .spread .page.wide-r .wt p.snd{font-size:1.45em}.book:not(.ppg).big-words.bk-carry .page.wide-r:not(:has(img[src*="/c16"])) .wt.at-tl{right:36%}
+.bk-carry .page.wide-r:has(img[src*="/c8"]) .wt p:last-child{max-width:7.3em}
 .bk-disappear .page .wt .bd-back{font-size:1.75em;color:inherit}
 .bk-disappear.big-words .page .wt.at-tl p{font-size:1.35em}
 .bk-disappear.day-book .page.ph-page p{font-size:1.6em}

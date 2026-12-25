@@ -1,4 +1,4 @@
-/* Chimney Books in Spanish (Jian, Dec 7): every book also written fully in Spanish, same $49.
+/* Chimney Books in Spanish (Jian, Dec 7): every book also written fully in Spanish, same price.
    NOT YET CHECKED by a native speaker. Every line here waits on that check before launch.
    Loaded only on Spanish pages (es.html, and start.html?lang=es). Token rules match gifts.js: {Tokens} are filled from the names typed. */
 (function(){

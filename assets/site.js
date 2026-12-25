@@ -610,10 +610,10 @@ function fieldHtml0(f,val,id){
 }
 /* Heirloom edition: navy linen hardcover, gold foil on the spine, printed dust jacket, 8.5 x 11 in. Lulu: $22.15 vs $17.85 standard (Nov 23). */
 const HEIR=69;
-const heirOk=g=>g.price===49;
+const heirOk=g=>g.price===39.99;
 /* Grandparents' copy shipped to their own address: a second shipment, charged at the standard shipping rate (Jian, Dec 24: shipping is $7.90) */
 const SHIP2=7.90;
-/* Shipping is $7.90 an order (Jian, Dec 24). Free from $69: any two books ($49 + $39 = $88), My First Art Book and the Heirloom edition ship free. One $49 book pays $7.90. */
+/* Shipping is $7.90 an order (Jian, Dec 24). Free from $69: any two books ($39.99 + $29.99 = $69.98), My First Art Book and the Heirloom edition ship free. One $39.99 book pays $7.90. */
 const SHIP=7.90,FREE_AT=69;
 const shipFee=sub=>sub>=FREE_AT?0:SHIP;
 /* the whole price up front, under the big price on a book's page */
@@ -744,7 +744,7 @@ function editionHtml(g,ed){
    ${row("classic","Classic hardcover","8.5 × 8.5 in with a printed cover.",money(g.price))}
    ${row("heirloom","Heirloom edition","Navy linen cover with the title and their name in gold foil on the spine, and a dust jacket with their name on the front. Larger 8.5 × 11 in pages.",money(HEIR),`<span class="linen" aria-hidden="true"><i></i></span>`)}`;
 }
-/* Family Pack: any three books, the first at full price and the other two $10 off each. Three $49 books = $127, ships free. */
+/* Family Pack: any three books, the first at full price and the other two $10 off each. Three $39.99 books = $99.97, ships free. */
 const PACK_N=3;
 const packTotal=gs=>{const p=gs.map(g=>g.price).sort((a,b)=>b-a);return p.reduce((s,x,i)=>s+(i===0?x:x-C.EXTRA_OFF),0);};
 function packBanner(g){

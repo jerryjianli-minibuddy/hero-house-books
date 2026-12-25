@@ -1,4 +1,4 @@
-/* Hero House Books: a bookshop with a front window. Wide margins, books shown open as spreads, quotes in the speaker's own hand. */
+/* Chimney Books: a bookshop with a front window. Wide margins, books shown open as spreads, quotes in the speaker's own hand. */
 :root{
   --bg:#f6f7fb; --surface:#ffffff; --ink:#1c2340; --muted:#5d6482; --line:#dfe2ee;
   --accent:#0f7c86; --accent-ink:#ffffff; --sun:#f2a900; --sun-soft:#fff3cf; --teal-soft:#dff2f3; --paper:#fffdf7;
@@ -1417,6 +1417,16 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .fld[hidden]{display:none!important}
 .sib-lines{display:flex;flex-direction:column;gap:.55em;margin-top:1em}
 .sib-lines span{display:flex;align-items:flex-end;gap:.5em;font-size:.8em;line-height:1.1}.sib-lines i{flex:1;order:2;min-width:35%;border-bottom:1.5px solid currentColor;opacity:.55}
+/* white glazed tile: the word pages take the white of the pictures, the words the blue of the brush */
+.tile-book .spread,.tile-book .spread .page{background:#f1f1ec;color:#1f3157}
+.tile-book .page.art-page svg.name-tags{filter:none}
+.tile-book .page h4,.tile-book .page .gn-last{color:#1f4a9a}.tile-book .page .small{color:#55617c}
+/* old wallpaper: the word pages are the plain back of the paper */
+.wall-book .spread,.wall-book .spread .page{background:#f5ead3;color:#3b2b25}
+.wall-book .page.art-page svg.name-tags{filter:none}
+.wall-book .page h4,.wall-book .page .gn-last{color:#6b3a54}.wall-book .page .small{color:#76614f}
+.wall-book .page .wt.at-t{top:5.5%;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:92%;background:#f5ead3;color:#3b2b25;padding:.5em .7em .55em;gap:.3em;box-shadow:0 1px 3px rgba(50,30,20,.45);text-wrap:wrap}
+.wall-book .page.wide-r .wt.at-t:has(.hall){left:44%}
 /* chalk on black paper: the word pages take the black of the pictures */
 .chalk-book .spread,.chalk-book .spread .page{background:#141414;color:#f3ead6}
 .chalk-book .page h4{color:#f2c65a}.chalk-book .page .small{color:#cfc6b2}
@@ -1453,6 +1463,12 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .bk-three-houses.day-book .page :is(h4,.gn-last){color:var(--bb-hot)}
 .bk-three-houses .page .wt.at-t{top:4%;gap:.12em}
 .bk-terribly .page .wt.at-t{top:4.5%;gap:.25em}
+.bk-still-up{--bb-hot:#a83262}
+.bk-still-up.day-book .page :is(h4,.gn-last,.snd),.bk-still-up .page .wt .snd{color:var(--bb-hot)!important}
+.bk-still-up .page .wt.at-tl{right:18%}
+.bk-still-up .page .wt.at-tr{left:34%;top:6%}
+.bk-still-up .page .wt.at-t{top:52%}
+.bk-still-up .page .wt.at-b{left:5%;right:5%;bottom:5%}
 .bk-fairest{--bb-hot:#8f1a1c}
 .bk-fairest.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
 .bk-fairest .page .wt.at-tl{right:14%}
@@ -2153,3 +2169,16 @@ html.motion-full .hs .lede{animation:fadeUp .8s .35s var(--ease-out) both}html.m
 .bk-two-mints .page.wide-l .wt.at-tl{right:6%}
 .bk-two-mints .page.wide-r .wt.at-tr:has(.pcl){left:9%;right:43%;top:36%}
 .bk-two-mints .page .wt p.pcl{font-size:1.5em;line-height:1.35}
+
+/* Chimney Books logo: the book-with-a-fireplace mark and its lettering, both drawn as shapes */
+.brand{gap:.42em;font-size:23px;color:var(--brand)}
+.brand svg.bm{width:auto;height:1.6em;flex:none;filter:none}
+.brand svg.bw{width:auto;height:1.53em;flex:none;margin-top:.12em}
+.foot-brand .brand{color:var(--cream)}
+.site-head .brand svg.bm{width:auto;height:1.6em}.site-head .brand svg.bw{width:auto;height:1.53em}
+/* Dad Is Six, Too: the sky-blue paper of its drawings */
+.bk-same-age .spread,.bk-same-age .spread .page,.book.bk-same-age .spread .page.os-name{background:#c0dde7;color:#1f2a3c}
+.bk-same-age .page h4{color:#a8322a}.bk-same-age .page .small{color:#3f4f63}
+.bk-same-age .page.wide-l .wt.at-tl{right:5%}.bk-same-age .page.wide-r .wt.at-tr{left:7%}
+.bk-same-age .page .wt.at-t p.gn-last{font-size:2.8em;line-height:1;font-weight:700;margin-top:11%!important;color:#b3261e}
+.bk-same-age .page .wt.at-tl p,.bk-same-age .page .wt.at-tr p{font-size:.84em;line-height:1.32;margin-bottom:.4em}

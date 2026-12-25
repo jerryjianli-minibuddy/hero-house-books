@@ -609,11 +609,11 @@ function fieldHtml0(f,val,id){
   return `<label class="fld"><span>${esc(f.label)}</span><input data-k="${f.k}" id="${id}" type="text" maxlength="${f.max||40}" autocomplete="off" placeholder="${esc(f.def)}" value="${esc(v)}">${fldExtra(f,v)}</label>`;
 }
 /* Heirloom edition: navy linen hardcover, gold foil on the spine, printed dust jacket, 8.5 x 11 in. Lulu: $22.15 vs $17.85 standard (Nov 23). */
-const HEIR=69;
+const HEIR=54.99;
 const heirOk=g=>g.price===39.99;
 /* Grandparents' copy shipped to their own address: a second shipment, charged at the standard shipping rate (Jian, Dec 24: shipping is $7.90) */
 const SHIP2=7.90;
-/* Shipping is $7.90 an order (Jian, Dec 24). Free from $69: any two books ($39.99 + $29.99 = $69.98), My First Art Book and the Heirloom edition ship free. One $39.99 book pays $7.90. */
+/* Shipping is $7.90 an order (Jian, Dec 24). Free from $69: any two books ($39.99 + $29.99 = $69.98) and every $69.99 book ship free. One $39.99 or $54.99 book pays $7.90. */
 const SHIP=7.90,FREE_AT=69;
 const shipFee=sub=>sub>=FREE_AT?0:SHIP;
 /* the whole price up front, under the big price on a book's page */
@@ -1586,7 +1586,7 @@ function teacherSheet(o,secret){
 }
 function teacher(){
   if(document.body.dataset.page!=="teacher")return;
-  const g=G.find(x=>x.id==="from-all-of-us");const own=39; /* the family-copy price of the other team books (bulk in gifts.js) */
+  const g=G.find(x=>x.id==="from-all-of-us");const own=29.99; /* the family-copy price of the other team books (bulk in gifts.js) */
   const st={T:"Ms. Rivera",Class:"Room 12",Size:24};const urls=[];
   const pages=[{kid:"Leo",line:"You taught me that mistakes are how your brain grows.",art:"kidRocket",copy:true},
     {kid:"Priya",line:"Thank you for reading the dragon book two times.",art:"kidCat",copy:false},
@@ -1771,8 +1771,8 @@ function namePageHtml(g,o,why){const ks=NAME_KEYS[g.id]||[],ns=ks.map(k=>firstNa
   const two=ns.length>1;
   return `<div class="np-spread" aria-label="${L("The opening spread: what the name means","Las primeras páginas: lo que significa el nombre")}"><div class="np-page">${nameSide(ns[0]||"")}</div><div class="np-page">${two?nameSide(ns[1]):why?`<p class="np-why-h">${L("Why this name","Por qué este nombre")}</p><p class="np-why hand">“${esc(why)}”</p>`:`<p class="np-why-h">${L("Why this name","Por qué este nombre")}</p><p class="np-why np-todo">${L("Add a line below about why you picked it, or leave this page with just the meaning.","Escribe abajo por qué lo escogieron, o deja esta página solo con el significado.")}</p>`}</div></div>`;}
 
-/* ---------- Gifts for your clients: 10+ books at $39, the business's name on the dedication page (Jian, Dec 5) ---------- */
-const BIZ_EACH=39,BIZ_MIN=10;
+/* ---------- Gifts for your clients: 10+ books at $34.99, the business's name on the dedication page (Jian, Dec 5) ---------- */
+const BIZ_EACH=34.99,BIZ_MIN=10;
 const BIZ_TYPES=[["realtor","Realtor","two-sides","Welcome home. Thank you for letting us be part of your story."],["dentist","Dentist","in-my-words","Thank you for trusting us with your family's smiles."],["pediatrician","Pediatrician","the-year-you-were","Thank you for letting us watch them grow."],["vet","Veterinarian","our-pet","Thank you for trusting us with your best friend."],["other","Another business","in-my-words","Thank you for being part of our story."]];
 const BIZ_BOOKS=["in-my-words","two-sides","the-year-you-were","our-pet","welcome-baby"];
 function bizDedHtml(biz,line,logo){return `<div class="biz-ded" aria-label="The dedication page"><span class="biz-ded-k">${L("This book is a gift from","Este libro es un regalo de")}</span>${logo?`<img class="biz-logo" src="${logo}" alt="${esc(biz)} logo">`:""}<b class="biz-ded-n">${esc(biz)}</b><p class="biz-ded-l">${esc(line)}</p></div>`;}

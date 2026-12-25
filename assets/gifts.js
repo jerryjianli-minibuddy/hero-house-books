@@ -3922,7 +3922,9 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
    mix = who the kids are, in the order of the name fields; with more than one mix, the field "Are" picks it. mixVars() in site.js makes the words:
    {K1} {he1} {He1} {his1} {him1} for each child, {Par} {phe} {phim} {phis} {PP} for the parent, {one} and {many} for brother or sister, {kk} and {pp} for the picture files. */
 ...[(()=>{
- const W=(img,l,r,at,ink)=>[{img,wide:"l",html:l,at:at||"t",ink:ink||"dark"},{img,wide:"r",html:r,at:at||"t",ink:ink||"dark"}],
+ /* skin layer (hero/sk-<picture>-tan.webp) on every picture page but the ones without people */
+ const withSkin=(none,spreads)=>spreads.map(sp=>sp.map(p=>p.img&&!none.includes(p.img)?{...p,lay:"s"}:p)),
+  W=(img,l,r,at,ink)=>[{img,wide:"l",html:l,at:at||"t",ink:ink||"dark"},{img,wide:"r",html:r,at:at||"t",ink:ink||"dark"}],
   p=(...a)=>a.map(x=>`<p>${x}</p>`).join(""),
   lines=n=>`<table>${`<tr><td style="width:100%"><i></i></td></tr>`.repeat(n)}</table>`,
   PAR=[{k:"Par",label:"What the kids call the parent",note:"Mom, Dad, Mama, Papi, whatever they yell.",def:"Mom",max:14},{k:"ParIs",label:"The parent is",type:"select",opts:["A mom","A dad"],def:"A mom"}],
@@ -4063,13 +4065,13 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   forLine:"From two brothers and two sisters, for Mother's Day or Father's Day",
   tagline:"The new dog needs a name, and every vote comes out two and two. But the dog has been listening all day, and he already knows which one is his.",
   priceNote:"Hardcover, 8.5 × 8.5 in, one story with all four names",
-  fields:[{k:"Sib1",label:"One girl",def:"Nora"},{k:"Sib2",label:"One boy",def:"Sam"},{k:"Sib3",label:"The other girl",def:"June"},{k:"Sib4",label:"The other boy",def:"Theo"},...PAR],
+  fields:[{k:"Sib1",label:"One girl",def:"Nora"},{k:"Sib2",label:"One boy",def:"Sam"},{k:"Sib3",label:"The other girl",def:"June"},{k:"Sib4",label:"The other boy",def:"Theo"},{k:"Skin",label:"The family's skin",type:"select",opts:["Light","Tan","Brown","Deep brown"],def:"Light"},...PAR],
   spots:spots("All four of them. A dog is fine, too.","For {Par}, who always comes.","We know we call you a lot. It's because you come."),
   end:{k:"end",title:"Everybody who comes when we call"},
   why:"Two boys and two girls can split two and two in three different ways, and yours have found all of them. This is also a book about the word they yell the most.",
   inside:["One story, about four minutes read aloud, with yelling","Four votes and one winner","A dog whose ears know something before anybody else does","A page for counting how often {Par} gets called in one day"],
   faq:[["We don't have a dog.","Then it's only a story, and we're sorry if they start asking."]],
-  sample:{title:"Two and Two, and a Dog",caption:"Sample book. {Kids} and {Par} are made up. Change the names above and the book changes.",night:true,day:true,bleed:true,spreads:[
+  sample:{title:"Two and Two, and a Dog",caption:"Sample book. {Kids} and {Par} are made up. Change the names above and the book changes.",night:true,day:true,bleed:true,spreads:withSkin(["d6","d8","d12"],[
    [{img:"cover"},{html:`<h4>Two and Two, and a Dog</h4><p class="small">He doesn't have a name yet.</p>`}],
    W("d1-{pp}",p(`On Saturday {Par} came home with a dog.`),p(`He was brown, mostly, and he was theirs.`,`He only needed a name.`)),
    W("d2",p(`"Noodle," said {K1}. "Captain," said {K2}.`,`"Noodle," said {K3}. "Captain," said {K4}.`),p(`"Two and two," said {K1}.`,`The dog looked at whoever was talking.`)),
@@ -4089,7 +4091,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
    W("d16-{pp}",p(`Four hands went up.`),p(`"Four to one," said {K1}.`,`For the first time all day, it wasn't a tie.`)),
    W("d17-{pp}",p(`That night {K4} yelled from the bedroom.`,`"{Par}! I can't find my pajamas!"`),p(`On the couch, two heads came up.`,`"That one's for you," said {Par}.`)),
    [{cls:"doing",html:`<h4>"{Par}!"</h4><p class="small">Make a mark every time somebody yells it. Count on one whole day.</p><table>${["{K1}","{K2}","{K3}","{K4}","Somebody else"].map(n=>`<tr><td>${n}</td><td><i></i></td></tr>`).join("")}</table>`},{cls:"doing",html:`<h4>Four to nothing</h4><p class="small">Things all four of us agree on about {Par}.</p>${lines(6)}`}]
-  ]}}),
+  ])}}),
  book({id:"only-one",mix:[["g","b","b","b"],["b","g","g","g"]],ages:"4 to 8",pick:"For a mom or dad of three boys and a girl, or three girls and a boy",name:"There's Only One Nora",short:"There's Only One Nora",
   back:"Please take a number. {K1} will be right with you.",
   forLine:"From three brothers and their sister, or three sisters and their brother",

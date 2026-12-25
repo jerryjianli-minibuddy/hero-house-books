@@ -1508,6 +1508,11 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .bk-fairest{--bb-hot:#8f1a1c}
 .bk-fairest.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
 .bk-fairest .page .wt.at-tl{right:14%}
+.bk-mitten-fits{--bb-hot:#8a1f56}
+.bk-mitten-fits.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
+.bk-mitten-fits .page .wt:has(.run){left:7%;right:6%;top:4%;font-size:.94em;gap:.3em}
+.bk-mitten-fits .page .wt:has(.roof){left:36%;right:4%;top:5%;color:#14202a;font-size:.9em}
+.bk-mitten-fits .page .wt:has(.tall){left:6%;right:32%;top:5%;color:#14202a;font-size:.9em;gap:.3em}
 .bk-sit-down{--bb-hot:#2b5a8f}
 .bk-sit-down.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
 .bk-sit-down .page .wt.at-t{top:7%;left:5%;right:5%}

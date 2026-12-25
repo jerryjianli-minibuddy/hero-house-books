@@ -182,7 +182,11 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 @media (max-width:600px){.look-nav{width:36px;height:36px;font-size:24px}.look-thumbs img{width:72px;height:36px}}
 
 /* ---------- finished example book (assets/book.js) ---------- */
+#mine{scroll-margin-top:110px}
 .hb-stage{position:relative;outline:none}
+/* the turn arrows hang off the edge of the book, so they never cover the words on a page */
+.hb-stage .look-nav.prev{left:-28px}.hb-stage .look-nav.next{right:-28px}
+@media (max-width:860px){.hb-stage .look-nav{width:36px;height:36px;font-size:24px}.hb-stage .look-nav.prev{left:-18px}.hb-stage .look-nav.next{right:-18px}}
 .hb-stage:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-radius:6px}
 .hb-book{filter:drop-shadow(0 14px 28px rgba(20,24,48,.18))}
 .hb-spread{display:grid;grid-template-columns:1fr 1fr;width:100%}
@@ -217,8 +221,11 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .hb-reply{position:absolute;inset:0;padding:11cqw;display:flex;flex-direction:column;gap:2.4cqw}
 .hb-reply h4{margin:0;font-family:var(--display);font-size:6.4cqw;line-height:1.1}
 .hb-lines{flex:1;margin-top:4cqw;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(8.6cqw - 1px),rgba(28,35,64,.22) calc(8.6cqw - 1px),rgba(28,35,64,.22) 8.6cqw)}
-.hb-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9cqw 9cqw 8cqw;text-align:center}
+.hb-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:2.4cqw;padding:9cqw 9cqw 8cqw;text-align:center}
 .hb-cover .hb-booktitle{font-size:9.6cqw}
+.hb-cover .hb-booktitle,.hb-cover .hb-by{flex:none}
+/* the cover picture takes the room the title leaves, so a two-line title never runs into it */
+.hb-cover .hb-window{flex:0 1 auto;min-height:0;width:auto;height:72cqw}
 .hb-window{width:72%;aspect-ratio:1;background:#fff;padding:2.6cqw;box-shadow:0 1.6cqw 3.4cqw rgba(0,0,0,.22)}
 .hb-window img{width:100%;height:100%;object-fit:cover;display:block}
 .hb-by{font-family:var(--display);font-weight:600;font-size:3.6cqw}
@@ -570,6 +577,28 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .tc-page .who{margin:0;font-size:12px;color:#6b6f86;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .tc-copy{text-transform:none;letter-spacing:0;font-size:12px;background:var(--teal-soft);color:var(--ink);padding:2px 8px;border-radius:999px}
 .tc-tally{margin:0}
+/* printable drawing sheet: sized in cqw so the preview and the letter page match */
+.tc-paper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:36px;align-items:center}
+.tc-sheet{container-type:inline-size;background:#fff;color:#1c2340;box-shadow:0 10px 30px rgba(28,35,64,.16);border-radius:4px}
+.tcs-in{height:131cqw;box-sizing:border-box;padding:4cqw 5cqw 3cqw;display:flex;flex-direction:column;gap:2.4cqw;font-family:var(--body);font-size:2.1cqw;line-height:1.4}
+.tcs-in p,.tcs-in h3{margin:0}
+.tcs-top h3{font-family:var(--display);font-weight:600;font-size:5.2cqw;line-height:1.1;margin-bottom:1cqw;overflow-wrap:anywhere}
+.tcs-shh{border:.3cqw dashed #1c2340;border-radius:1.4cqw;padding:1cqw 2cqw;font-weight:600;text-align:center}
+.tcs-frame{flex:0 1 auto;min-height:0;width:auto;height:67.5cqw;max-width:100%;aspect-ratio:4/3;align-self:center;border:.5cqw solid #1c2340;border-radius:2cqw;box-sizing:border-box}
+.tcs-row{display:flex;align-items:flex-end;gap:2cqw;min-height:5cqw}
+.tcs-row b{flex:0 1 auto;font-weight:600}
+.tcs-row i{flex:1 1 30cqw;border-bottom:.25cqw solid #1c2340}
+.tcs-how{border-top:.25cqw solid #c9ccd8;padding-top:1.6cqw}
+.tcs-mark{margin-top:auto!important;text-align:center;font-family:var(--display);font-size:1.7cqw;color:#6b6f86}
+#tc-print-out{display:none}
+@media (max-width:760px){.tc-paper{grid-template-columns:minmax(0,1fr)}}
+@media print{
+ .tc-printing,.tc-printing body{background:#fff!important;margin:0!important;padding:0!important}
+ .tc-printing body>*{display:none!important}
+ .tc-printing body>#tc-print-out{display:block!important}
+ .tc-printing #tc-print-out *{visibility:visible!important}
+ .tc-printing .tc-sheet{width:7.6in;margin:0 auto;box-shadow:none;border-radius:0}
+}
 #tc-msg,#tc-line{font:inherit;font-size:15px;line-height:1.45}
 .fd-band{background:#e6f1fb}
 .ab-fig{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;background:#f3e3c8;border-radius:14px;box-shadow:inset 0 0 0 6px #e2c99f}
@@ -1235,7 +1264,7 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 
 /* Covers with long titles: smaller title, smaller window, so the byline fits */
 .hb-cover.long .hb-booktitle{font-size:8cqw;line-height:1.05}
-.hb-cover.long .hb-window{width:62%}
+.hb-cover.long .hb-window{height:62cqw}
 
 /* Phones (Jian, Dec 21): one page at a time that turns over from the spine, with a soft paper sound;
    the sample sits right under the book's name; the top bar is always one row */
@@ -1301,6 +1330,7 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .hb-full span{color:inherit!important;min-width:0!important;font-size:inherit!important}
 .pager span{white-space:nowrap}
 @media (max-width:640px){.pager{flex-wrap:wrap;gap:8px}.pager .hb-full{margin-left:auto}}
+@media (max-width:640px){.pager+.notice{margin-top:10px}}
 .pager .hb-full{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 /* Bedtime books by age (Dec 21): The Other Sock (0 to 2, big words) and The Goat Who Had a Reason (6 to 8, the goat's own paperwork) */

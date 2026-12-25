@@ -44,3 +44,5 @@ These numbers are also written in `help.html` by `build.mjs`. Change both togeth
 4. `TAX` to `on` once there is a seller's permit and the state is registered in Stripe Tax.
 5. Emails: `EMAIL` binding, `MAIL_FROM`, `OWNER_MAIL`. `CUSTOMER_MAIL` to `on` needs Cloudflare's $5 plan; without it `orders.html` shows each email to send by hand.
 6. `MODE` to `live`, `SITE` to `https://chimneybooks.com`, `node build.mjs live`, deploy, then move the address.
+
+The refund rules customers see are in `help.html#changes` (approved by Jian, Dec 25, 2026). By hand for now: cancel and refund an order whose pages nobody has answered for 30 days, and send store credit as a Stripe code for $5 or $10.

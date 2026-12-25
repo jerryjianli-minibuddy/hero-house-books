@@ -264,6 +264,7 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 /* the viewer around the book */
 .hb .look-bar{margin-top:14px}
 .hb-jump{display:flex;gap:6px;flex-wrap:wrap}
+.look-bar .hb-look-note{flex-basis:100%;margin:0;font:600 15px/1.45 var(--body);color:var(--ink)}
 .hb-jump button{min-width:38px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 13px/1 var(--body);cursor:pointer;padding:0 8px}
 .hb-jump button[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .hb-tools{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start}

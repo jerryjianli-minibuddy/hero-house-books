@@ -1,0 +1,251 @@
+{
+  "week": "2027-01-04",
+  "made": "2026-12-20T22:09:56.323Z",
+  "timezone": "America/Los_Angeles",
+  "networks": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "posts": [
+    {
+      "id": "goodnight-starring",
+      "pillar": "show",
+      "hook": "show-inside",
+      "format": "carousel",
+      "gift": "goodnight",
+      "from": "2027-01-01",
+      "until": "",
+      "priority": 3,
+      "caption": "Bedtime, starring them.\n\nGoodnight, Little Hero is five short, calming stories, and your child is the hero of every one. Pick their buddy (bunny, teddy, puppy or dragon), what they love (space, the ocean or dinosaurs) and who tucks them in.\n\nThe stories get quieter as the book goes, so the last page lands right at lights out. You read the whole thing free before you buy. $59.\n\nSwipe for a look inside. Link in bio.",
+      "hashtags": [
+        "bedtimestories",
+        "bedtimeroutine",
+        "personalizedbook",
+        "toddlerbooks",
+        "kidsbooks"
+      ],
+      "pinTitle": "Personalized bedtime story book starring your child",
+      "pinDesc": "Five calming bedtime stories with your child as the hero. Choose their buddy, favorite things and who tucks them in. Watercolor pictures, full free preview, $59.",
+      "slides": [
+        {
+          "kind": "image",
+          "bg": "night",
+          "img": "spread:goodnight:0",
+          "eyebrow": "Goodnight, Little Hero",
+          "head": "Five bedtime stories, and they're the hero of every one",
+          "note": "Sample book. Nora is made up."
+        },
+        {
+          "kind": "image",
+          "bg": "night",
+          "img": "spread:goodnight:1",
+          "eyebrow": "Story 1",
+          "head": "The moon who couldn't sleep"
+        },
+        {
+          "kind": "image",
+          "bg": "night",
+          "img": "spread:goodnight:3",
+          "eyebrow": "Story 2",
+          "head": "Their buddy comes along"
+        },
+        {
+          "kind": "image",
+          "bg": "night",
+          "img": "spread:goodnight:6",
+          "eyebrow": "The last page",
+          "head": "Goodnight, house. Goodnight, them."
+        },
+        {
+          "kind": "quote",
+          "bg": "night",
+          "eyebrow": "Goodnight, Little Hero · $59",
+          "head": "Read the whole book free before you buy.",
+          "sub": "Name, buddy, favorite things, who tucks them in. A few taps.",
+          "cta": "Link in bio"
+        }
+      ],
+      "slot": "2027-01-04",
+      "time": "19:30",
+      "why": "best score",
+      "files": [
+        "2027-01-04-goodnight-starring-1.jpg",
+        "2027-01-04-goodnight-starring-2.jpg",
+        "2027-01-04-goodnight-starring-3.jpg",
+        "2027-01-04-goodnight-starring-4.jpg",
+        "2027-01-04-goodnight-starring-5.jpg"
+      ],
+      "pinFile": "2027-01-04-goodnight-starring-pin.jpg"
+    },
+    {
+      "id": "photograph-kids-art",
+      "pillar": "help",
+      "hook": "how-to",
+      "format": "carousel",
+      "gift": "fridge-gallery",
+      "from": "2027-01-01",
+      "until": "",
+      "priority": 2,
+      "caption": "How to photograph your kid's art so it looks like a print, in about ten seconds a piece.\n\n1. Daylight near a window, flash off.\n2. Phone flat above the paper, not at an angle.\n3. All four corners in the frame.\n4. A darker table under white paper.\n5. Ask them what it is, and write down the answer word for word. That's the part you'll treasure.\n\nSave this for the next school pickup. And if your photos come out crooked anyway, My First Art Book straightens them for you. Link in bio.",
+      "hashtags": [
+        "kidsart",
+        "parentinghacks",
+        "kidsartwork",
+        "momhacks",
+        "preschoolart"
+      ],
+      "pinTitle": "How to photograph kids' artwork with your phone",
+      "pinDesc": "Five quick tips for photographing children's drawings with a phone so they look like prints: daylight, shoot straight down, show the corners, darker background, write down what they said.",
+      "slides": [
+        {
+          "kind": "quote",
+          "bg": "cream",
+          "eyebrow": "Save this",
+          "head": "Photograph their art so it looks like a print",
+          "hand": "10 seconds a piece"
+        },
+        {
+          "kind": "tips",
+          "eyebrow": "5 small things",
+          "head": "Phone-photo tips for kids' art",
+          "items": [
+            "Daylight near a window. Flash off.",
+            "Phone flat above the paper, not at an angle.",
+            "All four corners in the frame.",
+            "A darker table under white paper.",
+            "Ask what it is. Write the answer down word for word."
+          ]
+        },
+        {
+          "kind": "ba",
+          "src": "img:tools/artfix/samples/messy-04.jpg",
+          "eyebrow": "Crooked anyway?",
+          "head": "We fix that part for you",
+          "beforeLabel": "Phone photo",
+          "afterLabel": "In the book"
+        },
+        {
+          "kind": "quote",
+          "bg": "green",
+          "eyebrow": "My First Art Book · $69",
+          "head": "Snap it as it comes home. We make the book.",
+          "cta": "Link in bio"
+        }
+      ],
+      "slot": "2027-01-06",
+      "time": "19:30",
+      "why": "best score",
+      "files": [
+        "2027-01-06-photograph-kids-art-1.jpg",
+        "2027-01-06-photograph-kids-art-2.jpg",
+        "2027-01-06-photograph-kids-art-3.jpg",
+        "2027-01-06-photograph-kids-art-4.jpg"
+      ],
+      "pinFile": "2027-01-06-photograph-kids-art-pin.jpg"
+    },
+    {
+      "id": "book-one-of-eighteen",
+      "pillar": "moment",
+      "hook": "show-inside",
+      "format": "carousel",
+      "gift": "the-year-you-were",
+      "from": "2027-01-01",
+      "until": "",
+      "priority": 2,
+      "caption": "Book one of eighteen.\n\nThe Year You Were Five is a small book you make on each birthday: what they said, loved and feared that year, and a letter from you. By eighteen there's a whole shelf of who they were.\n\nThe answers in the sample are made up. Yours will be better, because they'll be real. $49. Link in bio.",
+      "hashtags": [
+        "birthdaytradition",
+        "keepsake",
+        "milestones",
+        "momlife",
+        "giftsforkids"
+      ],
+      "pinTitle": "A birthday book tradition: one book every year until 18",
+      "pinDesc": "A small keepsake book each birthday with your child's favorite things, funny quotes, fears and a letter from you. Builds into a shelf of 18 books.",
+      "slides": [
+        {
+          "kind": "hero",
+          "img": "img:assets/img/the-year-you-were.webp",
+          "eyebrow": "The Year You Were Five",
+          "head": "Book one of eighteen",
+          "sub": "One small book every birthday, until they're grown."
+        },
+        {
+          "kind": "image",
+          "img": "spread:the-year-you-were:1",
+          "eyebrow": "Inside",
+          "head": "What they said, word for word",
+          "note": "Sample book. Ava is made up."
+        },
+        {
+          "kind": "image",
+          "img": "spread:the-year-you-were:3",
+          "eyebrow": "The last page",
+          "head": "And a letter from you"
+        },
+        {
+          "kind": "quote",
+          "bg": "green",
+          "eyebrow": "The Year You Were · $49",
+          "head": "By eighteen, a shelf of who they were.",
+          "cta": "Link in bio"
+        }
+      ],
+      "slot": "2027-01-08",
+      "time": "19:30",
+      "why": "explore",
+      "files": [
+        "2027-01-08-book-one-of-eighteen-1.jpg",
+        "2027-01-08-book-one-of-eighteen-2.jpg",
+        "2027-01-08-book-one-of-eighteen-3.jpg",
+        "2027-01-08-book-one-of-eighteen-4.jpg"
+      ],
+      "pinFile": "2027-01-08-book-one-of-eighteen-pin.jpg"
+    },
+    {
+      "id": "forget-by-friday",
+      "pillar": "feel",
+      "hook": "relatable",
+      "format": "single",
+      "gift": "in-my-words",
+      "from": "2027-01-01",
+      "until": "",
+      "priority": 2,
+      "caption": "The funniest thing your kid said this week? You'll have forgotten it by Friday.\n\nIn My Words is a book where your child describes Mom, Dad or a grandparent, and every answer goes in exactly as they said it. Spelling, logic and all. $49.\n\nTell us the best one you remember in the comments. Link in bio.",
+      "hashtags": [
+        "kidssaythedarndest",
+        "kidquotes",
+        "momlife",
+        "dadlife",
+        "giftfordad"
+      ],
+      "pinTitle": "Write down the funny things your kids say",
+      "pinDesc": "Keep your child's funny quotes forever. In My Words is a hardcover where your kid describes Mom, Dad or a grandparent in their own words.",
+      "slides": [
+        {
+          "kind": "quote",
+          "bg": "cream",
+          "eyebrow": "A small warning",
+          "head": "The funniest thing they said this week? Gone by Friday.",
+          "hand": "Unless you write it down.",
+          "cta": "Link in bio"
+        }
+      ],
+      "pin": {
+        "kind": "hero",
+        "img": "img:assets/img/in-my-words.webp",
+        "eyebrow": "In My Words",
+        "head": "Write down what they say before you forget it",
+        "sub": "A hardcover where your kid describes Mom, Dad or a grandparent."
+      },
+      "slot": "2027-01-10",
+      "time": "19:30",
+      "why": "best score",
+      "files": [
+        "2027-01-10-forget-by-friday-1.jpg"
+      ],
+      "pinFile": "2027-01-10-forget-by-friday-pin.jpg"
+    }
+  ]
+}

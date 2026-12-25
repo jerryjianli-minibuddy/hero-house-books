@@ -1,0 +1,70 @@
+{
+  "_note": "Settings for the social pipeline. Fill handle, shopUrl and metricoolBrandId once Jian opens the accounts.",
+  "handle": "herohousebooks",
+  "shopUrl": "",
+  "linkText": "Link in bio",
+  "metricoolBrandId": "",
+  "timezone": "America/Los_Angeles",
+  "networks": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "postsPerWeek": 4,
+  "postDays": [
+    "Mon",
+    "Wed",
+    "Fri",
+    "Sun"
+  ],
+  "postTime": "19:30",
+  "exploreShare": 0.25,
+  "sizes": {
+    "feed": {
+      "w": 1080,
+      "h": 1350
+    },
+    "pin": {
+      "w": 1000,
+      "h": 1500
+    },
+    "story": {
+      "w": 1080,
+      "h": 1920
+    }
+  },
+  "rules": {
+    "maxHashtags": 5,
+    "maxCaption": 1600,
+    "banned": [
+      {
+        "re": "arriv|deliver(ed|y)? by|in time for|ships? (by|in|within)|get it by|before (christmas|valentine|mother|father)",
+        "why": "No delivery or arrive-by promises, ever."
+      },
+      {
+        "re": "\\breviews?\\b|★|\\d ?stars?\\b|five stars|5-star|five-star|\\brated\\b|testimonial|customers? (love|say|rave)|best-?sell|#1",
+        "why": "No reviews, ratings or claims we can't back up."
+      },
+      {
+        "re": "\\bAI\\b|artificial intelligence|generated|chatgpt|gemini|midjourney",
+        "why": "Sell the feeling, not the tech."
+      },
+      {
+        "re": "love it or|free reprint|money.back|guarantee",
+        "why": "The reprint promise was turned down."
+      },
+      {
+        "re": "\\bfree book|giveaway",
+        "why": "No free books for creators; giveaways need Jian's yes."
+      },
+      {
+        "re": "subscri(be|ption) and save|auto-?renew",
+        "why": "No subscriptions."
+      },
+      {
+        "re": "only \\d+ left|last chance|ends tonight|hurry",
+        "why": "No fake urgency."
+      }
+    ]
+  }
+}

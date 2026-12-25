@@ -3332,6 +3332,62 @@
   }
  },
  {
+  "handle": "the-chef-says-it-needs-something",
+  "input": {
+   "title": "The Chef Says It Needs Something",
+   "handle": "the-chef-says-it-needs-something",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "dream jobs",
+    "book"
+   ],
+   "descriptionHtml": "<p>Your child is the chef, on the biggest night of the year. The soup is almost right. It needs something. So the chef tastes it, and tastes it, and the only ones who can see how much soup is left are the people looking at the pictures.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 3 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tell us four things.</strong> Their name, their skin, the best cook in the family, and what that cook always puts in plenty of.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud</li><li>“It needs something,” to say together, and a big slurp</li><li>Your family&rsquo;s best cook, and the thing that saves the soup</li><li>A pot that gets emptier in every picture, and nobody says so</li><li>A real soup to make together</li><li>A photo on the first page, and another at the end, if you like</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Does the child look like mine?</strong><br>You pick the skin. A tall chef&rsquo;s hat covers the hair. It&rsquo;s a drawn picture, not a portrait.</p><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and our words stay in its place.</p>",
+   "seo": {
+    "title": "The Chef Says It Needs Something | Chimney Books",
+    "description": "A personalized book where your child is the chef, twenty tables are waiting, and the soup needs just one more taste."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/needs-something.webp",
+     "alt": "The book Chef Maya Says It Needs Something on a bedroom table beside a warm lamp, with a copy open to a small chef tipping a paper bag into a big pot of orange soup",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "the-dictionary-of-us",
   "input": {
    "title": "The Dictionary of Us",

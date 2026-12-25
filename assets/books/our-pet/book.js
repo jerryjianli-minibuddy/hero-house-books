@@ -37,7 +37,7 @@
   [{t:"tale",lines:["{Now1}","{Now2}"]},
    {t:"tale",big:true,lines:["{CountLine}","{EndLine}"]}],
   [{t:"frame",slot:6,cap:"Everybody {Pet} counted",sub:"Your photo"},
-   {t:"reply",title:"How we knew {he} liked us best",sub:"Everybody gets one line. Everybody will be sure it was them."}],
+   {t:"reply",title:"How I {know} {he} {likes} me best",sub:"Everybody gets one line. Everybody will be sure they’re right."}],
   [{t:"reply",title:"Signed, the count",sub:"Sign your name. If you ever slept on the kitchen floor, say so."},
    {t:"end",lines:["{LastNote}"]}]
  ]

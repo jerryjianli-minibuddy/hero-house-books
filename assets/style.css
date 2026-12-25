@@ -221,7 +221,7 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .hb-reply{position:absolute;inset:0;padding:11cqw;display:flex;flex-direction:column;gap:2.4cqw}
 .hb-reply h4{margin:0;font-family:var(--display);font-size:6.4cqw;line-height:1.1}
 .hb-lines{flex:1;margin-top:4cqw;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(8.6cqw - 1px),rgba(28,35,64,.22) calc(8.6cqw - 1px),rgba(28,35,64,.22) 8.6cqw)}
-.hb-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:2.4cqw;padding:9cqw 9cqw 8cqw;text-align:center}
+.hb-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4.6cqw;padding:8cqw 9cqw 7cqw;text-align:center}
 .hb-cover .hb-booktitle{font-size:9.6cqw}
 .hb-cover .hb-booktitle,.hb-cover .hb-by{flex:none}
 /* the cover picture takes the room the title leaves, so a two-line title never runs into it */
@@ -1524,6 +1524,7 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .bk-uh-oh .page .wt.at-t:has(.sky){top:3.5%;left:3%;right:3%;gap:.12em;font-size:.9em}
 .bk-uh-oh .page .wt.at-tr:has(.song){left:36%;right:3%;top:4.5%;font-size:.95em}
 .bk-uh-oh .page .wt:has(.arch){left:9%;right:45%;top:47%}
+.bk-uh-oh .page .wt.lt{color:#fff;font-weight:500;text-shadow:0 0 .2em rgba(28,34,28,.8),0 0 .5em rgba(28,34,28,.6)}
 .bk-terribly{--bb-hot:#a8301f}
 .bk-terribly.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
 .bk-put-him-back{--bb-hot:#5a2f78}

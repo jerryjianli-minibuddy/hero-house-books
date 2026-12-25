@@ -1019,7 +1019,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"b20-{nn}"},{html:`<p>Then {Grown} brought back the bowl.</p><p>One bowl, {n} spoons.</p><p>{KL} went first.</p>`}],
   [{img:"b21-{nn}",wide:"l",html:`<p>On Sunday {Visitor} stopped in front of the shelf.</p><p>"What happened to the rooster?" said {Visitor}.</p>`,at:"t",ink:"dark"},{img:"b21-{nn}",wide:"r",html:`<p>"I did it," said {KL}.</p><p>{SoDid}</p>`,at:"t",ink:"dark"}]
  ]}},
- {id:"cant-find-shoe", siblings:true, set:"siblings", pick:"For cousins who don't want to go home", draft:true, pagesBy:{2:38,3:40,4:42,5:44}, sibCard:["For cousins at Grandma's house","It's time to go home, and nobody can find the last shoe. Nobody has asked Grandma."], back:"Has anybody looked in the piano?", gcopy:true, multi:true, name:"Nobody Can Find the Shoe", short:"Nobody Can Find June's Shoe",
+ {id:"cant-find-shoe", siblings:true, set:"siblings", pick:"For cousins who don't want to go home", photo:"The book Nobody Can Find June's Shoe on a bedroom table beside a warm lamp, with a copy open to a child whispering to Grandma in a flowered headscarf", pagesBy:{2:38,3:40,4:42,5:44}, sibCard:["For cousins at Grandma's house","It's time to go home, and nobody can find the last shoe. Nobody has asked Grandma."], back:"Has anybody looked in the piano?", gcopy:true, multi:true, name:"Nobody Can Find the Shoe", short:"Nobody Can Find June's Shoe",
  tags:["kids","grandparents"], forLine:"For cousins, or brothers and sisters, ages 3 to 8", card:"kidSun",
  tagline:"It's time to leave Grandma's house, and the shoes keep disappearing. The cousins know where most of them are. Only one is really lost, and the person sitting on it is humming.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 38 to 44 pages depending on how many kids",
@@ -1034,7 +1034,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   {k:"end",max:240,name:"Your last words, across from that photo",note:"From the person whose house it is.",def:"I still have your mitten. You'd better come and get it."}],
  end:{k:"end",title:"Come back soon"},peek:0,
  why:"Kids who don't want to go home don't say so. They lose a shoe. And the person at the door doesn't want them to go, either.",
- how:[["Tell us a few things","The kids' names, whose house it is, and what you eat there."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order."]],
+ how:[["Tell us a few things","The kids' names, whose house it is, and what gets baked there."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order."]],
  inside:["Your own photos on the first page and at the end, if you like","One story, about six minutes read aloud","Every kid's name, and a hiding place for each one","One shoe, sat on"],
  faq:[["Do they have to be cousins?","No. Brothers and sisters, cousins, or some of each. Put them in from oldest to youngest."],["Can it be Grandpa's house, or an aunt's?","Yes. Type whoever has the big chair."],["Do the kids look like mine?","Everybody is cut out of old wallpaper, so nobody looks wrong."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
  sample:{title:"Nobody Can Find {KL}'s Shoe", caption:"Sample book. {Kids} are made up. Change the names above, and tell us whose house it is.", day:true, bleed:true, look:"wall", spreads:[

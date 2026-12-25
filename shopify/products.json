@@ -4160,5 +4160,60 @@
     }
    ]
   }
+ },
+ {
+  "handle": "nobody-can-find-the-shoe",
+  "input": {
+   "title": "Nobody Can Find the Shoe",
+   "handle": "nobody-can-find-the-shoe",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "grandparents",
+    "siblings",
+    "book"
+   ],
+   "descriptionHtml": "<p>It&rsquo;s time to leave Grandma&rsquo;s house, and the shoes keep disappearing. The cousins know where most of them are. Only one is really lost, and the person sitting on it is humming.</p><p><strong>Hardcover, 8.5 × 8.5 in, 38 to 44 pages depending on how many kids, for ages 3 to 8, two to five kids</strong></p><p>Kids who don&rsquo;t want to go home don&rsquo;t say so. They lose a shoe. And the person at the door doesn&rsquo;t want them to go, either.</p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> The kids&rsquo; names, whose house it is, and what gets baked there.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>Your own photos on the first page and at the end, if you like</li><li>One story, about six minutes read aloud</li><li>Every kid&rsquo;s name, and a hiding place for each one</li><li>One shoe, sat on</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Do they have to be cousins?</strong><br>No. Brothers and sisters, cousins, or some of each. Put them in from oldest to youngest.</p><p><strong>Can it be Grandpa&rsquo;s house, or an aunt&rsquo;s?</strong><br>Yes. Type whoever has the big chair.</p><p><strong>Do the kids look like mine?</strong><br>Everybody is cut out of old wallpaper, so nobody looks wrong.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Nobody Can Find the Shoe | Hero House Books",
+    "description": "A funny personalized book for cousins, brothers and sisters: it is time to leave Grandma’s house, and nobody can find the last shoe."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/cant-find-shoe.webp",
+     "alt": "The book Nobody Can Find June's Shoe on a bedroom table beside a warm lamp, with a copy open to a child whispering to Grandma in a flowered headscarf",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

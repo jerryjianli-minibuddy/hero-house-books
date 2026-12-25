@@ -2290,3 +2290,13 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-found-a-hand .page .wt.at-t:has(.one){left:2%;right:2%}
 .bk-found-a-hand .page.wide-r .wt.at-tl{right:40%}
 .bk-found-a-hand .page .wt.ink-light .mo{color:#f6b58f}
+/* There Is Nothing to See Here: a book that has taken its own pictures out. The frames are empty until the family's one picture. */
+.night-book .page.ns{position:relative;justify-content:center;background:#f7f4ee;color:#23302f}.night-book .page.ns p{font-size:1.45em;line-height:1.36;margin:0 0 .6em}.night-book .page.ns p.sm{font-size:.92em}
+.night-book .page.ns.c1{background:#e6ddd0;color:#3b3129}.night-book .page.ns.c2{background:#cfe0ea;color:#17364a}.night-book .page.ns.c3{background:#f2b632;color:#2d2105}.night-book .page.ns.c4{background:#1f4a5e;color:#ffd86b}
+.night-book .page.ns p.bg{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:3em;line-height:1;letter-spacing:-.02em;margin:0}
+.night-book .page.ns p.hi{font-family:"Fraunces",serif;font-weight:500;font-size:2.55em;line-height:1.14;margin:0;overflow-wrap:anywhere}
+.night-book .page.ns.li p{font-family:"Caveat",cursive;font-size:2em;line-height:1.25;margin:0 0 .25em}
+.night-book .page.ns.fr{align-items:center}.night-book .page.ns.fr .mt{width:64%;aspect-ratio:1;border:.55em solid #8a6a48;background:#fffdf8;box-shadow:inset 0 0 0 .12em #6d5236;display:grid;place-items:center;text-align:center}
+.night-book .page.ns.fr p.cp{font-size:1.05em;margin:.9em 0 0}.night-book .page.ns.fr .mt span{font-size:.95em;color:#6b6257}
+.night-book .page.ns.fr.one .ph-in-page{left:18%;right:auto;top:18%;width:64%;aspect-ratio:1;transform:none;padding:.55em}
+.night-book .page.ns.front{background:#d9d3c7;color:#23302f}.night-book .page.ns.front h4{font-size:2.9em;line-height:1.06;color:#23302f;margin:0 0 .4em}.night-book .page.ns.front p{font-size:1.15em}

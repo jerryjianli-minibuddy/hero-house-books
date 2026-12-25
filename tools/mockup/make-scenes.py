@@ -33,6 +33,14 @@ S = {
    LT=[(75,867),(180,812),(290,768),(390,748),(440,752),(478,765)], LB=[(187,1218),(300,1170),(400,1125),(500,1085),(560,1067),(610,1066),(645,1080)],
    RT=[(478,765),(520,725),(570,702),(650,688),(750,682),(862,670)], RB=[(645,1080),(690,1040),(740,1018),(800,1003),(875,990),(1085,952)],
    covers=[dict(T=(100,71,300,71,1.782), q=[(1025,127),(1557,207),(1537,643),(920,540)], area=[(1025,127),(1557,207),(1537,643),(1527,672),(917,565)])]),
+ 'in-my-words': dict(ink=YELLOW, page=12, under=True,
+   LT=[(321,624),(445,587),(489,571),(523.5,562.6),(552,560),(575.6,562),(600,569.5)], LB=[(441,780),(515,759),(584,729),(628,711),(671,699),(715,695),(741,702),(763.5,719)],
+   RT=[(600,569.5),(623.5,555),(649.6,544),(680,538.7),(719,536.5),(767,537.5),(823.5,536.5),(860.4,534.3)], RB=[(763.5,719),(775.6,711),(793,696),(823.5,681),(858,672.5),(910,669.5),(975.6,665.7),(1062.6,656.5)],
+   covers=[dict(q=[(143,178.5),(572,155.8),(572,568),(166,627)])]),
+ 'two-sides': dict(ink=YELLOW, page=14,
+   LT=[(555.5,390.5),(600,393),(650,396.5),(690,401),(720,407),(745,416),(765,427),(776,433)], LB=[(452,588),(500,592),(546,596.5),(620,602),(659,612),(683,625),(702,638)],
+   RT=[(776,433),(790,429.5),(806,427.5),(822,428),(860,436),(900,446),(960,461),(1015,475)], RB=[(702,638),(715,636),(735,635.5),(760,637),(800,645),(850,660),(900,675),(958,692)],
+   covers=[dict(q=[(98.7,350),(463.5,300),(563.4,664.5),(187,752.5)])]),
  'the-year-you-were': dict(ink=YELLOW, page=4, T=(100,1094,350,775,1.504),
    LT=[(1072,886),(1200,830),(1320,785),(1410,764),(1450,768),(1482,783)], LB=[(1190,1195),(1215,1175),(1300,1138),(1400,1098),(1500,1060),(1580,1035),(1620,1035),(1655,1048)],
    RT=[(1482,783),(1520,750),(1580,725),(1660,712),(1760,705),(1850,695)], RB=[(1655,1048),(1690,1020),(1740,1000),(1800,985),(1860,975),(2060,940)],
@@ -92,18 +100,20 @@ def tint(m):  # recolor a cream board, keep its light and shadow
 def strip(line, w):
     a = np.array(line, float); t = np.gradient(a, axis=0); t /= np.hypot(*t.T)[:, None]; return np.r_[a, (a + np.c_[t[:, 1], -t[:, 0]] * w)[::-1]]
 orig = im.copy(); T = d.get('T'); lines = []
-for l, w in B[book]: lines.append(strip(l, w))
-for l, w in B[book]: tint(mask(strip(l, w)))
+for l, w in B.get(book, []): lines.append(strip(l, w))
+for l, w in B.get(book, []): tint(mask(strip(l, w)))
 for c in d['covers']:  # the end of the spine, at the lower left of the closed book
     if 'area' in c:
         ct = c.get('T', T); q, a = pt(c['q'], ct), pt(c['area'], ct); low = a[-2] if len(a) == 6 else a[-1]; tint(mask([q[3], q[3] + (6, 1), low + (6, 1), low]))
 base = im.copy()
-if 'page' in d:
+def pages():
+    global lines
     p = {k: pt(d[k], T) for k in ('LT', 'LB', 'RT', 'RB')}; b = 18; lines += list(p.values())
     L, R = (page(inside, d['page'] + i, 144)[b:-b, b:-b] for i in (0, 1)); ml = mask(np.r_[p['LT'], p['LB'][::-1]])
     lt = white(ml); gut = lambda x: 1 - .24 * np.exp(-x / .07)
     curved(L, p['LT'], p['LB'], lambda u, v: gut(1 - u) * (.95 + .05 * u), lt)
     curved(R, p['RT'], p['RB'], lambda u, v: gut(u) * (1 - .03 * v), lt)
+if 'page' in d and not d.get('under'): pages()
 for q in d.get('tint', []): tint(mask(q)); lines.append(np.array(q + q[:1], float))
 for c in d['covers']:
     ct = c.get('T', T); q = pt(c['q'], ct); lt = white(mask(q)); lines.append(np.r_[q, q[:1]])
@@ -112,6 +122,7 @@ for c in d['covers']:
     if 'area' in c: q[[0, 3]] -= (2.5, 0)  # over the pale rim of the hinge
     C = page(cover, 1, 200); h, w = C.shape[:2]; F = C[150:-150, w // 2 + 25:-150]
     flat(F, q, lambda u, v: (1 - .04 * v) * (1 - .2 * np.exp(-((u - .06) / .009) ** 2)) * (1 + .10 * np.exp(-((u - .042) / .008) ** 2)), np.minimum(lt * 1.03, 1))
+if d.get('under'): pages()  # here the open book lies in front of the closed one
 if '--outline' in sys.argv:
     im = orig.copy()
     for l in lines: cv2.polylines(im, [np.round(l * 8).astype(np.int32)], False, (0, 0, 255), 1, cv2.LINE_AA, 3)

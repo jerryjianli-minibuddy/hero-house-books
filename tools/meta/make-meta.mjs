@@ -3,7 +3,7 @@
 // node tools/meta/make-meta.mjs --check    changes nothing; exits 1 if a page is out of date
 // Run it after adding a book or changing its name, tagline, price or photo. When the shop gets its own address, change SITE and run it again.
 import fs from 'fs';import path from 'path';import vm from 'vm';import {fileURLToPath} from 'url';
-const SITE='https://jerryjianli-minibuddy.github.io/hero-house-books/',SHOP='Chimney Books';
+const SITE='https://chimneybooks.com/',SHOP='Chimney Books';
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'../..'),check=process.argv.includes('--check');
 const w={location:{hostname:'',search:''}};w.window=w;vm.createContext(w);vm.runInContext(fs.readFileSync(path.join(root,'assets/gifts.js'),'utf8'),w);
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');

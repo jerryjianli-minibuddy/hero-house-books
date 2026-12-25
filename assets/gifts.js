@@ -977,7 +977,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"a16"},{html:`<p>"Come on, {slow}," said {E2}. "It's almost dinner." {E4} was carrying the stick.</p><p>But {KL} had stopped.</p><p>The snail had made it to the mailbox.</p>`}],
   [{img:"a17-{nn}",wide:"l",html:`<p>{ElderWait}</p>`,at:"t",ink:"dark"},{img:"a17-{nn}",wide:"r",html:`<p>The light turned green, and {NoGo}.</p><p>{WaitLast} waiting for {KL}.</p>`,at:"t",ink:"dark"}]
  ]}},
- {id:"all-did-it", siblings:true, set:"siblings", pick:"Something broke. Everybody confesses.", pagesBy:{2:42,3:46,4:46,5:48}, draft:true, sibCard:["For kids who stick together","Somebody broke the rooster. Everybody says it was them, except the one nobody believes."], back:"The rooster could not be reached for comment.", gcopy:true, multi:true, name:"Everybody Did It", short:"Nora Did It. So Did Sam. So Did June.",
+ {id:"all-did-it", siblings:true, set:"siblings", pick:"Something broke. Everybody confesses.", pagesBy:{2:42,3:46,4:46,5:48}, photo:"The book Nora Did It. So Did Sam. So Did June. on a bedroom table beside a warm lamp, with a copy open to a big kid in a saucepan helmet hiding a little one behind a cape", sibCard:["For kids who stick together","Somebody broke the rooster. Everybody says it was them, except the one nobody believes."], back:"The rooster could not be reached for comment.", gcopy:true, multi:true, name:"Everybody Did It", short:"Nora Did It. So Did Sam. So Did June.",
  tags:["kids","parents","grandparents"], forLine:"For brothers and sisters, ages 4 to 8", card:"kidSun",
  tagline:"The yellow rooster is in pieces. The oldest says it was a bowling ball, and the stories get better from there. Only one kid is telling the truth, and it's the worst story of all.",
  price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 42 to 48 pages depending on how many kids",
@@ -995,7 +995,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  how:[["Tell us a few things","The kids' names, who comes down the stairs, and a treat worth telling the truth for."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order."]],
  inside:["Your own photos on the first page and at the end, if you like","One story, about seven minutes read aloud","A confession for every kid, each one worse than the last","One rooster, repaired"],
  faq:[["Doesn't it teach them to lie?","The big ones lie to protect the little one. The little one tells the truth, and that's what fixes it."],["Do the kids look like mine?","Everything is painted in blue on white, like an old plate, and they all wear pots on their heads. It's a long story."],["Can it be about Dad, or Grandpa?","Yes. Type whoever comes down the stairs at your house."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
- sample:{title:"{DidTitle}", caption:"Sample book. {Kids} are made up. Change the names above. Nobody will ask who did it.", day:true, bleed:true, spreads:[
+ sample:{title:"{DidTitle}", caption:"Sample book. {Kids} are made up. Change the names above. Nobody will ask who did it.", day:true, bleed:true, look:"tile", coverMax:1.45, spreads:[
   [{img:"cover"},{html:`<h4>{DidTitle}</h4><p class="small">Everybody did it.</p>`}],
   [{img:"b1"},{cls:"bd-one",html:`<p>CRASH.</p><p class="small">And then, from the hall: <i>tink.</i></p>`}],
   [{img:"b2"},{html:`<p>The yellow rooster used to live on the top shelf.</p><p>Now it lived on the floor, and under the couch, and a little bit in the hall.</p><p>{KL} was standing next to most of it.</p>`}],
@@ -1017,7 +1017,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"b18"},{html:`<p>{Grown} sat down on the bottom stair.</p><p>"So there was never any bowling ball."</p><p>"No," said {E1}.</p><p>"Then why did you say so?"</p><p>{E1} looked at {KL}. "That chin was going," said {E1}.</p>`}],
   [{img:"b19"},{html:`<p>It took until dark, and all of the glue.</p><p>{Glue}</p>`}],
   [{img:"b20-{nn}"},{html:`<p>Then {Grown} brought back the bowl.</p><p>One bowl, {n} spoons.</p><p>{KL} went first.</p>`}],
-  [{img:"b21",wide:"l",html:`<p>On Sunday {Visitor} stopped in front of the shelf.</p><p>"What happened to the rooster?" said {Visitor}.</p>`,at:"t",ink:"dark"},{img:"b21",wide:"r",html:`<p>"I did it," said {KL}.</p><p>{SoDid}</p>`,at:"t",ink:"dark"}]
+  [{img:"b21-{nn}",wide:"l",html:`<p>On Sunday {Visitor} stopped in front of the shelf.</p><p>"What happened to the rooster?" said {Visitor}.</p>`,at:"t",ink:"dark"},{img:"b21-{nn}",wide:"r",html:`<p>"I did it," said {KL}.</p><p>{SoDid}</p>`,at:"t",ink:"dark"}]
  ]}},
  {id:"cant-find-shoe", siblings:true, set:"siblings", pick:"For cousins who don't want to go home", draft:true, pagesBy:{2:38,3:40,4:42,5:44}, sibCard:["For cousins at Grandma's house","It's time to go home, and nobody can find the last shoe. Nobody has asked Grandma."], back:"Has anybody looked in the piano?", gcopy:true, multi:true, name:"Nobody Can Find the Shoe", short:"Nobody Can Find June's Shoe",
  tags:["kids","grandparents"], forLine:"For cousins, or brothers and sisters, ages 3 to 8", card:"kidSun",

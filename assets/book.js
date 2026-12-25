@@ -152,7 +152,7 @@ const blank=(cls,t)=>`<span class="hb-blank ${cls}"><em>${t}</em></span>`;
 function photoSrc(p,ctx){const mine=ctx.own&&p.pk&&ctx.own.url(p.pk);if(mine)return {src:mine,mine:true};const u=ctx.photos&&ctx.photos[p.slot];return u?{src:u,mine:true}:{src:ctx.base+p.src+".webp",mine:false};}
 const T={
   cover(p,o,ctx){if(p.kids)return `<div class="hb-cover${fill(ctx.book.title,o).length>30?" long":""}"><h3 class="hb-booktitle">${fill(ctx.book.title,o)}</h3><div class="hb-window">${T.shot(Object.assign({src:p.art},p),o,ctx)}</div><p class="hb-by">${fill(p.by,o)}</p></div>`;
-    const own=ctx.own&&p.pk&&ctx.own.url(p.pk),d=own?own:ctx.drawing?ctx.drawing:ctx.base+p.art+".webp";
+    const own=ctx.own&&p.pk&&ctx.own.url(p.pk),d=own?own:ctx.drawing?ctx.drawing:ctx.base+fill(p.art,o)+".webp";
     const tt=fill(ctx.book.title,o),no=bare(ctx,p.pk,!!p.art)&&!ctx.drawing;
     return `<div class="hb-cover${tt.length>30?" long":""}"><h3 class="hb-booktitle">${tt}</h3><div class="hb-window">${pic(ctx,p.pk,no?blank("",es()?`Aquí va el dibujo de ${fill("{Kid}",o)}`:`${fill("{Kid}",o)}\u2019s drawing goes here`):`<img src="${esc(d)}" alt="${own||ctx.drawing?"Your picture on the cover":esc(fill(p.alt||"A child's crayon drawing of Dad with the child on his shoulders",o))}">`,o)}</div><p class="hb-by">${fill(p.by,o)}</p></div>`;},
   back(p,o,ctx){const t1=taleOn(ctx)&&!ctx.own.has(p.wk)&&[1,2,3,4,5,6].map(n=>ctx.own.has("s"+n)).find(Boolean);

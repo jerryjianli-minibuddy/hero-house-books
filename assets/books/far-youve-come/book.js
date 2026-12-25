@@ -8,7 +8,7 @@
  sampleSpreads:17,
  spreads:[
   [{t:"back",quote:"“I’m not nervous. My backpack is nervous.”",who:"{Kid}, first day of kindergarten",whose:"{Kid}",ask:"Something {Kid} said on a first day of school",hint:"Any year. It goes on the back cover."},
-   {t:"cover",needs:"The first photo or the last one. This book needs it: ours is of somebody else.",art:"grad-cover",by:"{Kid}, {Stage} graduate, {School}",alt:"Two photos taped side by side: a small child with a turquoise backpack at a front door, and the same child grown up in a blue cap and gown, with crayon stars around them"}],
+   {t:"cover",needs:"The first photo or the last one. This book needs it: ours is of somebody else.",art:"grad-cover",by:"{Kid}, {stage} graduate, {School}",alt:"Two photos taped side by side: a small child with a turquoise backpack at a front door, and the same child grown up in a blue cap and gown, with crayon stars around them"}],
   [{t:"title",sub:"What was going on behind the camera"},
    {t:"tale",say:"The first page",yours:["Every year, we took your picture.","You’ve seen the pictures, {Kid}.","This book is about the side you couldn’t see."],lines:["Every year, on the first day, we took your picture by the front door.","You’ve seen the pictures, {Kid}.","This book is about the side you couldn’t see."]}],
   [{t:"photo",src:"photo-k",slot:0,cap:"Kindergarten",alt:"A small child from behind, one hand up on the front door, wearing a big turquoise backpack, with crayon stars on the photo"},

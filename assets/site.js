@@ -34,6 +34,7 @@ function vars(g,given){
   Object.assign(o,{he:fem?"she":"he",He:fem?"She":"He",his:fem?"her":"his",His:fem?"Her":"His",rel:(o.Rel||"").toLowerCase(),spouse:o.Role==="Grandma"?"grandfather":"grandmother",Spouse:o.Role==="Grandma"?"Grandpa":"Grandma",
     Other:{Mom:"Grandma",Dad:"Grandpa",Grandma:"Mom",Grandpa:"Dad"}[o.Rel]||"Grandma",Copy:/^grand/i.test(o.Rel||"")?"Mom and Dad":"Grandma and Grandpa",CopyShort:/^grand/i.test(o.Rel||"")?"Mom & Dad":"Grandma & Grandpa"});
   if(g.team)HHTeam.vars(o);
+  if(g.id==="far-youve-come")o.stage=o.Stage.toLowerCase();
   /* Mama, Papi, Nana: the name the child uses goes in the book; RelIs keeps which grown-up it is */
   if(g.id==="in-my-words"){o.RelIs=o.Rel;if(o.Call)Object.assign(o,{Rel:o.Call,rel:o.Call.toLowerCase()});o.BookTitle=o.Ttl==="All About"?`All About ${o.Rel}`:`${o.Rel}, According to ${o.Kid}`;}
   const age=Math.max(0,Math.min(18,parseInt(o.Age,10)||0));
@@ -169,6 +170,12 @@ function vars(g,given){
   if(g.id==="your-wish"){Object.assign(o,{old:WORDS[+o.Old]||o.Old,wish:wishText(o.Wish),Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});}
   if(g.id==="two-stars")Object.assign(o,{But:o.When==="The night we got home"?"But the night we got home":"But on the last night",Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});
   if(g.id==="older-than")o.Kid=o.Name;
+  if(g.id==="has-feet"){
+    const w={Girl:["she","her","hers"],Boy:["he","his","his"]}[o.Sex]||[o.Kid,o.Kid+"'s",o.Kid+"'s"];
+    /* a word that says it itself wins over the menu, so "Grandpa" is never "she" */
+    const m=/^(grand ?(pa|father|dad)|gramps|granddaddy|papa|pop|pops|poppy|opa|abuelo|abuelito|nonno)$/i.test(o.Elder)||!/^(grand ?(ma|mother|mom)|granny|grammy|nana|oma|abuela|abuelita|nonna)$/i.test(o.Elder)&&o.ElderIs==="A grandfather";
+    Object.assign(o,{he:w[0],He:cap(w[0]),his:w[1],mine:w[2],she:m?"he":"she",She:m?"He":"She",hers:m?"his":"her"});
+  }
   if(g.id==="has-feet")Object.assign(o,{elder:/^grand(ma|pa|mother|father)$/i.test(o.Elder)?o.Elder.toLowerCase():o.Elder,Copy:o.Elder,CopyShort:o.Elder});
   /* six sayings out of eleven, never the same one twice; words the customer wrote get the plain picture */
   if(g.id==="older-now"){const opts=g.fields.find(f=>f.k==="S1").opts,used=[];o.Kid=o.Elder;for(let i=1;i<=6;i++){let n=o["S"+i];if(used.includes(n)||!SAYINGS[n])n=opts.find(x=>!used.includes(x)&&![1,2,3,4,5,6].some(j=>j>i&&o["S"+j]===x));used.push(n);const [im,q,a,u]=SAYINGS[n],own=window.HHPhotos&&HHPhotos.book===g.id&&HHPhotos.words("q"+i).trim();Object.assign(o,{["SI"+i]:own?"plain":im,["SQ"+i]:q,["SA"+i]:own?"I get it now.":a,["SU"+i]:own?"":u});}}

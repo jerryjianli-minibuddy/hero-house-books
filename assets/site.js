@@ -34,6 +34,7 @@ function vars(g,given){
   Object.assign(o,{he:fem?"she":"he",He:fem?"She":"He",his:fem?"her":"his",His:fem?"Her":"His",rel:(o.Rel||"").toLowerCase(),spouse:o.Role==="Grandma"?"grandfather":"grandmother",Spouse:o.Role==="Grandma"?"Grandpa":"Grandma",
     Other:{Mom:"Grandma",Dad:"Grandpa",Grandma:"Mom",Grandpa:"Dad"}[o.Rel]||"Grandma",Copy:/^grand/i.test(o.Rel||"")?"Mom and Dad":"Grandma and Grandpa",CopyShort:/^grand/i.test(o.Rel||"")?"Mom & Dad":"Grandma & Grandpa"});
   if(g.team)HHTeam.vars(o);
+  if(g.id==="far-youve-come")o.stage=o.Stage.toLowerCase();
   /* Mama, Papi, Nana: the name the child uses goes in the book; RelIs keeps which grown-up it is */
   if(g.id==="in-my-words"){o.RelIs=o.Rel;if(o.Call)Object.assign(o,{Rel:o.Call,rel:o.Call.toLowerCase()});o.BookTitle=o.Ttl==="All About"?`All About ${o.Rel}`:`${o.Rel}, According to ${o.Kid}`;}
   const age=Math.max(0,Math.min(18,parseInt(o.Age,10)||0));

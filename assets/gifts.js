@@ -3765,7 +3765,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  time:{collect:0,make:3,needs:"their name, the best cook in your family, and what that cook always puts in too much of"},
  fit:{occ:["birthday","holidays","just","grandparent"],to:["child"],from:["me","family","grandkids"],ages:[3,8]},
  pick:"For the one who wants to stir",
- name:"It Needs Something",
+ name:"The Chef Says It Needs Something",
  short:"Chef Nora Says It Needs Something",
  back:"Twenty tables are waiting for soup. Chef {Kid} is just going to taste it one more time.",
  sib:["A book for {Kid}’s brother, sister or cousin","Same kitchen, with their own name on the menu."],

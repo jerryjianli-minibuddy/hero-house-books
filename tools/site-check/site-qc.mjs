@@ -51,7 +51,7 @@ const server = http.createServer((q, r) => {
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const ORIGIN = `http://127.0.0.1:${server.address().port}`;
 
-const PAGES = (function walk(d, rel = '') { return fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.name.startsWith('.') || (!rel && /^(node_modules|shopify|tools|assets|social)$/.test(e.name)) ? [] : e.isDirectory() ? walk(path.join(d, e.name), rel + e.name + '/') : e.name.endsWith('.html') ? [rel + e.name] : []); })(ROOT).sort();
+const PAGES = (function walk(d, rel = '') { return fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.name.startsWith('.') || (!rel && /^(node_modules|shopify|shop|tools|assets|social)$/.test(e.name)) ? [] : e.isDirectory() ? walk(path.join(d, e.name), rel + e.name + '/') : e.name.endsWith('.html') ? [rel + e.name] : []); })(ROOT).sort();
 const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
 const launch = () => chromium.launch(proxy ? { proxy: { server: proxy, bypass: '127.0.0.1,localhost' } } : {});
 let browser = await launch(), reopening = null;

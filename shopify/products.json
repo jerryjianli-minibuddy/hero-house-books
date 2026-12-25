@@ -3276,6 +3276,62 @@
   }
  },
  {
+  "handle": "still-up-the-beanstalk",
+  "input": {
+   "title": "Still Up the Beanstalk",
+   "handle": "still-up-the-beanstalk",
+   "status": "ACTIVE",
+   "vendor": "Hero House Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "fairy tale",
+    "book"
+   ],
+   "descriptionHtml": "<p>Jack swapped his cow for five beans, and nobody asked the cow. Now she stands at the bottom of the beanstalk and tells you what&rsquo;s happening to your child up there. She&rsquo;s wrong about all of it, and only the pictures know.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 3 to 8</strong></p><p>In the old story Jack robs the giant three times. Here your child makes a fair swap, and the only thing the giant wants is the best thing in your child&rsquo;s pocket.</p><h3>How it works</h3><ol><li><strong>Tell us three things.</strong> Their name, who&rsquo;d hold the rope, and the best thing in their pocket.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about six minutes read aloud</li><li>The best thing in your child&rsquo;s pocket, and what it&rsquo;s worth</li><li>A cow who&rsquo;s sure she knows what&rsquo;s going on up there</li><li>Pictures that show what&rsquo;s really going on</li><li>A giant who can&rsquo;t remember the end of his own rhyme</li><li>Rope signals you can use at home</li><li>A photo on the first page, and another at the end, if you like</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Does the child look like mine?</strong><br>You pick the skin. An old flying cap with ear flaps covers the hair. It&rsquo;s a drawn picture, not a portrait.</p><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and our words stay in its place.</p><p><strong>Is the giant scary?</strong><br>The cow thinks so. The pictures say something else.</p><p><strong>Does anybody steal anything?</strong><br>No. It&rsquo;s a fair swap.</p>",
+   "seo": {
+    "title": "Still Up the Beanstalk | Hero House Books",
+    "description": "A personalized Jack and the Beanstalk, told by the cow. Your child goes up on a rope, with the best thing in their pocket."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/still-up.webp",
+     "alt": "The book Ada Is Still Up There on a bedroom table beside a warm lamp, with a copy open to a black and white cow and a child in a flying cap at the bottom of a beanstalk",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "49.00",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "the-dictionary-of-us",
   "input": {
    "title": "The Dictionary of Us",

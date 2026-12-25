@@ -1,0 +1,48 @@
+// Builds the shop that takes orders into dist/: the site's own files, with the order pages added and the "test site" lines changed.
+// node build.mjs demo   pretend payments, still hidden from search engines
+// node build.mjs live   real payments. Only after Jian's yes.
+import fs from 'fs';import path from 'path';import vm from 'vm';import {execSync} from 'child_process';
+const mode=process.argv[2]||'demo',here=import.meta.dirname,root=path.join(here,'..'),out=path.join(here,'dist'),live=mode==='live';
+if(!['demo','live'].includes(mode))throw new Error('demo or live');
+const cfg=JSON.parse(fs.readFileSync(path.join(here,'config.json'),'utf8'));
+const files=execSync('git ls-files -z --cached --others --exclude-standard',{cwd:root,maxBuffer:1e8}).toString().split('\0').filter(f=>f&&!/^(tools|shopify|shop|out|\.\w+)\/|^(README\.md|CNAME|\.[^/]*|[^/]*\.png|monster-sheet\.html)$/.test(f)&&fs.existsSync(path.join(root,f)));
+fs.rmSync(out,{recursive:true,force:true});
+for(const f of files){const to=path.join(out,f);fs.mkdirSync(path.dirname(to),{recursive:true});fs.copyFileSync(path.join(root,f),to);}
+fs.cpSync(path.join(here,'pages/assets'),path.join(out,'assets'),{recursive:true});
+/* prices come from the same file the site shows them from */
+const w={};w.window=w;vm.runInNewContext(fs.readFileSync(path.join(root,'assets/gifts.js'),'utf8'),w);
+const cents=x=>Math.round(x*100),books={};
+for(const g of w.HHGifts)books[g.id]={name:g.name,price:cents(g.price),...(g.bulk?{bulk:g.bulk.map(([n,p])=>[n,cents(p)])}:{})};
+for(const id of cfg.sell)if(!books[id])throw new Error('config.json sells a book that does not exist: '+id);
+if(cents(w.HHChoose.EXTRA_OFF)!==cfg.extra_off)throw new Error('The extra-book discount on the site is not the one in config.json');
+const site=fs.readFileSync(path.join(root,'assets/site.js'),'utf8'),n=/const SHIP=([\d.]+),FREE_AT=([\d.]+)/.exec(site);
+if(cents(+n[1])!==cfg.ship||cents(+n[2])!==cfg.free_at)throw new Error('Shipping on the site is not the one in config.json');
+fs.writeFileSync(path.join(here,'src/books.json'),JSON.stringify(books,null,1)+'\n');
+const edit=(f,list)=>{const p=path.join(out,f);let s=fs.readFileSync(p,'utf8');for(const [a,b,many] of list){const c=typeof a==='string'?s.split(a).length-1:(s.match(a)||[]).length;if(!c||(!many&&c>1))throw new Error(`${f}: expected ${many?'some':'one'}, found ${c}: ${String(a).slice(0,90)}`);s=typeof a==='string'?s.split(a).join(b):s.replace(a,b);}fs.writeFileSync(p,s);};
+const flag=`window.HHShop=${JSON.stringify({mode,sell:cfg.sell,extras:cfg.extras,heirloom:cfg.heirloom,ship:cfg.ship,free_at:cfg.free_at,extra_off:cfg.extra_off})};\n`;
+fs.writeFileSync(path.join(out,'assets/gifts.js'),flag+fs.readFileSync(path.join(out,'assets/gifts.js'),'utf8'));
+const SENT=' Your photos stay on your device until you order.';
+edit('assets/site.js',[
+  [/ On this test site (?:the|your) (?:photos?|pictures|drawing|logo) stays? on your device\. Nothing is uploaded\./g,SENT,true],
+  [/ On this test site they stay on your device\. Nothing is uploaded\./g,SENT,true],
+  ['A test site: no orders, no uploads, nothing saved.',live?'Made for one family at a time.':'A demo: nothing is charged or printed.'],
+  ["Not all of it home yet? Order now and add pieces any time before we print.","You can add more pieces later by asking for a change before we print."],
+  ['<div class="testbar">Test site.<span class="ob-more"> Every person, quote, drawing and photo here is made up, and nothing is for sale yet.</span><span class="ob-short"> Nothing is for sale yet.</span></div>',live?'':'<div class="testbar">Demo shop. Payments are pretend, and nothing is printed.</div>']]);
+edit('help.html',[["While you're trying books on this site, your photos stay on your own phone or computer. Nothing is uploaded.","While you're trying books, your photos stay on your own phone or computer. They're sent to us only when you continue to payment, over a secure connection, and only we can open them. If you don't pay, they're deleted within 4 days. If you do, we keep them for 60 days after your book ships, in case it has to be printed again, and then delete them."],
+  ["A copy for the grandparents can go straight to their house. Add their address at checkout.","Everything in one order ships to one address. For a copy that goes straight to the grandparents, place a second order with their address."]]);
+/* the order box on the last step, and the three order pages */
+const v=/site\.js\?v=(\w+)/.exec(fs.readFileSync(path.join(root,'start.html'),'utf8'))[1],css=`<link rel="stylesheet" href="assets/checkout.css?v=${v}">`,js=f=>`<script src="assets/${f}.js?v=${v}"></script>`;
+edit('start.html',[['</head>',css+'</head>'],[/<script src="assets\/site\.js/,js('checkout')+'<script src="assets/site.js']]);
+const shell=fs.readFileSync(path.join(root,'help.html'),'utf8').replace(/<!-- meta -->[\s\S]*?<!-- \/meta -->/,'').replace(/<title>[\s\S]*?<\/title>/,'').replace(/<meta name="description"[^>]*>/,'');
+const page=(f,title,id,scripts)=>{const a=shell.indexOf('<main'),b=shell.indexOf('</main>');let s=shell.slice(0,a)+`<main id="app"><div class="wrap" id="${id}"></div>`+shell.slice(b);s=s.replace('</head>',`<title>${title} | Chimney Books</title><meta name="referrer" content="no-referrer">${/name="robots"/.test(s)?'':'<meta name="robots" content="noindex,nofollow">'}${css}</head>`).replace('</body>',scripts.map(js).join('')+'</body>');fs.writeFileSync(path.join(out,f),s);};
+page('cart.html','Your order','cart',['checkout']);page('order.html','Your order','order',['checkout','order']);page('orders.html','Orders','orders',['checkout','orders']);
+/* every book page hides what the shop can't make yet */
+for(const f of files.filter(f=>/^gifts\/[^/]+\.html$/.test(f)))edit(f,[['</head>',css.replace('assets/','../assets/')+'</head>']]);
+/* search engines may read the live shop, but never the order pages (their own tag stays) */
+if(live){for(const f of files.filter(f=>/\.html$/.test(f)&&!/^(p|l)\//.test(f))){const p=path.join(out,f);fs.writeFileSync(p,fs.readFileSync(p,'utf8').replace(/<meta name="robots" content="noindex,nofollow">/,''));}fs.writeFileSync(path.join(out,'robots.txt'),'User-agent: *\nDisallow: /api/\n');}
+fs.writeFileSync(path.join(out,'_headers'),'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/order.html\n  Referrer-Policy: no-referrer\n/orders.html\n  Referrer-Policy: no-referrer\n');
+/* whatever still talks like a test site */
+const left=[];for(const f of files.filter(f=>/^[^/]+\.html$|^assets\/[^/]+\.js$/.test(f))){const s=fs.readFileSync(path.join(out,f),'utf8');for(const m of s.matchAll(/[^."`>]*\b(test site|A sample\. On the real site)\b[^."`<]*/gi))left.push(`${f}: ${m[0].trim().slice(0,110)}`);}
+console.log(`${mode}: ${files.length} site files, ${cfg.sell.length} books on sale`);
+if(left.length)console.log(`${left.length} lines still talk about a test site:\n- `+left.join('\n- '));
+if(live&&left.length){console.error('Fix those before opening.');process.exit(1);}

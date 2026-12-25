@@ -168,7 +168,7 @@ function vars(g,given){
   if(g.id==="stork"||g.id==="bear-smaller")Object.assign(o,gp(),{Kid:o.Baby});
   if(g.id==="stork"){const w=String(o.Weight).trim().replace(/[.!\s]+$/,"");o.WeightText=!w||/know/i.test(w)?"The needle went up, and up, and up.":w+"!";}
   if(g.id==="nothing-to-see"){const I=o.How==="I";Object.assign(o,{Kid:o.To,Owner:o.To,Copy:"the other grandparents",CopyShort:"the other grandparents",We:I?"I":"We",we:I?"I":"we",our:I?"my":"our",us:I?"me":"us",dont:"don't",Were:I?"I'm":"We're",were:I?"I'm":"we're",
-    Cloud1:I?"a big cloud":"a big cloud, and another big cloud",it:I?"it":"them",Both:I?"I said it very loudly.":"We both said it at the same time, very loudly."});}
+    Cloud1:I?"a big cloud":"a big cloud, and another big cloud",it:I?"it":"them",HiFit:String(o.New).split(" ").some(w=>w.length>12)?"lg":"",Both:I?"I said it very loudly.":"We both said it at the same time, very loudly."});}
   if(g.id==="our-words")Object.assign(o,gp(),{Kid:o.Fam,Us:o.Fam.trim().replace(/^The /,"the ")});
   if(g.id==="stay-there")o.Owner=o.Elder,o.E1=(o.Elder.trim().charAt(0)||"M").toUpperCase();
   if(g.id==="we-forgot")o.place=o.Place.trim().replace(/[.!\s]+$/,"").replace(/^(The|A|My|Our) /,x=>x.toLowerCase());

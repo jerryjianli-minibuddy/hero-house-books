@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 ORDERS = os.environ.get('HH_ORDERS', '/mnt/project-files/orders')
 PROJECT = os.environ.get('HH_PROJECT', '/mnt/project-files')
-SITE = 'https://jerryjianli-minibuddy.github.io/hero-house-books/'
+SITE = 'https://chimneybooks.com/'
 PREVIEW_BRANCH = os.environ.get('HH_PREVIEW_BRANCH', 'previews')
 GITHUB_REPO = 'jerryjianli-minibuddy/hero-house-books'
 BOOKS = json.load(open(os.path.join(HERE, 'books.json')))
@@ -399,7 +399,7 @@ def publish(add, remove):
     for n, b in files.items(): open(os.path.join(wt, n), 'wb').write(b)
     open(os.path.join(wt, 'README.md'), 'w').write('Encrypted book previews. Each file opens only with the key in its private link. Files are removed after printing.\n')
     git('add', '-A', cwd=wt)
-    git('-c', 'user.name=Hero House Books', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', f'Previews: {len(files)} live', cwd=wt)
+    git('-c', 'user.name=Chimney Books', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', f'Previews: {len(files)} live', cwd=wt)
     url = git('remote', 'get-url', 'origin')
     for i in range(4):
         r = subprocess.run(['git', 'push', '-q', '--force', url, f'HEAD:refs/heads/{PREVIEW_BRANCH}'], cwd=wt, capture_output=True, text=True)

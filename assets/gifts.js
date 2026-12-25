@@ -3809,6 +3809,115 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 }
 /* jobs: end */
+/* new baby: start */
+,
+{
+ id:"nothing-to-see", draft:true, set:"baby", pick:"For telling the future grandparents, before anybody else knows", back:"This is a completely normal book. You can put it down now.", gcopy:true, name:"There Is Nothing to See Here", short:"There Is Nothing to See Here",
+ tags:["grandparents","parents","new baby"],
+ forLine:"For telling your family that a baby is coming",
+ tagline:"A completely normal book about your completely normal house, in which nothing has happened. Hand it to your parents after dinner and ask them to read it out loud. It gets worse and worse at keeping the secret.",
+ price:49,
+ priceNote:"Hardcover, 8.5 × 8.5 in, 38 pages, one secret",
+ pair:[["A copy for {Copy}","So nobody finds out second."],["Welcome to the World","For the baby, once everybody knows."]],
+ photo:"The book There Is Nothing to See Here on a nightstand under a lamp, with a copy open to an empty picture frame and a very boring shopping list",
+ facts:[["Who buys it","The only people who know"],["The moment","After dinner, when somebody can read it out loud"],["Works for","Future grandparents, or an aunt, an uncle or a best friend"],["You see it first","Every page, with one free round of changes"]],
+ fit:{occ:["baby","just","mothers","fathers","grandparent"], to:["parents","mom","dad","grandparent","grandma","grandpa","family","friend"], from:["me","family"]},
+ time:{collect:0, make:3, needs:"what you call them now, what the baby will call them, and the month"},
+ fields:[{k:"To", label:"What you call them now", tap:["Mom and Dad","Mom","Dad"], def:"Mom and Dad"},{k:"New", label:"What the baby will call them", tap:["Grandma and Grandpa","Grandma","Grandpa"], note:"This is the surprise. It isn't on the cover.", def:"Grandma and Grandpa"},{k:"From", label:"Who it's from", def:"Emma and Ben"},{k:"How", label:"The book says", type:"select", opts:["We","I"], def:"We"},{k:"Due", label:"When the baby is coming", tap:["in the spring","in the summer","in the fall","in the winter"], note:"A month works, too, like “in June”.", def:"in June"}],
+ spots:[{k:"dinner", max:110, stop:true, name:"What was really for dinner", note:"Your clue about food. It comes after “Here's what we had for dinner.”", def:"Crackers. Only crackers. It was a normal dinner.", alts:["Pickles. Only pickles. It was a normal dinner.","Toast, twice. It was a normal dinner."]},{k:"ded", ratio:1, inch:4.7, name:"A photo on the first page", note:"Something completely normal. Not the ultrasound."},{k:"ded", max:120, name:"Your words on the first page", note:"They go under the photo. Don't give it away.", def:"For {To}. It's nothing."},{k:"scan", ratio:1, inch:5.6, name:"The one picture in the book", note:"The ultrasound, or any picture that tells them. Leave it out and there's a frame to tape one into."},{k:"end", ratio:1, inch:8.75, name:"A photo for the end", note:"The two of you, or the very small socks."},{k:"end", max:240, name:"Your last words, across from that photo", note:"What you'd say if you weren't laughing or crying.", def:"You're the first people we told. We couldn't have kept it in much longer."}],
+ story:"The refrigerator, the socks and the store are our story. The names, the dinner and the picture are yours.",
+ end:{k:"end", title:"Now you know"},
+ why:"Everybody guesses at a different page, and that's half the fun, because the book keeps saying that it's nothing. Then it calls them by a name nobody has ever called them.",
+ how:[["Tell us the names","What you call them now, and what the baby will."],["Add the picture","The ultrasound, if you have one. A frame waits for it if you don't."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order. There's nothing on the cover that gives it away."]],
+ inside:["One very bad secret-keeper, about three minutes read aloud","Two empty frames, and why they're empty","A boring shopping list with one thing on it that isn't","The new name, as big as we could print it","One picture: yours","A page for what they said, and in what order"],
+ faq:[["We don't have an ultrasound picture yet.","Leave it out. The page has a frame, and you can tape one in later."],["Can it be for my sister, or a friend?","Yes. Type what you call them now and what the baby will call them, like “Kate” and “Aunt Kate”."],["They're grandparents already.","The names still work if the baby is your first. If they've had the name for years, tell us, and we'll change that page with you."],["I'm doing this on my own.","Choose “I” and the whole book says I."],["We're adopting.","Use any picture that tells them. Change the dinner page to your own clue."],["Are there really no pictures?","Only yours. The book says that it took the others out, and why."],["Will the package or the cover give it away?","The cover only says There Is Nothing to See Here."],["Who writes the stories?","We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
+ sample:{title:"There Is Nothing to See Here", coverSize:1.3, caption:"Sample book. {From} are made up. Change a name above, or tap the words to write your own.", night:true, day:true, log:["What everybody said","Who","What they said","Laughing or crying?"], spreads:[
+  [{cls:"ns front", html:"<h4>There Is Nothing to See Here</h4><p>A completely normal book.</p>"},{html:"<h4>There Is Nothing to See Here</h4><p class=\"small\">You can put it down now.</p>"}],
+  [{cls:"ns", html:"<p>Dear {To},</p><p>This is a normal book about {our} normal house.</p>"},{cls:"ns", html:"<p>Nothing has happened.</p><p>Love, {From}</p>"}],
+  [{cls:"ns fr", html:"<div class=\"mt\"></div><p class=\"cp\">The living room</p>"},{cls:"ns", html:"<p>{We} took this picture out.</p><p>There was a book of names on the table. It's a very good book. {We} {dont} need it for anything.</p>"}],
+  [{cls:"ns fr", html:"<div class=\"mt\"></div><p class=\"cp\">The refrigerator</p>"},{cls:"ns", html:"<p>{We} had to take this one out, too.</p><p>Something was stuck to the door.</p>"}],
+  [{cls:"ns c1", html:"<p>What door?</p>"},{cls:"ns c1", html:"<p>Nobody said anything about a door.</p>"}],
+  [{cls:"ns", html:"<p>Here's what {we} had for dinner.</p>"},{cls:"ns", html:"<p>{w:dinner}</p>"}],
+  [{cls:"ns", html:"<p>Here's {our} shopping list. It's a very boring list.</p>"},{cls:"ns li", html:"<p>Milk</p><p>Bread</p><p>Light bulbs</p><p>One very, very small sock</p>"}],
+  [{cls:"ns c2", html:"<p>Two very, very small socks.</p>"},{cls:"ns c2", html:"<p>They're for the table. It has cold feet.</p>"}],
+  [{cls:"ns", html:"<p>Let's talk about the weather.</p>"},{cls:"ns", html:"<p>There was {Cloud1}.</p><p class=\"sm\">And next to {it}, there was a very, very little cloud.</p>"}],
+  [{cls:"ns c1", html:"<p>That's enough about the weather.</p>"},{cls:"ns c1", html:"<p>It wasn't about anything.</p>"}],
+  [{cls:"ns", html:"<p>Somebody at the store asked {us} what was new.</p>"},{cls:"ns c3", html:"<p class=\"bg\">NOTHING!</p>"}],
+  [{cls:"ns", html:"<p>{Both}</p><p>Then {we} had to leave the store.</p>"},{cls:"ns", html:"<p>{Were} not very good at this.</p>"}],
+  [{cls:"ns c2", html:"<p>{To}, don't worry. It's only a small mistake.</p>"},{cls:"ns c2", html:"<p>It's on the first page. {We} called you by the wrong name.</p><p>It should say:</p>"}],
+  [{cls:"ns c4", html:"<p class=\"hi\">Dear</p>"},{cls:"ns c4", html:"<p class=\"hi\">{New},</p>"}],
+  [{cls:"ns", html:"<p>There's one picture that {we} couldn't take out.</p><p>It's the one from the refrigerator.</p>"},{cls:"ns fr one", html:"<div class=\"mt\"><span>The picture goes here.</span></div>{ph:scan}"}],
+  [{cls:"ns", html:"<p>{New}, somebody is on the way.</p><p>Somebody very, very small is coming {Due}.</p>"},{cls:"ns", html:"<p>Love, {From}</p><p class=\"sm\">and somebody who needs socks</p>"}],
+  [{cls:"doing", html:"<h4>The first thing {New} said</h4><p class=\"small\">Word for word, please. Screaming counts.</p><table><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr></table>"},{cls:"doing", html:"<h4>Who {were} allowed to tell now</h4><table><tr><th>Who</th><th>Who gets to tell them</th></tr><tr><td><i></i></td><td><i></i></td></tr><tr><td><i></i></td><td><i></i></td></tr><tr><td><i></i></td><td><i></i></td></tr><tr><td><i></i></td><td><i></i></td></tr><tr><td><i></i></td><td><i></i></td></tr><tr><td><i></i></td><td><i></i></td></tr><tr><td><i></i></td><td><i></i></td></tr></table>"}]
+ ]}
+}
+,
+{
+ id:"stork", draft:true, set:"baby", pick:"The stork's side of it: who sent the nose, the big feet and the laugh", back:"“Straight there,” said the stork. “No stops.”", gcopy:true, name:"The Stork Made a Few Stops", short:"The Stork Made a Few Stops",
+ tags:["kids","parents","grandparents","new baby"],
+ forLine:"For a new baby, from the whole family",
+ tagline:"The stork has one baby to bring, and no plans to stop. Then Grandma waves from a window with a nose, wrapped in brown paper. By the last hill, half the family is in that blanket, and the stork has to take the bus.",
+ price:49,
+ priceNote:"Hardcover, 8.5 × 8.5 in, 50 pages, one story",
+ pair:[["A copy for {Copy}","They'll want it in writing that it's their nose."],["Welcome to the World","Everything that happened before the baby came."]],
+ facts:[["Who buys it","Whoever says the baby has their nose"],["The moment","A baby shower, a birth, the first birthday"],["Best for","The first years, and big brothers and sisters from 3 to 6"],["You see it first","Every page, with one free round of changes"]],
+ fit:{occ:["baby","birthday","just","holidays"], to:["child","parents","family"], from:["me","family","group"], ages:[0,6]},
+ time:{collect:0, make:3, needs:"the baby's name, three people, and what the baby got from them"},
+ fields:[{k:"Baby", label:"Baby's name", def:"Luna"},{k:"From", label:"Who opens the door", def:"Mom and Dad"},{k:"G1", label:"The first stop: who is it?", def:"Grandma"},{k:"T1", label:"What did the baby get from them?", max:22, tap:["nose","chin","curls","ears"], note:"One or two words. It doesn't have to be something you can see: “good luck” works.", def:"nose"},{k:"G2", label:"The second stop: who is it?", def:"Grandpa"},{k:"T2", label:"What did the baby get from them?", max:22, tap:["big feet","ears","eyebrows","patience"], def:"big feet"},{k:"G3", label:"Whose laugh will the baby have?", note:"The loudest one in the family.", def:"Aunt Rosa"},{k:"Weight", label:"What did the baby weigh?", max:26, tap:["We don't know yet"], note:"Like “7 pounds, 9 ounces”.", def:"7 pounds, 9 ounces"},{k:"Skin", label:"The family's skin", type:"select", opts:["Light","Tan","Brown","Deep brown"], def:"Light"}],
+ spots:[{k:"ded", ratio:1, inch:4.7, name:"A photo on the first page", note:"The baby, on the first day if you can."},{k:"ded", max:120, name:"Your words on the first page", note:"They go under the photo.", def:"For {Baby}, who was worth the trip."},{k:"end", ratio:1, inch:8.75, name:"A photo for the end", note:"The baby with somebody from the story."},{k:"end", max:240, name:"Your last words, across from that photo", note:"What the baby got from nobody.", def:"{Baby}, we looked for who you take after. We found a lot of people, and then we found you."}],
+ story:"The bus and the hill are the stork's story. Who sent what is yours.",
+ end:{k:"end", title:"That's just {Baby}"},
+ why:"Everybody who meets a new baby says who the nose is from. This book lets all of them be right, and then it finds the one thing that nobody sent.",
+ how:[["Tell us who sent what","Three people, and what the baby got from two of them. The third one sends the laugh."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order."]],
+ inside:["One story, about four minutes read aloud","Three people from your family, by name, and what they sent","“No more stops,” which children will say before you do","A stork on a city bus","The baby's real weight, on the kitchen scale","Up to two of your own photos","A page for everything else that somebody sent"],
+ faq:[["What if somebody in the story isn't alive anymore?","They can still have a window in it. Many families will want that. In the story they wave, the stork stops, and at the end the stork tells them that it fits."],["We adopted our baby.","Then choose what people give, not what they look like: patience, a singing voice, good luck."],["The baby isn't here yet.","Choose “We don't know yet” for the weight. The needle goes up and up."],["Can the family in the pictures look like ours?","You see their hands and sleeves, in the skin color you choose. The one with a face is the stork, and at the end the baby."],["Does it say where babies come from?","It says that a stork took the bus. The rest is up to you."],["Is it for twins?","Not yet. The story has one baby in it."],["Who writes the stories?","We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
+ sample:{title:"The Stork Made a Few Stops", coverBy:"on the way to {Baby}'s house", caption:"Sample book. {Baby} and the family are made up. Change a name above and the book changes.", night:true, day:true, bleed:true, big:true, log:["Everybody who said who {Baby} looks like","When","Who","What they said"], spreads:[
+  [{img:"cover", lay:"s"},{html:"<h4>The Stork Made a Few Stops</h4><p class=\"small\">On the way to {Baby}'s house</p>"}],
+  [{img:"k1", lay:"s"},{html:"<p>The stork had one baby to bring that day.</p><p>The baby's name was {Baby}, and {Baby} was asleep.</p><p>“Straight there,” said the stork. “No stops.”</p>"}],
+  [{img:"k2", wide:"l", html:"<p>It was an easy job. {Baby} weighed about as much as a loaf of bread.</p>", at:"tl", ink:"dark"},{img:"k2", wide:"r", html:"<p>The stork would be home for lunch.</p>", at:"tr", ink:"dark"}],
+  [{img:"k3", lay:"s"},{html:"<p>Then somebody waved from a window.</p><p>“Is that {Baby}?” called {G1}. “Wait! {Baby} needs this!”</p>"}],
+  [{img:"k4", lay:"s"},{html:"<p>It was a packet, tied with string.</p><p>“What's in it?” asked the stork.</p><p>“{Baby}'s {T1},” said {G1}. “Just like mine.”</p>"}],
+  [{img:"k5"},{html:"<p>The stork tucked the packet in next to {Baby}, and flew on, a little lower than before.</p><p>“Straight there,” said the stork. “No more stops.”</p>"}],
+  [{img:"k6", lay:"s"},{html:"<p>{G2} was waiting on top of a hill, to save the stork the trip down.</p><p>“{Baby}'s {T2},” said {G2}. “Just like mine.”</p><p>“Is it heavy?” asked the stork.</p><p>“Not at first,” said {G2}.</p>"}],
+  [{img:"k7"},{html:"<p>The stork tucked it in next to {Baby}, and flew on, just over the roofs.</p><p>“Straight there,” puffed the stork. “No more stops.”</p>"}],
+  [{img:"k8", lay:"s"},{html:"<p>“STORK!” yelled {G3}. “You forgot {Baby}'s laugh! It's just like mine! DON'T SHAKE IT!”</p><p>The stork shook it, only a little.</p>"}],
+  [{img:"k9", wide:"l"},{img:"k9", wide:"r"}],
+  [{img:"k10"},{html:"<p>It was {G3}'s laugh, all right.</p><p>The stork tied it up again, tucked it in next to {Baby}, and flapped. And flapped.</p><p>Nothing went up.</p>"}],
+  [{img:"k11"},{html:"<p>So the stork took the bus.</p>"}],
+  [{img:"k12"},{html:"<p>The bus stopped at the bottom of the last hill.</p><p>It was raining, and the stork's feet hurt. {Baby} was warm and dry, and very heavy.</p><p>“Nobody would miss one little packet,” said the stork.</p>"}],
+  [{img:"k13"},{html:"<p>She put {G1}'s packet on a wall, and took three steps up the hill.</p><p>It was much easier.</p><p>Then the stork thought of {G1}, waving at that window.</p>"}],
+  [{img:"k14"},{html:"<p>She went back and got it.</p><p>Then she carried {Baby} up the hill, with every single packet.</p>"}],
+  [{img:"k15"},{html:"<p>In the old days, a stork came down the chimney.</p><p>The stork looked at the chimney. She looked at {Baby}'s clean white blanket.</p><p>She rang the bell.</p>"}],
+  [{img:"k16", lay:"s"},{html:"<p>{From} had been waiting for months. They put the whole bundle on the kitchen scale.</p><p>{WeightText}</p><p>“That's a lot for one baby,” said {From}.</p><p>“That's not one baby,” said the stork. “That's half the family.”</p>"}],
+  [{img:"k17", lay:"s"},{html:"<p>They opened the packets, one by one.</p><p>{Baby}'s {T1}, just like {G1}'s.</p><p>{Baby}'s {T2}, just like {G2}'s.</p><p>New babies can't laugh yet, so they tied {G3}'s packet up again, and saved it for later.</p>"}],
+  [{img:"k18", wide:"l", lay:"s"},{img:"k18", wide:"r", lay:"s", html:"<p>Then {Baby} looked at them.</p>", at:"tr", ink:"dark"}],
+  [{img:"k19", lay:"s"},{html:"<p>“Who sent <i>that</i> look?” whispered {From}.</p><p>The stork checked all the paper. She checked all the string.</p><p>“Nobody sent that,” said the stork. “That's just {Baby}.”</p>"}],
+  [{img:"k20"},{html:"<p>Then the stork flew home. It was very easy.</p><p>“Straight home,” said the stork. “No stops.”</p>"}],
+  [{img:"k21", lay:"s"},{html:"<p>She made three stops.</p><p>“{Baby}'s got it,” she told them. “It fits.”</p>"}],
+  [{cls:"doing", html:"<h4>What else somebody sent {Baby}</h4><table><tr><th>What</th><th>Who sent it</th></tr><tr><td><i></i></td><td><i></i></td></tr><tr><td><i></i></td><td><i></i></td></tr><tr><td><i></i></td><td><i></i></td></tr><tr><td><i></i></td><td><i></i></td></tr><tr><td><i></i></td><td><i></i></td></tr><tr><td><i></i></td><td><i></i></td></tr><tr><td><i></i></td><td><i></i></td></tr><tr><td><i></i></td><td><i></i></td></tr></table>"},{cls:"doing", html:"<h4>What nobody sent</h4><p class=\"small\">That's just {Baby}.</p><table><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr></table>"}]
+ ]}
+}
+,
+{
+ id:"bear-smaller", draft:true, own:true, plot:true, set:"baby", pick:"The whole first year, in the photos you take next to the same stuffed animal", gcopy:true, name:"Bear Is Getting Smaller", short:"Bear Is Getting Smaller",
+ tags:["kids","parents","grandparents"], forLine:"For the end of the first year, with a photo from every month", card:"kidBaby",
+ tagline:"You take a photo every month next to the same stuffed bear. Everybody says how big the baby is getting. The baby has noticed something else: that bear is shrinking, and nobody is doing anything about it.",
+ price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages",
+ pair:[["A copy for {Copy}","The same book, so the grandparents have every month, too."],["Welcome to the World","For everything that happened before the first photo."]],
+ facts:[["Who buys it","Parents with a phone full of monthly photos, or with a brand-new baby and a bear"],["The moment","A first birthday, or a baby shower, to fill in as the year goes"],["Works for","A bear, a bunny, or anything else that sits still"],["You see it first","Every page, with one free round of changes"]],
+ fit:{occ:["baby","birthday","mothers","fathers"],to:["child","parents","mom","dad"],from:["me","family","mekids"],ages:[0,3]},
+ time:{collect:2,make:3,needs:"the photos you have of the baby next to the same stuffed animal"},
+ fields:[{k:"Baby",label:"Baby's name",def:"Luna"},{k:"Toy",label:"What the stuffed animal is called",tap:["Bear","Bunny","Elephant"],def:"Bear"}],
+ why:"Those monthly photos are the best idea every parent has, and they end up in a phone. This book puts them in order and tells the story the way the baby sees it. In the last one, the baby is the big one, and knows what that means.",
+ how:[["Send the photos","One for each month, baby and stuffed animal together. Missing a few? Those pages have a place to glue one in."],["Change what isn't true","Our words are on every page. If there were no carrots, write what there was."],["See it first","You get every page to check and one free round of changes before we print."],["Keep going","The last pages have room for the same photo on every birthday."]],
+ inside:["One story, about three minutes read aloud","Thirteen of your own photos, from the first day to the first birthday","The first photo and the last one, side by side","Your own words on any page where ours aren't true","Frames for the birthdays that come next"],
+ faq:[["Our baby is brand-new.","Then you're early, which is best. Order the book with no photos, and glue one in each month. Or start taking them now and order at the first birthday."],["We missed some months.","That's fine. A photo that you leave out prints as a frame to glue one in, and nobody has to know."],["The stuffed animal was never very big.","It only has to be the same one. The baby does the rest."],["We never tried carrots, and we don't have a vacuum cleaner.","Tap the words on any page and write your own."],["How do we take the photos?","The baby awake, on a blanket on the floor, with the stuffed animal beside and you right there. Not in the crib: nothing soft belongs in there with a baby."],["Who writes the stories?","We plan every story ourselves and edit every line. AI tools help us draft. The photos are yours."],["Can I change the words?","Yes, on every page, and you get one free round of changes after you see it."]],
+ sample:{title:"{Toy} Is Getting Smaller", caption:"Sample book. {Baby} and {Toy} are made up.", spreads:[
+  [{art:"kidBaby"},{html:"<h4>{Toy} Is Getting Smaller</h4><p class=\"small\">{Baby} noticed first.</p>"}],
+  [{art:"kidHeart"},{html:"<p>Everybody said how big {Baby} was getting. Nobody even looked at {Toy}.</p>"}]
+ ]}
+}
+/* new baby: end */
 ];
 
 /* The first questions of every sibling book: how many children, then their names, oldest first. A field with min:3 only shows when there are at least three. "SIBL" also asks for each child's noise. */

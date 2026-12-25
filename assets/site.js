@@ -210,8 +210,10 @@ function siblingVars(g,o){const n=Math.max(2,Math.min(5,g.sibSize||parseInt(o.Si
     /* E1 to E4 are the older ones (never the youngest); in a small family they are the same child more than once */
     E1:ks[0],E2:n>2?ks[1]:ks[0],E3:n>3?ks[2]:ks[0],E4:n>4?ks[3]:n>2?ks[1]:ks[0],Elders:list(ks.slice(0,-1)),
     KidsBoone:list(ks.concat("Boone")),TheyWait:n>2?"They wait":ks[0]+" waits",NoGo:n>2?"nobody went":ks[0]+" didn't go",WaitLast:n>2?"They were":ks[0]+" was",
-    Coming:[`${ks[0]} let go of the swing.`,`${ks[1]} slid down the pole.`,`${ks[2]} came out of the tunnel backward.`,`${ks[3]} got off the seesaw, and the other end came down.`].slice(0,n-1).join(" "),
-    ElderWait:[`${ks[0]} leaned on the light pole.`,`${ks[1]} sat down on the curb.`,`${ks[2]} counted cars.`,`${ks[3]} practiced whistling.`].slice(0,n-1).join(" "),
+/* the running page and the last page share their lines between the left and the right side */
+    ...((run,wait)=>{const L=n<3?0:n<4?1:2;return {ComingL:run.slice(0,L).join(" "),ComingR:run.slice(L).join(" "),WaitL:wait.slice(0,2).join(" "),WaitR:wait.slice(2).map(t=>t+" ").join("")};})(
+      [`${ks[0]} let go of the swing.`,`${ks[1]} slid down the pole.`,`${ks[2]} came out of the tunnel backward.`,`${ks[3]} got off the seesaw, and the other end came down.`].slice(0,n-1),
+      [`${ks[0]} leaned on the light pole.`,`${ks[1]} sat down on the curb.`,`${ks[2]} counted cars.`,`${ks[3]} practiced whistling.`].slice(0,n-1)),
     DidTitle:n<4?ks[0]+" Did It. "+ks.slice(1).map(k=>`So Did ${k}.`).join(" "):`${ks[0]} Did It. So Did ${list(ks.slice(1))}.`,
     Glue:ks.slice(0,-1).map((k,i)=>`${k} did the ${["head","wings","feet","neck"][i]}.`).join(" ")+` ${ks[n-1]} did the tail.`,
     NoShoe:ks.slice(0,-1).map(k=>k+" didn't have it.").join(" "),
@@ -426,10 +428,10 @@ function book(el,g,given,opt){
   const sp=el.querySelector(".spread"),lab=el.querySelector(".pager span"),[b,f]=el.querySelectorAll(".pager button"),note=el.querySelector(".notice");
   let o=V(g,given);
   const lays=p=>storyLays(g,o,p,B),page=p=>M(storyPage(g,o,p,B));
-  if(g.sample.night)el.classList.add("bedtime","night-book");el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);(g.bed||g.tale||g.set==="jobs"||g.sibSize||g.sample.paper)&&el.classList.add("bk-"+g.id);["chalk","ink","tile","wall"].forEach(k=>el.classList.toggle(k+"-book",g.sample.look===k));el.classList.toggle("bleed-book",!!g.sample.bleed);el.classList.toggle("pen-book",g.sample.look==="pen");el.classList.toggle("paper-book",g.sample.look==="paper");
+  if(g.sample.night)el.classList.add("bedtime","night-book");el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);(g.bed||g.tale||g.set==="jobs"||g.sibSize||g.sample.paper)&&el.classList.add("bk-"+g.id);["chalk","ink","tile","wall","tissue"].forEach(k=>el.classList.toggle(k+"-book",g.sample.look===k));el.classList.toggle("bleed-book",!!g.sample.bleed);el.classList.toggle("pen-book",g.sample.look==="pen");el.classList.toggle("paper-book",g.sample.look==="paper");
   /* phones show one page at a time (q counts single pages), and the page turns over from its left edge */
   let one=false,q=0,P=n*2;
-  function show(){const s=SP[i];(SP[i+1]||[]).forEach(p=>lays(p).forEach(u=>{new Image().src=u;}));if(g.parts){const m="bedtime night-book big-words day-book bleed-book pen-book paper-book ink-book chalk-book tile-book wall-book".split(" ");el.classList.remove(...m,...[...el.classList].filter(c=>/^bk-/.test(c)));el.classList.add(...storyCls(g,s[1]).split(" "));}sp.classList.toggle("one",one);sp.innerHTML=one?page(s[q%2]||s[0]):s.map(page).join("");
+  function show(){const s=SP[i];(SP[i+1]||[]).forEach(p=>lays(p).forEach(u=>{new Image().src=u;}));if(g.parts){const m="bedtime night-book big-words day-book bleed-book pen-book paper-book ink-book chalk-book tile-book wall-book tissue-book".split(" ");el.classList.remove(...m,...[...el.classList].filter(c=>/^bk-/.test(c)));el.classList.add(...storyCls(g,s[1]).split(" "));}sp.classList.toggle("one",one);sp.innerHTML=one?page(s[q%2]||s[0]):s.map(page).join("");
     /* measured again once the story font is in: the stand-in font is wider and would shrink the words for nothing */
     if(g.sample.night){storyFit(sp);if(document.fonts)document.fonts.ready.then(()=>storyFit(sp));}
     lab.textContent=one?L(`Page ${q+1} of ${P}`,`Página ${q+1} de ${P}`):L(`Spread ${i+1} of ${n}`,`Páginas ${i+1} de ${n}`);
@@ -522,7 +524,7 @@ function shelves(){
 function tryIt(){
   const el=document.getElementById("try-book"),g=el&&G.find(x=>x.id===el.dataset.book);if(!g||!g.spots||!window.HHPhotos)return;
   const box=document.getElementById("try-fields"),go=document.getElementById("try-go"),base=`${root}assets/books/${g.id}/`,given={};
-  el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);(g.bed||g.tale||g.set==="jobs"||g.sibSize||g.sample.paper)&&el.classList.add("bk-"+g.id);el.classList.toggle("bleed-book",!!g.sample.bleed);el.classList.toggle("tile-book",g.sample.look==="tile");el.classList.toggle("wall-book",g.sample.look==="wall");el.classList.toggle("pen-book",g.sample.look==="pen");el.classList.toggle("paper-book",g.sample.look==="paper");
+  el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);(g.bed||g.tale||g.set==="jobs"||g.sibSize||g.sample.paper)&&el.classList.add("bk-"+g.id);el.classList.toggle("bleed-book",!!g.sample.bleed);el.classList.toggle("tile-book",g.sample.look==="tile");el.classList.toggle("wall-book",g.sample.look==="wall");el.classList.toggle("tissue-book",g.sample.look==="tissue");el.classList.toggle("pen-book",g.sample.look==="pen");el.classList.toggle("paper-book",g.sample.look==="paper");
   box.innerHTML=g.fields.filter(f=>(el.dataset.fields||"Kid").split(",").includes(f.k)).map((f,i)=>fieldHtml(f,undefined,"try"+i)).join("");
   const show=()=>{const o=V(g,given),S=previewSpreads(g,o),pair=[S.find(s=>s.some(p=>p.ph)),S.find(s=>s.some(p=>p.ded))].filter(Boolean);
     el.innerHTML=pair.map(s=>`<div class="spread">${s.map(p=>storyPage(g,o,p,base)).join("")}</div>`).join("");

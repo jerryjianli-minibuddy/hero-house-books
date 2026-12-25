@@ -361,7 +361,7 @@ g["carry"]={name:"Que alguien le cargue",forLine:"Para la hora de dormir, de 2 a
   [{img:"c10",lay:"s"},{html:`<p>{Kid} se bajó.</p><p>{Kid} se tomó el agua. Ya pesaba menos.</p><p>"A ver, equipo", dijo {Kid}. "Un paquete, {A}, para la cama. Doblen bien las rodillas."</p>`}],
   [{img:"c11{PetImg}",lay:"s",wide:"l"},{img:"c11{PetImg}",lay:"s",wide:"r"}],
   [{html:`<p>{Kid} jaló a {A}, y {A} cargó al pato, y el pato se puso el vaso de sombrero, y {Toy} se subió a la espalda de {A}, con cinta.</p><p>{PetWalk}</p>`},{html:`<p class="snd">¡Arriba!</p><p>¡Cinco escalones!</p><p>¡Seis escalones!</p>`}],
-  [{img:"c12",lay:"s",tags:[{t:"{Kid}",x:73.4,y:57.2,w:18.5,h:13,ink:"#2e1d10",f:"hand",fit:true}]},{html:`<p>Siete.</p><p>Ocho.</p><p>Nueve.</p><p class="snd">¡DIEZ!</p>`}],
+  [{img:"c12",lay:"s",tags:[{t:"{Kid}",x:72.6,y:57.2,w:16,h:12,ink:"#2e1d10",f:"hand",fit:true}]},{html:`<p>Siete.</p><p>Ocho.</p><p>Nueve.</p><p class="snd">¡DIEZ!</p>`}],
   [{html:`<p>Entregado al final de la escalera:</p><p>{Toy}. Un pato. Un vaso, vacío. {D}. {A}, con la espalda un poco torcida.</p><p>{w:item}</p><p>Firme aquí, por favor.</p>`},{img:"c13",lay:"s",tags:[{t:"{Kid}",x:49,y:66,w:36,h:19,r:-4,ink:"#2b2b2b",f:"hand",fit:true}]}],
   [{img:"c14",lay:"s"},{html:`<p>Luego {A} acostó a {Kid}, con este lado hacia arriba.</p><p>"Buenas noches, {Kid}."</p><p><i>Arriba,</i> dijo {Kid}, muy bajito. Todavía tenía los dos brazos en el aire.</p>`}],
   [{img:"c15",lay:"s"},{html:`<p>Una carga más.</p><p>Esta va gratis.</p>`}],

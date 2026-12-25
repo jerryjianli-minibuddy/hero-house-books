@@ -625,7 +625,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"c10",lay:"s"},{html:`<p>{Kid} got down.</p><p>{Kid} drank the water. That was lighter already.</p><p>"All right, team," said {Kid}. "One {A}, going to bed. Lift with your knees."</p>`}],
   [{img:"c11{PetImg}",lay:"s",wide:"l"},{img:"c11{PetImg}",lay:"s",wide:"r"}],
   [{html:`<p>So {Kid} pulled {A}, and {A} carried the duck, and the duck wore the cup, and {Toy} rode on {A}'s back, held on with tape.</p><p>{PetWalk}</p>`},{html:`<p class="snd">Hup!</p><p>Five stairs!</p><p>Six stairs!</p>`}],
-  [{img:"c12",lay:"s",tags:[{t:"{Kid}",x:73.4,y:57.2,w:18.5,h:13,ink:"#2e1d10",f:"hand",fit:true}]},{html:`<p>Seven.</p><p>Eight.</p><p>Nine.</p><p class="snd">TEN!</p>`}],
+  [{img:"c12",lay:"s",tags:[{t:"{Kid}",x:72.6,y:57.2,w:16,h:12,ink:"#2e1d10",f:"hand",fit:true}]},{html:`<p>Seven.</p><p>Eight.</p><p>Nine.</p><p class="snd">TEN!</p>`}],
   [{html:`<p>Delivered to the top of the stairs:</p><p>One {Toy}. One duck. One cup, empty. One {D}. One {A}, slightly bent.</p><p>{w:item}</p><p>Sign here, please.</p>`},{img:"c13",lay:"s",tags:[{t:"{Kid}",x:49,y:66,w:36,h:19,r:-4,ink:"#2b2b2b",f:"hand",fit:true}]}],
   [{img:"c14",lay:"s"},{html:`<p>Then {A} put {Kid} to bed, this side up.</p><p>"Goodnight, {Kid}."</p><p><i>Hup,</i> said {Kid}, very softly. Both arms were still in the air.</p>`}],
   [{img:"c15",lay:"s"},{html:`<p>One more lift.</p><p>No charge.</p>`}],

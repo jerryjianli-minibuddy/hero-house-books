@@ -1,0 +1,46 @@
+# The shop that takes orders
+
+The site stays the plain files in this repository. This folder adds the part that takes an order: Cloudflare serves the files and runs a small service at `/api/`, Stripe takes the payment on its own page. No monthly fee for either to start.
+
+**GitHub Pages is untouched by all of this.** `assets/site.js` only behaves like a shop when `window.HHShop` is set, and only `build.mjs` sets it, in `dist/`.
+
+## How an order goes
+
+1. The customer makes a book as today. Photos stay in their browser, also for books waiting in the cart.
+2. "Continue to payment" sends the names, words and photos to us, then opens Stripe. The service works out the price itself; the browser's number is never charged. Photos are redrawn as plain JPEGs first, so the place and time they were taken are gone.
+3. Stripe tells us it's paid. The order shows on `orders.html`.
+4. Claude runs `orders.mjs pull`, `make`, looks at every page, then `proof`. The customer gets their page with the real print pages.
+5. The customer says yes or asks for a change. **Nothing can be marked as printing without a yes to exactly those pages.** There is no timer.
+6. `orders.mjs printing`, then `shipped` with the tracking link.
+
+| | |
+|---|---|
+| `config.json` | the books on sale, which extras, shipping and the extra-book discount. The build stops if they differ from the site's. |
+| `build.mjs demo` / `live` | makes `dist/` and `src/books.json` (prices, from `assets/gifts.js`). `live` refuses to build while any page still talks about a test site. |
+| `src/` | the service. `price.js`, `stripe.js`, `mail.js`, `worker.js` |
+| `pages/` | the cart, the customer's order page and `orders.html` |
+| `orders.mjs` | Claude's side of an order. Needs `SHOP_URL` and `SHOP_KEY` in the environment |
+
+## Photos and privacy
+
+Private storage, readable only through the service: the customer's own link opens their pages, the shop key opens photos. The link's secret sits after `#`. A daily job deletes unpaid orders with their photos after 3 days, and photos, words and pages 60 days after shipping (30 after a refund). The sale itself (name, address, amount) stays for the books. `orders.html` can delete a family's photos at once when they ask. Copies pulled to `/mnt/project-files/orders/` are not covered by that job: delete the order's folder when it ships.
+
+These numbers are also written in `help.html` by `build.mjs`. Change both together.
+
+## Try it
+
+    npm install
+    printf 'ORDER_KEY=any-long-text\nADMIN_KEY=test-admin-key\n' > .dev.vars
+    npx wrangler d1 migrations apply chimney-orders --local
+    npm run dev                       # http://localhost:8787
+    npm test                          # the service, with a pretend Stripe
+    node test/browser.mjs /tmp/t      # a whole order on a phone, while dev runs
+
+## Opening for real (each line needs Jian's yes)
+
+1. Cloudflare account, `wrangler d1 create`, `wrangler r2 bucket create`, put the database id in `wrangler.jsonc`, `wrangler d1 migrations apply --remote`.
+2. Secrets with `wrangler secret put`: `ORDER_KEY` and `ADMIN_KEY` (long and random), `STRIPE_KEY`, `STRIPE_HOOK`. Never in a file. Changing `ORDER_KEY` breaks every customer's link.
+3. Stripe in test mode first, with `MODE` still pointing at a test address. The webhook goes to `/api/stripe/hook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `charge.refunded` and `charge.dispute.created`.
+4. `TAX` to `on` once there is a seller's permit and the state is registered in Stripe Tax.
+5. Emails: `EMAIL` binding, `MAIL_FROM`, `OWNER_MAIL`. `CUSTOMER_MAIL` to `on` needs Cloudflare's $5 plan; without it `orders.html` shows each email to send by hand.
+6. `MODE` to `live`, `SITE` to `https://chimneybooks.com`, `node build.mjs live`, deploy, then move the address.

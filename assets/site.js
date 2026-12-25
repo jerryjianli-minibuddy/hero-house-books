@@ -299,10 +299,10 @@ function chrome(){
   const head=document.createElement("div");
   const enUrl=(()=>{if(document.body.dataset.page==="paper")return `${root}paper-anniversary.html`;if(document.body.dataset.page!=="start")return `${root}index.html`;const q=new URLSearchParams(location.search);q.delete("lang");return `${root}start.html?${q}`;})();
   head.innerHTML=ES?`<div class="testbar">Sitio de prueba. Todas las personas, frases, dibujos y fotos son inventados, y nada está a la venta todavía. <b lang="en">Spanish text not yet checked by a native speaker.</b></div>
-  <div class="offerbar"><b>$10 menos en cada libro extra.</b> Uno para mamá, otro para la abuela. Sin código.</div>
+  <div class="offerbar"><b>$10 menos en cada libro extra.</b><span class="ob-more"> Uno para mamá, otro para la abuela. Sin código.</span></div>
   <header class="site-head"><div class="wrap"><a class="brand" href="${root}es.html">${logo}${logoWord}</a>
   <nav class="nav" aria-label="Menú"><a href="${root}es.html#libros">Todos los libros</a><a class="nav-hide" href="${root}es.html#como">Cómo funciona</a><a class="lang-sw" href="${enUrl}" lang="en" hreflang="en">English</a></nav><a class="nav-cta" href="${root}es.html#libros">Empieza tu libro</a></div></header>`:`<div class="testbar">Test site.<span class="ob-more"> Every person, quote, drawing and photo here is made up, and nothing is for sale yet.</span><span class="ob-short"> Nothing is for sale yet.</span></div>
-  <div class="offerbar"><b>${OFFER}.</b><span class="ob-more"> One for Mom, one for Grandma.</span> No code needed.</div>
+  <div class="offerbar"><b>${OFFER}.</b><span class="ob-more"> One for Mom, one for Grandma. No code needed.</span></div>
   <header class="site-head"><div class="wrap"><a class="brand" href="${root}index.html">${logo}${logoWord}</a>
   <nav class="nav" aria-label="Main">${SHELVES.filter(s=>s.nav).map(s=>`<a href="${root}index.html#${s.id}">${s.nav}</a>`).join("")}<a href="${root}index.html#gifts">All books</a></nav><a class="nav-cta" href="${root}choose.html">Start<span class="cta-more"> your book</span></a></div></header>`;
   document.body.prepend(...head.childNodes);
@@ -436,7 +436,9 @@ function book(el,g,given,opt){
     if(g.sample.night){storyFit(sp);if(document.fonts)document.fonts.ready.then(()=>storyFit(sp));}
     lab.textContent=one?L(`Page ${q+1} of ${P}`,`Página ${q+1} de ${P}`):L(`Spread ${i+1} of ${n}`,`Páginas ${i+1} de ${n}`);
     b.disabled=one?q===0:i===0;f.disabled=one?q===P-1:i===n-1;
-    note.innerHTML=opt?"":g.mine?esc(g.mine):fill(g.sample.caption,o)+(artNote(g,o)?" "+esc(artNote(g,o)):"")+(g.sample.link?` <a href="${root}${g.sample.link[1].replace("../","")}">${esc(g.sample.link[0])}</a>`:"");}
+    /* on a book's own page the names and choices sit under the sample, so "above" becomes a link down to them */
+    const cap=fill(g.sample.caption,o);
+    note.innerHTML=opt?"":g.mine?esc(g.mine):(document.getElementById("mine")?cap.replace(/\babove\b/,'<a href="#mine">below</a>'):cap)+(artNote(g,o)?" "+esc(artNote(g,o)):"")+(g.sample.link?` <a href="${root}${g.sample.link[1].replace("../","")}">${esc(g.sample.link[0])}</a>`:"");}
   /* a click, tap or swipe turns the page over like paper, with a soft paper sound (keyboard arrows stay instant) */
   const cur=()=>[...sp.querySelectorAll(":scope > .page")];
   let rd=null; /* the voice that reads the sample aloud, for books that have one */
@@ -859,16 +861,20 @@ function voice(g,getBase){
 /* ---------- Valentine's page ---------- */
 function valentines(){
   if(document.body.dataset.page!=="valentines")return;
-  const gs=["in-my-words","two-sides"].map(id=>G.find(x=>x.id===id));
+  /* [book, who it's for, one plain line] */
+  const gs=[["in-my-words","From the kids","15 minutes at the kitchen table: your kids' real answers and drawings about Mom or Dad."],
+    ["two-sides","For the two of you","You each answer the same 15 questions on your own. The book puts your answers side by side."],
+    ["you-were-right","When you're wrong","A list of everything you got wrong, from the jacket to the french fries. It's funny, and then it's sweet."],
+    ["you-asleep","For late at night","The light is off, and one of you has a question about a potato. A funny book told entirely in the dark."]].map(([id,who,line])=>({g:G.find(x=>x.id===id),who,line}));
   document.getElementById("app").innerHTML=`<div class="wrap">
   <section class="hero vday-hero"><div class="stack-lg"><div class="stack"><span class="eyebrow">Valentine's Day, Sunday, February 14</span>
    <h1>A Valentine they'll keep for twenty years.</h1>
-   <p class="lede">Not a card that's gone by March. A hardcover of your kids' real words about Mom or Dad, or both sides of how you two met.</p></div>
+   <p class="lede">Not a card that's gone by March. A hardcover with your names in it: your kids' real words about Mom or Dad, or a book for just the two of you.</p></div>
    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#vday-gifts">Pick a Valentine</a><a class="btn ghost" href="choose.html?occ=valentines">Help me choose</a></div></div>
    <figure class="p-photo" style="margin:0">${img("two-sides","A couple on the sofa with tea, looking through a book with a photo of the two of them on a date")}</figure></section>
-  <section class="stack-lg" id="vday-gifts"><div class="stack"><h2>Two Valentines</h2><p class="notice">The kids' words about Mom or Dad, or both sides of how you two met.</p></div>
-   <div class="cards vday-grid">${gs.map((g,i)=>`<a class="card" href="${giftUrl(g,null,null)}"><div class="art">${img(g.id,g.photo,"",true)}</div><div class="body"><span class="for">${i?"For your partner":"From the kids, for Mom or Dad"}</span><h3>${esc(g.name)}</h3><p>${esc(i?"You each answer the same 15 questions on your own. The book puts your answers side by side.":"15 minutes at the kitchen table: your kids' real answers and drawings about Mom or Dad.")}</p><span class="price">$${g.price} <small>$10 off a second book</small></span></div></a>`).join("")}</div>
-   <div class="cta-band"><div class="stack"><h2>One of each: ${money(pairTotal(gs[0]))}</h2><p>The kids' book for Mom or Dad, and Two Sides of Us for the two of you. The second book is $10 off, and the pair ships free.</p></div><a class="btn" href="${giftUrl(gs[0],null,null)}">Start with the kids' book</a></div></section>
+  <section class="stack-lg" id="vday-gifts"><div class="stack"><h2>Four Valentines</h2><p class="notice">One from the kids, and three for the two of you.</p></div>
+   <div class="cards vday-grid">${gs.map(({g,who,line})=>`<a class="card" href="${giftUrl(g,null,null)}"><div class="art">${img(g.id,g.photo,"",true)}</div><div class="body"><span class="for">${who}</span><h3>${esc(g.name)}</h3><p>${esc(line)}</p><span class="price">$${g.price} <small>$10 off a second book</small></span></div></a>`).join("")}</div>
+   <div class="cta-band"><div class="stack"><h2>Any two: ${money(pairTotal(gs[0].g))}</h2><p>The kids' book for Mom or Dad, and one for the two of you. The second book is $10 off, and the pair ships free.</p></div><a class="btn" href="${giftUrl(gs[0].g,null,null)}">Start with the kids' book</a></div></section>
   <section class="stack-lg"><h2>Add their voice for $9</h2><div class="vday-voice"><figure class="voice-qr">${qrSvg(11)}</figure><p>A code printed inside the cover. Scan it with any phone and hear your child say "Happy Valentine's Day, Mom", or the two of you reading your answers out loud. Add it on the gift's page.</p></div></section>
   <section class="stack"><h2>Start early</h2><p>Every book needs a few days for your answers, a few for us to make it, then printing and the mail. The sooner you start, the less you'll worry.</p></section></div>`;
 }
@@ -1506,6 +1512,18 @@ function teacherCover(o){
  ${kids}
  <text x="200" y="386" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="22" fill="#1c2340">From all of ${esc(o.Class||"Room 12")}</text></svg>`;
 }
+/* the paper version of a family's page: a frame in the book's own 4:3 shape, a line for the teacher, and a blank for the room parent */
+function teacherSheet(o,secret){
+  const T=esc(o.T),C=esc(o.Class);
+  return `<div class="tc-sheet" role="img" aria-label="Drawing sheet for ${T}'s class book"><div class="tcs-in">
+   ${secret?`<p class="tcs-shh">Shh! This is a surprise. Please keep it at home, away from ${T}.</p>`:""}
+   <div class="tcs-top"><h3>A page for ${T}'s book</h3><p>${C} is making a hardcover book, with one page from every child. Draw anything you like: a day you loved, something you learned, or ${T}. Stay inside the frame. Crayon or marker shows up best.</p></div>
+   <div class="tcs-frame"></div>
+   <div class="tcs-row"><b>My first name</b><i></i></div>
+   <div class="tcs-row"><b>One thing I want to tell ${T}</b><i></i></div><div class="tcs-row"><i></i></div>
+   <div class="tcs-how"><p><b>Grown-ups:</b> take a photo of the drawing in good light, then send it to our room parent.${secret?"":" Or send this sheet back to school."}</p><div class="tcs-row"><b>Room parent</b><i></i></div></div>
+   <p class="tcs-mark">Chimney Books</p></div></div>`;
+}
 function teacher(){
   if(document.body.dataset.page!=="teacher")return;
   const g=G.find(x=>x.id==="from-all-of-us");const own=39; /* the family-copy price of the other team books (bulk in gifts.js) */
@@ -1533,6 +1551,12 @@ function teacher(){
    <label class="fld"><span>A message for the class group chat</span><textarea id="tc-msg" rows="8" readonly></textarea></label>
    <div class="upl"><button type="button" class="btn" id="tc-copybtn">Copy the message</button></div>
    <p class="notice" id="tc-note" aria-live="polite">You collect the money your usual way, then place one order. We don't collect it for you.</p></section>
+  <section class="tc-paper" id="tc-paper"><div class="stack"><h2>A drawing sheet for every backpack</h2>
+    <p class="lede">Print one for each child. They draw, someone writes their line, and the family sends the room parent a photo, or sends the sheet back to school.</p>
+    <label class="gcopy"><input type="checkbox" id="tc-secret"><span><b>Keep it a surprise</b><small id="tc-secret-sub"></small></span></label>
+    <div><button type="button" class="btn" id="tc-print">Print the sheet</button></div>
+    <p class="notice">One letter-size page, and it prints fine in black and white.</p></div>
+   <div id="tc-sheet"></div></section>
   <section class="stack-lg" id="tc-family"><div class="stack"><h2>Try a page</h2><p class="lede" id="tc-fam-lede"></p></div>
    <form class="panel stack" id="tc-form" novalidate>
     <div class="fields"><label class="fld"><span>Child's first name</span><input type="text" id="tc-kid" maxlength="30" autocomplete="off" placeholder="Maya"></label></div>
@@ -1560,7 +1584,14 @@ function teacher(){
     document.getElementById("tc-own-sub").textContent=`The same book about ${st.T}, so your child keeps the class's thank-you too.`;
     document.querySelector(".hp-two h2").textContent=`Ready to start ${st.T}'s book?`;
     document.getElementById("tc-cta-line").textContent=`${money(g.price)} for the class book with every family's page, signed. Each family's own copy is ${money(own)}.`;
+    document.getElementById("tc-sheet").innerHTML=teacherSheet(o,secret.checked);
+    document.getElementById("tc-secret-sub").textContent=`Asks families to keep the sheet at home, away from ${st.T}.`;
     document.getElementById("tc-start").href=giftUrl(g,{Honoree:st.T,Org:st.Class},null);tally();};
+  const secret=document.getElementById("tc-secret");secret.onchange=()=>show();
+  document.getElementById("tc-print").onclick=()=>{const out=document.createElement("div"),css=document.createElement("style");
+    out.id="tc-print-out";out.innerHTML=teacherSheet({T:st.T,Class:st.Class},secret.checked);css.textContent="@media print{@page{size:letter portrait;margin:.4in}}";
+    document.body.append(out,css);document.documentElement.classList.add("tc-printing");
+    addEventListener("afterprint",()=>{document.documentElement.classList.remove("tc-printing");out.remove();css.remove();},{once:true});print();};
   show();
   document.getElementById("tc-setup").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value.trim();
     if(k==="Size"){const n=parseInt(v,10);st.Size=n>=5&&n<=40?n:24;}else st[k]=v||{T:"Ms. Rivera",Class:"Room 12"}[k];show();});

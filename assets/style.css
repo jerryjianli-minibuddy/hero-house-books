@@ -2182,3 +2182,4 @@ html.motion-full .hs .lede{animation:fadeUp .8s .35s var(--ease-out) both}html.m
 .bk-same-age .page.wide-l .wt.at-tl{right:5%}.bk-same-age .page.wide-r .wt.at-tr{left:7%}
 .bk-same-age .page .wt.at-t p.gn-last{font-size:2.8em;line-height:1;font-weight:700;margin-top:11%!important;color:#b3261e}
 .bk-same-age .page .wt.at-tl p,.bk-same-age .page .wt.at-tr p{font-size:.84em;line-height:1.32;margin-bottom:.4em}
+.bk-same-age .page h4.older{font-size:1.02em;white-space:nowrap}

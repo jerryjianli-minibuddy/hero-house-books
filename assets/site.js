@@ -41,7 +41,7 @@ function vars(g,given){
     o.Candles=age===0?"No candles yet. One very small hat":(age===1?"One candle":cap(WORDS[age])+" candles")+", a few loose teeth, one new bike";
     o.Grade=age<5?"Pre-K":age===5?"Kindergarten":ord(Math.min(12,age-5))+" grade";}
   /* The Year You Were: this age writes notes to the next one */
-  if(o.AgeWord)Object.assign(o,{Me:cap(o.AgeWord),AgeWordLow:o.AgeWord,Next:cap(WORDS[age+1]),
+  if(o.AgeWord)Object.assign(o,{Me:cap(o.AgeWord),AgeWordLow:o.AgeWord,Next:cap(WORDS[age+1]),NextN:String(g.id==="same-age"?Math.min(10,Math.max(5,age+1)):age+1),
     PrevNote:age===0?"Nobody left me any notes. I had to find out about everything by myself.":`${cap(WORDS[age-1])} left me one note. It said HAND DRYER. I didn’t know what that meant. Then we went to the store.`,
     MissLine:age===0?"You’re right that we’ll miss you. Hurry up and tell us who’s next.":`You’re right that we’ll miss you. We missed ${cap(WORDS[age-1])}, too. And then there you were.`});
   if(o.Years!==undefined)o.Years=String(Math.max(1,parseInt(o.Years,10)||1));
@@ -137,7 +137,7 @@ function vars(g,given){
       Copy:/^Grand/.test(o.Grown)?"Mom and Dad":"Grandma and Grandpa",CopyShort:/^Grand/.test(o.Grown)?"Mom & Dad":"Grandma & Grandpa"});}
   /* the gift books of December 2026: one idea each, see /mnt/project-files/gifts */
   const yrs=n=>`${WORDS[+n]||n} year${+n===1?"":"s"}`,gp=()=>({Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});
-  if(g.id==="same-age")Object.assign(o,gp(),{next:WORDS[age+1],KIDUP:o.Kid.toUpperCase(),Owner:o.Elder||o.Grown||o.Parent});
+  if(g.id==="same-age")Object.assign(o,gp(),{next:WORDS[age+1],KIDUP:o.Kid.toUpperCase(),Owner:o.Elder||o.Grown||o.Parent,StartDay:o.Met==="The day we met"?"the day we met, and so did I.":"the day I was born, the same as me."});
   if(g.id==="except"||g.id==="two-mints")Object.assign(o,gp(),{Copy:"another grandparent",CopyShort:"another grandparent"});
   if(g.id==="you-were-right")Object.assign(o,{Kid:o.B,YearsTxt:yrs(o.Years)});
   if(g.id==="found-a-hand"){const f=o.Food.replace(/[.\s]+$/,"")||"Peas",w=o.Word.replace(/["\u201c\u201d]/g,"").replace(/[.,!\s]+$/,"")||"Ba";Object.assign(o,gp(),{Kid:o.Baby,food:f.charAt(0).toLowerCase()+f.slice(1),Word:w});}

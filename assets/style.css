@@ -1539,6 +1539,8 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .bk-in-the-hair{--bb-hot:#8a3212}
 .bk-in-the-hair.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
 .bk-in-the-hair .page .wt.at-t{top:5%;gap:.25em}
+.bk-in-the-hair .page .wt:is(.at-tl,.at-tr){top:4.5%;gap:.15em;font-size:.95em}
+.bk-in-the-hair .page .wt.at-tr{left:22%}
 .bk-never-bremen{--bb-hot:#7a2142}
 .bk-never-bremen.day-book .page :is(h4,.gn-last){color:var(--bb-hot)}
 .night-book .page .gn-last.cries{font-size:1.4em;white-space:nowrap}

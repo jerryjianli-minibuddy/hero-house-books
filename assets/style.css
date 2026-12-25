@@ -2170,12 +2170,12 @@ html.motion-full .hs .lede{animation:fadeUp .8s .35s var(--ease-out) both}html.m
 .bk-two-mints .page.wide-r .wt.at-tr:has(.pcl){left:9%;right:43%;top:36%}
 .bk-two-mints .page .wt p.pcl{font-size:1.5em;line-height:1.35}
 
-/* Chimney Books logo: the book-with-a-fireplace mark and its lettering, both drawn as shapes */
+/* Chimney Books logo: the brick chimney with one yellow book, and its lettering, both drawn as shapes */
 .brand{gap:.42em;font-size:23px;color:var(--brand)}
-.brand svg.bm{width:auto;height:1.6em;flex:none;filter:none}
-.brand svg.bw{width:auto;height:1.53em;flex:none;margin-top:.12em}
+.brand svg.bm{width:auto;height:1.85em;flex:none;filter:none}
+.brand svg.bw{width:auto;height:1.53em;flex:none;margin-top:.38em}
 .foot-brand .brand{color:var(--cream)}
-.site-head .brand svg.bm{width:auto;height:1.6em}.site-head .brand svg.bw{width:auto;height:1.53em}
+.site-head .brand svg.bm{width:auto;height:1.85em}.site-head .brand svg.bw{width:auto;height:1.53em}
 /* Dad Is Six, Too: the sky-blue paper of its drawings */
 .bk-same-age .spread,.bk-same-age .spread .page,.book.bk-same-age .spread .page.os-name{background:#c0dde7;color:#1f2a3c}
 .bk-same-age .page h4{color:#a8322a}.bk-same-age .page .small{color:#3f4f63}

@@ -34,6 +34,7 @@ const BAD_WORDS = [
   [/\bdelivered by (mon|tue|wed|thu|fri|sat|sun|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|christmas|\d)/i, 'promises a delivery date'],
   [/[★⭐]{3,}|\b\d[\d,]* (five-star |5-star )?reviews\b|\b(4\.\d|5\.0) (out of 5|stars)\b/i, 'review or rating (we have none yet)'],
   [new RegExp(EXP.oldNames.join('|')), 'old shop name'],
+  [/\b24 hours after you order|change anything for the next 24 hours/i, 'says a book prints without the customer\'s yes (Jian, Dec 25, 2026)'],
   [/\bhalf off\b|\b50% off\b|\$12\.90/i, 'old price or offer'],
 ];
 

@@ -3812,7 +3812,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 /* new baby: start */
 ,
 {
- id:"nothing-to-see", draft:true, set:"baby", pick:"For telling the future grandparents, before anybody else knows", back:"This is a completely normal book. You can put it down now.", gcopy:true, name:"There Is Nothing to See Here", short:"There Is Nothing to See Here",
+ id:"nothing-to-see", set:"baby", pick:"For telling the future grandparents, before anybody else knows", back:"This is a completely normal book. You can put it down now.", gcopy:true, name:"There Is Nothing to See Here", short:"There Is Nothing to See Here",
  tags:["grandparents","parents","new baby"],
  forLine:"For telling your family that a baby is coming",
  tagline:"A completely normal book about your completely normal house, in which nothing has happened. Hand it to your parents after dinner and ask them to read it out loud. It gets worse and worse at keeping the secret.",
@@ -3902,7 +3902,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  id:"bear-smaller", draft:true, own:true, plot:true, set:"baby", pick:"The whole first year, in the photos you take next to the same stuffed animal", gcopy:true, name:"Bear Is Getting Smaller", short:"Bear Is Getting Smaller",
  tags:["kids","parents","grandparents"], forLine:"For the end of the first year, with a photo from every month", card:"kidBaby",
  tagline:"You take a photo every month next to the same stuffed bear. Everybody says how big the baby is getting. The baby has noticed something else: that bear is shrinking, and nobody is doing anything about it.",
- price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages",
+ price:49, priceNote:"Hardcover, 8.5 × 8.5 in, 38 pages",
  pair:[["A copy for {Copy}","The same book, so the grandparents have every month, too."],["Welcome to the World","For everything that happened before the first photo."]],
  facts:[["Who buys it","Parents with a phone full of monthly photos, or with a brand-new baby and a bear"],["The moment","A first birthday, or a baby shower, to fill in as the year goes"],["Works for","A bear, a bunny, or anything else that sits still"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["baby","birthday","mothers","fathers"],to:["child","parents","mom","dad"],from:["me","family","mekids"],ages:[0,3]},

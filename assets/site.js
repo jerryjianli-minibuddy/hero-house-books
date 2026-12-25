@@ -170,11 +170,13 @@ function vars(g,given){
   if(g.id==="your-wish"){Object.assign(o,{old:WORDS[+o.Old]||o.Old,wish:wishText(o.Wish),Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});}
   if(g.id==="two-stars")Object.assign(o,{But:o.When==="The night we got home"?"But the night we got home":"But on the last night",Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});
   if(g.id==="older-than")o.Kid=o.Name;
-  if(g.id==="has-feet"){
+  if(g.id==="has-feet"||g.id==="except"){
     const w={Girl:["she","her","hers"],Boy:["he","his","his"]}[o.Sex]||[o.Kid,o.Kid+"'s",o.Kid+"'s"];
     /* a word that says it itself wins over the menu, so "Grandpa" is never "she" */
-    const m=/^(grand ?(pa|father|dad)|gramps|granddaddy|papa|pop|pops|poppy|opa|abuelo|abuelito|nonno)$/i.test(o.Elder)||!/^(grand ?(ma|mother|mom)|granny|grammy|nana|oma|abuela|abuelita|nonna)$/i.test(o.Elder)&&o.ElderIs==="A grandfather";
-    Object.assign(o,{he:w[0],He:cap(w[0]),his:w[1],mine:w[2],she:m?"he":"she",She:m?"He":"She",hers:m?"his":"her"});
+    const man=(word,menu,he,she)=>he.test(word)||!she.test(word)&&menu;
+    const m=man(o.Elder,o.ElderIs==="A grandfather",/^(grand ?(pa|father|dad)|gramps|granddaddy|papa|pop|pops|poppy|opa|abuelo|abuelito|nonno)$/i,/^(grand ?(ma|mother|mom)|granny|grammy|nana|oma|abuela|abuelita|nonna)$/i);
+    const d=man(o.Parent||"",o.ParentIs==="A father",/^(dad|daddy|dada|papa|papi|father|pop)$/i,/^(mom|mommy|momma|mama|mami|mum|mummy|mother)$/i);
+    Object.assign(o,{he:w[0],He:cap(w[0]),his:w[1],mine:w[2],she:m?"he":"she",She:m?"He":"She",hers:m?"his":"her",phe:d?"he":"she",PHe:d?"He":"She"});
   }
   if(g.id==="has-feet")Object.assign(o,{elder:/^grand(ma|pa|mother|father)$/i.test(o.Elder)?o.Elder.toLowerCase():o.Elder,Copy:o.Elder,CopyShort:o.Elder});
   /* six sayings out of eleven, never the same one twice; words the customer wrote get the plain picture */

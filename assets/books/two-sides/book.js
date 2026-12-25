@@ -24,7 +24,7 @@
    {t:"pair",q:"The most “us” thing we do",ans:[["{A}","“Sunday pancakes. Nobody gets dressed until noon.”"],["{B}","“Fight about the thermostat, then share a blanket.”"]]}],
   [{t:"side",who:"{A}",q:"What does {B} do that drives you crazy, and you’d miss?",a:"“Sings in the car. Wrong words, every song, full volume.”"},
    {t:"side",who:"{B}",q:"What does {A} do that drives you crazy, and you’d miss?",a:"“Reads me the news out loud while I’m trying to sleep. All of it.”"}],
-  [{t:"photo",src:"photo-kitchen",slot:1,cap:"Sunday, noon",alt:"A couple in pajamas making pancakes in a sunny kitchen, one flipping a pancake mid-air, with small white ink doodles"},
+  [{t:"photo",src:"photo-kitchen",slot:1,cap:"Sunday, noon",alt:"A couple in pajamas making pancakes in a sunny kitchen, one with a spatula and a pancake in mid-air, with small white ink doodles"},
    {t:"pair",q:"What do you argue about?",ans:[["{A}","“The thermostat. Also whose turn it is to call the plumber.”"],["{B}","“How to load the dishwasher. I am right.”"]]}],
   [{t:"side",who:"{A}",q:"What was our best day?",a:"“The day the car broke down in the middle of nowhere and we ate gas station sandwiches on the hood and watched the sunset. Best sandwich of my life.”"},
    {t:"side",who:"{B}",q:"What was our best day?",a:"“The day the car died on the way to the coast. We never made it. I don’t think we needed to.”"}],

@@ -2261,7 +2261,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"a7{Mo}",lay:"s"},{html:`<p>On the first day of school, one of us cried at the door.</p><p>I gave {Grown} a tissue.</p><p>"I'll come back," I said. "I always come back."</p>`}],
   [{img:"a8{Mo}",lay:"s"},{html:`<p>This is {Grown}'s hat. It's too big for me. I'm growing into it.</p><p>"Do you have one that's too big?" I asked.</p><p>"{Kid}," said {Grown}, "some days it comes down over my eyes."</p>`}],
   [{img:"a9",lay:"s"},{html:`<p>Then there was yesterday.</p><p>I was carrying the milk to the table, the big one, all by myself.</p><p>"Careful, {Kid}," said {Grown}. I was being careful.</p><p>It was going very well.</p>`}],
-  [{img:"a10",wide:"l",lay:"s"},{img:"a10",wide:"r",lay:"s",html:`<p class="gn-last" style="margin-top:20%">"{KIDUP}!"</p>`,at:"t",ink:"dark"}],
+  [{img:"a10{Mo}",wide:"l",lay:"s"},{img:"a10{Mo}",wide:"r",lay:"s",html:`<p class="gn-last" style="margin-top:20%">"{KIDUP}!"</p>`,at:"t",ink:"dark"}],
   [{img:"a11",lay:"s"},{html:`<p>{Grown} yelled as if it were the ocean.</p><p>I went to live in the closet. {Kid} of the Coats. I was going to be mad until I was ninety.</p>`}],
   [{img:"a12"},{html:`<p>Some shoes came to the closet door.</p><p>They stopped. They went away.</p><p>They came back.</p><p>"{Kid}?" said {Grown}. And then nothing else came out.</p>`}],
   [{img:"a13",lay:"s"},{html:`<p>I know that one. That one is hard. You've got the whole word in there and it won't start.</p><p>I only learned it this year. "Take your time, {Kid}," {Grown} said, that time. It took all of lunch.</p><p>I could have stayed mad. I had a lot of it left.</p>`}],

@@ -19,7 +19,7 @@ def fit(im, w):
     W = min(round(w * U), im.width); return im.resize((W, round(im.height * W / im.width)), Image.LANCZOS) if W < im.width else im
 
 # name -> the widest it ever stands on a page
-PIECES = {'wagon': 82, 'long': 118, 'ladder': 13, 'shade': 60, 'frame': 57, 'huge': 77, 'team-ostrich': 88, 'team-pigs': 88, 'team-bear': 62, 'team-raccoon': 96, 'bear-solo': 38, 'ostrich-solo': 52, 'hippo': 46,
+PIECES = {'wagon': 82, 'long': 118, 'ladder': 13, 'shade': 60, 'frame': 57, 'huge': 77, 'team-ostrich': 88, 'team-pigs': 88, 'team-bear': 62, 'team-raccoon': 96, 'bear-solo': 38, 'raccoon-proud': 58, 'ostrich-solo': 52, 'hippo': 46,
   'racA': 34, 'racB': 52, 'goose-loud': 80, 'goose-list': 32, 'goose-lick': 62, 'goose-hush': 34, 'rope': 21, 'rope-up': 30, 'mouse-up': 14, 'mouse-point': 14, 'tortoise': 44, 'pig-faint': 22}
 THINGS = 'tooth bike wave shoes food school net bed paper flowers scissors cast hands bandage music basket bottle house book suitcase teddy stage slide star'.split()
 for n, w in PIECES.items(): save(fit(get(n), w), n)

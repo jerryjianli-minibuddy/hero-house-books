@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cut a sheet of cartoon players or heads into layers.
 
-    python3 cut.py <sheet.png> <out folder> <name1,name2,...> [--heads] [--h 1500] [--red 226]
+    python3 cut.py <sheet.png> <out folder> <name1,name2,...> [--heads] [--h 1500]
 
 Figures are named row by row, left to right. For each one it writes
   <name>.webp    the drawing, see-through where the team color and the skin go (ink lines stay)
@@ -18,8 +18,6 @@ args=[a for a in sys.argv[1:] if not a.startswith("--")]
 heads="--heads" in sys.argv
 H=int(sys.argv[sys.argv.index("--h")+1]) if "--h" in sys.argv else (700 if heads else 1500)
 if "--h" in sys.argv: args.remove(str(H))
-RED=int(sys.argv[sys.argv.index("--red")+1]) if "--red" in sys.argv else 226          # 240 keeps a wooden stick from being taken for skin
-if "--red" in sys.argv: args.remove(str(RED))
 sheet,out,names=args[0],args[1],args[2].split(",")
 os.makedirs(out,exist_ok=True)
 A=np.asarray(Image.open(sheet).convert("RGB")).astype(np.float32); h,w,_=A.shape
@@ -60,7 +58,7 @@ for name,i in zip(names,order):
     q=np.clip(ink[rim],.2,1)[:,None]; rgb[rim]=np.clip((rgb[rim]-(1-q)*bg)/q,0,255)
     r,g,b=rgb[...,0],rgb[...,1],rgb[...,2]
     blue=(b-r>45)&(b>r*1.45)&(b>g*1.12)&(al>.6)
-    skin=(D([243,210,167])<44)&(r>RED)&(g>b)&(r-g>28)&(al>.6)      # khaki pants are less red than skin
+    skin=(D([243,210,167])<44)&(r>226)&(g>b)&(al>.6)
     cheek=np.zeros(skin.shape,bool)
     if heads:                                                     # soft cheeks, so they suit every skin
         c0=(r>215)&(r-g>48)&(r-g<125)&(g-b<40)&(al>.6); n,c=N.label(N.binary_closing(c0,iterations=3))
@@ -100,7 +98,7 @@ for name,i in zip(names,order):
         t["head"]=[round(v,4) for v in (best[1].start/rgb.shape[1],best[0].start/hh,best[1].stop/rgb.shape[1],best[0].stop/hh)]; t["px"]=hh
         ys2,xs2=np.where(res["c"][0]&(np.arange(hh)[:,None]>best[0].stop)&(np.arange(hh)[:,None]<best[0].stop+hh*.3))
         t["shirt"]=[round(float(v),4) for v in (np.median(xs2)/rgb.shape[1],np.median(ys2)/hh)]
-        gone=N.binary_dilation(N.binary_fill_holes(egg),iterations=14 if hh<1420 else 20); gone[best[0].stop+2:]=False; al[gone]=0   # the blank head goes, the head layer covers its place
+        gone=N.binary_dilation(N.binary_fill_holes(egg),iterations=14); gone[best[0].stop+2:]=False; al[gone]=0   # the blank head goes, the head layer covers its place
     f=H/hh; size=(round(rgb.shape[1]*f),H)
     im=Image.fromarray(np.dstack([rgb,al*255]).astype(np.uint8)).resize(size,Image.LANCZOS); im.save(f"{out}/{name}.webp",quality=88,method=6)
     for key,(area,under,col) in res.items():

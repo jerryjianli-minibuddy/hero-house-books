@@ -1,14 +1,8 @@
 # Cartoon players for the coach books
 
-`assets/players.js` puts a player together from a body (drawn per sport), a head (drawn once, fits every sport) and the team's name as real type on the chest. The head is the child's real one: `assets/heads.js` cuts it out of the photo on the family's own device (`assets/cutout.js`). Until then a blank head with a camera shows where it goes. A family without a photo picks a drawn head. A blank head never prints: `check()` in `assets/team.js` stops the file and names the child.
-
-Arms and legs have one middle tone for everybody (Jian, Dec 25: not too dark, not too light). With a photo the tone moves a little toward the face (`tone` in heads.js), never past a light or a deep tan.
-
-The heads in our example are made-up children (`assets/players/faces/`, sizes in `FACES`). Two players stay open there on purpose.
+`assets/players.js` puts a player together from a body (drawn per sport), a head (drawn once, fits every sport) and the team's name as real type on the chest. When a family adds a photo, `assets/heads.js` cuts the real head out on their own device (`assets/cutout.js`) and it takes the cartoon head's place.
 
 ## Adding a sport
-
-For hockey use `--red 240` when cutting, or the wooden sticks turn into skin.
 
 1. Two sheets of three players each, front view, flat mint background, royal blue shirts with nothing on them, light peach skin, a blank egg where the head goes; and one wide picture of the place, no people. The prompts that worked are in the project files, `coach/players/prompts.md`.
 2. Cut each sheet: `python3 tools/players/cut.py sheet.png assets/players bk1,bk2,bk3`. It prints one line per player for `BODIES`. Look at every cut player on a dark and a light color: skin, shirt, and no mint left between arm and body.

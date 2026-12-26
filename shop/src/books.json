@@ -329,6 +329,10 @@
   "name": "Two Butterscotches",
   "price": 3999
  },
+ "has-feet": {
+  "name": "Grandma Has Feet",
+  "price": 3999
+ },
  "our-bed": {
   "name": "A Short History of Our Bed",
   "price": 3999
@@ -377,6 +381,10 @@
   "name": "Please Hold Your Applause",
   "price": 3999
  },
+ "doctor-now": {
+  "name": "The Doctor Will See You Now",
+  "price": 3999
+ },
  "needs-something": {
   "name": "The Chef Says It Needs Something",
   "price": 3999
@@ -385,8 +393,16 @@
   "name": "There Is Nothing to See Here",
   "price": 3999
  },
+ "stork": {
+  "name": "The Stork Made a Few Stops",
+  "price": 3999
+ },
  "bear-smaller": {
   "name": "Bear Is Getting Smaller",
+  "price": 3999
+ },
+ "one-of-each": {
+  "name": "One of Each What?",
   "price": 3999
  }
 }

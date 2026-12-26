@@ -1,0 +1,40 @@
+/* The opening screen's covers show what the family gives. See inside.js. */
+/* inside pages for the shop photos */
+.io-bench{position:fixed;left:-9999px;top:0;visibility:hidden;pointer-events:none}
+.io-sp{margin:0;max-width:none}
+/* the pages without the frame, shadow and corners they have on a book's own page */
+.io-sp .spread,.io-sp .hb-spread,.io-sp .hb-book{border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;filter:none!important;aspect-ratio:auto!important;width:100%;height:var(--ph)}
+.io-sp .spread>.page{position:relative;aspect-ratio:auto!important;height:var(--ph)}
+.io-sp .hb-pg{aspect-ratio:auto;height:var(--ph)}
+.io-sp .ws{text-decoration:none}
+.io-sp .ph-chip{background:#ffe25a!important;color:#2b2408!important;font:600 max(10px,2.6cqw)/1.2 var(--body)!important;box-shadow:0 1px 4px rgba(0,0,0,.25);white-space:nowrap}
+.io-sp .io-chip{position:absolute;right:auto;left:50%;top:auto;bottom:4%;transform:translateX(-50%);padding:.35em .9em;z-index:3}
+.io-sp .hb-photo>.io-chip{left:auto;right:3%;top:3%;bottom:auto;transform:none}
+.io-sp .ph-slot{overflow:visible}
+.io-sp .io-under{right:auto!important;left:50%!important;top:calc(100% - .5em)!important;bottom:auto!important;transform:translateX(-50%);padding:.3em .7em!important;font-size:10px!important;z-index:2}
+.io-sp .hb-frame{position:relative}
+
+/* on the covers: a dotted outline around the names, and a slip of paper on a spot for a photo or a drawing */
+.io-w{display:inline-block}.io-w.one{white-space:nowrap}
+.io-nm{position:relative;display:inline-block;transition:opacity .2s var(--ease-out),filter .2s var(--ease-out)}
+.io-nm::after{content:"";position:absolute;inset:-.02em -.12em -.06em;border:max(1.5px,.035em) dashed currentColor;border-radius:.22em;opacity:0;transition:opacity .3s var(--ease-out)}
+.hs-book.mid .io-nm::after{opacity:.75;transition-delay:.35s}
+.front u .io-nm::after{display:none}
+.front b .io-w{margin:0 .04em}
+.front small .io-w{margin:0 .1em}
+.front.io-long b>span{font-size:.86em}.front.io-long u .io-nm{font-size:.6em}
+.io-nm.io-out{opacity:0;filter:blur(3px)}
+.hs-b .front .io-line{display:block;margin-top:.5em;font:500 calc(var(--u)*.05)/1.3 var(--body);letter-spacing:0;color:inherit;opacity:.92}
+.hs-b .front i{position:relative}.hs-b .front.real i{position:absolute}
+.io-slip{position:absolute;translate:-50% -50%;padding:.32em .7em .38em;background:#fffdf5;color:#2a2320;font:700 calc(var(--u)*.056)/1 var(--hand);font-style:normal;white-space:nowrap;border-radius:2px;box-shadow:0 1px 5px rgba(30,20,0,.35)}
+/* the name box */
+.io-name{display:flex;align-items:center;justify-content:center;gap:12px;margin:clamp(8px,1.4vh,18px) 16px 0;color:var(--brand-deep);font-size:16px}
+.io-name label{font-weight:600}
+.io-name input{width:150px;height:46px;padding:0 14px;border:1.5px solid var(--brand);border-radius:10px;background:#fffdf7;color:var(--ink);font:600 17px/1 var(--body)}
+.io-name{position:relative}.io-x{margin-left:-54px;width:44px;height:44px;border:0;background:none;color:var(--brand-deep);font:400 24px/1 var(--body);cursor:pointer}.io-x:focus-visible{outline:3px solid #ffe25a;outline-offset:-3px;border-radius:10px}.io-name input{padding-right:42px}
+.io-name input::placeholder{color:#6d7b75;font-weight:400;opacity:1}
+.io-name input:focus-visible{outline:3px solid #ffe25a;outline-offset:1px}
+@media (max-width:700px){
+ .io-name{flex-wrap:wrap;gap:8px 10px}
+}
+@media (prefers-reduced-motion:reduce){.io-nm,.io-nm::after{transition:none}}

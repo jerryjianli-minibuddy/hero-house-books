@@ -2,9 +2,9 @@
    The idea: at the parents' meeting nobody wants to coach, and one hand goes up. When the question is asked again at the end, every kid's hand goes up.
    kind:"story". {P1} to {P10} are players' names, in order, starting over on a small team. Only what the coach wears or carries is in color: each picture has a mask file (-c.webp) that takes the team's color. */
 (window.HHBooks=window.HHBooks||{})["how-we-got-coach"]=(()=>{const T="../thank-you-coach/";
- const b={title:"How\u00a0We\u00a0Got {Coach}",team:true,kind:"story",coach:"m1",coachFace:"dan",styles:[["team","Team colors"]],forLine:"For {Coach}",madeBy:"the {Season} {Team}",
+ const b={title:"How\u00a0We\u00a0Got {Coach}",team:true,kind:"story",coach:"m1b",styles:[["team","Team colors"]],forLine:"For {Coach}",madeBy:"the {Season} {Team}",
  /* name; what the list says about them (empty = one of ours); nothing; what they said to the coach; cartoon head and skin */
- players:[["Mateo","","","You said good players talk to each other, so I talked to everybody.","","mateo"],["Ruby","","","Now I get in front of everything.",""],["Owen","","","You never got mad about the dandelions.","","owen"],["Priya","","","I lost my voice and you said it was a good way to lose it.","","priya"],["Theo","","","Thank you for the granola bar.","","theo"],["Zoe","","","I was scared, and you just stood there with me.","","zoe"],["Sam","","","You learned my name first try.","","sam"],["Lily","","","I still have the tooth.","","lily"],["Jamal","","","Can I carry the bats next year too?","","jamal"],["Nora","","","You threw to me until the streetlights came on.","","nora"],["Eli","","","Thank you for not making me talk.",""],["Ava","","","I can tie them now. I still like it when you do it.","","ava"]],
+ players:[["Mateo","","","You said good players talk to each other, so I talked to everybody.","b4c"],["Ruby","","","Now I get in front of everything.","g3b"],["Owen","","","You never got mad about the dandelions.","b3a"],["Priya","","","I lost my voice and you said it was a good way to lose it.","g5c"],["Theo","","","Thank you for the granola bar.","b6a"],["Zoe","","","I was scared, and you just stood there with me.","g2e"],["Sam","","","You learned my name first try.","b2b"],["Lily","","","I still have the tooth.","g1a"],["Jamal","","","Can I carry the bats next year too?","b5e"],["Nora","","","You threw to me until the streetlights came on.","g4a"],["Eli","","","Thank you for not making me talk.","b1d"],["Ava","","","I can tie them now. I still like it when you do it.","g6a"]],
  before:[
   [{t:"back",line:"It started with a meeting."},
    {t:"cover",scene:"cover",by:"The true story, told by the {Team}",alt:"Rows of bowed heads, and one arm straight up in the middle"}],
@@ -34,10 +34,8 @@
   [{t:"scene",src:"s12",wide:"l",alt:"Every child’s hand in the air"},{t:"scene",src:"s12",wide:"r",alt:""}],
   [{t:"last",lines:["That’s how we got {Coach}.","We’d raise our hands for you any day."]},
    {t:"photo",must:true,src:T+"coach-bucket",cap:"In case anybody asks who it was",name:"{Coach}, for real",note:"The first time we see {Coach}’s face in the whole book.",alt:"The coach sitting on a ball bucket by the empty field at dusk"}],
-  [{t:"sign",title:"Draw {Coach}",sub:"As big or as small as you like.",tail:true},
+  [{t:"teampic",src:T+"team",alt:"The whole team in two rows on the grass with their coach at the end"},
    {t:"letter",title:"And one from the grown-ups",a:"We were at that meeting. We were the ones looking at our shoes.\n\nThank you for looking up.",by:"The parents"}],
-  [{t:"teampic"},
-   {t:"teamphoto",src:T+"team",alt:"The whole team in two rows on the grass with their coach at the end"}],
   [{t:"sign",title:"Hands up",sub:"Trace yours, or sign your name."},
    {t:"end",bye:"Thank you for putting your hand up.",lines:["Love, the {Season} {Team}"]}]]};
  b.spreads=[...b.before,...b.after];return b;})();

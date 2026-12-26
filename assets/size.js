@@ -12,14 +12,15 @@ const cls=(first,g0)=>{const s=g0.sample;return `cv${first.img?"":" type"}${s.da
 const title=(P,g,o)=>P.curly(P.fill(g.sample.title,o)).replace(/[\w’']+-[\w’']+/g,'<span style="white-space:nowrap">$&</span>');
 /* the front of the cover sheet; at = {wrap, width} in inches: the paper that folds over the board, and the width with it */
 function front(P,g,g0,o,base,at){const f=g.sample.spreads[0][0],t=title(P,g,o),s=g0.sample;
-  const art=`${f.img?`<img src="${base}${P.fill(f.img,o)}.webp" alt="">`:""}${g.sample.coverHtml?P.curly(P.fill(g.sample.coverHtml,o)):""}${f.lay||f.tags||f.ph?[...new DOMParser().parseFromString(P.storyPage(g,o,f,base),"text/html").querySelectorAll(".lay,.ph-slot")].map(i=>i.outerHTML).join(""):""}`,pd=s.coverPad;/* [width, top] in inches: a cover drawn right up to its edges is set smaller, and its mirror image fills the paper that folds over */
+  const art=`${f.img?`<img src="${base}${P.fill(f.img,o)}.webp" alt="">`:""}${g.sample.coverHtml?P.curly(P.fill(g.sample.coverHtml,o)):""}${f.lay||f.tags||f.ph?[...new DOMParser().parseFromString(P.storyPage(g,o,f,base),"text/html").querySelectorAll(".lay,.ph-slot")].map(i=>i.outerHTML).join(""):""}${P.stick(g,o,base)}`,pd=s.coverPad;/* [width, top] in inches: a cover drawn right up to its edges is set smaller, and its mirror image fills the paper that folds over */
   const tile=(x,y)=>`<div style="position:absolute;left:${x*pd[0]}in;top:${pd[1]+y*pd[0]}in;width:${pd[0]+.01}in;height:${pd[0]+.01}in;transform:scale(${x?-1:1},${y?-1:1})">${art}</div>`;
   return `<div class="front" style="width:${at.width}in">${pd?[[1,-1],[0,-1],[1,1],[0,1],[1,0],[0,0]].map(t=>tile(...t)).join(""):art}<h1 style="left:.5in;right:${at.wrap+.5}in;top:${at.wrap+(s.coverBy?.38:.55)}in">${g.sample.dim?t.replace(g.sample.dim,`<span class="dim">${g.sample.dim}</span>`):t}${s.coverBy?`<small>${P.fill(s.coverBy,o)}</small>`:""}</h1></div>`;}
 /* the pictures keep the top of the cover clear for two full-size lines, so a longer title gets smaller letters instead of running over the art. True when the title is so long that somebody should look. */
 function fitTitle(h,type,g0){const s=g0.sample,bx=s.coverBox;/* [width, height] in inches: a title set at the left, beside the art */
-  let k=s.coverSize||(type?1.3:.82);h.style.fontSize=k+"in";
+  const pic=type&&h.parentElement.querySelector(".cv-stick"); /* a photo takes the upper half */
+  let k=Math.min(s.coverSize||(type?1.3:.82),pic&&s.coverSize<2?1.05:9);h.style.fontSize=k+"in";
   if(bx){k=.7;Object.assign(h.style,{textAlign:"left",right:"auto",width:bx[0]+"in",fontSize:k+"in"});}
-  while((h.offsetHeight>(bx?bx[1]:s.coverMax||(type?6:1.78))*96||h.scrollWidth>h.clientWidth+1)&&k>(bx?.26:.4)){k-=.02;h.style.fontSize=k+"in";}
+  while((h.offsetHeight>(bx?bx[1]:pic?3.5:s.coverMax||(type?6:1.78))*96||h.scrollWidth>h.clientWidth+1)&&k>(bx?.26:.4)){k-=.02;h.style.fontSize=k+"in";}
   return k<=(bx?.28:.42);}
 
 /* the cover as it looks from the front: the print sheet without the paper that folds over */

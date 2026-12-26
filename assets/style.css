@@ -2113,6 +2113,7 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .hb-readers .hb-read{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 18px 0 14px;font:600 14px/1 var(--body);border-radius:999px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
 .hb-readers .hb-read b{font:inherit;color:inherit;min-width:5.4em;text-align:left}
 .hb-readers em{font-style:normal;font-size:13px}
+.hb-readers em[hidden]{display:none}
 @media (max-width:640px){.hb-readers .hb-read{width:100%;justify-content:center}.hb-readers .hb-read b{min-width:0}.hb-readers em{width:100%;text-align:center}}
 .hb-fs .hb-readers{justify-content:center;margin:10px 0 0;position:absolute;left:0;bottom:0}
 .hb-fs .hb-readers em{display:none}

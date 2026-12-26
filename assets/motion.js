@@ -268,7 +268,7 @@ function reader(el,id,o){
   const say=bar.appendChild(document.createElement("em"));
   const draw=()=>{btn.setAttribute("aria-pressed",on?"true":"false");
     btn.innerHTML=`<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="${on?"M6 5h4v14H6zM14 5h4v14h-4z":"M7 4.5v15l12-7.5z"}" fill="currentColor"/></svg><b>${on?"Pause":"Read to me"}</b>`;
-    say.textContent=o.named()?"AI voice":"AI voice. It reads the sample's names.";};
+    say.textContent=o.named()?"":"It reads the sample's names.";say.hidden=!say.textContent;};
   const stop=()=>{on=false;clearTimeout(timer);a.pause();if(readStop===stop)readStop=null;draw();};
   const next=wait=>{clearTimeout(timer);timer=setTimeout(()=>{if(!on)return;if(o.at()>=B.n-1){stop();return;}mine=true;o.go(1);mine=false;page(700);},wait);};
   /* the voice waits for the paper to settle */

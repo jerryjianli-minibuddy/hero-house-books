@@ -3172,7 +3172,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"k12"},{html:"<p class=\"gn-last\">Splash.</p><p>\"It's all right,\" said {Kid}. \"There's some left.\"</p>"}],
   [{img:"k13", wide:"l", lay:"s"},{img:"k13", wide:"r", lay:"s"}],
   [{img:"k14{KG}{HW}", lay:"s"},{html:"<p>\"<i>{Elder}!</i> You can wake up now!\" yelled {Kid}.</p><p>{Elder} had been awake since the first egg. {She} opened one eye, and stretched, and said, \"Is it morning?\"</p>"}],
-  [{img:"k15"},{html:"<p>There was toast, with all of the butter in one place.</p><p>There was an egg. Most of it was egg.</p><p>There was {w:also}</p>"}],
+  [{img:"k15"},{html:"<p>There was toast. {Kid} had put all of the butter in one place.</p><p>There was an egg. Most of it was egg.</p><p>There was {w:also}</p>"}],
   [{img:"k16{KG}{HW}", lay:"s"},{html:"<p>{Kid} and {Help} stood by the bed, and watched the fork go all the way up.</p><p>\"Is it good, {Elder}?\"</p><p>\"Crunchy,\" said {Elder}.</p>"}],
   [{img:"k17", lay:"s"},{html:"<p>{Elder} ate all of it.</p><p>The shell went under {hers} pillow.</p>"}],
   [{img:"k18", wide:"l"},{img:"k18", wide:"r", html:"<p>\"Move over, {Elder},\" said {Kid}.</p>", at:"tr", ink:"dark"}],

@@ -245,7 +245,7 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 /* Crayon photos sit as framed snapshots inside the safe area, so nothing drawn on them is lost to the trim or the binding. */
 .hb-crayon .hb-photo{inset:6.5cqw;background:#fff;padding:2cqw;box-shadow:0 1.4cqw 3cqw rgba(30,30,50,.2);transform:rotate(-1deg)}
 .hb-crayon .r .hb-photo{transform:rotate(.8deg)}
-.hb-crayon .hb-photo figcaption{left:-2.4cqw;bottom:5cqw}
+.hb-crayon .hb-photo figcaption{left:-2.4cqw;bottom:-1.4cqw}
 
 /* Classic: white and navy, answers set in an italic serif */
 .hb-classic .hb-pg{background:#ffffff}
@@ -254,7 +254,10 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .hb-classic .hb-qa.big .hb-a{font-size:7cqw}
 .hb-classic .hb-qa{border:.5cqw solid #1d2a52;outline:.25cqw solid #1d2a52;outline-offset:-3.4cqw;inset:5cqw;padding:10cqw 9cqw}
 .hb-classic .hb-art img{transform:none;padding:0;border:2.6cqw solid #fff;outline:.3cqw solid #1d2a52}
-.hb-classic .hb-photo figcaption{font-family:var(--story);font-style:italic;font-size:5cqw;transform:none;left:0;right:0;bottom:0;text-align:center;background:rgba(255,255,255,.92)}
+/* the photo keeps its square crop, the caption stands on the page under it, never on the photo */
+.hb-classic .hb-photo{inset:6cqw 12cqw 18cqw}
+.hb-classic .hb-photo:not(:has(figcaption)){inset:10cqw}
+.hb-classic .hb-photo figcaption{font-family:var(--story);font-style:italic;font-size:4.4cqw;line-height:1.15;transform:none;left:-4cqw;right:-4cqw;top:calc(100% + 2.6cqw);bottom:auto;padding:0;text-align:center;text-wrap:balance;background:none;box-shadow:none;color:#1d2a52}
 .hb-classic .hb-booktitle{font-family:var(--story);font-weight:600;letter-spacing:-.01em}
 .hb-classic .t-cover,.hb-classic .t-back{background:#1d2a52;color:#f4ead2}
 .hb-classic .t-cover .hb-booktitle,.hb-classic .hb-pull,.hb-classic .hb-pullwho,.hb-classic .hb-by{color:#f4ead2}

@@ -4079,6 +4079,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  /* skin layer (hero/sk-<picture>-tan.webp) on every picture page but the ones without people */
  const withSkin=(none,spreads)=>spreads.map(sp=>sp.map(p=>p.img&&!none.includes(p.img)?{...p,lay:"s"}:p)),
   W=(img,l,r,at,ink)=>[{img,wide:"l",html:l,at:at||"t",ink:ink||"dark"},{img,wide:"r",html:r,at:at||"t",ink:ink||"dark"}],
+  lightR=([l,r])=>[l,{...r,ink:"light"}],   /* the right page is dark */
   p=(...a)=>a.map(x=>`<p>${x}</p>`).join(""),
   lines=n=>`<table>${`<tr><td style="width:100%"><i></i></td></tr>`.repeat(n)}</table>`,
   PAR=[{k:"Par",label:"What the kids call the parent",note:"Mom, Dad, Mama, Papi, whatever they yell.",def:"Mom",max:14},{k:"ParIs",label:"The parent is",type:"select",opts:["A mom","A dad"],def:"A mom"}],
@@ -4091,11 +4092,11 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
    fit:{occ:["mothers","fathers","birthday","just"],to:["mom","dad","parents"],from:["mekids","family","me"],ages:[25,60]},
    faq:[...(b.faq||[]),["Can it be for Grandma or Grandpa?","Yes. Type what the kids call them, and pick mom for a woman or dad for a man."],["Is it our real life?","No, it's a story with your family's names in it. Your own photos and words go on the first page and at the end."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]]});
  return [
- book({id:"one-of-each",mix:[["g","b"]],ages:"3 to 8",pick:"For a mom or dad of one girl and one boy",name:"One of Each What?",short:"One of Each What?",
+ book({id:"one-of-each",draft:false,photo:"The book One of Each What? on a nightstand under a lamp, a girl drawn in raspberry ink and a boy in blue-green standing back to back on its cover with a grown-up's hand on each head, and a copy open to a page inside",mix:[["g","b"]],ages:"3 to 8",pick:"For a mom or dad of one girl and one boy",name:"One of Each What?",short:"One of Each What?",
   back:"Everybody says it. “Oh! One of each!” {K1} and {K2} would like to know what, exactly.",
   forLine:"From a girl and a boy, for Mother's Day or Father's Day",
   tagline:"Everybody tells their parent the same thing about them. “Oh! One of each!” So the two of them make a list to find out: one of each what?",
-  priceNote:"Hardcover, 8.5 × 8.5 in, one story with both names",
+  priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, one story with both names",
   fields:[{k:"Sib1",label:"Your girl's name",def:"Nora"},{k:"Sib2",label:"Your boy's name",def:"Sam"},...PAR],
   spots:spots("The two of them, looking as different as they can.","For {Par}, who got one {K1} and one {K2}.","There's only one of each of us. There's only one of you, too.",[
    {k:"onlya",max:70,stop:true,name:"Something only {K1} does",note:"{K2} says it to her: You're the only one who...",def:"gets my jokes."},{k:"onlyb",max:70,stop:true,name:"Something only {K2} does",note:"{K1} says it to him: You're the only one who...",def:"knows where I hide things."}]),
@@ -4103,21 +4104,21 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   why:"If you have a girl and a boy, you've heard it at the bank, at the dentist and in the elevator. In this book the kids finally get to answer.",
   inside:["One story, about four minutes read aloud","Two lines that are true only in your family","A bakery","A page for what only each of them does"],
   faq:[["Does it say what girls do and what boys do?","No. They make a list of what makes each of them different, and by lunch they've switched on nearly all of it."]],
-  sample:{title:"One of Each What?",caption:"Sample book. {K1}, {K2} and {Par} are made up. Change the names above and the book changes.",night:true,day:true,bleed:true,spreads:[
-   [{img:"cover-{pp}"},{html:`<h4>One of Each What?</h4><p class="small">Asked by {K1}. And {K2}.</p>`}],
-   W("e1-{pp}",p(`"Oh!" said the man at the bank. "One of each!"`),p(`"Yes," said {Par}. "One girl and one boy."`,`{K1} looked at {K2}. {K2} looked at {K1}. That couldn't be all of it.`)),
+  sample:{coverBy:"Asked by {K1}. And {K2}.", title:"One of Each What?",caption:"Sample book. {K1}, {K2} and {Par} are made up. Change the names above and the book changes.",night:true,day:true,bleed:true,paper:true,spreads:[
+   [{img:"cover"},{html:`<h4>One of Each What?</h4><p class="small">Asked by {K1}. And {K2}.</p>`}],
+   W("e1-{pp}",p(`"Oh!" said the man at the bank. "One of each!"`,`"Yes," said {Par}. "One girl and one boy."`),p(`{K1} looked at {K2}. {K2} looked at {K1}. That couldn't be all of it.`)),
    W("e2-{pp}",p(`"One of each!" said the dentist.`,`"One of each!" said a woman up a ladder.`),p(`"One of each <i>what?</i>" said {K1}.`,`{Par} was looking for the car keys.`)),
-   W("e3",p(`So they made a list.`,`"One who sleeps with the light on," said {K1}. "And one who sleeps with it off," said {K2}.`),p(`They closed the curtains, to check.`,`{K2} wanted it on, too. They crossed that out.`)),
+   lightR(W("e3",p(`So they made a list.`,`"One who sleeps with the light on," said {K1}. "And one who sleeps with it off," said {K2}.`),p(`They closed the curtains, to check.`,`{K2} wanted it on, too. They crossed that out.`))),
    W("e4",p(`"One who eats the crust," said {K2}. "And one who eats the middle," said {K1}.`),p(`They traded, to check.`,`Then there was no sandwich. They crossed that out.`)),
    W("e6",p(`"One of each!" said the mail carrier.`),`<p class="shout">"One of each WHAT?"</p>`+p(`said {K1} and {K2}. But the mail carrier was already next door.`)),
    W("e7",p(`"One who's scared of bugs," said {K2}, "and one who isn't."`,`Then a bug came.`),p(`They crossed that one out with all four feet up on the sofa.`)),
    W("e8",p(`"One who spills," said {K1}.`,`They both reached for the milk.`),p(`They crossed that one out when the paper was dry.`)),
-   W("e9",p(`By dinnertime every line on the list was crossed out.`,`"Maybe we aren't one of each," said {K1}. "Maybe we're two of the same."`),p(`{K2} put down the pencil.`,`"Then which one am I?"`)),
+   W("e9",p(`By dinner it was all crossed out.`,`"Maybe we aren't one of each," said {K1}. "Maybe we're two of the same."`),p(`{K2} put down the pencil.`,`"Then which one am I?"`)),
    W("e10-{pp}",p(`They went to ask {Par}.`,`"Which one am I?" said {K2}. "And which one am I?" said {K1}.`),p(`{Par} put down the car keys, and the bag, and the mail.`)),
-   W("e10b-{pp}",p(`"You're my {K1}," said {Par}, and picked {him1} up.`),p(`"And you're my {K2}," said {Par}, and picked {him2} up.`,`"I could tell you apart in the dark."`)),
+   [{html:p(`"You're my {K1}," said {Par}, and picked {him1} up.`,`"And you're my {K2}," said {Par}, and picked {him2} up.`,`"I could tell you apart in the dark."`)},{img:"e10b-{pp}"}],
    W("e11",p(`"How?" they said.`,`{Par} said they should take a good look.`),p(`So they did.`)),
    W("e12",p(`{K2} went first.`,`"{K1}, you're the only one who {w:onlya}"`),p(`"{K2}," said {K1}, "you're the only one who {w:onlyb}"`)),
-   W("e13",p(`So they turned the paper over and made a new list. It was short.`),p(`<i>One {K1}.</i>`,`<i>One {K2}.</i>`)),
+   W("e13",p(`So they turned the paper over and made a new list. It was short.`),p(`They tore it down the middle. One each.`)).map(x=>({...x,tags:[{t:"One {K1}",x:70,y:47.6,w:33,h:9,r:-.6,ink:"#a8245c",f:"hand",fit:true},{t:"One {K2}",x:128.4,y:47.6,w:33,h:9,r:.2,ink:"#1d6f80",f:"hand",fit:true}]})),
    W("e14-{pp}",p(`In the morning the woman at the bakery leaned over the counter.`,`"Oh!" she said. "One of each!"`),p(`{Par} was about to say yes. {K1} and {K2} got there first.`,`"There's <i>only</i> one of each," they said.`)),
    W("e15-{pp}",p(`"Well," said the woman. "And what would you like today?"`),p(`{Par} looked at the buns, the braids, the twists, the tarts, and the one with the cherry.`,`"One of each," said {Par}.`)),
    [{cls:"doing",html:`<h4>Only {K1}</h4><p class="small">Things nobody else in this house does. {K2} writes them down.</p>${lines(6)}`},{cls:"doing",html:`<h4>Only {K2}</h4><p class="small">Things nobody else in this house does. {K1} writes them down.</p>${lines(6)}`}]
@@ -4332,6 +4333,7 @@ Object.entries({
  "illustrator":{ask:"Kid"},
  "older-now":{ask:"Elder Giver Own Big",who:{Elder:["Mom","Dad"]}},
  "has-feet":{ask:"Kid Sex Elder Grown Skin",who:{Elder:["Grandma","Grandpa"],Grown:["Mom","Dad"]}},
+ "one-of-each":{ask:"Sib1 Sib2 Par",who:{Par:["Mom","Dad"]}},
  "stay-there":{ask:"Elder Kid Sex Skin Help",who:{Elder:["Mom","Dad"],Help:["Dad","Mom","Grandma","Grandpa"]}},
  except:{ask:"Kid Sex Skin Elder Parent PName",who:{Elder:["Grandma","Grandpa"],Parent:["Mom","Dad"]}},
  "same-age":{ask:"Kid Age Skin Grown",who:{Grown:["Dad","Mom"]}},

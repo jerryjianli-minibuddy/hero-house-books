@@ -2604,3 +2604,6 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 /* You Were Right: the photo hangs on the wall beside the jacket */
 .bk-you-were-right .ph-slot:has(.ph-win){box-shadow:0 0 0 .35em #fff,0 .5em 1em rgba(40,25,0,.35)}
 .bk-you-were-right :is(.os-ded,.ph-full) .ph-slot{box-shadow:none!important}
+/* One of Each What?: white paper, raspberry for her, blue-green for him */
+.bk-one-of-each .spread,.bk-one-of-each .spread .page,.book.bk-one-of-each .spread .page.os-name{background:#fff;color:#33343c}
+.bk-one-of-each .page h4,.bk-one-of-each .page .gn-last,.bk-one-of-each .page .shout{color:#a8245c}.bk-one-of-each .page .small{color:#5d5f68}

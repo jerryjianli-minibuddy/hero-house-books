@@ -23,7 +23,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"in-my-words", set:"parents", pick:"What their own child says about them, word for word", own:true, gcopy:true, sib:["Same book by {Kid}\u2019s brother, sister or cousin","Same questions about {Rel}, their own answers and drawings."], book:true, fillDemo:{raw:"photo-steps-raw",done:"photo-steps"}, bookNote:"Leo, his dad, the answers and the drawings are made up. Whoever your book is about, the drawings and photos in it are your own child’s and your own.", photo:"The hardcover book Dad, According to Leo propped on a sunny kitchen table, with a second copy open to a child’s drawing and a box of crayons", name:"In My Words", short:"Dad, According to Leo",
+ id:"in-my-words", set:"parents", pick:"What their own child says about them, word for word. Be brave.", own:true, gcopy:true, sib:["Same book by {Kid}\u2019s brother, sister or cousin","Same questions about {Rel}, their own answers and drawings."], book:true, fillDemo:{raw:"photo-steps-raw",done:"photo-steps"}, bookNote:"Leo, his dad, the answers and the drawings are made up. Whoever your book is about, the drawings and photos in it are your own child’s and your own.", photo:"The hardcover book Dad, According to Leo propped on a sunny kitchen table, with a second copy open to a child’s drawing and a box of crayons", name:"In My Words", short:"Dad, According to Leo",
  tags:["parents"], forLine:"For Mom, Dad or a grandparent, from the kids", card:"kidDad",
  tagline:"Your child describes Mom, Dad or a grandparent in their own words. Every answer goes in the book exactly as they said it, next to their own drawings.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 28 pages",
@@ -45,7 +45,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"two-sides", set:"couples", pick:"You each answer the same questions, separately", book:true, own:true, fillDemo:{raw:"photo-early-raw",done:"photo-early"}, bookNote:"Marcus, Dana, their answers and their photos are made up.", upload:{coverWhat:"one cover picture",coverBtn:"Add a cover picture",coverDone:"Your picture is on the cover. In a real book an artist can turn it into a watercolor sketch.",doneAlt:"The same photo with a few white ink doodles drawn on it",doneSub:"A few ink doodles drawn to fit your picture.",pageSub:"Right next to both of your answers."}, photo:"The book Two Sides of Us on a linen sofa, with a copy open to a watercolor of pancakes and both of their answers, and two coffee mugs beside it", name:"Two Sides of Us", short:"Marcus and Dana, Ten Years",
+ id:"two-sides", set:"couples", pick:"You each answer the same questions, separately. The stories won't match.", book:true, own:true, fillDemo:{raw:"photo-early-raw",done:"photo-early"}, bookNote:"Marcus, Dana, their answers and their photos are made up.", upload:{coverWhat:"one cover picture",coverBtn:"Add a cover picture",coverDone:"Your picture is on the cover. In a real book an artist can turn it into a watercolor sketch.",doneAlt:"The same photo with a few white ink doodles drawn on it",doneSub:"A few ink doodles drawn to fit your picture.",pageSub:"Right next to both of your answers."}, photo:"The book Two Sides of Us on a linen sofa, with a copy open to a watercolor of pancakes and both of their answers, and two coffee mugs beside it", name:"Two Sides of Us", short:"Marcus and Dana, Ten Years",
  tags:["partner"], forLine:"For a husband, wife or partner, or for your parents' anniversary", card:"couple",
  tagline:"You both answer the same questions, separately. The book puts your answers side by side, and neither of you sees the other's until it's opened.",
  price:39.99, priceNote:"Hardcover, 34 pages",
@@ -66,7 +66,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"grandpas-stories", set:"grandparents", pick:"Their own stories, told in their own words", book:true, own:true, tales:true, bookNote:"Grandpa Walt, his family, his stories and the photos are made up. Your book has your own grandparent’s stories and photos.", photo:"The navy hardcover Grandpa Walt's Stories on an old oak table, with a copy open to a pencil drawing of a house and the first chapter", name:"Tell Me When You Were Little", short:"Grandpa Walt's Stories",
+ id:"grandpas-stories", set:"grandparents", pick:"Their own stories, in their own words. You only hold the phone.", book:true, own:true, tales:true, bookNote:"Grandpa Walt, his family, his stories and the photos are made up. Your book has your own grandparent’s stories and photos.", photo:"The navy hardcover Grandpa Walt's Stories on an old oak table, with a copy open to a pencil drawing of a house and the first chapter", name:"Tell Me When You Were Little", short:"Grandpa Walt's Stories",
  tags:["grandparents"], forLine:"For a grandparent, and for the grandkids after", card:"porch",
  tagline:"Ask the question, tap the microphone on your phone, and let them talk. Six stories in their own words, with your old family photos, in a hardcover the grandkids will fight over.",
  price:54.99, priceNote:"Hardcover, 40 pages",
@@ -107,7 +107,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"big-sibling", own:true, plot:true, set:"baby", pick:"For the other child in the house", gcopy:true, sibIdx:1, sib:["A book for another big kid","Same story, with their own name, age and song."], photo:"The yellow hardcover Mia Is Going to Be a Big Sister on a nursery dresser, with a girl holding a baby on the cover, next to a mint baby blanket and a stuffed bunny", name:"Big Sister, Big Brother", short:"Mia Is Going to Be a Big Sister",
+ id:"big-sibling", own:true, plot:true, set:"baby", pick:"For the child who was here first and knows where everything is", gcopy:true, sibIdx:1, sib:["A book for another big kid","Same story, with their own name, age and song."], photo:"The yellow hardcover Mia Is Going to Be a Big Sister on a nursery dresser, with a girl holding a baby on the cover, next to a mint baby blanket and a stuffed bunny", name:"Big Sister, Big Brother", short:"Mia Is Going to Be a Big Sister",
  tags:["kids","grandparents"], forLine:"For a child about to become a big sister or brother", card:"bigSib",
  tagline:"Somebody is coming to your house who has never seen a door. Lucky for the baby, your child has seen all of them. A funny, tender story about the one voice a new baby already knows, with their name, the baby's name, your front door and the song they sing.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 34 pages",
@@ -149,7 +149,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"far-youve-come", own:true, plot:true, asks:"One line or two for each year. These pages show our example until you write your own.", set:"graduation", pick:"Every first day of school, up to this one", gcopy:true, photo:"The book Look How Far You've Come, Nia on a desk with a graduation cap and flowers, with a copy open to first-day photos by the front door", name:"Look How Far You've Come", short:"Look How Far You've Come, Nia",
+ id:"far-youve-come", own:true, plot:true, asks:"One line or two for each year. These pages show our example until you write your own.", set:"graduation", pick:"Every first day of school, and what you were doing behind the camera", gcopy:true, photo:"The book Look How Far You've Come, Nia on a desk with a graduation cap and flowers, with a copy open to first-day photos by the front door", name:"Look How Far You've Come", short:"Look How Far You've Come, Nia",
  tags:["kids","parents"], forLine:"For a graduate, from preschool to high school", card:"grad",
  tagline:"One photo from every year, and what was going on behind the camera when you took it: the blurry ones, the brake that wasn't there, the minute somebody went inside. It ends with an empty frame, so your graduate can finally take a picture of you.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 24 to 34 pages depending on the school",
@@ -191,7 +191,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"welcome-baby", own:true, plot:true, set:"baby", pick:"For the first days: what the family wants the baby to know", gcopy:true, photo:"The yellow hardcover Welcome to the World, Luna on a nursery armchair, with a copy open to a baby asleep on the moon, next to a knit baby hat", name:"Welcome to the World", short:"Welcome to the World, Luna",
+ id:"welcome-baby", own:true, plot:true, set:"baby", pick:"For the first days: everything the baby missed, dinosaurs included", gcopy:true, photo:"The yellow hardcover Welcome to the World, Luna on a nursery armchair, with a copy open to a baby asleep on the moon, next to a knit baby hat", name:"Welcome to the World", short:"Welcome to the World, Luna",
  tags:["kids","parents"], forLine:"For a new baby, from the parents or the shower guests", card:"kidBaby",
  tagline:"A letter that catches the baby up on everything that happened before they came. The stars. The dinosaurs. The socks in the box. The bag of flour you practiced on. With your ultrasound, your nursery and a line from everyone who's waiting.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 34 pages",
@@ -1344,7 +1344,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"how-we-got-coach", team:true, set:"coach", pick:"A picture story. Type in the names and it's done.", own:true, book:true, bulk:[[1,29.5],[5,27],[10,25]], photo:"The book How We Got Coach Dan, one blue sleeve raised over rows of bowed heads on its cover, next to an open copy with children crowding around their coach", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"How We Got Coach", short:"How We Got Coach Dan",
+ id:"how-we-got-coach", team:true, set:"coach", pick:"A picture story about the night one hand went up. Type in the names and it's done.", own:true, book:true, bulk:[[1,29.5],[5,27],[10,25]], photo:"The book How We Got Coach Dan, one blue sleeve raised over rows of bowed heads on its cover, next to an open copy with children crowding around their coach", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"How We Got Coach", short:"How We Got Coach Dan",
  tags:["coworkers","coach"], forLine:"For a coach, a story with the whole team in it", card:"office",
  tagline:"A drawn storybook about the night nobody wanted to coach, and one hand went up. All you need is the kids' names.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, a picture story with every player's name. Copies for the families from $25",

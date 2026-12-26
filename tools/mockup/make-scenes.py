@@ -65,6 +65,7 @@ B = {
 # the birthday books share the party table; ink = the color of the closed book, page = the open left page
 for b, c, n in [('youre-welcome', (61, 107, 255), 8), ('kid-parade', (203, 236, 244), 8), ('bear-smaller', YELLOW, 32)]: S[b] = dict(S['the-year-you-were'], ink=c, page=n); B[b] = B['the-year-you-were']
 S['kid-parade'].update(LB=[(1190,1195),(1655,1048)], RB=[(1655,1048),(2060,940)])  # the finished photo of the old birthday book is the base here; its pages end in a straight line
+S['stork'] = dict(S['from-all-of-us'], page=24); B['stork'] = B['from-all-of-us']  # the sunflower table
 book, photo, cover, inside, out = [a for a in sys.argv[1:] if a[0] != '-'][:5]
 d = S[book]; im = cv2.imread(photo).astype(np.float32); H, W = im.shape[:2]
 def pt(p, T): return np.array(p, float) if not T else np.array([((x - T[1]) / T[4] + T[0], (y - T[3]) / T[4] + T[2]) for x, y in p])

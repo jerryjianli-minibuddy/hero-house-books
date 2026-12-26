@@ -31,7 +31,7 @@ const givenOf=id=>{const s=PAGE[id],t=typed.trim();return !t||!s?{}:{[s.name]:id
 
 /* ---------- the four books with their own page layouts load when they are needed ---------- */
 const got={},load=src=>got[src]||(got[src]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.append(s);}));
-const OWN=new Set(["in-my-words","grandpas-stories","how-we-got-coach","fridge-gallery"]);
+const OWN=new Set(["each-other","in-my-words","grandpas-stories","how-we-got-coach","fridge-gallery"]);
 const ready=id=>!OWN.has(id)?Promise.resolve():Promise.all([load("assets/book.js"),id==="how-we-got-coach"?load("assets/team.js"):0]).then(()=>load(`${B}${id}/book.js`));
 
 /* ---------- yellow marker over the family's own words ---------- */
@@ -46,7 +46,7 @@ const wrap=q=>{if(q.closest("mark")||q.querySelector("mark"))return;const k=docu
 /* ---------- one open spread as HTML, fitted off screen so the 3D turn can't disturb the measuring ---------- */
 const bench=document.createElement("div");bench.className="io-bench";bench.setAttribute("aria-hidden","true");bench.inert=true;document.body.append(bench);
 async function spread(id,w,h){await ready(id);if(document.fonts)await document.fonts.ready;
-  const g=gift(id),s=PAGE[id],base=`${B}${id}/`,given=givenOf(id),el=document.createElement("div");let o,vals;el.style.cssText=`width:${w*2}px;--ph:${h}px`;
+  const g=gift(id),s=PAGE[id],base=`${B}${id}/`,given={...givenOf(id),...s.given},el=document.createElement("div");let o,vals;el.style.cssText=`width:${w*2}px;--ph:${h}px`;
   const K=OWN.has(id)&&window.HHBooks&&HHBooks[id];
   if(K){o=P.vars(g,given);const own=P.ownPages(g),k=HHBook.shape(K,o,own),st=(k.styles||HHBook.STYLES)[0][0];el.className="io-sp hb";el.innerHTML=`<div class="hb-book hb-${st}">${HHBook.spreadHtml(k,s.at,o,{book:k,base,photos:[],own,style:st})}</div>`;bench.append(el);HHBook.fit(el);}
   else{o=P.storyVars(g,given);const S=s.at==="end"?[{end:"photo"},{end:"words"}]:s.at==="first"?[{ded:1},P.storySpreads(g,o)[0][1]]:P.storySpreads(g,o)[s.at];el.className="io-sp "+P.storyCls(g,S)+"";el.innerHTML=`<div class="spread">${S.map(p=>P.storyPage(g,o,p,base)).join("")}</div>`;bench.append(el);P.storyFit(el);}

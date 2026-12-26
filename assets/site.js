@@ -340,7 +340,7 @@ const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Dat
    extra = something on the shelf that isn't a book in gifts.js. nav = its name in the header. after = our own pages for the days it is bought for. */
 const SHELVES=[
  {id:"bedtime",name:"Bedtime stories",nav:"Bedtime",line:"Finished stories for kids up to 10, with their name all the way through. How old is yours?",pic:"goat-reason",show:7,ages:[[0,2],[3,4],[5,6],[7,10]],lead:["goat-reason","keys-asleep","old-house","eight-oh-one","goodnight","big-bedtime","heard-half"],has:g=>!g.set&&/bedtime/i.test(g.forLine)},
- {id:"birthday",name:"Birthdays",nav:"Birthdays",line:"The year they just had, in your photos, with somebody in them who takes all the credit. How old are they turning?",pic:"youre-welcome",lead:["youre-welcome","found-a-hand","fridge-gallery"],show:2,sets:["birthday"],turning:{1:"found-a-hand",4:"youre-welcome",5:"youre-welcome",6:"youre-welcome",7:"youre-welcome",8:"youre-welcome"}},
+ {id:"birthday",name:"Birthdays",nav:"Birthdays",line:"The year they just had, in your photos, with somebody in them who takes all the credit. How old will they be?",pic:"youre-welcome",lead:["youre-welcome","found-a-hand","fridge-gallery"],show:2,sets:["birthday"],turning:true},
  {id:"parents",name:"Mom & Dad",nav:"Mom & Dad",line:"From the kids who live there, or the ones who moved out and don't call back.",pic:"in-my-words",lead:["in-my-words","same-age","call-back"],sets:["parents"],after:[["mothers-day","Mother's Day"],["fathers-day","Father's Day"]]},
  {id:"couples",name:"Couples",nav:"Couples",line:"For a husband, a wife, a partner, or your parents' anniversary.",pic:"two-sides",lead:["two-sides","you-asleep","our-words"],sets:["couples"],after:[["valentines","Valentine's Day"],["paper-anniversary","1st anniversary"]]},
  {id:"art",name:"Art gallery",nav:"Art gallery",line:"Your child's drawings in a hardcover book, in an online gallery for the grandparents, or on the wall all year.",pic:"fridge-gallery",lead:["fridge-gallery"],has:g=>g.id==="fridge-gallery",
@@ -406,12 +406,14 @@ function chrome(){
   const foot=document.createElement("footer");foot.className="site-foot";
   foot.innerHTML=ES?`<div class="wrap"><div class="foot-grid"><div class="foot-brand"><span class="brand">${logo}${logoWord}</span><p>Libros que tienen de protagonista a quien más quieres.</p></div>
    <div><h4>Libros</h4><ul><li><a href="${root}es.html#libros">Todos los libros</a></li><li><a href="${root}es.html#como">Cómo funciona</a></li><li><a href="${root}index.html">English</a></li></ul></div>
-   <div><h4>Ayuda</h4><ul><li><a href="${root}emails.html">Los correos que recibes</a></li><li><a href="${root}thanks.html">Después de pedir</a></li></ul></div><div></div></div>
+   <div><h4>Ayuda</h4><ul><li><a href="${root}contact.html" lang="en" hreflang="en">Message us</a></li><li><a href="${root}emails.html">Los correos que recibes</a></li><li><a href="${root}thanks.html">Después de pedir</a></li></ul></div><div></div></div>
    <div class="foot-bottom"><span>© ${new Date().getFullYear()} Chimney Books</span><span>Un sitio de prueba: sin pedidos, sin archivos subidos, nada se guarda.</span></div></div>`:`<div class="wrap"><div class="foot-grid"><div class="foot-brand"><span class="brand">${logo}${logoWord}</span><p>Books that star the people you love, in their own words and drawings.</p></div>
    <div><h4>Books</h4><ul><li><a href="${root}index.html#gifts">All books</a></li><li><a href="${root}index.html#art">Art gallery</a></li><li><a href="${root}gifts/fridge-gallery.html">My First Art Book</a></li><li><a href="${root}gifts/goodnight.html">Goodnight, Little Hero</a></li><li><a href="${root}calendar.html">Art calendar</a></li><li><a href="${root}clients.html">Client gifts</a></li></ul></div>
    <div><h4>Occasions</h4><ul><li><a href="${root}valentines.html">Valentine's Day</a></li><li><a href="${root}lunar-new-year.html">Lunar New Year</a></li><li><a href="${root}mothers-day.html">Mother's Day</a></li><li><a href="${root}fathers-day.html">Father's Day</a></li><li><a href="${root}teacher.html">Teacher thank-you</a></li></ul></div>
-   <div><h4>Help</h4><ul><li><a href="${root}index.html#how">How it works</a></li><li><a href="${root}index.html#faq">Questions</a></li><li><a href="${root}emails.html">The emails you get</a></li><li><a href="${root}help.html#shipping">Shipping</a></li><li><a href="${root}help.html#changes">Changes and refunds</a></li><li><a href="${root}help.html#photos">Your photos and privacy</a></li><li><a href="${root}art-box.html">Free Art Box</a></li></ul></div></div>
+   <div><h4>Help</h4><ul><li><a href="${root}contact.html">Message us</a></li><li><a href="${root}index.html#how">How it works</a></li><li><a href="${root}index.html#faq">Questions</a></li><li><a href="${root}emails.html">The emails you get</a></li><li><a href="${root}help.html#shipping">Shipping</a></li><li><a href="${root}help.html#changes">Changes and refunds</a></li><li><a href="${root}help.html#photos">Your photos and privacy</a></li><li><a href="${root}art-box.html">Free Art Box</a></li></ul></div></div>
    <div class="foot-bottom"><span>© ${new Date().getFullYear()} Chimney Books</span><span>A test site: no orders, no uploads, nothing saved.</span></div></div>`;
+  /* a way to reach us at the end of every page */
+  if(!ES&&!document.getElementById("msg")){const a=document.createElement("aside");a.className="ask-band";a.innerHTML=`<div class="wrap"><p><b>Can't find it, or have a question?</b></p><a class="btn ghost" href="${root}contact.html${document.body.dataset.gift?`?about=book&book=${encodeURIComponent(document.body.dataset.gift)}`:""}">Message us</a></div>`;document.body.append(a);}
   document.body.append(foot);
   const d=document.createElement("dialog");d.id="soon";
   d.innerHTML=ES?`<div class="dlg"><h3>Todavía no tomamos pedidos</h3><p>Este es un sitio de prueba para probar ideas. Nada de lo que hagas aquí se guarda ni se cobra.</p><form method="dialog"><button class="btn">Entendido</button></form></div>`:`<div class="dlg"><h3>Not taking orders yet</h3><p>This is a test site for trying out ideas. Nothing you click here is saved or charged.</p><p class="notice">After a real order you'd see <a href="${root}thanks.html${document.body.dataset.gift?"?gift="+document.body.dataset.gift:""}">this thank-you page</a>, with a free printable "on its way" card and a $10 code to share.</p><form method="dialog"><button class="btn">Got it</button></form></div>`;
@@ -613,8 +615,30 @@ const HOME_LINES={"carry":"Too tired to walk to bed. So is everybody else.","goa
 const agesOf=g=>g.fit&&g.fit.ages&&g.fit.ages[1]<=18?g.fit.ages:null;
 function shelfCard(g,ages){const a=ages&&agesOf(g);
   return `<a class="s-card" href="${root}gifts/${g.id}.html"><div class="art">${photoTag(g)}${pic(g)}</div>${a?`<span class="for">Ages ${a[0]} to ${a[1]}</span>`:""}<h3>${esc(g.name)}</h3><p>${esc(HOME_LINES[g.id]||g.pick||g.tagline)}</p><span class="price">$${g.price}</span></a>`;}
-/* the end of the birthday shelf: more ages are being made, and anybody can ask for one */
-const soonCard=(n,has)=>`<div class="s-soon"><h3>${n&&!has?`The book for turning ${n} is on its way`:"More ages are coming"}</h3><p>We're making a different story for every birthday from 1 to 10.</p><a class="h-link" href="${root}contact.html?about=${encodeURIComponent(n&&!has?`A birthday book for age ${n}`:"A birthday book for another age")}">Ask for ${n&&!has?`age ${n}`:"another age"}</a></div>`;
+/* The birthday shelf asks for the age: big buttons for 0 to 10, where our books are, and under them a dial for everybody older (Jian, Dec 25). It ends at 122,
+   the oldest age ever verified (Jeanne Calment, 122 years and 164 days, Guinness World Records). Lines: [from this age on, a warm line, books of ours that fit]. */
+const AGE_LINES=[[0,"Brand new. Hasn't read anything yet.",["clang","stork","other-sock"]],[1,"One whole year. Knows about forty places to put a spoon.",["found-a-hand"]],[2,"Does it alone. Has two shoes on, and one of them is yours."],[3,"Has one more question."],
+  [4,"Is a tiger until dinner.",["youre-welcome"]],[5,"Knows a joke. It isn't finished yet.",["youre-welcome"]],[6,"Has lost a tooth, or is working on it.",["youre-welcome"]],[7,"Knows the rules, and will explain them.",["youre-welcome"]],[8,"Has a collection. Please don't touch the collection.",["youre-welcome"]],[9,"Practicing for ten."],[10,"Two numbers. That's a big deal."],
+  [11,"Knows everything. Ask before it wears off."],[13,"“Fine” is a whole conversation."],[16,"Can almost drive. Still needs a ride."],[18,"Officially grown up. Please act surprised.",["from-all-of-us"]],[21,"Old enough to know better. No plans to.",["from-all-of-us"]],[30,"Thirty-something. The something is the good part.",["in-my-words","from-all-of-us"]],
+  [40,"Has a favorite pan, and an opinion about yours.",["in-my-words","from-all-of-us"]],[50,"Half a century. The second half has better snacks.",["from-all-of-us","call-back"]],[60,"Has stories. They're better the second time.",["grandpas-stories","from-all-of-us"]],[70,"Knows it will rain before the phone does.",["grandpas-stories","from-all-of-us"]],
+  [80,"Knows where everything came from. You, too.",["grandpas-stories","from-all-of-us"]],[90,"Has blown out more than four thousand candles.",["grandpas-stories","from-all-of-us"]],[100,"Three numbers. We're going to need a longer cake.",["grandpas-stories","from-all-of-us"]],[110,"Hardly anybody gets here. Please tell us what you eat.",["grandpas-stories","from-all-of-us"]],[122,"Nobody has ever been older. From here on, you tell us.",["grandpas-stories","from-all-of-us"]]];
+const DIAL=[11,122],ageJoke=n=>AGE_LINES.filter(x=>x[0]<=n).pop();
+const soonCard=n=>{const kid=n===undefined||n<=10,own=(ageJoke(n)||[])[2];
+  return `<div class="s-soon"><h3>${n===undefined||kid&&own?"More ages are coming":`No book for ${n} yet`}</h3><p>${kid?"We're making a different story for every birthday from 1 to 10.":own?"Want one that's only about this birthday? Tell us.":"Tell us you want one, and what they're like."}</p><a class="h-link" href="${root}contact.html?about=${encodeURIComponent(n===undefined?"A birthday book for another age":`A birthday book for age ${n}`)}">Ask for ${n===undefined?"another age":`age ${n}`}</a></div>`;};
+const agePicker=()=>`<div class="age-pick"><div class="chips s-ages ten" role="group" aria-label="How old are they turning?">${Array.from({length:11},(_,n)=>`<button type="button" data-turning="${n}" aria-pressed="false">${n}</button>`).join("")}</div>
+  <div class="age-dial"><p class="ad-t">Older than ten? Turn the dial.</p><div class="ad-face"><svg viewBox="0 0 200 112" aria-hidden="true"><path class="ad-arc" d="M18 100A82 82 0 0 1 182 100"/><g class="ad-ticks">${Array.from({length:12},(_,i)=>`<path d="M100 ${i%3?24:22}V${i%3?29:32}" transform="rotate(${-90+i*180/11} 100 100)"/>`).join("")}</g><g class="ad-hand"><path d="M100 46V30"/><circle cx="100" cy="18" r="11"/></g></svg><output class="ad-n" for="age-range">47</output></div>
+  <input type="range" id="age-range" min="${DIAL[0]}" max="${DIAL[1]}" value="47" aria-label="Their age, 11 to 122"></div><p class="ad-line" aria-live="polite"></p></div>`;
+/* one place decides what an age shows; the dial can be dragged on its face, slid below it, or moved with the arrow keys */
+function agePick(el,row,mix){const bs=[...el.querySelectorAll("[data-turning]")],dial=el.querySelector(".age-dial"),range=el.querySelector("#age-range"),face=el.querySelector(".ad-face"),out=el.querySelector(".ad-n"),line=el.querySelector(".ad-line");let now=null;
+  const turn=n=>{out.textContent=n;dial.style.setProperty("--turn",`${-90+(n-DIAL[0])/(DIAL[1]-DIAL[0])*180}deg`);};
+  const show=(n,old)=>{if(n===now)return;now=n;bs.forEach(b=>b.setAttribute("aria-pressed",!old&&n!==null&&+b.dataset.turning===n));dial.classList.toggle("on",!!old);
+    if(n===null){line.textContent="";row.innerHTML=mix();return;}
+    const a=ageJoke(n);line.innerHTML=`<b>${n}.</b> ${esc(a[1])}`;const key=n<=10?"k"+n:"o"+n;if(row.dataset.age===key)return;row.dataset.age=key;
+    row.innerHTML=(a[2]||[]).map(id=>G.find(g=>g.id===id)).filter(Boolean).slice(0,2).map(g=>shelfCard(g)).join("")+soonCard(n);row.scrollLeft=0;};
+  bs.forEach(b=>b.addEventListener("click",()=>{row.dataset.age="";show(b.getAttribute("aria-pressed")==="true"?null:+b.dataset.turning,false);}));
+  range.addEventListener("input",()=>{turn(+range.value);show(+range.value,true);});
+  const at=e=>{const r=face.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=r.width*.5-(e.clientY-r.top);let d=Math.atan2(x,Math.max(y,0))*180/Math.PI;range.value=Math.round(DIAL[0]+(Math.max(-90,Math.min(90,d))+90)/180*(DIAL[1]-DIAL[0]));range.dispatchEvent(new Event("input"));};
+  face.addEventListener("mousedown",e=>e.preventDefault());face.addEventListener("pointerdown",e=>{face.setPointerCapture(e.pointerId);at(e);range.focus({preventScroll:true});});face.addEventListener("pointermove",e=>{if(face.hasPointerCapture(e.pointerId))at(e);});turn(+range.value);}
 function shelves(){
   const nav=document.getElementById("kinds-nav"),A=document.getElementById("shelves-a"),B=document.getElementById("shelves-b");if(!nav||!A||!B)return;
   const all=SHELVES.map(s=>({s,l:onShelf(s)})).filter(x=>x.l.length);
@@ -622,7 +646,7 @@ function shelves(){
   const row=({s,l})=>{const top=l.slice(0,s.show||3);
     return `<section class="h-shelf h-wide${s.ages?" big":""}" id="${s.id}" aria-labelledby="${s.id}-h"><div class="s-head"><h2 id="${s.id}-h">${esc(s.name)}</h2><p>${esc(s.line)}</p>
      ${s.ages?`<div class="chips s-ages" role="group" aria-label="Age">${s.ages.map(([a,b],i)=>`<button type="button" data-band="${i}" aria-pressed="false">${a} to ${b}</button>`).join("")}</div>`:""}
-     ${s.turning?`<div class="chips s-ages ten" role="group" aria-label="How old are they turning?">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" data-turning="${n}" aria-pressed="false">${n}</button>`).join("")}</div>`:""}
+     ${s.turning?agePicker():""}
      <div class="s-links">${l.length>top.length?`<a class="h-link" href="?for=${s.id}#gifts">See all ${l.length}</a>`:""}${(s.after||[]).map(([u,n])=>`<a class="h-link" href="${root}${u}.html">${n}</a>`).join("")}</div></div>
      ${top.length?`<div class="s-row n${Math.min(top.length,3)}">${top.map(g=>shelfCard(g,!!s.ages)).join("")}${s.turning?soonCard():""}${(s.extra||[]).map(x=>`<a class="s-card" href="${root}${x.href}"><div class="art">${img(x.pic,"","",true)}</div><h3>${esc(x.name)}</h3><p>${esc(x.line)}</p><span class="price">${x.price} <small>${esc(x.small)}</small></span></a>`).join("")}</div>`:""}</section>`;};
   A.innerHTML=all.slice(0,4).map(row).join("");B.innerHTML=all.slice(4).map(row).join("");
@@ -630,10 +654,7 @@ function shelves(){
   all.filter(x=>x.s.ages).forEach(({s,l})=>{const el=document.getElementById(s.id),r=el.querySelector(".s-row"),bs=[...el.querySelectorAll("[data-band]")];
     bs.forEach(b=>b.addEventListener("click",()=>{const on=b.getAttribute("aria-pressed")!=="true",[lo,hi]=s.ages[+b.dataset.band];bs.forEach(x=>x.setAttribute("aria-pressed",x===b&&on));
       r.innerHTML=(on?l.filter(g=>agesOf(g)&&agesOf(g)[0]<=hi&&agesOf(g)[1]>=lo):l.slice(0,s.show)).map(g=>shelfCard(g,true)).join("");r.scrollLeft=0;}));});
-  /* the age buttons on the birthday shelf: turning = which book is for which birthday. An age without its own book yet says so. */
-  all.filter(x=>x.s.turning).forEach(({s,l})=>{const el=document.getElementById(s.id),r=el.querySelector(".s-row"),bs=[...el.querySelectorAll("[data-turning]")];
-    bs.forEach(b=>b.addEventListener("click",()=>{const on=b.getAttribute("aria-pressed")!=="true",n=+b.dataset.turning,g=G.find(x=>x.id===s.turning[n]);bs.forEach(x=>x.setAttribute("aria-pressed",x===b&&on));
-      r.innerHTML=on?(g?shelfCard(g):"")+soonCard(n,g):l.slice(0,s.show||3).map(x=>shelfCard(x)).join("")+soonCard();r.scrollLeft=0;}));});
+  all.filter(x=>x.s.turning).forEach(({s,l})=>{const el=document.getElementById(s.id);agePick(el,el.querySelector(".s-row"),()=>l.slice(0,s.show||3).map(x=>shelfCard(x)).join("")+soonCard());});
   /* the shelves are written by script, so a link to one from another page has to scroll again */
   const h=location.hash.slice(1);if(SHELVES.some(s=>s.id===h))requestAnimationFrame(()=>document.getElementById(h)&&document.getElementById(h).scrollIntoView());
 }
@@ -1182,7 +1203,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=122607506",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12260760",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1193,7 +1214,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=122607506`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12260760`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

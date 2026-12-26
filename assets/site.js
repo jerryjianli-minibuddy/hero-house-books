@@ -27,7 +27,7 @@ const SAYINGS={"Money doesn't grow on trees":["money","Money doesn't grow on tre
 /* what the baby gave each person in line */
 const BABY_GAVE=["a hiccup","one finger, held","a frown","a yawn, all the way open","a very small sneeze","one look, with one eye","a foot in the ribs","a sound like a door","a fist on the nose","a wet sleeve","nine minutes of sleep","half a smile (or gas)","a tug on the necklace","the other eye","a sigh","both feet","a squeak","a warm shoulder","a long stare at the ear","the whole smile"];
 /* what comes out of the teacher's bottom drawer, one for each name on the class list */
-const DRAWER=["a whistle","a rubber lizard","half a yo-yo","a very bouncy ball","the lizard's friend","a paper clip chain","a magnet","a plastic spider","a pen with four colors","a kazoo","a tiny flashlight","51 playing cards","a rock with a face on it","the missing card","glow-in-the-dark stars","a small wooden snake","a rubber duck","a compass that points at lunch","some string","a wind-up robot","a marble, blue","a marble, green","a very long shoelace","a spinning top","a keychain, no keys","a pair of paper glasses","a button that says PRESS","a second whistle"];
+const DRAWER=["a whistle","two rubber lizards","half a yo-yo","a very bouncy ball","a squeaky mouse","a paper clip chain","a magnet","a plastic spider","a pen with four colors","a kazoo","a tiny flashlight","51 playing cards","a cork with a face on it","the missing card","glow-in-the-dark stars","a small wooden snake","a rubber duck","a compass that points at lunch","some string","a wind-up robot","a marble, blue","a marble, green","a very long shoelace","a spinning top","a keychain, no keys","a pair of paper glasses","a button that says PRESS","a second whistle"];
 const WORDS=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const ord=n=>n+(["th","st","nd","rd"][(n%100-20)%10]||["th","st","nd","rd"][n%100]||"th");
@@ -242,6 +242,7 @@ function vars(g,given){
     const m=man(o.Elder,o.ElderIs),d=man(o.Parent||o.Grown,o.ParentIs||o.GrownIs);
     Object.assign(o,{he:w[0],He:cap(w[0]),his:w[1],mine:w[2],she:m?"he":"she",She:m?"He":"She",hers:m?"his":"her",phe:d?"he":"she",PHe:d?"He":"She"});
     if(g.id==="except")Object.assign(o,{KG:o.Sex==="Boy"?"":"g",EP:m?"p":"",PD:d?"d":""});   /* pictures: r18gpd is the girl with Grandpa and Dad */
+    if(g.id==="has-feet")Object.assign(o,{KG:o.Sex==="Boy"?"":"g",EP:m?"p":""});   /* p16gp is the girl with Grandpa */
     if(g.id==="stay-there")Object.assign(o,{KG:o.Sex==="Boy"?"":"g",HW:man(o.Help,o.HelpIs)?"":"w"});   /* k14gw is the girl with a woman helping */
   }
   if(g.id==="same-age")o.Mo=o.GrownIs==="A mom"||!man(o.Grown,"A man")?"m":"";
@@ -255,8 +256,8 @@ function vars(g,given){
     o.Gray=o.Grown&&GRANDS.test(o.Grown)?(o.GrownLook?"dad":"mom"):"";}
   if(g.id==="picked-us"){const f=o.Sex==="Girl";Object.assign(o,{he:f?"she":"he",He:f?"She":"He",his:f?"her":"his",him:f?"her":"him",khe:{Girl:"she",Boy:"he"}[o.KidIs]||o.Kid,KHe:{Girl:"She",Boy:"He"}[o.KidIs]||o.Kid,Copy:"the shelter",CopyShort:"the shelter"});}
   /* a class list: K1 to K3 speak in the story, and everybody gets a line of their own when the drawer is emptied */
-  if(g.id==="bottom-drawer"){const l=o.Names.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean).slice(0,28),d=g.fields.find(f=>f.k==="Names").def.split(", ");while(l.length<3)l.push(d.find(x=>!l.includes(x)));
-    const row=(n,i)=>`<tr><td>${esc(n)}</td><td>${DRAWER[i]}</td></tr>`,h=Math.ceil(l.length/2),t=(a,k)=>`<table class="drawer${l.length>20?" tight":""}">${a.map((n,i)=>row(n,i+k)).join("")}</table>`;
+  if(g.id==="bottom-drawer"){const own={},l=o.Names.split(/[,;\n]+/).map(x=>{const [n,...r]=x.split(":"),w=r.join(":").trim(),k=n.trim();if(k&&w)own[k]=w;return k;}).filter(Boolean).slice(0,28),d=g.fields.find(f=>f.k==="Names").def.split(", ");while(l.length<3)l.push(d.find(x=>!l.includes(x)));
+    const row=(n,i)=>`<tr><td>${esc(n)}</td><td>${i>2&&own[n]?esc(own[n]):DRAWER[i]}</td></tr>`,h=Math.ceil(l.length/2),t=(a,k)=>`<table class="drawer${l.length>20?" tight":""}">${a.map((n,i)=>row(n,i+k)).join("")}</table>`;
     Object.assign(o,{Kid:o.Teacher,K1:l[0],K2:l[1],K3:l[2],DrawText:t(l.slice(0,h),0),Draw2Text:t(l.slice(h),h),Copy:"the classroom",CopyShort:"the classroom"});}
   if(g.id==="not-monday"){const f={"The coffee machine":"the coffee machine","The front door":"the front door","The heater":"the heater"}[o.Fix]||"the printer";const H=esc(o.Honoree),B=esc(o.P2),J={"Watered the plant":["plant","the plant fell over",`It was ${H} who watered it. We thought it was that kind of plant.`,"a plant","The plant drinks on Mondays."],"Remembered birthdays":["cake",`it was ${B}'s birthday, and nothing happened`,`It was ${H} who knew all the birthdays. We thought the cakes just came.`,"birthdays","Birthdays are on the back of this."],"Kept a spare umbrella":["umbrella","it rained",`It was ${H} who kept a spare umbrella by the door. We had each borrowed it, and thought we were the only one.`,"umbrellas","Buy more umbrellas than you think."],"Filled the candy bowl":["candy","the candy bowl was empty. It had never been empty",`It was ${H} who filled it. We thought it was just a deep bowl.`,"candy","Fill the candy bowl when nobody's looking. That's the whole trick."],"Made the coffee":["coffee","there was no coffee. There had always been coffee",`It was ${H} who made it. None of us had ever seen it happen.`,"coffee","Coffee: one more scoop than it says."],"Washed the cups":["cups","there wasn't one clean cup",`It was ${H} who washed them. We thought that was the sink.`,"cups","The cups don't do it by themselves. I checked."]},ks=Object.keys(J),used=[];
     [["At ten",1],["At noon",2],["At four",3]].forEach(([t,i])=>{let k=o["J"+i];if(used.includes(k)||!J[k])k=ks.find(x=>!used.includes(x)&&![1,2,3].some(j=>j>i&&o["J"+j]===x));used.push(k);const j=J[k];Object.assign(o,{["JI"+i]:j[0],[`Job${i}Text`]:`<p>${t}, ${j[1]}.</p><p>${j[2]}</p>`,["JS"+i]:j[3],["JL"+i]:j[4]});});
@@ -1292,7 +1293,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12260605000",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12226181000",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1303,7 +1304,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12260605000`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12226181000`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

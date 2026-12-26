@@ -298,7 +298,7 @@ g["wave"]={name:"¡Di adiós!",forLine:"Para la hora de dormir, de 0 a 2 años",
   [{cls:"bd-dark",html:`<p><i>Clic,</i> hizo la luz.</p>`},{cls:"bd-dark",html:`<p>{A} fue hasta la puerta.</p><p>Y {A} se detuvo.</p>`}],
   [{img:"w6",lay:"s",wide:"l"},{img:"w6",lay:"s",wide:"r"}],
   [{img:"w7",lay:"s"},{cls:"bd-dark",html:`<p>Y {A} también le dijo adiós.</p>`}],
-  [{img:"w8",lay:"s",tags:[{t:"{Kid}",x:17.6,y:37.4,w:12.5,h:7,ink:"#1d4668",f:"print"}]},{cls:"bd-dark",html:`<p>{Night}, {Kid}.</p>`}]]}};
+  [{img:"w8",lay:"s",tags:[{t:"{Kid}",x:17.4,y:34.3,w:15.2,h:6,ink:"#1d4668",f:"print"}]},{cls:"bd-dark",html:`<p>{Night}, {Kid}.</p>`}]]}};
 g["good-dad"]={name:"¡Muy bien, Papá!",forLine:"Para la hora de dormir, de 0 a 2 años",
  tagline:"A tu bebé no se le cae la cuchara. Le está enseñando a alguien a traerla, y va muy bien.",
  f:{Kid:["Nombre del bebé"],Skin:["Su piel"],A:["Quién recoge todo","Papá"]},

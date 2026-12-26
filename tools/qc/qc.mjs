@@ -56,7 +56,7 @@ async function look(g){
   const text=f=>!f.opts&&f.type!=='select',mk=v=>{const a={...def};(g.fields||[]).filter(text).forEach((f,i)=>{if(/^(Kid|Sib\d?|A|B|C|D|Name|Baby|Pet|Coach|Honoree|Elder|Teacher|Cook|Grown|Tuck|Grandkid|Loved|Family|Far|Neighbor|Friend|Cat|Dog|Parent|Small|Toy|Animal|Visitor|Host|VoteFor|First|Over|Sings|Teach|PalName|FurName|Nurse|Sneezer|Pal|Bud|P1|P2|K1|K2|Caller|Near|Loud|Grand|You|G1|G2|Grad|Full)$/.test(f.k))a[f.k]=v[i%v.length];});return a;};
   const sets={default:def,long:mk(['Maximiliana-Rose','Great-Grandma Henrietta','Christopher-James']),short:mk(['Al','Jo','Bo'])};
   const open=async(part,answers,dpr=1)=>{const p=await b.newPage({viewport:{width:1700,height:1000},deviceScaleFactor:dpr});p.on('pageerror',e=>stops.add('The page breaks: '+e.message));
-    if(!own)await p.addInitScript(o=>{window.ORDER=o;},{book:id,lang:'en',answers,...(opt.img?{img:'/__img/'}:{})});
+    if(!own)await p.addInitScript(o=>{window.ORDER=o;},{book:id,qc:true,lang:'en',answers,...(opt.img?{img:'/__img/'}:{})});
     await p.goto(`${U}tools/print/${own?'print':'story-book'}.html?part=${part}&book=${id}${own?'&'+new URLSearchParams(answers):''}`);await p.waitForFunction(own?`document.querySelector('.ppg,.cv')&&[...document.images].every(i=>i.complete)`:'window.__report',null,{timeout:60000}).catch(()=>stops.add(`The ${part} never finished loading`));
     await p.evaluate(()=>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]));return p;};
   let pics=[],spreads=[];

@@ -2395,10 +2395,16 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .tl-offer{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}.tl-offer .notice:empty{display:none}
 .tl-self summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 
-/* ---------- Holiday looks: which one is on, and when, is in assets/season.js ---------- */
-[data-season="christmas"]{--berry:#8f1f2d}
-[data-season="christmas"] .offerbar{background:var(--berry);color:#fff}
-[data-season="christmas"] .hs h1 em,[data-season="christmas"] .hs-text small{color:var(--berry)}
-[data-season="christmas"] .home2 .hs{padding-top:clamp(42px,5.4vh,66px)}
-[data-season="christmas"] .home2 .hs::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;background:url(season/garland.svg) 50% 0/240px 46px repeat-x;pointer-events:none}
-@media (max-width:700px){[data-season="christmas"] .home2 .hs{padding-top:37px}[data-season="christmas"] .hs-stage{margin-top:-6px}[data-season="christmas"] .home2 .hs::before{height:36px;background-size:188px 36px}}
+/* ---------- Season looks: which one is on, and when, is in assets/season.js. A look changes the tint of the opening screen, the offer bar, one accent and the garland. Logo, buttons and layout stay. ---------- */
+[data-season="holidays"]{--s-bar:#8f1f2d;--s-on:#fff;--s-accent:#8f1f2d;--s-garland:url(season/holidays.svg)}
+[data-season="winter"]{--sage:#d5e2de;--s-bar:#1d5550;--s-on:#fff;--s-accent:#163f3b;--s-garland:url(season/winter.svg)}
+[data-season="spring"]{--sage:#d6e6cd;--s-bar:#f2c3cc;--s-on:#3b1622;--s-accent:#8a2c4c;--s-garland:url(season/spring.svg)}
+[data-season="summer"]{--sage:#c6e2da;--s-bar:#f6c344;--s-on:#2b2206;--s-accent:#163f3b;--s-garland:url(season/summer.svg)}
+[data-season="fall"]{--sage:#dcdec6;--s-bar:#8a3a1b;--s-on:#fff;--s-accent:#8a3a1b;--s-garland:url(season/fall.svg)}
+[data-season="mothers"]{--sage:#f1d9d6;--s-bar:#8a2c4c;--s-on:#fff;--s-accent:#8a2c4c;--s-garland:url(season/mothers.svg)}
+[data-season] .offerbar{background:var(--s-bar);color:var(--s-on)}
+[data-season] .hs h1 em,[data-season] .hs-text small{color:var(--s-accent)}
+[data-season] .home2 .hs{padding-top:clamp(42px,5.4vh,66px)}
+[data-season] .home2 .hs::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;background:var(--s-garland) 50% 0/240px 46px repeat-x;pointer-events:none}
+@media (max-width:350px){[data-season="mothers"] .offerbar{font-size:12px}}
+@media (max-width:700px){[data-season] .home2 .hs{padding-top:37px}[data-season] .hs-stage{margin-top:-6px}[data-season] .home2 .hs::before{height:36px;background-size:188px 36px}}

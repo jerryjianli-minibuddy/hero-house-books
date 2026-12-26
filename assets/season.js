@@ -1,21 +1,37 @@
-/* Holiday looks. This list is the only place with dates: [look, first day, last day], both days included, Pacific time.
-   On every other day the shop wears its regular soft sage. The colors of a look are in style.css under "Holiday looks".
-   Look at one early:    index.html?season=christmas   (stays while you click around; ?season=off ends it)
-   Look at a given day:  index.html?day=2027-01-02
-   Take a look down early: delete its line here. */
+/* The shop's look and its first books, by date (Jian, Dec 25, 2026: four seasons, holidays on top). This file is the only place with dates.
+   A day is "month-day", every year, or "year-month-day", once. First and last day are both included, Pacific time.
+   LOOKS is read from the top: the first line that fits today wins, so a holiday stands above the seasons. The colors are in style.css under "Season looks".
+   FIRST: the categories (SHELVES in site.js) that move to the front of the opening screen, in this order. The others keep the order of CAST in motion.js.
+   See a look early:   index.html?season=spring   (winter, spring, summer, fall, mothers, holidays; it stays while you click around; ?season=off ends it)
+   See any day:        index.html?day=2027-04-05  (look and books of that day, on that page)
+   To drop a look or a change of books, delete its line.
+   Holidays that move, like Mother's Day, need a new line every year. */
 (function(){
-const DATES=[
-  ["christmas","2026-12-25","2027-01-01"]
+const LOOKS=[
+  ["mothers","2027-04-05","2027-05-09"],
+  ["holidays","11-26","01-01"],
+  ["winter","01-02","02-29"],
+  ["spring","03-01","05-31"],
+  ["summer","06-01","08-31"],
+  ["fall","09-01","11-25"]
 ];
-/* the greeting in the offer bar */
-const LOOKS={christmas:{hi:"Happy holidays",es:"Felices fiestas"}};
+const FIRST=[
+  [["parents","thanks"],"2027-04-05","2027-06-20"], /* Mother's Day, graduation, Father's Day. BEFORE APRIL 5: In My Words needs a cover with Mom for Mother's Day; the one it has is of Dad */
+  [["hard-things"],"2027-07-12","2027-08-08"],                    /* back to school */
+  [["grandparents"],"2027-08-09","2027-09-12"],                   /* until Grandparents Day */
+  [["bedtime","family"],"11-26","01-01"]
+];
+/* the words in front of the offer, English and Spanish. A look without words shows the offer alone. */
+const HI={holidays:{hi:"Happy holidays",es:"Felices fiestas"},mothers:{hi:"Mother's Day is May 9",es:"El Día de la Madre es el 9 de mayo"}};
+const NAMES=new Set(LOOKS.map(l=>l[0]));
 const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const fits=(day,a,b)=>{if(a.length<6)day=day.slice(5);return a<=b?a<=day&&day<=b:day>=a||day<=b;};
 try{
-  const q=new URLSearchParams(location.search),day=/^\d{4}-\d\d-\d\d$/.test(q.get("day"))?q.get("day"):today();
+  const q=new URLSearchParams(location.search),asked=/^\d{4}-\d\d-\d\d$/.test(q.get("day"))&&q.get("day"),day=asked||today();
   let pick=q.get("season");
-  try{if(pick)sessionStorage.setItem("hh-season",pick);else if(!q.has("day"))pick=sessionStorage.getItem("hh-season");}catch(e){}
-  const due=(DATES.find(d=>d[1]<=day&&day<=d[2])||[])[0],id=pick==="off"?null:LOOKS[pick]?pick:due;
-  if(pick==="off")try{sessionStorage.removeItem("hh-season");}catch(e){}
-  if(id){document.documentElement.dataset.season=id;window.HHSeason={id,...LOOKS[id]};}
+  try{if(pick==="off")sessionStorage.removeItem("hh-season");else if(pick)sessionStorage.setItem("hh-season",pick);else if(!asked)pick=sessionStorage.getItem("hh-season");}catch(e){}
+  const of=list=>(list.find(l=>fits(day,l[1],l[2]))||[])[0],id=pick==="off"?null:NAMES.has(pick)?pick:of(LOOKS);
+  window.HHSeason={id,first:of(FIRST)||[],...HI[id]};
+  if(id)document.documentElement.dataset.season=id;
 }catch(e){} /* an old browser simply keeps the regular look */
 })();

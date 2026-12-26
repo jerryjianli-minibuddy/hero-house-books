@@ -1,5 +1,5 @@
 #!/bin/bash
-# The whole weekly check: two halves side by side, then speed on its own so the numbers are fair.
+# The whole weekly check: two halves side by side, then the words test, then speed on its own so the numbers are fair.
 # Usage: bash tools/site-check/run.sh OUTFOLDER [LAST_WEEK_FOLDER]
 cd "$(dirname "$0")/../.." || exit 1
 OUT="${1:-/tmp/qc}"
@@ -15,5 +15,7 @@ node tools/site-check/site-qc.mjs --only books,orders --workers 4 --out "$OUT/bo
 B=$!
 wait $A
 wait $B
+# every live book, website and print pages: words over words, with 2 to 5 children and long and short names
+node tools/qc/qc.mjs words --live --shots "$OUT/words" > "$OUT/words.log" 2>&1
 node tools/site-check/site-qc.mjs --only speed --out "$OUT/speed" --previous "$LAST/speed/report.json" > "$OUT/speed.log" 2>&1
-cat "$OUT/pages.log" "$OUT/books.log" "$OUT/speed.log"
+cat "$OUT/pages.log" "$OUT/books.log" "$OUT/words.log" "$OUT/speed.log"

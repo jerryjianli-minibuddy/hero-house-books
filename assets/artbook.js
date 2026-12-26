@@ -89,7 +89,7 @@ const pages={
   room(p,o,ctx){return `<div class="ab-room"><div class="ab-ask">${p.of?`<img src="${src(p.of,ctx)}" alt="" style="--ar:${(p.of.ar||1).toFixed(4)}" decoding="async">`:""}<p>${fill(p.ask,o)}</p></div><div class="ab-blank"></div></div>`;},
   first(p,o,ctx){return `<div class="hb-center imprint"><h3 class="hb-booktitle">${fill(p.title||ctx.book.title,o)}</h3>${p.lines.map(l=>`<p class="hb-sub">${fill(l,o)}</p>`).join("")}</div>`;},
   inside(){return "";},
-  colo(p,o){return `<div class="hb-center hb-end"><p>${L("Art by {Kid}.","Dibujos de {Kid}.").replace("{Kid}",esc(o.Kid))}</p><p class="hb-c">${L("Book design","Diseño del libro")} © 2026 Chimney Books</p></div>`;}
+  colo(p,o){return `<div class="hb-center hb-end"><p>${L("Art by {Kid}.","Dibujos de {Kid}.").replace("{Kid}",esc(o.Kid))}</p><p class="hb-c">${L("Book design","Diseño del libro")} © ${new Date().getFullYear()} Chimney Books</p></div>`;}
 };
 /* The book of a family's own art. pcs: [{url, ar (width over height), c, c2, title, line, said, note}], at = the piece on the cover.
    Pages face each other as they will in the printed book: page 1 is a right-hand page beside the inside of the cover. */

@@ -354,7 +354,7 @@ ready(()=>{
     let pos=0,vel=0,target=0,soft=70,drag=null,moved=0,raf=0,last=0,cur=-1,u=300,W=1200,intro=reduce?1:0,grow=0,lit=false,over=false,inView=true,auto=!reduce,tx=0,ty=0,rx=0,ry=0;
     const wrap=d=>((d+n/2)%n+n)%n-n/2,at=p=>((Math.round(p)%n)+n)%n;
     const size=()=>{W=stage.clientWidth;const phone=W<700;u=Math.round(phone?Math.min(W*.6,290):Math.max(230,Math.min(W*.27,innerHeight*.385,380)));stage.style.setProperty("--u",u+"px");};
-    const say=i=>{if(i===cur)return;cur=i;const it=items[i];txt.classList.remove("in");void txt.offsetWidth;tK.textContent=it.kind;tB.textContent=it.use;tS.textContent=`See ${it.name} ·\u00a0$${it.price}`;txt.href=it.href;txt.classList.add("in");books.forEach((b,k)=>b.classList.toggle("mid",k===i));};
+    const say=i=>{if(i===cur)return;cur=i;const it=items[i];txt.classList.remove("in");void txt.offsetWidth;tK.textContent=it.kind;tB.textContent=it.use;tS.textContent=`See ${it.name}`;txt.href=it.href;txt.classList.add("in");books.forEach((b,k)=>b.classList.toggle("mid",k===i));};
     /* where a book stands, d places from the middle: 1 = right next to it */
     const mix=(a,b,t)=>a+(b-a)*t,LANES=[[0,1],[.93,.6],[1.53,.46],[2.02,.38]],lane=a=>{const i=Math.min(2,Math.floor(a)),t=Math.min(1,a-i);return[mix(LANES[i][0],LANES[i+1][0],t),mix(LANES[i][1],LANES[i+1][1],t)];};
     /* a wide or enlarged book in the middle pushes the others out, so they never touch */

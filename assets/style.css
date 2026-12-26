@@ -2575,3 +2575,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-lost-grown-ups .page.wide-l:has(img[src*="/o2"]) .wt.at-tl{left:6.5%;right:3%;top:4%;font-size:.9em}
 .bk-lost-grown-ups .page.wide-r:has(img[src*="/o2"]) .wt.at-tr{left:8%;right:6.5%;top:4%;font-size:.9em}
 .bk-lost-grown-ups .page:has(img[src*="/o2"]) .wt p{max-width:none}
+/* Grandma Has Feet: warm white paper, the green of the coat, one very big red word */
+.bk-has-feet .spread,.bk-has-feet .spread .page,.book.bk-has-feet .spread .page.os-name{background:#f9f9f4;color:#33302b}
+.bk-has-feet .page h4,.bk-has-feet .page .gn-last{color:#1f6b3a}.bk-has-feet .page .small{color:#6a655b}
+.night-book.bk-has-feet .spread .page.os-ded{background:#f9f9f4}.night-book.bk-has-feet .page .feet{color:#b3261e;font-size:4.4em}

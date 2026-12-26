@@ -1,10 +1,10 @@
-/* PREVIEW, not on the live home page yet (preview-home.html). Jian, Dec 26, 2026: "people being able to see the personalized content is very important too",
-   then "the book cover should be the bigger part", and on You're Welcome's empty photo frame: "One stone, two birds. Because your photo part can show parents that it's customizable."
-   So the covers stay closed and large, and the cover itself shows what the family gives: the name has a dotted outline and changes, and a cover with a real photo or drawing spot says so.
+/* The opening screen's covers show what the family gives (Jian, Dec 26, 2026: "your photo part can show parents that it's customizable").
+   The covers stay closed and large. The name on the middle one has a dotted outline and changes to another name and back, a name typed in the box goes on all of them,
+   and a cover with a real spot for a photo or a drawing says so. Moving the books stays in motion.js (stage.hs).
    spread() draws real inside pages for the shop photos (tools/mockup/flat-spread.mjs). */
 (()=>{
 const stage=document.getElementById("float-stage"),P=window.HHPrint;
-if(!document.body.dataset.look||!stage||!P)return;
+if(!stage||!P)return;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,B="assets/books/",YW=B+"youre-welcome/";
 /* at = which open pages, name = the field the box fills, mark = fields shown in yellow, keep = the page a phone shows whole (l or r), eg = our sample photo for an empty photo spot, chip = what the picture is */
 const PAGE={
@@ -62,7 +62,7 @@ async function spread(id,w,h){await ready(id);if(document.fonts)await document.f
 
 /* ---------- the covers ---------- */
 /* say = the sample's names as the cover prints them, alt = what they change to for a moment, name = the field the box fills if it isn't PAGE's,
-   slip = [words, left, top, tilt] on a spot the family really fills, line = names this cover doesn't print yet (if Jian says yes: coverBy in gifts.js) */
+   slip = [words, left, top, tilt] on a spot the family really fills, line = the small line under the title (coverBy in gifts.js) */
 const COVER={
   "goat-reason":{say:"Nora",alt:"Ella"},
   "in-my-words":{say:"Leo",alt:"Max",slip:["Your child’s drawing",64,96,-2]},
@@ -110,8 +110,5 @@ function start(){
   names();demo();
 }
 window.HHInside={PAGE,spread};
-/* two shop photos in the old arrangement, with the open book on a personal page (tools/mockup/flat-spread.mjs and make-mockup.py) */
-const OPEN=/assets\/img\/(eight-oh-one|goodnight)(-sm)?\.webp/,shop=()=>document.querySelectorAll("img").forEach(i=>{const u=i.getAttribute("src")||"";if(OPEN.test(u))i.src=u.replace(OPEN,"assets/img/open/$1$2.webp");});
-if(document.body.dataset.look==="inside"){shop();new MutationObserver(shop).observe(document.getElementById("app"),{childList:true,subtree:true});}if(document.body.dataset.look!=="inside")return;
 if(stage.hs)start();else stage.addEventListener("hs-ready",start,{once:true});
 })();

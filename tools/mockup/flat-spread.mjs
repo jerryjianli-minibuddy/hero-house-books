@@ -4,7 +4,7 @@ import {createRequire} from "node:module";
 const {chromium}=createRequire(import.meta.url)("playwright");
 const [id,at,out,eg,server="http://localhost:8123"]=process.argv.slice(2);
 const b=await chromium.launch(),p=await b.newPage({viewport:{width:1000,height:500},deviceScaleFactor:2.4});
-await p.goto(`${server}/preview-home.html`);await p.waitForFunction(()=>window.HHInside);
+await p.goto(`${server}/index.html`);await p.waitForFunction(()=>window.HHInside);
 await p.evaluate(async({id,at,eg})=>{
   const s=HHInside.PAGE[id];s.at=isNaN(at)?at:+at;if(eg)s.eg=eg;
   const html=await HHInside.spread(id,500,500);

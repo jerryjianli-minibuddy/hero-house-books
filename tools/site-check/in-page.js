@@ -61,16 +61,20 @@ window.HHQC = (() => {
     const sb = box.getBoundingClientRect(); const pages = [...box.querySelectorAll(':scope > .page, :scope > .hb-pg')], text = [];
     for (const img of box.querySelectorAll('img')) if (img.complete && !img.naturalWidth) out.push(['picture missing in a book', img.getAttribute('src')]); else if (!img.complete) out.push(['picture did not load in time', img.getAttribute('src')]);
     const arrows = [...full.querySelectorAll('.look-nav')].filter(vis).map(a => a.getBoundingClientRect());
-    for (const pg of pages) { const p0 = pg.getBoundingClientRect(), r = /wide-/.test(pg.className) || pg.querySelector('.tag,[class*=tag]') ? { left: sb.left, right: sb.right, top: p0.top, bottom: p0.bottom, width: p0.width } : p0, w = document.createTreeWalker(pg, NodeFilter.SHOW_TEXT); let n, least = 99; const boxes = [];
+    // the words of both pages are compared together: when a layout breaks, the left page's words can land on the right page's (Dec 25)
+    const boxes = [];
+    for (const pg of pages) { const p0 = pg.getBoundingClientRect(), r = pg.querySelector('.tag,[class*=tag]') ? { left: sb.left, right: sb.right, top: p0.top, bottom: p0.bottom, width: p0.width } : p0, w = document.createTreeWalker(pg, NodeFilter.SHOW_TEXT); let n, least = 99;
       while ((n = w.nextNode())) { if (!n.data.trim() || !n.parentElement || !vis(n.parentElement) || n.parentElement.closest('style,script,title,svg.big,svg.pile,.huge,.ph-slot,.ph-add,[data-ph]') || /^(\+|(Your|Add a|Their) photo)$/i.test(n.data.trim())) continue; text.push(n.data.trim());
         const rg = document.createRange(); rg.selectNodeContents(n); const fs = parseFloat(getComputedStyle(n.parentElement).fontSize); if (!n.parentElement.closest('svg')) least = Math.min(least, fs);
-        for (const b of rg.getClientRects()) { if (b.width < 2) continue; const sl = Math.min(4, b.height * .2);
+        // a name inside a picture across two pages (a door sign, a team shirt) is drawn on both and cut at the fold: each page keeps its own piece
+        const half = /wide-/.test(pg.className) && n.parentElement.closest('.name-tags') || n.parentElement.closest('.pl-squad .pl-nm'), cut = b => { const x = Math.max(b.left, p0.left), y = Math.min(b.right, p0.right); return { left: x, right: y, top: b.top, bottom: b.bottom, width: y - x, height: b.height }; };
+        for (const c of rg.getClientRects()) { const b = half ? cut(c) : c; if (b.width < 2) continue; const sl = Math.min(4, b.height * .2);
           if (b.left < r.left - 1 || b.right > r.right + 1 || b.top < r.top - sl || b.bottom > r.bottom + sl) out.push(['words run off the page in a book', `"${n.data.trim().slice(0, 60)}"`]);
           for (const a of arrows) if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 3) out.push(['arrow covers words in a book', `"${n.data.trim().slice(0, 60)}"`]);
           boxes.push([n.parentElement.closest('p,h1,h2,h3,h4,li,.tag,figcaption,div') || n.parentElement, b, n.data.trim()]); } }
-      for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) { const [e, a, s] = boxes[i], [f, b, t] = boxes[j]; if (e === f || e.contains(f) || f.contains(e)) continue;
-        const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top), x = Math.min(a.right, b.right) - Math.max(a.left, b.left); if (x > 3 && h > Math.min(a.height, b.height) * .45) out.push(['words on top of other words in a book', `"${s.slice(0, 30)}" and "${t.slice(0, 30)}"`]); }
       out.push(['_font', +(least / r.width * 100).toFixed(2)]); }
+    for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) { const [e, a, s] = boxes[i], [f, b, t] = boxes[j]; if (e === f || e.contains(f) || f.contains(e)) continue;
+        const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top), x = Math.min(a.right, b.right) - Math.max(a.left, b.left); if (x > 3 && h > Math.min(a.height, b.height) * .45) out.push(['words on top of other words in a book', `"${s.slice(0, 30)}" and "${t.slice(0, 30)}"`]); }
     return { label, text: text.join(' '), out, n: pages.length, html: box.innerHTML.length }; }
   return { layout, facts, spread };
 })();

@@ -2110,6 +2110,9 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .age-dial input{width:100%;max-width:260px;height:32px;margin:2px 0 0;accent-color:var(--brand)}
 .s-head .ad-line{min-height:3em;color:var(--ink);font-size:16px;margin:0}
 .s-soon{display:flex;flex-direction:column;gap:6px;justify-content:center;border:1.5px dashed var(--line);border-radius:10px;padding:22px;aspect-ratio:4/3;box-sizing:border-box}
+.age-ask{display:grid;gap:10px;justify-items:start}.age-ask[hidden],.age-ask [hidden]{display:none!important}.s-head .aa-line{color:var(--ink);font-size:16px;margin:0}
+.aa-form{display:grid;gap:12px;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}.aa-form .fld{color:var(--ink);font-weight:600}.aa-form .fld :is(input,textarea){font:400 16px/1.45 var(--body)}.aa-form textarea{resize:vertical}.aa-acts{display:flex;align-items:center;gap:16px}.aa-acts .linkish{align-self:center}.s-head .aa-small{font-size:13px;margin:0}.aa-done{font-size:16px}.s-head .aa-done{color:var(--ink)}
+button.h-link{background:none;border-width:0 0 1.5px;padding-inline:0;font-family:inherit;cursor:pointer;align-self:flex-start;text-align:left}
 .s-soon h3{font-size:18px;line-height:1.25}.s-soon p{font-size:14.5px;line-height:1.45;color:var(--muted)}
 .s-row{grid-column:span 3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px}
 .h-shelf.big{grid-template-columns:repeat(4,minmax(0,1fr))}

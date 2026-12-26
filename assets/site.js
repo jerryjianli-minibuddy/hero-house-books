@@ -695,14 +695,37 @@ let openAge=null;
 const standIn=(g,n)=>n<=10&&g.fit.near&&n!==g.fit.ages[0]?`Made for 6. Works for ${n}, for now`.replace("6",g.fit.ages[0]):"";
 const soonCard=n=>{const kid=n===undefined||n<=10,own=booksAt(n).filter(g=>!standIn(g,n)).length;if(n&&kid&&own)return soonCard();
   if(n===0)return `<div class="s-soon"><h3>No birthday yet</h3><p>But plenty of books for somebody who just got here.</p><a class="h-link" href="#baby">See all books for a new baby</a></div>`;
-  return `<div class="s-soon"><h3>${n===undefined||kid&&own?"More ages are coming":kid?`The book for ${n} is coming`:`No book for ${n} yet`}</h3><p>${kid?"We're making a different story for every birthday from 1 to 10.":own?"Want one that's only about this birthday? Tell us.":"Tell us you want one, and what they're like."}</p><a class="h-link" href="${root}contact.html?about=${encodeURIComponent(n===undefined?"A birthday book for another age":`A birthday book for age ${n}`)}">Ask for ${n===undefined?"another age":`age ${n}`}</a></div>`;};
+  return `<div class="s-soon"><h3>${n===undefined||kid&&own?"More ages are coming":kid?`The book for ${n} is coming`:`No book for ${n} yet`}</h3><p>${kid?"We're making a different story for every birthday from 1 to 10.":own?"Want one that's only about this birthday? Tell us.":"Tell us you want one, and what they're like."}</p>${n===undefined?`<a class="h-link" href="${root}contact.html?about=${encodeURIComponent("A birthday book for another age")}">Ask for another age</a>`:`<button type="button" class="h-link" data-ask-age>Request a book</button>`}</div>`;};
+/* no birthday book for this age: say so right under the joke, and take the request there (Jian, Dec 26). It says "sent" only after the shop took it. */
+const noBook=n=>n!==null&&n>0&&!(n<=10&&booksAt(n).some(g=>!standIn(g,n)));
+function ageAsk(el){const box=el.querySelector(".age-ask"),line=box.querySelector(".aa-line"),open=box.querySelector(".aa-open"),f=box.querySelector("form"),done=box.querySelector(".aa-done"),top=f.querySelector(".aa-top"),sayEl=f.querySelector(".msg-say"),btn=f.querySelector("[type=submit]");let age=null,ready=null,check={token:()=>null,again(){}};
+  const say=(t,bad)=>{sayEl.textContent=t;sayEl.classList.toggle("bad",!!bad);};
+  const M=()=>ready=ready||new Promise((ok,no)=>{const v=(/[?&](v=\w+)/.exec((document.querySelector('script[src*="assets/site.js"]')||{}).src||"")||[])[1],s=document.createElement("script");s.src=`${root}assets/contact.js${v?"?"+v:""}`;s.onload=()=>ok(window.HHMessage);s.onerror=()=>{ready=null;s.remove();no(new Error("The connection dropped, so nothing was sent. Please try again."));};document.head.append(s);})
+    .then(m=>{top.textContent=m.TOP;top.hidden=!m.TOP;if(m.MAIL&&!window.HHShop)btn.textContent="Open it in my email";m.guard(f.querySelector(".aa-check")).then(c=>{check=c;});return m;});
+  const show=()=>{open.hidden=true;open.setAttribute("aria-expanded","true");done.hidden=true;f.hidden=false;f.elements.message.focus();M().catch(()=>{});};
+  open.addEventListener("click",show);f.querySelector(".aa-close").addEventListener("click",()=>{f.hidden=true;open.hidden=false;open.setAttribute("aria-expanded","false");open.focus();});
+  el.addEventListener("click",e=>{if(e.target.closest("[data-ask-age]")){show();box.scrollIntoView({block:"center"});}});
+  f.addEventListener("submit",async e=>{e.preventDefault();if(btn.disabled)return;btn.disabled=true;const v=n=>f.elements[n].value.trim(),email=v("email"),n=age;
+    try{const m=await M(),how=await m.send({email,subject:`A birthday book for age ${n}`,message:v("message"),website:f.elements.website.value},null,check.token(),say);
+      if(how==="mail")say(m.after(how));else{say("");f.reset();f.hidden=true;done.hidden=false;done.querySelector("b").textContent=`We got your request for a book for ${n}.`;done.querySelector("span").textContent=m.after(how,email);done.focus();}}
+    catch(x){say(x.message,true);if(x.field)f.elements[x.field].focus();else check.again();}
+    btn.disabled=false;});
+  return n=>{age=n;box.hidden=!noBook(n);if(box.hidden)return;line.textContent=`We don't have a birthday book for ${n} yet.${n<=10?" It's on our list.":""}`;f.querySelector(".aa-age").textContent=`A birthday book for age ${n}`;if(!done.hidden){done.hidden=true;open.hidden=false;open.setAttribute("aria-expanded","false");}};}
 const agePicker=()=>`<div class="age-pick"><div class="chips s-ages ten" role="group" aria-label="How old are they turning?">${Array.from({length:11},(_,n)=>`<button type="button" data-turning="${n}" aria-pressed="false">${n}</button>`).join("")}</div>
   <div class="age-dial"><p class="ad-t">Older than ten? Turn the dial.</p><div class="ad-face"><svg viewBox="0 0 200 112" aria-hidden="true"><path class="ad-arc" d="M18 100A82 82 0 0 1 182 100"/><g class="ad-ticks">${Array.from({length:12},(_,i)=>`<path d="M100 ${i%3?24:22}V${i%3?29:32}" transform="rotate(${-90+i*180/11} 100 100)"/>`).join("")}</g><g class="ad-hand"><path d="M100 46V30"/><circle cx="100" cy="18" r="11"/></g></svg><output class="ad-n" for="age-range">47</output></div>
-  <input type="range" id="age-range" min="${DIAL[0]}" max="${DIAL[1]}" value="47" aria-label="Their age, 11 to ${OLDEST}"></div><p class="ad-line" aria-live="polite"></p></div>`;
+  <input type="range" id="age-range" min="${DIAL[0]}" max="${DIAL[1]}" value="47" aria-label="Their age, 11 to ${OLDEST}"></div><p class="ad-line" aria-live="polite"></p>
+  <div class="age-ask" hidden><p class="aa-line"></p><button type="button" class="btn aa-open" aria-expanded="false">Request a book</button>
+  <form class="aa-form" novalidate hidden><b class="aa-age"></b><p class="notice aa-top" role="note" hidden></p>
+  <label class="fld"><span>Your message</span><textarea name="message" rows="4" maxlength="4000" placeholder="Who is it for, and what are they like?" required></textarea></label>
+  <label class="fld"><span>Your email, so we can answer</span><input type="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required></label>
+  <div class="msg-web" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div><div class="aa-check"></div>
+  <div class="aa-acts"><button type="submit" class="btn">Send request</button><button type="button" class="linkish aa-close">Close</button></div>
+  <p class="msg-say" role="status" aria-live="polite"></p><p class="aa-small">We use this only to answer you, and delete it after 90 days.</p></form>
+  <p class="aa-done" tabindex="-1" hidden><b></b> <span></span></p></div></div>`;
 /* one place decides what an age shows; the dial can be dragged on its face, slid below it, or moved with the arrow keys */
-function agePick(el,row,mix){const bs=[...el.querySelectorAll("[data-turning]")],dial=el.querySelector(".age-dial"),range=el.querySelector("#age-range"),face=el.querySelector(".ad-face"),out=el.querySelector(".ad-n"),line=el.querySelector(".ad-line");let now=null;
+function agePick(el,row,mix){const bs=[...el.querySelectorAll("[data-turning]")],dial=el.querySelector(".age-dial"),range=el.querySelector("#age-range"),face=el.querySelector(".ad-face"),out=el.querySelector(".ad-n"),line=el.querySelector(".ad-line"),ask=ageAsk(el);let now=null;
   const turn=n=>{out.textContent=n;dial.style.setProperty("--turn",`${-90+(n-DIAL[0])/(DIAL[1]-DIAL[0])*180}deg`);};
-  const show=(n,old)=>{if(n===now)return;now=n;bs.forEach(b=>b.setAttribute("aria-pressed",!old&&n!==null&&+b.dataset.turning===n));dial.classList.toggle("on",!!old);
+  const show=(n,old)=>{if(n===now)return;now=n;ask(n);bs.forEach(b=>b.setAttribute("aria-pressed",!old&&n!==null&&+b.dataset.turning===n));dial.classList.toggle("on",!!old);
     if(n===null){line.textContent="";row.innerHTML=mix();return;}
     const a=ageJoke(n);line.innerHTML=`<b>${n}.</b> ${esc(a[1])}`;const key=n<=10?"k"+n:"o"+n;if(row.dataset.age===key)return;row.dataset.age=key;
     row.innerHTML=booksAt(n).slice(0,2).map(g=>shelfCard(g,false,standIn(g,n))).join("")+soonCard(n);row.scrollLeft=0;};
@@ -1293,7 +1316,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12226184400",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12226191500",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1304,7 +1327,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12226184400`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12226191500`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

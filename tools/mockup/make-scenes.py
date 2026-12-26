@@ -63,7 +63,7 @@ B = {
  'welcome-baby': [([(112,275),(182,562)],8),([(182,562),(425,505),(440,499),(553,468)],5),([(353,230),(112,275)],4),([(633,307),(597,184)],6),([(539,568),(829,608)],5)],
 }
 # the birthday books share the party table; ink = the color of the closed book, page = the open left page
-for b, c, n in [('youre-welcome', (61, 107, 255), 8), ('kid-parade', (203, 236, 244), 8)]: S[b] = dict(S['the-year-you-were'], ink=c, page=n); B[b] = B['the-year-you-were']
+for b, c, n in [('youre-welcome', (61, 107, 255), 8), ('kid-parade', (203, 236, 244), 8), ('bear-smaller', YELLOW, 32)]: S[b] = dict(S['the-year-you-were'], ink=c, page=n); B[b] = B['the-year-you-were']
 S['kid-parade'].update(LB=[(1190,1195),(1655,1048)], RB=[(1655,1048),(2060,940)])  # the finished photo of the old birthday book is the base here; its pages end in a straight line
 book, photo, cover, inside, out = [a for a in sys.argv[1:] if a[0] != '-'][:5]
 d = S[book]; im = cv2.imread(photo).astype(np.float32); H, W = im.shape[:2]

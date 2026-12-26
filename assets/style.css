@@ -1344,9 +1344,10 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .big-words .page{font-size:calc(clamp(11px,3.5cqi,22px)*var(--fit,1))}
 .big-words .page p{line-height:1.42}
 .big-words .page .small{font-size:.74em}
-.night-book .page.goat-log{background:#f7efdc;color:#3b2f1c;font-family:var(--hand);font-size:calc(clamp(11px,3cqi,19px)*var(--fit,1));background-image:repeating-linear-gradient(transparent 0 1.55em,#d9cba8 1.55em calc(1.55em + 1px))}
+.night-book .page.goat-log{background:#f7efdc;color:#3b2f1c;font-family:var(--hand);font-size:calc(clamp(11px,3cqi,19px)*var(--fit,1));}
 .night-book .goat-log h4{font:700 1.45em/1.1 var(--hand);color:#8a2f1c;margin:0}
-.night-book .goat-log ul{list-style:none;margin:0;padding:0;display:grid;gap:.45em;line-height:1.22}
+/* the ruled lines belong to the list, one per line of writing, so they never run through a word */
+.night-book .goat-log ul{list-style:none;margin:0;padding:0;line-height:1.4em;background:repeating-linear-gradient(transparent 0 calc(1.4em - 1px),#d9cba8 calc(1.4em - 1px) 1.4em)}
 .night-book .goat-log b{display:block;color:#8a2f1c}
 .night-book .page.goat-log .sig{text-align:right;color:#3b2f1c;font-size:1.1em}
 .night-book .goat-qa .q{color:#f6d77a;font-style:italic;margin-top:.5em}
@@ -2323,6 +2324,9 @@ html.motion-full .hs-ctas{animation:fadeUp .8s .5s var(--ease-out) both}
 .bk-doctor-now .page.wide-r:has(img[src*="/r15"]) .wt.at-tr{right:6%}
 .bk-doctor-now .page.wide-r:has(img[src*="/r12"]) .wt.at-tr{left:9%;right:7%;top:4.2%;font-size:.9em;gap:.35em}
 .bk-doctor-now .page.wide-r:has(img[src*="/r12"]) .wt.at-tr p:last-child{margin-right:19%}
+/* Two separate pictures side by side: in print each one fills its own page up to the cut edge, so no sliver of the other shows in the fold */
+.ppg.bk-doctor-now .spread .page:is(.wide-l,.wide-r):has(img[src*="/r12"])>:is(img,.lay-box){width:17.5in}
+.ppg.bk-doctor-now .spread .page.wide-r:has(img[src*="/r12"])>:is(img,.lay-box){left:-8.75in}
 .bk-needs-something{--bb-hot:#c2410c}
 .bk-needs-something.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
 .bk-needs-something .page .wt:is(.at-tl,.at-tr){top:3.6%;font-size:.88em}
@@ -2534,7 +2538,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .qk-pics li{display:grid;gap:4px}.qk-pics small{color:var(--muted,#5b5662)}.qk-pic{width:100%;padding:0;border:0;border-radius:8px;overflow:hidden;background:none;cursor:pointer}.qk-pic img{display:block;width:100%;height:100%;object-fit:cover}
 .qk-pic.empty{border:1.5px dashed var(--line);font-size:28px;color:var(--accent)}.qk-acts{display:flex;flex-wrap:wrap;gap:4px 14px}
 /* Goodnight, Little Hero (also inside The Big Bedtime Book): words on the three wide pictures */
-.page.wide-l .wt.at-tr:has(.gnw1){left:29%;right:6%;top:7.2%;gap:.3em}.page.wide-l .wt .gnw1,.page.wide-l .wt .gnw1~p{font-size:.9em}
+.page.wide-l .wt.at-tr:has(.gnw1){left:27%;right:5%;top:4.1%;gap:.18em}.page.wide-l .wt .gnw1,.page.wide-l .wt .gnw1~p{font-size:.84em;line-height:1.42;text-wrap:balance}
 .page.wide-l .wt.at-t:has(.gnw2){left:8%;right:6%;top:5.6%;text-align:left;gap:.25em}.page.wide-l .wt .gnw2,.page.wide-l .wt .gnw2~p{font-size:.93em}
 .page.wide-l .wt.at-t:has(.gn-last){left:6%;right:6%;top:7.2%;gap:.3em}.page.wide-l .wt.at-t .gn-last{color:#a03a2c;font-size:1.35em;line-height:1.1}
 .fields>.fld-many{grid-column:1/-1}.fld-many .many-own{display:flex;gap:8px;margin-top:10px}.fld-many .many-own input{flex:1;min-width:0}.fld-many .many-own .btn{flex:none;padding:8px 18px}.fld-many .many-say{font-weight:600}
@@ -2548,3 +2552,20 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-kid-parade .spread .page.pa-sky{background:#cbecf4;padding:9%;gap:.8em}.bk-kid-parade .spread .page.pa-sky h4{font-size:2.5em}
 .bk-kid-parade .spread .page .wt p.rush{font-size:.82em!important;font-weight:700;line-height:1.16}.bk-kid-parade .spread .page .wt p.big{font-size:1.12em!important;font-weight:700;line-height:1.16}.bk-kid-parade .spread .page .wt p.hand{font:700 1.5em/1.12 var(--hand)!important}.bk-kid-parade .spread .page .wt p.tight{font-size:.68em!important;line-height:1.24}
 .bk-kid-parade .ph-win>.ph-chip{left:50%}
+.hb-panel img,.hb-panel .hb-kid{object-position:var(--pos,50% 50%)}
+.hb-half{position:absolute;top:0;width:200%;height:100%;display:block}
+.hb-panels.bleed{padding:0;gap:0}.hb-panels.bleed .hb-panel{border:0}.hb-panels.bleed .hb-cap{left:4.5cqw;top:4.5cqw;border:.6cqw solid #1c2340}
+.hb-panels.night{background:#1c2340;align-content:center;grid-auto-rows:auto}.hb-panels.night .hb-panel{aspect-ratio:2/1;overflow:visible;border-color:#fffdf7}.hb-panels.night .hb-cap{top:auto;bottom:100%;left:0;max-width:100%;margin:0 0 4cqw -1.1cqw;font-size:4.2cqw}
+.hb-panel.bar{display:flex;flex-direction:column-reverse;justify-content:flex-end}.hb-panel.bar img{flex:1;min-height:0}.hb-panel.bar .hb-cap{position:static;max-width:none;border-right:0;font-size:3cqw}
+.hb-panel.low .hb-cap{top:auto;bottom:0;border-bottom:0;border-top:.6cqw solid #1c2340}
+/* Except: cream paper like the list on the pantry door, tomato for the rules, gray pencil for the ends */
+.bk-except .spread,.bk-except .spread .page,.book.bk-except .spread .page.os-name{background:#f3e8d0;color:#3a2519}
+.bk-except .page h4{color:#a83220}.bk-except .page .small{color:#6b4f3c}
+.bk-except .page .rule{color:#a83220}.bk-except .page .pcl{color:#5d5852}.bk-except .page .kidpen{color:#4a4640;display:inline-block;transform:rotate(-2deg)}
+.bk-except .page.wide-l .wt.at-tl{right:46%}.bk-except .page .lt .rule,.bk-except .page .wt.at-tl .rule{color:#f7ead0}.bk-except .page .wt.at-tl .pcl{color:#e9dcc0}
+.bk-except .page.wide-r .wt.at-t{left:19%;right:23%;top:15%;font-size:1.02em;text-align:left}
+.bk-except .page .wt .rest{margin:.35em 0 0;padding:0;list-style-position:inside;font-size:.5em;line-height:1.3;color:#a83220;font-weight:600}.bk-except .page .wt .rest li{margin:0 0 .3em}.bk-except .page .wt .rest i{font-family:Caveat,cursive;font-style:normal;font-weight:500;color:#5d5852;font-size:1.12em}
+/* You Stay There: white linen, dark thread, and the kitchen's orange for every noise */
+.bk-stay-there .spread,.bk-stay-there .spread .page,.book.bk-stay-there .spread .page.os-name{background:#f3f2ee;color:#35302c}
+.bk-stay-there .page h4,.bk-stay-there .page .gn-last,.bk-stay-there .page .shout{color:#c23a17}.bk-stay-there .page .small{color:#6d645c}
+.bk-stay-there .page.wide-r .wt.at-tr{left:28%;right:4%}

@@ -140,6 +140,8 @@ async function look(g){
     z.p.filter(x=>!/draft|^Nobody has chosen/i.test(x)&&!(/ppi/.test(x)&&!opt.img)).forEach(x=>stops.add('cover: '+x));if(z.r)await p.screenshot({path:path.join(out,`cover${n==='default'?'':'-'+n}.jpg`),type:'jpeg',quality:88,fullPage:true,clip:z.r});await p.close();}
   if(g.looks)pics.unshift(...fs.readdirSync(bookDir(id)).filter(n=>/^cover[\w-]*\.webp$/.test(n)).map(n=>({name:n,src:opt.img?'/__img/'+n:`/assets/books/${id}/${n}`,w:0,h:0,pages:['cover'],ppi:0})));
   else if(!own&&!pics.some(x=>x.name==='cover.webp')&&fs.existsSync(path.join(bookDir(id),'cover.webp')))pics.unshift({name:'cover.webp',src:opt.img?'/__img/cover.webp':`/assets/books/${id}/cover.webp`,w:0,h:0,pages:['cover'],ppi:0});
+  // a book of several stories has its own cover; the covers of its stories are checked with those stories
+  if(g.parts){const mine=fs.existsSync(bookDir(id))?fs.readdirSync(bookDir(id)).filter(n=>/^cover[\w-]*\.webp$/.test(n)):[];if(mine.length){for(let i=pics.length-1;i>=0;i--)if(/^cover/.test(pics[i].name))pics.splice(i,1);pics.unshift(...mine.map(n=>({name:n,src:`/assets/books/${id}/${n}`,w:0,h:0,pages:['cover'],ppi:0})));}}
   // every picture: whole, in six overlapping crops, and the numbers a computer can check
   const p=await b.newPage({viewport:{width:1000,height:1000}});await p.goto(U+'tools/qc/blank.html');
   const save=(f,d)=>fs.writeFileSync(path.join(out,f),Buffer.from(d.split(',')[1],'base64')),tones=skin?skin.opts.slice(1).map(x=>x.split(' ')[0].toLowerCase()):[];
@@ -157,11 +159,11 @@ async function look(g){
     const ar=r.W/r.H;if(!own&&Math.abs(ar-1)>.02&&Math.abs(ar-2)>.04)notes.add(`${im.name}: shape is ${ar.toFixed(2)} to 1, pages are 1 or 2 to 1, so something is cut off`);
     const f=Object.entries(r.flat).filter(x=>x[1]<6).map(x=>x[0]);if(f.length&&f.length<4)notes.add(`${im.name}: flat strip along the ${f.join(' and ')} edge, a leftover border?`);
     // skin tones: all there, same place, and laid out side by side
-    if(tones.length){const lay=tones.map(t=>`hero/sk-${short}-${t}.webp`),have=lay.filter(x=>fs.existsSync(path.join(bookDir(id),x)));
+    if(tones.length){const from=(u.match(/\/assets\/books\/([^/]+)\//)||[,[id,...(g.parts||[]).map(x=>x.id)].find(d=>fs.existsSync(path.join(bookDir(d),im.name)))||id])[1],lay=tones.map(t=>`hero/sk-${short}-${t}.webp`),have=lay.filter(x=>fs.existsSync(path.join(bookDir(from),x)));
       if(have.length&&have.length<tones.length)stops.add(`${im.name}: skin tones missing: ${lay.filter(x=>!have.includes(x)).join(', ')}`);
       if(have.length){const z=await p.evaluate(async([u,ls])=>{const L=async s=>{const i=new Image();i.src=s;await i.decode();return i;},base=await L(u),w=base.naturalWidth>base.naturalHeight*1.5?1000:700,h=Math.round(w*base.naturalHeight/base.naturalWidth),c=document.createElement('canvas');c.width=w*2;c.height=h*Math.ceil((ls.length+1)/2);const x=c.getContext('2d'),cov=[],off=[];
           for(let k=0;k<=ls.length;k++){const X=k%2*w,Y=(k>>1)*h;x.drawImage(base,X,Y,w,h);if(k){const l=await L(ls[k-1]);if(Math.abs(l.naturalWidth/l.naturalHeight-base.naturalWidth/base.naturalHeight)>.02)off.push(ls[k-1]);x.drawImage(l,X,Y,w,h);const t=document.createElement('canvas');t.width=t.height=200;const y=t.getContext('2d');y.drawImage(l,0,0,200,200);const d=y.getImageData(0,0,200,200).data;let n=0;for(let j=3;j<d.length;j+=4)if(d[j]>40)n++;cov.push(n/40000);}}
-          return {d:c.toDataURL('image/jpeg',.88),cov,off};},[u,have.map(x=>`${U}assets/books/${id}/${x}`)]);
+          return {d:c.toDataURL('image/jpeg',.88),cov,off};},[u,have.map(x=>`${U}assets/books/${from}/${x}`)]);
         save(`skins/${short}.jpg`,z.d);z.off.forEach(x=>stops.add(`${x.split('/').pop()}: not the same shape as its picture`));if(Math.max(...z.cov)>Math.min(...z.cov)*1.25+.001)fixes.add(`${im.name}: the skin tones don't cover the same area`);}}
   }
   (await words(g,b,U,path.join(out,'words'))).stops.forEach(x=>stops.add(x));

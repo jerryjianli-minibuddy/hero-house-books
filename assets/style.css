@@ -2609,3 +2609,6 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 /* One of Each What?: white paper, raspberry for her, blue-green for him */
 .bk-one-of-each .spread,.bk-one-of-each .spread .page,.book.bk-one-of-each .spread .page.os-name{background:#fff;color:#33343c}
 .bk-one-of-each .page h4,.bk-one-of-each .page .gn-last,.bk-one-of-each .page .shout{color:#a8245c}.bk-one-of-each .page .small{color:#5d5f68}
+/* the name that came along from another page can be taken out again */
+.nm-x{align-self:flex-start;min-height:32px;padding:4px 0;border:0;background:none;color:var(--accent);font:600 14px/1.2 var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.nm-x[hidden]{display:none}

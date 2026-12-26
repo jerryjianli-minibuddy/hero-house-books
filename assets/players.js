@@ -24,7 +24,7 @@ const HEADS={
  w1:{chin:.9547,px:552,mid:.498,r:.9143,say:"a woman"}};
 const BODIES={
  bb1:{head:[.364,.0151,.8187,.3096],px:1321,shirt:[.5861,.4587],r:.5013},
- bb2:{head:[.2963,.0151,.7623,.3096],px:1321,shirt:[.524,.4693],r:.4907},
+ bb2:{behind:1,head:[.2963,.0151,.7623,.3096],px:1321,shirt:[.524,.4693],r:.4907},
  bb3:{head:[.2718,.0161,.7093,.328],px:1244,shirt:[.4578,.4791],r:.5533,up:3},
  bb4:{head:[.2627,.0151,.6768,.3096],px:1321,shirt:[.4704,.4663],r:.5507},
  bb5:{head:[.3075,.0151,.7244,.3096],px:1321,shirt:[.5125,.4633],r:.5467},
@@ -99,21 +99,26 @@ function shirt(team,t){const w=String(team).trim().toUpperCase().split(/\s+/),on
   const fs=Math.min(L.length>1?30:36,150/Math.max(...L.map(x=>[...x].reduce((s,c)=>s+(/[MW]/.test(c)?1.25:/[IJ1.' ]/.test(c)?.5:1),0))));
   return `<svg class="pl-nm" viewBox="0 0 100 100" aria-hidden="true" style="width:${(15.8/t.r/tall(t)).toFixed(1)}%;left:${t.shirt[0]*100}%;top:${t.shirt[1]*100}%">${L.map((x,i)=>`<text x="50" y="${(50+(i-(L.length-1)/2)*fs*1.02+fs*.35).toFixed(1)}" font-size="${fs.toFixed(1)}">${esc(x)}</text>`).join("")}</svg>`;}
 const spot=(t,hh,h,low)=>{const [x0,,x1,y1]=t.head,w=hh/t.r*h.r;return `left:${(((x0+x1)/2-w*h.mid)*100).toFixed(2)}%;top:${((y1+(low||.008)-hh*h.chin)*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;height:${(hh*100).toFixed(2)}%`;};
-const real=(t,h)=>spot(t,(t.head[3]-t.head[1])*Math.min(1.75,.925*h.tall),h,LOW);
+/* how much bigger than drawn a head is, on a body that shrinks to make room (the look Jian liked on Dec 26). 1 = as drawn */
+const BIG=()=>window.HHBig||1;
+const real=(t,h)=>spot(t,BIG()*(t.head[3]-t.head[1])*Math.min(1.75,.925*h.tall),h,LOW);
+/* a big head hides raised hands, so they come back in front of it: everything drawn beside the place of the head, down to the shoulders. behind = not for this one, the bat goes behind the head */
+const hands=t=>{const [a,,b,c]=t.head.map((v,i)=>((v+(i>2?.08:0))*100).toFixed(1)+"%");return `clip-path:polygon(-20% -20%,${a} -20%,${a} ${c},${b} ${c},${b} -20%,120% -20%,120% ${c},-20% ${c})`;};
 /* a real chin overlaps the neck. The neck has the face's own color, in the shade of the chin, and turns into the color of the arms further down */
 const LOW=.022,dim=(c,k)=>`rgb(${c.map(v=>Math.round(v*k)).join()})`;
 const neck=(t,d)=>{if(!d.neck)return "";const [x0,,x1,y1]=t.head,w=x1-x0;return [(x0+x1)/2,y1+LOW,w*.62,.075/(t.px/1321),dim(d.neck,.62),dim(d.neck,.86),d.tone].join("|");};
 const shade=s=>{const [x,y,a,b,p,q,r]=s.split("|"),c=v=>(v*100).toFixed(2)+"%";return `radial-gradient(ellipse ${c(a)} ${c(b)} at ${c(x)} ${c(y)},${p} 12%,${q} 48%,${r} 100%)`;};
 /* where the real head goes. The camera never stands on its head or reads backwards; n = tapping it adds that player's photo */
-const open=(t,p)=>{const [X0,Y0,X1,y1]=t.head,k=p.only?0:.09,x0=X0-k*(X1-X0),x1=X1+k*(X1-X0),y0=Y0-2*k*(y1-Y0),at=`left:${x0*100}%;top:${(y0+(p.only?0:LOW))*100}%;width:${(x1-x0)*100}%;height:${(y1-y0)*100}%`,g=`<svg viewBox="0 0 100 126" aria-hidden="true"><path class="e" d="M50 3C76 3 97 36 97 70c0 32-21 53-47 53S3 102 3 70C3 36 24 3 50 3Z"/><g class="c"><path d="M30 52h9l5-8h12l5 8h9a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V58a6 6 0 0 1 6-6Z"/><path class="p" d="M50 59v20M40 69h20"/></g>${p.word?`<text x="50" y="107">Face</text>`:""}</svg>`;
+const open=(t,p)=>{const g0=p.only?1:BIG(),[a0,b0,a1,y1]=t.head,X0=(a0+a1)/2-g0*(a1-a0)/2,X1=a0+a1-X0,Y0=y1-g0*(y1-b0),k=p.only?0:.09,x0=X0-k*(X1-X0),x1=X1+k*(X1-X0),y0=Y0-2*k*(y1-Y0),at=`left:${x0*100}%;top:${(y0+(p.only?0:LOW))*100}%;width:${(x1-x0)*100}%;height:${(y1-y0)*100}%`,g=`<svg viewBox="0 0 100 126" aria-hidden="true"><path class="e" d="M50 3C76 3 97 36 97 70c0 32-21 53-47 53S3 102 3 70C3 36 24 3 50 3Z"/><g class="c"><path d="M30 52h9l5-8h12l5 8h9a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V58a6 6 0 0 1 6-6Z"/><path class="p" d="M50 59v20M40 69h20"/></g>${p.word?`<text x="50" y="107">Face</text>`:""}</svg>`;
   return p.tap?`<button type="button" class="pl-hd pl-open" data-ph="${esc(p.tap)}" aria-label="${esc(p.say||"Add the photo")}" style="${at}">${g}</button>`:`<div class="pl-hd pl-open" style="${at}">${g}</div>`;};
 /* p = {body, look, team, color, photo: url, flip, tap: the photo spot}. Fills the width of the box it's put in. */
 function player(p){const t=BODIES[p.body],v=look(p.look);let back="",front,skin=SKIN,wait="",nk="";
-  if(p.photo){const f=FACES[p.photo],d=f?Object.assign({src:`${HERE}faces/${p.photo}.webp`},f):window.HHHeads&&HHHeads.now(p.photo);if(d&&d.tone){skin=d.tone;nk=neck(t,d);}if(!d)wait=` data-pl-skin="${esc(p.photo)}" data-pl-of="${p.body}"`;front=d?`<div class="pl-hd" style="${real(t,d)}"><img src="${d.src}" alt=""></div>`:`<div class="pl-hd wait" data-pl-head="${esc(p.photo)}" data-pl-body="${p.body}" style="${spot(t,(t.head[3]-t.head[1])*1.2,{r:.8,mid:.5,chin:.97})}"><img src="${esc(p.photo)}" alt=""></div>`;if(!d)later();}
+  if(p.photo){const f=FACES[p.photo],d=f?Object.assign({src:`${HERE}faces/${p.photo}.webp`},f):window.HHHeads&&HHHeads.now(p.photo);if(d&&d.tone){skin=d.tone;nk=neck(t,d);}if(!d)wait=` data-pl-skin="${esc(p.photo)}" data-pl-of="${p.body}"`;front=d?`<div class="pl-hd" style="${real(t,d)}"><img src="${d.src}" alt=""></div>`:`<div class="pl-hd wait" data-pl-head="${esc(p.photo)}" data-pl-body="${p.body}" style="${spot(t,BIG()*(t.head[3]-t.head[1])*1.2,{r:.8,mid:.5,chin:.97})}"><img src="${esc(p.photo)}" alt=""></div>`;if(!d)later();}
   else if(!v)front=open(t,p);
   else{/* hair longer than the chin falls behind the shoulders */
-    const h=HEADS[v],at=spot(t,h.px/t.px*.95,h),cut=((1-h.chin)*100-.9).toFixed(2);back=`<div class="pl-hd ly" style="${at}">${head(v)}</div>`;front=`<div class="pl-hd ly" style="${at};clip-path:inset(-5% -5% ${cut}% -5%)">${head(v)}</div>`;}
-  return `<div class="pl${p.flip?" flip":""}" style="aspect-ratio:${t.r}">${back}<div class="ly"${wait}>${lay(p.body,"s",skin,nk)}${lay(p.body,"c",p.color)}<img src="${HERE}${p.body}.webp" alt=""></div>${p.team?shirt(p.team,t):""}${front}</div>`;}
+    const h=HEADS[v],at=spot(t,BIG()*h.px/t.px*.95,h),cut=((1-h.chin)*100-.9).toFixed(2);back=`<div class="pl-hd ly" style="${at}">${head(v)}</div>`;front=`<div class="pl-hd ly" style="${at};clip-path:inset(-5% -5% ${cut}% -5%)">${head(v)}</div>`;}
+  const g=BIG(),body=`${lay(p.body,"s",skin,nk)}${lay(p.body,"c",p.color)}<img src="${HERE}${p.body}.webp" alt="">`,size=g>1?`;scale:${(1.03/(1+(g-1)*1.25*(t.head[3]-t.head[1]))).toFixed(3)};transform-origin:50% 100%`:"";
+  return `<div class="pl${p.flip?" flip":""}" style="aspect-ratio:${t.r}${size}">${back}<div class="ly"${wait}>${body}</div>${p.team?shirt(p.team,t):""}${front}${g>1&&!t.behind?`<div class="ly" style="${hands(t)};pointer-events:none"${wait}>${body}</div>`:""}</div>`;}
 /* everybody together. l = players; a = width / height of the place; fold = the picture runs across two pages, and nobody may stand in the middle */
 function squad(l,sport,a,fold){const S=SPORTS[sport],n=l.length,W=a*100,rows=n>15?3:n>4?2:1,per=n/rows,h=Math.max(24,Math.min(rows>2?35:47,(W-24)/per*(rows>2?2.05:1.8))),feet=rows>2?[65,81,97]:rows>1?[96-Math.min(20,h*.45),96]:[94];
   /* evenly along the row; the coach gets more room, so that nobody stands in front of that face */

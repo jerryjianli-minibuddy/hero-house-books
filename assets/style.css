@@ -2591,7 +2591,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 /* Grandma Has Feet: warm white paper, the green of the coat, one very big red word */
 .bk-has-feet .spread,.bk-has-feet .spread .page,.book.bk-has-feet .spread .page.os-name{background:#f9f9f4;color:#33302b}
 .bk-has-feet .page h4,.bk-has-feet .page .gn-last{color:#1f6b3a}.bk-has-feet .page .small{color:#6a655b}
-.night-book.bk-has-feet .spread .page.os-ded{background:#f9f9f4}.night-book.bk-has-feet .page .feet{color:#b3261e;font-size:4.4em}
+.night-book.bk-has-feet .spread .page.os-ded{background:#f9f9f4}.night-book.bk-has-feet .spread .page.os-ded>p{font-size:1.3em}.bk-has-feet .os-ded .ph-slot{width:51%}.night-book.bk-has-feet .page .feet{color:#b3261e;font-size:4.4em}
 /* The Bottom Drawer: a line for every child to sign, the name small below it */
 .night-book .page .signs{display:grid;gap:.1em;margin-top:.4em}.signs div{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2em}.signs span{font-size:.62em;color:#6d645c;line-height:1.3}.signs i{display:block;height:3.4em;border-bottom:1.5px solid #0004}.signs.tight i{height:2.75em}
 /* a photo stuck on a cover that is only type (spot "front", stick:true in gifts.js): the photo takes the upper half, the title the lower */

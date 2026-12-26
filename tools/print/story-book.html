@@ -42,7 +42,7 @@ body>:not(#out){display:none!important}
 .ppg .spread .page.x-mid h4{font-size:.34in;font-weight:500;margin:0}
 .ppg .spread::before,.ppg .spread::after{display:none!important}
 .ppg .spread .page.x-mid .nm{font:700 .95in/1.1 var(--hand);margin:.1in 0 0!important;overflow-wrap:anywhere}
-.ppg .spread .colo-foot{position:absolute;left:0;right:0;bottom:.5in;text-align:center;transform:none}.ppg .spread .page .colo-foot p{font:400 .16in/1.5 'Source Serif 4',Georgia,serif;color:inherit;margin:0;opacity:.75}.ppg.late-title .hear{left:auto;right:.7in}
+.ppg .spread .colo-foot{position:absolute;left:0;right:0;bottom:.5in;text-align:center;transform:none}.ppg .spread .page .colo-foot p{font:400 .16in/1.5 'Source Serif 4',Georgia,serif;color:inherit;margin:0;opacity:.75}.ppg .spread .page.os-ded:has(.colo-foot){padding-bottom:1.25in}.ppg.late-title .hear{left:auto;right:.7in}
 .ppg .spread .page.x-colo p{font-size:.2in;opacity:.8}
 .ppg .spread .page.x-log{justify-content:flex-start}
 .ppg .spread .page.x-log h4{font-size:.42in;margin:0 0 .15in}
@@ -108,6 +108,8 @@ if(part==="interior"){let k=P.storyFit(out);
     for(let f=parseFloat(x.style.getPropertyValue("--fit"))||1;f>.5&&over();){x.style.setProperty("--fit",f=Math.round((f-.04)*100)/100);k=Math.min(k,f);}});
   if(k<.75)warnings.push(`A page's words were shrunk to ${Math.round(k*100)}% to fit; look at it`);
   out.querySelectorAll(".page:not(.img-page):not(.ph-full)").forEach((p,i)=>{const f=p.firstElementChild;if(f&&f.getBoundingClientRect().top<p.getBoundingClientRect().top+20||p.scrollWidth>p.clientWidth+2)problems.push(`Words don't fit on a page: "${p.textContent.trim().slice(0,40)}"`);});
+  /* the family's words on the last page stay clear of the colophon under them */
+  out.querySelectorAll(".page:has(.colo-foot)").forEach(p=>{const c=p.querySelector(".colo-foot").getBoundingClientRect().top;if([...p.children].some(e=>!e.matches(".colo-foot")&&e.textContent.trim()&&e.getBoundingClientRect().bottom>c-14))problems.push("The words on the last page touch the colophon");});
   out.querySelectorAll(".page.has-wt").forEach(p=>{const w=p.querySelector(".wt");if(w.offsetHeight>p.clientHeight*.52||w.scrollWidth>w.clientWidth+2)problems.push(`Words don't fit on a picture: "${w.textContent.trim().slice(0,40)}"`);});}
 /* the pictures keep the top of the cover clear for two full-size lines, so a longer title gets smaller letters instead of running over the art */
 if(part==="cover"&&HHSize.fitTitle(out.querySelector(".front h1"),!S[0][0].img,g0))warnings.push("The cover title is very long; look at the cover");

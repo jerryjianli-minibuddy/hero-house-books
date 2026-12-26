@@ -88,10 +88,10 @@ async function words(g,b,U,shots){
         for(let i=0;i<80;i++){const r=await p.evaluate(overlaps,q);seen.site++;await add(p,`website ${w} wide, ${at}`,r.bad,sel);const s=await step(1);if(!s.moved)break;at=s.at;}}
       await p.close();}
     const p=await b.newPage({viewport:{width:1700,height:1000}});if(!own)await p.addInitScript(o=>{window.ORDER=o;},{book:id,qc:true,lang:'en',answers:a});
-    await p.goto(`${U}tools/print/${own?'print':'story-book'}.html?part=interior&book=${id}${own?'&'+new URLSearchParams(a):''}`);await p.waitForFunction(own?`document.querySelector('.ppg')&&[...document.images].every(i=>i.complete)`:'window.__report',null,{timeout:60000}).catch(()=>{});await p.evaluate(()=>document.fonts.ready);
+    await p.goto(`${U}tools/print/${own?'print':'story-book'}.html?part=interior&book=${id}${own?'&'+new URLSearchParams({...a,...(g.draft?{draft:1}:{})}):''}`);await p.waitForFunction(own?`document.querySelector('.ppg')&&[...document.images].every(i=>i.complete)`:'window.__report',null,{timeout:60000}).catch(()=>{});await p.evaluate(()=>document.fonts.ready);
     /* some pages shrink their words a moment after the letters are in: wait until nothing moves any more */
     for(let was='',i=0;i<20;i++){const now=await p.evaluate(()=>[...document.querySelectorAll('.ppg *')].map(e=>e.getBoundingClientRect().height|0).join());if(i>1&&now===was)break;was=now;await p.waitForTimeout(400);}
-    const N=await p.evaluate(()=>{const x=[...document.querySelectorAll('.ppg')];x.forEach((e,i)=>e.dataset.qc=i);return x.length;});for(let i=0;i<N;i++){const r=await p.evaluate(overlaps,`.ppg[data-qc="${i}"]`);seen.print++;await add(p,`print page ${i+1}`,r.bad,`.ppg[data-qc="${i}"]`);}
+    const N=await p.evaluate(()=>{const x=[...document.querySelectorAll('.ppg')];x.forEach((e,i)=>e.dataset.qc=i);return x.length;});if(!N)stops.add('the print pages never opened');for(let i=0;i<N;i++){const r=await p.evaluate(overlaps,`.ppg[data-qc="${i}"]`);seen.print++;await add(p,`print page ${i+1}`,r.bad,`.ppg[data-qc="${i}"]`);}
     await p.close();}
   return {stops,seen};}
 
@@ -103,7 +103,7 @@ async function look(g){
   const sets=nameSets(g);
   const open=async(part,answers,dpr=1)=>{const p=await b.newPage({viewport:{width:1700,height:1000},deviceScaleFactor:dpr});p.on('pageerror',e=>stops.add('The page breaks: '+e.message));
     if(!own)await p.addInitScript(o=>{window.ORDER=o;},{book:id,qc:true,lang:'en',answers,...(opt.img?{img:'/__img/'}:{})});
-    await p.goto(`${U}tools/print/${own?'print':'story-book'}.html?part=${part}&book=${id}${own?'&'+new URLSearchParams(answers):''}`);await p.waitForFunction(own?`document.querySelector('.ppg,.cv')&&[...document.images].every(i=>i.complete)`:'window.__report',null,{timeout:60000}).catch(()=>stops.add(`The ${part} never finished loading`));
+    await p.goto(`${U}tools/print/${own?'print':'story-book'}.html?part=${part}&book=${id}${own?'&'+new URLSearchParams({...answers,...(g.draft?{draft:1}:{})}):''}`);await p.waitForFunction(own?`document.querySelector('.ppg,.cv')&&[...document.images].every(i=>i.complete)`:'window.__report',null,{timeout:60000}).catch(()=>stops.add(`The ${part} never finished loading`));
     await p.evaluate(()=>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]));return p;};
   let pics=[],spreads=[];
   for(const [n,a] of Object.entries(own?{default:def}:sets)){

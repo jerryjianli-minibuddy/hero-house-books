@@ -9,10 +9,20 @@ async function tx(mode,f){const d=await db();return new Promise((ok,no)=>{const 
 const count=n=>{try{n?localStorage.setItem("hh-cart",n):localStorage.removeItem("hh-cart");}catch(e){}};
 const all=async()=>{const l=await tx("readonly",s=>s.getAll())||[];count(l.length);return l;};
 const add=b=>tx("readwrite",s=>s.put(b)),drop=id=>tx("readwrite",s=>s.delete(id)),empty=()=>tx("readwrite",s=>s.clear()).then(()=>count(0));
+/* ---- copies for another address: item.send, checked again in shop/src/send.js ---- */
+const STATES="AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" ");
+const FIELDS=[["name","Their name",1],["line1","Street and number",1],["line2","Apartment, if any",0],["city","City",1],["state","State",1],["zip","ZIP code",1]];
+const fresh=()=>({n:1,name:"",line1:"",line2:"",city:"",state:"",zip:""}),tidy=v=>String(v||"").replace(/\s+/g," ").trim();
+/* one more shipping per address, not per book. An address still being typed counts as its own. */
+const places=items=>{const s=new Set();items.forEach((it,i)=>(it.send||[]).forEach((a,j)=>s.add(FIELDS.every(f=>!f[2]||tidy(a[f[0]]))?[a.line1,a.line2,a.city,a.state,tidy(a.zip).slice(0,5)].map(tidy).join("|").toLowerCase():i+"."+j)));return s.size;};
+const printed=it=>it.copies+(it.fam||0),sent=it=>(it.send||[]).reduce((s,a)=>s+a.n,0);
+/* fewer copies than before: the last addresses go first, and one copy always stays with the buyer */
+const trim=it=>{let room=printed(it)-1;it.send=(it.send||[]).filter(a=>{a.n=Math.min(a.n,room);room-=a.n;return a.n>0;});return it;};
+const missing=it=>{for(const [i,a] of (it.send||[]).entries())for(const [k,label,need] of FIELDS){const v=tidy(a[k]);if(need&&!v||k==="zip"&&!/^\d{5}(-\d{4})?$/.test(v))return {i,k,label};}return null;};
 /* ---- the same sums as shop/src/price.js ---- */
 function price(items){const gift=it=>G.find(g=>g.id===it.book),main=[];let sub=0;
   items.forEach(it=>{const g=gift(it);for(let c=0;c<(g.bulk?1:it.copies);c++)main.push(cents(g.price));if(g.bulk&&it.fam)sub+=it.fam*cents(g.bulk.reduce((p,t)=>it.fam>=t[0]?t[1]:p,g.bulk[0][1]));});
-  main.sort((a,b)=>b-a).forEach((p,k)=>{sub+=k?p-SHOP.extra_off:p;});const ship=sub>=SHOP.free_at?0:SHOP.ship;return {sub,ship,total:sub+ship,off:Math.max(0,main.length-1)*SHOP.extra_off};}
+  main.sort((a,b)=>b-a).forEach((p,k)=>{sub+=k?p-SHOP.extra_off:p;});const ship=sub>=SHOP.free_at?0:SHOP.ship,away=places(items);return {sub,ship,away,total:sub+ship+away*SHOP.ship,off:Math.max(0,main.length-1)*SHOP.extra_off};}
 /* ---- photos: straightened, turned into a plain JPEG and stripped of where and when they were taken ---- */
 const read=src=>new Promise((ok,no)=>{const im=new Image(),u=typeof src==="string"?src:URL.createObjectURL(src);im.onload=()=>ok(im);im.onerror=()=>no(new Error("One photo couldn't be read. Please pick it again."));im.src=u;});
 async function pack(f){const im=await read(f.file),W=im.naturalWidth,H=im.naturalHeight,k=Math.min(1,Math.sqrt(16e6/(W*H))),cv=document.createElement("canvas");cv.width=Math.round(W*k);cv.height=Math.round(H*k);
@@ -36,34 +46,49 @@ async function send(books,say){
 async function draw(el,cur){
   const kept=await all().catch(()=>[]),sold=!cur||SHOP.sell.includes(cur.g.id);
   let now=null;let why=cur&&cur.g.artUp&&!cur.make().item.art?"Add their drawings first, so there's something to print.":"";
-  let todo=[];if(cur){const m=cur.make();todo=m.todo||[];now=m.item;now.copies=cur.copies||1;}
+  let todo=[];if(cur){const m=cur.make();todo=m.todo||[];now=m.item;cur.copies=cur.copies||(new URLSearchParams(location.search).get("two")==="copy"&&!cur.g.bulk?2:1);now.copies=cur.copies;now.send=cur.send=cur.send||[];trim(now);cur.send=now.send;}
   if(todo.length&&!why)why=`<b>${todo.length===1?"One thing is":todo.length+" things are"} still missing before this book can print:</b></p><ul>${todo.slice(0,8).map(t=>`<li>${esc(t)}</li>`).join("")}${todo.length>8?`<li>and ${todo.length-8} more</li>`:""}</ul><p class="notice">Go back to the book and tap those spots to fill them in. What you've done so far stays on this device for 14 days.`;
   if(!sold&&!kept.length){el.innerHTML=`<div class="ck"><p class="notice"><b>This book isn't on sale yet.</b> You can look through it, and we'll open it for orders when its print pictures are ready.</p></div>`;return;}
   const list=[...kept.map(b=>({b,it:b.item})),...(cur&&sold&&!why?[{it:now}]:[])],p=list.length?price(list.map(x=>x.it)):null;
   if(!cur&&!list.length){el.innerHTML=`<div class="ck"><p>Your order is empty. Very tidy, but nobody gets a book.</p><a class="btn" href="index.html#gifts">Pick a book</a></div>`;return;}
   const n=list.reduce((s,x)=>s+x.it.copies+x.it.fam,0),g=it=>G.find(y=>y.id===it.book);
-  const row=({b,it})=>`<li class="ck-row"><div><b>${esc(it.title)}</b><small>${esc(g(it).name)}${b?"":", the book on this page"}${it.fam?`, with ${it.fam} family ${it.fam===1?"copy":"copies"}`:""}</small></div>${g(it).bulk?"":`<label class="ck-n"><span>Copies</span><select data-copies="${b?b.id:"now"}">${Array.from({length:20},(_,i)=>`<option${i+1===it.copies?" selected":""}>${i+1}</option>`).join("")}</select></label>`}${b?`<button type="button" class="linkish" data-drop="${b.id}">Remove</button>`:""}</li>`;
+  const form=(id,it,a,i)=>`<fieldset class="ck-to" data-to="${id}" data-i="${i}"><legend>${it.send.length>1?`Extra address ${i+1}`:"Where should it go?"}</legend>${printed(it)-1-sent(it)+a.n>1?`<label class="fld"><span>Copies for this address</span><select data-f="n">${Array.from({length:printed(it)-1-sent(it)+a.n},(_,k)=>`<option${k+1===a.n?" selected":""}>${k+1}</option>`).join("")}</select></label>`:""}${FIELDS.map(([k,label])=>`<label class="fld ck-${k}"><span>${label}</span>${k==="state"?`<select data-f="state"><option value="">Pick</option>${STATES.map(s=>`<option${s===a.state?" selected":""}>${s}</option>`).join("")}</select>`:`<input type="text" data-f="${k}" maxlength="${k==="zip"?10:80}"${k==="zip"?' inputmode="numeric"':""} autocomplete="off" value="${esc(a[k])}">`}</label>`).join("")}${it.send.length>1?`<button type="button" class="linkish" data-away="${id}" data-less="${i}">Remove this address</button>`:""}</fieldset>`;
+  const away=(id,it)=>printed(it)<2?"":`<div class="ck-away"><label class="st-ok"><input type="checkbox" data-tick="${id}"${it.send&&it.send.length?" checked":""}> <span>Send ${printed(it)>2?"extra copies":"one copy"} to another address, ${$(SHOP.ship)} shipping${printed(it)>2?" for each address":""}</span></label>${(it.send||[]).map((a,i)=>form(id,it,a,i)).join("")}${it.send&&it.send.length&&sent(it)<printed(it)-1?`<button type="button" class="linkish" data-away="${id}">Add another address, ${$(SHOP.ship)}</button>`:""}</div>`;
+  const sums=()=>{const p=price(list.map(x=>x.it));return `<div><dt>${n} ${n===1?"book":"books"}${p.off?`, with ${$(p.off)} off for the extra ${p.off/SHOP.extra_off===1?"book":"books"}`:""}</dt><dd>${$(p.sub)}</dd></div><div><dt>Shipping in the United States</dt><dd>${p.ship?$(p.ship):"Free"}</dd></div>${p.away?`<div><dt>${p.away} extra ${p.away===1?"address":"addresses"}</dt><dd>${$(p.away*SHOP.ship)}</dd></div>`:""}<div class="st-total"><dt>Total before sales tax</dt><dd>${$(p.total)}</dd></div>`;};
+  const row=({b,it})=>`<li class="ck-row"><div><b>${esc(it.title)}</b><small>${esc(g(it).name)}${b?"":", the book on this page"}${it.fam?`, with ${it.fam} family ${it.fam===1?"copy":"copies"}`:""}</small></div>${g(it).bulk?"":`<label class="ck-n"><span>Copies</span><select data-copies="${b?b.id:"now"}">${Array.from({length:20},(_,i)=>`<option${i+1===it.copies?" selected":""}>${i+1}</option>`).join("")}</select></label>`}${b?`<button type="button" class="linkish" data-drop="${b.id}">Remove</button>`:""}${away(b?b.id:"now",it)}</li>`;
   el.innerHTML=`<section class="ck" aria-labelledby="ck-h"><h2 id="ck-h">Your order</h2>${why?`<p class="notice">${why}</p>`:!sold?`<p class="notice"><b>This book isn't on sale yet</b>, so it isn't in your order.</p>`:""}
     <ul class="ck-list">${list.map(row).join("")}</ul>
-    ${p?`<dl class="facts st-sum"><div><dt>${n} ${n===1?"book":"books"}${p.off?`, with ${$(p.off)} off for the extra ${p.off/SHOP.extra_off===1?"book":"books"}`:""}</dt><dd>${$(p.sub)}</dd></div><div><dt>Shipping in the United States</dt><dd>${p.ship?$(p.ship):"Free"}</dd></div><div class="st-total"><dt>Total before sales tax</dt><dd>${$(p.total)}</dd></div></dl>
+    ${p?`<dl class="facts st-sum">${sums()}</dl>
     <label class="st-ok"><input type="checkbox" id="ck-ok"> <span>I'm an adult, and I may use these photos and words. Chimney Books can use them to make this order, and for nothing else. <a href="help.html#photos">How we keep them</a></span></label>
     <div class="ck-go"><button type="button" class="btn" data-ck="pay">Continue to payment</button>${cur&&sold&&!why?`<button type="button" class="btn ghost" data-ck="more">Add another book, $${SHOP.extra_off/100} off</button>`:cur?"":`<a class="btn ghost" href="index.html#gifts">Add another book, $${SHOP.extra_off/100} off</a>`}</div>
     <p class="ck-say" role="status" aria-live="polite"></p>
-    <p class="notice">You pay now, and nothing prints until you've seen every finished page and said yes. Each book is made for one family, so no returns or refunds once it prints. If we get it wrong, we fix it free. <a href="help.html#changes">Read the policy</a>. Everything in one order ships to one address.</p>`:""}</section>`;
+    <p class="notice">You pay now, and nothing prints until you've seen every finished page and said yes. Each book is made for one family, so no returns or refunds once it prints. If we get it wrong, we fix it free. <a href="help.html#changes">Read the policy</a>. You type your own address on the payment page.</p>`:""}</section>`;
   const say=(t,bad)=>{const s=el.querySelector(".ck-say");if(s){s.textContent=t;s.classList.toggle("bad",!!bad);}};
-  el.onchange=async e=>{const c=e.target.dataset.copies;if(!c)return;const v=+e.target.value;if(c==="now")cur.copies=v;else{const b=kept.find(x=>x.id===+c);b.item.copies=v;await add(b);}draw(el,cur);};
+  /* the book a control belongs to, and keeping what was changed */
+  const of=id=>id==="now"?now:kept.find(x=>x.id===+id).item,keepIt=async id=>{if(id==="now"){cur.copies=now.copies;cur.send=now.send;if(cur.hold)cur.hold({copies:now.copies,send:now.send});}else await add(kept.find(x=>x.id===+id));};
+  const again=async(id,focus)=>{const ok=el.querySelector("#ck-ok").checked;await keepIt(id);await draw(el,cur);const o=el.querySelector("#ck-ok"),f=focus&&el.querySelector(focus);if(o)o.checked=ok;if(f)f.focus();};
+  el.onchange=async e=>{const t=e.target,d=t.dataset;
+    if(d.copies){const it=of(d.copies);it.copies=+t.value;trim(it);return again(d.copies,`[data-copies="${d.copies}"]`);}
+    if(d.tick){const it=of(d.tick);it.send=t.checked?[fresh()]:[];return again(d.tick,t.checked?`[data-to="${d.tick}"] [data-f=name]`:`[data-tick="${d.tick}"]`);}
+    const box=t.closest(".ck-to");if(!box||!d.f)return;const id=box.dataset.to,a=of(id).send[+box.dataset.i];
+    if(d.f==="n"){a.n=+t.value;return again(id,`[data-to="${id}"][data-i="${box.dataset.i}"] [data-f=n]`);}
+    a[d.f]=t.value;await keepIt(id);el.querySelector(".st-sum").innerHTML=sums();};
   el.onclick=async e=>{const d=e.target.closest("[data-drop]");if(d){await drop(+d.dataset.drop);await all();draw(el,cur);return;}
+    const w=e.target.closest("[data-away]");if(w){const id=w.dataset.away,it=of(id);if(w.dataset.less)it.send.splice(+w.dataset.less,1);else it.send.push(fresh());return again(id,`[data-to="${id}"][data-i="${w.dataset.less?0:it.send.length-1}"] [data-f=name]`);}
     const b=e.target.closest("[data-ck]");if(!b||el.dataset.busy)return;
+    if(b.dataset.ck==="pay")for(const x of list){const m=missing(x.it);if(m){say(m.k==="zip"?"The extra address needs a ZIP code with 5 numbers.":`The extra address still needs this: ${m.label}.`,true);el.querySelector(`[data-to="${x.b?x.b.id:"now"}"][data-i="${m.i}"] [data-f=${m.k}]`).focus();return;}}
     if(b.dataset.ck==="pay"&&!el.querySelector("#ck-ok").checked){say("Please tick the box about the photos first.",true);el.querySelector("#ck-ok").focus();return;}
     el.dataset.busy="1";b.disabled=true;
-    try{const books=kept.slice();if(cur&&sold&&!why){if(cur.g.team)await (await HHTeam.link()).close(cur.g.id);say("Getting your photos ready…");const f=await finish(cur.make());f.item.copies=cur.copies||1;
+    try{const books=kept.slice();if(cur&&sold&&!why){if(cur.g.team)await (await HHTeam.link()).close(cur.g.id);say("Getting your photos ready…");const f=await finish(cur.make());f.item.copies=cur.copies;f.item.send=cur.send;
         if(b.dataset.ck==="more"){await add(f);await all();location.href="index.html#gifts";return;}
         books.push(f);}
       await send(books,say);}
     catch(x){say(x.message||"Something went wrong. Please try again.",true);}
     delete el.dataset.busy;b.disabled=false;};
 }
-window.HHOrder={mount:(el,cur)=>{if(el)draw(el,cur);},empty,price,api};
+/* copies and addresses survive a step back to the book, which builds this box again */
+const held={};
+window.HHOrder={mount:(el,cur)=>{if(el)draw(el,Object.assign({hold:v=>{held[cur.g.id]=v;}},held[cur.g.id],cur));},empty,price,api};
 const cart=document.getElementById("cart");if(cart)draw(cart,null);
 /* back from the payment page with the back button: show the page as it is now, not frozen mid-send */
 addEventListener("pageshow",e=>{if(e.persisted)location.reload();});

@@ -6,7 +6,7 @@
  styles:window.HHArtBook&&HHArtBook.STYLES,pages:window.HHArtBook&&HHArtBook.pages,
  spreads:[
   [{t:"back",quote:"“She is rainbow because she ate a rainbow.”",who:"{Kid}, age {Age}, about Rainbow Cat"},
-   {t:"cover",art:"art-rocket",c:"red",by:"{Grade}, by {Kid}, age {Age}",alt:"A child's painting of a red rocket with yellow flames and three stars"}],
+   {t:"cover",art:"art-dino",c:"green",by:"{Grade}, by {Kid}, age {Age}",alt:"A child's crayon drawing of a green dinosaur wearing a taco"}],
   [{t:"title",sub:"The {Grade} collection"},
    {t:"note",lines:["Everything here came home in a backpack, sometimes folded, once with a bite out of it.","We kept the art and let the paper go.","Titles and words are {Kid}’s own. The little notes are ours."]}],
   [{t:"piece",src:"art-cat",c:"purple",title:"Rainbow Cat",note:"Curators confirm this is the only known cat that eats rainbows. She looks very well fed.",when:"September",said:"“She is rainbow because she ate a rainbow.”"},

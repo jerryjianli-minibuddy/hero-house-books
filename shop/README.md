@@ -21,6 +21,10 @@ The site stays the plain files in this repository. This folder adds the part tha
 | `pages/` | the cart, the customer's order page and `orders.html` |
 | `orders.mjs` | Claude's side of an order. Needs `SHOP_URL` and `SHOP_KEY` in the environment |
 
+## A copy for another address
+
+With two or more copies of a book, the customer can send some of them to other addresses (`send` on the book, checked in `src/send.js`). Each address is one more box and one more shipping (`ship` in `config.json`), also when the order ships free; two books for the same address count once. The address is typed in our own cart, because Stripe's page asks for only one. It shows on the customer's order page and on `orders.html`, and `orders.mjs pull` writes `boxes.txt`: which copies go in which box. Order one shipment per box, and give `shipped` one tracking link for each. Extra addresses are deleted with the photos. Stripe Tax works out the tax from the buyer's address only: ask whoever does the taxes before `TAX` goes on.
+
 ## One link for the whole team
 
 The coach and class books can be filled in by many families. `src/teams.js` keeps the pages until the book is ordered; the pages people see are `join.html` and `team.html` in the site's own files (`assets/team-link.js`). On the plain test site `assets/team-demo.js` answers the same calls inside one browser.
@@ -44,6 +48,7 @@ These numbers are also written in `help.html` by `build.mjs`. Change both togeth
     npm run dev                       # http://localhost:8787
     npm test                          # the service, with a pretend Stripe
     node test/browser.mjs /tmp/t      # a whole order on a phone, while dev runs
+    node test/address.mjs /tmp/a      # a copy for another address, phone and computer
 
 ## Opening for real (each line needs Jian's yes)
 

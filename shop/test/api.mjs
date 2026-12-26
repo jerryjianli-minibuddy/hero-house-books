@@ -20,10 +20,17 @@ const jpg=(k=2000)=>{const a=new Uint8Array(k);a.set([0xff,0xd8,0xff,0xe0]);retu
 const item=(book,more={})=>({book,title:'T',lang:'en',copies:1,answers:{Kid:'Nora'},...more}),order=(items,files=[])=>({adult:true,items,files});
 /* ---- demo ---- */
 {const {mf,db,call}=await make({MODE:'demo'});const P=async(items)=>{await db.prepare("UPDATE orders SET who='x'").run();return (await call('POST','orders',{body:order(items)})).j;};
-  let r=await P([item('keys-asleep')]);ok(r.subtotal===3999&&r.shipping===790,'one book '+JSON.stringify(r));
+  let r=await P([item('keys-asleep')]);ok(r.subtotal===3999&&r.shipping===690,'one book '+JSON.stringify(r));
   r=await P([item('keys-asleep',{copies:2})]);ok(r.subtotal===6998&&r.shipping===0,'two books');
   r=await P([item('keys-asleep'),item('fridge-gallery')]);ok(r.subtotal===5499+2999&&r.shipping===0,'dearest first');
   r=await P([item('keys-asleep',{copies:3})]);ok(r.subtotal===9997,'three books');
+  /* an extra copy to another address: one more shipping each, also when the order ships free */
+  const to=(more={})=>({n:1,name:'Grandma',line1:'2 Oak Ave',line2:'',city:'Reno',state:'NV',zip:'89501',...more}),two=(send,copies=2)=>item('keys-asleep',{copies,send});
+  r=await P([two([to()])]);ok(r.subtotal===6998&&r.shipping===690,'free shipping plus one address '+JSON.stringify(r));
+  r=await P([two([to(),to({line1:'9 Elm St'})],3)]);ok(r.shipping===1380,'two addresses');
+  r=await P([two([to()]),item('goat-reason',{copies:2,send:[to({line1:' 2  oak ave',zip:'89501-1234'})]})]);ok(r.shipping===690,'two books to one address are one box');
+  for(const [send,copies,why] of [[[to()],1,'no extra copy'],[[to({n:2})],2,'every copy sent away'],[[to({n:0})],2,'zero copies'],[[to({name:' '})],2,'no name'],[[to({state:'ZZ'})],2,'odd state'],[[to({zip:'123'})],2,'short ZIP'],[[to({line1:'x'.repeat(81)})],2,'long street'],['x',2,'not a list'],[[null],2,'empty address']])
+    ok((await call('POST','orders',{body:order([two(send,copies)])})).s===400,'extra address refused: '+why);
   ok((await call('POST','orders',{body:{...order([item('keys-asleep')]),adult:false}})).s===400,'no consent');
   ok((await call('POST','orders',{body:order([item('night-shift')])})).s===400,'a book not on sale');
   ok((await call('POST','orders',{body:order([item('__proto__')])})).s===400,'odd book id');
@@ -34,7 +41,7 @@ const item=(book,more={})=>({book,title:'T',lang:'en',copies:1,answers:{Kid:'Nor
   ok((await call('POST','orders',{body:'nope'})).s===400,'not json');
   ok((await call('POST','orders',{body:order([item('keys-asleep')]),h:{origin:'https://evil.test'}})).s===403,'another site');
   await db.prepare("UPDATE orders SET who='x'").run();
-  const img=jpg(),o=(await call('POST','orders',{body:order([item('goat-reason',{photos:{tree:{crop:{x:0,y:0,w:1,h:1}}},words:{ded:'Hi'}})],[{k:'0-p-tree',size:img.length}])})).j,key=o.token,A='orders/'+o.id;
+  const img=jpg(),o=(await call('POST','orders',{body:order([item('goat-reason',{copies:2,send:[to()],photos:{tree:{crop:{x:0,y:0,w:1,h:1}}},words:{ded:'Hi'}})],[{k:'0-p-tree',size:img.length}])})).j,key=o.token,A='orders/'+o.id;
   ok(/^CB-[A-Z0-9]{8}$/.test(o.id)&&/^[0-9a-f]{40}$/.test(key),'id and token');
   ok((await call('GET',A,{key:'0'.repeat(40)})).s===404,'wrong link');ok((await call('GET',A)).s===404,'no link');
   ok((await call('POST',A+'/pay',{key})).s===409,'pay before the photos');
@@ -50,7 +57,7 @@ const item=(book,more={})=>({book,title:'T',lang:'en',copies:1,answers:{Kid:'Nor
   const ak='admin-key',B='admin/'+o.id;
   ok((await call('GET','admin')).s===401&&(await call('GET','admin',{key:'x'})).s===401&&(await call('GET','admin',{key})).s===401,'orders list is locked');
   ok((await call('GET','admin',{key:ak})).j.length===1,'only paid orders are listed');
-  const d=(await call('GET',B,{key:ak})).j;ok(d.items[0].words.ded==='Hi'&&d.files.length===1&&d.mail.subject,'order detail');
+  const d=(await call('GET',B,{key:ak})).j;ok(d.items[0].send[0].line1==='2 Oak Ave'&&(await call('GET',A,{key})).j.items[0].send[0].name==='Grandma','the address reaches the order page and the shop');ok(d.items[0].words.ded==='Hi'&&d.files.length===1&&d.mail.subject,'order detail');
   ok((await call('GET',`${B}/photos/0-p-tree`,{key:ak})).b.equals(Buffer.from(img)),'photo comes back whole');
   ok((await call('POST',B+'/status',{key:ak,body:{to:'printing'}})).s===409,"can't print without the yes");
   ok((await call('POST',B+'/status',{key:ak,body:{to:'proof',pages:2}})).s===409,'missing pages');
@@ -66,7 +73,8 @@ const item=(book,more={})=>({book,title:'T',lang:'en',copies:1,answers:{Kid:'Nor
   ok((await call('POST',A+'/answer',{key,body:{change:'wait',rev:2}})).s===409,'no change after yes');
   ok((await call('POST',B+'/status',{key:ak,body:{to:'printing'}})).s===200,'printing');
   ok((await call('POST',B+'/status',{key:ak,body:{to:'shipped',tracking:'javascript:alert(1)'}})).s===400,'odd tracking link');
-  ok((await call('POST',B+'/status',{key:ak,body:{to:'shipped',tracking:'https://ups.com/1'}})).s===200,'shipped');
+  ok((await call('POST',B+'/status',{key:ak,body:{to:'shipped',tracking:'https://ups.com/1 javascript:x'}})).s===400,'one odd link of two');
+  ok((await call('POST',B+'/status',{key:ak,body:{to:'shipped',tracking:'https://ups.com/1\nhttps://ups.com/2'}})).j.mail.text.includes('each box here:\nhttps://ups.com/1\nhttps://ups.com/2'),'shipped in two boxes');
   /* cleaning up */
   const r2=await mf.getR2Bucket('FILES'),left=async()=>(await r2.list({prefix:o.id+'/'})).objects.length,cron=async()=>{const w=await mf.getWorker();await w.scheduled({cron:'17 9 * * *'});};
   await cron();ok(await left()===2,'nothing deleted early: '+await left());
@@ -74,21 +82,21 @@ const item=(book,more={})=>({book,title:'T',lang:'en',copies:1,answers:{Kid:'Nor
   const dr=(await call('POST','orders',{body:order([item('keys-asleep')],[{k:'0-p-x',size:2000}])})).j;await call('PUT',`orders/${dr.id}/photos/0-p-x`,{key:dr.token,body:img});await db.prepare('UPDATE orders SET created=created-4*864e5 WHERE id=?').bind(dr.id).run();
   await cron();ok(await left()===0,'photos deleted after 60 days');
   ok(!(await db.prepare('SELECT id FROM orders WHERE id=?').bind(dr.id).first())&&!(await r2.list({prefix:dr.id})).objects.length,'unpaid order deleted');
-  const c=await db.prepare('SELECT items,name FROM orders WHERE id=?').bind(o.id).first();ok(!c.items.includes('Nora')&&!c.items.includes('Hi')&&c.name,"family's words deleted, the sale is kept: "+c.items);
+  const c=await db.prepare('SELECT items,name FROM orders WHERE id=?').bind(o.id).first();ok(!c.items.includes('Nora')&&!c.items.includes('Hi')&&!c.items.includes('Oak')&&c.name,"family's words deleted, the sale is kept: "+c.items);
   let lim=0;for(let i=0;i<14;i++)lim=(await call('POST','orders',{body:order([item('keys-asleep')]),h:{'cf-connecting-ip':'9.9.9.9'}})).s;ok(lim===429,'floods are stopped');
   await mf.dispose();}
 /* ---- live, with pretend Stripe ---- */
 {const {mf,db,call}=await make({MODE:'live',STRIPE_KEY:'sk_x',STRIPE_HOOK:'whsec_x',STRIPE_API:`http://127.0.0.1:${stripe.address().port}`});
   const hook=async(e,{secret='whsec_x',t=Math.floor(Date.now()/1000)}={})=>{const raw=JSON.stringify(e);return call('POST','stripe/hook',{body:raw,h:{'stripe-signature':`t=${t},v1=${crypto.createHmac('sha256',secret).update(t+'.'+raw).digest('hex')}`}});};
-  const o=(await call('POST','orders',{body:order([item('keys-asleep'),item('fridge-gallery')])})).j,key=o.token,A='orders/'+o.id,p=await call('POST',A+'/pay',{key});
+  const o=(await call('POST','orders',{body:order([item('keys-asleep',{copies:2,send:[{n:1,name:'Grandma',line1:'2 Oak Ave',city:'Reno',state:'NV',zip:'89501'}]}),item('fridge-gallery')])})).j,key=o.token,A='orders/'+o.id,p=await call('POST',A+'/pay',{key});
   ok(p.j.url.startsWith('https://checkout.stripe.com/'),'goes to Stripe');ok((await call('POST',A+'/demo-pay',{key})).s===404,'no pretend payment in the live shop');
-  const f=asked.f;ok(f.get('line_items[0][price_data][unit_amount]')==='5499'&&f.get('line_items[1][price_data][unit_amount]')==='2999'&&f.get('automatic_tax[enabled]')==='true'&&f.get('shipping_address_collection[allowed_countries][0]')==='US'&&f.get('payment_intent_data[metadata][order]')===o.id&&asked.h['stripe-version'].startsWith('2026'),'what Stripe is told '+f);
-  ok(![...f.values()].some(v=>v.includes(key)||v.includes('Nora')),"Stripe never sees the child's name or the private link");
+  const f=asked.f;ok(f.get('line_items[0][price_data][unit_amount]')==='5499'&&f.get('line_items[1][price_data][unit_amount]')==='2999'&&f.get('line_items[1][quantity]')==='2'&&f.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]')==='690'&&f.get('shipping_options[0][shipping_rate_data][display_name]')==='Shipping, with 1 extra address'&&f.get('automatic_tax[enabled]')==='true'&&f.get('shipping_address_collection[allowed_countries][0]')==='US'&&f.get('payment_intent_data[metadata][order]')===o.id&&asked.h['stripe-version'].startsWith('2026'),'what Stripe is told '+f);
+  ok(![...f.values()].some(v=>v.includes(key)||v.includes('Nora')||v.includes('Oak')),"Stripe never sees the child's name or the private link");
   const id=Object.keys(sessions).pop(),ev={type:'checkout.session.completed',data:{object:{id}}};
   ok((await hook(ev,{secret:'wrong'})).s===400,'forged message');ok((await hook(ev,{t:Math.floor(Date.now()/1000)-900})).s===400,'old message');
   change=x=>({...x,payment_status:'unpaid'});await hook(ev);ok((await call('GET',A,{key})).j.status==='draft','unpaid stays unpaid');
   change=x=>({...x,amount_subtotal:100});ok((await hook(ev)).s===500&&(await call('GET',A,{key})).j.status==='draft','wrong amount stops');
-  change=x=>x;ok((await hook(ev)).s===200,'paid message');await hook(ev);const g=(await call('GET',A,{key})).j;ok(g.status==='paid'&&g.paid===8798&&g.tax===300&&g.address.city==='Fresno','paid once: '+JSON.stringify(g));
+  change=x=>x;ok((await hook(ev)).s===200,'paid message');await hook(ev);const g=(await call('GET',A,{key})).j;ok(g.status==='paid'&&g.paid===8498+2999+690+300&&g.tax===300&&g.address.city==='Fresno','paid once: '+JSON.stringify(g));
   ok((await db.prepare("SELECT count(*) n FROM log WHERE order_id=? AND what='paid'").bind(o.id).first()).n===1,'the same message twice counts once');
   await hook({type:'charge.refunded',data:{object:{refunded:false,payment_intent:'pi_'+id}}});ok((await call('GET',A,{key})).j.status==='paid','part refund changes nothing');
   await hook({type:'charge.refunded',data:{object:{refunded:true,payment_intent:'pi_'+id}}});ok((await call('GET',A,{key})).j.status==='refunded','refund');

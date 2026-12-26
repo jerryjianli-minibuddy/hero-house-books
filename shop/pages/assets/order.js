@@ -8,9 +8,9 @@ else{id=q.get("id")||"";tok=mine[id]||"";}
 const auth={authorization:"Bearer "+tok},api=(p,o={})=>HHOrder.api(`orders/${id}${p}`,Object.assign({},o,{headers:Object.assign({"content-type":"application/json"},auth)}));
 const STEPS=[["paid","Paid"],["proof","You look it over"],["approved","You said yes"],["printing","At the printer"],["shipped","On its way"]],AT={paid:0,change:1,proof:1,approved:2,printing:3,shipped:4};
 const TALK={paid:["Thank you. We've started on your book.","We lay out every page and check it. Then we email you to look through it. Nothing prints until you say yes."],
-  proof:["Your book is ready to look through.","These are the pages exactly as they will print. Read every name out loud. When it's right, tell us yes at the bottom."],
+  proof:["Your book is ready to look through.","These are the pages exactly as they will print. Read every name out loud, even if people look at you. When it's right, tell us yes at the bottom."],
   change:["We're making your change.","We'll email you as soon as the new pages are ready. Nothing prints until you say yes to them."],
-  approved:["You said yes.","Your book goes to the printer next. It can't be changed from here."],printing:["Your book is at the printer.","We'll email you when it ships."],
+  approved:["You said yes.","Your book goes to the printer next. It can't be changed from here."],printing:["Your book is at the printer.","We'll email you when it ships. Now comes the hard part: not telling anybody."],
   shipped:["Your book is on its way.","If anything is wrong with it, send us a photo within 14 days of getting it."],refunded:["This order was refunded.","The money goes back to the card you paid with."]};
 let shown=[];
 async function show(o){

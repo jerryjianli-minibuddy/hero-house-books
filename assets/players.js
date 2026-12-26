@@ -81,17 +81,17 @@ const has=s=>!!SPORTS[s],look=v=>/^([gb][1-6]|m1|w1)[a-e]?$/.test(v||"")?v.slice
 const grown=v=>/^[mw]/.test(v),kids=Object.keys(HEADS).filter(k=>!grown(k));
 /* the made-up people in our example, already cut out: faces/<name>.webp */
 const FACES={
- dan:{r:.772,chin:1,mid:.489,tall:1.277,tone:"rgb(220,172,132)",neck:[222,170,151]},
- zoe:{r:1.112,chin:.953,mid:.451,tall:1.385,tone:"rgb(217,169,128)",neck:[215,159,130]},
- mateo:{r:.97,chin:1,mid:.502,tall:1.421,tone:"rgb(219,171,131)",neck:[224,169,135]},
- owen:{r:.822,chin:1,mid:.483,tall:1.445,tone:"rgb(220,173,133)",neck:[225,175,156]},
- priya:{r:.954,chin:.954,mid:.504,tall:1.384,tone:"rgb(216,167,126)",neck:[215,154,115]},
- theo:{r:.836,chin:.999,mid:.468,tall:1.452,tone:"rgb(219,171,130)",neck:[213,170,156]},
- sam:{r:.823,chin:.999,mid:.499,tall:1.356,tone:"rgb(219,171,130)",neck:[222,165,133]},
- lily:{r:.877,chin:.953,mid:.475,tall:1.361,tone:"rgb(219,172,132)",neck:[221,168,140]},
- jamal:{r:.75,chin:.999,mid:.482,tall:1.336,tone:"rgb(203,151,111)",neck:[174,116,93]},
- nora:{r:1.162,chin:.953,mid:.495,tall:1.405,tone:"rgb(219,171,130)",neck:[219,168,147]},
- ava:{r:1.039,chin:.952,mid:.507,tall:1.348,tone:"rgb(219,171,131)",neck:[225,168,136]}};
+ dan:{r:.723,chin:.982,mid:.502,tall:1.298,tone:"rgb(219,171,130)",neck:[219,161,140]},
+ zoe:{r:1.058,chin:.991,mid:.495,tall:1.281,tone:"rgb(214,164,123)",neck:[205,146,117]},
+ mateo:{r:.936,chin:.992,mid:.495,tall:1.421,tone:"rgb(218,170,130)",neck:[221,164,129]},
+ owen:{r:.813,chin:.991,mid:.486,tall:1.425,tone:"rgb(220,173,132)",neck:[223,174,155]},
+ priya:{r:.967,chin:.986,mid:.502,tall:1.362,tone:"rgb(215,166,125)",neck:[214,152,112]},
+ theo:{r:.797,chin:.994,mid:.496,tall:1.51,tone:"rgb(214,165,124)",neck:[199,143,124]},
+ sam:{r:.808,chin:.992,mid:.497,tall:1.347,tone:"rgb(219,171,130)",neck:[222,164,133]},
+ lily:{r:.879,chin:.985,mid:.502,tall:1.343,tone:"rgb(215,166,126)",neck:[210,154,123]},
+ jamal:{r:.727,chin:.989,mid:.495,tall:1.362,tone:"rgb(196,145,105)",neck:[163,105,79]},
+ nora:{r:1.211,chin:.978,mid:.497,tall:1.372,tone:"rgb(218,170,129)",neck:[216,165,143]},
+ ava:{r:1.01,chin:.985,mid:.5,tall:1.334,tone:"rgb(218,170,130)",neck:[223,165,132]}};
 const lay=(f,k,c,nk)=>`<i${nk?` data-neck="${nk}"`:""} style="background:${nk?shade(nk):c};-webkit-mask-image:url('${HERE}${f}-${k}.webp');mask-image:url('${HERE}${f}-${k}.webp')"></i>`;
 const head=v=>`${lay(v,"s",SKIN)}<img src="${HERE}${v.slice(0,2)}.webp" alt="">`;
 /* the name fills the chest: one line, or two when it is long and has a space */

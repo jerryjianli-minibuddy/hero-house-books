@@ -62,9 +62,10 @@ async function paper(X,on,w,h,f,b,egg,colors){const S=f.s;
 /* the face in an egg: x, y its middle, k how tall */
 function egg(X,w,h,x,y,k,why,colors){const on=new Uint8Array(w*h);for(let v=0;v<h;v++){const q=HHPhotos.egg((v-y)/k+.5)*k;if(q>0)for(let u=Math.max(0,Math.ceil(x-q));u<Math.min(w,x+q);u++)on[v*w+u]=1;}
   const S=k*.96/1.44;return paper(X,on,w,h,{x,y:y+.48*k-.52*S,s:S},.3*S,why,colors);}
-const N=760;
+/* the printed page gets more detail than the screen */
+const N=window.HHPrintRun?1140:760;
 async function make(url){
-  const im=new Image();im.src=url;await im.decode();const k=Math.min(1,1100/Math.max(im.naturalWidth,im.naturalHeight)),A=sheet(Math.round(im.naturalWidth*k),Math.round(im.naturalHeight*k)),c=A.canvas,w=c.width,h=c.height;A.drawImage(im,0,0,w,h);
+  const im=new Image();im.src=url;await im.decode();const k=Math.min(1,1.45*N/Math.max(im.naturalWidth,im.naturalHeight)),A=sheet(Math.round(im.naturalWidth*k),Math.round(im.naturalHeight*k)),c=A.canvas,w=c.width,h=c.height;A.drawImage(im,0,0,w,h);
   /* the parent has fitted it already: nothing but paper outside the egg */
   {const d=A.getImageData(0,0,w,h).data;let bad=0,all=0;for(let y=2;y<h;y+=9)for(let x=2;x<w;x+=9){if(Math.abs(x/w-.5)<HHPhotos.egg(y/h)+.03)continue;all++;const i=(y*w+x)*4;if(Math.abs(d[i]-255)+Math.abs(d[i+1]-253)+Math.abs(d[i+2]-247)>18)bad++;}
    if(Math.abs(w-h)<3&&all>50&&bad<all*.02)return egg(A,w,h,w/2,h/2,h,"parent",tone(A,{x:w/2,y:h*.53,s:h*.6}));}

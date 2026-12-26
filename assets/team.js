@@ -18,13 +18,13 @@ const TEAM={one:"player",many:"players",cap:"Player",all:"team",roster:"The play
    say = the words on the order page: what the group note says, what the counter counts, the page's heading */
 const KINDS={
  titles:{keys:[["n",24,"i","First name","First names only."],["t",36,"i","Their title","Funny, true and kind."],["y",90,"t","How they earned it","One line the whole team will recognize."],["q",130,"t","What they want to tell {Coach}","In their own words. Leave it empty and we write a short thank-you."]],
-  toon:true,photo:{ratio:1,inch:3.3,aim:"head"},aim:true,need:"title",note:"A page for every kid: their real head on a cartoon player, a title, and their own words to {Coach}. Add one photo of each face.",head:"The players and the season",idea:"Give me title ideas"},
+  toon:true,photo:{ratio:1,inch:4.2,aim:"head"},aim:true,need:"title",note:"A page for every kid: their real head on a cartoon player, a title, and their own words to {Coach}. Add one photo of each face.",head:"The players and the season",idea:"Give me title ideas"},
  rules:{keys:[["n",24,"i","First name","First names only."],["t",60,"i","The rule","It doesn’t have to be about the sport."],["y",110,"t","How they learned it","The way they’d say it."]],
-  toon:true,photo:{ratio:1,inch:2.6,aim:"head"},aim:true,need:"rule",note:"One rule from each player, the way they’d say it. Add a photo of each face, and the real heads go on the cartoon team.",head:"The rules and the season",idea:"Give me rule ideas"},
+  toon:true,photo:{ratio:1,inch:2.9,aim:"head"},aim:true,need:"rule",note:"One rule from each player, the way they’d say it. Add a photo of each face, and the real heads go on the cartoon team.",head:"The rules and the season",idea:"Give me rule ideas"},
  home:{keys:[["n",24,"i","First name","First names only."],["t",140,"t","What happens at home","Something small that {Coach} would never see."],["y",36,"i","Who’s telling it","Like: his grandmother"]],
   toon:true,photo:{ratio:1.6,inch:8.6,box:"8/5"},need:"story from home",note:"One small thing that happens at home because of {Coach}, told by whoever saw it.",head:"The stories from home"},
  story:{keys:[["n",24,"i","First name","Everybody gets a line in the story."],["t",60,"i","Their line on the list","Leave it empty and we write one."],["q",130,"t","What they want to tell {Coach}","In their own words. Leave it empty and we write a short thank-you."]],
-  toon:true,photo:{ratio:1,inch:1.6,aim:"head"},aim:true,need:"",note:"The story needs everybody’s first name. A photo of each face puts the real kids next to what they say to {Coach}.",head:"The team",idea:"Give me other lines"},
+  toon:true,photo:{ratio:1,inch:1.8,aim:"head"},aim:true,need:"",note:"The story needs everybody’s first name. A photo of each face puts the real kids next to what they say to {Coach}.",head:"The team",idea:"Give me other lines"},
  here:{max:30,u:CLASS,keys:[["n",24,"i","First name","The name you’d call out loud."],["t",130,"t","“I was here when…”","One small thing they saw, in their words. Start with “I” to write the whole sentence yourself."],["y",32,"i","How they answer the roll","Leave it empty and the page says “Here.”"]],
   photo:{ratio:1,inch:3},need:"memory",note:"One line from each child that finishes “I was here when…” Photos are a bonus.",head:"The roll and the year",idea:"Give me ideas"},
  tell:{max:30,u:CLASS,keys:[["n",24,"i","First name","First names only."],["t",80,"t","“Can I tell you something?”","What they’d raise a hand to say. It doesn’t have to be about school."],["y",120,"t","“Also…”","The thing they’d want {Coach} to know. This one can be quiet."]],
@@ -46,7 +46,7 @@ const vars=o=>{o.Size=String(size(o));o.Count=WORD[size(o)];o.Next=String(size(o
 /* ---------- the spots ---------- */
 const PH={chip:"Your photo"};
 function spots(book){const S={cover:[],team:[],season:[],last:[]};let ph=0;const W={opt:true,open:true};
-  const K=kind(book),U=uOf(K);if(K.toon)S.team.push({k:"h0",n:0,max:3,opt:true,hide:true,name:"The cartoon coach",note:"",def:book.coach||""},{k:"f0",n:0,ratio:1,inch:2.4,aim:"head",art:true,...PH,src:null,name:"{Coach}’s face",note:"Facing the camera, with all the hair in the picture. It goes on the cartoon coach."});
+  const K=kind(book),U=uOf(K);if(K.toon)S.team.push({k:"h0",n:0,max:3,opt:true,hide:true,name:"The cartoon coach",note:"",def:book.coach||""},{k:"f0",n:0,ratio:1,inch:2.7,aim:"head",art:true,...PH,src:null,name:"{Coach}’s face",note:"Facing the camera, with all the hair in the picture. It goes on the cartoon coach."});
   for(let n=1;n<=maxOf(K);n++){const d=book.players[n-1]||[];
     if(K.toon)S.team.push({k:"h"+n,n,max:3,opt:true,hide:true,name:"Cartoon head",note:"",def:d[4]||""});
     if(K.photo)S.team.push({k:"f"+n,n,...K.photo,art:true,...PH,src:d[0]&&book.pics!=null?book.pics+"p"+n:null,name:`${U.cap} ${n}’s photo`,note:K.aim?"One kid, facing the camera, with all the hair in the picture. No photo? Pick a cartoon head instead.":"Leave it out and the page has a big first letter instead."});

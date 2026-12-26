@@ -1411,7 +1411,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  mix:[["g"],["b"],["g","b"],["b","g"],["b","b"],["g","g"],["g","b","b"],["b","g","b"],["b","b","g"],["g","g","b"],["g","b","g"],["b","g","g"],["b","b","b"],["g","g","g"]],
  tags:["kids","parents"], forLine:"For a family that goes places together", card:"lake",
  tagline:"Dad is taking everybody to see the Statue of Liberty, first thing in the morning. It takes until sunset. He says they were never lost. Your kids check his facts, and theirs are all true.",
- price:39.99, priceNote:"Comic book hardcover, 34 pages",
+ price:39.99, priceNote:"Comic book hardcover, 36 pages",
  pair:[["A copy for the grandparents","The same day, for the house the kids visit most."],["One for the cousins","The same day, with their names in it."]],
  facts:[["Who buys it","Families who have been to New York, or are about to go"],["The moment","Before a trip, after a trip, Father’s Day, a birthday"],["Best for kids aged","5 to 11"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["holidays","birthday","just","fathers"],to:["child","family"],from:["me","family","mekids"],ages:[5,11]},

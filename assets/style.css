@@ -2259,7 +2259,7 @@ html.motion-full .hs-ctas{animation:fadeUp .8s .5s var(--ease-out) both}
 .bk-doctor-now .page.wide-r:has(img[src*="/r2"]) .wt.at-tr{left:10%;right:6%}
 .bk-doctor-now .page:has(img[src*="/r2"]) .wt{top:4.2%;font-size:.92em;color:#1f2430}
 .bk-doctor-now .page.wide-r:has(img[src*="/r15"]) .wt.at-tr{right:6%}
-.bk-doctor-now .page.wide-r:has(img[src*="/r12"]) .wt.at-tr{left:9%;right:10%}
+.bk-doctor-now .page.wide-r:has(img[src*="/r12"]) .wt.at-tr{left:9%;right:7%;top:4.2%;font-size:.9em;gap:.35em}
 .bk-doctor-now .page.wide-r:has(img[src*="/r12"]) .wt.at-tr p:last-child{margin-right:19%}
 .bk-needs-something{--bb-hot:#c2410c}
 .bk-needs-something.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}

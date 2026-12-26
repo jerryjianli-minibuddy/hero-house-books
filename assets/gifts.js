@@ -521,7 +521,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{cls:"bd-dark",html:`<p><i>Click,</i> went the light.</p>`},{cls:"bd-dark",html:`<p>{A} went to the door.</p><p>And {A} stopped.</p>`}],
   [{img:"w6",lay:"s",wide:"l"},{img:"w6",lay:"s",wide:"r"}],
   [{img:"w7",lay:"s"},{cls:"bd-dark",html:`<p>And {A} waved back.</p>`}],
-  [{img:"w8",lay:"s",tags:[{t:"{Kid}",x:17.6,y:37.4,w:12.5,h:7,ink:"#1d4668",f:"print"}]},{cls:"bd-dark",html:`<p>{Night}, {Kid}.</p>`}]
+  [{img:"w8",lay:"s",tags:[{t:"{Kid}",x:17.4,y:34.3,w:15.2,h:6,ink:"#1d4668",f:"print"}]},{cls:"bd-dark",html:`<p>{Night}, {Kid}.</p>`}]
  ]}},
  {id:"good-dad", bed:true, back:"It isn't dropping. It's training.", backEs:"No se le cae. Está entrenando a alguien.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same story, with their name in it."], photo:"The book Good Dad! on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"Good Dad!", short:"Good Dad!",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 0 to 2", card:"kidSun",

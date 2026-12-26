@@ -69,7 +69,10 @@ def cover(photo):
         hole = Image.new('L', p.size, 0); h = C['w'] * 1456 / 1464; x, y = C['x'] + C['w'] * .07, C['y'] - h + h * .07
         ImageDraw.Draw(hole).rectangle((x * U, y * U, (x + C['w'] * .85) * U, (y + h * .86) * U), fill=255); p.putalpha(hole.point(lambda v: 255 - v))
     put(p, 'frame', C['x'], C['y'], C['w'])
-    for n, x in (('wave-9', 9.5), ('wave-1', 25), ('wave-15', 40), ('wave-10', 57), ('wave-4', 74)): put(p, n, x, 100, get(n).width / 28.16)
+    for n, x in (('wave-9', 8), ('wave-1', 27), ('wave-15', 42), ('wave-10', 61), ('wave-4', 76)):
+        # 6.5 units higher than on the pages, so the faces stay above the fold; the bodies go on below, in the part that folds over
+        m = get(n); w = m.width / 28.16 * 1.2; h = w * m.height / m.width; m = m.resize((round(w * U), round(h * U)), Image.LANCZOS); y = round((94 - h) * U)
+        t = Image.new('RGBA', p.size); r = m.crop((0, m.height - 3, m.width, m.height - 2)); t.paste(r.resize((m.width, PX - y - m.height + 3)), (round(x * U), y + m.height - 3)); t.paste(m.crop((0, 0, m.width, m.height - 2)), (round(x * U), y)); p.alpha_composite(t)
     return p
 save(cover(False).convert('RGB'), 'cover'); save(cover(True), 'cover-fr')
 h = C['w'] * 1456 / 1464; print('cover win', [round(v, 2) for v in (C['x'] + C['w'] * .0765, C['y'] - h + h * .0762, C['w'] * .8388, h * .8503)])

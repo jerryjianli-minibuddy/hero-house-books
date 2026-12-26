@@ -2309,6 +2309,9 @@ html.motion-full .hs-ctas{animation:fadeUp .8s .5s var(--ease-out) both}
 .bk-doctor-now .page.wide-r:has(img[src*="/r15"]) .wt.at-tr{right:6%}
 .bk-doctor-now .page.wide-r:has(img[src*="/r12"]) .wt.at-tr{left:9%;right:7%;top:4.2%;font-size:.9em;gap:.35em}
 .bk-doctor-now .page.wide-r:has(img[src*="/r12"]) .wt.at-tr p:last-child{margin-right:19%}
+/* Two separate pictures side by side: in print each one fills its own page up to the cut edge, so no sliver of the other shows in the fold */
+.ppg.bk-doctor-now .spread .page:is(.wide-l,.wide-r):has(img[src*="/r12"])>:is(img,.lay-box){width:17.5in}
+.ppg.bk-doctor-now .spread .page.wide-r:has(img[src*="/r12"])>:is(img,.lay-box){left:-8.75in}
 .bk-needs-something{--bb-hot:#c2410c}
 .bk-needs-something.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
 .bk-needs-something .page .wt:is(.at-tl,.at-tr){top:3.6%;font-size:.88em}

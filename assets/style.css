@@ -1638,6 +1638,7 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 @media (max-width:600px){.hb .look-nav{width:26px;height:52px;font-size:20px;border-radius:13px;background:rgba(255,255,255,.8)}.hb .look-nav.prev{left:-7px}.hb .look-nav.next{right:-7px}}
 .ph-own{appearance:none;border:0;padding:0;margin:0;background:none;display:block;position:relative;width:100%;height:100%;cursor:pointer;font:inherit;color:inherit}
 .ph-own:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.ph-win>.ph-chip{top:auto!important;right:auto!important;bottom:5%;left:60%;transform:translateX(-50%);white-space:nowrap;font-size:max(9px,2.2cqw)!important;padding:.35em .9em!important}
 .ph-chip{position:absolute;right:4cqw;top:4cqw;padding:1.4cqw 3cqw;border-radius:99px;background:rgba(255,255,255,.94);color:#1d4f7c;font:600 max(11px,3cqw)/1.2 var(--body);box-shadow:0 .4cqw 1.4cqw rgba(0,0,0,.22)}
 .hb-photo .hb-doodle{pointer-events:none}
 .hb-art .ph-own{display:flex;align-items:center;justify-content:center}
@@ -2413,3 +2414,19 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 [data-season] .home2 .hs::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;background:var(--s-garland) 50% 0/240px 46px repeat-x;pointer-events:none}
 @media (max-width:350px){[data-season="mothers"] .offerbar{font-size:12px}}
 @media (max-width:700px){[data-season] .home2 .hs{padding-top:37px}[data-season] .hs-stage{margin-top:-6px}[data-season] .home2 .hs::before{height:36px;background-size:188px 36px}}
+/* You're Welcome, {Kid}: big plain letters on flat colors, the monsters below them */
+.bk-youre-welcome .spread .page{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;color:#1b1a1f}
+.bk-youre-welcome .spread .page p{line-height:1.32;font-weight:600}
+.bk-youre-welcome .spread .page :is(h4,p.yw){font:700 1.42em/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;color:inherit}
+.bk-youre-welcome .page .wt{left:10%;right:8%;top:6%;text-align:left;text-wrap:pretty;gap:.6em;color:#1b1a1f}
+.bk-youre-welcome .page.wide-l .wt{font-size:.9em;right:6%}.bk-youre-welcome .page.wide-r .wt{font-size:.9em;left:12%;right:5%}
+.bk-youre-welcome .spread .page .wt.lt,.bk-youre-welcome .spread .page .wt.lt p{color:#fff8ea}
+.bk-youre-welcome .spread .page[class*="yw-"]{padding:9% 9% 9% 10%;gap:.7em}
+.bk-youre-welcome .spread .page.yw-orange{background:#ff6b3d}.bk-youre-welcome .spread .page.yw-sky{background:#8fd3e8}.bk-youre-welcome .spread .page.yw-yellow{background:#ffd23f}
+.bk-youre-welcome .spread .page.yw-green{background:#a9d96c}.bk-youre-welcome .spread .page.yw-gray{background:#cdd8dd}.bk-youre-welcome .spread .page.yw-cream{background:#fff8ea}
+.bk-youre-welcome .spread .page .wt h4{font-size:1.95em;line-height:1.02;color:#fff8ea;text-align:center;text-wrap:balance}
+.bk-youre-welcome .spread .page.yw-title h4{font-size:2.3em}
+.bk-youre-welcome .spread .page p.yw.two{font-size:1.22em}
+.bk-youre-welcome .spread .page.yw-list{padding:6% 6% 6% 8%;gap:.5em}.bk-youre-welcome .spread .page.yw-list p{line-height:1.22}
+.bk-youre-welcome .spread .page p.yw-hand{font:700 1.5em/1.15 var(--hand)}
+.bk-youre-welcome .spread .page .m-mo{color:#8a2f05}.bk-youre-welcome .spread .page .m-dot{color:#1f5a14}.bk-youre-welcome .spread .page .m-fern{color:#a3154e}.bk-youre-welcome .spread .page .m-lou{color:#114a78}.bk-youre-welcome .spread .page .m-pip{color:#56308f}

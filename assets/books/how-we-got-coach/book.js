@@ -2,7 +2,7 @@
    The idea: at the parents' meeting nobody wants to coach, and one hand goes up. When the question is asked again at the end, every kid's hand goes up.
    kind:"story". {P1} to {P10} are players' names, in order, starting over on a small team. Only what the coach wears or carries is in color: each picture has a mask file (-c.webp) that takes the team's color. */
 (window.HHBooks=window.HHBooks||{})["how-we-got-coach"]=(()=>{const T="../thank-you-coach/";
- const b={title:"How\u00a0We\u00a0Got {Coach}",team:true,kind:"story",coach:"m1b",styles:[["team","Team colors"]],forLine:"For {Coach}",madeBy:"the {Season} {Team}",
+ const b={title:"How\u00a0We\u00a0Got {Coach}",team:true,kind:"story",coach:"m1",coachFace:"dan",styles:[["team","Team colors"]],forLine:"For {Coach}",madeBy:"the {Season} {Team}",
  /* name; what the list says about them (empty = one of ours); nothing; what they said to the coach; cartoon head and skin */
  players:[["Mateo","","","You said good players talk to each other, so I talked to everybody.","b4c"],["Ruby","","","Now I get in front of everything.","g3b"],["Owen","","","You never got mad about the dandelions.","b3a"],["Priya","","","I lost my voice and you said it was a good way to lose it.","g5c"],["Theo","","","Thank you for the granola bar.","b6a"],["Zoe","","","I was scared, and you just stood there with me.","g2e"],["Sam","","","You learned my name first try.","b2b"],["Lily","","","I still have the tooth.","g1a"],["Jamal","","","Can I carry the bats next year too?","b5e"],["Nora","","","You threw to me until the streetlights came on.","g4a"],["Eli","","","Thank you for not making me talk.","b1d"],["Ava","","","I can tie them now. I still like it when you do it.","g6a"]],
  before:[

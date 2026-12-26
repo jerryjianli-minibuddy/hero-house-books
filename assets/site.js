@@ -190,8 +190,8 @@ function vars(g,given){
   /* Knock Knock. It's {Kid}.: the news at the door, and the child's own joke, one line for each sentence */
   if(g.id==="knock-knock"){const K=esc(o.Kid),low=t=>{t=String(t||"").trim().replace(/[.!\s]+$/,"");return /^[A-Z][a-z]/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t;},F=String(o.Friend||"").trim(),J=String(o.Joke||"").trim()||g.fields.find(f=>f.k==="Joke").def;
     Object.assign(o,gp(),{can:low(o.Can).replace(/^can /,""),food:low(o.Food),third:F?`${o.Kid} and ${F}`:`${o.Kid}, taller than last year`,
-      FoodTalk:/^Yes/.test(o.Liked)?'<p>"Was it good?" said Rhino. "Yes."</p><p>"Did you finish it?" "No."</p>':'<p>"Was it good?" said Rhino.</p><p>"No."</p>',
-      FriendTalk:F?`<p class="news">"${K} who made a friend."</p><p>"Me?" said Rhino.</p><p>"${esc(F)}," said ${K}. "But you, too."</p><p>"Are you five?" "Almost."</p><p>"ME, TOO," said Rhino.</p>`:`<p class="news">"${K} who got taller."</p><p>"Come in," said Rhino. "Oh. Wait. Are you five?"</p><p>"Almost."</p><p>"Me, too," said Rhino.</p>`,
+      FoodTalk:/^Yes/.test(o.Liked)?'<p>"Was it good?" said Rhino.</p><p>"Yes."</p><p>"Did you finish it?"</p><p>"No."</p>':'<p>"Was it good?" said Rhino.</p><p>"No."</p>',
+      FriendTalk:F?`<p class="news">"${K} who made a friend."</p><p>"Me?" said Rhino.</p><p>"${esc(F)}," said ${K}. "But you, too."</p><p>"Are you five?"</p><p>"Almost."</p><p>"ME TOO," said Rhino.</p>`:`<p class="news">"${K} who got taller."</p><p>"Come in," said Rhino. "Oh. Wait."</p><p>"Are you five?"</p><p>"Almost."</p><p>"Me too," said Rhino.</p>`,
       JokeLines:J.split(/\n+|(?<=[.!?])\s+/).filter(Boolean).map(l=>`<p>${esc(l)}</p>`).join("")});}
   /* The {Kid} Parade: what the goose shouts for each float. Two versions, so no two floats in a row start with "Here comes". Everything in them is true because the family picked the float. */
   if(g.id==="kid-parade"){const T={"A lost tooth":["tooth","Here comes the tooth!","Please don’t touch the tooth!","Is that a tooth? It’s a tooth!","Nobody touch it!"],

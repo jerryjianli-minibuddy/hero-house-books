@@ -2,7 +2,7 @@
 
     python3 knock-knock.py <pieces dir> <out dir> [page width in px, 1100 for the site, 2625 for print]
 
-The pieces come from cut.py (with the numbers on the street already set). Only the cover, a closer look at the room, is put together here."""
+The pieces come from cut.py (with the numbers on the street already set) and fix.py (the cups at night, the plate with the names, the green room, Rhino's leap). Only the cover, a closer look at the room, is put together here."""
 import os, sys
 from PIL import Image
 
@@ -17,7 +17,7 @@ def lower(im, part):
     d = round(part * PX); top = im.crop((0, 0, PX, max(2, PX // 60))).resize((8, 1), Image.BOX).resize((PX, d), Image.BICUBIC)
     c = Image.new(im.mode, im.size); c.paste(im.crop((0, 0, PX, PX - d)), (0, d)); c.paste(top, (0, 0)); return c
 LOWER = {'chairs': .05, 'owl': .045, 'running': .02}
-for n in 'ball chairs free-chair house laughing listening me owl running'.split():
+for n in 'ball chairs free-chair house laughing listening me me-green owl running'.split():
     im = get(n).convert('RGB').resize((PX, PX), Image.LANCZOS); save(lower(im, LOWER[n]) if n in LOWER else im, n)
 for n in 'street night'.split(): save(get(n).convert('RGB').resize((PX * 2, PX), Image.LANCZOS), n)
 r = get('room-open-fr').convert('RGBA'); save(r.resize((PX, PX), Image.LANCZOS), 'door-fr', 90)

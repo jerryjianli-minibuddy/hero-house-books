@@ -3497,7 +3497,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"knock-knock", mustPics:true, set:"birthday", pick:"A small rhino, one red door, and a knock-knock joke that only your kid can finish", back:"Rhino has moved into Number Five. He\u2019s still four. So is {Kid}. Somebody keeps knocking.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s friend who turns five next","The same rhino, and another person at the door."], name:"Knock Knock", short:"Knock Knock. It\u2019s Leo.", draft:true,
+ id:"knock-knock", mustPics:true, set:"birthday", pick:"A small rhino, one red door, and a knock-knock joke that only your kid can finish", back:"Rhino has moved into Number Five. He\u2019s only four. Somebody keeps knocking. Sometimes it\u2019s {Kid}.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s friend who turns five next","The same rhino, and another person at the door."], name:"Knock Knock", short:"Knock Knock. It\u2019s Leo.", draft:true,
  tags:["kids"], forLine:"For a child's 5th birthday", card:"cake", photo:"The book Knock Knock. It's Leo. on a birthday table, a small purple rhino holding a red door open for a photo of a laughing child on its cover, with a copy open to the same rhino at his door",
  tagline:"Every age has a house, and Rhino moved into Number Five too early. All year your child knocks, with your photos and something new to tell. Then they're both five, and it's time for the really funny one.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, one story",
@@ -3511,12 +3511,12 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   {k:"Liked", must:true, label:"Did they like it?", type:"select", opts:["No","Yes, one bite of it"], def:"No"},
   {k:"Friend", max:20, label:"A friend they made", may:"none", def:"Nora", note:"A first name. Leave it empty, and {Kid} got taller instead."},
   {k:"Joke", max:120, label:"Their own knock-knock joke", may:true, def:"Knock knock. Who's there? Cow. Cow who? Cow on a potato.", note:"Exactly the way they tell it. The less sense it makes, the better. Left empty, we print the cow."}],
- spots:[{k:"front", ratio:.481, air:true, inch:3.4, frame:"cover-fr", win:[56.1,30.15,26.37,54.84], must:true, eg:"eg-now", name:"The cover", note:"{Kid} in the open door. Standing up fits best, from head to shoes."},
+ spots:[{k:"front", ratio:.4865, air:true, inch:3.4, frame:"cover-fr", win:[55.8,29.8,27,55.5], must:true, eg:"eg-now", name:"The cover", note:"{Kid} in the open door. Standing up fits best, from head to shoes."},
   {k:"ded", ratio:1, inch:4.7, name:"A photo on the first page", note:"The two of you, any day this year."},
   {k:"ded", max:120, name:"Your words on the first page", note:"They go under the photo.", def:"For {Kid}, who knocks. Sometimes."},
-  {k:"can", ratio:.481, air:true, inch:4.8, frame:"door-fr", win:[56.1,27.15,26.37,54.84], must:true, eg:"eg-bike", name:"{Kid} who can {can}", note:"The door is tall and narrow, so a standing photo fits best."},
-  {k:"food", ratio:.481, air:true, inch:4.8, frame:"door-fr", win:[56.1,27.15,26.37,54.84], eg:"eg-soup", name:"{Kid} who tried {food}", note:"The face says it all. No such photo? Leave it empty, and Rhino answers through the door."},
-  {k:"friend", ratio:.481, air:true, inch:4.8, frame:"door-fr", win:[56.1,27.15,26.37,54.84], eg:"eg-friend", name:"{third}", note:"Close together, so they both fit through the door."},
+  {k:"can", ratio:.4865, air:true, inch:4.8, frame:"door-fr", win:[55.8,26.8,27,55.5], must:true, eg:"eg-bike", name:"{Kid} who can {can}", note:"The door is tall and narrow, so a standing photo fits best."},
+  {k:"food", ratio:.4865, air:true, inch:4.8, frame:"door-fr", win:[55.8,26.8,27,55.5], eg:"eg-soup", name:"{Kid} who tried {food}", note:"The face says it all. No such photo? Leave it empty, and Rhino answers through the door."},
+  {k:"friend", ratio:.4865, air:true, inch:4.8, frame:"door-fr", win:[55.8,26.8,27,55.5], eg:"eg-friend", name:"{third}", note:"Close together, so they both fit through the door."},
   {k:"now", ratio:.7534, air:true, inch:6.3, frame:"fly-fr", win:[61.93,11.51,27.02,71.73], must:true, eg:"eg-now", name:"{Kid} is five", note:"A new photo, from this week. Head to shoes, arms up if you can get them."},
   {k:"last", max:120, name:"Your words on the last page", note:"In your own handwriting style.", def:"We love you, {Kid}. We still don't get it."}],
  story:"The rhino is ours. The news at the door is {Kid}'s, and so is the joke.",
@@ -3527,12 +3527,12 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  scenes:{street:{img:"street"},night:{img:"night"},
   can:{img:"g-lilac",ph:[{k:"can",x:0,y:0,w:100,h:100}]},
   food:{img:"g-mint",ph:[{k:"food",x:0,y:0,w:100,h:100}],over:["listening -1 101 102!food"]},
-  friend:{img:"g-sky",ph:[{k:"friend",x:0,y:0,w:100,h:100}],over:["me -1 101 102!friend"]},
+  friend:{img:"g-sky",ph:[{k:"friend",x:0,y:0,w:100,h:100}],over:["me-green -1 101 102!friend"]},
   leap:{img:"fly"},
   fly:{img:"g-cream",ph:[{k:"now",x:0,y:0,w:200,h:100}]}},
  sample:{title:"Knock Knock. It's {Kid}.", caption:"Sample book. {Kid} and the photos are made up. Change a name above, or tap a photo to try your own.", coverSize:.92, coverMax:1.75, night:true, big:true, day:true, bleed:true, paper:true, spreads:[
   [{img:"cover", ph:[{k:"front",x:0,y:0,w:100,h:100}], at:"t", html:"<h4>Knock Knock. It's {Kid}.</h4>"}, {cls:"kn-red", html:"<h4>Knock Knock.</h4><h4>It's {Kid}.</h4>"}],
-  [{scene:"street",wide:"l",at:"t",html:"<p>There's a house for every age.</p><p>When you're five, you live at Number Five.</p>"}, {scene:"street",wide:"r"}],
+  [{scene:"street",wide:"l",at:"t",html:"<p class=\"lead\">There's a house for every age.</p><p class=\"lead\">When you're five, you live at Number Five.</p>"}, {scene:"street",wide:"r"}],
   [{cls:"kn-lilac", html:"<p>Rhino was four.</p><p>He had moved into Number Five anyway. He was just early.</p><p>{Kid} was still next door, at Number Four.</p>"}, {img:"me"}],
   [{cls:"kn-red", html:"<p class=\"knock\">KNOCK KNOCK.</p><p>\"Who's there?\" said Rhino.</p><p>\"{Kid}.\"</p><p>\"{Kid} who?\" said Rhino.</p>"}, {img:"listening"}],
   [{cls:"kn-lilac", html:"<p class=\"news\">\"{Kid} who can {can}.\"</p><p>\"Wow,\" said Rhino. \"Are you five?\"</p><p>\"Not yet.\"</p><p>\"Me neither,\" said Rhino.</p>"}, {scene:"can"}],
@@ -3540,13 +3540,13 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"chairs",at:"t",html:"<p>Rhino got ready. He put out two chairs. He put out two cups. He practiced opening the door.</p>"}, {img:"running",at:"t",html:"<p class=\"knock side\">KNOCK KNOCK.</p><p>\"Who's there?\"</p><p>\"{Kid}.\"</p><p>\"{Kid} who?\"</p>"}],
   [{cls:"kn-mint", html:"<p class=\"news\">\"{Kid} who tried {food}.\"</p>{FoodTalk}<p>\"Very good,\" said Rhino. \"Are you five?\"</p><p>\"Not yet.\"</p><p>\"Me neither.\"</p>"}, {scene:"food"}],
   [{cls:"kn-red", html:"<p class=\"knock\">KNOCK KNOCK.</p><p>\"Who's there?\"</p><p>\"Boo.\"</p><p>\"Boo who?\" said Rhino.</p><p>\"Don't cry,\" said Owl.</p>"}, {img:"owl",at:"t",html:"<p>\"I'm not crying,\" said Rhino. He was, a little. Being early takes a long time.</p>"}],
-  [{cls:"kn-sky", html:"<p class=\"knock dark\">KNOCK KNOCK.</p><p>\"{Kid} WHO?\" said Rhino, before anybody said anything.</p>{FriendTalk}"}, {scene:"friend"}],
+  [{cls:"kn-sky", html:"<p class=\"knock red\">KNOCK KNOCK.</p><p>\"{Kid} WHO?\" said Rhino, before anybody said anything.</p>{FriendTalk}"}, {scene:"friend"}],
   [{scene:"night",wide:"l",at:"t",html:"<p class=\"lt\">That night, Rhino couldn't sleep.</p><p class=\"lt\">He sat by the door, in case.</p>"}, {scene:"night",wide:"r"}],
   [{cls:"kn-red", html:"<p class=\"knock huge\">KNOCK KNOCK!</p>"}, {cls:"kn-red", html:"<p class=\"news\">\"Who's there?\"</p><p class=\"news\">\"{Kid}.\"</p><p class=\"news\">\"{Kid} WHO?\"</p>"}],
-  [{scene:"leap",wide:"l",at:"t",html:"<p class=\"five\">\"{Kid} who's FIVE.\"</p>"}, {scene:"fly",wide:"r"}],
+  [{scene:"leap",wide:"l",at:"t",html:"<p class=\"five\">\"{Kid} who's</p><p class=\"five big\">FIVE.\"</p>"}, {scene:"fly",wide:"r"}],
   [{cls:"kn-mint", html:"<p class=\"news\">\"ME TOO!\" said Rhino.</p><p>They sat on the two chairs. They drank out of the two cups.</p><p>\"Now tell me a really funny one,\" said Rhino.</p>"}, {img:"free-chair"}],
   [{cls:"kn-sign", html:"<p>{Kid} did.</p><div class=\"joke\">{JokeLines}</div>"}, {img:"laughing",at:"t",html:"<p>Rhino laughed so hard that he fell off both chairs.</p><p>\"I don't get it!\" he said.</p>"}],
-  [{cls:"kn-sky", html:"<p>\"Happy birthday, {Kid},\" said Rhino. \"Tell it again.\"</p><p class=\"hand\">{w:last}</p>"}, {img:"house",tags:[{t:"Rhino",x:74.2,y:56.6,w:7,h:3.4},{t:"{Kid}",x:74.2,y:60.6,w:7,h:3.4}]}]
+  [{cls:"kn-sky", html:"<p>\"Happy birthday, {Kid},\" said Rhino. \"Tell it again.\"</p><p class=\"hand\">{w:last}</p>"}, {img:"house",tags:[{t:"Rhino",fit:true,one:true,x:77.6,y:57.4,w:10.6,h:4.4},{t:"{Kid}",fit:true,one:true,x:77.6,y:62.3,w:10.6,h:4.4}]}]
  ]}
 }
 ,{

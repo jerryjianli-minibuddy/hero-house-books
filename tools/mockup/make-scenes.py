@@ -62,6 +62,8 @@ B = {
  'the-year-you-were': [([(82,428),(162,633)],9),([(162,633),(463,545),(484,540),(603,506)],8),([(693,393),(606,296)],8),([(563,631),(905,696)],8)],
  'welcome-baby': [([(112,275),(182,562)],8),([(182,562),(425,505),(440,499),(553,468)],5),([(353,230),(112,275)],4),([(633,307),(597,184)],6),([(539,568),(829,608)],5)],
 }
+# the birthday books share the party table; ink = the color of the closed book, page = the open left page
+for b, c, n in [('youre-welcome', (61, 107, 255), 8)]: S[b] = dict(S['the-year-you-were'], ink=c, page=n); B[b] = B['the-year-you-were']
 book, photo, cover, inside, out = [a for a in sys.argv[1:] if a[0] != '-'][:5]
 d = S[book]; im = cv2.imread(photo).astype(np.float32); H, W = im.shape[:2]
 def pt(p, T): return np.array(p, float) if not T else np.array([((x - T[1]) / T[4] + T[0], (y - T[3]) / T[4] + T[2]) for x, y in p])

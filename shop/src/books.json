@@ -15,10 +15,6 @@
   "name": "Tell Me When You Were Little",
   "price": 5499
  },
- "the-year-you-were": {
-  "name": "The Year You Were Five",
-  "price": 3999
- },
  "big-sibling": {
   "name": "Big Sister, Big Brother",
   "price": 3999
@@ -357,8 +353,8 @@
   "name": "Biscuit Can Explain the Socks",
   "price": 3999
  },
- "shh": {
-  "name": "Shh, Here Comes Sam",
+ "youre-welcome": {
+  "name": "You're Welcome",
   "price": 3999
  },
  "starts-with-u": {

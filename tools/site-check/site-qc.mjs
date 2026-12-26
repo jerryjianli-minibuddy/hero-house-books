@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The weekly check of the whole website. What is inside the books (pictures, story, print) is tools/qc/qc.mjs. See README.md in this folder.
 //
-//   node tools/site-check/site-qc.mjs --out /tmp/qc [--only pages,books,orders,speed,files] [--ids a,b] [--axe path/to/axe.min.js] [--previous last/report.json]
+//   node tools/site-check/site-qc.mjs --out /tmp/qc [--only pages,helper,books,orders,speed,files] [--ids a,b] [--axe path/to/axe.min.js] [--previous last/report.json]
 //
 // It serves this checkout on this machine, so it checks what is about to be live. Exit code 1 when anything is found.
 import http from 'node:http';
@@ -15,7 +15,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../..');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i < 0 ? d : process.argv[i + 1]; };
-const OUT = path.resolve(arg('out', '/tmp/qc')), ONLY = arg('only', 'files,pages,books,orders,speed').split(','), IDS = arg('ids', '') ? arg('ids', '').split(',') : null, WORKERS = +arg('workers', 4);
+const OUT = path.resolve(arg('out', '/tmp/qc')), ONLY = arg('only', 'files,pages,helper,books,orders,speed').split(','), IDS = arg('ids', '') ? arg('ids', '').split(',') : null, WORKERS = +arg('workers', 4);
 const AXE = arg('axe', ''), axeSrc = AXE ? fs.readFileSync(AXE, 'utf8') : '';
 const EXP = JSON.parse(fs.readFileSync(path.join(HERE, 'expected.json'))), OK = JSON.parse(fs.readFileSync(path.join(HERE, 'accepted.json'))).accepted;
 const IN_PAGE = fs.readFileSync(path.join(HERE, 'in-page.js'), 'utf8');
@@ -58,7 +58,7 @@ let browser = await launch(), reopening = null;
 // The browser can die in the middle of a long run. Open a new one, once for all workers.
 const reopen = () => reopening ||= (async () => { if (!browser.isConnected()) browser = await launch(); })().finally(() => { reopening = null; });
 /* All the books, hidden ones too, read the same way the site reads them */
-const GIFTS = await (async () => { const p = await browser.newPage(); await p.goto(`${ORIGIN}/index.html?draft=1`); const g = await p.evaluate(() => HHGifts.map(g => ({ id: g.id, name: g.name, price: g.price, draft: !!g.draft, fields: g.fields.map(f => ({ k: f.k, type: f.type || 'text', def: f.def === undefined ? '' : String(f.def), max: f.max || 0 })) }))); await p.close(); return g; })();
+const GIFTS = await (async () => { const p = await browser.newPage(); await p.goto(`${ORIGIN}/index.html?draft=1`); const g = await p.evaluate(() => HHGifts.map(g => ({ id: g.id, name: g.name, price: g.price, draft: !!g.draft, team: !!g.team, fields: g.fields.map(f => ({ k: f.k, type: f.type || 'text', def: f.def === undefined ? '' : String(f.def), max: f.max || 0 })) }))); await p.close(); return g; })();
 const live = GIFTS.filter(g => !g.draft), byId = Object.fromEntries(GIFTS.map(g => [g.id, g]));
 stats.pages = PAGES.length; stats.booksLive = live.length; stats.booksHidden = GIFTS.length - live.length;
 
@@ -177,6 +177,8 @@ async function orders() {
     if (await walk()) say('can pay without typing any name');
     await p.goto(`${ORIGIN}/start.html?gift=${g.id}`); await p.waitForTimeout(200);
     for (const inp of await p.locator('#st-names input:visible').all()) { const t = await inp.getAttribute('type'); if (t === 'number') { await inp.fill('6').catch(() => {}); continue; } if (t && t !== 'text') continue; const v = ['Sofia', 'Mateo', 'Ruby', 'Lincoln', 'Amara', 'Jonas'][i++ % 6]; await inp.fill(v); typed.push(v); }
+    /* a row of taps with nothing picked yet, like an age that is in the title */
+    for (const t of await p.locator('#st-names .tapset:not(:has([aria-checked="true"]))').all()) if (await t.isVisible()) await t.locator('button').first().click();
     let ok = false;
     for (let k = 0; k < 9; k++) { const c = await cur(); if (!/Names/.test(c)) await lay(c.replace(/\s+/g, ' ')); if (/Checkout/.test(c)) { ok = true; break; }
       if (/Your book/.test(c)) { const t = await p.evaluate(() => document.getElementById('st-body').innerText + (document.querySelector('#st-title') || {}).textContent); if (typed[0] && !t.includes(typed[0])) say('typed name not on the "Your book" step', typed[0]);
@@ -194,6 +196,52 @@ async function orders() {
     await ctx.close();
   });
   for (const [k, v] of found) if (v.kind === '_mustpick') found.delete(k);
+  await teamSizes();
+}
+/* every number of players a team parent can pick, in every coach and class book. Jian, Dec 25, 2026: only 12 worked, because picking a number put the old one back */
+async function teamSizes() {
+  await pool(live.filter(g => g.team && (!IDS || IDS.includes(g.id))).flatMap(g => [[g, 'computer'], [g, 'phone']]), async ([g, view]) => {
+    const ctx = await browser.newContext(view === 'phone' ? PHONE : DESK), p = await open(ctx, `start.html?gift=${g.id}`, 'order', g.id, view), say = (k, d) => add('order', g.id, view, k, d), next = async () => { await p.locator('[data-st=next]').first().click(); await p.waitForTimeout(300); };
+    await next(); const box = p.locator('[data-tm-size]:visible'); if (!await box.count()) { say('no box for the number of players'); await ctx.close(); return; }
+    const all = (await box.locator('option').allInnerTexts()).map(Number), most = Math.max(...all);
+    const see = () => p.evaluate(() => ({ box: +document.querySelector('[data-tm-size]').value, cards: [...document.querySelectorAll('[data-player]')].filter(x => x.offsetParent).length, of: +((document.querySelector('[data-grp=team] > summary small').innerText.match(/of (\d+)/) || [])[1]), ask: document.querySelector('.ask-msg').textContent, bench: document.querySelector('[data-tm-bench]').innerText }));
+    const chip = p.locator('#split-ask'); if (await chip.count()) { if (!await chip.isVisible()) await p.locator('.tl-self > summary').click(); await chip.check(); }
+    const asks = {}; for (const n of [...all].reverse().concat(all)) { await box.selectOption(String(n)); await p.waitForTimeout(40); const r = await see(); asks[n] = r.ask; if (r.box !== n || r.cards !== n || r.of !== n) say('picking a number of players does not work', `picked ${n}: the box says ${r.box}, ${r.cards} players in the list, "of ${r.of}"`); }
+    if (await chip.count() && asks[all[0]] === asks[most]) say('the message to the families does not follow the number of players');
+    // the last player's name goes away with a smaller number, is mentioned, and comes back
+    await box.selectOption(String(most)); await p.locator('.tm-paste summary').click(); await p.locator('#tm-names').fill(Array.from({ length: most }, (_, i) => 'Kid' + String.fromCharCode(65 + i % 26) + (i > 25 ? 'x' : '')).join('\n')); await p.locator('[data-tm-paste]').click();
+    const last = await p.locator(`[data-wk=n${most}]`).inputValue(); await box.selectOption('9'); await p.waitForTimeout(150); if (!(await see()).bench.includes(last)) say('a smaller number hides players without saying so');
+    const pages = async () => { await next(); const r = await p.evaluate(() => ({ names: document.querySelectorAll('.tm-names li').length, pages: Math.max(0, ...[...document.querySelectorAll('#st-body button')].map(b => +b.textContent.trim() || 0)) })); return r; };
+    const few = await pages(); if (few.names !== 9) say('the book does not follow the number of players', `picked 9, ${few.names} names to check`);
+    await p.locator('#st-ok').check({ timeout: 2000 }).catch(() => {}); await next(); const each = await p.locator('.tm-all').first().innerText().catch(() => ''); if (each && !/\b9\b/.test(each)) say('checkout does not follow the number of players', `picked 9: "${each}"`);
+    for (let k = 0; k < 6 && !await box.count(); k++) { const names = await p.locator('#st-names').count(), b = p.locator(names ? '[data-st=next]' : '#st-body [data-st=back], #st-body [data-st=names]').first(); await b.click({ timeout: 4000 }); await p.waitForTimeout(300); } await box.selectOption(String(most)); await p.waitForTimeout(100);
+    if (await p.locator(`[data-wk=n${most}]`).inputValue() !== last || (await see()).bench) say('a name is lost when the number goes down and up again');
+    const lots = await pages(); if (lots.names !== most || !(lots.pages > few.pages)) say('the book does not follow the number of players', `picked ${most}: ${lots.names} names, ${lots.pages} pages (with 9 it had ${few.pages})`);
+    stats.teamSizes = Object.assign(stats.teamSizes || {}, { [`${g.id} ${view}`]: `${all[0]} to ${most}, ${few.pages} to ${lots.pages} pages` }); await ctx.close();
+  });
+}
+
+/* ---------- the book helper: Go always answers where the visitor can see it (Jian, Dec 25, 2026: "nothing happens when i hit go") ---------- */
+async function helper() {
+  // what is typed, and whether the helper should understand it
+  const SAY = [['', 0], ['   ', 0], ['asdf', 0], ['hello', 0], ['Leo', 0], ['mi hijo tiene 4 a\u00f1os', 0], ['boy', 1], ['4', 1], ['my mom', 1], ['scared of the dark', 1], ['Leo, 4, not tired', 1], ['My son Leo is 4 and scared of the dark', 1]];
+  const jobs = [['phone', PHONE], ['computer', DESK]].flatMap(([view, o]) => ['click', 'Enter'].flatMap(how => [...SAY.map(([x, ok]) => [view, o, how, x, ok, false]), ['', 0], ['asdf', 0], ['potty', 1]].map(j => j.length > 2 ? j : [view, o, how, ...j, true])));
+  await pool(jobs, async ([view, o, how, text, ok, later]) => {
+    const ctx = await browser.newContext(o), p = await open(ctx, 'choose.html', 'helper', 'choose.html', view), name = `"${text}", ${how}${later ? ', at "What\'s the book for?"' : ''}`, bad = (k, d = '') => add('helper', 'choose.html', view, k, `${name} ${d}`);
+    if (later) { await p.locator('[data-opt=child]').click(); for (let i = 0; i < 5 && !await p.locator('#ad-text').count(); i++) await p.locator('[data-do=next]').first().click(); }
+    const box = p.locator('#ad-text'); if (!await box.count()) { bad('book helper has no box to type in'); return ctx.close(); }
+    const ask = () => p.evaluate(() => (document.getElementById('ad-q') || {}).innerText), q = await ask(); await box.fill(text);
+    for (const again of ok ? [0] : [0, 1]) {
+      if (how === 'click') await p.locator('[data-say] button').click(); else await box.press('Enter');
+      await p.waitForTimeout(900);
+      const s = await p.evaluate(() => { const e = document.querySelector('.ad-miss') || document.querySelector('.ad-echo') || document.getElementById('ad-h'); /* ad-h: straight to the books */ if (!e) return null; const r = e.getBoundingClientRect(), t = document.elementFromPoint(r.left + 5, r.top + r.height / 2); return { miss: e.matches('.ad-miss'), seen: r.top >= 0 && r.bottom <= innerHeight && !!t && e.contains(t) }; });
+      if (!s) bad('Go does nothing in the book helper'); else if (!s.seen) bad('the answer to Go is out of sight');
+      if (ok ? !s || s.miss || await ask() === q : s && !s.miss) bad(ok ? 'book helper does not understand a plain sentence' : 'book helper says it understood when it did not');
+      if (!ok && await box.inputValue() !== text) bad('book helper loses what was typed');
+    }
+    for (const [k, d] of await p.evaluate(w => HHQC.layout(w), o.viewport.width)) add('helper', 'choose.html', view, k, d);
+    await ctx.close();
+  }); stats.helperTries = jobs.length;
 }
 
 /* ---------- 4. speed on an ordinary phone connection ---------- */
@@ -232,7 +280,7 @@ async function files() {
   const rb = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8'); if (/Disallow: \/\s*$/m.test(rb) !== EXP.hiddenFromSearch) add('files', 'robots.txt', 'file', 'search setting does not match the plan');
 }
 
-const T = Date.now(); for (const [k, f] of Object.entries({ files, pages, books, orders, speed })) if (ONLY.includes(k)) { const t = Date.now(); await f(); console.error(`${k}: ${((Date.now() - t) / 1000).toFixed(0)}s, ${found.size} findings so far`); }
+const T = Date.now(); for (const [k, f] of Object.entries({ files, pages, helper, books, orders, speed })) if (ONLY.includes(k)) { const t = Date.now(); await f(); console.error(`${k}: ${((Date.now() - t) / 1000).toFixed(0)}s, ${found.size} findings so far`); }
 if (!axeSrc && ONLY.includes('pages')) skipped.push('accessibility (no --axe file given)');
 await browser.close(); server.close();
 const list = [...found.values()], prevF = arg('previous', ''), keyOf = x => `${x.kind}|${x.page}|${x.detail.replace(/\d+(\.\d+)?/g, '#')}`;

@@ -2,7 +2,7 @@
    The idea: the coach sees the kids a few hours a week. Every family tells one thing that happens at home because of it, and the last page is what the families saw the coach do.
    kind:"home" picks the page layouts, the spots and the message to the families in assets/team.js. */
 (window.HHBooks=window.HHBooks||{})["coach-at-home"]=(()=>{const T="../thank-you-coach/";
- const b={title:"{Coach}, You Should See Them at Home",team:true,kind:"home",coach:"m1",coachFace:"dan",pics:"",styles:[["team","Team colors"]],forLine:"For {Coach}",madeBy:"the families of the {Season} {Team}",
+ const b={title:"{Coach}, You Should See Them at Home",team:true,kind:"home",pics:"",styles:[["team","Team colors"]],forLine:"For {Coach}",madeBy:"the families of the {Season} {Team}",
  /* name, what happens at home, who is telling it */
  players:[
   ["Mateo","He introduces himself to the mail carrier. Every day. It’s the same mail carrier.","his grandmother"],
@@ -33,12 +33,10 @@
    {t:"grid",id:"g",src:[T+"slushies",T+"rain",T+"hit",T+"first-practice"],alt:"Four snapshots from the season"}],
   [{t:"ride",q:"From the one who lives with you",a:"Everybody else only gets you on Tuesdays.",by:"Zoe"},
    {t:"letter",title:"What we never told you",a:"One of ours used to need ten minutes before getting out of the car. You never saw it. You were setting up.\n\nBy May we were the ones being told to hurry.\n\nWe don’t know exactly what you did. We think it was mostly that you were glad to see them.\n\nThey could tell. So could we.",by:"The parents"}],
-  [{t:"sign",title:"Draw {Coach}",sub:"As big or as small as you like.",tail:true},
+  [{t:"teampic",src:T+"team",alt:"The whole team in two rows on the grass with their coach at the end"},
    {t:"last",lines:["You didn’t see us watching.","We saw you, too."]}],
   [{t:"award",a:"You always waited with the last kid.",why:"We saw it from the car. Every time."},
    {t:"photo",src:T+"coach-bucket",cap:"",alt:"The coach sitting on a ball bucket by the empty field at dusk, holding a small glove somebody left behind"}],
-  [{t:"teampic"},
-   {t:"teamphoto",src:T+"team",alt:"The whole team in two rows on the grass with their coach at the end"}],
   [{t:"sign",title:"From our house to yours",sub:"Everybody gets a corner."},
    {t:"end",bye:"Come by sometime. They’ll want to show you.",lines:["Love, the families of the {Season} {Team}"]}]]};
  b.spreads=[...b.before,...b.after];return b;})();

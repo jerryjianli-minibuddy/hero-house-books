@@ -6,6 +6,7 @@ import {createSession,readSession,checkHook} from './stripe.js';
 import {DAY,MB,now,json,Stop,stop,hmac,same,live,bearer,str,kind,file,wipe} from './lib.js';
 import {customerMail,letter,tellOwner} from './mail.js';
 import {teams,teamsDaily} from './teams.js';
+import {messages,messageList,messagesDaily} from './messages.js';
 
 const LIMIT={items:10,copies:20,files:140,file:25*MB,order:600*MB,json:400000,perVisitor:12,perDay:300,unpaid:4096*MB};
 const linkToken=(env,id)=>hmac(env.ORDER_KEY,'order:'+id).then(h=>h.slice(0,40));
@@ -109,6 +110,7 @@ async function hook(env,req){
 async function shopSide(env,req,p){
   await admin(env,req);const m=req.method;
   if(!p.length&&m==='GET')return json((await env.DB.prepare("SELECT id,status,created,updated,name,email,items,subtotal,shipping,paid,note,cleaned FROM orders WHERE status!='draft' ORDER BY created DESC LIMIT 300").all()).results.map(o=>({...o,items:JSON.parse(o.items).map(i=>({book:i.book,title:i.title,copies:i.copies,fam:i.fam}))})));
+  if(p[0]==='messages'&&m==='GET')return messageList(env,p.slice(1));
   const o=await getOrder(env,p[0]||'');if(!o)stop(404,'No such order.');
   if(p.length===1&&m==='GET')return json({...o,sends:env.CUSTOMER_MAIL==='on',mail:letter(o,o.status,await orderLink(env,o.id)),items:JSON.parse(o.items),address:o.address?JSON.parse(o.address):null,link:await orderLink(env,o.id),files:(await env.DB.prepare('SELECT k,size,type FROM files WHERE order_id=? AND done=1').bind(o.id).all()).results,log:(await env.DB.prepare('SELECT at,what FROM log WHERE order_id=? ORDER BY at').bind(o.id).all()).results});
   if(p[1]==='photos'&&m==='GET')return file(env,`${o.id}/photos/${p[2]}`);
@@ -139,7 +141,7 @@ export async function daily(env,t=now()){
   /* photos, words and pages: 60 days after it ships, so a damaged book can still be printed again inside the 14 days we give; refunded orders after 30 */
   const done=(await env.DB.prepare("SELECT id FROM orders WHERE cleaned IS NULL AND ((status='shipped' AND shipped<?) OR (status='refunded' AND updated<?)) LIMIT 20").bind(t-60*DAY,t-30*DAY).all()).results;
   for(const {id} of done)await clean(env,id);
-  return {drafts:old.length,cleaned:done.length,teams:await teamsDaily(env,t)};
+  return {drafts:old.length,cleaned:done.length,teams:await teamsDaily(env,t),messages:await messagesDaily(env,t)};
 }
 
 async function route(req,env){
@@ -148,6 +150,7 @@ async function route(req,env){
   if(p[0]==='stripe'&&p[1]==='hook'&&m==='POST')return hook(env,req);
   if(p[0]==='admin')return shopSide(env,req,p.slice(1));
   if(p[0]==='teams')return teams(env,req,p.slice(1));
+  if(p[0]==='messages')return messages(env,req,p.slice(1));
   if(p[0]==='orders'){
     if(p.length===1&&m==='POST')return create(env,req);
     const o=await customer(env,req,p[1]||'');

@@ -320,7 +320,8 @@ function partsOf(g){if(g.partList)return g.partList;if(PARTC.has(g))return PARTC
 G.filter(g=>g.parts&&!g.partSpots).forEach(g=>{g.partSpots=true;const add=partsOf(g).flatMap(q=>{const w=t=>typeof t==="string"?t.replace(/\{(\w+)\}/g,(m,k)=>{const v=q.map[k];return v===undefined?m:v[0]==="="?v.slice(1):`{${v}}`;}):t;
     return q.g.spots.map(x=>Object.assign({},x,x.frame?{frame:`../${q.g.id}/${x.frame}`}:{},Object.fromEntries(["name","nameEs","note","noteEs","def","defEs"].map(k=>[k,w(x[k])]))));});
   const e=g.spots.findIndex(x=>g.end&&x.k===g.end.k);g.spots.splice(e<0?g.spots.length:e,0,...add);});
-const partVars=(g,o)=>partsOf(g).map(q=>V(q.g,Object.fromEntries(q.g.fields.map(f=>{const m=q.map[f.k];return [f.k,m===undefined?(g.fields.some(x=>x.k===f.k)?o[f.k]:undefined):m[0]==="="?m.slice(1):o[m]];}))));
+/* "A woman / A man" is asked once for the whole book, so it reaches the stories that don't ask it */
+const partVars=(g,o)=>partsOf(g).map(q=>V(q.g,Object.fromEntries((o.TuckIs&&q.g.fields.some(f=>f.k==="Tuck")&&!q.g.fields.some(f=>f.k==="TuckIs")?[...q.g.fields,{k:"TuckIs"}]:q.g.fields).map(f=>{const m=q.map[f.k];return [f.k,m===undefined?(g.fields.some(x=>x.k===f.k)?o[f.k]:undefined):m[0]==="="?m.slice(1):o[m]];}))));
 const partBase=(g,p,base)=>base.replace(/[^/]+\/$/,partsOf(g)[p.part].g.id+"/");
 /* the look of the book a page belongs to */
 const lookOf=(g,p)=>g.parts&&p&&p.part!==undefined?partsOf(g)[p.part].g:g;

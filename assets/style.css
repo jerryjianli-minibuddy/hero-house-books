@@ -2530,5 +2530,5 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .qk-pic.empty{border:1.5px dashed var(--line);font-size:28px;color:var(--accent)}.qk-acts{display:flex;flex-wrap:wrap;gap:4px 14px}
 /* Goodnight, Little Hero (also inside The Big Bedtime Book): words on the three wide pictures */
 .page.wide-l .wt.at-tr:has(.gnw1){left:29%;right:6%;top:7.2%;gap:.3em}.page.wide-l .wt .gnw1,.page.wide-l .wt .gnw1~p{font-size:.9em}
-.page.wide-l .wt.at-t:has(.gnw2){left:8%;right:6%;top:7.2%;text-align:left;gap:.3em}
+.page.wide-l .wt.at-t:has(.gnw2){left:8%;right:6%;top:5.6%;text-align:left;gap:.25em}.page.wide-l .wt .gnw2,.page.wide-l .wt .gnw2~p{font-size:.93em}
 .page.wide-l .wt.at-t:has(.gn-last){left:6%;right:6%;top:7.2%;gap:.3em}.page.wide-l .wt.at-t .gn-last{color:#a03a2c;font-size:1.35em;line-height:1.1}

@@ -1092,7 +1092,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  facts:[["Who buys it","One grown-up, for the other one, from all the kids"],["The moment","Father's Day, Mother's Day, birthdays, adoption days"],["Best for kids aged","4 to 9, two to five of them"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["mothers","fathers","birthday","holidays","just"],to:["mom","dad"],from:["me","mekids","family"],ages:[4,9]},
  time:{collect:0,make:3,needs:"the kids' names, who the book is about, what that person always says, and what they make"},
- fields:["SIB",{k:"VoteFor",label:"Who the meeting is about",def:"Dad"},{k:"Always",label:"Something they say all the time",def:"In a minute"},{k:"Makes",label:"Something they make that the kids love",def:"pancakes",max:60}],
+ fields:["SIB",{k:"VoteFor",label:"Who the meeting is about",def:"Dad"},{k:"Always",label:"Something they say all the time",def:"In a minute"},{k:"Makes",label:"Something they make that the kids love",def:"mac and cheese",max:60}],
  why:"Kids don't often say what they like about you. Here they say it to each other, under a table, because they think you can't hear.",
  spots:[{k:"ded",ratio:1,inch:4.6,name:"A photo on the first page",note:"The person the meeting is about, with as many of the kids as will hold still."},
   {k:"ded",max:120,name:"Your words on the first page",note:"They go under the photo.",def:"For {VoteFor}, who was not supposed to hear any of this."},

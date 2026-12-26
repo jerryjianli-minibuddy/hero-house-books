@@ -1,13 +1,13 @@
 /* Tell Me When You Were Little: the finished example book. Grandpa Walt, his family and every story here are made up. */
 (window.HHBooks=window.HHBooks||{})["grandpas-stories"]={
  title:"{Elder}’s Stories",
- tales:true,styles:[["classic","Classic"],["crayon","Bright"]],forLine:"For {Grandkid}",madeBy:"{Elder}",cap:"{Elder}, a while ago",
+ tales:true,styles:[["classic","Classic"],["crayon","Bright"]],forLine:"For {Grandkid}",madeBy:"{Elder}, and the family that wrote it down",cap:"{Elder}, a while ago",
  sampleSpreads:8,
  spreads:[
   [{t:"back",quote:"“When you’re wrong, say so fast. Being wrong slow is what costs you.”",who:"{Elder}"},
    {t:"cover",art:"draw-cover",by:"Told by {Elder}, for {Grandkid}",alt:"Pencil drawing of a front porch with two rocking chairs and a coffee cup on the rail"}],
   [{t:"title",sub:"Six stories, told by {Elder} for {Grandkid}"},
-   {t:"note",lines:["{Elder} talked, and we wrote it down.","We kept the words, and the way of saying them.","Some pages have lines on them. That’s for the stories we haven’t heard yet."]}],
+   {t:"note",lines:["{Elder} talked, and we wrote it down.","We kept the words, and the way of saying them.","Some pages have lines on them. Those are for the stories we haven’t heard yet."]}],
 
   [{t:"art",src:"draw-house",alt:"Pencil drawing of a narrow wooden house with a crooked porch and a bicycle leaning on the fence"},
    {t:"chapter",n:"Chapter 1",title:"The house on Alder Street",ask:"The house {Elder} grew up in",help:"Who slept where? What did the kitchen smell like? What did you do when nobody was watching?",paras:["Five of us kids in a house built for three. I shared a bed with my brother Earl until I was twelve, and he kicked in his sleep like he was running from something."]}],

@@ -2606,3 +2606,6 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 /* You Were Right: the photo hangs on the wall beside the jacket */
 .bk-you-were-right .ph-slot:has(.ph-win){box-shadow:0 0 0 .35em #fff,0 .5em 1em rgba(40,25,0,.35)}
 .bk-you-were-right :is(.os-ded,.ph-full) .ph-slot{box-shadow:none!important}
+/* the name that came along from another page can be taken out again */
+.nm-x{align-self:flex-start;min-height:32px;padding:4px 0;border:0;background:none;color:var(--accent);font:600 14px/1.2 var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.nm-x[hidden]{display:none}

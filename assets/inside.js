@@ -26,7 +26,7 @@ const PAGE={
   "goodnight":{at:"end",name:"Kid",mark:["Kid"],keep:"l",eg:YW+"eg-quiet.webp"}
 };
 const esc=P.site.esc,gift=id=>P.gift(id);
-let typed="";
+const NM=window.HHName;let typed=NM.name();
 const givenOf=id=>{const s=PAGE[id],t=typed.trim();return !t||!s?{}:{[s.name]:id==="how-we-got-coach"&&!/^coach\b/i.test(t)?"Coach "+t:t};};
 
 /* ---------- the four books with their own page layouts load when they are needed ---------- */
@@ -80,8 +80,8 @@ const COVER={
 };
 function start(){
   const hs=stage.hs,{items,books,info}=hs;
-  const bar=document.createElement("form");bar.className="io-name";bar.innerHTML=`<label for="io-in">Try a name</label><input id="io-in" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Nora">`;stage.before(bar);
-  const input=bar.querySelector("input");bar.addEventListener("submit",e=>{e.preventDefault();input.blur();});
+  const bar=document.createElement("form");bar.className="io-name";bar.innerHTML=`<label for="io-in">Try a name</label><input id="io-in" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Nora"><button type="button" class="io-x" aria-label="Clear the name" hidden>&#215;</button>`;stage.before(bar);
+  const input=bar.querySelector("input"),x=bar.querySelector(".io-x");input.value=typed;bar.addEventListener("submit",e=>{e.preventDefault();input.blur();});
   const covers=items.map((it,i)=>{const c=COVER[it.id];if(!c)return null;const f=books[i].querySelector(".front"),h=f.querySelector("b"),in1=document.createElement("span");in1.append(...h.childNodes);h.append(in1); /* one box, so a title split by the outline still breaks its lines the same way */
     if(c.line)f.querySelector("b").insertAdjacentHTML("beforeend",`<small class="io-line">${esc(c.line)}</small>`);
     if(c.down){f.style.setProperty("--down",c.down);f.style.background=c.bg;}
@@ -90,24 +90,29 @@ function start(){
     const w=document.createTreeWalker(f,NodeFilter.SHOW_TEXT),t=[],spots=[];while(w.nextNode())if(w.currentNode.data.includes(c.say))t.push(w.currentNode);
     t.forEach(n=>{const at=n.data.indexOf(c.say),s=document.createElement("span");s.className="io-nm";s.textContent=c.say;const rest=n.splitText(at);rest.data=rest.data.slice(c.say.length);const w=document.createElement("span"),end=/^\S*/.exec(rest.data)[0];w.className="io-w"+(c.say.includes(" ")?"":" one");rest.data=rest.data.slice(end.length);w.append(s,end);rest.before(w);spots.push(s);}); /* w keeps the comma or the ’s with its name */
     const g=gift(it.id),field=c.name||PAGE[it.id].name,def=(g.fields.find(x=>x.k===field)||{}).def||"";
-    return {id:it.id,c,g,field,def,spots,f,href:it.href};});
+    return {id:it.id,c,g,field,def,spots,f};});
   const given=c=>{const t=typed.trim();return !t?null:{[c.field]:c.id==="how-we-got-coach"&&!/^coach\b/i.test(t)?"Coach "+t:t};};
   /* the box fills one name; a line that holds two names keeps the other one */
-  const names=()=>covers.forEach((c,i)=>{if(!c)return;const v=given(c),n=v&&v[c.field];
+  const both=(c,n)=>{const re=new RegExp(`(?<![\\p{L}])(${rx(c.def)}|${rx(n)})(?![\\p{L}])`,"gu");return c.c.say.replace(re,w=>w===c.def?n:c.def);}; /* June, on "Nora, Sam and June": June, Sam and Nora */
+  const names=()=>{x.hidden=!typed.trim();covers.forEach(c=>{if(!c)return;const v=given(c),n=v&&v[c.field];
     c.f.querySelectorAll(".io-was").forEach(s=>{s.textContent=s.dataset.was;s.classList.remove("io-was");});
-    c.spots.forEach(s=>{s.textContent=n&&c.c.say.includes(c.def)?c.c.say.replace(c.def,n):c.c.say;});
+    c.spots.forEach(s=>{s.textContent=n&&c.c.say.includes(c.def)?both(c,n):c.c.say;});
     /* the box's name can also stand outside the outline: "Told by Grandpa Walt, for Noah" */
     if(n&&!c.c.say.includes(c.def)){const w=document.createTreeWalker(c.f,NodeFilter.SHOW_TEXT);let x;while((x=w.nextNode()))if(c.def&&x.data.includes(c.def)){const s=document.createElement("span");s.className="io-was";s.dataset.was=c.def;s.textContent=n;const r=x.splitText(x.data.indexOf(c.def));r.data=r.data.slice(c.def.length);r.before(s);break;}}
-    c.f.classList.toggle("io-long",!!n&&n.length>8);items[i].href=n?P.site.giftUrl(c.g,v):c.href;if(i===hs.mid())info.querySelector(".hs-text").href=items[i].href;});
+    c.f.classList.toggle("io-long",!!n&&n.length>8);});};
   /* the middle book shows once that its name is not fixed: another family's name, and back */
   let t=[],turned=-1;const stop=()=>{t.forEach(clearTimeout);t=[];if(turned>=0){const c=covers[turned];c.spots.forEach(s=>s.classList.remove("io-out"));turned=-1;names();}};
   const swap=(c,words)=>{c.spots.forEach(s=>s.classList.add("io-out"));t.push(setTimeout(()=>c.spots.forEach(s=>{s.textContent=words;s.classList.remove("io-out");}),200));};
   const demo=()=>{stop();const i=hs.mid(),c=covers[i];if(!c||reduce||typed.trim()||document.activeElement===input)return;turned=i;t.push(setTimeout(()=>swap(c,c.c.alt),900),setTimeout(()=>swap(c,c.c.say),2700));};
   let seen=-1;stage.addEventListener("hs-mid",()=>{stop();seen=-1;});stage.addEventListener("hs-still",()=>{if(seen!==hs.mid()){seen=hs.mid();demo();}});
-  const hold=()=>hs.hold(document.activeElement===input||!!typed.trim());
+  const hold=()=>hs.hold(document.activeElement===input); /* the books stand still while somebody types, then they move on with the name */
   input.addEventListener("focus",()=>{stop();hold();});input.addEventListener("blur",hold);
-  input.addEventListener("input",()=>{stop();typed=input.value.replace(/[<>{}]/g,"");names();hold();});
-  names();demo();
+  input.addEventListener("input",()=>{stop();typed=input.value.replace(/[<>{}]/g,"");NM.set(typed);names();hold();});
+  x.addEventListener("click",()=>{stop();input.value=typed="";NM.clear();names();input.focus();});
+  /* typed further down the page, in another tab, or before coming back with the Back button */
+  const again=()=>{const n=NM.name();if(document.activeElement===input||n===typed)return;stop();input.value=typed=n;names();hold();};
+  document.addEventListener("hh-name",again);addEventListener("storage",again);addEventListener("pageshow",e=>{if(e.persisted)again();});
+  names();hold();demo();
 }
 window.HHInside={PAGE,spread};
 if(stage.hs)start();else stage.addEventListener("hs-ready",start,{once:true});

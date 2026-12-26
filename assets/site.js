@@ -182,21 +182,21 @@ function vars(g,given){
   if(g.id==="kid-parade"){const T={"A lost tooth":["tooth","Here comes the tooth!","Please don’t touch the tooth!","Is that a tooth? It’s a tooth!","Nobody touch it!"],
         "Riding a bike":["bike","Here comes the bike!","Everybody out of the road!","Everybody out of the road!","It’s the bike!"],
         "Swimming":["wave","Here comes the water!","The ducks would like to say they’re impressed.","Is that water? It’s water!","The ducks are very impressed."],
-        "Putting on their own shoes":["shoes","Here come the shoes!","On feet! Nobody helped! A pig fainted.","Shoes! On feet!","Nobody helped! A pig fainted."],
+        "Putting on their own shoes":["shoes","Here come the shoes!","On feet! Nobody helped! We all saw it.","Shoes! On feet!","Nobody helped! We all saw it."],
         "One bite of a new food":["food","Here comes one bite!","It counts! We checked!","One bite!","It counts! We checked!"],
-        "First day of school or preschool":["school","Here comes the first day of school!","The hippo needs a tissue.","Backpack coming through!","The hippo needs a tissue."],
+        "First day of school or preschool":["school","Here comes the first day of school!","The bear needs a tissue.","Backpack coming through!","The bear needs a tissue."],
         "A goal, or a big game":["net","Here comes the ball! Duck!","The duck looked up.","Watch out for the ball! Duck!","The duck looked up."],
-        "Writing their name":["paper","Here comes the name!","All the letters! In a row!","All the letters! In a row!","It’s the name!"],
+        "Writing their name":["paper","Here comes the name!","All the letters! In a row!","All the letters! In a row!","It’s the name!"],
         "Sleeping in a big bed":["bed","Here comes the big bed!","Shh. Cheer quietly.","Shh. Cheer quietly.","It’s the big bed."],
         "Saying sorry":["flowers","Here comes a sorry!","Hats off, please.","Hats off, please.","It’s a sorry."],
-        "A haircut":["scissors","Here comes the haircut!","The lion has some questions.","Make way for the haircut!","The lion has some questions."],
+        "A haircut":["scissors","Here comes the haircut!","The hedgehog has some questions.","Make way for the haircut!","The hedgehog has some questions."],
         "Stitches or a big bandage":["bandage","Here comes the bandage!","Make room, please!","Make room, please!","It’s the bandage!"],
         "A cast":["cast","Here comes the cast!","Nobody bump it!","Nobody bump it!","It’s the cast!"],
         "Getting a shot":["bandage","Here comes the shot!","It’s over! It’s already over!","It’s over! It’s already over!","That was the shot."],
         "A new friend":["hands","Here comes the friend!","There are two of them now!","There are two of them now!","It’s the friend!"],
         "A song or a recital":["music","Here comes the song!","The frogs know the words.","Everybody sing!","The frogs know the words."],
         "A new pet":["basket","Here comes the pet!","It’s on the wrong float. That’s fine.","Who is that on the wrong float?","It’s the pet. That’s fine."],
-        "A new baby":["bottle","Here comes the baby!","The stork needs to sit down.","Everybody whisper! It’s the baby!","The stork needs to sit down."],
+        "A new baby":["bottle","Here comes the baby!","The bear needs to sit down.","Everybody whisper! It’s the baby!","The bear needs to sit down."],
         "Moving to a new home":["house","Here comes the whole house!","Mind the trees!","Mind the trees!","It’s the whole house!"],
         "Reading a book":["book","Here comes the book!","Nobody had to read it to anybody!","Look, a book!","Nobody had to read it to anybody!"],
         "A big trip":["suitcase","Here comes the suitcase!","Four elephants are sitting on it to close it.","Is that suitcase closed?","Almost. Four elephants are sitting on it."],
@@ -204,7 +204,7 @@ function vars(g,given){
         "Being on a stage":["stage","Here comes the curtain!","Sit down in front, please!","Sit down in front, please!","It’s the curtain!"],
         "The big slide":["slide","Here comes the big slide!","The giraffe says it’s high.","That is a big slide!","The giraffe says it’s very high."]};
     const picks=manyOf(o.Floats),D=manyOf(g.fields.find(f=>f.k==="Floats").def);while(picks.length<7)picks.push(D.find(x=>!picks.includes(x)));
-    [1,2,3,4,5,6,7].forEach(i=>{const p=picks[i-1],ow=/^(The|A|An|My|His|Her|Our)\b/.test(p)?p.charAt(0).toLowerCase()+p.slice(1):p,f=T[p]||["star",`Here comes ${ow}!`,"Somebody write that down!",`Make way for ${ow}!`,"Somebody write that down!"],b=i%2?1:3;Object.assign(o,{["K"+i]:f[0],["P"+i]:f[0]==="shoes"?"pig-faint":"",["T"+i]:f[b],["L"+i]:f[b+1],["N"+i]:p.charAt(0).toLowerCase()+p.slice(1)});});}
+    [1,2,3,4,5,6,7].forEach(i=>{const p=picks[i-1],f=T[p]||["star","Look at this one!",`${cap(p).replace(/[.!\s]+$/,"")}!`,"Everybody look!",`${cap(p).replace(/[.!\s]+$/,"")}!`],b=i%2?1:3,seen=i===1&&{shoes:"On feet! Nobody helped! A pig fainted.",school:"The hippo needs a tissue."}[f[0]]; /* the pig and the hippo stand on the first float's page only */Object.assign(o,{["K"+i]:f[0],["P"+i]:f[0]==="shoes"?"pig-faint":"",["S"+i]:f[0]==="shoes"?"shade":"",["T"+i]:f[b],["L"+i]:seen||f[b+1],["N"+i]:p.charAt(0).toLowerCase()+p.slice(1)});});}
   if(g.id==="spell-it")o.KID=[...o.Kid.toUpperCase().replace(/[^\p{L} ]/gu,"")].join("-").replace(/-? -?/g," ");
   if(g.id==="im-fine"){const f=o.Food.trim().replace(/[.!\s]+$/,"")||"Toast";Object.assign(o,{Kid:o.B,dish:o.Dish.toLowerCase(),alt:o.Dish==="Pizza"?"tacos":"pizza",food:f.charAt(0).toLowerCase()+f.slice(1),Copy:"your oldest friends",CopyShort:"your oldest friends"});}
   if(g.id==="heard-half")o.KidLen=Math.max(...String(o.Kid).split(/[\s-]+/).map(w=>w.length))>8?"long":"";
@@ -541,8 +541,10 @@ function photoFrame(g,k,base,style,o,as){const s=Object.assign({},photoSpot(g,k)
   return pr||!P?`<div class="ph-slot" ${st}>${pic}</div>`:`<button type="button" class="ph-slot" data-ph="${k}" ${st} aria-label="${esc(own?L("Move or change your photo","Mover o cambiar tu foto"):L("Add your photo","Agregar tu foto"))}: ${esc(spotName(s,V(g,o||LAST_GIVEN)))}">${pic}</button>`;}
 /* on / over: cut-out things that stand on a page's picture, under the photos and in front of them. "wagon 12 88 82" = picture, left edge, where it stands (both in hundredths of a page, across the fold up to 200), width.
    A fifth number is the height of the box it is fitted into. "-" after it mirrors it. "?f1" keeps it for a page whose photo f1 is there, "!f1" for one without. On the website an empty photo spot counts as filled. */
+/* The {Kid} Parade: the child's name on the scroll; long names run up the paper */
+const scroll=(n,st)=>{const l=[...n].length,up=l>5,f=Math.min(up?230:250,(up?1600:830)/l);return `<svg class="lay lay-on lay-name" viewBox="0 0 1006 1115" preserveAspectRatio="xMidYMax meet" style="${st}" aria-hidden="true"><text transform="translate(${up?585:575} 560) rotate(${up?-86:-5})" text-anchor="middle" dominant-baseline="central" font-size="${Math.round(f)}">${esc(n)}</text></svg>`;};
 const layOn=(l,p,base,o)=>!l?"":l.map(t=>{const m=/^(\S+) (-?[\d.]+) ([\d.]+) ([\d.]+)(?: ([\d.]+))?(-)?(?:([?!])(\w+))?$/.exec(fill(t,o)),W=p.wide?2:1;if(!m)return "";const x=+m[2],w=+m[4];if(m[7]&&(!window.HHPrintRun||!!(window.HHPhotos&&HHPhotos.get(m[8])))!==(m[7]==="?"))return "";
-  if(p.wide&&(p.wide==="l"?x>=100:x+w<=100))return "";return `<img class="lay lay-on" src="${base}${m[1]}.webp" alt="" decoding="async" style="left:${x/W}%;bottom:${+(100-m[3]).toFixed(2)}%;width:${w/W}%${m[5]?`;height:${m[5]}%;object-fit:contain;object-position:bottom`:""}${m[6]?";transform:scaleX(-1)":""}">`;}).join("");
+  if(p.wide&&(p.wide==="l"?x>=100:x+w<=100))return "";return `<img class="lay lay-on" src="${base}${m[1]}.webp" alt="" decoding="async" style="left:${x/W}%;bottom:${+(100-m[3]).toFixed(2)}%;width:${w/W}%${m[5]?`;height:${m[5]}%;object-fit:contain;object-position:bottom`:""}${m[6]?";transform:scaleX(-1)":""}">${m[1]==="t-paper"&&o.Kid?scroll(o.Kid,`left:${x/W}%;bottom:${+(100-m[3]).toFixed(2)}%;width:${w/W}%;height:${m[5]}%`):""}`;}).join("");
 const photoLay=(g,p,base,o)=>!p.ph||!g.spots?"":p.ph.filter(u=>!p.wide||(u.x>=100)===(p.wide==="r")).map(u=>{const W=p.wide?2:1;return photoFrame(g,u.k,base,`left:${u.x/W}%;top:${u.y}%;width:${u.w/W}%;height:${u.h}%${u.r?`;transform:rotate(${u.r}deg)`:""}${u.br?`;border-radius:${u.br};overflow:hidden`:""}`,o,u.as);}).join("");
 /* a book made of the customer's own answers (own:true): its spots come from its pages (HHBook.spots), and this is how those pages show them */
 const ownSpots=()=>G.forEach(g=>{const BK=g.own&&window.HHBook&&window.HHBooks&&HHBooks[g.id];if(BK&&!g.spots)g.spots=HHBook.spots(BK,window.HHEs&&HHEs.books&&HHEs.books[g.id]);});ownSpots();

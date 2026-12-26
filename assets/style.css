@@ -2552,6 +2552,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-kid-parade .spread .page.pa-sky{background:#cbecf4;padding:9%;gap:.8em}.bk-kid-parade .spread .page.pa-sky h4{font-size:2.5em}
 .bk-kid-parade .spread .page .wt p.rush{font-size:.82em!important;font-weight:700;line-height:1.16}.bk-kid-parade .spread .page .wt p.big{font-size:1.12em!important;font-weight:700;line-height:1.16}.bk-kid-parade .spread .page .wt p.hand{font:700 1.5em/1.12 var(--hand)!important}.bk-kid-parade .spread .page .wt p.tight{font-size:.68em!important;line-height:1.24}
 .bk-kid-parade .ph-win>.ph-chip{left:50%}
+.bk-kid-parade .spread .page .wt p.yell.low{font-size:1.12em}.lay-name text{font-family:var(--hand);font-weight:700;fill:#2b4a9b}
 .hb-panel img,.hb-panel .hb-kid{object-position:var(--pos,50% 50%)}
 .hb-half{position:absolute;top:0;width:200%;height:100%;display:block}
 .hb-panels.bleed{padding:0;gap:0}.hb-panels.bleed .hb-panel{border:0}.hb-panels.bleed .hb-cap{left:4.5cqw;top:4.5cqw;border:.6cqw solid #1c2340}

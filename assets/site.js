@@ -562,6 +562,8 @@ const endKept=g=>!!(g.end&&!endUsed(g)&&(wordSpot(g,g.end.k)||{}).keep);
 /* the last two pages: a photo that fills the left one, and the parent's words on the right. Left out of the print file when the parent gave neither. */
 const endUsed=g=>!!(g.end&&window.HHPhotos&&(HHPhotos.get(g.end.k)||HHPhotos.words(g.end.k).trim()));
 const endPage=(g,o,p,base)=>p.end==="photo"?`<div class="page ph-full">${photoFrame(g,g.end.k,base,"")}</div>`:`<div class="page end-note"><h4>${curly(fill(L(g.end.title,g.end.titleEs),o))}</h4><p>${curly(wordsHtml(g,o,g.end.k))}</p></div>`;
+/* a type-only cover with the family's photo stuck on it (stick:true, spot "front"). In print without a photo there is no frame, and the cover is only its title. */
+const stick=(g,o,base)=>{const f=g.sample.stick?photoFrame(g,"front",base,"",o):"";return f&&`<div class="cv-stick">${f}</div>`;};
 function storyPage(g,o,p,base){if(p.part!==undefined&&g.parts)return storyPage(partsOf(g)[p.part].g,o.PV[p.part],Object.assign({},p,{part:undefined}),partBase(g,p,base));if(p.ded)return dedPage(g,o,base);if(p.end)return endPage(g,o,p,base);
   const im=p.img?`<img src="${base}${fill(p.img,o)}.webp" alt="" decoding="async">`:"",
   words=p.img&&p.html?`<div class="wt at-${p.at||"t"}${p.ink==="light"?" lt":""}">${storyHtml(g,o,p.html,base)}</div>`:"",
@@ -571,7 +573,7 @@ function storyPage(g,o,p,base){if(p.part!==undefined&&g.parts)return storyPage(p
   if(p.img)return `<div class="${cls}">${im}${words}</div>`;
   if(p.art)return `<div class="page art-page">${art(fill(p.art,o),p.arg?p.arg.replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m):undefined)}</div>`;
   /* the title page carries the publisher's name at its foot (Jian, Dec 25: books are credited to Chimney Books only). The style sheet writes it, so the voice doesn't read it. */
-  return `<div class="page${p.cls?" "+p.cls:""}${storySpreads(g,o)[0].includes(p)?" imprint":""}">${storyHtml(g,o,p.html,base)}</div>`;}
+  return `<div class="page${p.cls?" "+p.cls:""}${storySpreads(g,o)[0].includes(p)?" imprint":""}">${p===g.sample.spreads[0][0]?stick(g,o,base):""}${storyHtml(g,o,p.html,base)}</div>`;}
 /* A custom order (tools/custom): the same words, with pictures drawn for this one child. The skin and hair layers belong to the ready-made pictures, so they go.
    Names set inside a picture stay only where the order gives their place again: order.tags = {"p17":[...]} (same form as tags). */
 function customGift(g,order){const T=order&&order.tags||{};return Object.assign({},g,{sample:Object.assign({},g.sample,{spreads:g.sample.spreads.map(s=>s.map(p=>{if(!p||!p.img)return p;const q=Object.assign({},p);delete q.lay;delete q.tags;const t=T[String(p.img).split("-")[0]]||T[p.img];if(t)q.tags=t;return q;}))})});}
@@ -1316,7 +1318,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12226192000",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=122611160000",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1327,7 +1329,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12226192000`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=122611160000`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }
@@ -2778,7 +2780,7 @@ function patPage(g,keys,pk,name,plate){const p=PAT_PAL[pk]||PAT_PAL.sky,id="pq"+
 function acPage(word,letters,lines){const sug=acSug(letters),n=Math.max(4,letters.length);
   return `<div class="pr-ac" style="--n:${n}"><p class="pr-ac-h">${esc(word)}</p><ol>${letters.map((c,i)=>`<li><b>${esc(c)}</b><span>${esc((lines[i]||"").trim()||sug[i])}</span></li>`).join("")}</ol></div>`;}
 setTimeout(sibFields,0);
-window.HHPrint={ready:isReady,curly,title:(g,given)=>plain(fill(isReady(g)?g.sample.title:g.name,V(g,given))),last:given=>{LAST_GIVEN=given;},site:{open:(el,g,given)=>{const k=window.HHBook&&window.HHBooks&&HHBooks[g.id];return k&&!isReady(g)?HHBook.mount(el,{book:k.sampleSpreads?Object.assign({},k,{spreads:k.spreads.slice(0,k.sampleSpreads)}):k,base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),note:()=>artNote(g,vars(g,given)),own:ownPages(g)}):book(el,g,given);},G,root,esc,money,mapTo,giftUrl,startUrl,packTotal,shipLine},artNote,npOk,namePageHtml,curly,spotName,ownPages,ownSpots,book,customGift,short,told,oursLeft,storyPage,storyCls,endUsed,endKept,ageLine,storySpreads,storyFit,esGift,storyVars:V,curly,fill,cleanCanvas,calGrid,monthName,vars,gift:id=>G.find(x=>x.id===id),ES,L,lnyAnyCover,lnyWishHtml,rhPageHtml,rhWho,rhMany,o18Html,O18_HERO,o18Ok,patPage,PAT_DEF,PAT_PAL_DEF,acPage,acWord,acLetters,AC_KEY,wdBook,wdOk};
+window.HHPrint={ready:isReady,curly,title:(g,given)=>plain(fill(isReady(g)?g.sample.title:g.name,V(g,given))),last:given=>{LAST_GIVEN=given;},site:{open:(el,g,given)=>{const k=window.HHBook&&window.HHBooks&&HHBooks[g.id];return k&&!isReady(g)?HHBook.mount(el,{book:k.sampleSpreads?Object.assign({},k,{spreads:k.spreads.slice(0,k.sampleSpreads)}):k,base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),note:()=>artNote(g,vars(g,given)),own:ownPages(g)}):book(el,g,given);},G,root,esc,money,mapTo,giftUrl,startUrl,packTotal,shipLine},artNote,npOk,namePageHtml,curly,spotName,ownPages,ownSpots,book,customGift,short,told,oursLeft,storyPage,stick,storyCls,endUsed,endKept,ageLine,storySpreads,storyFit,esGift,storyVars:V,curly,fill,cleanCanvas,calGrid,monthName,vars,gift:id=>G.find(x=>x.id===id),ES,L,lnyAnyCover,lnyWishHtml,rhPageHtml,rhWho,rhMany,o18Html,O18_HERO,o18Ok,patPage,PAT_DEF,PAT_PAL_DEF,acPage,acWord,acLetters,AC_KEY,wdBook,wdOk};
 
 chrome();home();esHome();valentines();mothers();lunar();artbox();helper();teacher();farewell();reaction();paper();clients();thanks();reveal();gift();start();calendar();emails();
 })();

@@ -2592,3 +2592,15 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-has-feet .spread,.bk-has-feet .spread .page,.book.bk-has-feet .spread .page.os-name{background:#f9f9f4;color:#33302b}
 .bk-has-feet .page h4,.bk-has-feet .page .gn-last{color:#1f6b3a}.bk-has-feet .page .small{color:#6a655b}
 .night-book.bk-has-feet .spread .page.os-ded{background:#f9f9f4}.night-book.bk-has-feet .page .feet{color:#b3261e;font-size:4.4em}
+/* a photo stuck on a cover that is only type (spot "front", stick:true in gifts.js): the photo takes the upper half, the title the lower */
+.cv-stick{position:absolute;left:8%;top:7%;width:39%;aspect-ratio:1;background:#fff;padding:2%;box-sizing:border-box;rotate:-2deg;box-shadow:0 2px 8px rgba(40,25,0,.3);z-index:1}
+.cv-stick .ph-slot{position:relative;width:100%;height:100%}
+.book:not(.qk-book) .page:has(>.cv-stick),.qk-book .page:has(>.cv-stick .ph-win:not(.empty)){justify-content:flex-end}
+.book:not(.qk-book) .page:has(>.cv-stick) h4,.qk-book .page:has(>.cv-stick .ph-win:not(.empty)) h4{font-size:2.15em;line-height:1}
+.book:not(.qk-book) .page.nz:has(>.cv-stick) h4,.qk-book .page.nz:has(>.cv-stick .ph-win:not(.empty)) h4{font-size:4em}
+.page:has(>.cv-stick)>:is(.lab,.when){display:none}
+.qk-book .cv-stick:has(.empty){display:none}
+.hs-stick{position:absolute;left:11%;top:9%;width:42%;aspect-ratio:1;box-sizing:border-box;display:grid;place-items:center;text-align:center;background:#fff6e2;border:calc(var(--u)*.022) solid #fff;rotate:-2deg;box-shadow:0 2px 9px rgba(40,25,0,.32);font:700 calc(var(--u)*.066)/1.05 var(--hand);color:#2a2320}
+/* You Were Right: the photo hangs on the wall beside the jacket */
+.bk-you-were-right .ph-slot:has(.ph-win){box-shadow:0 0 0 .35em #fff,0 .5em 1em rgba(40,25,0,.35)}
+.bk-you-were-right :is(.os-ded,.ph-full) .ph-slot{box-shadow:none!important}

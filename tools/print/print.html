@@ -65,7 +65,7 @@ body>:not(#out){display:none!important}
 </head>
 <body>
 <div id="out"></div>
-<script src="../../assets/book.js?v=122260629"></script><script src="../../assets/team.js?v=122260629"></script>
+<script src="../../assets/book.js?v=122260629"></script><script src="../../assets/players.js?v=122260629"></script><script src="../../assets/team.js?v=122260629"></script>
 <script src="../../assets/art.js?v=122260629"></script>
 <script src="../../assets/gifts.js?v=122260629"></script>
 <script src="../../assets/es.js?v=122260629"></script>
@@ -147,7 +147,7 @@ function bake(){return Promise.all([...document.querySelectorAll("#out .tm-art")
  catch(e){problems.push(`The team's color can't be put on ${i.src.split("/").slice(-1)[0].slice(0,40)}`);}}));}
 function finish(){
  document.querySelectorAll("img").forEach(i=>{i.loading="eager";i.decoding="sync";});
- Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;}))]).then(bake).then(()=>{const k=HHBook.fit(document.getElementById("out"));if(k<=.47)problems.push("An answer is too long for its page");else if(k<.75)warnings.push(`An answer was shrunk to ${Math.round(k*100)}% to fit; look at it`);if(O)report();window.__ready=document.querySelectorAll(".ppg").length||1;});
+ Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;}))]).then(()=>window.HHPlayers&&document.querySelector("#out .pl,#out .pl-face")?HHPlayers.ready().then(n=>{if(n)problems.push(`${n} heads could not be cut out of their photos`);}):0).then(bake).then(()=>{const k=HHBook.fit(document.getElementById("out"));if(k<=.47)problems.push("An answer is too long for its page");else if(k<.75)warnings.push(`An answer was shrunk to ${Math.round(k*100)}% to fit; look at it`);if(O)report();window.__ready=document.querySelectorAll(".ppg").length||1;});
 }
 /* The free pages a buyer picked, rendered on their own. merge.mjs puts them into the finished interior:
    first replaces page 1 (the old page 1 moves into the front block), front goes after page 1, back goes before the colophon, last ends the book. */

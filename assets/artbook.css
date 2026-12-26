@@ -72,6 +72,9 @@
 /* 4. Fridge door: cool enamel, the drawing hung a little crooked, magnets */
 .hb-fridge .hb-pg{background:#cfe5de linear-gradient(105deg,#dcefe9 0,#cbe3db 38%,#d6ebe5 52%,#c3ddd4 100%);color:#173b38}
 .hb-fridge .ab-piece{--edge:1.4cqw;--mw:80cqw}
+/* a wider border on top, so the magnets hold the paper and never cover the drawing */
+.hb-fridge .ab-art{--top:4.6cqw;padding-top:var(--top)}
+.hb-fridge .ab-art img{width:min(calc(var(--mw) - 2*var(--edge)),calc((var(--mh) - var(--edge) - var(--top))*var(--ar)))}
 .hb-fridge .ab-art{box-shadow:0 .4cqw .8cqw rgba(15,50,45,.18),0 2cqw 3.6cqw rgba(15,50,45,.2)}
 .hb-fridge .l .ab-art{transform:rotate(-1.6deg)}.hb-fridge .r .ab-art,.hb-fridge .ab-duo .ab-piece:last-child .ab-art{transform:rotate(1.4deg)}
 .hb-fridge .ab-art::before,.hb-fridge .ab-art::after{content:"";position:absolute;top:-2.4cqw;width:6cqw;height:6cqw;border-radius:50%;background:#e5432d;box-shadow:inset 0 0 0 .9cqw rgba(255,255,255,.22),0 .9cqw 1.2cqw rgba(10,40,36,.35)}
@@ -100,7 +103,7 @@
 .hb-press .hb-pg{background:#f5f1e6;color:#191816}
 .hb-press .ab-piece{--mw:84cqw;padding:7.6cqw 8cqw;gap:2cqw;--least:42}
 .hb-press .ab-mast{width:100%;text-align:center}
-.hb-press .hb-pg .ab-times{font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
+.hb-press .hb-pg .ab-times{font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-height:1.05;white-space:nowrap;padding-bottom:.14em}
 .hb-press .hb-pg .ab-rule{margin-top:.8cqw;border-top:.35cqw solid;border-bottom:.12cqw solid;padding:.7cqw 0;display:flex;justify-content:space-between;font-family:var(--body);font-size:1.9cqw;letter-spacing:.04em}
 .hb-press .ab-piece .ab-times{font-size:4.4cqw!important}
 .hb-press .ab-piece>.ab-t{font-family:var(--display);font-weight:700;font-size:calc(8.2cqw*var(--k));line-height:1;letter-spacing:-.025em;text-align:center;padding:.6cqw 0}

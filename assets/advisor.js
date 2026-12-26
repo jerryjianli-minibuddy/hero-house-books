@@ -7,7 +7,7 @@
 const list=s=>s.split(" ");
 const TONE={
   funny:list("our-bed found-a-hand same-age goat-reason big-bedtime not-a-hat nervous-food best-loser loudest-no illustrator voted-to-keep oldest-quits all-did-it cant-find-shoe used-to-be-quiet never-bremen three-houses put-him-back in-the-hair terribly uh-oh sit-down fairest still-up mitten-fits needs-something doctor-now eight-oh-one heard-half boring-day our-words call-back you-asleep nothing-to-see clang a-pear socks shh family-epic in-my-words coach-rules you-were-right applause starts-with-u thank-you-coach each-other keys-asleep one-question wave disappear very-old just-a-minute"),
-  warm:list("found-a-hand goat-reason old-house very-old call-back step-over two-mints applause starts-with-u just-a-minute voted-to-keep slowpoke cant-find-shoe tell-you-something everybodys-here grandpas-stories two-sides our-bed the-year-you-were far-youve-come our-pet socks goodnight-goes welcome-baby thank-you-coach again in-my-words used-to-be-quiet"),
+  warm:list("found-a-hand goat-reason old-house very-old call-back step-over two-mints applause starts-with-u just-a-minute voted-to-keep slowpoke cant-find-shoe tell-you-something everybodys-here grandpas-stories two-sides our-bed youre-welcome far-youve-come our-pet socks goodnight-goes welcome-baby thank-you-coach again in-my-words used-to-be-quiet"),
   calm:list("goodnight goodnight-goes goes-first other-sock keys-asleep big-bedtime first-big-bedtime night-shift old-house disappear wave")};
 /* books that only make sense for one situation: never shown unless an answer asked for them */
 const ONLY=list("in-loving-memory welcome-baby big-sibling far-youve-come from-all-of-us our-pet socks shh clang nothing-to-see call-back step-over applause two-mints");
@@ -25,16 +25,16 @@ const KIND={parent:[["mom","Mom"],["dad","Dad"],["parents","Both of them, as a c
 const NEED=[
   ["bed","Bedtime","It's a bedtime book",{goodnight:6,"other-sock":6,"goes-first":6,"goodnight-goes":6,"goat-reason":7,"big-bedtime":5,"first-big-bedtime":5,wave:6,disappear:6,"eight-oh-one":6,"keys-asleep":6,"heard-half":6,"one-question":6,"just-a-minute":6,"old-house":4,"night-shift":4}],
   ["hard","Something they're stuck on","",{"boring-day":3,"loudest-no":3,"night-shift":3,"nervous-food":3,"one-second-ouch":3,"best-loser":3,"not-a-hat":3,illustrator:3}],
-  ["birthday","A birthday","It works as a birthday present",{"found-a-hand":9,"the-year-you-were":9,shh:5,"goat-reason":3,"best-loser":2,goodnight:2,"family-epic":2}],
+  ["birthday","A birthday","It works as a birthday present",{"found-a-hand":9,"youre-welcome":14,"goat-reason":3,"best-loser":2,goodnight:2,"family-epic":2}],
   ["newsib","A new baby is on the way","It's for a child who is about to be a big brother or sister",{"big-sibling":12,clang:6}],
   ["laugh","Just to laugh together","It's a funny one",{illustrator:6,"put-him-back":5,"in-the-hair":5,terribly:4,"uh-oh":4,"sit-down":4,fairest:4,"still-up":4,"mitten-fits":4,"needs-something":5,"doctor-now":4,"nervous-food":3,"a-pear":5,"goat-reason":5,"not-a-hat":2,"best-loser":3,"family-epic":5,"keys-asleep":4,disappear:4,"eight-oh-one":4,"boring-day":2,wave:4}],
   ["cook","They love to cook","It gives them the kitchen for a night",{"needs-something":14}],
   ["job","They want to be a doctor","It gives them the job right away",{"doctor-now":14}],
-  ["school","The end of a school year","It fits the end of a school year",{"far-youve-come":10,"fridge-gallery":9,applause:8,"the-year-you-were":5}],
+  ["school","The end of a school year","It fits the end of a school year",{"far-youve-come":10,"fridge-gallery":9,applause:8}],
   ["art","A pile of their drawings","It's made from their drawings",{"fridge-gallery":14,illustrator:7,"in-my-words":2}],
   ["trip","A family trip","It's about a family trip",{"family-epic":14,"starts-with-u":11}],
   ["grandhouse","Nights at the grandparents' house","It's about sleeping over at their house",{"old-house":14,"a-pear":7}],
-  ["just","No reason. I just want a good one","",{"goat-reason":5,goodnight:3,"keys-asleep":4,disappear:3,"other-sock":3,"one-question":3,illustrator:3,"eight-oh-one":3,"the-year-you-were":2}]];
+  ["just","No reason. I just want a good one","",{"goat-reason":5,goodnight:3,"keys-asleep":4,disappear:3,"other-sock":3,"one-question":3,illustrator:3,"eight-oh-one":3}]];
 const BED=[
   ["never","They say they aren't tired",{goodnight:8,"goes-first":6,"big-bedtime":3,"first-big-bedtime":3}],
   ["question","One more question, every night",{"one-question":10}],
@@ -55,14 +55,14 @@ const occFor=a=>{const w=a.who,k=grown(a)?["birthday",w==="mom"||w==="grandma"?"
 const FROM=[["kids","The kids"],["grownkid","Me. I'm their grown-up child"],["me","Me"],["group","A group of us"]];
 const WANT={
   parent:[["news","The news that a baby is coming","It tells them that a baby is coming",{"nothing-to-see":14}],["words","What the kids say about them","It's in the kids' own words",{"in-my-words":12,"each-other":4}],["laugh","Something that makes them laugh","It's a funny one",{"voted-to-keep":9,"call-back":8,"our-words":7,"keys-asleep":3,"eight-oh-one":3}],["stories","Their own stories, written down","It saves their own stories",{"grandpas-stories":12}],["couple","The two of them together","It's about the two of them",{"two-sides":12,"our-words":6}],["read","A story to read with the kids","It's a story to read together",{"just-a-minute":8,"one-question":8,"keys-asleep":7,"a-pear":9,"old-house":9,"used-to-be-quiet":6}],["dog","The dog is their favorite child","It's about the dog",{socks:12,"our-pet":9}]],
-  partner:[["both","Both sides of our story","You each answer the same questions",{"two-sides":12}],["laugh","Something funny about us","It's a funny one",{"you-were-right":12,"our-bed":12,"you-asleep":11,"two-sides":3}],["party","A surprise for their birthday","It's a surprise party in a book",{shh:12}],["dog","The dog, mostly","It's about the dog",{socks:12,"our-pet":9}]],
+  partner:[["both","Both sides of our story","You each answer the same questions",{"two-sides":12}],["laugh","Something funny about us","It's a funny one",{"you-were-right":12,"our-bed":12,"you-asleep":11,"two-sides":3}],["dog","The dog, mostly","It's about the dog",{socks:12,"our-pet":9}]],
   family:[["talk","How we talk to each other","It's about the words only your family uses",{"our-words":12}],["trip","The trips we take","It's about a family trip",{"family-epic":12,"starts-with-u":10}],["baby","The new baby","It's for the first year with a baby",{"welcome-baby":12,"found-a-hand":11,clang:8}],["dog","The dog or cat","It's about your pet",{"our-pet":12,socks:4}],["loud","How loud it got","It's about a loud house",{"used-to-be-quiet":12,"our-words":4}]]};
 const wantSet=a=>grown(a)?"parent":a.who==="partner"?"partner":a.who==="family"?"family":null;
 const LOOK={skin:["Light","Tan","Brown","Deep brown"],hair:["Black","Dark brown","Blond","Red"],cut:["Short","Long","Curly","Two puffs"],color:["Red","Orange","Yellow","Green","Blue","Purple","Pink"]};
 const SW={Light:"#f3d3b8",Tan:"#dcaa7c",Brown:"#a56b43","Deep brown":"#5f3a26",Black:"#25211f","Dark brown":"#553a2a",Blond:"#e2bd6b",RedHair:"#b9552b",Red:"#c8403a",Orange:"#e9803e",Yellow:"#efbd42",Green:"#5f9a62",Blue:"#5f9bd0",Purple:"#8d73b8",Pink:"#ec92a8"};
 
 /* ---------- the questions, in order. when: ask it only if the earlier answers call for it ---------- */
-const nm=a=>a.name||(a.who==="baby"?"the baby":a.who==="child"?"your child":"them"),inAge=(g,n)=>!g||!g.fit.ages||(n>=g.fit.ages[0]&&n<=g.fit.ages[1]);
+const nm=a=>a.name||(a.who==="baby"?"the baby":a.who==="child"?"your child":"them"),inAge=(g,n)=>{const A=g&&(g.fit.near||g.fit.ages);return !A||n>=A[0]&&n<=A[1];};
 const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
 /* birth year and month to an age. In the birth month itself the birthday counts as here; with no month, the birthday counts as past. */
 const ageOf=(y,m,now=new Date())=>Math.min(17,Math.max(0,now.getFullYear()-y-(m&&now.getMonth()+1<m?1:0)));
@@ -77,7 +77,7 @@ function brain(G){
     {id:"who",ask:()=>"Who is the book for?",opts:()=>WHO,cur:a=>a.kind0},
     {id:"kind",when:a=>!!KIND[a.kind0],ask:a=>a.kind0==="teach"?"What do they teach?":"Which one?",opts:a=>KIND[a.kind0]},
     {id:"about",when:a=>a.who==="child",form:"about",ask:a=>a.name&&a.age!==undefined&&!a.bY?`When was ${a.name} born?`:"What's their name, and when were they born?",note:()=>"The year finds books for their age. The month tells me if a birthday is close."},
-    {id:"sibs",when:a=>a.who==="sibs",form:"sibs",ask:()=>"How many of them, and what are their names?",note:()=>"Oldest first. Everybody's name goes in the book."},
+    {id:"sibs",when:a=>a.who==="sibs",form:"sibs",ask:()=>"How many of them, and what are their names?",note:()=>"Oldest first, as the oldest will tell you. Everybody's name goes in the book."},
     {id:"baby",when:a=>a.who==="baby",form:"name",ask:()=>"Does the baby have a name yet?",note:()=>"Skip it if nobody has agreed on one.",label:"Baby's name"},
     {id:"pet",when:a=>a.who==="pet",form:"pet",ask:()=>"Tell me about the pet."},
     {id:"lost",when:a=>a.who==="memory",form:"lost",ask:()=>"Who would you like to remember?",note:()=>"Take your time. Skip anything you like."},
@@ -112,7 +112,7 @@ function brain(G){
     const wanted=hit.length||only||(a.who==="baby"&&(g.id==="welcome-baby"||g.id==="clang"))||(g.id==="from-all-of-us"&&(a.who==="coworker"||a.who==="friend"||a.who==="teacher"))||(g.id==="shh"&&a.occ==="birthday")||(g.id==="call-back"&&a.from==="grownkid");
     if(ONLY.includes(g.id)&&!wanted)return null;
     if(g.id==="call-back"&&a.from==="kids")return null;
-    if(a.who==="baby"){if(g.id==="welcome-baby")s+=10;else if(g.id==="clang")s+=8;else if(!g.fit.ages||g.fit.ages[0]>0||g.id==="the-year-you-were"&&(s+=2,false))return null;else s+=3;}
+    if(a.who==="baby"){if(g.id==="welcome-baby")s+=10;else if(g.id==="clang")s+=8;else if(!g.fit.ages||g.fit.ages[0]>0||g.id==="youre-welcome"&&(s+=2,false))return null;else s+=3;}
     if(a.who==="sibs"){if(!sb){if(g.id!=="family-epic"&&g.id!=="fridge-gallery")return null;}else{if(n<sb[0]||n>sb[1])return null;s+=8;why.push(sb[0]===sb[1]?`Made for exactly ${NUM[n]} children`:`All ${NUM[n]} names are in it`);}}
     else if(sb&&!hit.length&&!grown(a))return null;
     else if(sb&&sb[0]===4)return null;
@@ -120,7 +120,8 @@ function brain(G){
     if(a.who==="arts")s+=g.id==="again"?10:-2;if(a.who==="coach"){if(g.set!=="coach")return null;s+=4;}if(a.who==="teacher"){if(g.set==="coach"||g.id==="again")return null;s+=g.set==="teacher"?4:0;}
     const age=a.who==="child"?a.age:a.from==="kids"?a.kidAge:undefined,A=g.fit.ages;
     if(age!==undefined&&A&&!(a.from==="kids"&&A[1]>90)){const far=age<A[0]?A[0]-age:age>A[1]?age-A[1]:0;
-      if(far>1)return null;if(far){s-=5;warn.push(`Best for ages ${A[0]} to ${A[1]}`);}else{s+=3;why.push(A[1]-A[0]<9?`For ages ${A[0]} to ${A[1]}`:age?`Works at age ${age}`:"Works for a baby under 1");if(A[1]-A[0]<5)s+=1;}}
+      if(g.fit.near&&far){const N=g.fit.near;if(age<N[0]||age>N[1])return null;s+=2;why.push(`Made for turning ${A[0]}, and it works at ${age}`);}
+      else if(far>1)return null;else if(far){s-=5;warn.push(`Best for ages ${A[0]} to ${A[1]}`);}else{s+=3;why.push(A[0]===A[1]?`Made for turning ${A[0]}`:A[1]-A[0]<9?`For ages ${A[0]} to ${A[1]}`:age?`Works at age ${age}`:"Works for a baby under 1");if(A[1]-A[0]<5)s+=1;}}
     if(a.occ){if(g.fit.occ.includes(a.occ)){s+=3;const o=OCC.find(x=>x[0]===a.occ);if(a.occ!=="just")why.push(a.occ==="lunar"&&g.id==="in-my-words"?"Comes in a red and gold Lunar New Year edition":`Fits ${/^A/.test(o[1])?o[1].charAt(0).toLowerCase()+o[1].slice(1):o[1].replace(/^The/,"the")}`);}else s-=3;}
     if(a.tone){if(TONE[a.tone].includes(g.id)){s+=4;why.push({funny:"It's funny",warm:"It may make you tear up a little",calm:"It's slow and quiet"}[a.tone]);}else s-=2;}
     hit.forEach(p=>{if(p.say)why.unshift(p.k==="want"||p.k==="need"?p.say:`You said: \u201c${p.say}\u201d`);});

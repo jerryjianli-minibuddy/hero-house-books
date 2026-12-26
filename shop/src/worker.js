@@ -3,25 +3,15 @@
 // Nothing is printed on a timer: only the customer's own yes moves an order to approved.
 import {price,sells} from './price.js';
 import {createSession,readSession,checkHook} from './stripe.js';
+import {DAY,MB,now,json,Stop,stop,hmac,same,live,bearer,str,kind,file,wipe} from './lib.js';
 import {customerMail,letter,tellOwner} from './mail.js';
+import {teams,teamsDaily} from './teams.js';
+import {messages,messageList,messagesDaily} from './messages.js';
 
-const DAY=864e5, MB=1048576;
 const LIMIT={items:10,copies:20,files:140,file:25*MB,order:600*MB,json:400000,perVisitor:12,perDay:300,unpaid:4096*MB};
-const now=()=>Date.now();
-const json=(o,status=200)=>new Response(JSON.stringify(o),{status,headers:{'content-type':'application/json','cache-control':'no-store'}});
-class Stop extends Error{constructor(status,msg){super(msg);this.status=status;}}
-const stop=(s,m)=>{throw new Stop(s,m);};
-const enc=new TextEncoder();
-const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
-export async function hmac(key,text){const k=await crypto.subtle.importKey('raw',enc.encode(key),{name:'HMAC',hash:'SHA-256'},false,['sign']);return hex(await crypto.subtle.sign('HMAC',k,enc.encode(text)));}
-/* compares without giving away how much matched */
-export async function same(a,b){const [x,y]=await Promise.all([a,b].map(s=>crypto.subtle.digest('SHA-256',enc.encode(String(s)))));return crypto.subtle.timingSafeEqual(x,y);}
-
-const live=env=>env.MODE==='live';
 const linkToken=(env,id)=>hmac(env.ORDER_KEY,'order:'+id).then(h=>h.slice(0,40));
 export const orderLink=async(env,id)=>`${env.SITE}/order.html#${id}.${await linkToken(env,id)}`;
 const getOrder=async(env,id)=>/^CB-[A-Z0-9]{8}$/.test(id)?await env.DB.prepare('SELECT * FROM orders WHERE id=?').bind(id).first():null;
-const bearer=req=>(req.headers.get('authorization')||'').replace(/^Bearer /,'');
 async function customer(env,req,id){const o=await getOrder(env,id);if(!o||!await same(bearer(req),await linkToken(env,id)))stop(404,"We can't find that order.");return o;}
 async function admin(env,req){if(!env.ADMIN_KEY||!await same(bearer(req),env.ADMIN_KEY))stop(401,'Wrong key.');}
 const note=(env,id,what)=>env.DB.prepare('INSERT INTO log VALUES (?,?,?)').bind(id,now(),what);
@@ -30,7 +20,6 @@ async function move(env,id,from,to,more={}){const ks=Object.keys(more),r=await e
   if(!r.meta.changes)return false;await note(env,id,to).run();return true;}
 
 /* ---------- the customer ---------- */
-const str=(v,n)=>typeof v==='string'&&v.length<=n;
 const flat=(o,n,len,what)=>{if(!o||typeof o!=='object'||Array.isArray(o))stop(400,`Missing ${what}.`);const e=Object.entries(o);if(e.length>n||e.some(([k,v])=>!/^[\w-]{1,40}$/.test(k)||!str(v,len)))stop(400,`Something in ${what} is too long.`);return Object.fromEntries(e);};
 function readItem(it){
   if(!it||typeof it!=='object'||!sells(it.book))stop(400,"This book isn't on sale yet.");
@@ -62,8 +51,6 @@ async function create(env,req){
     ...files.map(f=>env.DB.prepare('INSERT INTO files (order_id,k,size) VALUES (?,?,?)').bind(id,f.k,f.size)),note(env,id,'started')]);
   return json({id,token:await linkToken(env,id),subtotal:p.subtotal,shipping:p.shipping,total:p.total});
 }
-/* only real pictures get in, whatever the browser calls them */
-const kind=b=>b[0]===0xff&&b[1]===0xd8&&b[2]===0xff?'image/jpeg':b[0]===0x89&&b[1]===0x50&&b[2]===0x4e&&b[3]===0x47?'image/png':String.fromCharCode(...b.slice(0,4))==='RIFF'&&String.fromCharCode(...b.slice(8,12))==='WEBP'?'image/webp':null;
 async function upload(env,req,o,k){
   if(o.status!=='draft')stop(409,'This order is already paid.');
   const f=await env.DB.prepare('SELECT size FROM files WHERE order_id=? AND k=?').bind(o.id,k).first();if(!f)stop(404,"That photo isn't part of this order.");
@@ -97,8 +84,6 @@ async function answer(env,req,o){
   else stop(400,'Tell us what to change.');
   return json(view(await getOrder(env,o.id)));
 }
-async function file(env,key,type){const f=await env.FILES.get(key);if(!f)stop(404,'Not there.');return new Response(f.body,{headers:{'content-type':type||f.httpMetadata?.contentType||'application/octet-stream','cache-control':'private, no-store','x-content-type-options':'nosniff'}});}
-
 /* ---------- Stripe tells us an order is paid ---------- */
 async function hook(env,req){
   if(!env.STRIPE_HOOK)stop(404,'Not there.');
@@ -125,6 +110,7 @@ async function hook(env,req){
 async function shopSide(env,req,p){
   await admin(env,req);const m=req.method;
   if(!p.length&&m==='GET')return json((await env.DB.prepare("SELECT id,status,created,updated,name,email,items,subtotal,shipping,paid,note,cleaned FROM orders WHERE status!='draft' ORDER BY created DESC LIMIT 300").all()).results.map(o=>({...o,items:JSON.parse(o.items).map(i=>({book:i.book,title:i.title,copies:i.copies,fam:i.fam}))})));
+  if(p[0]==='messages'&&m==='GET')return messageList(env,p.slice(1));
   const o=await getOrder(env,p[0]||'');if(!o)stop(404,'No such order.');
   if(p.length===1&&m==='GET')return json({...o,sends:env.CUSTOMER_MAIL==='on',mail:letter(o,o.status,await orderLink(env,o.id)),items:JSON.parse(o.items),address:o.address?JSON.parse(o.address):null,link:await orderLink(env,o.id),files:(await env.DB.prepare('SELECT k,size,type FROM files WHERE order_id=? AND done=1').bind(o.id).all()).results,log:(await env.DB.prepare('SELECT at,what FROM log WHERE order_id=? ORDER BY at').bind(o.id).all()).results});
   if(p[1]==='photos'&&m==='GET')return file(env,`${o.id}/photos/${p[2]}`);
@@ -147,7 +133,6 @@ async function shopSide(env,req,p){
 }
 
 /* ---------- cleaning up ---------- */
-async function wipe(env,prefix){for(;;){const l=await env.FILES.list({prefix});if(!l.objects.length)return;await env.FILES.delete(l.objects.map(x=>x.key));if(!l.truncated)return;}}
 async function clean(env,id){await wipe(env,id+'/');await env.DB.batch([env.DB.prepare('DELETE FROM files WHERE order_id=?').bind(id),env.DB.prepare("UPDATE orders SET cleaned=?,items=(SELECT json_group_array(json_object('book',json_extract(value,'$.book'),'title',json_extract(value,'$.title'),'copies',json_extract(value,'$.copies'),'fam',json_extract(value,'$.fam'))) FROM json_each(items)) WHERE id=?").bind(now(),id),note(env,id,'photos deleted')]);}
 export async function daily(env,t=now()){
   /* started but never paid: everything goes after 3 days (a Stripe page lasts 1 day) */
@@ -156,7 +141,7 @@ export async function daily(env,t=now()){
   /* photos, words and pages: 60 days after it ships, so a damaged book can still be printed again inside the 14 days we give; refunded orders after 30 */
   const done=(await env.DB.prepare("SELECT id FROM orders WHERE cleaned IS NULL AND ((status='shipped' AND shipped<?) OR (status='refunded' AND updated<?)) LIMIT 20").bind(t-60*DAY,t-30*DAY).all()).results;
   for(const {id} of done)await clean(env,id);
-  return {drafts:old.length,cleaned:done.length};
+  return {drafts:old.length,cleaned:done.length,teams:await teamsDaily(env,t),messages:await messagesDaily(env,t)};
 }
 
 async function route(req,env){
@@ -164,6 +149,8 @@ async function route(req,env){
   if(m!=='GET'&&p[0]!=='stripe'){const from=req.headers.get('origin');if(from&&from!==new URL(env.SITE).origin&&from!==url.origin)stop(403,'Not from here.');}
   if(p[0]==='stripe'&&p[1]==='hook'&&m==='POST')return hook(env,req);
   if(p[0]==='admin')return shopSide(env,req,p.slice(1));
+  if(p[0]==='teams')return teams(env,req,p.slice(1));
+  if(p[0]==='messages')return messages(env,req,p.slice(1));
   if(p[0]==='orders'){
     if(p.length===1&&m==='POST')return create(env,req);
     const o=await customer(env,req,p[1]||'');

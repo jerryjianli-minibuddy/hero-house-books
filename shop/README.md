@@ -21,6 +21,15 @@ The site stays the plain files in this repository. This folder adds the part tha
 | `pages/` | the cart, the customer's order page and `orders.html` |
 | `orders.mjs` | Claude's side of an order. Needs `SHOP_URL` and `SHOP_KEY` in the environment |
 
+## One link for the whole team
+
+The coach and class books can be filled in by many families. `src/teams.js` keeps the pages until the book is ordered; the pages people see are `join.html` and `team.html` in the site's own files (`assets/team-link.js`). On the plain test site `assets/team-demo.js` answers the same calls inside one browser.
+
+- Three keys, none of them stored: the join link, the team parent's own, and one per family page. Families see first names and who is in, nothing else.
+- "Put them in the book" copies names, words and photos into the order on the team parent's device, so an order is sent, checked and printed like any other. Continuing to payment stops if a family changed something since, and closes the link.
+- A daily job deletes a team 60 days after its last change. The number is also written in `join.html`'s texts.
+- The books that can be shared, and the most pages each holds, are at the top of `src/teams.js`.
+
 ## Photos and privacy
 
 Private storage, readable only through the service: the customer's own link opens their pages, the shop key opens photos. The link's secret sits after `#`. A daily job deletes unpaid orders with their photos after 3 days, and photos, words and pages 60 days after shipping (30 after a refund). The sale itself (name, address, amount) stays for the books. `orders.html` can delete a family's photos at once when they ask. Copies pulled to `/mnt/project-files/orders/` are not covered by that job: delete the order's folder when it ships.
@@ -39,10 +48,11 @@ These numbers are also written in `help.html` by `build.mjs`. Change both togeth
 ## Opening for real (each line needs Jian's yes)
 
 1. Cloudflare account, `wrangler d1 create`, `wrangler r2 bucket create`, put the database id in `wrangler.jsonc`, `wrangler d1 migrations apply --remote`.
-2. Secrets with `wrangler secret put`: `ORDER_KEY` and `ADMIN_KEY` (long and random), `STRIPE_KEY`, `STRIPE_HOOK`. Never in a file. Changing `ORDER_KEY` breaks every customer's link.
+2. Secrets with `wrangler secret put`: `ORDER_KEY` and `ADMIN_KEY` (long and random), `STRIPE_KEY`, `STRIPE_HOOK`, `TURNSTILE_KEY`, `OWNER_MAIL`. Never in a file. Changing `ORDER_KEY` breaks every customer's link.
 3. Stripe in test mode first, with `MODE` still pointing at a test address. The webhook goes to `/api/stripe/hook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `charge.refunded` and `charge.dispute.created`.
 4. `TAX` to `on` once there is a seller's permit and the state is registered in Stripe Tax.
-5. Emails: `EMAIL` binding, `MAIL_FROM`, `OWNER_MAIL`. `CUSTOMER_MAIL` to `on` needs Cloudflare's $5 plan; without it `orders.html` shows each email to send by hand.
-6. `MODE` to `live`, `SITE` to `https://chimneybooks.com`, `node build.mjs live`, deploy, then move the address.
+5. Emails: `EMAIL` binding (`send_email` in `wrangler.jsonc`), `MAIL_FROM` (an address at chimneybooks.com), and the secret `OWNER_MAIL`, verified in Cloudflare as a destination address. `CUSTOMER_MAIL` to `on` needs Cloudflare's $5 plan; without it `orders.html` shows each email to send by hand.
+6. "Message us" (`contact.html`, `src/messages.js`): needs step 5, or the live shop refuses messages. Make a free Turnstile widget for the check that a person is writing, with `TURNSTILE_SITE` in `vars` and `TURNSTILE_KEY` as a secret. Messages also show at the end of `orders.html`; unsent ones are emailed again daily and all are deleted after 90 days (the number is also in `contact.html`).
+7. `MODE` to `live`, `SITE` to `https://chimneybooks.com`, `node build.mjs live`, deploy, then move the address.
 
 The refund rules customers see are in `help.html#changes` (approved by Jian, Dec 25, 2026). By hand for now: cancel and refund an order whose pages nobody has answered for 30 days, and send store credit as a Stripe code for $5 or $10.

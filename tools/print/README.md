@@ -97,6 +97,8 @@ Read the story first and put a spot only where it makes the story better: a phot
 4. `peek:0` shows that spread's picture beside the questions. Load `assets/photos.js` before `site.js` in `gifts/<id>.html`.
 5. Frames are cut from the book's own pictures, never drawn by code.
 
+A book built around the family's photos (You're Welcome, {Kid}) adds a few things to a photo spot: the frame is a whole page with a hole in it that lies on top of the photo, so a drawing can hold on to its edge; `tilt` turns the photo with it; `eg:"eg-bike"` is an example photo for the sample, never shown while ordering and never printed; `as:{frame,win,tilt}` on a page's `ph` shows the same photo a second time in another frame. `mustPics:true` on the book means an order waits for every spot with `must:true`. `drawn:true` shows a hidden book's pictures while it is still a draft. Its pages are made with `youre-welcome.py`; for print, run it with 2625 as the last number on the enlarged stickers.
+
 The site, the order steps, the checkout list and the print file pick all of this up by themselves. Test with every spot full, every spot empty, and very long names and words.
 
 ### A book for a whole team (`team:true`)

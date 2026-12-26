@@ -30,7 +30,7 @@
    {t:"art",src:"draw-moon",tilt:"r",alt:"A child’s marker drawing of Dad and a small green child, with lines going to the moon and back, to the moon again, and then to Grandma’s house"}],
   [{t:"hand",src:"handprint",cap:"{Kid}’s hand, age {Age}"},
    {t:"qa",big:true,q:"What do you want to tell {Rel}?",a:"“Thank you for the pancakes. You are the best {rel} in the whole world and also America.”"}],
-  [{t:"reply",title:"{Rel}’s turn",sub:"Write back to {Kid} here. One day {Kid} will be old enough to read it."},
-   {t:"end",lines:["This book was made by {Kid}, age {Age},","with a little help from the grown-ups."],when:"Recorded at the kitchen table, April 2027."}]
+  [{t:"reply",title:"{Rel}’s turn",sub:"Write back to {Kid} here. {Kid} will want to keep it."},
+   {t:"end",lines:["This book was made by {Kid}, age {Age},","with a little help from the grown-ups."],when:"Recorded at the kitchen table, one Sunday morning."}]
  ]
 };

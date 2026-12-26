@@ -614,8 +614,8 @@ ES.books["in-my-words"]={
    {t:"art",src:"draw-moon",tilt:"r",alt:"Dibujo infantil de papá e hijo, con líneas que van a la luna, de regreso, otra vez a la luna y a casa de la abuela"}],
   [{t:"hand",src:"handprint",cap:"La mano de {Kid}, a los {Age} años"},
    {t:"qa",big:true,q:"¿Qué le quieres decir a {Rel}?",a:"“Gracias por los hot cakes. Eres {elMejor} {rel} de todo el mundo y también de América.”"}],
-  [{t:"reply",title:"Ahora te toca a ti, {Rel}",sub:"Escríbele a {Kid} aquí. Algún día tendrá edad para leerlo."},
-   {t:"end",lines:["Este libro lo hizo {Kid}, a los {Age} años,","con un poquito de ayuda de los grandes."],when:"Grabado en la mesa de la cocina, abril de 2027."}]
+  [{t:"reply",title:"Ahora te toca a ti, {Rel}",sub:"Escríbele a {Kid} aquí. {Kid} lo va a querer guardar."},
+   {t:"end",lines:["Este libro lo hizo {Kid}, a los {Age} años,","con un poquito de ayuda de los grandes."],when:"Grabado en la mesa de la cocina, un domingo por la mañana."}]
  ]};
 ES.books["in-loving-memory"]={
  title:"Recordando a {Loved}",

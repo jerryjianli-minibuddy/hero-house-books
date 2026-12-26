@@ -2596,8 +2596,8 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 }
 ,
 {
- id:"has-feet", draft:true, set:"grandparents", pick:"For a grandparent who lives far away, ages 2 to 5", back:"{Kid} knows everything about {Elder}. {Elder} is the size of a sandwich and lives in the phone.", gcopy:true, sibIdx:1, sib:["A book for {Kid}’s brother, sister or cousin","Same feet, their name."], name:"Grandma Has Feet", short:"Grandma Has Feet",
- photo:"The book Grandma Has Feet, two big yellow shoes under a green coat and a child in a blue hat peeking out from behind them on its cover, with a copy open to a page inside",
+ id:"has-feet", set:"grandparents", pick:"For a grandparent who lives far away, ages 2 to 5", back:"{Kid} knows everything about {Elder}. {Elder} is the size of a sandwich and lives in the phone.", gcopy:true, sibIdx:1, sib:["A book for {Kid}’s brother, sister or cousin","Same feet, their name."], name:"Grandma Has Feet", short:"Grandma Has Feet",
+ photo:"The book Grandma Has Feet, two big yellow shoes under a green coat and a child in a blue hat peeking out from behind them on its cover, with a copy open to Grandma on a red couch, the child asleep in her lap",
  tags:["grandparents","kids","parents"],
  forLine:"For a grandparent far away, ages 2 to 5",
  card:"kidBaby",

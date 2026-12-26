@@ -1,10 +1,28 @@
 /* Chimney Books test site: header, gift cards, product pages, sample books and the gift chooser.
-   Nothing here takes orders or stores anything: names typed in only change the sample on screen. */
+   Nothing here takes orders. The first name typed is remembered on this device until the browser closes (NM below), nothing else is. */
 (function(){
 const A=window.HHArt, G=window.HHGifts, C=window.HHChoose;
 /* Spanish (Jian, Dec 7): es.html and start.html?lang=es. Text in assets/es.js, not yet checked by a native speaker. */
 const ES=!!window.HHEs&&(new URLSearchParams(location.search).get("lang")==="es"||document.documentElement.lang==="es");
 const L=(en,es)=>ES?es:en;
+/* The name a customer types stays for the whole visit, on every page and in new tabs (Jian, Dec 26, 2026: "can it stay persistent through the customer's session until browser is closed?").
+   The name itself stays on this device, in localStorage. The cookie hh-visit says only "this visit is still on": it goes away when the browser closes, and the next visit then wipes the name.
+   n = the name, from = the book whose form it was first typed in, b = names typed in one book's own form, which win for that book. */
+const NM=(()=>{const KEY="hh-name",on=()=>/(?:^|; )hh-visit=1/.test(document.cookie),box=()=>on()?localStorage:sessionStorage;
+  try{if(!on())localStorage.removeItem(KEY);}catch(e){}
+  const clean=v=>String(v||"").replace(/[<>{}]/g,"").slice(0,40),read=()=>{try{const m=JSON.parse(box().getItem(KEY));return {n:clean(m&&m.n),from:m&&m.from||"",b:m&&m.b||{}};}catch(e){return {n:"",from:"",b:{}};}};
+  const write=m=>{try{if(m.n||Object.keys(m.b).length){document.cookie="hh-visit=1; path=/; SameSite=Lax";box().setItem(KEY,JSON.stringify(m));}else box().removeItem(KEY);}catch(e){}document.dispatchEvent(new Event("hh-name"));};
+  /* the one field a child's name belongs in. No field here = no name filled in: a coach, a teacher, a pet, a couple, somebody who died, a colleague */
+  const star=g=>g&&!g.team&&!g.crowd?["Kid","Grandkid","Baby","Sib1","Grad","You","K2"].find(k=>g.fields.some(f=>f.k===k&&f.type!=="select"))||"":"";
+  return {star,name:()=>read().n,set:v=>{const m=read();m.n=clean(v);m.from="";write(m);},clear:()=>write({n:"",from:"",b:{}}),
+    of:g=>{const m=read(),k=star(g);return !k?"":clean(m.b[g.id]!==undefined?m.b[g.id]:m.n);},
+    typed:(g,v)=>{const m=read();m.b[g.id]=clean(v);if(!m.n.trim()||m.from===g.id){m.n=clean(v);m.from=g.id;}if(!m.n){m.from="";if(!m.b[g.id])delete m.b[g.id];}write(m);},
+    /* fills the name in on a page of one book, unless the link already brings one */
+    fill:(g,given,qs)=>{const k=star(g),v=k&&NM.of(g).trim();NMK=k;if(k&&!qs.has(k)&&!qs.has("hint")&&v)given[k]=v;
+      if(k)document.addEventListener("input",e=>{const t=e.target;if(!t.dataset||t.dataset.k!==k||!t.closest("#mine,#mine-book,#st-names,#qk-details"))return;NM.typed(g,t.value);const x=t.closest(".fld").querySelector(".nm-x");if(x)x.hidden=!t.value.trim();
+        const u=new URL(location.href);if(u.searchParams.has(k)){u.searchParams.delete(k);history.replaceState(history.state,"",u);}});}};})();
+let NMK="";
+document.addEventListener("click",e=>{const x=e.target.closest(".nm-x");if(!x)return;e.preventDefault();const i=x.closest(".fld").querySelector("input");i.value="";i.dispatchEvent(new Event("input",{bubbles:true}));NM.clear();i.focus();});
 if(ES)document.documentElement.lang="es";
 const root=document.body.dataset.root||"";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -35,6 +53,8 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const ord=n=>n+(["th","st","nd","rd"][(n%100-20)%10]||["th","st","nd","rd"][n%100]||"th");
 function vars(g,given){
   const o={};g.fields.forEach(f=>{const v=given&&given[f.k];o[f.k]=(v===undefined||v===null||String(v).trim()==="")?f.def:String(v).trim().slice(0,f.max||40);});
+  /* a name from the family that is also one of our example names (June, in a book about Nora, Sam and June): the example takes the free name, so nobody is in the book twice */
+  {const k=NM.star(g),f=k&&g.fields.find(x=>x.k===k),n=k&&String(given&&given[k]||"").trim();if(n&&n!==f.def)g.fields.forEach(x=>{if(x!==f&&!x.type&&x.def===n&&!String(given[x.k]||"").trim())o[x.k]=f.def;});}
   const fem=/^(mom|grandma)$/i.test(o.Rel||"")||o.Role==="Grandma";
   Object.assign(o,{he:fem?"she":"he",He:fem?"She":"He",his:fem?"her":"his",His:fem?"Her":"His",rel:(o.Rel||"").toLowerCase(),spouse:o.Role==="Grandma"?"grandfather":"grandmother",Spouse:o.Role==="Grandma"?"Grandpa":"Grandma",
     Other:{Mom:"Grandma",Dad:"Grandpa",Grandma:"Mom",Grandpa:"Dad"}[o.Rel]||"Grandma",Copy:/^grand/i.test(o.Rel||"")?"Mom and Dad":"Grandma and Grandpa",CopyShort:/^grand/i.test(o.Rel||"")?"Mom & Dad":"Grandma & Grandpa"});
@@ -770,12 +790,15 @@ function tryIt(){
   const el=document.getElementById("try-book"),g=el&&G.find(x=>x.id===el.dataset.book);if(!g||!g.spots||!window.HHPhotos)return;
   const box=document.getElementById("try-fields"),go=document.getElementById("try-go"),base=`${root}assets/books/${g.id}/`,given={};
   el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);(g.bed||g.tale||g.set==="jobs"||g.sibSize||g.sample.paper)&&el.classList.add("bk-"+g.id);el.classList.toggle("bleed-book",!!g.sample.bleed);el.classList.toggle("tile-book",g.sample.look==="tile");el.classList.toggle("wall-book",g.sample.look==="wall");el.classList.toggle("tissue-book",g.sample.look==="tissue");el.classList.toggle("pen-book",g.sample.look==="pen");el.classList.toggle("paper-book",g.sample.look==="paper");
-  box.innerHTML=g.fields.filter(f=>(el.dataset.fields||"Kid").split(",").includes(f.k)).map((f,i)=>fieldHtml(f,undefined,"try"+i)).join("");
+  given.Kid=NM.of(g);
+  box.innerHTML=g.fields.filter(f=>(el.dataset.fields||"Kid").split(",").includes(f.k)).map((f,i)=>fieldHtml(f,given[f.k],"try"+i)).join("");
   const show=()=>{const o=V(g,given),S=previewSpreads(g,o),pair=[S.find(s=>s.some(p=>p.ph)),S.find(s=>s.some(p=>p.ded))].filter(Boolean);
     el.innerHTML=pair.map(s=>`<div class="spread">${s.map(p=>storyPage(g,o,p,base)).join("")}</div>`).join("");
     storyFit(el);if(document.fonts)document.fonts.ready.then(()=>storyFit(el));
     go.href=startUrl(g,given);const n=String(given.Kid||"").trim();go.textContent=n?`See ${n}'s whole book`:"See the whole book";};
-  box.addEventListener("input",e=>{const k=e.target.dataset.k;if(k){given[k]=e.target.value;show();}});
+  box.addEventListener("input",e=>{const k=e.target.dataset.k;if(k){given[k]=e.target.value;show();if(k==="Kid")NM.set(given[k]);}});
+  /* the name box at the top of the page fills this book, too, and the other way round */
+  document.addEventListener("hh-name",()=>{const i=box.querySelector('[data-k="Kid"]'),v=NM.of(g);if(i&&i!==document.activeElement&&v!==i.value){i.value=given.Kid=v;show();}});
   document.addEventListener("hh-photo",show);HHPhotos.book=g.id;show();HHPhotos.use(g.id,photoSpots(g));
 }
 
@@ -832,7 +855,7 @@ function fieldHtml0(f,val,id){
   if(tv){const cur=String(v!==""||f.must?v:f.def);return `<div class="fld"><span id="${id}-l">${esc(f.label)}</span><div class="tapset${f.type==="number"?" num":""}" role="radiogroup" aria-labelledby="${id}-l"><input type="hidden" data-k="${f.k}" id="${id}" value="${esc(v)}">${tv.map(o=>`<button type="button" role="radio" aria-checked="${o===cur}" data-v="${esc(o)}"${f.sw?` class="sw"`:""}>${f.sw?`<i style="background:${f.sw[o]}"></i>`:""}${esc(f.type==="select"&&ES?(f.optEs&&f.optEs[o])||HHEs.opt(o):f.optEn&&f.optEn[o]||o)}</button>`).join("")}</div>${f.note?`<small class="fld-note">${esc(f.note)}</small>`:""}${fldWarn(f,v)}</div>`;}
   if(f.type==="select")return `<label class="fld"><span>${esc(f.label)}</span><select data-k="${f.k}" id="${id}">${f.must?`<option value=""${v?"":" selected"}>${L("Choose one","Elige una")}</option>`:""}${f.opts.map(o=>`<option value="${esc(o)}"${o===(v||(f.must?"":f.def))?" selected":""}>${esc(ES?HHEs.opt(o):o)}</option>`).join("")}</select>${fldWarn(f,v)}</label>`;
   if(f.type==="number")return `<label class="fld"><span>${esc(f.label)}</span><input data-k="${f.k}" id="${id}" type="number" inputmode="numeric" min="${f.min}" max="${f.max}" placeholder="${f.def}" value="${esc(v)}"></label>`;
-  return `<label class="fld"><span>${esc(f.label)}</span><input data-k="${f.k}" id="${id}" type="text" maxlength="${f.max||40}" autocomplete="off" placeholder="${esc(f.def)}" value="${esc(v)}">${fldExtra(f,v)}</label>`;
+  return `<label class="fld"><span>${esc(f.label)}</span><input data-k="${f.k}" id="${id}" type="text" maxlength="${f.max||40}" autocomplete="off" placeholder="${esc(f.def)}" value="${esc(v)}">${f.k===NMK?`<button type="button" class="nm-x"${v.trim()?"":" hidden"}>${L("Clear the name","Borrar el nombre")}</button>`:""}${fldExtra(f,v)}</label>`;
 }
 /* Heirloom edition: navy linen hardcover, gold foil on the spine, printed dust jacket, 8.5 x 11 in. Lulu: $22.15 vs $17.85 standard (Nov 23). */
 const HEIR=54.99;
@@ -1325,7 +1348,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12261116100000",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12262237",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1336,14 +1359,14 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12261116100000`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12262237`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }
 function gift(){
   const id=document.body.dataset.gift;if(!id)return;const g=G.find(x=>x.id===id);if(!g){location.replace(root+"index.html");return;}
   document.title=`${g.name} | Chimney Books`;
-  const qs=new URLSearchParams(location.search),given={};g.fields.forEach(f=>{if(qs.has(f.k))given[f.k]=qs.get(f.k);});
+  const qs=new URLSearchParams(location.search),given={};g.fields.forEach(f=>{if(qs.has(f.k))given[f.k]=qs.get(f.k);});NM.fill(g,given,qs);
   const need=null;
   /* the three closest books: same kind of moment first, then the same people, then the nearest ages; different ones on every page */
   const kin=x=>{const a=g.fit&&g.fit.ages||[0,99],b=x.fit&&x.fit.ages||[0,99],w=s=>String(s||"").toLowerCase().split(/[^a-z]+/).filter(t=>t.length>3&&!/^(ages|with|from|their|whole|family|kids|book)$/.test(t)),fa=w(g.forLine);
@@ -1369,7 +1392,7 @@ function gift(){
    <a class="btn lg block" href="${startUrl(g,given)}" data-start2>Personalize this book</a>
    <p class="notice rv-line">Every order comes with a free printable "on its way" card and the full preview pages to show on the day. <a id="rv-link" href="${revealUrl(g,given)}">See the card</a></p></div>
    <div class="stack-lg">${g.photo?`<figure class="p-photo">${img(g.id,g.photo)}</figure>`:""}${full?"":`<div class="book" id="book" tabindex="0" aria-label="Sample book"></div>`}
-    ${full?"":`<form class="panel" id="mine" onsubmit="return false"><h3>Make the sample yours</h3><p class="notice">Type real names to see how your book would read. Nothing is saved.${J(g," It gets better with names you know.","")}</p>
+    ${full?"":`<form class="panel" id="mine" onsubmit="return false"><h3>Make the sample yours</h3><p class="notice">Type real names to see how your book would read. ${NM.star(g)?"The name stays on this device, only until you close the browser.":"Nothing is saved."}${J(g," It gets better with names you know.","")}</p>
      ${g.mix?`<div id="fam-sw" class="fam-sw">${g.trio?"<p><b>Who are the kids?</b></p>":""}<div class="fam-row"></div><div class="fam-out"></div></div>`:""}<div class="fields">${(quickOn(g)?g.quick.ask.map(k=>g.fields.find(f=>f.k===k)):g.fields).map((f,i)=>fieldHtml(f,given[f.k],"f"+i)).join("")}</div>${quickOn(g)&&g.spots?`<p class="notice">Your own photos and words can go in later, once you've seen your book. All optional.</p>`:""}</form>`}${quickOn(g)&&g.spots?"":g.spots&&window.HHPhotos?`<div class="panel stack" id="photos"><h3>${g.own?g.tales?"Put your own stories and photos in it":g.team?`Put your own ${HHTeam.say(g).all} in it`:g.crowd?"Put everybody's notes and photos in it":g.mem?"Put your family's memories and photos in it":g.plot?"Put your own photos and words in it":"Put your own answers and photos in it":"Put your own photos and words in it"}</h3><p class="notice">${g.own?"Answer as many as you like now. You can also tap any of them right on the pages.":"In the order they come up in the story. You can also tap any of them right on the page."}</p><div id="ph-panel"></div></div>${g.own&&!g.team?dedHtml():""}`:dedHtml()}<details class="xtra p-fold" id="p-later"><summary><b>${J(g,"Need to think about it?","Not buying it today?")}</b><small>Email yourself the preview${hintOk(g)?", drop somebody a hint":""}${GROUP(g)?"":", or split it with others"}.</small></summary><div class="stack-lg xtra-in">${saveHtml(g)}${hintOk(g)?hintHtml(g):""}${GROUP(g)?"":`<div id="split-at"></div>`}</div></details></div></section>${quiet(g)?"":`<details class="xtra p-fold p-free"><summary><b>Free pages you can add</b><small>A name poem, pattern pages, a page with your own photo and more. Pick them when you see your book.</small></summary><div class="xtra-in">`}${npOk(g)?`<p class="md-line"><b>Free opening page:</b> ${isReady(g)?"a page on":"every book starts with"} what ${NAME_KEYS[g.id].length>1?"their names mean":"the name means"} and where ${NAME_KEYS[g.id].length>1?"they come":"it comes"} from, shown in your preview to check.</p>`:""}${bedOk(g)?`<p class="md-line"><b>Free Bedtime edition:</b> the same story in calm rhyme with night colors, ending with goodnight to your family and pet by name. Pick it when you see your book.</p>`:""}${o18Ok(g)?`<p class="md-line"><b>Free sealed letter, Open when you're 18:</b> your letter printed at the back in a sealed envelope, for them to open when they're grown.</p>`:""}${g.id==="from-all-of-us"?`<p class="md-line"><b>For a retirement or farewell:</b> send one message that asks each colleague for a memory and a share of the cost. <a href="${root}farewell.html">See the farewell book</a>.</p>`:""}${quiet(g)?"":`<p class="md-line"><b>Free first page, a name poem:</b> ${g.id==="two-sides"?"your partner's":"their"} name spelled down the page, with a line from you for each letter, like "L is for loud laughs." Write it when you see your book.</p>${g.id==="two-sides"?`<p class="md-line"><b>First anniversary?</b> Paper is the traditional gift. Put your wedding date on the cover. <a href="${root}paper-anniversary.html">See the paper anniversary book</a>.</p>`:""}<p class="md-line"><b>Free pattern pages:</b> the first and last pages printed with their favorite things, like dinosaurs or soccer balls, with their name on the first. Pick them when you see your book.</p><p class="md-line"><b>Free last page, the real hero:</b> your own photo beside the hero we drew, the page people show everyone.</p>`}${g.id==="in-my-words"||quiet(g)?"":`<p class="md-line"><b>Free Lunar New Year cover:</b> red and gold for the Year of the Goat, with a lucky wishes page inside. <a href="${root}lunar-new-year.html#lny-all">See every book in red and gold</a>.</p>`}${g.id==="in-my-words"?`<p class="md-line"><b>Mother's Day edition:</b> All About Mom, with questions all about her and a spring cover. <a href="${root}mothers-day.html">See it</a>, or <a href="${root}secret-helper.html">make it in secret</a> so every email goes to you.</p><p class="md-line"><b>Lunar New Year edition:</b> red and gold for the Year of the Goat, with a red-envelope wish page, in English and Chinese if you like. <a href="${root}lunar-new-year.html">See it</a>.</p><p class="md-line"><b>Father's Day edition:</b> All About Dad, with questions all about him and a summer cover. <a href="${root}fathers-day.html">See it</a>.</p>`:""}${g.id==="fridge-gallery"?`<p class="md-line"><b>A calendar of their art:</b> twelve pieces, one a month, ${money(CAL)} with this book or ${money(CAL_SOLO)} on its own. <a href="${root}calendar.html">See it</a>.</p>`:""}${g.id==="fridge-gallery"||g.id==="the-year-you-were"?`<p class="md-line"><b>Not ready for a book yet?</b> Save the drawings as they come home in the free <a href="${root}art-box.html">Art Box</a>. We send one email in December with everything they made.</p>`:""}${g.id==="from-all-of-us"?`<p class="md-line"><b>Teacher Appreciation Week, May 3 to 7:</b> a class book where every family adds a drawing and one line, and can add its own copy for ${money(addOn(g))}. <a href="${root}teacher.html">See the class book</a>.</p><p class="md-line"><b>For one graduate:</b> Look How Far You've Come, one photo from every school year and a letter from you. <a href="${root}gifts/far-youve-come.html">See it</a>.</p>`:""}
   ${quiet(g)?"":"</div></details>"}
   ${g.series?`<section class="stack-lg series" id="series"></section>`:""}
@@ -2398,7 +2421,7 @@ function acHtml(word,letters,lines){const sug=acSug(letters);
 function start(){
   if(document.body.dataset.page!=="start")return;
   const qs=new URLSearchParams(location.search);
-  const g=esGift(G.find(x=>x.id===qs.get("gift"))||G[0]);const given={};g.fields.forEach(f=>{if(qs.has(f.k))given[f.k]=qs.get(f.k);});
+  const g=esGift(G.find(x=>x.id===qs.get("gift"))||G[0]);const given={};g.fields.forEach(f=>{if(qs.has(f.k))given[f.k]=qs.get(f.k);});NM.fill(g,given,qs);
   const BK=ES?HHEs.books[g.id]:window.HHBooks&&HHBooks[g.id];
   const full=!!(g.book&&window.HHBook&&BK);
   const slots=full?BK.spreads.flat().filter(p=>p.t==="photo").length:0;
@@ -2787,6 +2810,7 @@ function patPage(g,keys,pk,name,plate){const p=PAT_PAL[pk]||PAT_PAL.sky,id="pq"+
 function acPage(word,letters,lines){const sug=acSug(letters),n=Math.max(4,letters.length);
   return `<div class="pr-ac" style="--n:${n}"><p class="pr-ac-h">${esc(word)}</p><ol>${letters.map((c,i)=>`<li><b>${esc(c)}</b><span>${esc((lines[i]||"").trim()||sug[i])}</span></li>`).join("")}</ol></div>`;}
 setTimeout(sibFields,0);
+window.HHName=NM;
 window.HHPrint={ready:isReady,curly,title:(g,given)=>plain(fill(isReady(g)?g.sample.title:g.name,V(g,given))),last:given=>{LAST_GIVEN=given;},site:{open:(el,g,given)=>{const k=window.HHBook&&window.HHBooks&&HHBooks[g.id];return k&&!isReady(g)?HHBook.mount(el,{book:k.sampleSpreads?Object.assign({},k,{spreads:k.spreads.slice(0,k.sampleSpreads)}):k,base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),note:()=>artNote(g,vars(g,given)),own:ownPages(g)}):book(el,g,given);},G,root,esc,money,mapTo,giftUrl,startUrl,packTotal,shipLine},artNote,npOk,namePageHtml,curly,spotName,ownPages,ownSpots,book,customGift,short,told,oursLeft,storyPage,stick,storyCls,endUsed,endKept,ageLine,storySpreads,storyFit,esGift,storyVars:V,curly,fill,cleanCanvas,calGrid,monthName,vars,gift:id=>G.find(x=>x.id===id),ES,L,lnyAnyCover,lnyWishHtml,rhPageHtml,rhWho,rhMany,o18Html,O18_HERO,o18Ok,patPage,PAT_DEF,PAT_PAL_DEF,acPage,acWord,acLetters,AC_KEY,wdBook,wdOk};
 
 chrome();home();esHome();valentines();mothers();lunar();artbox();helper();teacher();farewell();reaction();paper();clients();thanks();reveal();gift();start();calendar();emails();

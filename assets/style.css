@@ -1859,7 +1859,7 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 /* Two Stars and the Wish Office */
 .book .stars{color:#c8871a;font-size:1.25em;letter-spacing:.08em;line-height:1.1}.book .stars i{font-style:normal;color:#d9d2c2}
 .book .form p{margin:.25em 0}.book .pcl.big{font-size:2em}
-.fld-note,.fld-echo{display:block;margin-top:6px;font-size:14px;line-height:1.4;font-weight:400}.fld-note.on{padding:8px 10px;border-left:3px solid var(--accent);font-weight:600}.fld-echo{font-family:var(--serif,Georgia,serif);font-style:italic}.fld-tap{margin-top:6px}
+.fld-note,.fld-echo{display:block;margin-top:6px;font-size:14px;line-height:1.4;font-weight:400}.fld-note.on{padding:8px 10px;border-left:3px solid var(--accent);font-weight:600}.fld-echo{font-family:var(--serif,Georgia,serif);font-style:italic}.fld-tap{margin-top:6px}#st-names .fld-tap{display:flex;flex-wrap:wrap;gap:6px}#st-names .fld-tap button{width:auto;flex:0 1 auto}
 .book .review .pcl{margin-top:.5em}
 
 /* ==========================================================================

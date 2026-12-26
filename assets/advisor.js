@@ -77,7 +77,7 @@ function brain(G){
     {id:"who",ask:()=>"Who is the book for?",opts:()=>WHO,cur:a=>a.kind0},
     {id:"kind",when:a=>!!KIND[a.kind0],ask:a=>a.kind0==="teach"?"What do they teach?":"Which one?",opts:a=>KIND[a.kind0]},
     {id:"about",when:a=>a.who==="child",form:"about",ask:a=>a.name&&a.age!==undefined&&!a.bY?`When was ${a.name} born?`:"What's their name, and when were they born?",note:()=>"The year finds books for their age. The month tells me if a birthday is close."},
-    {id:"sibs",when:a=>a.who==="sibs",form:"sibs",ask:()=>"How many of them, and what are their names?",note:()=>"Oldest first. Everybody's name goes in the book."},
+    {id:"sibs",when:a=>a.who==="sibs",form:"sibs",ask:()=>"How many of them, and what are their names?",note:()=>"Oldest first, as the oldest will tell you. Everybody's name goes in the book."},
     {id:"baby",when:a=>a.who==="baby",form:"name",ask:()=>"Does the baby have a name yet?",note:()=>"Skip it if nobody has agreed on one.",label:"Baby's name"},
     {id:"pet",when:a=>a.who==="pet",form:"pet",ask:()=>"Tell me about the pet."},
     {id:"lost",when:a=>a.who==="memory",form:"lost",ask:()=>"Who would you like to remember?",note:()=>"Take your time. Skip anything you like."},

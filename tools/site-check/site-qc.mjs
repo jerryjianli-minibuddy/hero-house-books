@@ -58,7 +58,7 @@ let browser = await launch(), reopening = null;
 // The browser can die in the middle of a long run. Open a new one, once for all workers.
 const reopen = () => reopening ||= (async () => { if (!browser.isConnected()) browser = await launch(); })().finally(() => { reopening = null; });
 /* All the books, hidden ones too, read the same way the site reads them */
-const GIFTS = await (async () => { const p = await browser.newPage(); await p.goto(`${ORIGIN}/index.html?draft=1`); const g = await p.evaluate(() => HHGifts.map(g => ({ id: g.id, name: g.name, price: g.price, draft: !!g.draft, fields: g.fields.map(f => ({ k: f.k, type: f.type || 'text', def: f.def === undefined ? '' : String(f.def), max: f.max || 0 })) }))); await p.close(); return g; })();
+const GIFTS = await (async () => { const p = await browser.newPage(); await p.goto(`${ORIGIN}/index.html?draft=1`); const g = await p.evaluate(() => HHGifts.map(g => ({ id: g.id, name: g.name, price: g.price, draft: !!g.draft, team: !!g.team, fields: g.fields.map(f => ({ k: f.k, type: f.type || 'text', def: f.def === undefined ? '' : String(f.def), max: f.max || 0 })) }))); await p.close(); return g; })();
 const live = GIFTS.filter(g => !g.draft), byId = Object.fromEntries(GIFTS.map(g => [g.id, g]));
 stats.pages = PAGES.length; stats.booksLive = live.length; stats.booksHidden = GIFTS.length - live.length;
 
@@ -194,6 +194,29 @@ async function orders() {
     await ctx.close();
   });
   for (const [k, v] of found) if (v.kind === '_mustpick') found.delete(k);
+  await teamSizes();
+}
+/* every number of players a team parent can pick, in every coach and class book. Jian, Dec 25, 2026: only 12 worked, because picking a number put the old one back */
+async function teamSizes() {
+  await pool(live.filter(g => g.team && (!IDS || IDS.includes(g.id))).flatMap(g => [[g, 'computer'], [g, 'phone']]), async ([g, view]) => {
+    const ctx = await browser.newContext(view === 'phone' ? PHONE : DESK), p = await open(ctx, `start.html?gift=${g.id}`, 'order', g.id, view), say = (k, d) => add('order', g.id, view, k, d), next = async () => { await p.locator('[data-st=next]').first().click(); await p.waitForTimeout(300); };
+    await next(); const box = p.locator('[data-tm-size]:visible'); if (!await box.count()) { say('no box for the number of players'); await ctx.close(); return; }
+    const all = (await box.locator('option').allInnerTexts()).map(Number), most = Math.max(...all);
+    const see = () => p.evaluate(() => ({ box: +document.querySelector('[data-tm-size]').value, cards: [...document.querySelectorAll('[data-player]')].filter(x => x.offsetParent).length, of: +((document.querySelector('[data-grp=team] > summary small').innerText.match(/of (\d+)/) || [])[1]), ask: document.querySelector('.ask-msg').textContent, bench: document.querySelector('[data-tm-bench]').innerText }));
+    const chip = p.locator('#split-ask'); if (await chip.count()) { if (!await chip.isVisible()) await p.locator('.tl-self > summary').click(); await chip.check(); }
+    const asks = {}; for (const n of [...all].reverse().concat(all)) { await box.selectOption(String(n)); await p.waitForTimeout(40); const r = await see(); asks[n] = r.ask; if (r.box !== n || r.cards !== n || r.of !== n) say('picking a number of players does not work', `picked ${n}: the box says ${r.box}, ${r.cards} players in the list, "of ${r.of}"`); }
+    if (await chip.count() && asks[all[0]] === asks[most]) say('the message to the families does not follow the number of players');
+    // the last player's name goes away with a smaller number, is mentioned, and comes back
+    await box.selectOption(String(most)); await p.locator('.tm-paste summary').click(); await p.locator('#tm-names').fill(Array.from({ length: most }, (_, i) => 'Kid' + String.fromCharCode(65 + i % 26) + (i > 25 ? 'x' : '')).join('\n')); await p.locator('[data-tm-paste]').click();
+    const last = await p.locator(`[data-wk=n${most}]`).inputValue(); await box.selectOption('9'); await p.waitForTimeout(150); if (!(await see()).bench.includes(last)) say('a smaller number hides players without saying so');
+    const pages = async () => { await next(); const r = await p.evaluate(() => ({ names: document.querySelectorAll('.tm-names li').length, pages: Math.max(0, ...[...document.querySelectorAll('#st-body button')].map(b => +b.textContent.trim() || 0)) })); return r; };
+    const few = await pages(); if (few.names !== 9) say('the book does not follow the number of players', `picked 9, ${few.names} names to check`);
+    await p.locator('#st-ok').check({ timeout: 2000 }).catch(() => {}); await next(); const each = await p.locator('.tm-all').first().innerText().catch(() => ''); if (each && !/\b9\b/.test(each)) say('checkout does not follow the number of players', `picked 9: "${each}"`);
+    for (let k = 0; k < 6 && !await box.count(); k++) { const names = await p.locator('#st-names').count(), b = p.locator(names ? '[data-st=next]' : '#st-body [data-st=back], #st-body [data-st=names]').first(); await b.click({ timeout: 4000 }); await p.waitForTimeout(300); } await box.selectOption(String(most)); await p.waitForTimeout(100);
+    if (await p.locator(`[data-wk=n${most}]`).inputValue() !== last || (await see()).bench) say('a name is lost when the number goes down and up again');
+    const lots = await pages(); if (lots.names !== most || !(lots.pages > few.pages)) say('the book does not follow the number of players', `picked ${most}: ${lots.names} names, ${lots.pages} pages (with 9 it had ${few.pages})`);
+    stats.teamSizes = Object.assign(stats.teamSizes || {}, { [`${g.id} ${view}`]: `${all[0]} to ${most}, ${few.pages} to ${lots.pages} pages` }); await ctx.close();
+  });
 }
 
 /* ---------- 4. speed on an ordinary phone connection ---------- */

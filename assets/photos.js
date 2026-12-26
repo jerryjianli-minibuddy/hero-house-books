@@ -50,10 +50,10 @@ function check(im,c,slot){const [RW]=turned(im,c.rot||0),ppi=Math.round(c.w*RW/s
 /* where the biggest face in a photo is, found on this device (assets/faces), as a crop that frames it from chin to hairline; null if there is none */
 let eyes=null;const HERE=document.currentScript?document.currentScript.src.replace(/[^/]*$/,""):"assets/";
 const see=()=>eyes||(eyes=(async()=>{if(!window.pico)await new Promise((ok,no)=>{const e=document.createElement("script");e.src=HERE+"faces/pico.js";e.onload=ok;e.onerror=no;document.head.append(e);});const r=await fetch(HERE+"faces/facefinder.bin");if(!r.ok)throw 0;return pico.unpack_cascade(new Int8Array(await r.arrayBuffer()));})().catch(()=>{eyes=null;return null;}));
-async function aimFace(im,R){const f=await see();if(!f)return null;const W=im.naturalWidth,H=im.naturalHeight,k=640/Math.max(W,H),c=document.createElement("canvas"),w=c.width=Math.round(W*k),h=c.height=Math.round(H*k),x=c.getContext("2d",{willReadFrequently:true});x.imageSmoothingQuality="high";x.drawImage(im,0,0,w,h);
+async function aimFace(im,R,head){const f=await see();if(!f)return null;const W=im.naturalWidth,H=im.naturalHeight,k=640/Math.max(W,H),c=document.createElement("canvas"),w=c.width=Math.round(W*k),h=c.height=Math.round(H*k),x=c.getContext("2d",{willReadFrequently:true});x.imageSmoothingQuality="high";x.drawImage(im,0,0,w,h);
   const a=x.getImageData(0,0,w,h).data,g=new Uint8Array(w*h);for(let i=0;i<g.length;i++)g[i]=(2*a[i*4]+7*a[i*4+1]+a[i*4+2])/10;
   const b=pico.cluster_detections(pico.run_cascade({pixels:g,nrows:h,ncols:w,ldim:w},f,{shiftfactor:.08,minsize:40,maxsize:640,scalefactor:1.1}),.2).filter(q=>q[3]>20).sort((p,q)=>q[2]*Math.min(q[3],100)-p[2]*Math.min(p[3],100))[0];if(!b)return null;
-  let ch=Math.min(b[2]*1.08,h,w/R),cw=ch*R;const mid=(m,s,most)=>Math.max(0,Math.min(most-s,m-s/2));return {x:mid(b[1],cw,w)/w,y:mid(b[0]+b[2]*.02,ch,h)/h,w:cw/w,h:ch/h,rot:0};}
+  let ch=Math.min(b[2]*(head?1.95:1.08),h,w/R),cw=ch*R;const mid=(m,s,most)=>Math.max(0,Math.min(most-s,m-s/2));return {x:mid(b[1],cw,w)/w,y:mid(b[0]+b[2]*(head?-.05:.02),ch,h)/h,w:cw/w,h:ch/h,rot:0};}
 /* ---- the cropper ---- */
 function pick(slot,done){const i=document.createElement("input");i.type="file";i.accept="image/jpeg,image/png,image/webp";i.className="ph-file";i.setAttribute("aria-hidden","true");document.body.append(i);
   i.onchange=()=>{const f=i.files[0];i.remove();if(f)open(slot,f,null,done);};i.addEventListener("cancel",()=>i.remove());i.click();}
@@ -62,7 +62,7 @@ async function open(slot,file,crop,done){
   if(dlg)return;const d=dlg=document.createElement("dialog");d.className="ph-dlg"+(slot.oval?" oval":"");d.setAttribute("aria-label",L("Fit your photo","Acomoda tu foto"));
   d.innerHTML=`<form method="dialog" class="ph-in"><header><b>${L("Fit your photo","Acomoda tu foto")}</b><button type="button" class="ph-x" data-a="close" aria-label="${L("Cancel","Cancelar")}">×</button></header>
    <div class="ph-stage" tabindex="0" role="application" aria-label="${L("Drag to move the photo. Arrow keys move it, plus and minus zoom.","Arrastra para mover la foto. Las flechas la mueven, más y menos la acercan.")}"><img alt="" draggable="false"><i></i></div>
-   <p class="ph-help">${slot.oval?L("Fill the oval with the face, chin to hairline. Drag to move, pinch or slide to zoom.","Llena el óvalo con la cara, de la barbilla al pelo. Arrastra para mover, pellizca o desliza para acercar."):L("Drag to move it. Pinch or slide to zoom.","Arrastra para moverla. Pellizca o desliza para acercar.")}</p>
+   <p class="ph-help">${slot.aim==="head"?"One kid, from the chin to the top of the hair. Drag to move it, pinch or slide to zoom.":slot.oval?L("Fill the oval with the face, chin to hairline. Drag to move, pinch or slide to zoom.","Llena el óvalo con la cara, de la barbilla al pelo. Arrastra para mover, pellizca o desliza para acercar."):L("Drag to move it. Pinch or slide to zoom.","Arrastra para moverla. Pellizca o desliza para acercar.")}</p>
    <div class="ph-tools"><span aria-hidden="true">−</span><input type="range" min="0" max="100" value="0" aria-label="Zoom"><span aria-hidden="true">+</span><button type="button" class="btn ghost" data-a="turn">${L("Turn","Girar")}</button></div>
    <p class="ph-say" aria-live="polite"></p>
    <footer><button type="button" class="btn ghost" data-a="other">${L("Pick another","Escoger otra")}</button><button type="button" class="btn" data-a="ok">${L("Use this photo","Usar esta foto")}</button></footer></form>`;
@@ -81,7 +81,7 @@ async function open(slot,file,crop,done){
     const fx=px===undefined?.5:px,fy=py===undefined?.5:py,gx=a.x+a.w*fx,gy=a.y+a.h*fy,q=z/nz;z=nz;cx=gx+a.w*q*(.5-fx);cy=gy+a.h*q*(.5-fy);lay();};
   const move=(dx,dy)=>{const c=rect();cx-=dx/st.clientWidth*c.w;cy-=dy/st.clientHeight*c.h;lay();};
   async function take(f,c){okb.disabled=true;say.textContent="";say.dataset.level=0;im=null;pic.removeAttribute("src");
-    try{const n=await load(f);if(dlg!==d)return;if(!c&&slot.aim){c=await aimFace(n,R).catch(()=>null);if(dlg!==d)return;}im=n;mine=f;pic.src=n.src;rot=c?c.rot||0:0;z=1;cx=.5;
+    try{const n=await load(f);if(dlg!==d)return;if(!c&&slot.aim){c=await aimFace(n,R,slot.aim==="head").catch(()=>null);if(dlg!==d)return;}im=n;mine=f;pic.src=n.src;rot=c?c.rot||0:0;z=1;cx=.5;
       const [W,H]=turned(im,rot);cy=H*R>W*1.15?.38:.5;/* in a tall photo the faces are usually above the middle */
       if(c){cx=c.x+c.w/2;cy=c.y+c.h/2;z=Math.max(1,Math.min(most,Math.min(W,H*R)/W/c.w));}
       okb.disabled=false;fit();lay();}
@@ -117,7 +117,7 @@ function write(slot,now,done){if(dlg)return;const d=dlg=document.createElement("
   d.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;if(b.dataset.a==="ok")ok();else{shut();if(b.dataset.a==="ours")done("");}});}
 /* ---- a book's spots ---- */
 const put=k=>p=>{const o=S.pics[k];if(o)URL.revokeObjectURL(o.url);S.pics[k]=p;save();tell();};
-window.HHPhotos={use,swap,stash,unstash,pick,cropCanvas,check,load,
+window.HHPhotos={faces:see,use,swap,stash,unstash,pick,cropCanvas,check,load,
   get:k=>S.pics[k],words:k=>S.words[k]||"",sealed:k=>!!S.sealed[k],
   seal(o){Object.assign(S.sealed,o);save();tell();},
   unseal(keys){keys.forEach(k=>{if(S.sealed[k]){S.words[k]=S.sealed[k];delete S.sealed[k];}});save();tell();},

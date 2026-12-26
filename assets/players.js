@@ -1,0 +1,83 @@
+/* Cartoon players for the team books (Jian, Dec 25): a body in the team's color with the team's name on the shirt, and a head.
+   The head is one of twelve drawn ones until the family adds a photo; then it's the child's real head, cut out on this device (assets/heads.js).
+   Bodies are drawn per sport, heads fit every sport. tools/players/README.md says how a sport is added. Loaded before team.js.
+   A drawing has three layers: name-c.webp takes the team's color, name-s.webp the skin, name.webp is everything else.
+   r = width / height, px = height on the drawing sheet, head = where the head goes (left top right bottom), shirt = middle of the chest, chin and mid = where a head's chin is; all as shares. */
+(function(){
+const HERE=document.currentScript.src.replace(/[^/]*$/,"")+"players/",esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const HEADS={
+ g1:{chin:.7853,px:680,mid:.5,r:.8214,say:"brown braids"},
+ g2:{chin:.9653,px:606,mid:.5,r:1.1657,say:"two black puffs"},
+ g3:{chin:.9634,px:547,mid:.5,r:1.0271,say:"straight black hair"},
+ g4:{chin:.9669,px:635,mid:.4579,r:.8786,say:"red ponytail"},
+ g5:{chin:.8748,px:615,mid:.5,r:1.0071,say:"long wavy brown hair"},
+ g6:{chin:.962,px:553,mid:.501,r:.9271,say:"short blond hair"},
+ b1:{chin:.9626,px:561,mid:.5,r:.9143,say:"black curls"},
+ b2:{chin:.9625,px:560,mid:.501,r:.9171,say:"short straight black hair"},
+ b3:{chin:.9627,px:563,mid:.5057,r:.9329,say:"messy blond hair"},
+ b4:{chin:.9622,px:555,mid:.5009,r:.9914,say:"wavy brown hair"},
+ b5:{chin:.9597,px:521,mid:.499,r:.9843,say:"very short black hair"},
+ b6:{chin:.9611,px:565,mid:.5,r:.9157,say:"red curls and glasses"},
+ /* two grown-ups, for the coach */
+ m1:{chin:.9691,px:551,mid:.499,r:.9186,say:"a man"},
+ w1:{chin:.9547,px:552,mid:.498,r:.9143,say:"a woman"}};
+const BODIES={
+ bb1:{head:[.364,.0151,.8187,.3096],px:1321,shirt:[.5861,.4587],r:.5013},
+ bb2:{head:[.2963,.0151,.7623,.3096],px:1321,shirt:[.524,.4693],r:.4907},
+ bb3:{head:[.2718,.0161,.7093,.328],px:1244,shirt:[.4578,.4791],r:.5533,up:3},
+ bb4:{head:[.2627,.0151,.6768,.3096],px:1321,shirt:[.4704,.4663],r:.5507},
+ bb5:{head:[.3075,.0151,.7244,.3096],px:1321,shirt:[.5125,.4633],r:.5467},
+ bb6:{head:[.3304,.0144,.7798,.3074],px:1324,shirt:[.5327,.4592],r:.5073},
+ cm:{head:[.3276,.0122,.795,.3085],px:1313,shirt:[.5652,.4577],r:.4907},
+ cw:{head:[.2655,.0122,.8,.3085],px:1313,shirt:[.5274,.4524],r:.43}};
+/* what is drawn for each sport */
+const BALL={pose:["bb1","bb2","bb3","bb4","bb5","bb6"],place:"baseball-field"},SPORTS={Baseball:BALL,Softball:BALL,"T-ball":BALL};
+const SKIN={a:"#f3d2a7",b:"#e3b184",c:"#c58a5c",d:"#8d5a3b",e:"#5f3a28"},SKINS={a:"light",b:"light tan",c:"tan",d:"brown",e:"dark brown"};
+/* until somebody picks one: a mix, so a team looks like a team */
+const MIX=["g1a","b1d","b4c","g5c","b3a","g2e","b2b","g4a","b5e","g6a","b6a","g3b"];
+const has=s=>!!SPORTS[s],look=(v,n)=>/^([gb][1-6]|m1|w1)[a-e]$/.test(v||"")?v:n?MIX[(n-1)%MIX.length]:"m1b";
+const grown=v=>/^[mw]/.test(v),kids=Object.keys(HEADS).filter(k=>!grown(k));
+/* the made-up child in our example, already cut out */
+const SAMPLE="sample-head";
+const lay=(f,k,c)=>`<i style="background:${c};-webkit-mask-image:url('${HERE}${f}-${k}.webp');mask-image:url('${HERE}${f}-${k}.webp')"></i>`;
+const head=v=>`${lay(v.slice(0,2),"s",SKIN[v[2]])}<img src="${HERE}${v.slice(0,2)}.webp" alt="">`;
+/* the name fills the chest: one line, or two when it is long and has a space */
+function shirt(team,t){const w=String(team).trim().toUpperCase().split(/\s+/),one=w.join(" ");let L=[one];if(one.length>8&&w.length>1){let best=1e9;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(" "),b=w.slice(i).join(" "),m=Math.max(a.length,b.length);if(m<best){best=m;L=[a,b];}}}
+  const fs=Math.min(L.length>1?30:36,150/Math.max(...L.map(x=>[...x].reduce((s,c)=>s+(/[MW]/.test(c)?1.25:/[IJ1.' ]/.test(c)?.5:1),0))));
+  return `<svg class="pl-nm" viewBox="0 0 100 100" aria-hidden="true" style="left:${t.shirt[0]*100}%;top:${t.shirt[1]*100}%">${L.map((x,i)=>`<text x="50" y="${(50+(i-(L.length-1)/2)*fs*1.02+fs*.35).toFixed(1)}" font-size="${fs.toFixed(1)}">${esc(x)}</text>`).join("")}</svg>`;}
+const spot=(t,hh,h)=>{const [x0,,x1,y1]=t.head,w=hh/t.r*h.r;return `left:${(((x0+x1)/2-w*h.mid)*100).toFixed(2)}%;top:${((y1+.008-hh*h.chin)*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;height:${(hh*100).toFixed(2)}%`;};
+const real=(t,h)=>spot(t,(t.head[3]-t.head[1])*Math.min(1.75,.925*h.tall),h);
+/* p = {body, look, team, color, photo: url, flip}. Fills the width of the box it's put in. */
+function player(p){const t=BODIES[p.body],v=look(p.look,1),h=HEADS[v.slice(0,2)],at=spot(t,h.px/t.px*.95,h),cut=((1-h.chin)*100-.9).toFixed(2);let back="",front;
+  if(p.photo){const d=p.photo===SAMPLE?{src:HERE+"sample-head.webp",r:1.1629,chin:.955,mid:.507,tall:1.373}:window.HHHeads&&HHHeads.now(p.photo);front=d?`<div class="pl-hd" style="${real(t,d)}"><img src="${d.src}" alt=""></div>`:`<div class="pl-hd wait" data-pl-head="${esc(p.photo)}" data-pl-body="${p.body}" style="${spot(t,(t.head[3]-t.head[1])*1.2,{r:.8,mid:.5,chin:.97})}"><img src="${esc(p.photo)}" alt=""></div>`;if(!d)later();}
+  else{/* hair longer than the chin falls behind the shoulders */
+    back=`<div class="pl-hd ly${v.slice(0,2)==="g5"?" long":""}" style="${at}">${head(v)}</div>`;front=`<div class="pl-hd ly" style="${at};clip-path:inset(-5% -5% ${cut}% -5%)">${head(v)}</div>`;}
+  return `<div class="pl${p.flip?" flip":""}" style="aspect-ratio:${t.r}">${back}<div class="ly">${lay(p.body,"s",SKIN[v[2]])}${lay(p.body,"c",p.color)}<img src="${HERE}${p.body}.webp" alt=""></div>${p.team?shirt(p.team,t):""}${front}</div>`;}
+/* everybody together. l = players; a = width / height of the place; fold = the picture runs across two pages, and nobody may stand in the middle */
+function squad(l,sport,a,fold){const S=SPORTS[sport],n=l.length,W=a*100,rows=n>15?3:n>4?2:1,per=n/rows,h=Math.max(24,Math.min(rows>2?43:47,(W-24)/per*(rows>2?2.05:1.8))),feet=rows>2?[66,81,96]:rows>1?[96-Math.min(20,h*.45),96]:[94];
+  /* evenly along the row; the coach gets more room, so that nobody stands in front of that face */
+  const even=(q,x0,x1)=>{if(q.length<2)return q.map(()=>(x0+x1)/2);const w=q.map(p=>p.coach&&rows>1?2.3:1),g=w.slice(1).map((v,i)=>(v+w[i])/2),t=g.reduce((a,b)=>a+b);let x=x0;return q.map((_,i)=>i?x+=g[i-1]*(x1-x0)/t:x);},k=Math.ceil(n/2),e=fold?14.5:12,X=fold?[...even(l.slice(0,k),e,W/2-12),...even(l.slice(k),W/2+12,W-e)]:even(l,e,W-e);
+  const all=l.map((p,i)=>({p,i,x:X[i],row:(fold&&i>=k?i-k+(k%rows):i)%rows}));all.forEach(q=>{if(q.p.coach)q.row=0;});
+  return `<div class="pl-squad" style="aspect-ratio:${a}"><img class="pl-place" src="${HERE}${S.place}.webp" alt="">${all.sort((p,q)=>p.row-q.row).map(({p,i,x,row})=>{const b=p.coach?"c"+look(p.look)[0]:S.pose[(i+row*2)%S.pose.length],t=BODIES[b],H=h*(rows>1?.94+.06*row:1)*(p.coach?rows>2?1.1:1.24:1),w=H*t.r,f=feet[row]-(t.up||0)*H/47;
+    return `<s style="left:${(x-H*.16).toFixed(1)}cqh;top:${(feet[row]-H*.055).toFixed(1)}cqh;width:${(H*.32).toFixed(1)}cqh;height:${(H*.08).toFixed(1)}cqh"></s><div class="pl-at" style="left:${(x-w/2).toFixed(1)}cqh;top:${(f-H).toFixed(1)}cqh;width:${w.toFixed(1)}cqh">${player(Object.assign({body:b,flip:!p.coach&&i%2===0},p))}</div>`;}).join("")}</div>`;}
+/* one or two players in front of the place, for a photo spot nobody has filled */
+function scene(l,sport,i){const S=SPORTS[sport],x=[[28,72],[50],[34,68],[30,70]][i%4],n=x.length;
+  return `<div class="pl-squad one"><img class="pl-place" style="object-position:${[12,88,50,30,70][i%5]}% 50%" src="${HERE}${S.place}.webp" alt="">${x.map((X,j)=>{const p=l[(i*2+j)%l.length],b=p.coach?"c"+look(p.look)[0]:S.pose[(i+j*2)%S.pose.length],t=BODIES[b],H=(n>1?60:66)*(p.coach?1.2:1),w=H*t.r,f=95-(t.up||0);
+    return `<s style="left:calc(50cqw + ${(X-50-H*.16).toFixed(1)}cqh);top:${95-H*.055}cqh;width:${H*.32}cqh;height:${H*.08}cqh"></s><div class="pl-at" style="left:calc(50cqw + ${(X-50-w/2).toFixed(1)}cqh);top:${(f-H).toFixed(1)}cqh;width:${w.toFixed(1)}cqh">${player(Object.assign({body:b,flip:!p.coach&&j>0},p))}</div>`;}).join("")}</div>`;}
+/* ---- the real heads come a moment later ---- */
+let due=null,busy=0;
+const lib=()=>window.HHHeads?Promise.resolve():lib.p||(lib.p=new Promise((y,n)=>{const s=document.createElement("script");s.src=HERE.replace(/players\/$/,"heads.js");s.onload=y;s.onerror=()=>{lib.p=null;n();};document.head.append(s);}));
+function later(){if(!due)due=setTimeout(()=>{due=null;fillIn();},30);}
+async function fillIn(){busy++;try{await lib();const u=[...new Set([...document.querySelectorAll("[data-pl-head]")].map(e=>e.dataset.plHead))];
+  for(const s of u){const d=await HHHeads.get(s).catch(()=>null);if(!d)continue;document.querySelectorAll("[data-pl-head]").forEach(e=>{if(e.dataset.plHead!==s)return;e.setAttribute("style",real(BODIES[e.dataset.plBody],d));e.classList.remove("wait");e.removeAttribute("data-pl-head");e.firstElementChild.src=d.src;});}}catch(e){}busy--;}
+/* for the print page: all heads are in, and each layered drawing is one flat picture (a PDF moves masks a little) */
+async function ready(){for(let i=0;i<600&&(due||busy);i++)await new Promise(r=>setTimeout(r,100));const left=document.querySelectorAll("[data-pl-head]").length,kept={};
+  const load=async u=>{const i=new Image();i.src=u;await i.decode();return i;},sheet=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c.getContext("2d");};
+  for(const e of document.querySelectorAll(".pl .ly,.pl-face")){const im=e.querySelector("img"),c=[...e.querySelectorAll("i")],key=im.src+c.map(x=>x.style.background).join();
+    if(!kept[key]){const b=await load(im.src),w=b.naturalWidth,h=b.naturalHeight,o=sheet(w,h);for(const x of c){const m=await load((x.style.maskImage||x.style.webkitMaskImage).replace(/^url\(["']?|["']?\)$/g,"")),t=sheet(w,h);t.drawImage(m,0,0,w,h);t.globalCompositeOperation="source-in";t.fillStyle=x.style.background;t.fillRect(0,0,w,h);o.drawImage(t.canvas,0,0);}o.drawImage(b,0,0);kept[key]=o.canvas.toDataURL("image/png");}
+    c.forEach(x=>x.remove());im.src=kept[key];await im.decode();}
+  return left;}
+/* the row of heads and skin colors on a player's card */
+const picker=(n,v)=>`<div class="pl-pick" data-pick="${n}"><p>${n?"Cartoon head":"The cartoon coach"}${n?" <small>It’s in the book until there’s a photo.</small>":""}</p><div class="pl-heads" role="group" aria-label="Cartoon head">${(n==="0"||n===0?["m1","w1"]:kids).map(k=>`<button type="button" data-head="${k}" aria-pressed="${v.slice(0,2)===k}" aria-label="${HEADS[k].say}"><span class="pl-face" style="aspect-ratio:${HEADS[k].r}">${head(k+v[2])}</span></button>`).join("")}</div><div class="pl-skins" role="group" aria-label="Skin color">${Object.keys(SKIN).map(k=>`<button type="button" data-skin="${k}" aria-pressed="${v[2]===k}" aria-label="${SKINS[k]}" style="background:${SKIN[k]}"></button>`).join("")}</div></div>`;
+window.HHPlayers={face:v=>`<span class="pl-face" style="aspect-ratio:${HEADS[v.slice(0,2)].r}">${head(v)}</span>`,has,look,player,squad,scene,picker,ready,poses:s=>SPORTS[s].pose,ratio:b=>BODIES[b].r};
+})();

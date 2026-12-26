@@ -2430,3 +2430,16 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-youre-welcome .spread .page.yw-list{padding:6% 6% 6% 8%;gap:.5em}.bk-youre-welcome .spread .page.yw-list p{line-height:1.22}
 .bk-youre-welcome .spread .page p.yw-hand{font:700 1.5em/1.15 var(--hand)}
 .bk-youre-welcome .spread .page .m-mo{color:#8a2f05}.bk-youre-welcome .spread .page .m-dot{color:#1f5a14}.bk-youre-welcome .spread .page .m-fern{color:#a3154e}.bk-youre-welcome .spread .page .m-lou{color:#114a78}.bk-youre-welcome .spread .page .m-pip{color:#56308f}
+
+/* "Message us": the line at the end of every page, and the form */
+.ask-band{border-top:1px solid var(--line)}
+.ask-band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 20px;padding-block:20px}
+.ask-band p{margin:0;color:var(--ink)}.ask-band .btn{white-space:nowrap}
+.msg-wrap [hidden]{display:none!important}
+.msg-wrap{max-width:640px;padding-bottom:64px}
+.msg textarea{font:16px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;resize:vertical}
+.msg textarea:focus{outline:none;border-color:var(--accent)}
+.msg-top{margin-bottom:14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--cream);color:var(--ink);font-size:15px}
+.msg-web{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg-say:empty{display:none}.msg-say{font-weight:600;margin:0}.msg-say.bad{color:#a1261a}
+#msg-done h1:focus{outline:none}

@@ -177,6 +177,8 @@ function brain(G){
     /* what it's for */
     const H=[["potty",/\b(potty|toilet|diapers?)\b/],["shot",/\b(shots?|vaccine|needles?|doctor)\b/],["food",/\b(picky|vegetables|veggies|broccoli|new foods?|won't eat|doesn't eat|eating)\b/],["lose",/\b(sore loser|losing|hates to lose|loses|lose)\b/],["monster",/\bmonsters?\b/],["bye",/\b(separation|drop-?off|goodbyes?|school goodbye|starting (pre)?school|first day of|daycare|preschool)\b/],["no",/\b(tantrums?|meltdowns?|anger|angry|says no|big feelings|screams?|yells?)\b/],["fight",/\b(fight(s|ing)?|argu(e|es|ing))\b/]];
     const B=[["dark",/\b(the dark|afraid of dark)\b/],["question",/\b(questions?)\b/],["stay",/\b(lie down with|stay with (him|her|them)|own (bed|room))\b/],["missing",/\b(missing out|fomo|what we do|sneaks? out|gets? up)\b/],["never",/\b(won't (go to )?sleep|not tired|refuses (to )?(sleep|bed)|fights sleep|never sleeps|hates bedtime|doesn't sleep|sleep)\b/],["more",/\b(one more (story|book))\b/]];
+    if(!f.who&&(/^\s*\d{1,2}\s*$/.test(l)&&+l<=17)){f.who="child";f.age=+l;}
+    if(!f.who&&(/\bbed ?time\b/.test(l)||[...H,...B].some(x=>has(x[1]))))f.who="child"; /* "scared of the dark": nobody is named, and it is a child's worry */
     if(f.who==="child"){const d=has(B[0][1]),h=H.find(x=>has(x[1])),b=B.find((x,i)=>i&&has(x[1]));
       if(h){f.need="hard";f.hard=h[0];}else if(d&&!/bed ?time/.test(l)){f.need="hard";f.hard="dark";}else if(b||d){f.need="bed";f.bed=d?"dark":b[0];}
       else if(/\bbed ?time\b/.test(l))f.need="bed";else if(/\bgraduat|school year\b/.test(l))f.need="school";else if(/\b(big (brother|sister)|baby on the way|new sibling)\b/.test(l))f.need="newsib";else if(/\bdrawings?|artwork\b/.test(l))f.need="art";else if(/\b(birthday|turning|turns)\b/.test(l))f.need="birthday";else if(/\b(trip|camping|vacation)\b/.test(l))f.need="trip";else if(/\b(funny|laugh)\b/.test(l))f.need="laugh";}
@@ -270,7 +272,7 @@ function render(focus){
   host.innerHTML=`<div class="ad-grid"><section class="ad-talk">${chips()}
     ${say?`<p class="ad-echo" aria-live="polite">${esc(say)}</p>`:""}
     <h2 tabindex="-1" id="ad-q">${esc(q.ask(a))}</h2>${note?`<p class="ad-note">${esc(note)}</p>`:""}
-    ${first?`<form class="ad-say" data-say><label for="ad-text">Tell me in your own words</label><div><input id="ad-text" type="text" maxlength="400" autocomplete="off" placeholder="My son Leo is 4 and scared of the dark"><button class="btn">Go</button></div></form><p class="ad-or"><span>or tap one</span></p>`:""}
+    ${first?`<form class="ad-say" data-say><label for="ad-text">Tell me in your own words</label><p class="ad-eg" id="ad-eg">For example: my son Leo is 4 and scared of the dark</p><div><input id="ad-text" type="text" maxlength="400" autocomplete="off" placeholder="Type here" aria-describedby="ad-eg"><button class="btn">Go</button></div></form><p class="ad-or"><span>or tap one</span></p>`:""}
     ${q.opts?`<div class="opts" role="radiogroup" aria-labelledby="ad-q">${q.opts(a).map(o=>`<button type="button" role="radio" aria-checked="${(q.cur?q.cur(a):q.id==="kind"?a.who:a[q.id])===o[0]}" data-opt="${o[0]}">${esc(o[1])}</button>`).join("")}</div>`:`<div class="ad-form">${FORMS[q.form](q)}</div>`}
     ${q.opts&&!first&&q.id!=="kind"&&(q.id==="need"||q.id==="want")?`<form class="ad-say small" data-say><label for="ad-text">None of these? Say it your way</label><div><input id="ad-text" type="text" maxlength="400" autocomplete="off"><button class="btn ghost">Go</button></div></form>`:""}
     <div class="ad-nav">${first?"":`<button type="button" class="linkish" data-do="prev">Back</button>`}${q.form?`<button type="button" class="btn" data-do="next">${filled(q)?"Next":"Skip"}</button>`:first||q.id==="kind"?"":`<button type="button" class="linkish" data-do="next">Doesn't matter</button>`}${first?"":`<span class="ad-left">${left<=1?"Last question":`About ${left} questions left`}</span>`}</div>
@@ -356,8 +358,18 @@ host.addEventListener("change",e=>{const k=e.target.dataset.born;if(!k)return;co
   else if(k==="y")delete a[K.age];
   document.getElementById("ad-born").innerHTML=bornLine(q);const n=host.querySelector('[data-do="next"]');if(n)n.textContent=filled(q)?"Next":"Skip";keep();});
 host.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".ad-form input")){e.preventDefault();host.querySelector('[data-do="next"]').click();}});
-host.addEventListener("submit",e=>{if(!e.target.matches("[data-say]"))return;e.preventDefault();const t=e.target.querySelector("input"),x=t.value.trim();if(!x)return t.focus();
-  const ok=B.take(a,B.read(x));if(ok){back=null;heard=`Got it: ${B.said(a).map(s=>s[1]).join(", ")}.`;render(true);}else{heard="I didn't catch that one. Try a few plain words, or tap the closest answer.";render();document.getElementById("ad-text").value=x;document.getElementById("ad-text").focus();}});
+/* Go always answers: with the next question, or with a line right under the box that says what is missing */
+function miss(form,text){
+  const t=form.querySelector("input"),old=form.querySelector(".ad-miss"),p=document.createElement("p");if(old)old.remove();
+  p.className="ad-miss";p.id="ad-miss";p.setAttribute("role","alert");p.textContent=text;form.append(p);t.setAttribute("aria-describedby","ad-miss");
+  /* on a phone the keyboard goes away, because it covers the answers to tap; the page moves while it does, so look again after that */
+  if(matchMedia("(pointer: coarse)").matches)t.blur();else t.focus({preventScroll:true});
+  const see=()=>p.isConnected&&p.scrollIntoView({block:"nearest"});requestAnimationFrame(see);setTimeout(see,450);}
+host.addEventListener("submit",e=>{const f=e.target;if(!f.matches("[data-say]"))return;e.preventDefault();const x=f.querySelector("input").value.trim(),first=!f.matches(".small");
+  if(!x)return miss(f,first?"The box is still empty. Type a few words, or tap an answer below. \u201cLeo, 4, not tired\u201d is plenty.":"The box is still empty. Type a few words, or tap the closest answer above.");
+  if(!B.take(a,B.read(x)))return miss(f,first?"I can't tell who the book is for yet. Add a word like son, wife or grandma, or tap an answer below.":"I don't have an answer for that one yet. Tap the closest one above, or \u201cDoesn't matter\u201d, and we'll carry on.");
+  back=null;heard=`Got it: ${B.said(a).map(s=>s[1]).join(", ")}.`;render(true);});
+host.addEventListener("input",e=>{const f=e.target.closest("[data-say]"),p=f&&f.querySelector(".ad-miss");if(p)p.remove();});
 
 /* ---------- start: come back to where they were, or to the occasion the link named ---------- */
 (async()=>{const occ=new URLSearchParams(location.search).get("occ");let old=null;try{old=JSON.parse(sessionStorage.getItem(KEY));}catch(e){}

@@ -1,9 +1,25 @@
 /* The child's real head, cut out of a photo with a paper edge, to put on a cartoon player (Jian, Dec 25). Loaded only when there is a photo.
-   Everything runs on the visitor's own device: assets/faces finds the face, assets/cutout says what is background. The print page runs the same code.
-   HHHeads.get(url) -> {src, r: width / height, chin, mid: where the chin is, as shares, tall: height in face sizes, tone: a color for the arms, neck: the face's own color, for the bit of neck under the chin}. Never fails: without the model it is the face in an oval. */
+   Everything runs on the visitor's own device, in a worker (this same file). The print page runs the same code. Three small models, see assets/heads/README.md:
+   det finds faces, mesh says where the eyes and the chin are, seg says which points are hair, face, neck or clothes.
+   The head is turned upright, then cut: hair, face, ears and a hat stay; neck, shoulders and hoods go. When that can't be done well (no face, a hood, from the side,
+   a hand in front, two children cheek to cheek, a head that leaves the photo) it is the face in a clean egg instead: never a bad cut (Jian, Dec 25).
+   A photo that was already fitted in the egg by the parent (HHPhotos.cropCanvas, crop.oval) is recognized by its plain corners.
+   HHHeads.find(image) -> {x, y, s}: the biggest face, in the photo's own points. HHHeads.get(url) -> {src, r: width / height, chin, mid: where the chin is, as shares, tall: height in face sizes, egg: why it is an egg, or "",
+   fit: where an egg would go, {x, y, s: width} as shares of the photo and a: how far the face is turned,
+   tone: a color for the arms, neck: the face's own color, for the bit of neck under the chin}. */
 (function(){
-const HERE=document.currentScript.src.replace(/[^/]*$/,""),done={},wait={},cl=(v,a,b)=>v<a?a:v>b?b:v;
-const script=(ok,src)=>ok()?Promise.resolve():new Promise((y,n)=>{const s=document.createElement("script");s.src=HERE+src;s.onload=y;s.onerror=n;document.head.append(s);});
+if(typeof window==="undefined"){const ses={},DIM={det:[1,128,128,3],mesh:[1,256,256,3],seg:[1,256,256,3]};let on=null;
+  const start=m=>{if(!on){importScripts("cutout/ort.wasm.min.js");ort.env.wasm.wasmPaths=new URL("cutout/",self.location.href).href;ort.env.wasm.numThreads=1;ort.env.logLevel="error";on=true;}return ses[m]||(ses[m]=ort.InferenceSession.create(new URL(`heads/${m}.onnx`,self.location.href).href));};
+  self.onmessage=async e=>{const {id,m,a}=e.data;try{const s=await start(m),r=await s.run({[s.inputNames[0]]:new ort.Tensor("float32",new Float32Array(a),DIM[m])}),o=s.outputNames.map(n=>Float32Array.from(r[n].data));self.postMessage({id,o},o.map(x=>x.buffer));}catch(x){delete ses[m];self.postMessage({id,err:String(x&&x.message||x)});}};return;}
+const SRC=document.currentScript.src,done={},wait={},calls={},cl=(v,a,b)=>v<a?a:v>b?b:v;let wk=null,n=0;
+const ask=(m,a)=>new Promise((ok,no)=>{const id=++n,t=setTimeout(()=>{delete calls[id];no(new Error("slow"));},90000);calls[id]=r=>{clearTimeout(t);r.err?no(new Error(r.err)):ok(r.o);};
+  if(!wk){wk=new Worker(SRC);wk.onmessage=e=>{const f=calls[e.data.id];delete calls[e.data.id];f&&f(e.data);};wk.onerror=()=>{wk=null;for(const k in calls){const f=calls[k];delete calls[k];f({err:"worker"});}};}
+  wk.postMessage({id,m,a:a.buffer},[a.buffer]);});
+const sheet=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h||w;const x=c.getContext("2d",{willReadFrequently:true});x.imageSmoothingQuality="high";return x;};
+/* a square of the photo, "size" wide around x, y and turned by a, drawn n points wide */
+const square=(c,x,y,size,a,n,bg)=>{const q=sheet(n);if(bg){q.fillStyle=bg;q.fillRect(0,0,n,n);}q.translate(n/2,n/2);q.scale(n/size,n/size);q.rotate(-a);q.translate(-x,-y);q.drawImage(c,0,0);return q;};
+const back=(x,y,size,a,n)=>(u,v)=>{const p=(u/n-.5)*size,q=(v/n-.5)*size;return [x+p*Math.cos(a)-q*Math.sin(a),y+p*Math.sin(a)+q*Math.cos(a)];};
+const floats=(q,lo)=>{const n=q.canvas.width,d=q.getImageData(0,0,n,n).data,a=new Float32Array(n*n*3);for(let i=0;i<n*n;i++)for(let k=0;k<3;k++)a[i*3+k]=lo?d[i*4+k]/127.5-1:d[i*4+k]/255;return a;};
 const box=(s,w,h,r)=>{const a=new Float32Array(s.length),b=new Float32Array(s.length),q=2*r+1;
   for(let y=0;y<h;y++){const o=y*w;let t=s[o]*(r+1);for(let i=1;i<=r;i++)t+=s[o+Math.min(w-1,i)];for(let x=0;x<w;x++){a[o+x]=t/q;t+=s[o+Math.min(w-1,x+r+1)]-s[o+Math.max(0,x-r)];}}
   for(let x=0;x<w;x++){let t=a[x]*(r+1);for(let i=1;i<=r;i++)t+=a[Math.min(h-1,i)*w+x];for(let y=0;y<h;y++){b[y*w+x]=t/q;t+=a[Math.min(h-1,y+r+1)*w+x]-a[Math.max(0,y-r)*w+x];}}return b;};
@@ -11,45 +27,98 @@ const box=(s,w,h,r)=>{const a=new Float32Array(s.length),b=new Float32Array(s.le
 const far=(on,w,h)=>{const d=new Float32Array(w*h),D=Math.SQRT2;for(let i=0;i<d.length;i++)d[i]=on[i]?0:1e6;
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;let v=d[i];if(x)v=Math.min(v,d[i-1]+1);if(y){v=Math.min(v,d[i-w]+1);if(x)v=Math.min(v,d[i-w-1]+D);if(x<w-1)v=Math.min(v,d[i-w+1]+D);}d[i]=v;}
   for(let y=h-1;y>=0;y--)for(let x=w-1;x>=0;x--){const i=y*w+x;let v=d[i];if(x<w-1)v=Math.min(v,d[i+1]+1);if(y<h-1){v=Math.min(v,d[i+w]+1);if(x<w-1)v=Math.min(v,d[i+w+1]+D);if(x)v=Math.min(v,d[i+w-1]+D);}d[i]=v;}return d;};
-async function face(c){try{const f=await HHPhotos.faces(),k=480/Math.max(c.width,c.height),t=document.createElement("canvas"),w=t.width=Math.round(c.width*k),h=t.height=Math.round(c.height*k),x=t.getContext("2d",{willReadFrequently:true});x.drawImage(c,0,0,w,h);
-  const a=x.getImageData(0,0,w,h).data,g=new Uint8Array(w*h);for(let i=0;i<g.length;i++)g[i]=(2*a[i*4]+7*a[i*4+1]+a[i*4+2])/10;
-  const b=pico.cluster_detections(pico.run_cascade({pixels:g,nrows:h,ncols:w,ldim:w},f,{shiftfactor:.06,minsize:Math.round(h*.25),maxsize:h,scalefactor:1.06}),.2).filter(q=>q[3]>12).sort((p,q)=>q[2]*Math.min(q[3],80)-p[2]*Math.min(p[3],80))[0];
-  if(b)return {x:b[1]/k,y:b[0]/k,s:b[2]/k};}catch(e){}return null;}
+/* all "on" points that hang together with point i */
+const flood=(on,w,h,s)=>{const k=new Uint8Array(w*h),st=[];for(const i of s)if(on[i]&&!k[i]){k[i]=1;st.push(i);}while(st.length){const i=st.pop(),x=i%w;for(const j of [x?i-1:-1,x<w-1?i+1:-1,i-w,i+w])if(j>=0&&j<k.length&&on[j]&&!k[j]){k[j]=1;st.push(j);}}return k;};
+/* ---------- where the faces are. A baby on a blanket may lie sideways, so the photo is tried turned too ---------- */
+const ANCH=[];[[16,2],[8,6]].forEach(([g,k])=>{for(let y=0;y<g;y++)for(let x=0;x<g;x++)for(let i=0;i<k;i++)ANCH.push([(x+.5)/g,(y+.5)/g]);});
+async function look(c,X,Y,size,a){const [r,s]=await ask("det",floats(square(c,X,Y,size,a,128,"#808080"),true)),at=back(X,Y,size,a,1),l=[];
+  for(let i=0;i<896;i++){const p=1/(1+Math.exp(-cl(s[i],-50,50)));if(p<.5)continue;const v=k=>[r[i*16+k]/128+ANCH[i][0],r[i*16+k+1]/128+ANCH[i][1]],[x,y]=at(...v(0)),e=at(...v(4)),f=at(...v(6));l.push({p,x,y,s:r[i*16+2]/128*size,a:Math.atan2(f[1]-e[1],f[0]-e[0])});}
+  return l;}
+async function faces(c){const W=c.width,H=c.height;let most=[];for(const t of [0,90,-90,40,-40,180]){for(const z of [1.05,1.7]){if(t&&z>1.1)continue;const a=t*Math.PI/180,size=Math.max(W,H)*z*(t%90?1.35:1),l=await look(c,W/2,H/2,size,a);
+    l.sort((p,q)=>q.p-p.p);const keep=[];for(const f of l)if(!keep.some(g=>Math.hypot(g.x-f.x,g.y-f.y)<.5*Math.max(g.s,f.s)))keep.push(f);
+    if(keep.length&&(!most.length||keep[0].p>most[0].p+.05))most=keep;if(most.length&&most[0].p>.8)return most;}}
+  return most;}
+/* 478 points on a face, in the photo's own places; run twice, because the second look is upright and centered */
+async function mesh(c,f){let x=f.x,y=f.y,s=f.s*1.7,a=f.a,P=null,sure=0;for(let k=0;k<2;k++){const [o,p]=await ask("mesh",floats(square(c,x,y,s,a,256,"#808080"))),at=back(x,y,s,a,256);P=Array.from({length:478},(_,i)=>at(o[i*3],o[i*3+1]));sure=p[0];
+    let m=[1e9,1e9,-1e9,-1e9];const e=Math.atan2(P[263][1]-P[33][1],P[263][0]-P[33][0]),C=Math.cos(-e),S=Math.sin(-e);for(const [u,v] of P){const q=u*C-v*S,r=u*S+v*C;m=[Math.min(m[0],q),Math.min(m[1],r),Math.max(m[2],q),Math.max(m[3],r)];}
+    const u=(m[0]+m[2])/2,v=(m[1]+m[3])/2;x=u*Math.cos(e)-v*Math.sin(e);y=u*Math.sin(e)+v*Math.cos(e);s=1.5*Math.max(m[2]-m[0],m[3]-m[1]);a=e;}
+  return {P,sure,a};}
+const OVAL=[10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109];
 /* arms and legs follow the face only part of the way, between a light and a deep tan: a photo in the shade must not make them dark, a flash not pale */
 const LIGHT=[232,190,150],MID=[211,160,119],DEEP=[164,112,76];
-function tone(X,f){const S=f.s,l=[];for(const [dx,dy] of [[-.2,.1],[.2,.1],[0,-.27]]){const r=Math.max(2,Math.round(.05*S)),a=X.getImageData(Math.round(f.x+dx*S)-r,Math.round(f.y+dy*S)-r,2*r,2*r).data;for(let i=0;i<a.length;i+=4)if(a[i+3])l.push([.3*a[i]+.59*a[i+1]+.11*a[i+2],a[i]-a[i+2],[a[i],a[i+1],a[i+2]]]);}
+function tone(X,f){const S=f.s,l=[];for(const [dx,dy] of [[-.2,.1],[.2,.1],[0,-.27]]){const r=Math.max(2,Math.round(.05*S)),a=X.getImageData(Math.round(f.x+dx*S)-r,Math.round(f.y+dy*S)-r,2*r,2*r).data;for(let i=0;i<a.length;i+=4)if(a[i+3])l.push([.3*a[i]+.59*a[i+1]+.11*a[i+2],0,[a[i],a[i+1],a[i+2]]]);}
   if(l.length<20)return {};l.sort((p,q)=>p[0]-q[0]);const y=l[Math.round(l.length*.55)][0],n=l.slice(Math.round(l.length*.35),Math.round(l.length*.65)),avg=i=>Math.round(n.reduce((s,v)=>s+v[2][i],0)/n.length),t=cl((y-150)/70*.8,-1,1),B=t<0?DEEP:LIGHT;return {tone:`rgb(${MID.map((v,i)=>Math.round(v+(B[i]-v)*Math.abs(t))).join()})`,neck:[avg(0),avg(1),avg(2)]};}
-async function make(url){
-  const im=new Image();im.src=url;await im.decode();const k=Math.min(1,1000/im.naturalHeight),c=document.createElement("canvas"),w=c.width=Math.round(im.naturalWidth*k),h=c.height=Math.round(im.naturalHeight*k),X=c.getContext("2d",{willReadFrequently:true});X.imageSmoothingQuality="high";X.drawImage(im,0,0,w,h);
-  const found=await face(c),f=found||{x:w/2,y:h*.53,s:h/1.9},S=f.s,chin=f.y+.52*S,b=.39*S;let m=null;
-  try{await script(()=>window.HHCut,"cutout.js");m=await HHCut.find(c);}catch(e){}
-  const on=new Float32Array(w*h),n=m&&m.n;
-  const mask=(x,y)=>{const u=cl((x+.5)*n/w-.5,0,n-1.01),v=cl((y+.5)*n/h-.5,0,n-1.01),i=u|0,j=v|0,p=u-i,q=v-j,o=j*n+i;return ((m.px[o]*(1-p)+m.px[o+1]*p)*(1-q)+(m.px[o+n]*(1-p)+m.px[o+n+1]*p)*q)/255;};
-  /* below the ears the edge follows the jaw; long hair may hang to the chin on both sides */
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const u=Math.abs(x-f.x)/b,jaw=f.y+(chin-f.y)*Math.sqrt(Math.max(0,1-Math.pow(Math.min(1,u),2.6))),hair=u>.9?chin+.03*S-Math.pow((u-1.25)*b/(.26*S),2)*.057*S:0,egg=Math.hypot((x-f.x)/(.43*S),(y-f.y+.08*S)/(.6*S))<1;
-    on[y*w+x]=m?(mask(x,y)>.6||(egg&&y>f.y-.3*S&&u<.8))&&y<Math.max(jaw,hair)?1:0:egg?1:0;}
-  let z=box(box(on,w,h,Math.round(.011*S)),w,h,Math.round(.011*S));for(let i=0;i<on.length;i++)on[i]=z[i]>.5?1:0;
-  /* beside the chin only hair may stay: no shoulder, no garden between two strands. Its color comes from beside the eyes, darker is shade between the strands */
-  {const px=X.getImageData(0,0,w,h).data,l=[[],[],[]];for(let y=Math.max(0,Math.round(f.y-.35*S));y<f.y-.05*S;y+=2)for(let x=0;x<w;x+=2)if(on[y*w+x]&&Math.abs(x-f.x)>1.15*b)for(let c=0;c<3;c++)l[c].push(px[(y*w+x)*4+c]);
-   if(l[0].length>40){const H=l.map(v=>v.sort((p,q)=>p-q)[v.length>>1]),d=new Float32Array(w*h);for(let i=0;i<d.length;i++){const q=px[i*4]-H[0],r=px[i*4+1]-H[1],t=px[i*4+2]-H[2];d[i]=q+r+t<0?0:Math.hypot(q,r,t);}const D=box(d,w,h,Math.round(.02*S));
-    for(let y=Math.max(0,Math.round(f.y+.1*S));y<h;y++)for(let x=0;x<w;x++)if(Math.abs(x-f.x)>1.15*b&&D[y*w+x]>85)on[y*w+x]=0;}}
-  /* nothing thinner than a finger: no spike beside the chin, no loose strand with garden around it */
-  {const R=.055*S,out=far(on.map(v=>1-v),w,h),core=far(out.map(v=>v>R?1:0),w,h);for(let i=0;i<on.length;i++)on[i]=on[i]&&core[i]<=R+.5?1:0;}
-  /* only the piece the face is in */
-  const keep=new Uint8Array(w*h),st=[Math.round(f.y)*w+Math.round(f.x)];keep[st[0]]=1;while(st.length){const i=st.pop(),x=i%w;for(const j of [x?i-1:-1,x<w-1?i+1:-1,i-w,i+w])if(j>=0&&j<keep.length&&on[j]&&!keep[j]){keep[j]=1;st.push(j);}}
-  /* room for the paper edge, also where the photo ends */
+/* the cut piece with its paper edge. on = the points that stay, f = {x, y, s: size of the face}, b = half as wide as the jaw */
+async function paper(X,on,w,h,f,b,egg,colors){const S=f.s;
   /* along the jaw the edge gets thinner and is gone before the chin: a white line over the neck looked like a cut (Jian, Dec 25) */
-  const rim=(x,y)=>{const u=Math.abs(x-f.x)/b;return Math.max(cl(1-(y-f.y-.02*S)/(.2*S),0,1),cl((u-1.08)/.14,0,1));};
-  const E=Math.max(4,.033*S),P=Math.ceil(E)+3,W=w+2*P,H=h+2*P,big=new Uint8Array(W*H);for(let y=0;y<h;y++)for(let x=0;x<w;x++)big[(y+P)*W+x+P]=keep[y*w+x];
-  const out=far(big,W,H),inn=far(big.map(v=>1-v),W,H),src=X.getImageData(0,0,w,h).data,q=document.createElement("canvas");q.width=W;q.height=H;const Q=q.getContext("2d"),D=Q.createImageData(W,H),o=D.data;let x0=W,x1=0,y0=H,y1=0;
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,d=big[i]?.5-inn[i]:out[i]-.5,e=E*rim(x-P,y-P),paper=cl(e-d+.5,0,1);if(!paper)continue;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
-    let r=253,g=250,l=243,cut=0;const px=x-P,py=y-P;if(px>=0&&py>=0&&px<w&&py<h){const j=(py*w+px)*4,R=src[j],G=src[j+1],B=src[j+2],lum=(R+G+B)/3,sat=Math.max(R,G,B)-Math.min(R,G,B),inFace=Math.hypot((px-f.x)/(.41*S),(py-f.y-.04*S)/(.52*S))<1;
-      /* pale wall seen between curls becomes paper, or nothing beside the jaw */
-      const edge=cl(1-inn[i]/(.3*S),0,1),wall=inFace?0:cl((lum-105)/60,0,1)*cl((62-sat)/22,0,1)*edge,t=cl(-2*e/E-d+.5,0,1)*(1-wall);cut=wall*(1-e/E);r+=(R-r)*t;g+=(G-g)*t;l+=(B-l)*t;}
-    o[i*4]=r;o[i*4+1]=g;o[i*4+2]=l;o[i*4+3]=paper*(1-cut)*255;}
-  Q.putImageData(D,0,0);const nw=x1-x0+1,nh=y1-y0+1,F=document.createElement("canvas");F.width=nw;F.height=nh;F.getContext("2d").drawImage(q,-x0,-y0);
-  return {src:await new Promise(r=>F.toBlob(v=>r(URL.createObjectURL(v)),"image/png")),r:nw/nh,chin:(chin+P-y0)/nh,mid:(f.x+P-x0)/nw,tall:nh/S,...(found?tone(X,f):{})};}
-/* one after the other: the model takes a second or two for each photo */
+  const rim=(x,y)=>{const u=Math.abs(x-f.x)/b;return Math.max(cl(1-(y-f.y-(egg?.2:.02)*S)/(.2*S),0,1),cl((u-1.08)/.14,0,1));};
+  const E=Math.max(4,.033*S),P=Math.ceil(E)+3,W=w+2*P,H=h+2*P,big=new Uint8Array(W*H);for(let y=0;y<h;y++)for(let x=0;x<w;x++)big[(y+P)*W+x+P]=on[y*w+x];
+  const out=far(big,W,H),inn=far(big.map(v=>1-v),W,H),src=X.getImageData(0,0,w,h).data,Q=sheet(W,H),D=Q.createImageData(W,H),o=D.data;let x0=W,x1=0,y0=H,y1=0;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,d=big[i]?.5-inn[i]:out[i]-.5,e=E*rim(x-P,y-P),a=cl(e-d+.5,0,1);if(!a)continue;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
+    let r=253,g=250,l=243;const px=x-P,py=y-P;if(px>=0&&py>=0&&px<w&&py<h){const j=(py*w+px)*4,t=cl(-2*e/E-d+.5,0,1)*src[j+3]/255;r+=(src[j]-r)*t;g+=(src[j+1]-g)*t;l+=(src[j+2]-l)*t;}
+    o[i*4]=r;o[i*4+1]=g;o[i*4+2]=l;o[i*4+3]=a*255;}
+  Q.putImageData(D,0,0);const nw=x1-x0+1,nh=y1-y0+1,F=sheet(nw,nh);F.drawImage(Q.canvas,-x0,-y0);
+  return {src:await new Promise(r=>F.canvas.toBlob(v=>r(URL.createObjectURL(v)),"image/png")),r:nw/nh,chin:Math.min(1,(f.y+.52*S+P-y0)/nh),mid:(f.x+P-x0)/nw,tall:nh/S,egg:egg||"",...colors};}
+/* the face in an egg: x, y its middle, k how tall */
+function egg(X,w,h,x,y,k,why,colors){const on=new Uint8Array(w*h);for(let v=0;v<h;v++){const q=HHPhotos.egg((v-y)/k+.5)*k;if(q>0)for(let u=Math.max(0,Math.ceil(x-q));u<Math.min(w,x+q);u++)on[v*w+u]=1;}
+  const S=k*.96/1.44;return paper(X,on,w,h,{x,y:y+.48*k-.52*S,s:S},.3*S,why,colors);}
+const N=760;
+async function make(url){
+  const im=new Image();im.src=url;await im.decode();const k=Math.min(1,1100/Math.max(im.naturalWidth,im.naturalHeight)),A=sheet(Math.round(im.naturalWidth*k),Math.round(im.naturalHeight*k)),c=A.canvas,w=c.width,h=c.height;A.drawImage(im,0,0,w,h);
+  /* the parent has fitted it already: nothing but paper outside the egg */
+  {const d=A.getImageData(0,0,w,h).data;let bad=0,all=0;for(let y=2;y<h;y+=9)for(let x=2;x<w;x+=9){if(Math.abs(x/w-.5)<HHPhotos.egg(y/h)+.03)continue;all++;const i=(y*w+x)*4;if(Math.abs(d[i]-255)+Math.abs(d[i+1]-253)+Math.abs(d[i+2]-247)>18)bad++;}
+   if(Math.abs(w-h)<3&&all>50&&bad<all*.02)return egg(A,w,h,w/2,h/2,h,"parent",tone(A,{x:w/2,y:h*.53,s:h*.6}));}
+  let F=[],m=null;try{F=await faces(c);}catch(e){}
+  /* the big one near the middle: that's who the parent framed */
+  F.sort((p,q)=>{const v=f=>f.s*(1-.6*Math.min(1,Math.hypot(f.x-w/2,f.y-h/2)/Math.max(w,h)));return v(q)-v(p);});
+  if(F.length)try{m=await mesh(c,F[0]);}catch(e){}
+  if(!m||m.sure<.4){const f=F[0],K=Math.min(w,h,f?f.s*1.75:1e9),x=f?cl(f.x,K*.4,w-K*.4):w/2,y=f?cl(f.y-.06*f.s,K/2,h-K/2):h/2;return Object.assign(await egg(A,w,h,x,y,K,f?"face not clear":"no face",f?tone(A,{x:f.x,y:f.y,s:f.s}):{}),{fit:{x:x/w,y:y/h,s:K/w,a:0}});}
+  /* upright, with the face in the middle and room for hair; M = the whole face from the hairline to the chin */
+  const mp=(i,j)=>[(m.P[i][0]+m.P[j][0])/2,(m.P[i][1]+m.P[j][1])/2],M=Math.hypot(m.P[10][0]-m.P[152][0],m.P[10][1]-m.P[152][1]),ca=mp(10,152),up=.12*M,X0=ca[0]+up*Math.sin(m.a),Y0=ca[1]-up*Math.cos(m.a),size=2.7*M,g=square(c,X0,Y0,size,m.a,N),z=N/size;
+  const L=m.P.map(([x,y])=>{const p=x-X0,q=y-Y0,C=Math.cos(-m.a),S=Math.sin(-m.a);return [(p*C-q*S)*z+N/2,(p*S+q*C)*z+N/2];}),T=M*z,chin=L[152][1],cx=(L[234][0]+L[454][0])/2*.4+L[152][0]*.6,S=T*SIZE,f={x:cx,y:chin-.52*S,s:S},b=.39*S,eye=(L[33][1]+L[263][1])/2,brow=Math.min(L[105][1],L[334][1]),mouth=L[13][1],xl=L[234][0],xr=L[454][0];
+  const colors=tone(g,f),px=g.getImageData(0,0,N,N).data;
+  /* the egg on the upright face, inside the photo. Tried smaller until it fits */
+  const place=()=>{const inside=(x,y,k)=>{let o=0;for(let t=0;t<24;t++){const v=t/23*.94+.03,q=HHPhotos.egg(v)*k;for(const u of [x-q,x+q]){const i=Math.round(y+(v-.5)*k)*N+Math.round(u);if(u<0||u>=N||!(px[i*4+3]>200))o++;}}return o;};
+    const low=chin+.05*T;for(let K=1.55*T;K>1.12*T;K-=.03*T)for(const d of [0,.05,-.05,.1,-.1])if(inside(f.x+d*T,low-.48*K,K)<2)return [f.x+d*T,low-.48*K,K];return [f.x,low-.48*1.15*T,1.15*T];};
+  const [ex,ey,ek]=place(),there=back(X0,Y0,size,m.a,N)(ex,ey),fit={x:there[0]/w,y:there[1]/h,s:ek/z/w,a:m.a},oval=async why=>Object.assign(await egg(g,N,N,ex,ey,ek,why,colors),{fit});
+  const ya=(L[1][0]-xl)/(xr-xl||1);if(ya<.14||ya>.86)return oval("from the side");
+  if(F.slice(1).some(q=>Math.hypot(q.x-F[0].x,q.y-F[0].y)<1.35*F[0].s&&q.p>.75&&q.s>.5*F[0].s))return oval("two faces");
+  let sg;try{const q=sheet(256);q.fillStyle="#808080";q.fillRect(0,0,256,256);q.drawImage(g.canvas,0,0,256,256);sg=(await ask("seg",floats(q)))[0];}catch(e){return oval("no model");}
+  /* 0 background, 1 hair, 2 neck and hands, 3 face, 4 clothes, 5 other things: hats, glasses. As shares that add up to 1 */
+  const p=Array.from({length:6},()=>new Float32Array(65536));for(let i=0;i<65536;i++){let t=0,mx=-1e9;for(let k=0;k<6;k++)mx=Math.max(mx,sg[i*6+k]);for(let k=0;k<6;k++)t+=p[k][i]=Math.exp(sg[i*6+k]-mx);for(let k=0;k<6;k++)p[k][i]/=t;}
+  const at=(a,x,y)=>{const u=cl((x+.5)*256/N-.5,0,254.99),v=cl((y+.5)*256/N-.5,0,254.99),i=u|0,j=v|0,r=u-i,s=v-j,o=j*256+i;return (a[o]*(1-r)+a[o+1]*r)*(1-s)+(a[o+256]*(1-r)+a[o+257]*r)*s;};
+  const part=(x0,x1,y0,y1,...ks)=>{let t=0,n=0;for(let y=y0;y<y1;y+=4)for(let x=x0;x<x1;x+=4){n++;for(const k of ks)t+=at(p[k],x,y);}return n?t/n:0;};
+  /* a hat sits on top; a hood or a scarf also runs down past the eyes */
+  const top=part(cx-.3*T,cx+.3*T,L[10][1]-.3*T,L[10][1]-.05*T,4,5),side=Math.max(part(xl-.2*T,xl-.04*T,eye,L[1][1],4,5),part(xr+.04*T,xr+.2*T,eye,L[1][1],4,5));if(top>.35&&side>.45)return oval("hood");
+  {let wide=0;for(let y=Math.round(brow-.5*T);y<brow-.05*T;y+=6){let a=N,b=0;for(let x=0;x<N;x+=4)if(y>0&&at(p[4],x,y)+at(p[5],x,y)>.5){a=Math.min(a,x);b=x;}wide=Math.max(wide,b-a);}wide/=xr-xl;/* hair shows in front of a hood, never in front of a cap */if(wide>1.75||wide>1.1&&top<.2||side>.75)return oval("hood");}
+  /* the face itself: a hand or a sleeve in front of it can't be cut away */
+  const poly=new Uint8Array(N*N);{const q=sheet(N);q.beginPath();OVAL.forEach((i,k)=>q[k?"lineTo":"moveTo"](...L[i]));q.fill();const d=q.getImageData(0,0,N,N).data;for(let i=0;i<poly.length;i++)poly[i]=d[i*4+3]>127?1:0;}
+  let hid=0,skin=0,all=0,beard=0,bn=0;for(let y=0;y<N;y+=3)for(let x=0;x<N;x+=3)if(poly[y*N+x]){all++;const a=at(p[2],x,y)+at(p[4],x,y)+at(p[0],x,y);if(y<chin-.08*T){hid+=a;}skin+=at(p[3],x,y);if(y>mouth+.1*T){bn++;beard+=at(p[1],x,y);}}
+  if(hid/all>.16)return oval("something in front");if(skin/all<.45)return oval("face not clear");const bd=beard/Math.max(1,bn)>.3;
+  const s=new Float32Array(N*N);let wl=0,wr=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;/* nobody's head is wider or taller than this: what lies outside is a neighbor's */
+    if(px[i*4+3]<128||Math.hypot((x-cx)/(1.02*T),(y-chin+.72*T)/(1.2*T))>1)continue;const hat=Math.abs(x-cx)<.68*T?cl((brow+.12*T-y)/(.08*T),0,1):0,v=at(p[1],x,y)+at(p[3],x,y)+hat*(at(p[4],x,y)+at(p[5],x,y));s[i]=poly[i]?Math.max(v,y<chin-.06*T?1:v):v;
+    if(y>brow&&y<mouth&&v>.5){wl=Math.max(wl,cx-x);wr=Math.max(wr,x-cx);}}
+  /* below the eyes the hair gets shorter toward the chin in one round line, like a bob: no square ends, no strands over the shirt */
+  const low=chin+.045*T;wl=Math.min(wl+2,.95*T);wr=Math.min(wr+2,.95*T);
+  for(let y=Math.round(eye);y<N;y++){const t=(y-eye)/(low-eye),q=t<1?Math.pow(1-t*t*t,1/3):0;for(let x=0;x<N;x++){const u=x-cx,i=y*N+x;if(bd&&Math.abs(u)<.3*T&&y<chin+.35*T)continue;if(u<-wl*q||u>wr*q)s[i]=0;}}
+  let on=box(box(s,N,N,Math.round(.012*T)),N,N,Math.round(.012*T)).map(v=>v>.5?1:0);
+  /* nothing thinner than a finger, no notch narrower than one, no holes, and only the piece the face is in */
+  const R=.045*T,shrink=(a,r)=>far(a.map(v=>1-v),N,N).map(v=>v>r?1:0),grow=(a,r)=>far(a,N,N).map(v=>v<=r+.5?1:0);on=shrink(grow(on,.03*T),.03*T);on=grow(shrink(on,R),R);
+  on=flood(on,N,N,[Math.round(L[1][1])*N+Math.round(L[1][0])]);{const off=on.map(v=>1-v),e=[];for(let i=0;i<N;i++)e.push(i,(N-1)*N+i,i*N,i*N+N-1);const o=flood(off,N,N,e);on=o.map(v=>1-v);}
+  /* does the head run out of the photo? A short bit is fine under the paper edge */
+  let area=0,cutoff=0;for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(!on[i])continue;area++;if(px[(i-1)*4+3]<128||px[(i+1)*4+3]<128||px[(i-N)*4+3]<128||px[(i+N)*4+3]<128)cutoff++;}
+  if(cutoff>.42*T)return oval("not all in the photo");if(area<.5*T*T)return oval("face not clear");
+  if(bd){let y=N-1;while(y>chin&&!on[y*N+Math.round(cx)])y--;const r=await paper(g,on,N,N,Object.assign({},f,{y:f.y}),b,"",colors);return Object.assign(r,{fit});}
+  return Object.assign(await paper(g,on,N,N,f,b,"",colors),{fit});}
+/* how a face measured from hairline to chin compares to the size everything else here is measured in */
+const SIZE=1.12;
+/* one after the other: the models take a second or two for each photo */
 let line=Promise.resolve();
-window.HHHeads={now:u=>done[u],get:u=>done[u]?Promise.resolve(done[u]):wait[u]||(wait[u]=line=line.catch(()=>{}).then(()=>make(u)).then(h=>(delete wait[u],done[u]=h)))};
+/* in a photo of a whole family the faces are too small for one look: then the photo is searched piece by piece. Only what the mesh also takes for a face counts */
+async function find(im){const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),A=sheet(Math.round(im.naturalWidth*k),Math.round(im.naturalHeight*k)),c=A.canvas,W=c.width,H=c.height;A.drawImage(im,0,0,W,H);
+  const real=async l=>{l.sort((p,q)=>q.s*q.p-p.s*p.p);for(const f of l.slice(0,5))if((await mesh(c,f)).sure>.5)return {x:f.x/k,y:f.y/k,s:f.s/k};return null;};
+  let r=await real(await faces(c));for(const part of [.6,.32]){if(r)return r;const z=Math.max(W,H)*part,l=[];for(let y=0;y<H-.2*z||!y;y+=.7*z)for(let x=0;x<W-.2*z||!x;x+=.7*z)l.push(...await look(c,x+z/2,y+z/2,z,0));
+    const keep=[];l.sort((p,q)=>q.p-p.p).forEach(f=>{if(!keep.some(g=>Math.hypot(g.x-f.x,g.y-f.y)<.5*Math.max(g.s,f.s)))keep.push(f);});r=await real(keep);}
+  return r;}
+window.HHHeads={find,now:u=>done[u],get:u=>done[u]?Promise.resolve(done[u]):wait[u]||(wait[u]=line=line.catch(()=>{}).then(()=>make(u)).then(h=>(delete wait[u],done[u]=h)))};
 })();

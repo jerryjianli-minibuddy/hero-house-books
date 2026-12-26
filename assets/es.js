@@ -75,7 +75,7 @@ g["fridge-gallery"]={name:"Mi primer libro de arte",forLine:"Para el artista, y 
  f:{Kid:["Nombre del artista"],Age:["Edad del artista"]},
  pair:[["Una copia para los abuelos","El mismo libro del año de {Kid}, para el librero de los abuelos."],["Un libro para un hermano o una hermana","Cada niño tiene su propio año en dibujos."]],
  sample:{title:"El gran año de {Kid}",caption:"Libro de muestra. {Kid} y los dibujos son inventados.",spreads:[
-  [{art:"kidRocket"},{html:"<h4>El gran año de {Kid}</h4><p class=\"small\">{Grade}, salón 12</p><p>31 dibujos, 4 pinturas y 1 collar de macarrones (fotografiado).</p>"}],
+  [{art:"kidShip"},{html:"<h4>El gran año de {Kid}</h4><p class=\"small\">{Grade}, salón 12</p><p>31 dibujos, 4 pinturas y 1 collar de macarrones (fotografiado).</p>"}],
   [{art:"kidCat"},{html:"<p class=\"who\">Gata arcoíris, septiembre</p><p class=\"said\">\"Es arcoíris porque se comió un arcoíris.\"</p><p class=\"small\">{Kid}, {Age} años</p>"}],
   [{art:"kidDino"},{art:"kidHouse"}],
   [{html:"<p class=\"who\">{Kid} al terminar {Grade}</p><p><b>Color favorito:</b> morado, \"pero con brillitos.\"</p><p><b>Lo mejor que hice:</b> \"El dinosaurio. Le gustan los tacos.\"</p>"},{art:"kidFamily"}]]}};
@@ -127,7 +127,7 @@ g["far-youve-come"]={name:"Mira hasta dónde has llegado",forLine:"Para quien se
  sample:{title:"Mira hasta dónde has llegado",caption:"Libro de muestra. {Kid} y {School} son inventados.",spreads:[
   [{art:"grad",arg:"{Kid}"},{html:"<h4>Mira hasta dónde has llegado</h4><p class=\"small\">{Kid} se gradúa de {StageIn}, {School}</p><p>{N} años, una foto por cada uno. Este es todo el camino hasta aquí.</p>"}],
   [{art:"kidSun"},{html:"<p class=\"who\">{FirstLabel}</p><p>{FirstLine}</p>"}],
-  [{html:"<p class=\"who\">{MidLabel}</p><p>{MidLine}</p>"},{art:"kidRocket"}],
+  [{html:"<p class=\"who\">{MidLabel}</p><p>{MidLine}</p>"},{art:"kidShip"}],
   [{art:"kidHeart"},{html:"<p class=\"who\">Una carta de {From}</p><p>{Letter}</p><p class=\"small\">Con amor, {From}</p>"}]]}};
 g["in-loving-memory"]={name:"En su memoria",forLine:"Para una familia que extraña a un abuelo, una abuela, papá o mamá",
  tagline:"Fotos de familia y los recuerdos que todos escriben, en un libro para guardar sobre un abuelo, una abuela, papá o mamá que ya no está. Una copia para la casa de cada hermano.",

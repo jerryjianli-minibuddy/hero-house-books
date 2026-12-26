@@ -4,6 +4,7 @@ import fs from 'fs';import vm from 'vm';import path from 'path';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'../..'),w={document:{getElementById:()=>null},localStorage:{},location:{search:''}};w.window=w;vm.createContext(w);
 for(const f of ['gifts','coupons','advisor'])vm.runInContext(fs.readFileSync(`${root}/assets/${f}.js`,'utf8'),w);
 const B=w.HHBrain(w.HHGifts.filter(g=>!g.draft));let bad=0;const fail=t=>{bad++;console.log('FAIL',t);};
+for(const [text,who] of [["scared of the dark","child"],["bedtime","child"],["potty training","child"],["he won't sleep","child"],["4","child"],["Leo, 4, not tired","child"],["asdf",null],["hello",null],["gift",null]]){const a=B.fresh(),ok=B.take(a,B.read(text)),got=ok?a.who:null;if(got!==who)fail(`"${text}" is for ${got}, not ${who}`);}
 for(const [text,id] of [["My son Leo is 4 and scared of the dark","night-shift"],["My daughter Mia is 6 and hates losing","best-loser"],["my son isn't scared of the dark but he hates broccoli, he is 3","nervous-food"],["My niece Zoe has curly red hair. She's 5 and starting school","boring-day"],["our dog Biscuit died","our-pet"],["my grandpa's stories","grandpas-stories"],["My mother passed away","in-loving-memory"],["my wife is pregnant, for the new baby","welcome-baby"],["Emma turns seven next week","youre-welcome"],["something nice",null]]){
   const a=B.fresh(),ok=B.take(a,B.read(text)),got=ok?B.pick(a)[0].g.id:null;if(got!==id)fail(`"${text}" gives ${got}, not ${id}`);}
 /* 3. ages from a birth month and year, and the day each coupon would go out */

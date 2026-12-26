@@ -9,6 +9,7 @@ About ten minutes. It reads this checkout, so run it on fresh `main`. Reports: `
 ## What it checks
 
 - **Every page** on a phone and a computer, plus 320, 768, 1024 and 1600 pixels wide: loads, no script errors, no missing pictures or broken links, nothing slides sideways, no lone word on a line, buttons that touch or overlap, text cut off, stretched or blurry pictures, boxes that make an iPhone zoom, readable colors, leftover code, the old shop name, delivery promises, ratings we don't have.
+- **The book helper** (choose.html): Go pressed and Enter hit with an empty box, words it can't read and plain sentences. It must always answer, in sight.
 - **Every sample book**, hidden ones too, spread by spread, four times: our names on phone and computer, long names, tricky names. Back, Next and Full screen work, pictures load, words stay on the page, arrows stay off the words, the typed name is there and ours is gone.
 - **Ordering every live book** to the payment button: no names means no payment, the lines add up, and the total matches the approved prices in `expected.json`. Then the thank-you page.
 - **Speed** on a slow phone connection, and whether pages jump while loading.

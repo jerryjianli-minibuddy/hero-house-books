@@ -6,8 +6,8 @@
 /* ---------- what each book is like ---------- */
 const list=s=>s.split(" ");
 const TONE={
-  funny:list("our-bed found-a-hand same-age goat-reason big-bedtime not-a-hat nervous-food best-loser loudest-no illustrator voted-to-keep oldest-quits all-did-it cant-find-shoe used-to-be-quiet never-bremen three-houses put-him-back in-the-hair terribly uh-oh sit-down fairest still-up mitten-fits needs-something doctor-now eight-oh-one heard-half boring-day our-words call-back you-asleep nothing-to-see clang a-pear socks shh family-epic in-my-words coach-rules you-were-right applause starts-with-u thank-you-coach each-other keys-asleep one-question wave disappear very-old just-a-minute"),
-  warm:list("found-a-hand goat-reason old-house very-old call-back step-over two-mints applause starts-with-u just-a-minute voted-to-keep slowpoke cant-find-shoe tell-you-something everybodys-here grandpas-stories two-sides our-bed youre-welcome far-youve-come our-pet socks goodnight-goes welcome-baby thank-you-coach again in-my-words used-to-be-quiet"),
+  funny:list("our-bed bear-smaller found-a-hand same-age goat-reason big-bedtime not-a-hat nervous-food best-loser loudest-no illustrator voted-to-keep oldest-quits all-did-it cant-find-shoe used-to-be-quiet never-bremen three-houses put-him-back in-the-hair terribly uh-oh sit-down fairest still-up mitten-fits needs-something doctor-now eight-oh-one heard-half boring-day our-words call-back you-asleep nothing-to-see clang a-pear socks shh family-epic in-my-words coach-rules you-were-right applause starts-with-u thank-you-coach each-other keys-asleep one-question wave disappear very-old just-a-minute"),
+  warm:list("found-a-hand bear-smaller goat-reason old-house very-old call-back step-over two-mints applause starts-with-u just-a-minute voted-to-keep slowpoke cant-find-shoe tell-you-something everybodys-here grandpas-stories two-sides our-bed youre-welcome far-youve-come our-pet socks goodnight-goes welcome-baby thank-you-coach again in-my-words used-to-be-quiet"),
   calm:list("goodnight goodnight-goes goes-first other-sock keys-asleep big-bedtime first-big-bedtime night-shift old-house disappear wave")};
 /* books that only make sense for one situation: never shown unless an answer asked for them */
 const ONLY=list("in-loving-memory welcome-baby big-sibling far-youve-come from-all-of-us our-pet socks shh clang nothing-to-see call-back step-over applause two-mints");
@@ -25,7 +25,7 @@ const KIND={parent:[["mom","Mom"],["dad","Dad"],["parents","Both of them, as a c
 const NEED=[
   ["bed","Bedtime","It's a bedtime book",{goodnight:6,"other-sock":6,"goes-first":6,"goodnight-goes":6,"goat-reason":7,"big-bedtime":5,"first-big-bedtime":5,wave:6,disappear:6,"eight-oh-one":6,"keys-asleep":6,"heard-half":6,"one-question":6,"just-a-minute":6,"old-house":4,"night-shift":4}],
   ["hard","Something they're stuck on","",{"boring-day":3,"loudest-no":3,"night-shift":3,"nervous-food":3,"one-second-ouch":3,"best-loser":3,"not-a-hat":3,illustrator:3}],
-  ["birthday","A birthday","It works as a birthday present",{"found-a-hand":9,"youre-welcome":14,"goat-reason":3,"best-loser":2,goodnight:2,"family-epic":2}],
+  ["birthday","A birthday","It works as a birthday present",{"found-a-hand":9,"bear-smaller":8,"youre-welcome":14,"goat-reason":3,"best-loser":2,goodnight:2,"family-epic":2}],
   ["newsib","A new baby is on the way","It's for a child who is about to be a big brother or sister",{"big-sibling":12,clang:6}],
   ["laugh","Just to laugh together","It's a funny one",{illustrator:6,"put-him-back":5,"in-the-hair":5,terribly:4,"uh-oh":4,"sit-down":4,fairest:4,"still-up":4,"mitten-fits":4,"needs-something":5,"doctor-now":4,"nervous-food":3,"a-pear":5,"goat-reason":5,"not-a-hat":2,"best-loser":3,"family-epic":5,"keys-asleep":4,disappear:4,"eight-oh-one":4,"boring-day":2,wave:4}],
   ["cook","They love to cook","It gives them the kitchen for a night",{"needs-something":14}],
@@ -56,7 +56,7 @@ const FROM=[["kids","The kids"],["grownkid","Me. I'm their grown-up child"],["me
 const WANT={
   parent:[["news","The news that a baby is coming","It tells them that a baby is coming",{"nothing-to-see":14}],["words","What the kids say about them","It's in the kids' own words",{"in-my-words":12,"each-other":4}],["laugh","Something that makes them laugh","It's a funny one",{"voted-to-keep":9,"call-back":8,"our-words":7,"keys-asleep":3,"eight-oh-one":3}],["stories","Their own stories, written down","It saves their own stories",{"grandpas-stories":12}],["couple","The two of them together","It's about the two of them",{"two-sides":12,"our-words":6}],["read","A story to read with the kids","It's a story to read together",{"just-a-minute":8,"one-question":8,"keys-asleep":7,"a-pear":9,"old-house":9,"used-to-be-quiet":6}],["dog","The dog is their favorite child","It's about the dog",{socks:12,"our-pet":9}]],
   partner:[["both","Both sides of our story","You each answer the same questions",{"two-sides":12}],["laugh","Something funny about us","It's a funny one",{"you-were-right":12,"our-bed":12,"you-asleep":11,"two-sides":3}],["dog","The dog, mostly","It's about the dog",{socks:12,"our-pet":9}]],
-  family:[["talk","How we talk to each other","It's about the words only your family uses",{"our-words":12}],["trip","The trips we take","It's about a family trip",{"family-epic":12,"starts-with-u":10}],["baby","The new baby","It's for the first year with a baby",{"welcome-baby":12,"found-a-hand":11,clang:8}],["dog","The dog or cat","It's about your pet",{"our-pet":12,socks:4}],["loud","How loud it got","It's about a loud house",{"used-to-be-quiet":12,"our-words":4}]]};
+  family:[["talk","How we talk to each other","It's about the words only your family uses",{"our-words":12}],["trip","The trips we take","It's about a family trip",{"family-epic":12,"starts-with-u":10}],["baby","The new baby","It's for the first year with a baby",{"welcome-baby":12,"found-a-hand":11,"bear-smaller":10,clang:8}],["dog","The dog or cat","It's about your pet",{"our-pet":12,socks:4}],["loud","How loud it got","It's about a loud house",{"used-to-be-quiet":12,"our-words":4}]]};
 const wantSet=a=>grown(a)?"parent":a.who==="partner"?"partner":a.who==="family"?"family":null;
 const LOOK={skin:["Light","Tan","Brown","Deep brown"],hair:["Black","Dark brown","Blond","Red"],cut:["Short","Long","Curly","Two puffs"],color:["Red","Orange","Yellow","Green","Blue","Purple","Pink"]};
 const SW={Light:"#f3d3b8",Tan:"#dcaa7c",Brown:"#a56b43","Deep brown":"#5f3a26",Black:"#25211f","Dark brown":"#553a2a",Blond:"#e2bd6b",RedHair:"#b9552b",Red:"#c8403a",Orange:"#e9803e",Yellow:"#efbd42",Green:"#5f9a62",Blue:"#5f9bd0",Purple:"#8d73b8",Pink:"#ec92a8"};
@@ -177,6 +177,8 @@ function brain(G){
     /* what it's for */
     const H=[["potty",/\b(potty|toilet|diapers?)\b/],["shot",/\b(shots?|vaccine|needles?|doctor)\b/],["food",/\b(picky|vegetables|veggies|broccoli|new foods?|won't eat|doesn't eat|eating)\b/],["lose",/\b(sore loser|losing|hates to lose|loses|lose)\b/],["monster",/\bmonsters?\b/],["bye",/\b(separation|drop-?off|goodbyes?|school goodbye|starting (pre)?school|first day of|daycare|preschool)\b/],["no",/\b(tantrums?|meltdowns?|anger|angry|says no|big feelings|screams?|yells?)\b/],["fight",/\b(fight(s|ing)?|argu(e|es|ing))\b/]];
     const B=[["dark",/\b(the dark|afraid of dark)\b/],["question",/\b(questions?)\b/],["stay",/\b(lie down with|stay with (him|her|them)|own (bed|room))\b/],["missing",/\b(missing out|fomo|what we do|sneaks? out|gets? up)\b/],["never",/\b(won't (go to )?sleep|not tired|refuses (to )?(sleep|bed)|fights sleep|never sleeps|hates bedtime|doesn't sleep|sleep)\b/],["more",/\b(one more (story|book))\b/]];
+    if(!f.who&&(/^\s*\d{1,2}\s*$/.test(l)&&+l<=17)){f.who="child";f.age=+l;}
+    if(!f.who&&(/\bbed ?time\b/.test(l)||[...H,...B].some(x=>has(x[1]))))f.who="child"; /* "scared of the dark": nobody is named, and it is a child's worry */
     if(f.who==="child"){const d=has(B[0][1]),h=H.find(x=>has(x[1])),b=B.find((x,i)=>i&&has(x[1]));
       if(h){f.need="hard";f.hard=h[0];}else if(d&&!/bed ?time/.test(l)){f.need="hard";f.hard="dark";}else if(b||d){f.need="bed";f.bed=d?"dark":b[0];}
       else if(/\bbed ?time\b/.test(l))f.need="bed";else if(/\bgraduat|school year\b/.test(l))f.need="school";else if(/\b(big (brother|sister)|baby on the way|new sibling)\b/.test(l))f.need="newsib";else if(/\bdrawings?|artwork\b/.test(l))f.need="art";else if(/\b(birthday|turning|turns)\b/.test(l))f.need="birthday";else if(/\b(trip|camping|vacation)\b/.test(l))f.need="trip";else if(/\b(funny|laugh)\b/.test(l))f.need="laugh";}
@@ -270,7 +272,7 @@ function render(focus){
   host.innerHTML=`<div class="ad-grid"><section class="ad-talk">${chips()}
     ${say?`<p class="ad-echo" aria-live="polite">${esc(say)}</p>`:""}
     <h2 tabindex="-1" id="ad-q">${esc(q.ask(a))}</h2>${note?`<p class="ad-note">${esc(note)}</p>`:""}
-    ${first?`<form class="ad-say" data-say><label for="ad-text">Tell me in your own words</label><div><input id="ad-text" type="text" maxlength="400" autocomplete="off" placeholder="My son Leo is 4 and scared of the dark"><button class="btn">Go</button></div></form><p class="ad-or"><span>or tap one</span></p>`:""}
+    ${first?`<form class="ad-say" data-say><label for="ad-text">Tell me in your own words</label><p class="ad-eg" id="ad-eg">For example: my son Leo is 4 and scared of the dark</p><div><input id="ad-text" type="text" maxlength="400" autocomplete="off" placeholder="Type here" aria-describedby="ad-eg"><button class="btn">Go</button></div></form><p class="ad-or"><span>or tap one</span></p>`:""}
     ${q.opts?`<div class="opts" role="radiogroup" aria-labelledby="ad-q">${q.opts(a).map(o=>`<button type="button" role="radio" aria-checked="${(q.cur?q.cur(a):q.id==="kind"?a.who:a[q.id])===o[0]}" data-opt="${o[0]}">${esc(o[1])}</button>`).join("")}</div>`:`<div class="ad-form">${FORMS[q.form](q)}</div>`}
     ${q.opts&&!first&&q.id!=="kind"&&(q.id==="need"||q.id==="want")?`<form class="ad-say small" data-say><label for="ad-text">None of these? Say it your way</label><div><input id="ad-text" type="text" maxlength="400" autocomplete="off"><button class="btn ghost">Go</button></div></form>`:""}
     <div class="ad-nav">${first?"":`<button type="button" class="linkish" data-do="prev">Back</button>`}${q.form?`<button type="button" class="btn" data-do="next">${filled(q)?"Next":"Skip"}</button>`:first||q.id==="kind"?"":`<button type="button" class="linkish" data-do="next">Doesn't matter</button>`}${first?"":`<span class="ad-left">${left<=1?"Last question":`About ${left} questions left`}</span>`}</div>
@@ -356,8 +358,18 @@ host.addEventListener("change",e=>{const k=e.target.dataset.born;if(!k)return;co
   else if(k==="y")delete a[K.age];
   document.getElementById("ad-born").innerHTML=bornLine(q);const n=host.querySelector('[data-do="next"]');if(n)n.textContent=filled(q)?"Next":"Skip";keep();});
 host.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".ad-form input")){e.preventDefault();host.querySelector('[data-do="next"]').click();}});
-host.addEventListener("submit",e=>{if(!e.target.matches("[data-say]"))return;e.preventDefault();const t=e.target.querySelector("input"),x=t.value.trim();if(!x)return t.focus();
-  const ok=B.take(a,B.read(x));if(ok){back=null;heard=`Got it: ${B.said(a).map(s=>s[1]).join(", ")}.`;render(true);}else{heard="I didn't catch that one. Try a few plain words, or tap the closest answer.";render();document.getElementById("ad-text").value=x;document.getElementById("ad-text").focus();}});
+/* Go always answers: with the next question, or with a line right under the box that says what is missing */
+function miss(form,text){
+  const t=form.querySelector("input"),old=form.querySelector(".ad-miss"),p=document.createElement("p");if(old)old.remove();
+  p.className="ad-miss";p.id="ad-miss";p.setAttribute("role","alert");p.textContent=text;form.append(p);t.setAttribute("aria-describedby","ad-miss");
+  /* on a phone the keyboard goes away, because it covers the answers to tap; the page moves while it does, so look again after that */
+  if(matchMedia("(pointer: coarse)").matches)t.blur();else t.focus({preventScroll:true});
+  const see=()=>p.isConnected&&p.scrollIntoView({block:"nearest"});requestAnimationFrame(see);setTimeout(see,450);}
+host.addEventListener("submit",e=>{const f=e.target;if(!f.matches("[data-say]"))return;e.preventDefault();const x=f.querySelector("input").value.trim(),first=!f.matches(".small");
+  if(!x)return miss(f,first?"The box is still empty. Type a few words, or tap an answer below. \u201cLeo, 4, not tired\u201d is plenty.":"The box is still empty. Type a few words, or tap the closest answer above.");
+  if(!B.take(a,B.read(x)))return miss(f,first?"I can't tell who the book is for yet. Add a word like son, wife or grandma, or tap an answer below.":"I don't have an answer for that one yet. Tap the closest one above, or \u201cDoesn't matter\u201d, and we'll carry on.");
+  back=null;heard=`Got it: ${B.said(a).map(s=>s[1]).join(", ")}.`;render(true);});
+host.addEventListener("input",e=>{const f=e.target.closest("[data-say]"),p=f&&f.querySelector(".ad-miss");if(p)p.remove();});
 
 /* ---------- start: come back to where they were, or to the occasion the link named ---------- */
 (async()=>{const occ=new URLSearchParams(location.search).get("occ");let old=null;try{old=JSON.parse(sessionStorage.getItem(KEY));}catch(e){}

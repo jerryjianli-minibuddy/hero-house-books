@@ -5,10 +5,23 @@
 
 `look` draws every spread the way the customer gets it (normal, long and short names), saves every picture whole and in overlapping close-ups, the four skin tones side by side, the cover, and one sheet with all pictures for comparing people and sizes. It also does the checks a computer can do: missing pictures or skin layers, words that don't fit or can't be read on a picture, leftover `{tokens}`, how often the child's name comes up, sharpness for print, the same shot twice, leftover borders. Then it writes a review form to `/mnt/project-files/qc/reviews/<id>.json` (`--reviews <dir>` for another place). Reviews stay out of this repo because the repo is the public site. Running `look` again keeps the answers for pictures that did not change.
 
+    node tools/qc/qc.mjs words <book id> [<book id> ...]      or  words --live   [--shots <dir>]
+
+`words` opens the sample on the website (1300, 575 and 390 pixels wide) and the print pages, with normal, long and short names and, for sibling books, 2 to 5 children. It stops when words are printed over other words, leave their page, or a wide picture isn't on its two pages. `look` runs it, too. Run it before any new or changed book goes live. The print pages alone prove nothing about the website: three sibling books were right in print and broken on the site.
+
 Somebody then looks at every picture and fills in the form. The rules, the questions and the levels (stop, fix, note) are in Jian's skill `book-qc`.
 
-`gate` says READY only if every picture was described, nothing is open, and neither the pictures nor the words changed since. Exit code 2 means not ready.
+`gate` says READY only if every picture was described, nothing is open, and neither the pictures nor the words changed since. For named books it runs the `words` test too (up to half a minute a book); `--live` only reads the reviews. Exit code 2 means not ready.
 
 A computer can't see a third arm or a missing ladle. "No problems" from `look` never means a book is ready.
 
 The page around the book (layout, buttons, forms, prices) belongs to the weekly check of the whole site, not here.
+
+## The short start
+
+Parents are asked for a name and a few taps, then see the finished book (`g.quick`, at the end of `assets/gifts.js`). After adding a story there, or changing its words or fields:
+
+    python3 -m http.server 8123 &
+    node tools/qc/short-start.mjs --ids <book id>
+
+It orders the book with only that first screen filled in, and checks that none of our example names is printed, that no page is empty, and that the print file says the same as the preview. Then read `/tmp/short/<book id>.txt` yourself: a sentence without a name has to sound as if it was written that way.

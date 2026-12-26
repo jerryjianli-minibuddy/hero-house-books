@@ -188,7 +188,7 @@ const T={
   /* Year You Were: a keepsake card of that year's facts (height, teeth, best friend). */
   stats(p,o,ctx){return `<div class="hb-stats"><h4>${fill(p.title,o)}</h4><dl>${p.rows.map((r,i)=>`<dt>${fill(r[0],o)}</dt><dd>${say(ctx,p.ks&&p.ks[i],r[1],o)}</dd>`).join("")}</dl></div>`;},
   /* Grandpa's Stories: a chapter opener and plain story pages. The family's own story is one text that flows over all three. */
-  chapter(p,o,ctx){const w=taleOn(ctx)&&ctx.own,s=w&&w.has(p.wk),h=`<p class="hb-chn">${fill(p.n,o)}</p><h4>${w?taleTitle(p,o,ctx):fill(p.title,o)}</h4>`;if(w&&!s&&printing())return lined("chapter",h);
+  chapter(p,o,ctx){const w=taleOn(ctx)&&ctx.own,s=w&&w.has(p.wk),h=`<p class="hb-chn">${fill(p.n,o)}</p><h4>${w?taleTitle(p,o,ctx):fill(p.title,o)}</h4>`;if(w&&!s&&printing())return lined("chapter",h+`<p class="hb-sub">${fill(es()?"Esta historia todavía falta. Aquí hay lugar.":"This one isn\u2019t told yet. Here is room for it.",o)}</p>`);
     return `<div class="hb-chapter">${h}${s?flow(s)[0].map(x=>`<p>${w.tap(p.wk,esc(x),o)}</p>`).join(""):(p.paras||[]).map(x=>`<p>${w?w.tap(p.wk,fill(x,o),o,true):fill(x,o)}</p>`).join("")}</div>`;},
   story(p,o,ctx){const w=taleOn(ctx)&&ctx.own,s=w&&w.has(p.wk),l=s?flow(s)[p.part]:null;if(w&&(s?!l.length:printing()))return lined("story",s&&(p.part===1||flow(s)[1].length)?later(o):"");
     return `<div class="hb-story">${s?l.map(x=>`<p>${w.tap(p.wk,esc(x),o)}</p>`).join(""):p.paras.map(x=>`<p>${w?w.tap(p.wk,fill(x,o),o,true):fill(x,o)}</p>`).join("")}</div>`;},

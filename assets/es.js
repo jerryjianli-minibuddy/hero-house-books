@@ -665,7 +665,7 @@ ES.books["in-loving-memory"]={
    {t:"end",bye:"Te extrañamos todos los días. Vamos a seguir haciendo café.",lines:["Con amor, la familia {Family}"]}]
  ]};
 ES.books["grandpas-stories"]={
- title:"Las historias de {Elder}",tales:true,styles:[["classic","Clásico"],["crayon","Alegre"]],forLine:"Para {Grandkid}",madeBy:"{Elder}",cap:"{Elder}, hace tiempo",
+ title:"Las historias de {Elder}",tales:true,styles:[["classic","Clásico"],["crayon","Alegre"]],forLine:"Para {Grandkid}",madeBy:"{Elder}, y la familia que lo escribió",cap:"{Elder}, hace tiempo",
  spreads:[
   [{t:"back",quote:"“Cuando te equivoques, dilo rápido. Equivocarse despacio es lo que sale caro.”",who:"{Elder}"},
    {t:"cover",art:"draw-cover",by:"Contadas por {Elder}, para {Grandkid}",alt:"Dibujo a lápiz de un porche con dos mecedoras y una taza de café en el barandal"}],

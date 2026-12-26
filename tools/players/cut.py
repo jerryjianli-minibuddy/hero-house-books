@@ -91,7 +91,8 @@ for name,i in zip(names,order):
         t["chin"]=round(o[0].stop/hh,4); t["px"]=hh; t["mid"]=round((o[1].start+o[1].stop)/2/rgb.shape[1],4)
     else:
         wh=(rgb.min(2)>235)&(al>.9); n,c=N.label(wh); ss=N.sum(wh,n,range(1,c+1)); best=None
-        for j in np.argsort(ss)[::-1][:6]:
+        for j in np.argsort(ss)[::-1][:6]:                        # the topmost large white shape; a ball's patches are too small
+            if ss[j]<ss.max()*.35: continue
             o=N.find_objects((n==j+1).astype(int))[0]
             if best is None or o[0].start<best[0].start: best=o; egg=n==j+1
         t["head"]=[round(v,4) for v in (best[1].start/rgb.shape[1],best[0].start/hh,best[1].stop/rgb.shape[1],best[0].stop/hh)]; t["px"]=hh

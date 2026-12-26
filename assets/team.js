@@ -38,7 +38,10 @@ const PLACE={Basketball:"court",Volleyball:"court",Hockey:"rink",Swimming:"pool"
 /* what the list says about each player in the drawn story, until the family writes their own */
 const ROLL=["was there first.","had a question.","had nine more questions.","brought a snack for later and ate it.","already had grass stains.","waved at everybody.","wore two different shoes.","knew a shortcut to everywhere.","had a loose tooth and showed it.","could do a cartwheel, and did.","said nothing and noticed everything.","wanted to know when the big game was.","needed to tell you about a dog.","had a plan.","had a louder plan.","was ready.","was almost ready.","found a bug and named it.","ran a lap nobody asked for.","had been practicing a wink.","saved somebody a seat.","asked if there would be sharks.","was wearing the shirt already.","got there last and got the biggest hello."];
 const size=o=>Math.max(LEAST,Math.min(MOST,parseInt(o.Size,10)||12));
-const vars=o=>{o.Size=String(size(o));o.Count=WORD[size(o)];o.Next=String(size(o)+1);o.Place=PLACE[o.Sport]||"field";return o;};
+const vars=o=>{o.Size=String(size(o));o.Count=WORD[size(o)];o.Next=String(size(o)+1);o.Place=PLACE[o.Sport]||"field";
+  /* the example's own words, so a soccer team doesn't read about innings */
+  const ball=/^(Baseball|Softball|T-ball)$/.test(o.Sport||"Baseball");o.Gag=ball?"One of us wore a glove as a hat. Two of us were sword fighting.":"One of us wore a cone as a hat. Two of us were chasing a bird.";o.Lost=ball?"glove":"water bottle";
+  o.LastPlay=ball?"Last inning, two outs, and Ava’s shoelace came undone. You called time and tied it. Then Ava hit the ball farther than anybody had all year, and ran the whole way in shoes that stayed on.":"Last minute, all even, and Ava’s shoelace came undone. You called time and tied it. Then Ava went the whole way in shoes that stayed on.";return o;};
 
 /* ---------- the spots ---------- */
 const PH={chip:"Your photo"};

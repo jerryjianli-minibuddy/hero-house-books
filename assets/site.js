@@ -1062,7 +1062,7 @@ function askBox(o,g){const w=(g&&g.crowd?`We're making a real book for ${o.Honor
   return `<p><b>${g&&g.crowd?"Ask the group":L("Ask the family","Pídeselos a la familia")}</b> ${L("Send this to the group chat, then paste in what comes back.","Manda esto al chat de la familia y luego pega aquí lo que te contesten.")}</p><p class="ask-msg">${esc(w).split("\n").join("<br>")}</p>${g&&g.crowd&&!ES?askMoney(o,g):""}${sendBtns("",w,[L("Send it","Enviarlo"),L("Copy the message","Copiar el mensaje")])}`;}
 /* Thank You, Coach: the same message-and-paste way, from the team parent to the other families */
 const askMoney=(o,g)=>`<label class="split-tick"><input type="checkbox" id="split-ask"${SPL.ask?" checked":""}><span>Ask them to chip in too, in the same message</span></label>`;
-const teamAsk=(o,g)=>{const w=HHTeam.ask(o,g)+(SPL.ask?"\n\n"+splitWords(g,o,splitSum(g,o)):"");return `<p><b>Ask the families</b> Send this to the ${HHTeam.say(g).all} chat, then put in what comes back.</p><p class="ask-msg">${esc(w).split("\n").join("<br>")}</p>${askMoney(o,g)}${sendBtns("",w,["Send it","Copy the message"])}`;};
+const teamAsk=(o,g)=>{const w=HHTeam.ask(o,g)+(SPL.ask?"\n\n"+splitWords(g,o,splitSum(g,o)):"");const off=HHTeam.offer(g),on=off.includes("team.html#");return off+`<details class="tl-self"${on?"":" open"}><summary><b>Or collect it yourself</b></summary><p>Send this to the ${HHTeam.say(g).all} chat, then put in what comes back.</p><p class="ask-msg">${esc(w).split("\n").join("<br>")}</p>${askMoney(o,g)}${sendBtns("",w,["Send it","Copy the message"])}</details>`;};
 const memQ=(o,g)=>g&&g.crowd?["What {Honoree} always got right","What we'd never have finished without {Honoree}","The day everybody still talks about","What {Honoree} would say about all this"]:L(["What {Loved} did for a living","How {Loved} fell in love","The trip everybody still talks about","What {Loved} cooked, and what {he} burned","Where {Loved} was happiest","What {Loved} would say about all this"],["En qué trabajaba {Loved}","Cómo se enamoró {Loved}","El viaje del que todos siguen hablando","Lo que cocinaba {Loved}, y lo que se le quemaba","Dónde era más feliz {Loved}","Qué diría {Loved} de todo esto"]);
 function photoPanel(el,g,given){HHPhotos.book=g.id;LAST_GIVEN=given;
   /* every spot in story order: photos as cards, words as boxes to type in, with ours showing until they write their own */
@@ -1119,7 +1119,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12260400",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12260520",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1130,7 +1130,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12260400`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12260520`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

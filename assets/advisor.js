@@ -6,8 +6,8 @@
 /* ---------- what each book is like ---------- */
 const list=s=>s.split(" ");
 const TONE={
-  funny:list("our-bed found-a-hand same-age goat-reason big-bedtime not-a-hat nervous-food best-loser loudest-no illustrator voted-to-keep oldest-quits all-did-it cant-find-shoe used-to-be-quiet never-bremen three-houses put-him-back in-the-hair terribly uh-oh sit-down fairest still-up mitten-fits needs-something doctor-now eight-oh-one heard-half boring-day our-words call-back you-asleep nothing-to-see clang a-pear socks shh family-epic in-my-words coach-rules you-were-right applause starts-with-u thank-you-coach each-other keys-asleep one-question wave disappear very-old just-a-minute"),
-  warm:list("found-a-hand goat-reason old-house very-old call-back step-over two-mints applause starts-with-u just-a-minute voted-to-keep slowpoke cant-find-shoe tell-you-something everybodys-here grandpas-stories two-sides our-bed youre-welcome far-youve-come our-pet socks goodnight-goes welcome-baby thank-you-coach again in-my-words used-to-be-quiet"),
+  funny:list("kid-parade our-bed found-a-hand same-age goat-reason big-bedtime not-a-hat nervous-food best-loser loudest-no illustrator voted-to-keep oldest-quits all-did-it cant-find-shoe used-to-be-quiet never-bremen three-houses put-him-back in-the-hair terribly uh-oh sit-down fairest still-up mitten-fits needs-something doctor-now eight-oh-one heard-half boring-day our-words call-back you-asleep nothing-to-see clang a-pear socks shh family-epic in-my-words coach-rules you-were-right applause starts-with-u thank-you-coach each-other keys-asleep one-question wave disappear very-old just-a-minute"),
+  warm:list("found-a-hand goat-reason old-house very-old call-back step-over two-mints applause starts-with-u just-a-minute voted-to-keep slowpoke cant-find-shoe tell-you-something everybodys-here grandpas-stories two-sides our-bed youre-welcome kid-parade far-youve-come our-pet socks goodnight-goes welcome-baby thank-you-coach again in-my-words used-to-be-quiet"),
   calm:list("goodnight goodnight-goes goes-first other-sock keys-asleep big-bedtime first-big-bedtime night-shift old-house disappear wave")};
 /* books that only make sense for one situation: never shown unless an answer asked for them */
 const ONLY=list("in-loving-memory welcome-baby big-sibling far-youve-come from-all-of-us our-pet socks shh clang nothing-to-see call-back step-over applause two-mints");
@@ -25,7 +25,7 @@ const KIND={parent:[["mom","Mom"],["dad","Dad"],["parents","Both of them, as a c
 const NEED=[
   ["bed","Bedtime","It's a bedtime book",{goodnight:6,"other-sock":6,"goes-first":6,"goodnight-goes":6,"goat-reason":7,"big-bedtime":5,"first-big-bedtime":5,wave:6,disappear:6,"eight-oh-one":6,"keys-asleep":6,"heard-half":6,"one-question":6,"just-a-minute":6,"old-house":4,"night-shift":4}],
   ["hard","Something they're stuck on","",{"boring-day":3,"loudest-no":3,"night-shift":3,"nervous-food":3,"one-second-ouch":3,"best-loser":3,"not-a-hat":3,illustrator:3}],
-  ["birthday","A birthday","It works as a birthday present",{"found-a-hand":9,"youre-welcome":14,"goat-reason":3,"best-loser":2,goodnight:2,"family-epic":2}],
+  ["birthday","A birthday","It works as a birthday present",{"found-a-hand":9,"youre-welcome":14,"kid-parade":14,"goat-reason":3,"best-loser":2,goodnight:2,"family-epic":2}],
   ["newsib","A new baby is on the way","It's for a child who is about to be a big brother or sister",{"big-sibling":12,clang:6}],
   ["laugh","Just to laugh together","It's a funny one",{illustrator:6,"put-him-back":5,"in-the-hair":5,terribly:4,"uh-oh":4,"sit-down":4,fairest:4,"still-up":4,"mitten-fits":4,"needs-something":5,"doctor-now":4,"nervous-food":3,"a-pear":5,"goat-reason":5,"not-a-hat":2,"best-loser":3,"family-epic":5,"keys-asleep":4,disappear:4,"eight-oh-one":4,"boring-day":2,wave:4}],
   ["cook","They love to cook","It gives them the kitchen for a night",{"needs-something":14}],
@@ -112,7 +112,7 @@ function brain(G){
     const wanted=hit.length||only||(a.who==="baby"&&(g.id==="welcome-baby"||g.id==="clang"))||(g.id==="from-all-of-us"&&(a.who==="coworker"||a.who==="friend"||a.who==="teacher"))||(g.id==="shh"&&a.occ==="birthday")||(g.id==="call-back"&&a.from==="grownkid");
     if(ONLY.includes(g.id)&&!wanted)return null;
     if(g.id==="call-back"&&a.from==="kids")return null;
-    if(a.who==="baby"){if(g.id==="welcome-baby")s+=10;else if(g.id==="clang")s+=8;else if(!g.fit.ages||g.fit.ages[0]>0||g.id==="youre-welcome"&&(s+=2,false))return null;else s+=3;}
+    if(a.who==="baby"){if(g.id==="welcome-baby")s+=10;else if(g.id==="clang")s+=8;else if(!g.fit.ages||g.fit.ages[0]>0||(g.id==="youre-welcome"||g.id==="kid-parade")&&(s+=2,false))return null;else s+=3;}
     if(a.who==="sibs"){if(!sb){if(g.id!=="family-epic"&&g.id!=="fridge-gallery")return null;}else{if(n<sb[0]||n>sb[1])return null;s+=8;why.push(sb[0]===sb[1]?`Made for exactly ${NUM[n]} children`:`All ${NUM[n]} names are in it`);}}
     else if(sb&&!hit.length&&!grown(a))return null;
     else if(sb&&sb[0]===4)return null;

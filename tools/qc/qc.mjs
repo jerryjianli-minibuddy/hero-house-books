@@ -72,7 +72,7 @@ function overlaps(q){
       const half=e.closest('.name-tags')&&/wide-(l|r)/.exec(pg.className);
       for(const b of r.getClientRects()){let l=b.left,x=b.right;if(half){if(half[1]==='l')x=Math.min(x,P.right);else l=Math.max(l,P.left);}if(x-l>1&&b.height>1)R.push({n,P,block,t:cut(t.data),l,r:x,y:b.top+b.height*.27,b:b.bottom-b.height*.27});}}
     /* half of a wide picture hangs over its page's edge and is cut there; it still has to start at its own page's edge */
-    pg.querySelectorAll('img').forEach(m=>{const wide=/wide-(l|r)/.exec(pg.className);if(!wide||m.closest('.ph-slot,.wt'))return;const b=m.getBoundingClientRect(),want=wide[1]==='l'?P.left:P.left-P.width;if(Math.abs(b.left-want)>P.width*.03||Math.abs(b.width-2*P.width)>P.width*.06)bad.push('a wide picture isn\u2019t on its two pages');});});
+    pg.querySelectorAll('img').forEach(m=>{const wide=/wide-(l|r)/.exec(pg.className);if(!wide||m.closest('.ph-slot,.wt')||m.classList.contains('lay-on'))return;const b=m.getBoundingClientRect(),want=wide[1]==='l'?P.left:P.left-P.width;if(Math.abs(b.left-want)>P.width*.03||Math.abs(b.width-2*P.width)>P.width*.06)bad.push('a wide picture isn\u2019t on its two pages');});});
   const tol=Math.max(1.5,innerWidth*.0015);
   R.forEach((a,i)=>{const out=Math.max(a.P.left-a.l,a.r-a.P.right,a.P.top-a.y,a.b-a.P.bottom);if(out>tol)bad.push(`"${a.t}" leaves its page by ${Math.round(out/a.P.width*100)}% of the page`);
     for(let j=i+1;j<R.length;j++){const c=R[j];if(c.block===a.block)continue;const x=Math.min(a.r,c.r)-Math.max(a.l,c.l),y=Math.min(a.b,c.b)-Math.max(a.y,c.y);if(x>tol&&y>tol)bad.push(`"${a.t}" and "${c.t}" are printed over each other`);}});

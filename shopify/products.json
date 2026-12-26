@@ -4719,6 +4719,62 @@
   }
  },
  {
+  "handle": "kid-parade",
+  "input": {
+   "title": "The Sam Parade",
+   "handle": "kid-parade",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "birthday",
+    "birthday gift",
+    "kids",
+    "photo book",
+    "book"
+   ],
+   "descriptionHtml": "<p>A parade comes down the street, and every float carries one of your photos: the shoes, the bike, one bite of broccoli. A goose announces all of it. Everybody waits for the big one.</p><p><strong>Hardcover, 8.5 \u00d7 8.5 in, 36 pages, for a 4th birthday</strong></p><h3>How it works</h3><ol><li><strong>Pick seven things.</strong> Tap them from a list of 24, or type your own.</li><li><strong>Add your photos.</strong> Three are enough, nine fit. A float without a photo carries the thing itself, very large.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>Up to nine of your own photos of the past year</li><li>Seven floats, each with its own announcement</li><li>A goose, a hippo, a very small mouse, and one raccoon going the wrong way</li><li>The photo of today on the biggest float of all</li><li>A last page with your own words</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>We didn't have a big year.</strong><br>Good. This parade stops traffic for shoes. Pick seven small things and the goose will do the rest.</p><p><strong>What if we have only a few photos?</strong><br>Three are enough: the cover, the first float and a photo from this week. The other floats carry a giant tooth, or a giant bed, or whatever you picked.</p><p><strong>Is there a birthday party in it?</strong><br>No. It's about the year before the birthday, so you can give it that morning.</p><p><strong>Can I add something that isn't on the list?</strong><br>Yes, type it in. The goose will announce it.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. The year in it is yours.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "The Kid Parade: A 4th Birthday Book With Your Photos | Chimney Books",
+    "description": "A personalized book for a 4th birthday: a parade with a float for everything your child did this year, carrying your own photos. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/kid-parade.webp",
+     "alt": "The book The Sam Parade on a birthday table, a goose with a megaphone next to a photo of a laughing child on its cover, with a copy open to a parade float that carries a photo",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "youre-welcome",
   "input": {
    "title": "You're Welcome, Sam",

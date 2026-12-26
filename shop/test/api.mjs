@@ -13,7 +13,7 @@ const stripe=http.createServer((q,r)=>{let s='';q.on('data',d=>s+=d);q.on('end',
 await new Promise(r=>stripe.listen(0,r));
 const SITE='https://shop.test';
 const make=async vars=>{const mf=new Miniflare(convertV4MiniflareOptions({modules:true,script:b.outputFiles[0].text,compatibilityDate:'2026-12-01',d1Databases:['DB'],r2Buckets:['FILES'],bindings:{SITE,TAX:'on',CODES:'on',MAIL_FROM:'',OWNER_MAIL:'',CUSTOMER_MAIL:'off',ORDER_KEY:'k'.repeat(32),ADMIN_KEY:'admin-key',...vars}}));
-  const db=await mf.getD1Database('DB'),sql=fs.readFileSync(path.join(here,'migrations/0001_orders.sql'),'utf8').replace(/--.*$/gm,'');for(const s of sql.split(';').map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean))await db.prepare(s).run();
+  const db=await mf.getD1Database('DB'),sql=fs.readdirSync(path.join(here,'migrations')).sort().map(f=>fs.readFileSync(path.join(here,'migrations',f),'utf8')).join('\n').replace(/--.*$/gm,'');for(const s of sql.split(';').map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean))await db.prepare(s).run();
   const call=async(m,p,{body,key,h}={})=>{const r=await mf.dispatchFetch(SITE+'/api/'+p,{method:m,headers:{...(key?{authorization:'Bearer '+key}:{}),...h},body:body===undefined?undefined:body instanceof Uint8Array||typeof body==='string'?body:JSON.stringify(body)});const t=await r.arrayBuffer();let j=null;try{j=JSON.parse(Buffer.from(t).toString());}catch{}return {s:r.status,j,b:Buffer.from(t)};};
   return {mf,db,call};};
 const jpg=(k=2000)=>{const a=new Uint8Array(k);a.set([0xff,0xd8,0xff,0xe0]);return a;};

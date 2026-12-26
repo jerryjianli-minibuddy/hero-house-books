@@ -2392,3 +2392,5 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 @media(forced-colors:active){.pl i,.pl-face i,.pl-skins button{forced-color-adjust:none}}
 .tm-alp .ph-chip{white-space:nowrap}.s>.tm-alp .ph-chip{font-size:max(9px,2.5cqw);padding:1cqw 2cqw;bottom:-2cqw}.ph-own:has(.pl-squad.one)>.ph-chip{top:1.5cqw;right:1.5cqw}
 .tm-says .tm-bub{border-radius:3.4cqw}.tm-says .tm-bub::after{height:3.4cqw;top:calc(50% - 1.7cqw)}.tm-says .tm-bub::before{height:2cqw;top:calc(50% - .95cqw)}
+.tl-offer{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}.tl-offer .notice:empty{display:none}
+.tl-self summary{cursor:pointer;min-height:44px;display:flex;align-items:center}

@@ -356,10 +356,10 @@ const SHELVES=[
  {id:"thanks",name:"Coaches, teachers & graduates",nav:"Coaches & teachers",line:"For the end of a season, a school year or a job. They have enough mugs.",pic:"thank-you-coach",show:7,lead:["thank-you-coach","everybodys-here","how-we-got-coach","tell-you-something","coach-rules","again","far-youve-come","from-all-of-us"],sets:["coach","teacher","graduation"],after:[["teacher","Teacher thank-you"],["farewell","Farewells"]]},
  {id:"memory",name:"In memory",line:"For a family missing somebody, on two legs or four.",pic:"in-loving-memory",lead:["in-loving-memory","our-pet"],sets:["memory"]}
 ];
-/* Birthdays by age (Jian, Dec 25: a dropdown with 0, 1 ... 10, and then 11 to 122). age -> the books made for it, best first; a draft doesn't count.
+/* Birthdays by age (Jian, Dec 25: a dropdown with 0, 1 ... 10, and then 11...120, typed like that). age -> the books made for it, best first; a draft doesn't count.
    Every age has an address: index.html#age-0 to #age-10, and #age-11 for everybody older. The birthday shelf answers it. */
 const AGE_BOOKS={0:["clang","other-sock"],1:["found-a-hand"],2:[],3:[],4:["youre-welcome"],5:["youre-welcome"],6:["youre-welcome"],7:["youre-welcome"],8:["youre-welcome"],9:[],10:[]},
- OLDEST=122; /* the oldest age ever verified: Jeanne Calment, 122 years and 164 days (Guinness World Records) */
+ OLDEST=120; /* where the dial ends (Jian). The oldest age ever verified is 122: Jeanne Calment (Guinness World Records) */
 /* The four big categories (Jian, Dec 25: "there should be only 4 big categories, under which we can see more collections"). They make the menu, the four tiles on the home page and the filter buttons.
    in = the shelves inside, in the order shown; a shelf without books stays out by itself. parts = collections that are only a part of one shelf: [name, `set` in gifts.js].
    A category with one collection is a plain link to it. New collections (birthdays by age, a coach's sport) go in here, never as a fifth category. Art gallery stays near the top of Kids: Jian looked for it twice. */
@@ -374,7 +374,7 @@ const homeShelf=g=>g.id==="from-all-of-us"?"thanks":(SHELVES.find(s=>s.sets&&s.s
 const onShelf=s=>{const l=s.lead.map(id=>G.find(g=>g.id===id)).filter(Boolean);return l.concat(G.filter(g=>homeShelf(g)===s.id&&!l.includes(g)));};
 /* the collections of a big category: {name, shelf, href}. On the home page the links stay on the page. */
 const homeUrl=h=>`${document.getElementById("shelves-a")?"":root+"index.html"}${h}`;
-const collections=c=>c.ages?[...Object.keys(AGE_BOOKS).map(n=>({name:n,label:n==="0"?"Birthday books for a new baby":`Birthday books for age ${n}`,shelf:"birthday",href:homeUrl(`#age-${n}`)})),{name:`11 to ${OLDEST}`,shelf:"birthday",href:homeUrl("#age-11")}]:c.parts?c.parts.map(([name,set])=>({name,shelf:c.in[0],href:homeUrl(`?for=${set}#gifts`)})):c.in.map(id=>SHELVES.find(s=>s.id===id)).filter(s=>s&&onShelf(s).length).map(s=>({name:s.nav||s.name,shelf:s.id,href:homeUrl("#"+s.id)}));
+const collections=c=>c.ages?[...Object.keys(AGE_BOOKS).map(n=>({name:n,label:n==="0"?"Birthday books for a new baby":`Birthday books for age ${n}`,shelf:"birthday",href:homeUrl(`#age-${n}`)})),{name:`11...${OLDEST}`,label:`Birthdays from 11 to ${OLDEST}`,shelf:"birthday",href:homeUrl("#age-11")}]:c.parts?c.parts.map(([name,set])=>({name,shelf:c.in[0],href:homeUrl(`?for=${set}#gifts`)})):c.in.map(id=>SHELVES.find(s=>s.id===id)).filter(s=>s&&onShelf(s).length).map(s=>({name:s.nav||s.name,shelf:s.id,href:homeUrl("#"+s.id)}));
 const menu=()=>GROUPS.map(c=>{const l=collections(c);return l.length<2?`<a href="${l[0].href}" data-shelf="${l[0].shelf}">${esc(c.name)}</a>`:
   `<div class="nav-g"><button type="button" aria-expanded="false" aria-controls="nav-${c.id}" data-shelf="${l[0].shelf}">${esc(c.name)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="nav-p" id="nav-${c.id}" hidden><div class="nav-l${c.ages?" ages":""}">${c.ages?"<span>How old are they turning?</span>":""}${l.map(x=>`<a href="${x.href}" data-shelf="${x.shelf}"${x.label?` aria-label="${x.label}"`:""}>${esc(x.name)}</a>`).join("")}<a class="nav-all" href="${homeUrl("#gifts")}">All books</a></div></div></div>`;}).join("")+`<a class="nav-all" href="${homeUrl("#gifts")}">All books</a>`;
 /* the row of collections under a big category: opens with a tap, a click, Enter, or by resting the mouse on it. Escape, a tap elsewhere or leaving it closes it. */
@@ -619,13 +619,12 @@ const HOME_LINES={"carry":"Too tired to walk to bed. So is everybody else.","goa
 const agesOf=g=>g.fit&&g.fit.ages&&g.fit.ages[1]<=18?g.fit.ages:null;
 function shelfCard(g,ages){const a=ages&&agesOf(g);
   return `<a class="s-card" href="${root}gifts/${g.id}.html"><div class="art">${photoTag(g)}${pic(g)}</div>${a?`<span class="for">Ages ${a[0]} to ${a[1]}</span>`:""}<h3>${esc(g.name)}</h3><p>${esc(HOME_LINES[g.id]||g.pick||g.tagline)}</p><span class="price">$${g.price}</span></a>`;}
-/* The birthday shelf asks for the age: big buttons for 0 to 10, where our books are, and under them a dial for everybody older (Jian, Dec 25). It ends at 122,
-   the oldest age ever verified (Jeanne Calment, 122 years and 164 days, Guinness World Records). The books for 0 to 10 are in AGE_BOOKS above. Lines: [from this age on, a warm line, books of ours that fit]. */
+/* The birthday shelf asks for the age: big buttons for 0 to 10, where our books are, and under them a dial for everybody older (Jian, Dec 25). It ends at OLDEST. The books for 0 to 10 are in AGE_BOOKS above. Lines: [from this age on, a warm line, books of ours that fit]. */
 const AGE_LINES=[[0,"Brand new. Hasn't read anything yet."],[1,"One whole year. Knows about forty places to put a spoon."],[2,"Does it alone. Has two shoes on, and one of them is yours."],[3,"Has one more question."],
   [4,"Is a tiger until dinner."],[5,"Knows a joke. It isn't finished yet."],[6,"Has lost a tooth, or is working on it."],[7,"Knows the rules, and will explain them."],[8,"Has a collection. Please don't touch the collection."],[9,"Practicing for ten."],[10,"Two numbers. That's a big deal."],
   [11,"Knows everything. Ask before it wears off."],[13,"“Fine” is a whole conversation."],[16,"Can almost drive. Still needs a ride."],[18,"Officially grown up. Please act surprised.",["from-all-of-us"]],[21,"Old enough to know better. No plans to.",["from-all-of-us"]],[30,"Thirty-something. The something is the good part.",["in-my-words","from-all-of-us"]],
   [40,"Has a favorite pan, and an opinion about yours.",["in-my-words","from-all-of-us"]],[50,"Half a century. The second half has better snacks.",["from-all-of-us","call-back"]],[60,"Has stories. They're better the second time.",["grandpas-stories","from-all-of-us"]],[70,"Knows it will rain before the phone does.",["grandpas-stories","from-all-of-us"]],
-  [80,"Knows where everything came from. You, too.",["grandpas-stories","from-all-of-us"]],[90,"Has blown out more than four thousand candles.",["grandpas-stories","from-all-of-us"]],[100,"Three numbers. We're going to need a longer cake.",["grandpas-stories","from-all-of-us"]],[110,"Hardly anybody gets here. Please tell us what you eat.",["grandpas-stories","from-all-of-us"]],[122,"Nobody has ever been older. From here on, you tell us.",["grandpas-stories","from-all-of-us"]]];
+  [80,"Knows where everything came from. You, too.",["grandpas-stories","from-all-of-us"]],[90,"Has blown out more than four thousand candles.",["grandpas-stories","from-all-of-us"]],[100,"Three numbers. We're going to need a longer cake.",["grandpas-stories","from-all-of-us"]],[110,"Hardly anybody gets here. Please tell us what you eat.",["grandpas-stories","from-all-of-us"]],[120,"We know of one person who got further. One.",["grandpas-stories","from-all-of-us"]]];
 const DIAL=[11,OLDEST],ageJoke=n=>AGE_LINES.filter(x=>x[0]<=n).pop(),booksAt=n=>(n===undefined?[]:n<=10?AGE_BOOKS[n]:ageJoke(n)[2]||[]).map(id=>G.find(g=>g.id===id)).filter(Boolean);
 let openAge=null;
 const soonCard=n=>{const kid=n===undefined||n<=10,own=booksAt(n).length;
@@ -645,7 +644,7 @@ function agePick(el,row,mix){const bs=[...el.querySelectorAll("[data-turning]")]
   range.addEventListener("input",()=>{turn(+range.value);show(+range.value,true);});
   const at=e=>{const r=face.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=r.width*.5-(e.clientY-r.top);let d=Math.atan2(x,Math.max(y,0))*180/Math.PI;range.value=Math.round(DIAL[0]+(Math.max(-90,Math.min(90,d))+90)/180*(DIAL[1]-DIAL[0]));range.dispatchEvent(new Event("input"));};
   face.addEventListener("mousedown",e=>e.preventDefault());face.addEventListener("pointerdown",e=>{face.setPointerCapture(e.pointerId);at(e);range.focus({preventScroll:true});});face.addEventListener("pointermove",e=>{if(face.hasPointerCapture(e.pointerId))at(e);});turn(+range.value);
-  /* #age-0 to #age-10 press a button, #age-11 to #age-122 turn the dial (the Birthdays menu links here) */
+  /* #age-0 to #age-10 press a button, #age-11 to #age-120 turn the dial (the Birthdays menu links here) */
   openAge=n=>{const old=n>10;if(old){range.value=n;turn(n);}row.dataset.age="";now=null;show(n,old);el.scrollIntoView();};}
 const ageHash=()=>{const m=/^#age-(\d{1,3})$/.exec(location.hash);if(m&&+m[1]<=OLDEST&&openAge)openAge(+m[1]);};
 function shelves(){
@@ -1217,7 +1216,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=1226054700",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=122609000",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1228,7 +1227,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=1226054700`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=122609000`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

@@ -86,7 +86,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"the-year-you-were", own:true, plot:true, set:"birthday", pick:"For a child: the whole year, on their birthday", gcopy:true, series:true, sibIdx:1, sib:["Same book starring {Kid}\u2019s brother, sister or cousin","Their own year, with the same look and keepsake pages."], photo:"The yellow hardcover Ava at Five on a party table with balloons and cake, with a copy open to a birthday photo and a note from Five", name:"The Year You Were Five", short:"Ava at Five",
+ id:"the-year-you-were", draft:true, own:true, plot:true, set:"birthday", pick:"For a child: the whole year, on their birthday", gcopy:true, series:true, sibIdx:1, sib:["Same book starring {Kid}\u2019s brother, sister or cousin","Their own year, with the same look and keepsake pages."], photo:"The yellow hardcover Ava at Five on a party table with balloons and cake, with a copy open to a birthday photo and a note from Five", name:"The Year You Were Five", short:"Ava at Five",
  tags:["kids"], forLine:"For a child's birthday, from parents or grandparents", card:"cake",
  tagline:"\"Dear Six, you start on our birthday.\" One book every birthday, in which the age they are leaves notes for the age that takes over: the food to defend, the hand dryer to avoid, the thing they were scared of and did anyway. In their own words.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 34 pages",
@@ -3487,17 +3487,17 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"youre-welcome", draft:true, drawn:true, mustPics:true, set:"birthday", pick:"Your photos of the year, and five monsters who say they did it all", back:"Five monsters did everything {Kid} did this year. They have a list. They'd like a thank-you.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same five monsters, and a whole other year to take credit for."], name:"You're Welcome", short:"You're Welcome, Sam",
- tags:["kids"], forLine:"For a child's birthday, ages 1 to 10", card:"cake",
+ id:"youre-welcome", mustPics:true, set:"birthday", pick:"Your photos of the year, and five monsters who say they did it all", back:"Five monsters did everything {Kid} did this year. They have a list. They'd like a thank-you.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same five monsters, and a whole other year to take credit for."], name:"You're Welcome", short:"You're Welcome, Sam",
+ tags:["kids"], forLine:"For a child's birthday, ages 4 to 8", card:"cake", photo:"The book You're Welcome, Sam on a birthday table, five cartoon monsters around a photo of a smiling child on its cover, with a copy open to a photo of a child and a bike",
  tagline:"Five monsters climb around in your real photos of the past year and take credit for all of it: the bike, the smile, the deep end. Then they read the list to see who did what, and nobody can say who was holding your child up.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, one story",
  pair:[["A copy for {Copy}","The same year, for the people who only got the photos by text."],["One for a brother or sister","Their own year, and the same five monsters."]],
- facts:[["Who buys it","Parents, grandparents, and anybody with a phone full of photos"],["The moment","The morning of the birthday"],["Best for kids aged","1 to 10"],["You see it first","Every page, with one free round of changes"]],
- fit:{occ:["birthday"], to:["child"], from:["me","family"], ages:[1,10]},
+ facts:[["Who buys it","Parents, grandparents, and anybody with a phone full of photos"],["The moment","The morning of the birthday"],["Best for kids aged","4 to 8"],["You see it first","Every page, with one free round of changes"]],
+ fit:{occ:["birthday"], to:["child"], from:["me","family"], ages:[4,8]},
  time:{collect:0, make:3, needs:"3 to 9 photos from the past year, and what happened in it"},
  fields:[{k:"Kid", label:"Child's name", def:"Sam"},{k:"Age", label:"Age this birthday", type:"number", min:1, max:10, def:6},
   {k:"New", must:true, label:"Something new this year. You...", tap:["rode a bike","started school","learned to swim","lost a tooth","wrote your own name","tied your own shoes","read a whole book"], def:"rode a bike", note:"Tap one, or write your own the same way: \"learned to whistle\"."},
-  {k:"Big", must:true, label:"The big one of the year. You...", tap:["jumped into the deep end","went down the tall slide","took your first steps","got a shot","talked in front of the class","stood on a stage","walked into a new school"], def:"jumped into the deep end", note:"The one you still talk about. Tap one, or write your own the same way."},
+  {k:"Big", must:true, label:"The big one of the year. You...", tap:["jumped into the deep end","went down the tall slide","got a shot","talked in front of the class","stood on a stage","walked into a new school"], def:"jumped into the deep end", note:"The one you still talk about. Tap one, or write your own the same way."},
   {k:"Month", must:true, label:"When was that?", type:"select", opts:["January","February","March","April","May","June","July","August","September","October","November","December"], def:"July"},
   {k:"Food", must:true, label:"A food they tried this year", tap:["soup","sushi","broccoli","olives","pancakes","something spicy"], def:"soup"},
   {k:"Friend", must:true, label:"Somebody new they like", def:"Theo", note:"A friend, a cousin, a neighbor or a pet."},
@@ -3505,7 +3505,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   {k:"Small1", must:true, label:"A small thing, with socks", type:"select", opts:["You found the other sock","You put on your own socks","You wore two different socks"], def:"You found the other sock"},
   {k:"Small2", must:true, label:"A small thing, with a jar", type:"select", opts:["You opened the hard jar","You made your own sandwich","You tried the good jam"], def:"You opened the hard jar"},
   {k:"Small3", must:true, label:"A small thing, with a line", type:"select", opts:["You waited for your turn","You waited in a very long line","You let somebody else go first"], def:"You waited for your turn"}],
- spots:[{k:"front", ratio:0.968, inch:3.6, frame:"cover-fr", win:[29.31, 35.06, 38.12, 39.38], tilt:-3, must:true, eg:"eg-face", name:"The cover", note:"A clear photo of their face. The monsters hold up the frame."},
+ spots:[{k:"front", ratio:0.968, inch:3.5, frame:"cover-fr", win:[31.44, 34.19, 34.25, 35.38], tilt:-3, must:true, eg:"eg-face", name:"The cover", note:"A clear photo of their face. The monsters hold up the frame."},
   {k:"ded", ratio:1, inch:4.7, name:"A photo on the first page", note:"The two of you, any day this year."},
   {k:"ded", max:120, name:"Your words on the first page", note:"They go under the photo.", def:"For {Kid}, on your birthday."},
   {k:"new", ratio:0.898, inch:5.8, frame:"p3-fr", win:[16.81, 9.31, 66.38, 73.88], tilt:1.5, must:true, eg:"eg-bike", name:"You {new}", note:"From that day, or any day close to it. A tall photo fits best."},
@@ -3543,7 +3543,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 }
 ,
 {
- id:"shh", set:"birthday", pick:"For any age: a surprise party, told with the lights off", back:"Everybody is hiding. Nobody can see a thing. Somebody is standing on {C}.", gcopy:true, name:"Shh, Here Comes Sam", short:"Shh, Here Comes Sam",
+ id:"shh", draft:true, set:"birthday", pick:"For any age: a surprise party, told with the lights off", back:"Everybody is hiding. Nobody can see a thing. Somebody is standing on {C}.", gcopy:true, name:"Shh, Here Comes Sam", short:"Shh, Here Comes Sam",
  tags:["kids","parents","grandparents","couples"],
  forLine:"For any birthday from 6 to 106",
  tagline:"The lights are off, three people who love you are hiding, and somebody has an elbow in the cake. A funny birthday book that happens entirely in the dark, until it doesn't.",

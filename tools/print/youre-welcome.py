@@ -57,7 +57,8 @@ def page(name, color, items, before=None):
     for s in items: sticker(p, *s)
     save(p, name)
 
-photo('cover', ORANGE, (222, 268, 330, 340, 14, 3), [('side', 507, 300, 165, False, 3), ('push', 265, 565, 246), ('boss', 48, 385, 190, True), ('peep', 545, 555, 165), ('jump', 60, 580, 165)])
+# the cover's outer 60 fold around the board, so its monsters stay 80 away from the edge
+photo('cover', ORANGE, (240, 262, 297, 306, 13, 3), [('side', 496, 291, 148, False, 3), ('push', 278, 529, 221), ('boss', 83, 367, 171, True), ('peep', 530, 520, 148), ('jump', 94, 543, 148)])
 page('p1', SKY, [('bow', 60, 90, 300), ('list', 440, 70, 270), ('fshrug', 90, 445, 290), ('wavepip', 420, 480, 190), ('side', 640, 330, 200, True)])
 page('p2', YELLOW, [('ceil', 205, 62, 390)], lambda d: (d.rectangle((0, 0, PX, 74 * K), fill='#fff8ea'), d.rectangle((0, 74 * K, PX, 80 * K), fill='#2a2320')))
 page('t3', GREEN, [('late', 340, 455, 345)])

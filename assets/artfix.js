@@ -2,7 +2,7 @@
    Runs in the browser (and in Node for tests) with no libraries and nothing uploaded.
    Steps: find the paper (its color against the table), fit its four edges even when a hand or fold hides a corner,
    undo the tilt and perspective, take any hand reaching in from outside back out, flatten shadows and fold shading,
-   make the paper white and keep the crayon colors.
+   make white paper white and keep the crayon colors. Black, colored and fully painted sheets are never whitened.
    detect() gives four corners and a confidence; parents can drag the corners when it is unsure. */
 (function (root) {
   "use strict";
@@ -491,6 +491,28 @@
   }
 
   /* ---------- 4. even light, white paper, true colors ---------- */
+  /* Is this a white sheet? Counts the pixels that could be bare white paper (no color, and at least half as bright as the brightest marks,
+     so a shadow still counts), on the whole sheet and along its edge. Chalk stars on black paper or white dabs on a painted sky are too few. */
+  function whiteSheet(img) {
+    const { data: d, w, h } = img, L = [], S = [], E = [], m = Math.min(w, h) * .05, st = Math.max(1, Math.round(Math.min(w, h) / 260));
+    for (let y = 0; y < h; y += st) for (let x = 0; x < w; x += st) { const i = (y * w + x) * 4; if (!d[i + 3]) continue;
+      L.push(.299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2]); S.push(sat(d[i], d[i + 1], d[i + 2])); E.push(x < m || y < m || x > w - m || y > h - m); }
+    if (!L.length) return true;
+    const ref = Float32Array.from(L).sort()[Math.floor(L.length * .97)] * .5; let n = 0, en = 0, e = 0;
+    L.forEach((v, i) => { const b = v > ref && S[i] < .22; if (b) n++; if (E[i]) { en++; if (b) e++; } });
+    return n / L.length > .32 || n / L.length > .12 && en && e / en > .5;
+  }
+  /* a black, colored or fully painted sheet: only the exposure is set, one amount for the whole sheet, so its paper and its colors stay */
+  function keepSheet(img) {
+    const { data: d, w, h } = img, hi = [], lo = [], N = w * h; let r = [], g = [], b = [];
+    for (let i = 0; i < N; i += 13) { const o = i * 4; if (!d[o + 3]) continue; hi.push(Math.max(d[o], d[o + 1], d[o + 2])); lo.push(.299 * d[o] + .587 * d[o + 1] + .114 * d[o + 2]); r.push(d[o]); g.push(d[o + 1]); b.push(d[o + 2]); }
+    if (!hi.length) return img;
+    hi.sort((x, y) => x - y); lo.sort((x, y) => x - y);
+    const black = Math.min(24, lo[Math.floor(lo.length * .005)] * .7), k = clamp(248 / Math.max(1, hi[Math.floor(hi.length * .995)] - black), 1, 1.5), pc = [median(r), median(g), median(b)];
+    for (let i = 0; i < N * 4; i += 4) for (let c = 0; c < 3; c++) d[i + c] = ((d[i + 3] ? d[i + c] : pc[c]) - black) * k;
+    for (let i = 3; i < N * 4; i += 4) d[i] = 255;
+    return img;
+  }
   function light(img) {
     const { data: d, w, h } = img, G = 24, gw = Math.ceil(w / G), gh = Math.ceil(h / G);
     /* the brightness of the bare paper in each patch: shadows, fold shading and phone shade all show up here */
@@ -575,9 +597,9 @@
     const det = opt.quad ? { quad: opt.quad, conf: 1, why: "parent" } : detect(img);
     const out = warp(img, det.quad, opt.maxSide || 1600, det.why === "fills-frame" || det.conf === 0 && !opt.quad ? 0 : opt.inset);
     const hand = opt.keepHands ? 0 : removeHand(out, img, det.quad);
-    light(out);
-    creases(out);
-    return { data: out.data, w: out.w, h: out.h, quad: det.quad, conf: det.conf, why: det.why, hand };
+    const white = whiteSheet(out);
+    if (white) { light(out); creases(out); } else keepSheet(out);
+    return { data: out.data, w: out.w, h: out.h, quad: det.quad, conf: det.conf, why: det.why, hand, white };
   }
 
   /* ---------- browser helpers ---------- */
@@ -589,6 +611,6 @@
     cv.getContext("2d").drawImage(bm, 0, 0, cv.width, cv.height); const W = bm.width, H = bm.height; if (bm.close) bm.close();
     return { cv, W, H };
   }
-  const api = { _prep: prep, _score: score, _hough: houghQuads, detect, warp, removeHand, light, creases, fix, outSize, homography, fromCanvas, toCanvas, loadFile, skin };
+  const api = { _prep: prep, _score: score, _hough: houghQuads, detect, warp, removeHand, whiteSheet, light, keepSheet, creases, fix, outSize, homography, fromCanvas, toCanvas, loadFile, skin };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.HHArtFix = api;
 })(typeof window !== "undefined" ? window : globalThis);

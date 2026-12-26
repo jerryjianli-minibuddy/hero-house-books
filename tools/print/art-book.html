@@ -105,7 +105,7 @@ async function go(){
   if(part==="interior"){
     document.head.insertAdjacentHTML("beforeend","<style>@page{size:8.75in 8.75in}</style>");
     const pages=B.flat.map((p,i)=>page(`bk is-${p.t}`,leaf(p,i%2?"l":"r")+(i?"":HHListen.tile(L)))),open=HHArtBook.plan(n).room;
-    if(open>3)report.warnings.push(`Only ${n} pieces, so ${open} pages say "room for one more".`);
+    if(open>3)report.warnings.push(`Only ${n} pieces, so ${open} pages stay open, each with an idea for what to draw (${HHArtBook.plan(n).full} pieces fill the book).`);
     out.innerHTML=pages.join("");report.pages=pages.length;window.__title=document.querySelector("#out .hb-booktitle").textContent;await drawn();measure(out,by);
     /* the voice reads the title, every piece's words and the last page, not the empty pages or the colophon */
     document.querySelectorAll("#out .pg").forEach(p=>{if(!p.matches(".is-room,.is-colo"))p.setAttribute("data-read","");});

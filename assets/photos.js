@@ -26,6 +26,9 @@ async function swap(book,slots){if(wait)await new Promise(r=>setTimeout(r,80));S
 async function stash(book,slot,p){const im=await load(p.file).catch(()=>null);if(!im)return;const [W,H]=turned(im,p.crop.rot||0),c=p.crop,px=Math.max(c.w*W,c.h*H*slot.ratio),bw=Math.min(px,W,H*slot.ratio),w=bw/W,h=bw/slot.ratio/H,mid=(m,s)=>Math.max(0,Math.min(1-s,m-s/2));
   const old=await tx("readonly",s=>s.get(book))||{words:{},sealed:{},pics:{}};if(old.pics[slot.k]&&!old.pics[slot.k].helper)return;
   old.pics[slot.k]={file:p.file,name:p.name,helper:true,crop:{x:mid(c.x+c.w/2,w),y:mid(c.y+c.h/2,h),w,h,rot:c.rot||0}};old.t=Date.now();await tx("readwrite",s=>s.put(old,book));}
+/* what a team's families sent, put into a book that isn't open here (assets/team-link.js). "" and null empty a spot */
+const peek=async book=>Object.assign({words:{},sealed:{},pics:{}},await tx("readonly",s=>s.get(book)));
+async function bring(book,words,pics){const v=await peek(book);for(const k in words)if(words[k])v.words[k]=words[k];else delete v.words[k];for(const k in pics)if(pics[k])v.pics[k]=pics[k];else delete v.pics[k];v.t=Date.now();return !!await tx("readwrite",s=>s.put(v,book));}
 /* take the helper's photo back out of every book */
 async function unstash(){S.pics={};await tx("readwrite",s=>{const c=s.openCursor();c.onsuccess=()=>{const x=c.result;if(!x)return;const v=x.value,k=v&&v.pics?Object.keys(v.pics).filter(k=>v.pics[k].helper):[];if(k.length){k.forEach(y=>delete v.pics[y]);if(Object.keys(v.pics).length||Object.keys(v.words||{}).length||Object.keys(v.sealed||{}).length)x.update(v);else x.delete();}x.continue();};});}
 /* ---- pictures ---- */
@@ -117,7 +120,7 @@ function write(slot,now,done){if(dlg)return;const d=dlg=document.createElement("
   d.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;if(b.dataset.a==="ok")ok();else{shut();if(b.dataset.a==="ours")done("");}});}
 /* ---- a book's spots ---- */
 const put=k=>p=>{const o=S.pics[k];if(o)URL.revokeObjectURL(o.url);S.pics[k]=p;save();tell();};
-window.HHPhotos={faces:see,use,swap,stash,unstash,pick,cropCanvas,check,load,
+window.HHPhotos={faces:see,peek,bring,use,swap,stash,unstash,pick,cropCanvas,check,load,
   get:k=>S.pics[k],words:k=>S.words[k]||"",sealed:k=>!!S.sealed[k],
   seal(o){Object.assign(S.sealed,o);save();tell();},
   unseal(keys){keys.forEach(k=>{if(S.sealed[k]){S.words[k]=S.sealed[k];delete S.sealed[k];}});save();tell();},

@@ -56,7 +56,7 @@ async function draw(el,cur){
     const b=e.target.closest("[data-ck]");if(!b||el.dataset.busy)return;
     if(b.dataset.ck==="pay"&&!el.querySelector("#ck-ok").checked){say("Please tick the box about the photos first.",true);el.querySelector("#ck-ok").focus();return;}
     el.dataset.busy="1";b.disabled=true;
-    try{const books=kept.slice();if(cur&&sold&&!why){say("Getting your photos ready…");const f=await finish(cur.make());f.item.copies=cur.copies||1;
+    try{const books=kept.slice();if(cur&&sold&&!why){if(cur.g.team)await (await HHTeam.link()).close(cur.g.id);say("Getting your photos ready…");const f=await finish(cur.make());f.item.copies=cur.copies||1;
         if(b.dataset.ck==="more"){await add(f);await all();location.href="index.html#gifts";return;}
         books.push(f);}
       await send(books,say);}

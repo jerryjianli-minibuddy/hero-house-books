@@ -5,6 +5,7 @@ import {price,sells} from './price.js';
 import {createSession,readSession,checkHook} from './stripe.js';
 import {DAY,MB,now,json,Stop,stop,hmac,same,live,bearer,str,kind,file,wipe} from './lib.js';
 import {customerMail,letter,tellOwner} from './mail.js';
+import {teams,teamsDaily} from './teams.js';
 
 const LIMIT={items:10,copies:20,files:140,file:25*MB,order:600*MB,json:400000,perVisitor:12,perDay:300,unpaid:4096*MB};
 const linkToken=(env,id)=>hmac(env.ORDER_KEY,'order:'+id).then(h=>h.slice(0,40));
@@ -138,7 +139,7 @@ export async function daily(env,t=now()){
   /* photos, words and pages: 60 days after it ships, so a damaged book can still be printed again inside the 14 days we give; refunded orders after 30 */
   const done=(await env.DB.prepare("SELECT id FROM orders WHERE cleaned IS NULL AND ((status='shipped' AND shipped<?) OR (status='refunded' AND updated<?)) LIMIT 20").bind(t-60*DAY,t-30*DAY).all()).results;
   for(const {id} of done)await clean(env,id);
-  return {drafts:old.length,cleaned:done.length};
+  return {drafts:old.length,cleaned:done.length,teams:await teamsDaily(env,t)};
 }
 
 async function route(req,env){
@@ -146,6 +147,7 @@ async function route(req,env){
   if(m!=='GET'&&p[0]!=='stripe'){const from=req.headers.get('origin');if(from&&from!==new URL(env.SITE).origin&&from!==url.origin)stop(403,'Not from here.');}
   if(p[0]==='stripe'&&p[1]==='hook'&&m==='POST')return hook(env,req);
   if(p[0]==='admin')return shopSide(env,req,p.slice(1));
+  if(p[0]==='teams')return teams(env,req,p.slice(1));
   if(p[0]==='orders'){
     if(p.length===1&&m==='POST')return create(env,req);
     const o=await customer(env,req,p[1]||'');

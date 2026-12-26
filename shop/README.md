@@ -21,6 +21,15 @@ The site stays the plain files in this repository. This folder adds the part tha
 | `pages/` | the cart, the customer's order page and `orders.html` |
 | `orders.mjs` | Claude's side of an order. Needs `SHOP_URL` and `SHOP_KEY` in the environment |
 
+## One link for the whole team
+
+The coach and class books can be filled in by many families. `src/teams.js` keeps the pages until the book is ordered; the pages people see are `join.html` and `team.html` in the site's own files (`assets/team-link.js`). On the plain test site `assets/team-demo.js` answers the same calls inside one browser.
+
+- Three keys, none of them stored: the join link, the team parent's own, and one per family page. Families see first names and who is in, nothing else.
+- "Put them in the book" copies names, words and photos into the order on the team parent's device, so an order is sent, checked and printed like any other. Continuing to payment stops if a family changed something since, and closes the link.
+- A daily job deletes a team 60 days after its last change. The number is also written in `join.html`'s texts.
+- The books that can be shared, and the most pages each holds, are at the top of `src/teams.js`.
+
 ## Photos and privacy
 
 Private storage, readable only through the service: the customer's own link opens their pages, the shop key opens photos. The link's secret sits after `#`. A daily job deletes unpaid orders with their photos after 3 days, and photos, words and pages 60 days after shipping (30 after a refund). The sale itself (name, address, amount) stays for the books. `orders.html` can delete a family's photos at once when they ask. Copies pulled to `/mnt/project-files/orders/` are not covered by that job: delete the order's folder when it ships.

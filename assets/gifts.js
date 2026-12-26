@@ -961,7 +961,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  how:[["Tell us a few things","The kids' names, and what the others call the youngest."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order."]],
  inside:["Your own photos on the first page and at the end, if you like","One story, about seven minutes read aloud","Every kid's name, and the youngest with the best line","One snail"],
  faq:[["Isn't it a book about name-calling?","It's a book about the difference. The word hurts when a stranger says it, and the story shows why."],["What if our word is a little mean?","Pick one that the youngest laughs at. If we think it could hurt, we'll ask you before we print."],["Do the kids look like mine?","Everybody in the pictures is one color of paper, from hat to shoes, so nobody looks wrong."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
- sample:{title:"Only {Elders} Can Call {KL} {SlowT}", caption:"Sample book. {Kids} are made up. Change the names above, and put in your own word.", day:true, bleed:true, look:"tissue", spreads:[
+ sample:{night:true, title:"Only {Elders} Can Call {KL} {SlowT}", caption:"Sample book. {Kids} are made up. Change the names above, and put in your own word.", day:true, bleed:true, look:"tissue", spreads:[
   [{img:"cover"},{html:`<h4>Only {Elders} Can Call {KL} {SlowT}</h4><p class="small">{KL} is not in a hurry.</p>`}],
   [{img:"a1"},{html:`<p>"Come on, {slow}," said {E1}.</p><p>{KL} had stopped to look at a snail.</p><p>It was a good one. It was going to the playground, too, or at least in that direction.</p>`}],
   [{img:"a2-2",n:[2]},{html:`<p>"{SlowCap}!" yelled {E2} from the corner. "The light's green!"</p><p>{KL} was coming. {KL} was just also bringing a stick.</p><p>The light turned red.</p>`}],
@@ -1003,7 +1003,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  how:[["Tell us a few things","The kids' names, who comes down the stairs, and a treat worth telling the truth for."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order."]],
  inside:["Your own photos on the first page and at the end, if you like","One story, about seven minutes read aloud","A confession for every kid, each one worse than the last","One rooster, repaired"],
  faq:[["Doesn't it teach them to lie?","The big ones lie to protect the little one. The little one tells the truth, and that's what fixes it."],["Do the kids look like mine?","Everything is painted in blue on white, like an old plate, and they all wear pots on their heads. It's a long story."],["Can it be about Dad, or Grandpa?","Yes. Type whoever comes down the stairs at your house."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
- sample:{title:"{DidTitle}", caption:"Sample book. {Kids} are made up. Change the names above. Nobody will ask who did it.", day:true, bleed:true, look:"tile", coverMax:1.45, spreads:[
+ sample:{night:true, title:"{DidTitle}", caption:"Sample book. {Kids} are made up. Change the names above. Nobody will ask who did it.", day:true, bleed:true, look:"tile", coverMax:1.45, spreads:[
   [{img:"cover"},{html:`<h4>{DidTitle}</h4><p class="small">Everybody did it.</p>`}],
   [{img:"b1"},{cls:"bd-one",html:`<p>CRASH.</p><p class="small">And then, from the hall: <i>tink.</i></p>`}],
   [{img:"b2"},{html:`<p>The yellow rooster used to live on the top shelf.</p><p>Now it lived on the floor, and under the couch, and a little bit in the hall.</p><p>{KL} was standing next to most of it.</p>`}],
@@ -1045,7 +1045,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  how:[["Tell us a few things","The kids' names, whose house it is, and what gets baked there."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order."]],
  inside:["Your own photos on the first page and at the end, if you like","One story, about six minutes read aloud","Every kid's name, and a hiding place for each one","One shoe, sat on"],
  faq:[["Do they have to be cousins?","No. Brothers and sisters, cousins, or some of each. Put them in from oldest to youngest."],["Can it be Grandpa's house, or an aunt's?","Yes. Type whoever has the big chair."],["Do the kids look like mine?","Everybody is cut out of old wallpaper, so nobody looks wrong."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
- sample:{title:"Nobody Can Find {KL}'s Shoe", caption:"Sample book. {Kids} are made up. Change the names above, and tell us whose house it is.", day:true, bleed:true, look:"wall", spreads:[
+ sample:{night:true, title:"Nobody Can Find {KL}'s Shoe", caption:"Sample book. {Kids} are made up. Change the names above, and tell us whose house it is.", day:true, bleed:true, look:"wall", spreads:[
   [{img:"cover"},{html:`<h4>Nobody Can Find {KL}'s Shoe</h4><p class="small">{Elders} looked everywhere.</p>`}],
   [{img:"h1"},{html:`<p>"{Leave}," said the grown-ups at {Host}'s house.</p><p>They said it standing up. That was how {E1} knew they meant it.</p>`}],
   [{img:"h2"},{html:`<p>{KL} had one shoe on.</p><p>{KL} did not have the other shoe on.</p><p>"Huh," said {E1}.</p>`}],
@@ -3863,7 +3863,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  facts:[["Who buys it","Anybody whose helper eats the cheese"],["The moment","A birthday, a first apron, or a snowy Sunday"],["Best for kids aged","3 to 8"],["You see it first","Every page, with one free round of changes"]],
  spots:[{k:"ded",ratio:1,inch:4.6,name:"A photo on the first page",note:"Your child cooking, or wearing most of it. Your words go under it."},{k:"ded",keep:true,max:110,stop:true,name:"Your words on the first page",note:"They go under the photo.",def:"For Chef {Kid}. It's delicious. May I have some?"},{k:"end",ratio:1,inch:8.75,name:"The chef's photo",note:"Your child in the kitchen, with a spoon. It fills the whole page."},{k:"end",keep:true,max:180,stop:true,name:"Your words beside the last photo",note:"A line or two from you.",def:"{Kid}, there's always a chair for you by the stove."}],
  end:{k:"end",title:"Chef {Kid}"},
- fields:[{k:"Kid",label:"Child's name",def:"Nora"},{k:"Cook",label:"The best cook in your family",def:"Grandma"},{k:"Secret",label:"What that cook always puts in plenty of",def:"garlic",max:24},{k:"Skin",label:"Their skin",type:"select",opts:["Light","Tan","Brown","Deep brown"],def:"Light"}],
+ fields:[{k:"Kid",label:"Child's name",def:"Nora"},{k:"Cook",label:"The best cook in your family",def:"Grandma"},{k:"Secret",label:"What that cook always puts in plenty of",tap:["garlic","butter","pepper","cinnamon","ginger"],def:"garlic",max:24},{k:"Skin",label:"Their skin",type:"select",opts:["Light","Tan","Brown","Deep brown"],def:"Light"}],
  why:"Every child who helps with dinner is really there for the tasting. We wanted to see how far that could go. And every family has one cook who puts in too much of something, and everybody comes back for more.",
  how:[["Tell us a few things","Their name, the best cook in the family, and what that cook puts in plenty of."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order."],["Then make the soup","The last pages have a real one, with room for what it needs."]],
  inside:["One story, about five minutes read aloud","Your child as the chef, on the biggest night of the year","“It needs something,” to say together, and a big slurp","Your family's best cook, and the thing that saves the soup","A pot that gets emptier in every picture, and nobody says so","A real soup to make together","A photo on the first page, and another at the end"],
@@ -4214,6 +4214,68 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   window.HHGifts.forEach(g=>{if(g.siblings)g.fields=[].concat(...g.fields.map(x=>x==="SIB"?f(false):x==="SIBL"?f(true):x==="SKIN"?[{k:"Skin",label:"Their skin",type:"select",opts:["Light","Tan","Brown","Deep brown"],def:"Light"}]:[x]));});})();
 /* a book marked draft:true is still missing pictures: it stays off the site. Add ?draft=1 to look at it. The print tool always sees it. */
 if(!window.ORDER&&!(window.location&&/[?&]draft=1/.test(window.location.search)))window.HHGifts=window.HHGifts.filter(g=>!g.draft);
+
+/* The short way into a ready-made book (Jian, Dec 25: parents are asked for too much). Used by short() in site.js, on the order page and by tools/print. English only.
+   ask = the only things on the first screen, in this order. Everything else waits after the finished book, as an extra.
+   who = a person who is one tap: these, or "Somebody else". The first one that matches our example is picked already.
+   bare = what the pages say when a name was left alone, so no made-up friend, teacher or pet is printed: [as written, said without the name]. A rule for one name alone
+   ("{Cat}") comes last, and gets a capital letter where a sentence starts. "@Fourth" is the thing they picked there: dog, cat, teddy bear.
+   A text that is neither asked nor in bare is part of our story (a stuffed bunny, a made-up word) and stays ours: the order page names it as ours.
+   A new story: add a line here, then run tools/qc/short-start.mjs. */
+{const P=["Mom","Dad","Grandma","Grandpa"],PET=k=>[["{D}","the @"+k]],SIB="SibCount Sib1 Sib2 Sib3 Sib4 Sib5",
+ SMALL=[['said {Kid}. "{Small}."','said {Kid}. "Little one."'],["{Small}","the little one"]],AGE=[["I'm {old}. ",""]],
+ GOAT={Old:[["Age {Old}. Old enough","Old enough"]],Teacher:[["{Teacher}","my teacher"]],Friend:[["It's {Friend}'s fish","It's your friend's fish"],["{Friend}","my friend"]],Cat:[["{Cat}","the cat"]],Say:[["{Say}","Sleep tight"]]};
+Object.entries({
+ "goodnight":{ask:"Kid Skin Hair Tuck",bare:{Far:[["there's {Far}, who","there's a grandma, who"],["I know {Far}!","I know her!"],["A photo of {Far}","A photo of somebody far away"],["{Far}'s own excuse","What that grandma says"],["{Far}","a grandma"]],Place:[["in {Place} there's","far away there's"]]}},
+ "other-sock":{ask:"Kid Skin A C Fourth",who:{A:P,C:["Grandma","Grandpa","Mom","Dad"]},bare:{D:PET("Fourth")}},
+ "goes-first":{ask:"Kid Skin HairCut Hair Tuck Far",who:{Tuck:P,Far:["Grandma","Grandpa","Mom","Dad"]},bare:{Street:[["{Street}","our street"]],Neighbor:[["{Neighbor}","the neighbor"]]}},
+ "goodnight-goes":{ask:"Kid Tuck Far",who:{Tuck:P,Far:["Grandma","Grandpa","Auntie","Uncle"]},bare:{Place:[["and in {Place}.","and somewhere very far away."],["in {Place},","very far away,"]]}},
+ "goat-reason":{ask:"Kid Sex Skin Fav Tuck",who:{Tuck:P},bare:GOAT},
+ "everybodys-nose":{ask:"Kid Skin A C Fourth",who:{A:P,C:["Grandma","Grandpa","Mom","Dad"]},bare:{D:[["Here, {D}.","Here, @Fourth."],["{D}","the @Fourth"]]}},
+ "big-bedtime":{ask:"Kid Sex Skin Hair Fav Tuck Elder Parent",who:{Tuck:P,Elder:["Grandma","Grandpa"],Parent:["Mom","Dad"]},bare:{}},
+ "first-big-bedtime":{ask:"Kid Skin A B C Fourth",who:{A:P,B:P,C:["Grandma","Grandpa","Mom","Dad"]},bare:{}},
+ "wave":{ask:"Kid Skin A C",who:{A:P,C:["Grandma","Grandpa","Mom","Dad"]}},
+ "good-dad":{ask:"Kid Skin A",who:{A:P}},
+ "disappear":{ask:"Kid Sex Skin A B",who:{A:P,B:P},bare:{D:[["{D}","the dog"]]}},
+ "carry":{ask:"Kid Skin A Fourth",who:{A:P},bare:{D:[["One {D}.","One @Fourth."],["{D}","the @Fourth"]]}},
+ "eight-oh-one":{ask:"Kid Skin Bed A B",who:{A:P,B:P},bare:{Old:AGE}},
+ "keys-asleep":{ask:"Kid Skin A B",who:{A:P,B:P},bare:{Old:[["{Kid} was {old}, and only had","{Kid} only had"]]}},
+ "heard-half":{ask:"Kid A B",who:{A:P,B:P}},
+ "one-question":{ask:"Kid Skin A B C",who:{A:P,B:P,C:["Grandpa","Grandma","Uncle","Auntie"]}},
+ "just-a-minute":{ask:"Kid Skin A B C",who:{A:P,B:P,C:["Grandma","Grandpa","Auntie","Uncle"]},bare:{Animal:[["{Animal}","the cat"]]}},
+ "old-house":{ask:"Kid Sex Skin Elder Parent",who:{Elder:["Grandma","Grandpa"],Parent:["Mom","Dad"]},bare:{Old:AGE,Small:SMALL,Snack:[["{Snack}","a snack"]]}},
+ "slowpoke":{ask:SIB},
+ "all-did-it":{ask:SIB+" Grown Visitor",who:{Grown:P,Visitor:["Grandma","Grandpa","Auntie","Uncle"]}},
+ "cant-find-shoe":{ask:SIB+" Host",who:{Host:["Grandma","Grandpa","Auntie","Uncle"]}},
+ "voted-to-keep":{ask:SIB+" VoteFor",who:{VoteFor:P}},
+ "used-to-be-quiet":{ask:SIB+" Skin First Over",who:{First:["Mom and Dad","Mom","Dad"],Over:["Grandma","Grandpa","Auntie","Uncle"]}},
+ "oldest-quits":{ask:SIB+" Skin"},
+ "very-old":{ask:SIB+" Skin Sings",who:{Sings:P},bare:{Went:[["{went}","one good day"]]}},
+ "boring-day":{ask:"Kid Skin Grown",bare:{Teach:[["{Teach}","the teacher"]],PalName:[["{PalName}, who is a {pal}, had","The {pal} had"],["{PalName}","the {pal}"]]}},
+ "loudest-no":{ask:"Kid Grown Fur",bare:{Street:[["Loudest No on {Street}","Loudest No on Our Street"],["{Street}","our street"]],Neighbor:[["{Neighbor}","the neighbor"]],FurName:[["{FurName}","the @Fur"]]}},
+ "night-shift":{ask:"Kid Skin Grown"},
+ "nervous-food":{ask:"Kid Skin Grown"},
+ "one-second-ouch":{ask:"Kid Skin Grown",bare:{Nurse:[["{Nurse}","the nurse"]],Sneezer:[["{Sneezer}","the @SneezeKind"]]}},
+ "best-loser":{ask:"Kid Pal Skin Grown"},
+ "not-a-hat":{ask:"Kid Skin Grown"},
+ "illustrator":{ask:"Kid"},
+ "same-age":{ask:"Kid Age Skin Grown",who:{Grown:["Dad","Mom"]}},
+ "you-were-right":{ask:"A B Years"},
+ "found-a-hand":{ask:"Baby Skin Grown",who:{Grown:P}},
+ "step-over":{ask:"Pet Kind Sex Years",bare:{Pal:[["Then {Pal} came","Then a friend came"],["{Pal}","our friend"]]}},
+ "two-mints":{ask:"Kid Skin Elder Grown",who:{Elder:["Grandpa","Grandma"],Grown:P}},
+ "our-bed":{ask:"A B Years Mid"},
+ "our-words":{ask:"Fam P1 P2 K1 K2",who:{P1:P,P2:P}},
+ "call-back":{ask:"Caller Kid Food",who:{Caller:P},bare:{Near:[["{Near}, don't","Don't"],[", {Near}",""]]}},
+ "you-asleep":{ask:"A B"},
+ "clang":{ask:"Baby Grown Loud",who:{Grown:P}},
+ "a-pear":{ask:"Kid Grand",who:{Grand:["Grandpa","Grandma"]}},
+ "socks":{ask:"Dog You When"},
+ "starts-with-u":{ask:"Kid G1 G2 Place",who:{G1:P}},
+ "applause":{ask:"Grad Full G1 G2 Sib",who:{G1:P,G2:["Grandpa","Grandma","Uncle","Auntie"]}},
+ "needs-something":{ask:"Kid Skin Cook Secret",who:{Cook:["Grandma","Grandpa","Mom","Dad"]}},
+ "nothing-to-see":{ask:"To New From How Due"}
+}).forEach(([id,q])=>{const g=window.HHGifts.find(x=>x.id===id);if(g)g.quick={ask:q.ask.split(" "),who:q.who||{},bare:q.bare||{}};});}
 
 /* Choosing helpers shared by the chooser and gift pages */
 window.HHChoose={

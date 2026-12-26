@@ -2,7 +2,7 @@
    Sample text uses {Tokens} filled from the names a shopper types; defaults come from each field's def. */
 /* the list on the pantry door in "except", set as real type on the blank sheet in the picture. x, w: left edge and width of the writing; y0, y1: first and last row at the left edge; r0, r1: tilt of the first and last row; n: which rules; end: what the pencil added */
 const pantryList=(x,w,y0,y1,r0,r1,n,end)=>{const R=["1. No jumping on the beds,","2. No dessert before dinner,","3. No animals in the house,","4. No singing at the table,","5. Nobody sits in {Elder}'s chair,","6. Bed is at eight, and eight means eight,","7. Everybody goes home on Sunday,"].slice(0,n),h=(y1-y0)/(n*2-1);
-  return R.flatMap((t,i)=>[[end?t:t.replace(/,$/,"."),"#a83220","story",0],...(end?[[end,"#5d5852","hand",1]]:[])].map(([t,ink,f,k])=>{const q=(i*2+k)/(n*2-1);return {t,x,y:y0+(y1-y0)*q,w,h:h*(k?.8:.82),r:r0+(r1-r0)*q,ink,f,fit:true,one:true,a:"start"};}));};
+  return R.flatMap((t,i)=>[[end?t:t.replace(/,$/,".").replace("sits in","sits|in").replace("eight, and","eight,|and"),"#a83220","story",0],...(end?[[end,"#5d5852","hand",1]]:[])].map(([t,ink,f,k])=>{const q=(i*2+k)/(n*2-1);return {t,x,y:y0+(y1-y0)*q,w,h:h*(k?.8:.82),r:r0+(r1-r0)*q,ink,f,fit:true,one:true,a:"start"};}));};
 window.HHGifts=[
 {
  id:"fridge-gallery", artUp:60, gcopy:true, sibIdx:1, sib:["A gallery for {Kid}\u2019s brother, sister or cousin","Their own art book, same frames and layout."], look:4, photo:"The yellow hardcover Maya's Year in Art on a kitchen table, with a copy open to a crayon rainbow cat and a taco dinosaur, and a fridge full of drawings behind", name:"My First Art Book", short:"Maya's Year in Art",
@@ -3137,7 +3137,8 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 }
 ,
 {
- id:"stay-there", draft:true, set:"parents", pick:"For a parent who has to stay in bed and listen to breakfast being made", back:"Everything is under control. {Elder} shouldn't come down. {Elder} should not worry about the noise.", gcopy:true, name:"You Stay There, Mom", short:"You Stay There, Mom",
+ id:"stay-there", set:"parents", pick:"For a parent who has to stay in bed and listen to breakfast being made", back:"Everything is under control. {Elder} shouldn't come down. {Elder} should not worry about the noise.", gcopy:true, name:"You Stay There, Mom", short:"You Stay There, Mom",
+ photo:"The book You Stay There, Mom on a nightstand under a lamp, a white stitched bedroom door with bright threads coming out from under it and a white cat in front on its cover, with a copy open to a page inside",
  tags:["kids","parents"],
  forLine:"For Mother's Day, Father's Day or a birthday, from the kids",
  tagline:"Breakfast in bed, told from the bed. Nobody can see the kitchen. But you can hear it. “Is it supposed to do that?” “Don't look at the juice, look at the stairs!” The hardest part is not getting up.",
@@ -3146,36 +3147,36 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  pair:[["A copy for {Copy}","They stayed in bed through a few of these, too."],["In My Words","What the kids say about you when you aren't listening."]],
  facts:[["Who buys it","The other grown-up, for the kids to give"],["The moment","Mother's Day, Father's Day, a birthday, with breakfast"],["Best for","A parent of children from about 3 to 9"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["mothers","fathers","birthday","just"], to:["mom","dad","parents"], from:["mekids","family","me"], ages:[25,60]},
- time:{collect:0, make:3, needs:"what the kids call the one in bed, and who is making breakfast"},
- fields:[{k:"Elder", label:"Who has to stay in bed", def:"Mom"},{k:"Kid", label:"Who is making breakfast", def:"Theo"},{k:"Sex",label:"Girl or boy",type:"select",opts:["Girl","Boy","Just use the name"],def:"Boy"},{k:"ElderIs",label:"The one in bed is",type:"select",opts:["A woman","A man"],def:"A woman"},{k:"Help", label:"Which grown-up is helping", note:"The other parent, a grandparent, an aunt. A brother or sister old enough to use the stove is fine, too.", def:"Dad"},{k:"HelpIs",label:"The helper is",type:"select",opts:["A man","A woman"],def:"A man"}],
+ time:{collect:0, make:3, needs:"what the kids call the one in bed, who is making breakfast, and whether your cook is a girl or a boy"},
+ fields:[{k:"Elder", label:"Who has to stay in bed", def:"Mom"},{k:"Kid", label:"Who is making breakfast", def:"Theo"},{k:"Sex",label:"Girl or boy",type:"select",opts:["Girl","Boy","Just use the name"],def:"Boy"},{k:"ElderIs",label:"The one in bed is",type:"select",opts:["A woman","A man"],def:"A woman"},{k:"Help", label:"Which grown-up is helping", note:"The other parent, a grandparent, an aunt. A brother or sister old enough to use the stove is fine, too.", def:"Dad"},{k:"HelpIs",label:"The helper is",type:"select",opts:["A man","A woman"],def:"A man"},{k:"Skin",label:"The family's skin",type:"select",opts:["Light","Tan","Brown","Deep brown"],def:"Light"}],
  spots:[{k:"ded", ratio:1, inch:4.7, name:"A photo on the first page", note:"The cooks."},{k:"ded", max:120, name:"Your words on the first page", note:"They go under the photo.", def:"For {Elder}. Please don't come down."},{k:"also", max:90, stop:true, name:"Something else on the tray", note:"The words before it: \"There was toast. There was an egg. There was\". What would your kids bring?", def:"a flower, with the roots still on it.", alts:["one grape, on its own plate.","a pickle, because everybody likes pickles."]},{k:"end", ratio:1, inch:8.75, name:"A photo for the end", note:"Everybody in one bed."},{k:"end", max:240, name:"Your last words, across from that photo", note:"What you'd like to say from the doorway.", def:"Thank you for all the times you got up. This time we wanted you to hear what it's like."}],
  story:"The breakfast is a story. If yours went better than this, you weren't listening.",
  end:{k:"end", title:"{Elder} can come down now"},
  why:"There are plenty of books about making breakfast for somebody. The somebody is upstairs, wide awake, hearing every bit of it, and staying there anyway. That's the present.",
  how:[["Tell us three names","The one in bed and the two in the kitchen."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order."]],
  inside:["One breakfast, about three minutes read aloud, best with loud voices","Almost nothing but what you can hear through a bedroom door","The kids' names, yelled up and down the stairs","One page with no words, and two pairs of feet under a door","Up to two of your own photos","Coupons that say “You stay there”"],
- faq:[["We have more than one child.","Pick the one who does the talking, and put everybody's name in the words on the first page."],["Why is there a grown-up in the kitchen?","Because there's a blender in it. It doesn't help as much as you'd think."],["Can it be for Dad, or Grandma?","Yes. Type whatever the kids yell up the stairs."],["Does it show our kitchen?","It doesn't show anybody's kitchen. That's what makes it scary."],["Who writes the stories?","We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every parent, with your details in it."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
- sample:{title:"You Stay There, {Elder}", caption:"Sample book. {Elder}, {Kid} and {Help} are made up. Change a name above and the book changes.", night:true, big:true, day:true, bleed:true, spreads:[
-  [{img:"cover", lay:"s"},{html:"<h4>You Stay There, {Elder}</h4><p class=\"small\">Everything is fine.</p>"}],
-  [{img:"k1", lay:"s"},{html:"<p>\"{Elder}? Are you asleep?\"</p><p>\"Don't wake {Elder} up, {Kid}! It's a surprise!\"</p>"}],
-  [{img:"k2", lay:"s"},{html:"<p>\"{Elder}, we're not making breakfast!\"</p><p>\"<i>{Kid}!</i>\" said {Help}.</p><p>\"I said <i>not!</i>\"</p>"}],
-  [{img:"k3", lay:"s"},{html:"<p class=\"gn-last\">Clink.</p><p>\"How many eggs does {Elder} eat?\"</p><p>\"How many are there?\"</p><p class=\"gn-last\">Clink. Clink. Clink. Clink.</p>"}],
-  [{img:"k4", lay:"s"},{html:"<p>\"Is it supposed to do that, {Kid}?\"</p><p>\"No.\"</p>"}],
-  [{img:"k5", lay:"s"},{html:"<p class=\"gn-last\">Crash.</p><p>\"{Elder}! Do you like the blue cup?\"</p><p>\"Ask if {Elder} <i>liked</i> it, {Kid}.\"</p>"}],
-  [{img:"k6", wide:"l", lay:"s", html:"<p class=\"shout\">BRRRRRRRRR!</p>", at:"tl", ink:"dark"},{img:"k6", wide:"r", lay:"s", html:"<p>\"That's why it has a lid!\" yelled {Kid}.</p>", at:"tr", ink:"dark"}],
+ faq:[["We have more than one child.","Pick the one who does the talking, and put everybody's name in the words on the first page."],["Why is there a grown-up in the kitchen?","Because there's a blender in it. It doesn't help as much as you'd think."],["Can it be for Dad, or Grandma?","Yes. Type whatever the kids yell up the stairs."],["Do the cooks look like ours?","You pick girl or boy, a man or a woman as the helper, and the skin. The paper hats are the same for everybody."],["Does it show our kitchen?","It doesn't show anybody's kitchen. That's what makes it scary."],["Who writes the stories?","We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every parent, with your details in it."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
+ sample:{title:"You Stay There, {Elder}", caption:"Sample book. {Elder}, {Kid} and {Help} are made up. Change a name above and the book changes.", night:true, big:true, day:true, bleed:true, coverMax:1.4, paper:true, spreads:[
+  [{img:"cover"},{html:"<h4>You Stay There, {Elder}</h4><p class=\"small\">Everything is fine.</p>"}],
+  [{img:"k1{HW}", lay:"s"},{html:"<p>\"{Elder}? Are you asleep?\"</p><p>\"Don't wake {Elder} up, {Kid}! It's a surprise!\"</p>"}],
+  [{img:"k2"},{html:"<p>\"{Elder}, we're not making breakfast!\"</p><p>\"<i>{Kid}!</i>\" said {Help}.</p><p>\"I said <i>not!</i>\"</p>"}],
+  [{img:"k3"},{html:"<p class=\"gn-last\">Clink.</p><p>\"How many eggs does {Elder} eat?\"</p><p>\"How many are there?\"</p><p class=\"gn-last\">Clink. Clink. Clink. Clink.</p>"}],
+  [{img:"k4"},{html:"<p>\"Is it supposed to do that, {Kid}?\"</p><p>\"No.\"</p>"}],
+  [{img:"k5"},{html:"<p class=\"gn-last\">Crash.</p><p>\"{Elder}! Do you like the blue cup?\"</p><p>\"Ask if {Elder} <i>liked</i> it, {Kid}.\"</p>"}],
+  [{img:"k6", wide:"l", lay:"s", html:"<p class=\"shout\">BRRRRRRRRR!</p><p>\"That's why it has a lid!\" yelled {Kid}.</p>", at:"tl", ink:"dark"},{img:"k6", wide:"r", lay:"s"}],
   [{img:"k7", lay:"s"},{html:"<p>{Elder} put one foot on the floor.</p><p>\"{Elder}! We can <i>hear</i> that!\"</p><p>\"You stay there!\" yelled {Kid}.</p>"}],
   [{img:"k8", lay:"s"},{html:"<p>{Elder} looked at the foot. {She} looked at the door.</p><p>It was only one flight of stairs. {She} could have fixed all of it.</p><p>{She} put the foot back in the bed.</p>"}],
-  [{img:"k9", lay:"s"},{html:"<p>Then it got quiet downstairs.</p><p>{Elder} liked that even less.</p>"}],
-  [{img:"k10", lay:"s"},{html:"<p>\"How do you spell {Elder}?\"</p><p>\"It starts with {E1}, {Kid}.\"</p><p>\"I <i>did</i> that. What's all the rest?\"</p>"}],
-  [{img:"k11", lay:"s"},{html:"<p class=\"gn-last\">Step.</p><p>\"Don't look at the juice, {Kid}. Look at the stairs.\"</p><p class=\"gn-last\">Step.</p><p>\"I can't look at both!\"</p>"}],
-  [{img:"k12", lay:"s"},{html:"<p class=\"gn-last\">Splash.</p><p>\"It's all right,\" said {Kid}. \"There's some left.\"</p>"}],
+  [{img:"k9", lay:"s"},{html:"<p>Then {Kid} got quiet.</p><p>{Elder} liked that even less.</p>"}],
+  [{img:"k10"},{html:"<p>\"How do you spell {Elder}?\"</p><p>\"It starts with {E1}, {Kid}.\"</p><p>\"I <i>did</i> that. What's all the rest?\"</p>"}],
+  [{img:"k11"},{html:"<p class=\"gn-last\">Step.</p><p>\"Don't look at the juice, {Kid}. Look at the stairs.\"</p><p class=\"gn-last\">Step.</p><p>\"I can't look at both!\"</p>"}],
+  [{img:"k12"},{html:"<p class=\"gn-last\">Splash.</p><p>\"It's all right,\" said {Kid}. \"There's some left.\"</p>"}],
   [{img:"k13", wide:"l", lay:"s"},{img:"k13", wide:"r", lay:"s"}],
-  [{img:"k14", lay:"s"},{html:"<p>\"<i>{Elder}!</i> You can wake up now!\"</p><p>{Elder} had been awake since the first egg. {She} opened one eye, and stretched, and said, \"Is it morning?\"</p>"}],
-  [{img:"k15", lay:"s"},{html:"<p>There was toast, with all of the butter in one place.</p><p>There was an egg. Most of it was egg.</p><p>There was {w:also}</p>"}],
-  [{img:"k16", lay:"s"},{html:"<p>{Kid} and {Help} stood by the bed, and watched the fork go all the way up.</p><p>\"Is it good, {Elder}?\"</p><p>\"Crunchy,\" said {Elder}.</p>"}],
+  [{img:"k14{KG}{HW}", lay:"s"},{html:"<p>\"<i>{Elder}!</i> You can wake up now!\" yelled {Kid}.</p><p>{Elder} had been awake since the first egg. {She} opened one eye, and stretched, and said, \"Is it morning?\"</p>"}],
+  [{img:"k15"},{html:"<p>There was toast, with all of the butter in one place.</p><p>There was an egg. Most of it was egg.</p><p>There was {w:also}</p>"}],
+  [{img:"k16{KG}{HW}", lay:"s"},{html:"<p>{Kid} and {Help} stood by the bed, and watched the fork go all the way up.</p><p>\"Is it good, {Elder}?\"</p><p>\"Crunchy,\" said {Elder}.</p>"}],
   [{img:"k17", lay:"s"},{html:"<p>{Elder} ate all of it.</p><p>The shell went under {hers} pillow.</p>"}],
-  [{img:"k18", wide:"l", lay:"s"},{img:"k18", wide:"r", lay:"s", html:"<p>\"Move over, {Elder},\" said {Kid}.</p>", at:"tr", ink:"dark"}],
-  [{img:"k19", lay:"s"},{html:"<p>\"So what does the kitchen look like?\" asked {Elder}.</p><p>{Kid} looked at {Help}. {Help} looked at {Kid}.</p><p>\"You stay there,\" said {Kid}.</p>"}],
+  [{img:"k18", wide:"l"},{img:"k18", wide:"r", html:"<p>\"Move over, {Elder},\" said {Kid}.</p>", at:"tr", ink:"dark"}],
+  [{img:"k19{KG}{HW}", lay:"s"},{html:"<p>\"So what does the kitchen look like?\" asked {Elder}.</p><p>{Kid} looked at {Help}. {Help} looked at {Kid}.</p><p>\"You stay there,\" said {Kid}.</p>"}],
   [{cls:"doing", html:"<h4>Good for one morning</h4><p class=\"small\">Hand this to the cooks. {Elder} stays in bed, and somebody else hears the noise.</p><table><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr></table>"},{cls:"doing", html:"<h4>What {Elder} heard</h4><p class=\"small\">Write it down exactly. Somebody will want it at a wedding.</p><table><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr></table>"}]
  ]}
 }
@@ -4264,6 +4265,7 @@ Object.entries({
  "best-loser":{ask:"Kid Pal Skin Grown"},
  "not-a-hat":{ask:"Kid Skin Grown"},
  "illustrator":{ask:"Kid"},
+ "stay-there":{ask:"Elder Kid Sex Skin Help",who:{Elder:["Mom","Dad"],Help:["Dad","Mom","Grandma","Grandpa"]}},
  except:{ask:"Kid Sex Skin Elder Parent PName",who:{Elder:["Grandma","Grandpa"],Parent:["Mom","Dad"]}},
  "same-age":{ask:"Kid Age Skin Grown",who:{Grown:["Dad","Mom"]}},
  "you-were-right":{ask:"A B Years"},

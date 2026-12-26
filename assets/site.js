@@ -215,6 +215,7 @@ function vars(g,given){
     const m=man(o.Elder,o.ElderIs),d=man(o.Parent||o.Grown,o.ParentIs||o.GrownIs);
     Object.assign(o,{he:w[0],He:cap(w[0]),his:w[1],mine:w[2],she:m?"he":"she",She:m?"He":"She",hers:m?"his":"her",phe:d?"he":"she",PHe:d?"He":"She"});
     if(g.id==="except")Object.assign(o,{KG:o.Sex==="Boy"?"":"g",EP:m?"p":"",PD:d?"d":""});   /* pictures: r18gpd is the girl with Grandpa and Dad */
+    if(g.id==="stay-there")Object.assign(o,{KG:o.Sex==="Boy"?"":"g",HW:man(o.Help,o.HelpIs)?"":"w"});   /* k14gw is the girl with a woman helping */
   }
   if(g.id==="same-age")o.Mo=o.GrownIs==="A mom"||!man(o.Grown,"A man")?"m":"";
   if(g.id==="has-feet")Object.assign(o,{elder:/^grand(ma|pa|mother|father)$/i.test(o.Elder)?o.Elder.toLowerCase():o.Elder,Copy:o.Elder,CopyShort:o.Elder});

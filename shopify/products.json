@@ -4884,5 +4884,61 @@
     }
    ]
   }
+ },
+ {
+  "handle": "you-stay-there-mom",
+  "input": {
+   "title": "You Stay There, Mom",
+   "handle": "you-stay-there-mom",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "mothers day gift",
+    "fathers day gift",
+    "birthday",
+    "parents",
+    "book"
+   ],
+   "descriptionHtml": "<p>Breakfast in bed, told from the bed. Nobody can see the kitchen. But you can hear it. “Is it supposed to do that?” “Don't look at the juice, look at the stairs!” The hardest part is not getting up.</p><p><strong>Hardcover, 8.5 × 8.5 in, 44 pages, from the kids to Mom or Dad</strong></p><h3>How it works</h3><ol><li><strong>Tell us three names.</strong> The one in bed and the two in the kitchen.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One breakfast, about three minutes read aloud, best with loud voices</li><li>Almost nothing but what you can hear through a bedroom door</li><li>The kids' names, yelled up and down the stairs</li><li>One page with no words, and two pairs of feet under a door</li><li>Up to two of your own photos</li><li>Coupons that say “You stay there”</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>We have more than one child.</strong><br>Pick the one who does the talking, and put everybody's name in the words on the first page.</p><p><strong>Why is there a grown-up in the kitchen?</strong><br>Because there's a blender in it. It doesn't help as much as you'd think.</p><p><strong>Can it be for Dad, or Grandma?</strong><br>Yes. Type whatever the kids yell up the stairs.</p><p><strong>Do the cooks look like ours?</strong><br>You pick girl or boy, a man or a woman as the helper, and the skin. The paper hats are the same for everybody.</p><p><strong>Does it show our kitchen?</strong><br>It doesn't show anybody's kitchen. That's what makes it scary.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every parent, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "You Stay There, Mom | Chimney Books",
+    "description": "A funny personalized book about breakfast in bed, told from the bed. For Mom, Dad or whoever has to stay upstairs and listen. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/stay-there.webp",
+     "alt": "The book You Stay There, Mom on a nightstand under a lamp, a white stitched bedroom door with bright threads coming out from under it and a white cat in front on its cover, with a copy open to a page inside",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

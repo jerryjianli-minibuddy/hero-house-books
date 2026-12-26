@@ -2546,6 +2546,10 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-except .spread,.bk-except .spread .page,.book.bk-except .spread .page.os-name{background:#f3e8d0;color:#3a2519}
 .bk-except .page h4{color:#a83220}.bk-except .page .small{color:#6b4f3c}
 .bk-except .page .rule{color:#a83220}.bk-except .page .pcl{color:#5d5852}.bk-except .page .kidpen{color:#4a4640;display:inline-block;transform:rotate(-2deg)}
-.bk-except .page .lt .rule,.bk-except .page .wt.at-tl .rule{color:#f7ead0}.bk-except .page .wt.at-tl .pcl{color:#e9dcc0}
+.bk-except .page.wide-l .wt.at-tl{right:46%}.bk-except .page .lt .rule,.bk-except .page .wt.at-tl .rule{color:#f7ead0}.bk-except .page .wt.at-tl .pcl{color:#e9dcc0}
 .bk-except .page.wide-r .wt.at-t{left:19%;right:23%;top:15%;font-size:1.02em;text-align:left}
 .bk-except .page .wt .rest{margin:.35em 0 0;padding:0;list-style-position:inside;font-size:.5em;line-height:1.3;color:#a83220;font-weight:600}.bk-except .page .wt .rest li{margin:0 0 .3em}.bk-except .page .wt .rest i{font-family:Caveat,cursive;font-style:normal;font-weight:500;color:#5d5852;font-size:1.12em}
+/* You Stay There: white linen, dark thread, and the kitchen's orange for every noise */
+.bk-stay-there .spread,.bk-stay-there .spread .page,.book.bk-stay-there .spread .page.os-name{background:#f3f2ee;color:#35302c}
+.bk-stay-there .page h4,.bk-stay-there .page .gn-last,.bk-stay-there .page .shout{color:#c23a17}.bk-stay-there .page .small{color:#6d645c}
+.bk-stay-there .page.wide-r .wt.at-tr{left:62%;right:4%}

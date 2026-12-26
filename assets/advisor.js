@@ -62,7 +62,7 @@ const LOOK={skin:["Light","Tan","Brown","Deep brown"],hair:["Black","Dark brown"
 const SW={Light:"#f3d3b8",Tan:"#dcaa7c",Brown:"#a56b43","Deep brown":"#5f3a26",Black:"#25211f","Dark brown":"#553a2a",Blond:"#e2bd6b",RedHair:"#b9552b",Red:"#c8403a",Orange:"#e9803e",Yellow:"#efbd42",Green:"#5f9a62",Blue:"#5f9bd0",Purple:"#8d73b8",Pink:"#ec92a8"};
 
 /* ---------- the questions, in order. when: ask it only if the earlier answers call for it ---------- */
-const nm=a=>a.name||(a.who==="baby"?"the baby":a.who==="child"?"your child":"them"),inAge=(g,n)=>!g||!g.fit.ages||(n>=g.fit.ages[0]&&n<=g.fit.ages[1]);
+const nm=a=>a.name||(a.who==="baby"?"the baby":a.who==="child"?"your child":"them"),inAge=(g,n)=>{const A=g&&(g.fit.near||g.fit.ages);return !A||n>=A[0]&&n<=A[1];};
 const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
 /* birth year and month to an age. In the birth month itself the birthday counts as here; with no month, the birthday counts as past. */
 const ageOf=(y,m,now=new Date())=>Math.min(17,Math.max(0,now.getFullYear()-y-(m&&now.getMonth()+1<m?1:0)));
@@ -120,7 +120,8 @@ function brain(G){
     if(a.who==="arts")s+=g.id==="again"?10:-2;if(a.who==="coach"){if(g.set!=="coach")return null;s+=4;}if(a.who==="teacher"){if(g.set==="coach"||g.id==="again")return null;s+=g.set==="teacher"?4:0;}
     const age=a.who==="child"?a.age:a.from==="kids"?a.kidAge:undefined,A=g.fit.ages;
     if(age!==undefined&&A&&!(a.from==="kids"&&A[1]>90)){const far=age<A[0]?A[0]-age:age>A[1]?age-A[1]:0;
-      if(far>1)return null;if(far){s-=5;warn.push(`Best for ages ${A[0]} to ${A[1]}`);}else{s+=3;why.push(A[1]-A[0]<9?`For ages ${A[0]} to ${A[1]}`:age?`Works at age ${age}`:"Works for a baby under 1");if(A[1]-A[0]<5)s+=1;}}
+      if(g.fit.near&&far){const N=g.fit.near;if(age<N[0]||age>N[1])return null;s+=2;why.push(`Made for turning ${A[0]}, and it works at ${age}`);}
+      else if(far>1)return null;else if(far){s-=5;warn.push(`Best for ages ${A[0]} to ${A[1]}`);}else{s+=3;why.push(A[0]===A[1]?`Made for turning ${A[0]}`:A[1]-A[0]<9?`For ages ${A[0]} to ${A[1]}`:age?`Works at age ${age}`:"Works for a baby under 1");if(A[1]-A[0]<5)s+=1;}}
     if(a.occ){if(g.fit.occ.includes(a.occ)){s+=3;const o=OCC.find(x=>x[0]===a.occ);if(a.occ!=="just")why.push(a.occ==="lunar"&&g.id==="in-my-words"?"Comes in a red and gold Lunar New Year edition":`Fits ${/^A/.test(o[1])?o[1].charAt(0).toLowerCase()+o[1].slice(1):o[1].replace(/^The/,"the")}`);}else s-=3;}
     if(a.tone){if(TONE[a.tone].includes(g.id)){s+=4;why.push({funny:"It's funny",warm:"It may make you tear up a little",calm:"It's slow and quiet"}[a.tone]);}else s-=2;}
     hit.forEach(p=>{if(p.say)why.unshift(p.k==="want"||p.k==="need"?p.say:`You said: \u201c${p.say}\u201d`);});

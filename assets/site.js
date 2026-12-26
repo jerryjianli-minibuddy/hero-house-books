@@ -617,8 +617,8 @@ function home(){
 const HOME_LINES={"carry":"Too tired to walk to bed. So is everybody else.","goat-reason":"Dreams make sense. You just keep missing the beginning.","keys-asleep":"They were tired. Somebody had to put them to bed.","old-house":"For the first sleepover. The noises are looking for somebody else.","everybodys-nose":"Dad got their nose. Now nobody else has one either.","good-dad":"They drop it, somebody fetches it. That's called training.","eight-oh-one":"Something starts downstairs one minute after bedtime.","goodnight":"Somebody has to put Bedtime to bed.","big-bedtime":"Three whole stories in one book, for whoever says “one more.”","first-big-bedtime":"Three whole stories in one book, for whoever says “book” at the end.","heard-half":"A name comes through any wall. The rest is printed in the dark.","one-question":"A question so good that the grown-up can't sleep.","goodnight-goes":"Their goodnight goes around the world and comes back as something else.","just-a-minute":"Everyone who lies down falls asleep, except your child.","goes-first":"The whole town is up. Your child turns off their light first.","disappear":"Two hands, two eyes, and Mom is gone. Then the lights go out.","wave":"They always wave. Just a little too late.","other-sock":"Everyone falls asleep looking for it. The baby knows where it is.",
   "loudest-no":"Their No gets away, and they have to bring it home.","best-loser":"There's room under the table for Grandpa, too.","night-shift":"Somebody has to stay awake all night. It doesn't have to be your child.","fridge-gallery":"A year of their drawings in one hardcover. You get your refrigerator back."};
 const agesOf=g=>g.fit&&g.fit.ages&&g.fit.ages[1]<=18?g.fit.ages:null;
-function shelfCard(g,ages){const a=ages&&agesOf(g);
-  return `<a class="s-card" href="${root}gifts/${g.id}.html"><div class="art">${photoTag(g)}${pic(g)}</div>${a?`<span class="for">Ages ${a[0]} to ${a[1]}</span>`:""}<h3>${esc(g.name)}</h3><p>${esc(HOME_LINES[g.id]||g.pick||g.tagline)}</p><span class="price">$${g.price}</span></a>`;}
+function shelfCard(g,ages,tag){const a=ages&&agesOf(g);
+  return `<a class="s-card" href="${root}gifts/${g.id}.html"><div class="art">${photoTag(g)}${pic(g)}</div>${a||tag?`<span class="for">${tag||`Ages ${a[0]} to ${a[1]}`}</span>`:""}<h3>${esc(g.name)}</h3><p>${esc(HOME_LINES[g.id]||g.pick||g.tagline)}</p><span class="price">$${g.price}</span></a>`;}
 /* The birthday shelf asks for the age: big buttons for 0 to 10, where our books are, and under them a dial for everybody older (Jian, Dec 25). It ends at OLDEST. The books for 0 to 10 are in AGE_BOOKS above. Lines: [from this age on, a warm line, books of ours that fit]. */
 const AGE_LINES=[[0,"Brand new. Hasn't read anything yet."],[1,"One whole year. Knows about forty places to put a spoon."],[2,"Does it alone. Has two shoes on, and one of them is yours."],[3,"Has one more question."],
   [4,"Is a tiger until dinner."],[5,"Knows a joke. It isn't finished yet."],[6,"Has lost a tooth, or is working on it."],[7,"Knows the rules, and will explain them."],[8,"Has a collection. Please don't touch the collection."],[9,"Practicing for ten."],[10,"Two numbers. That's a big deal."],
@@ -627,9 +627,11 @@ const AGE_LINES=[[0,"Brand new. Hasn't read anything yet."],[1,"One whole year. 
   [80,"Knows where everything came from. You, too.",["grandpas-stories","from-all-of-us"]],[90,"Has blown out more than four thousand candles.",["grandpas-stories","from-all-of-us"]],[100,"Three numbers. We're going to need a longer cake.",["grandpas-stories","from-all-of-us"]],[110,"Hardly anybody gets here. Please tell us what you eat.",["grandpas-stories","from-all-of-us"]],[120,"We know of one person who got further. One.",["grandpas-stories","from-all-of-us"]]];
 const DIAL=[11,OLDEST],ageJoke=n=>AGE_LINES.filter(x=>x[0]<=n).pop(),booksAt=n=>(n===undefined?[]:n<=10?AGE_BOOKS[n]:ageJoke(n)[2]||[]).map(id=>G.find(g=>g.id===id)).filter(Boolean);
 let openAge=null;
-const soonCard=n=>{const kid=n===undefined||n<=10,own=booksAt(n).length;
+/* a book made for one birthday that stands in for its neighbors until theirs is ready (fit.near in gifts.js) */
+const standIn=(g,n)=>n<=10&&g.fit.near&&n!==g.fit.ages[0]?`Made for 6. Works for ${n}, for now`.replace("6",g.fit.ages[0]):"";
+const soonCard=n=>{const kid=n===undefined||n<=10,own=booksAt(n).filter(g=>!standIn(g,n)).length;if(n&&kid&&own)return soonCard();
   if(n===0)return `<div class="s-soon"><h3>No birthday yet</h3><p>But plenty of books for somebody who just got here.</p><a class="h-link" href="#baby">See all books for a new baby</a></div>`;
-  return `<div class="s-soon"><h3>${n===undefined||kid&&own?"More ages are coming":`No book for ${n} yet`}</h3><p>${kid?"We're making a different story for every birthday from 1 to 10.":own?"Want one that's only about this birthday? Tell us.":"Tell us you want one, and what they're like."}</p><a class="h-link" href="${root}contact.html?about=${encodeURIComponent(n===undefined?"A birthday book for another age":`A birthday book for age ${n}`)}">Ask for ${n===undefined?"another age":`age ${n}`}</a></div>`;};
+  return `<div class="s-soon"><h3>${n===undefined||kid&&own?"More ages are coming":kid?`The book for ${n} is coming`:`No book for ${n} yet`}</h3><p>${kid?"We're making a different story for every birthday from 1 to 10.":own?"Want one that's only about this birthday? Tell us.":"Tell us you want one, and what they're like."}</p><a class="h-link" href="${root}contact.html?about=${encodeURIComponent(n===undefined?"A birthday book for another age":`A birthday book for age ${n}`)}">Ask for ${n===undefined?"another age":`age ${n}`}</a></div>`;};
 const agePicker=()=>`<div class="age-pick"><div class="chips s-ages ten" role="group" aria-label="How old are they turning?">${Array.from({length:11},(_,n)=>`<button type="button" data-turning="${n}" aria-pressed="false">${n}</button>`).join("")}</div>
   <div class="age-dial"><p class="ad-t">Older than ten? Turn the dial.</p><div class="ad-face"><svg viewBox="0 0 200 112" aria-hidden="true"><path class="ad-arc" d="M18 100A82 82 0 0 1 182 100"/><g class="ad-ticks">${Array.from({length:12},(_,i)=>`<path d="M100 ${i%3?24:22}V${i%3?29:32}" transform="rotate(${-90+i*180/11} 100 100)"/>`).join("")}</g><g class="ad-hand"><path d="M100 46V30"/><circle cx="100" cy="18" r="11"/></g></svg><output class="ad-n" for="age-range">47</output></div>
   <input type="range" id="age-range" min="${DIAL[0]}" max="${DIAL[1]}" value="47" aria-label="Their age, 11 to ${OLDEST}"></div><p class="ad-line" aria-live="polite"></p></div>`;
@@ -639,7 +641,7 @@ function agePick(el,row,mix){const bs=[...el.querySelectorAll("[data-turning]")]
   const show=(n,old)=>{if(n===now)return;now=n;bs.forEach(b=>b.setAttribute("aria-pressed",!old&&n!==null&&+b.dataset.turning===n));dial.classList.toggle("on",!!old);
     if(n===null){line.textContent="";row.innerHTML=mix();return;}
     const a=ageJoke(n);line.innerHTML=`<b>${n}.</b> ${esc(a[1])}`;const key=n<=10?"k"+n:"o"+n;if(row.dataset.age===key)return;row.dataset.age=key;
-    row.innerHTML=booksAt(n).slice(0,2).map(g=>shelfCard(g)).join("")+soonCard(n);row.scrollLeft=0;};
+    row.innerHTML=booksAt(n).slice(0,2).map(g=>shelfCard(g,false,standIn(g,n))).join("")+soonCard(n);row.scrollLeft=0;};
   bs.forEach(b=>b.addEventListener("click",()=>{row.dataset.age="";show(b.getAttribute("aria-pressed")==="true"?null:+b.dataset.turning,false);}));
   range.addEventListener("input",()=>{turn(+range.value);show(+range.value,true);});
   const at=e=>{const r=face.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=r.width*.5-(e.clientY-r.top);let d=Math.atan2(x,Math.max(y,0))*180/Math.PI;range.value=Math.round(DIAL[0]+(Math.max(-90,Math.min(90,d))+90)/180*(DIAL[1]-DIAL[0]));range.dispatchEvent(new Event("input"));};
@@ -1216,7 +1218,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=122609000",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12260605000",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1227,7 +1229,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=122609000`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12260605000`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }
@@ -1473,11 +1475,12 @@ function thanks(){
     const d=parse(v);if(!d){msg.textContent="Pick the date first.";out.innerHTML="";return;}
     const t=today();let next=new Date(t.getFullYear(),d.getMonth(),d.getDate(),12);if(next<t)next=new Date(t.getFullYear()+1,d.getMonth(),d.getDate(),12);
     const turns=next.getFullYear()-d.getFullYear();
-    if(turns>10){msg.textContent=`Our birthday books go up to 10, and ${kidName} is past that. Nothing to remind you about.`;out.innerHTML="";return;}
+    const next1=turns>10?null:booksAt(turns).find(x=>x.fields.some(f=>f.k==="Kid"));
+    if(!next1){msg.textContent=turns>10?`Our birthday books go up to 10, and ${kidName} is past that. Nothing to remind you about.`:`The book for turning ${turns} isn't ready yet, so there's nothing to remind you about.`;out.innerHTML="";return;}
     let send=new Date(next);send.setDate(send.getDate()-21);const soon=send<t;if(soon)send=t;
-    const next1=G.find(x=>x.id==="youre-welcome")||g,title=plain(fill(next1.short||next1.name,{Kid:kidName})).replace(/\bSam\b/,kidName==="your child"?"Sam":kidName);
+    const title=plain(fill(next1.short||next1.name,{Kid:kidName})).replace(/\bSam\b/,kidName==="your child"?"Sam":kidName);
     msg.textContent=soon?`That's less than 3 weeks away, so this year's email would go out today.`:`Saved for the sample. The email goes out ${fmt(send)}, 3 weeks before ${kidName} turns ${turns}.`;
-    out.innerHTML=`<div class="mail"><span class="mail-tag">${fmt(send)}</span><b class="mail-subj">${kidName} turns ${turns} on ${fmt(next)}. Make ${esc(title)}?</b><div class="mail-body"><p>Your photos of the year, and five monsters who say they did all of it.</p><p><a class="btn" href="${giftUrl(next1,{Kid:kidName==="your child"?"":kidName,Age:String(turns)},null)}">Make ${esc(title)}</a></p><p class="mail-small">One email a year, unsubscribe anytime.</p></div></div>`;};
+    out.innerHTML=`<div class="mail"><span class="mail-tag">${fmt(send)}</span><b class="mail-subj">${kidName} turns ${turns} on ${fmt(next)}. Make ${esc(title)}?</b><div class="mail-body"><p>${esc(next1.pick||next1.tagline)}.</p><p><a class="btn" href="${giftUrl(next1,{Kid:kidName==="your child"?"":kidName,Age:String(turns)},null)}">Make ${esc(title)}</a></p><p class="mail-small">One email a year, unsubscribe anytime.</p></div></div>`;};
   const sh=document.getElementById("ref-share");if(navigator.share){sh.hidden=false;sh.onclick=()=>navigator.share({text:document.getElementById("ref-msg").value}).catch(()=>{});}
 }
 

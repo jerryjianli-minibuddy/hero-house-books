@@ -7,10 +7,10 @@
  lookNote:"Your own photos go here. The baby in this sample is made up and is never printed in your book.",
  spreads:[
   [{t:"back",quote:"“Ba.”",who:"{Baby}, about {Toy}"},
-   {t:"cover",art:"draw-cover",by:"{Baby} noticed first.",alt:"A small stuffed bear, all alone on a big wooden floor"}],
+   {t:"cover",art:"draw-cover{Floor}",picNote:"The two of them together is best. Leave it out and we use our own photo: a bear on a big floor or, if yours isn’t a bear, just the floor.",picNoteEs:"Los dos juntos es lo mejor. Si la dejas vacía, usamos nuestra foto: un oso en un piso grande o, si el tuyo no es un oso, solo el piso.",by:"{Baby} noticed first.",alt:"{CoverAlt}"}],
   [{t:"title",sub:"{Baby} noticed first."},
    {t:"tale",lines:["When {Baby} came home, {Toy} was already there.","{Toy} was enormous."]}],
-  [{t:"photo",slot:0,src:"m0",cap:"The first days",alt:"A newborn in a white swaddle on a cream blanket on the floor, next to a teddy bear that looks much bigger"},
+  [{t:"photo",slot:0,src:"m0",cap:"The first day",alt:"A newborn in a white swaddle on a cream blanket on the floor, next to a big teddy bear"},
    {t:"tale",lines:["{Toy} was the big one, and {Baby} was the little one.","That was how it worked. {Baby} didn’t have to do anything."]}],
   [{t:"photo",slot:1,src:"m1",cap:"1 month",alt:"A baby in gray pajamas next to the same teddy bear"},
    {t:"tale",lines:["Then, one day, {Baby} took a good look at {Toy}.","Was {Toy} a tiny bit smaller?","No. That doesn’t happen."]}],

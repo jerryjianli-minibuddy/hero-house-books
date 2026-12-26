@@ -91,11 +91,11 @@ async function make(url){
   const part=(x0,x1,y0,y1,...ks)=>{let t=0,n=0;for(let y=y0;y<y1;y+=4)for(let x=x0;x<x1;x+=4){n++;for(const k of ks)t+=at(p[k],x,y);}return n?t/n:0;};
   /* a hat sits on top; a hood or a scarf also runs down past the eyes */
   const top=part(cx-.3*T,cx+.3*T,L[10][1]-.3*T,L[10][1]-.05*T,4,5),side=Math.max(part(xl-.2*T,xl-.04*T,eye,L[1][1],4,5),part(xr+.04*T,xr+.2*T,eye,L[1][1],4,5));if(top>.35&&side>.45)return oval("hood");
-  {let wide=0;for(let y=Math.round(brow-.5*T);y<brow-.05*T;y+=6){let a=N,b=0;for(let x=0;x<N;x+=4)if(y>0&&at(p[4],x,y)+at(p[5],x,y)>.5){a=Math.min(a,x);b=x;}wide=Math.max(wide,b-a);}wide/=xr-xl;/* hair shows in front of a hood, never in front of a cap */if(wide>1.75||wide>1.1&&top<.2||side>.75)return oval("hood");}
+  {let wide=0;for(let y=Math.round(brow-.5*T);y<brow-.05*T;y+=6){let a=N,b=0;for(let x=0;x<N;x+=4)if(y>0&&at(p[4],x,y)+at(p[5],x,y)>.5){a=Math.min(a,x);b=x;}wide=Math.max(wide,b-a);}wide/=xr-xl;/* hair shows in front of a hood, never in front of a cap */if(wide>1.75||wide>1.1&&top<.2||side>.75||Math.min(part(xl-.12*T,xl,eye,mouth,4,5),part(xr,xr+.12*T,eye,mouth,4,5))>.42)return oval("hood");}/* the last one: a headscarf, never cut into a cap */
   /* the face itself: a hand or a sleeve in front of it can't be cut away */
   const poly=new Uint8Array(N*N);{const q=sheet(N);q.beginPath();OVAL.forEach((i,k)=>q[k?"lineTo":"moveTo"](...L[i]));q.fill();const d=q.getImageData(0,0,N,N).data;for(let i=0;i<poly.length;i++)poly[i]=d[i*4+3]>127?1:0;}
   let hid=0,skin=0,all=0,beard=0,bn=0;for(let y=0;y<N;y+=3)for(let x=0;x<N;x+=3)if(poly[y*N+x]){all++;const a=at(p[2],x,y)+at(p[4],x,y)+at(p[0],x,y);if(y<chin-.08*T){hid+=a;}skin+=at(p[3],x,y);if(y>mouth+.1*T){bn++;beard+=at(p[1],x,y);}}
-  if(hid/all>.16)return oval("something in front");if(skin/all<.45)return oval("face not clear");const bd=beard/Math.max(1,bn)>.3;
+  if(hid/all>.085)return oval("something in front");if(skin/all<.45)return oval("face not clear");const bd=beard/Math.max(1,bn)>.3;
   const s=new Float32Array(N*N);let wl=0,wr=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;/* nobody's head is wider or taller than this: what lies outside is a neighbor's */
     if(px[i*4+3]<128||Math.hypot((x-cx)/(1.02*T),(y-chin+.72*T)/(1.2*T))>1)continue;const hat=Math.abs(x-cx)<.68*T?cl((brow+.12*T-y)/(.08*T),0,1):0,v=at(p[1],x,y)+at(p[3],x,y)+hat*(at(p[4],x,y)+at(p[5],x,y));s[i]=poly[i]?Math.max(v,y<chin-.06*T?1:v):v;
     if(y>brow&&y<mouth&&v>.5){wl=Math.max(wl,cx-x);wr=Math.max(wr,x-cx);}}

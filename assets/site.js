@@ -205,6 +205,7 @@ function vars(g,given){
   const man=(word="",pick)=>{const t=word.trim().split(/\s+/),w=/(^|\s)(and|&|y|\+)(\s|$)/i.test(word)?[]:[word.trim(),t[0],t.slice(0,2).join(" ")],she=w.some(x=>SHE.test(x));
     return !she&&(w.some(x=>HE.test(x))||/^A (grandfather|father|man)$/.test(pick));};
   if(g.id==="disappear")for(const k of ["A","B"]){o[k+"Img"]=man(String(o[k]).trim(),o[k+"Is"])?"dad":"mom";o.KidLook=o.Sex==="Boy"?"":"-girl";}
+  if(["goat-reason","old-house","big-bedtime"].includes(g.id))o.KidLook=o.Sex==="Boy"?"":"-girl";
   if(g.id==="goat-reason")o.TuckImg=man(String(o.Tuck).trim(),o.TuckIs)?"dad":"mom";
   if(["has-feet","except","some-left","we-forgot","spell-it","stay-there","not-that-much"].includes(g.id)){
     const w={Girl:["she","her","hers"],Boy:["he","his","his"]}[o.Sex]||[o.Kid,o.Kid+"'s",o.Kid+"'s"];

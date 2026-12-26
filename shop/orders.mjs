@@ -6,10 +6,11 @@
 //   node shop/orders.mjs proof CB-XXXXXXXX [dir]     every page as a picture, on the customer's page. Look through them yourself first;
 //                                                    --looked says you settled what make stopped on
 //   node shop/orders.mjs printing CB-XXXXXXXX        after the files are with the printer; refused without the customer's yes
-//   node shop/orders.mjs shipped CB-XXXXXXXX https://tracking
+//   node shop/orders.mjs shipped CB-XXXXXXXX https://tracking [https://second-box]
+// An order can have copies for other addresses. pull writes boxes.txt: which copies go where. Order one shipment per box.
 process.on('uncaughtException',e=>{console.error(e.message);process.exit(1);});
-import fs from 'fs';import path from 'path';import {execFileSync,spawnSync} from 'child_process';
-const looked=process.argv.includes('--looked'),[cmd,id,arg]=process.argv.slice(2).filter(x=>x!=='--looked'),URL_=process.env.SHOP_URL,KEY=process.env.SHOP_KEY,PF=process.env.PROJECT_FILES||'/mnt/project-files',here=import.meta.dirname,tools=path.join(here,'../tools/print');
+import fs from 'fs';import path from 'path';import {execFileSync,spawnSync} from 'child_process';import {place} from './src/send.js';
+const looked=process.argv.includes('--looked'),[cmd,id,arg,...more]=process.argv.slice(2).filter(x=>x!=='--looked'),URL_=process.env.SHOP_URL,KEY=process.env.SHOP_KEY,PF=process.env.PROJECT_FILES||'/mnt/project-files',here=import.meta.dirname,tools=path.join(here,'../tools/print');
 if(!cmd||!URL_||!KEY){console.error('Set SHOP_URL and SHOP_KEY. Commands: list, pull, make, proof, printing, shipped');process.exit(1);}
 if(cmd!=='list'&&!/^CB-[A-Z0-9]{8}$/.test(id||'')){console.error('Which order? CB-XXXXXXXX');process.exit(1);}
 const call=async(p,o={})=>{const r=await fetch(`${URL_}/api/admin${p}`,{...o,headers:{authorization:'Bearer '+KEY}});if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'HTTP '+r.status);return r;};
@@ -31,6 +32,12 @@ if(cmd==='pull'){
     save(path.join(d,'free.json'),{book:it.book,answers:it.answers,...it.free,...(have.rh?{rhimg:have.rh}:{})});
     console.log(`book ${n+1}: ${it.book}, "${it.title}", ${it.copies+it.fam} printed, ${Object.keys(have).length} photos${it.ours.length?`. Left as our words: ${it.ours.join(', ')}`:''}`);
   }
+  /* one box per address, with everything that goes in it */
+  const boxes=new Map(),a=o.address||{},home={name:o.name||'',line1:a.line1||'',line2:a.line2||'',city:a.city||'',state:a.state||'',zip:a.postal_code||''};
+  const put=(to,n,b)=>{const k=place(to),x=boxes.get(k)||{to,names:new Set(),books:[]};x.names.add(to.name);x.books.push(`${n} x book-${b} (${o.items[b-1].book})`);boxes.set(k,x);};
+  o.items.forEach((it,i)=>put(home,it.copies+it.fam-(it.send||[]).reduce((s,x)=>s+x.n,0),i+1));
+  o.items.forEach((it,i)=>(it.send||[]).forEach(s=>put(s,s.n,i+1)));
+  const text=[...boxes.values()].map(({to,names,books},i)=>[`BOX ${i+1} of ${boxes.size}`,[...names].join(' and '),to.line1,to.line2,`${to.city}, ${to.state} ${to.zip}`,...books,''].filter((x,j,l)=>x||j===l.length-1).join('\n')).join('\n');fs.writeFileSync(path.join(dir,'boxes.txt'),text);console.log('\n'+text);
   console.log('In '+dir);
 }
 if(cmd==='make'){
@@ -50,5 +57,5 @@ if(cmd==='proof'){
   const files=fs.readdirSync(tmp).sort();for(const f of files){n++;await call(`/${id}/proof/${n}`,{method:'PUT',body:fs.readFileSync(path.join(tmp,f))});}
   await status({to:'proof',pages:n});console.log(`${n} pages are up for the customer.`);
 }
-if(cmd==='printing')await status({to:'printing'});
-if(cmd==='shipped')await status({to:'shipped',tracking:arg||''});
+if(cmd==='printing'){const f=path.join(dir,'boxes.txt'),n=fs.existsSync(f)?(fs.readFileSync(f,'utf8').match(/^BOX /gm)||[]).length:0;if(n>1)console.log(`This order goes to ${n} addresses. Check that the printer has all ${n}: ${f}`);await status({to:'printing'});}
+if(cmd==='shipped')await status({to:'shipped',tracking:[arg,...more].filter(Boolean).join('\n')});

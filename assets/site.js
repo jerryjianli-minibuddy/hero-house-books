@@ -336,8 +336,9 @@ function siblingVars(g,o){const n=Math.max(2,Math.min(5,g.sibSize||parseInt(o.Si
   if(o.Joke!==undefined)o.JokeCap=cap(clean(o.Joke,"soup pants"));
   if(o.Went!==undefined)o.went=low(clean(o.Went,"the lake"));}
 /* the spreads of a ready-made story for this family (a spread marked n is only for that many children) */
+/* photoLast: the title page has the name in it and is page 1, and the family's photo stands on the last page. Saves two pages. */
 /* the preview of a book with photo spots shows its first pages as they print: the name page, then the photo page across from the title */
-const previewSpreads=(g,o)=>{const S=storySpreads(g,o);return !g.spots?S:[[S[0][0],{cls:"os-name",html:`<p>${g.id==="step-over"?L("In memory of","En memoria de"):L("This book belongs to","Este libro es de")}</p><p class="nm">${o.Owner?"{Owner}":"{Kid}"}</p>${ageLine(o)}`}],[{ded:1},S[0][1]],...S.slice(1),...(g.end?[[{end:"photo"},{end:"words"}]]:[])];};
+const previewSpreads=(g,o)=>{const S=storySpreads(g,o);return !g.spots?S:g.sample.photoLast?[...S,[{ded:1},{html:""}]]:[[S[0][0],{cls:"os-name",html:`<p>${g.id==="step-over"?L("In memory of","En memoria de"):L("This book belongs to","Este libro es de")}</p><p class="nm">${o.Owner?"{Owner}":"{Kid}"}</p>${ageLine(o)}`}],[{ded:1},S[0][1]],...S.slice(1),...(g.end?[[{end:"photo"},{end:"words"}]]:[])];};
 const ageLine=o=>o.Old?`<p class="yr">${L(`Age ${esc(o.Old)}`,`${esc(o.Old)} año${+o.Old===1?"":"s"}`)}</p>`:"";
 /* A treasury (parts:[{id,map}]): several finished stories in one book. Its own spreads are [cover, title], then one spread before each story and one after the last.
    map says which of its answers each story's field gets ("=Dad" is a fixed one); a field that isn't in map takes the answer with the same key, or else the story's own example.

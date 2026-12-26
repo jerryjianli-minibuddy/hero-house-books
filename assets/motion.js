@@ -354,14 +354,16 @@ ready(()=>{
     const txt=info.querySelector(".hs-text"),[tK,tB,tS]=txt.children;
     /* pos = which book is in the middle, as a number that glides. A spring moves it, so a new target in mid-move bends the path instead of restarting it. */
     let pos=0,vel=0,target=0,soft=70,drag=null,moved=0,raf=0,last=0,cur=-1,u=300,W=1200,intro=reduce?1:0,grow=0,lit=false,over=false,inView=true,auto=!reduce,tx=0,ty=0,rx=0,ry=0;
+    /* gap = extra room around the middle book while it lies open; own = another script moves the books on (assets/inside.js) */
+    let gap=0,gapT=0,own=false;const tell=t=>stage.dispatchEvent(new CustomEvent(t));
     const wrap=d=>((d+n/2)%n+n)%n-n/2,at=p=>((Math.round(p)%n)+n)%n;
-    const size=()=>{W=stage.clientWidth;const phone=W<700;u=Math.round(phone?Math.min(W*.6,290):Math.max(230,Math.min(W*.27,innerHeight*.385,380)));stage.style.setProperty("--u",u+"px");};
-    const say=i=>{if(i===cur)return;cur=i;const it=items[i];txt.classList.remove("in");void txt.offsetWidth;tK.textContent=it.kind;tB.textContent=it.use;tS.textContent=`See ${it.name}`;txt.href=it.href;txt.classList.add("in");books.forEach((b,k)=>b.classList.toggle("mid",k===i));};
+    const size=()=>{W=stage.clientWidth;const phone=W<700;u=Math.round(phone?Math.min(W*.6,290):Math.max(230,Math.min(W*.27,innerHeight*(own?.345:.385),380)));stage.style.setProperty("--u",u+"px");};
+    const say=i=>{if(i===cur)return;cur=i;const it=items[i];txt.classList.remove("in");void txt.offsetWidth;tK.textContent=it.kind;tB.textContent=it.use;tS.textContent=`See ${it.name}`;txt.href=it.href;txt.classList.add("in");books.forEach((b,k)=>b.classList.toggle("mid",k===i));tell("hs-mid");};
     /* where a book stands, d places from the middle: 1 = right next to it */
     const mix=(a,b,t)=>a+(b-a)*t,LANES=[[0,1],[.93,.6],[1.53,.46],[2.02,.38]],lane=a=>{const i=Math.min(2,Math.floor(a)),t=Math.min(1,a-i);return[mix(LANES[i][0],LANES[i+1][0],t),mix(LANES[i][1],LANES[i+1][1],t)];};
     /* a wide or enlarged book in the middle pushes the others out, so they never touch */
     const wide=items.map(it=>(SHAPE[it.id]||[1])[0]);
-    const paint=()=>{const push=items.reduce((p,_,i)=>p+Math.max(0,1-Math.abs(wrap(i-pos)))*Math.max(0,wide[i]*(1+grow)-1)/2,0);books.forEach((b,i)=>{const d=wrap(i-pos),a=Math.abs(d),side=Math.sign(d),[lx,ls]=lane(a),mid=Math.max(0,1-a),op=Math.max(0,Math.min(1,2.9-a))*(a<.5?1:Math.min(1,intro*1.4));
+    const paint=()=>{const push=items.reduce((p,_,i)=>p+Math.max(0,1-Math.abs(wrap(i-pos)))*(Math.max(0,wide[i]*(1+grow)-1)/2+gap),0);books.forEach((b,i)=>{const d=wrap(i-pos),a=Math.abs(d),side=Math.sign(d),[lx,ls]=lane(a),mid=Math.max(0,1-a),op=Math.max(0,Math.min(1,2.9-a))*(a<.5?1:Math.min(1,intro*1.4));
         if(op<=0){b.style.visibility="hidden";return;}
         if(a<3.2)dress(b);
         const s=ls*(1+mid*grow)*(.94+.06*intro),x=side*(lx+push*Math.min(1,a))*u*intro,turn=-side*Math.min(1,a)*24+mid*ry;
@@ -373,19 +375,19 @@ ready(()=>{
       say(at(pos));};
     const loop=now=>{const dt=Math.min(.034,(now-(last||now))/1000);last=now;
       for(let k=0;k<2;k++){const h=dt/2;if(!drag){vel+=(soft*(target-pos)-2*Math.sqrt(soft)*vel)*h;pos+=vel*h;}}
-      const ease=1-Math.exp(-dt*9);intro+=(1-intro)*(1-Math.exp(-dt*3.6));grow+=((lit?.12:0)-grow)*ease;rx+=(tx-rx)*ease;ry+=(ty-ry)*ease;
-      const still=!drag&&Math.abs(target-pos)<.0006&&Math.abs(vel)<.002&&1-intro<.001&&Math.abs((lit?.12:0)-grow)<.0006&&Math.abs(tx-rx)+Math.abs(ty-ry)<.02;
-      if(still){pos=target;intro=1;}paint();if(still){raf=0;last=0;}else raf=requestAnimationFrame(loop);};
-    const kick=()=>{if(reduce){pos=target;vel=0;grow=lit?.12:0;paint();return;}if(!raf&&inView){last=0;raf=requestAnimationFrame(loop);}};
-    const go=(d,k=70)=>{soft=k;target=Math.round(target)+d;kick();},show=i=>go(Math.round(wrap(i-target)),46);
+      const ease=1-Math.exp(-dt*9);intro+=(1-intro)*(1-Math.exp(-dt*3.6));grow+=((lit?.12:0)-grow)*ease;gap+=(gapT-gap)*ease;rx+=(tx-rx)*ease;ry+=(ty-ry)*ease;
+      const still=!drag&&Math.abs(target-pos)<.0006&&Math.abs(vel)<.002&&1-intro<.001&&Math.abs((lit?.12:0)-grow)<.0006&&Math.abs(gapT-gap)<.002&&Math.abs(tx-rx)+Math.abs(ty-ry)<.02;
+      if(still){pos=target;intro=1;gap=gapT;}paint();if(still){raf=0;last=0;tell("hs-still");}else raf=requestAnimationFrame(loop);};
+    const kick=()=>{if(reduce){pos=target;vel=0;grow=lit?.12:0;gap=gapT;paint();tell("hs-still");return;}if(!raf&&inView){last=0;raf=requestAnimationFrame(loop);}};
+    const go=(d,k=70)=>{soft=k;target=Math.round(target)+d;tell("hs-move");kick();},show=i=>go(Math.round(wrap(i-target)),46);
     /* moves on by itself, slowly, until someone uses it */
-    setInterval(()=>{if(auto&&!over&&!lit&&!drag&&!document.hidden&&inView)go(1,16);},5200);
+    setInterval(()=>{if(auto&&!own&&!over&&!lit&&!drag&&!document.hidden&&inView)go(1,16);},5200);
     new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;if(inView)kick();else{cancelAnimationFrame(raf);raf=0;}})).observe(stage);
     info.querySelectorAll(".hs-arrow").forEach(b=>b.addEventListener("click",()=>{auto=false;go(+b.dataset.d);}));
     /* the book in the middle leans toward the mouse and opens its cover a little (style.css) */
     const front=e=>{const b=e.target.closest(".hs-book");return b&&books.indexOf(b)===cur;};
     stage.addEventListener("pointermove",e=>{
-      if(drag){const dx=e.clientX-drag.x,now=performance.now(),dt=Math.max(8,now-drag.t)/1000,k=dx/(u*.93);moved+=Math.abs(dx);pos-=k;vel=vel*.6-k/dt*.4;drag.x=e.clientX;drag.t=now;kick();return;}
+      if(drag){const dx=e.clientX-drag.x,now=performance.now(),dt=Math.max(8,now-drag.t)/1000,k=dx/(u*.93);if(!moved)tell("hs-move");moved+=Math.abs(dx);pos-=k;vel=vel*.6-k/dt*.4;drag.x=e.clientX;drag.t=now;kick();return;}
       if(e.pointerType!=="mouse"||reduce)return;const r=stage.getBoundingClientRect();ty=((e.clientX-r.left)/r.width-.5)*22;tx=-((e.clientY-r.top)/r.height-.5)*9;stage.classList.toggle("peek",!!front(e));kick();});
     stage.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")over=true;});
     stage.addEventListener("pointerleave",()=>{over=false;tx=ty=0;stage.classList.remove("peek");kick();});
@@ -403,6 +405,7 @@ ready(()=>{
       if(a.tagName==="BUTTON")a.addEventListener("click",()=>{light(id);off(6000);});});
     [stage,info].forEach(el=>{el.addEventListener("pointerenter",()=>clearTimeout(offT));el.addEventListener("pointerleave",()=>off(700));});
     size();paint();kick();
+    stage.hs={items,books,info,txt,go,mid:()=>cur,size:()=>({u,W}),gap:v=>{gapT=v;kick();},own:()=>{own=true;size();paint();},moving:()=>!!drag||Math.abs(target-pos)>.01,idle:()=>auto&&!over&&!lit&&!drag&&!document.hidden&&inView};tell("hs-ready");
     let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{size();paint();kick();},120);});
   }
 });

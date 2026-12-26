@@ -1343,9 +1343,10 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .big-words .page{font-size:calc(clamp(11px,3.5cqi,22px)*var(--fit,1))}
 .big-words .page p{line-height:1.42}
 .big-words .page .small{font-size:.74em}
-.night-book .page.goat-log{background:#f7efdc;color:#3b2f1c;font-family:var(--hand);font-size:calc(clamp(11px,3cqi,19px)*var(--fit,1));background-image:repeating-linear-gradient(transparent 0 1.55em,#d9cba8 1.55em calc(1.55em + 1px))}
+.night-book .page.goat-log{background:#f7efdc;color:#3b2f1c;font-family:var(--hand);font-size:calc(clamp(11px,3cqi,19px)*var(--fit,1));}
 .night-book .goat-log h4{font:700 1.45em/1.1 var(--hand);color:#8a2f1c;margin:0}
-.night-book .goat-log ul{list-style:none;margin:0;padding:0;display:grid;gap:.45em;line-height:1.22}
+/* the ruled lines belong to the list, one per line of writing, so they never run through a word */
+.night-book .goat-log ul{list-style:none;margin:0;padding:0;line-height:1.4em;background:repeating-linear-gradient(transparent 0 calc(1.4em - 1px),#d9cba8 calc(1.4em - 1px) 1.4em)}
 .night-book .goat-log b{display:block;color:#8a2f1c}
 .night-book .page.goat-log .sig{text-align:right;color:#3b2f1c;font-size:1.1em}
 .night-book .goat-qa .q{color:#f6d77a;font-style:italic;margin-top:.5em}

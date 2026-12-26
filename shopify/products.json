@@ -3444,6 +3444,62 @@
   }
  },
  {
+  "handle": "the-doctor-will-see-you-now",
+  "input": {
+   "title": "The Doctor Will See You Now",
+   "handle": "the-doctor-will-see-you-now",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "kids",
+    "parents",
+    "grandparents",
+    "dream jobs",
+    "book"
+   ],
+   "descriptionHtml": "<p>Your child is the doctor, and the whole town is in the waiting room, saying it&rsquo;s fine. The doctor finds where it hurts, every time. Only the pictures show who else has a sore knee, and who&rsquo;s being brave about it.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 3 to 8</strong></p><p>Children who play doctor are kind to everybody and never sit down. Here the doctor gets looked after, too, by the person who always does it.</p><h3>How it works</h3><ol><li><strong>Tell us a few things.</strong> Their name, girl or boy, their skin, who kisses it better at home, and what&rsquo;s on their favorite bandages.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud</li><li>Your child as the doctor, with the name everybody uses for doctors</li><li>A sore knee that children notice long before the nurse does</li><li>Eight kinds of bandages to pick from, dinosaurs to bears</li><li>The person who kisses it better at home, right when it counts</li><li>A checkup chart for the whole family</li><li>A photo on the first page, and another at the end, if you like</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does the child look like mine?</strong><br>You pick a girl or a boy, and the skin. It&rsquo;s a drawn picture, not a portrait.</p><p><strong>Are there shots or anything scary?</strong><br>No. There&rsquo;s one scraped knee, and it gets a kiss.</p><p><strong>Do I have to add photos?</strong><br>No. A spot you leave empty is left out, and our words stay in its place.</p><p><strong>Is it a book about going to the doctor?</strong><br>No, your child is the doctor.</p>",
+   "seo": {
+    "title": "The Doctor Will See You Now | Chimney Books",
+    "description": "A personalized book where your child is already the doctor, with a full waiting room, nine bandages, and one sore knee nobody has noticed."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/doctor-now.webp",
+     "alt": "The book Doctor Ada Will See You Now on a bedroom table beside a warm lamp, with a copy open to a photo of a girl with a toy stethoscope and the words Ada, whenever it hurts, come and find me",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "the-chef-says-it-needs-something",
   "input": {
    "title": "The Chef Says It Needs Something",

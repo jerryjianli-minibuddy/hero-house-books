@@ -81,35 +81,39 @@ const has=s=>!!SPORTS[s],look=v=>/^([gb][1-6]|m1|w1)[a-e]?$/.test(v||"")?v.slice
 const grown=v=>/^[mw]/.test(v),kids=Object.keys(HEADS).filter(k=>!grown(k));
 /* the made-up people in our example, already cut out: faces/<name>.webp */
 const FACES={
- dan:{r:.752,chin:.974,mid:.489,tall:1.311,tone:"rgb(220,172,132)"},
- zoe:{r:1.112,chin:.953,mid:.451,tall:1.385,tone:"rgb(217,169,128)"},
- mateo:{r:.947,chin:.976,mid:.502,tall:1.456,tone:"rgb(219,171,131)"},
- owen:{r:.802,chin:.976,mid:.483,tall:1.48,tone:"rgb(220,173,133)"},
- priya:{r:.954,chin:.954,mid:.504,tall:1.384,tone:"rgb(216,167,126)"},
- theo:{r:.817,chin:.976,mid:.468,tall:1.487,tone:"rgb(219,171,130)"},
- sam:{r:.803,chin:.974,mid:.499,tall:1.389,tone:"rgb(219,171,130)"},
- lily:{r:.877,chin:.953,mid:.475,tall:1.361,tone:"rgb(219,172,132)"},
- jamal:{r:.732,chin:.974,mid:.482,tall:1.37,tone:"rgb(203,151,111)"},
- nora:{r:1.162,chin:.953,mid:.495,tall:1.405,tone:"rgb(219,171,130)"},
- ava:{r:1.039,chin:.952,mid:.507,tall:1.348,tone:"rgb(219,171,131)"}};
-const lay=(f,k,c)=>`<i style="background:${c};-webkit-mask-image:url('${HERE}${f}-${k}.webp');mask-image:url('${HERE}${f}-${k}.webp')"></i>`;
+ dan:{r:.772,chin:1,mid:.489,tall:1.277,tone:"rgb(220,172,132)",neck:[222,170,151]},
+ zoe:{r:1.112,chin:.953,mid:.451,tall:1.385,tone:"rgb(217,169,128)",neck:[215,159,130]},
+ mateo:{r:.97,chin:1,mid:.502,tall:1.421,tone:"rgb(219,171,131)",neck:[224,169,135]},
+ owen:{r:.822,chin:1,mid:.483,tall:1.445,tone:"rgb(220,173,133)",neck:[225,175,156]},
+ priya:{r:.954,chin:.954,mid:.504,tall:1.384,tone:"rgb(216,167,126)",neck:[215,154,115]},
+ theo:{r:.836,chin:.999,mid:.468,tall:1.452,tone:"rgb(219,171,130)",neck:[213,170,156]},
+ sam:{r:.823,chin:.999,mid:.499,tall:1.356,tone:"rgb(219,171,130)",neck:[222,165,133]},
+ lily:{r:.877,chin:.953,mid:.475,tall:1.361,tone:"rgb(219,172,132)",neck:[221,168,140]},
+ jamal:{r:.75,chin:.999,mid:.482,tall:1.336,tone:"rgb(203,151,111)",neck:[174,116,93]},
+ nora:{r:1.162,chin:.953,mid:.495,tall:1.405,tone:"rgb(219,171,130)",neck:[219,168,147]},
+ ava:{r:1.039,chin:.952,mid:.507,tall:1.348,tone:"rgb(219,171,131)",neck:[225,168,136]}};
+const lay=(f,k,c,nk)=>`<i${nk?` data-neck="${nk}"`:""} style="background:${nk?shade(nk):c};-webkit-mask-image:url('${HERE}${f}-${k}.webp');mask-image:url('${HERE}${f}-${k}.webp')"></i>`;
 const head=v=>`${lay(v,"s",SKIN)}<img src="${HERE}${v.slice(0,2)}.webp" alt="">`;
 /* the name fills the chest: one line, or two when it is long and has a space */
 function shirt(team,t){const w=String(team).trim().toUpperCase().split(/\s+/),one=w.join(" ");let L=[one];if(one.length>8&&w.length>1){let best=1e9;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(" "),b=w.slice(i).join(" "),m=Math.max(a.length,b.length);if(m<best){best=m;L=[a,b];}}}
   const fs=Math.min(L.length>1?30:36,150/Math.max(...L.map(x=>[...x].reduce((s,c)=>s+(/[MW]/.test(c)?1.25:/[IJ1.' ]/.test(c)?.5:1),0))));
   return `<svg class="pl-nm" viewBox="0 0 100 100" aria-hidden="true" style="width:${(15.8/t.r/tall(t)).toFixed(1)}%;left:${t.shirt[0]*100}%;top:${t.shirt[1]*100}%">${L.map((x,i)=>`<text x="50" y="${(50+(i-(L.length-1)/2)*fs*1.02+fs*.35).toFixed(1)}" font-size="${fs.toFixed(1)}">${esc(x)}</text>`).join("")}</svg>`;}
-const spot=(t,hh,h)=>{const [x0,,x1,y1]=t.head,w=hh/t.r*h.r;return `left:${(((x0+x1)/2-w*h.mid)*100).toFixed(2)}%;top:${((y1+.008-hh*h.chin)*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;height:${(hh*100).toFixed(2)}%`;};
-const real=(t,h)=>spot(t,(t.head[3]-t.head[1])*Math.min(1.75,.925*h.tall),h);
+const spot=(t,hh,h,low)=>{const [x0,,x1,y1]=t.head,w=hh/t.r*h.r;return `left:${(((x0+x1)/2-w*h.mid)*100).toFixed(2)}%;top:${((y1+(low||.008)-hh*h.chin)*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;height:${(hh*100).toFixed(2)}%`;};
+const real=(t,h)=>spot(t,(t.head[3]-t.head[1])*Math.min(1.75,.925*h.tall),h,LOW);
+/* a real chin overlaps the neck. The neck has the face's own color, in the shade of the chin, and turns into the color of the arms further down */
+const LOW=.022,dim=(c,k)=>`rgb(${c.map(v=>Math.round(v*k)).join()})`;
+const neck=(t,d)=>{if(!d.neck)return "";const [x0,,x1,y1]=t.head,w=x1-x0;return [(x0+x1)/2,y1+LOW,w*.62,.075/(t.px/1321),dim(d.neck,.62),dim(d.neck,.86),d.tone].join("|");};
+const shade=s=>{const [x,y,a,b,p,q,r]=s.split("|"),c=v=>(v*100).toFixed(2)+"%";return `radial-gradient(ellipse ${c(a)} ${c(b)} at ${c(x)} ${c(y)},${p} 12%,${q} 48%,${r} 100%)`;};
 /* where the real head goes. The camera never stands on its head or reads backwards; n = tapping it adds that player's photo */
-const open=(t,p)=>{const [X0,Y0,X1,y1]=t.head,k=p.only?0:.09,x0=X0-k*(X1-X0),x1=X1+k*(X1-X0),y0=Y0-2*k*(y1-Y0),at=`left:${x0*100}%;top:${y0*100}%;width:${(x1-x0)*100}%;height:${(y1-y0)*100}%`,g=`<svg viewBox="0 0 100 126" aria-hidden="true"><path class="e" d="M50 3C76 3 97 36 97 70c0 32-21 53-47 53S3 102 3 70C3 36 24 3 50 3Z"/><g class="c"><path d="M30 52h9l5-8h12l5 8h9a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V58a6 6 0 0 1 6-6Z"/><path class="p" d="M50 59v20M40 69h20"/></g>${p.word?`<text x="50" y="107">Face</text>`:""}</svg>`;
+const open=(t,p)=>{const [X0,Y0,X1,y1]=t.head,k=p.only?0:.09,x0=X0-k*(X1-X0),x1=X1+k*(X1-X0),y0=Y0-2*k*(y1-Y0),at=`left:${x0*100}%;top:${(y0+(p.only?0:LOW))*100}%;width:${(x1-x0)*100}%;height:${(y1-y0)*100}%`,g=`<svg viewBox="0 0 100 126" aria-hidden="true"><path class="e" d="M50 3C76 3 97 36 97 70c0 32-21 53-47 53S3 102 3 70C3 36 24 3 50 3Z"/><g class="c"><path d="M30 52h9l5-8h12l5 8h9a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V58a6 6 0 0 1 6-6Z"/><path class="p" d="M50 59v20M40 69h20"/></g>${p.word?`<text x="50" y="107">Face</text>`:""}</svg>`;
   return p.tap?`<button type="button" class="pl-hd pl-open" data-ph="${esc(p.tap)}" aria-label="${esc(p.say||"Add the photo")}" style="${at}">${g}</button>`:`<div class="pl-hd pl-open" style="${at}">${g}</div>`;};
 /* p = {body, look, team, color, photo: url, flip, tap: the photo spot}. Fills the width of the box it's put in. */
-function player(p){const t=BODIES[p.body],v=look(p.look);let back="",front,skin=SKIN,wait="";
-  if(p.photo){const f=FACES[p.photo],d=f?Object.assign({src:`${HERE}faces/${p.photo}.webp`},f):window.HHHeads&&HHHeads.now(p.photo);if(d&&d.tone)skin=d.tone;if(!d)wait=` data-pl-skin="${esc(p.photo)}"`;front=d?`<div class="pl-hd" style="${real(t,d)}"><img src="${d.src}" alt=""></div>`:`<div class="pl-hd wait" data-pl-head="${esc(p.photo)}" data-pl-body="${p.body}" style="${spot(t,(t.head[3]-t.head[1])*1.2,{r:.8,mid:.5,chin:.97})}"><img src="${esc(p.photo)}" alt=""></div>`;if(!d)later();}
+function player(p){const t=BODIES[p.body],v=look(p.look);let back="",front,skin=SKIN,wait="",nk="";
+  if(p.photo){const f=FACES[p.photo],d=f?Object.assign({src:`${HERE}faces/${p.photo}.webp`},f):window.HHHeads&&HHHeads.now(p.photo);if(d&&d.tone){skin=d.tone;nk=neck(t,d);}if(!d)wait=` data-pl-skin="${esc(p.photo)}" data-pl-of="${p.body}"`;front=d?`<div class="pl-hd" style="${real(t,d)}"><img src="${d.src}" alt=""></div>`:`<div class="pl-hd wait" data-pl-head="${esc(p.photo)}" data-pl-body="${p.body}" style="${spot(t,(t.head[3]-t.head[1])*1.2,{r:.8,mid:.5,chin:.97})}"><img src="${esc(p.photo)}" alt=""></div>`;if(!d)later();}
   else if(!v)front=open(t,p);
   else{/* hair longer than the chin falls behind the shoulders */
     const h=HEADS[v],at=spot(t,h.px/t.px*.95,h),cut=((1-h.chin)*100-.9).toFixed(2);back=`<div class="pl-hd ly" style="${at}">${head(v)}</div>`;front=`<div class="pl-hd ly" style="${at};clip-path:inset(-5% -5% ${cut}% -5%)">${head(v)}</div>`;}
-  return `<div class="pl${p.flip?" flip":""}" style="aspect-ratio:${t.r}">${back}<div class="ly"${wait}>${lay(p.body,"s",skin)}${lay(p.body,"c",p.color)}<img src="${HERE}${p.body}.webp" alt=""></div>${p.team?shirt(p.team,t):""}${front}</div>`;}
+  return `<div class="pl${p.flip?" flip":""}" style="aspect-ratio:${t.r}">${back}<div class="ly"${wait}>${lay(p.body,"s",skin,nk)}${lay(p.body,"c",p.color)}<img src="${HERE}${p.body}.webp" alt=""></div>${p.team?shirt(p.team,t):""}${front}</div>`;}
 /* everybody together. l = players; a = width / height of the place; fold = the picture runs across two pages, and nobody may stand in the middle */
 function squad(l,sport,a,fold){const S=SPORTS[sport],n=l.length,W=a*100,rows=n>15?3:n>4?2:1,per=n/rows,h=Math.max(24,Math.min(rows>2?35:47,(W-24)/per*(rows>2?2.05:1.8))),feet=rows>2?[65,81,97]:rows>1?[96-Math.min(20,h*.45),96]:[94];
   /* evenly along the row; the coach gets more room, so that nobody stands in front of that face */
@@ -126,12 +130,12 @@ let due=null,busy=0;
 const lib=()=>window.HHHeads?Promise.resolve():lib.p||(lib.p=new Promise((y,n)=>{const s=document.createElement("script");s.src=HERE.replace(/players\/$/,"heads.js");s.onload=y;s.onerror=()=>{lib.p=null;n();};document.head.append(s);}));
 function later(){if(!due)due=setTimeout(()=>{due=null;fillIn();},30);}
 async function fillIn(){busy++;try{await lib();const u=[...new Set([...document.querySelectorAll("[data-pl-head]")].map(e=>e.dataset.plHead))];
-  for(const s of u){const d=await HHHeads.get(s).catch(()=>null);if(!d)continue;document.querySelectorAll("[data-pl-head]").forEach(e=>{if(e.dataset.plHead!==s)return;e.setAttribute("style",e.dataset.plBody?real(BODIES[e.dataset.plBody],d):only(d));e.classList.remove("wait");e.removeAttribute("data-pl-head");e.firstElementChild.src=d.src;});if(d.tone)document.querySelectorAll("[data-pl-skin]").forEach(e=>{if(e.dataset.plSkin===s){e.firstElementChild.style.background=d.tone;e.removeAttribute("data-pl-skin");}});}}catch(e){}busy--;}
+  for(const s of u){const d=await HHHeads.get(s).catch(()=>null);if(!d)continue;document.querySelectorAll("[data-pl-head]").forEach(e=>{if(e.dataset.plHead!==s)return;e.setAttribute("style",e.dataset.plBody?real(BODIES[e.dataset.plBody],d):only(d));e.classList.remove("wait");e.removeAttribute("data-pl-head");e.firstElementChild.src=d.src;});if(d.tone)document.querySelectorAll("[data-pl-skin]").forEach(e=>{if(e.dataset.plSkin===s){const i=e.firstElementChild,nk=neck(BODIES[e.dataset.plOf],d);i.style.background=nk?shade(nk):d.tone;if(nk)i.dataset.neck=nk;e.removeAttribute("data-pl-skin");}});}}catch(e){}busy--;}
 /* for the print page: all heads are in, and each layered drawing is one flat picture (a PDF moves masks a little) */
 async function ready(){for(let i=0;i<600&&(due||busy);i++)await new Promise(r=>setTimeout(r,100));const left=document.querySelectorAll("[data-pl-head]").length,kept={};
   const load=async u=>{const i=new Image();i.src=u;await i.decode();return i;},sheet=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c.getContext("2d");};
   for(const e of document.querySelectorAll(".pl .ly,.pl-face")){const im=e.querySelector("img"),c=[...e.querySelectorAll("i")];if(!c.length)continue;const key=im.src+c.map(x=>x.style.background).join();
-    if(!kept[key]){const b=await load(im.src),w=b.naturalWidth,h=b.naturalHeight,o=sheet(w,h);for(const x of c){const m=await load((x.style.maskImage||x.style.webkitMaskImage).replace(/^url\(["']?|["']?\)$/g,"")),t=sheet(w,h);t.drawImage(m,0,0,w,h);t.globalCompositeOperation="source-in";t.fillStyle=x.style.background;t.fillRect(0,0,w,h);o.drawImage(t.canvas,0,0);}o.drawImage(b,0,0);kept[key]=o.canvas.toDataURL("image/png");}
+    if(!kept[key]){const b=await load(im.src),w=b.naturalWidth,h=b.naturalHeight,o=sheet(w,h);for(const x of c){const m=await load((x.style.maskImage||x.style.webkitMaskImage).replace(/^url\(["']?|["']?\)$/g,"")),t=sheet(w,h);t.drawImage(m,0,0,w,h);t.globalCompositeOperation="source-in";const nk=x.dataset.neck;if(nk){const [cx,cy,a,b,p,q,r]=nk.split("|");t.fillStyle=r;t.fillRect(0,0,w,h);t.globalCompositeOperation="source-atop";t.save();t.translate(cx*w,cy*h);t.scale(a*w,b*h);const g=t.createRadialGradient(0,0,0,0,0,1);g.addColorStop(.12,p);g.addColorStop(.48,q);g.addColorStop(1,r);t.fillStyle=g;t.beginPath();t.arc(0,0,1,0,7);t.fill();t.restore();}else{t.fillStyle=x.style.background;t.fillRect(0,0,w,h);}o.drawImage(t.canvas,0,0);}o.drawImage(b,0,0);kept[key]=o.canvas.toDataURL("image/png");}
     c.forEach(x=>x.remove());im.src=kept[key];await im.decode();}
   return left;}
 /* the row of drawn heads on a card, for a family without a photo */

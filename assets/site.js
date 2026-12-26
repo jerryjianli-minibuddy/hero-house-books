@@ -204,7 +204,7 @@ function vars(g,given){
   /* "Grandpa Joe" counts by its first word, "Grand Pa Joe" by its first two; "Mom and Dad" is left to the menu */
   const man=(word="",pick)=>{const t=word.trim().split(/\s+/),w=/(^|\s)(and|&|y|\+)(\s|$)/i.test(word)?[]:[word.trim(),t[0],t.slice(0,2).join(" ")],she=w.some(x=>SHE.test(x));
     return !she&&(w.some(x=>HE.test(x))||/^A (grandfather|father|man)$/.test(pick));};
-  if(g.id==="disappear")for(const k of ["A","B"])o[k+"Img"]=man(String(o[k]).trim(),o[k+"Is"])?"dad":"mom";
+  if(g.id==="disappear")for(const k of ["A","B"]){o[k+"Img"]=man(String(o[k]).trim(),o[k+"Is"])?"dad":"mom";o.KidLook=o.Sex==="Boy"?"":"-girl";}
   if(g.id==="goat-reason")o.TuckImg=man(String(o.Tuck).trim(),o.TuckIs)?"dad":"mom";
   if(["has-feet","except","some-left","we-forgot","spell-it","stay-there","not-that-much"].includes(g.id)){
     const w={Girl:["she","her","hers"],Boy:["he","his","his"]}[o.Sex]||[o.Kid,o.Kid+"'s",o.Kid+"'s"];
@@ -1175,7 +1175,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12260740",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12260750",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1186,7 +1186,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12260740`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12260750`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

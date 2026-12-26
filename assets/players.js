@@ -71,7 +71,7 @@ function player(p){const t=BODIES[p.body],v=look(p.look,1),h=HEADS[v.slice(0,2)]
     back=`<div class="pl-hd ly${v.slice(0,2)==="g5"?" long":""}" style="${at}">${head(v)}</div>`;front=`<div class="pl-hd ly" style="${at};clip-path:inset(-5% -5% ${cut}% -5%)">${head(v)}</div>`;}
   return `<div class="pl${p.flip?" flip":""}" style="aspect-ratio:${t.r}">${back}<div class="ly">${lay(p.body,"s",SKIN[v[2]])}${lay(p.body,"c",p.color)}<img src="${HERE}${p.body}.webp" alt=""></div>${p.team?shirt(p.team,t):""}${front}</div>`;}
 /* everybody together. l = players; a = width / height of the place; fold = the picture runs across two pages, and nobody may stand in the middle */
-function squad(l,sport,a,fold){const S=SPORTS[sport],n=l.length,W=a*100,rows=n>15?3:n>4?2:1,per=n/rows,h=Math.max(24,Math.min(rows>2?40:47,(W-24)/per*(rows>2?2.05:1.8))),feet=rows>2?[68,82,96]:rows>1?[96-Math.min(20,h*.45),96]:[94];
+function squad(l,sport,a,fold){const S=SPORTS[sport],n=l.length,W=a*100,rows=n>15?3:n>4?2:1,per=n/rows,h=Math.max(24,Math.min(rows>2?35:47,(W-24)/per*(rows>2?2.05:1.8))),feet=rows>2?[65,81,97]:rows>1?[96-Math.min(20,h*.45),96]:[94];
   /* evenly along the row; the coach gets more room, so that nobody stands in front of that face */
   const even=(q,x0,x1)=>{if(q.length<2)return q.map(()=>(x0+x1)/2);const w=q.map(p=>p.coach&&rows>1?2.3:1),g=w.slice(1).map((v,i)=>(v+w[i])/2),t=g.reduce((a,b)=>a+b);let x=x0;return q.map((_,i)=>i?x+=g[i-1]*(x1-x0)/t:x);},k=Math.ceil(n/2),e=fold?17:12,X=fold?[...even(l.slice(0,k),e,W/2-12),...even(l.slice(k),W/2+12,W-e)]:even(l,e,W-e);
   const all=l.map((p,i)=>({p,i,x:X[i],row:(fold&&i>=k?i-k+(k%rows):i)%rows}));all.forEach(q=>{if(q.p.coach)q.row=0;});

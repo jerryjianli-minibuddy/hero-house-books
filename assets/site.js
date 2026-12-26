@@ -204,7 +204,7 @@ function vars(g,given){
   /* "Grandpa Joe" counts by its first word, "Grand Pa Joe" by its first two; "Mom and Dad" is left to the menu */
   const man=(word="",pick)=>{const t=word.trim().split(/\s+/),w=/(^|\s)(and|&|y|\+)(\s|$)/i.test(word)?[]:[word.trim(),t[0],t.slice(0,2).join(" ")],she=w.some(x=>SHE.test(x));
     return !she&&(w.some(x=>HE.test(x))||/^A (grandfather|father|man)$/.test(pick));};
-  if(g.id==="disappear")for(const k of ["A","B"])o[k+"Img"]=man(String(o[k]).trim(),o[k+"Is"])?"dad":"mom";
+  if(g.id==="disappear")for(const k of ["A","B"]){o[k+"Img"]=man(String(o[k]).trim(),o[k+"Is"])?"dad":"mom";o.KidLook=o.Sex==="Boy"?"":"-girl";}
   if(g.id==="goat-reason")o.TuckImg=man(String(o.Tuck).trim(),o.TuckIs)?"dad":"mom";
   if(["has-feet","except","some-left","we-forgot","spell-it","stay-there","not-that-much"].includes(g.id)){
     const w={Girl:["she","her","hers"],Boy:["he","his","his"]}[o.Sex]||[o.Kid,o.Kid+"'s",o.Kid+"'s"];
@@ -356,11 +356,40 @@ const SHELVES=[
  {id:"thanks",name:"Coaches, teachers & graduates",nav:"Coaches & teachers",line:"For the end of a season, a school year or a job.",pic:"thank-you-coach",show:7,lead:["thank-you-coach","everybodys-here","how-we-got-coach","tell-you-something","coach-rules","again","far-youve-come","from-all-of-us"],sets:["coach","teacher","graduation"],after:[["teacher","Teacher thank-you"],["farewell","Farewells"]]},
  {id:"memory",name:"In memory",line:"For a family missing somebody, on two legs or four.",pic:"in-loving-memory",lead:["in-loving-memory","our-pet"],sets:["memory"]}
 ];
-/* the header's own order. Coaches & teachers stands early because baseball teams are among the first customers (Jian, Dec 25); Grandparents left the header to make room, its shelf and tile stay */
-const MENU=["bedtime","birthday","parents","thanks","couples","art","baby","siblings"].map(id=>SHELVES.find(s=>s.id===id));
+/* The four big categories (Jian, Dec 25: "there should be only 4 big categories, under which we can see more collections"). They make the menu, the four tiles on the home page and the filter buttons.
+   in = the shelves inside, in the order shown; a shelf without books stays out by itself. parts = collections that are only a part of one shelf: [name, `set` in gifts.js].
+   A category with one collection is a plain link to it. New collections (birthdays by age, a coach's sport) go in here, never as a fifth category. Art gallery stays near the top of Kids: Jian looked for it twice. */
+const GROUPS=[
+ {id:"birthday",name:"Birthdays",pic:"the-year-you-were",in:["birthday"]},
+ {id:"for-kids",name:"Kids",pic:"goat-reason",in:["bedtime","art","siblings","hard-things","jobs","fairy-tales"]},
+ {id:"for-family",name:"Family",pic:"grandpas-stories",in:["parents","couples","grandparents","baby","family","pets","memory"]},
+ {id:"thanks",name:"Coaches & teachers",pic:"thank-you-coach",in:["thanks"],parts:[["Coaches","coach"],["Teachers","teacher"],["Graduates","graduation"]]}
+];
 /* from-all-of-us shares a set with a family book, but it is for a coworker or a coach */
 const homeShelf=g=>g.id==="from-all-of-us"?"thanks":(SHELVES.find(s=>s.sets&&s.sets.includes(g.set))||SHELVES.find(s=>s.has&&s.has(g))||SHELVES.find(s=>s.id==="family")).id;
 const onShelf=s=>{const l=s.lead.map(id=>G.find(g=>g.id===id)).filter(Boolean);return l.concat(G.filter(g=>homeShelf(g)===s.id&&!l.includes(g)));};
+/* the collections of a big category: {name, shelf, href}. On the home page the links stay on the page. */
+const homeUrl=h=>`${document.getElementById("shelves-a")?"":root+"index.html"}${h}`;
+const collections=c=>c.parts?c.parts.map(([name,set])=>({name,shelf:c.in[0],href:homeUrl(`?for=${set}#gifts`)})):c.in.map(id=>SHELVES.find(s=>s.id===id)).filter(s=>s&&onShelf(s).length).map(s=>({name:s.nav||s.name,shelf:s.id,href:homeUrl("#"+s.id)}));
+const menu=()=>GROUPS.map(c=>{const l=collections(c);return l.length<2?`<a href="${l[0].href}" data-shelf="${l[0].shelf}">${esc(c.name)}</a>`:
+  `<div class="nav-g"><button type="button" aria-expanded="false" aria-controls="nav-${c.id}" data-shelf="${l[0].shelf}">${esc(c.name)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="nav-p" id="nav-${c.id}" hidden><div class="nav-l">${l.map(x=>`<a href="${x.href}" data-shelf="${x.shelf}">${esc(x.name)}</a>`).join("")}<a class="nav-all" href="${homeUrl("#gifts")}">All books</a></div></div></div>`;}).join("")+`<a class="nav-all" href="${homeUrl("#gifts")}">All books</a>`;
+/* the row of collections under a big category: opens with a tap, a click, Enter, or by resting the mouse on it. Escape, a tap elsewhere or leaving it closes it. */
+function menuWork(){
+  const head=document.querySelector(".site-head"),gs=[...head.querySelectorAll(".nav-g")];if(!gs.length)return;
+  let t=0,byMouse=0;const now=()=>gs.find(g=>!g.lastElementChild.hidden);
+  const set=(g,on)=>{g.lastElementChild.hidden=!on;g.firstElementChild.setAttribute("aria-expanded",on);},open=g=>{clearTimeout(t);gs.forEach(x=>set(x,x===g));};
+  gs.forEach(g=>{const b=g.firstElementChild;
+    /* a click right after the mouse opened it must not close it again */
+    b.addEventListener("click",()=>{clearTimeout(t);if(now()===g&&Date.now()-byMouse>600)open(null);else open(g);});
+    b.addEventListener("pointerenter",e=>{if(e.pointerType!=="mouse")return;clearTimeout(t);t=setTimeout(()=>{if(now()!==g)byMouse=Date.now();open(g);},now()?140:90);});
+    g.lastElementChild.addEventListener("pointerenter",()=>clearTimeout(t));
+    g.addEventListener("click",e=>{if(e.target.closest("a"))open(null);});});
+  head.addEventListener("pointerleave",e=>{if(e.pointerType!=="mouse")return;clearTimeout(t);t=setTimeout(()=>open(null),350);});
+  head.querySelectorAll(".nav>a,.brand").forEach(a=>a.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){clearTimeout(t);t=setTimeout(()=>open(null),200);}}));
+  head.addEventListener("focusout",e=>{const g=now();if(g&&e.relatedTarget&&!g.contains(e.relatedTarget))open(null);});
+  document.addEventListener("keydown",e=>{const g=now();if(e.key==="Escape"&&g){const f=g.contains(document.activeElement);open(null);if(f)g.firstElementChild.focus();}});
+  document.addEventListener("pointerdown",e=>{if(now()&&!head.contains(e.target))open(null);});
+}
 
 /* ---------- page chrome ---------- */
 function chrome(){
@@ -372,8 +401,8 @@ function chrome(){
   <nav class="nav" aria-label="Menú"><a href="${root}es.html#libros">Todos los libros</a><a class="nav-hide" href="${root}es.html#como">Cómo funciona</a><a class="lang-sw" href="${enUrl}" lang="en" hreflang="en">English</a></nav><a class="nav-cta" href="${root}es.html#libros">Empieza tu libro</a></div></header>`:`<div class="testbar">Test site.<span class="ob-more"> Every person, quote, drawing and photo here is made up, and nothing is for sale yet.</span><span class="ob-short"> Nothing is for sale yet.</span></div>
   <div class="offerbar">${HI?`<b>${HI.hi}.</b> ${OFFER}.`:`<b>${OFFER}.</b>`}<span class="ob-more"> One for Mom, one for Grandma. No code needed.</span></div>
   <header class="site-head"><div class="wrap"><a class="brand" href="${root}index.html">${logo}${logoWord}</a>
-  <nav class="nav" aria-label="Main">${MENU.map(s=>`<a href="${root}index.html#${s.id}">${s.nav}</a>`).join("")}<a href="${root}index.html#gifts">All books</a></nav>${SHOP&&+localStorage.getItem("hh-cart")?`<a class="nav-cta nav-order" href="${root}cart.html">Your order (${+localStorage.getItem("hh-cart")})</a>`:""}<a class="nav-cta" href="${root}choose.html">Start<span class="cta-more"> your book</span></a></div></header>`;
-  document.body.prepend(...head.childNodes);
+  <nav class="nav" aria-label="Main">${menu()}</nav>${SHOP&&+localStorage.getItem("hh-cart")?`<a class="nav-cta nav-order" href="${root}cart.html">Your order (${+localStorage.getItem("hh-cart")})</a>`:""}<a class="nav-cta" href="${root}choose.html">Start<span class="cta-more"> your book</span></a></div></header>`;
+  document.body.prepend(...head.childNodes);menuWork();
   const foot=document.createElement("footer");foot.className="site-foot";
   foot.innerHTML=ES?`<div class="wrap"><div class="foot-grid"><div class="foot-brand"><span class="brand">${logo}${logoWord}</span><p>Libros que tienen de protagonista a quien más quieres.</p></div>
    <div><h4>Libros</h4><ul><li><a href="${root}es.html#libros">Todos los libros</a></li><li><a href="${root}es.html#como">Cómo funciona</a></li><li><a href="${root}index.html">English</a></li></ul></div>
@@ -555,12 +584,17 @@ function home(){
   const q=document.getElementById("quote-art");if(q)q.innerHTML=img("fridge-gallery","A fridge covered in children's drawings, with an open hardcover book of the same drawings on the counter below");
   const box=document.querySelector("#gifts .chips");
   if(!box)return;
-  box.innerHTML=[["all","Everyone"],...SHELVES.filter(s=>s.extra||onShelf(s).length).map(s=>[s.id,s.name]),["ready","Ready-made"],["made","Made for you"]].map(([t,n])=>`<button type="button" data-tag="${t}" aria-pressed="false">${esc(n)}</button>`).join("");
-  const chips=box.querySelectorAll("button"),shelved=Object.fromEntries(SHELVES.map(s=>[s.id,onShelf(s).map(g=>g.id)])),OLD={partner:"couples",coworkers:"thanks"},cardId=k=>k.getAttribute("href").match(/([\w-]+)\.html/)[1];
+  /* the big categories; tap one and its collections show in a second row */
+  const shelved=Object.fromEntries(SHELVES.map(s=>[s.id,onShelf(s).map(g=>g.id)])),OLD={partner:"couples",coworkers:"thanks",kids:"for-kids"},cardId=k=>k.getAttribute("href").match(/([\w-]+)\.html/)[1],SUB={};
+  GROUPS.forEach(c=>{SUB[c.id]=c.parts?c.parts.map(([n,t])=>[t,n]):c.in.filter(id=>shelved[id].length).map(id=>[id,SHELVES.find(s=>s.id===id).name]);if(!shelved[c.id])shelved[c.id]=c.in.flatMap(id=>shelved[id]);(c.parts||[]).forEach(([,t])=>{shelved[t]=G.filter(g=>g.set===t).map(g=>g.id);});});
+  const chip=([t,n])=>`<button type="button" data-tag="${t}" aria-pressed="false">${esc(n)}</button>`;
+  box.innerHTML=[["all","Everyone"],...GROUPS.map(c=>[c.id,c.name]),["ready","Ready-made"],["made","Made for you"]].map(chip).join("");
+  GROUPS.forEach(c=>{if(SUB[c.id].length>1)box.insertAdjacentHTML("beforeend",`<div class="chips sub" data-of="${c.id}" role="group" aria-label="${esc(c.name)}" hidden>${SUB[c.id].map(chip).join("")}</div>`);});
+  const chips=box.querySelectorAll("button"),subs=[...box.querySelectorAll(".sub")];
   const fits=(k,t)=>shelved[t]?shelved[t].includes(cardId(k)):k.dataset.tags.split(" ").includes(t);
   /* the first dozen, with the rest one tap away; a filter always shows everything that fits it */
   const FIRST=12,moreBtn=document.getElementById("grid-more");let allShown=false,tag="all";
-  const filter=t=>{tag=t;chips.forEach(x=>x.setAttribute("aria-pressed",x.dataset.tag===t));const cards=[...grid.querySelectorAll(".card")];cards.forEach((k,i)=>k.hidden=t==="all"?!allShown&&i>=FIRST:!fits(k,t));
+  const filter=t=>{tag=t;const of=subs.find(x=>x.dataset.of===t||x.querySelector(`[data-tag="${t}"]`));subs.forEach(x=>x.hidden=x!==of);chips.forEach(x=>x.setAttribute("aria-pressed",x.dataset.tag===t||!!of&&x.dataset.tag===of.dataset.of));const cards=[...grid.querySelectorAll(".card")];cards.forEach((k,i)=>k.hidden=t==="all"?!allShown&&i>=FIRST:!fits(k,t));
     if(moreBtn){moreBtn.hidden=t!=="all"||allShown||cards.length<=FIRST;moreBtn.textContent=`Show all ${cards.length} books`;}};
   if(moreBtn)moreBtn.addEventListener("click",()=>{allShown=true;filter(tag);const c=grid.querySelectorAll(".card")[FIRST];if(c)c.focus({preventScroll:true});});
   filter("all");
@@ -569,7 +603,7 @@ function home(){
   chips.forEach(c=>c.addEventListener("click",()=>filter(c.dataset.tag)));
   /* ?for=kids#gifts (from the header and the "who is it for" tiles) opens the catalog already filtered */
   const ask=new URLSearchParams(location.search).get("for"),pre=OLD[ask]||ask;
-  if(pre==="kids"||pre&&[...chips].some(c=>c.dataset.tag===pre))filter(pre);
+  if(pre&&[...chips].some(c=>c.dataset.tag===pre))filter(pre);
   document.querySelectorAll('a[href^="?for="]').forEach(a=>a.addEventListener("click",e=>{const t=new URLSearchParams(a.getAttribute("href").split("#")[0].slice(1)).get("for");if(!t)return;e.preventDefault();filter(t);history.replaceState(null,"",`?for=${t}#gifts`);document.getElementById("gifts").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}));
   tryIt();
 }
@@ -582,7 +616,7 @@ function shelfCard(g,ages){const a=ages&&agesOf(g);
 function shelves(){
   const nav=document.getElementById("kinds-nav"),A=document.getElementById("shelves-a"),B=document.getElementById("shelves-b");if(!nav||!A||!B)return;
   const all=SHELVES.map(s=>({s,l:onShelf(s)})).filter(x=>x.l.length);
-  nav.innerHTML=all.map(({s,l})=>`<a href="#${s.id}"><img src="${root}assets/img/${s.pic}-sm.webp" alt="" width="640" height="480"><b>${esc(s.name)}</b><small>${[`${l.length} ${l.length===1?"book":"books"}`,...(s.extra||[]).map(x=>x.count)].join(", ")}</small></a>`).join("");
+  nav.innerHTML=GROUPS.map(c=>{const l=collections(c);return `<div class="h-kind"><a class="h-kind-top" href="${l.length<2||c.parts?homeUrl("#"+c.in[0]):`?for=${c.id}#gifts`}"><img src="${root}assets/img/${c.pic}-sm.webp" alt="" width="640" height="480"><b>${esc(c.name)}</b></a>${l.length<2?`<p>${esc(SHELVES.find(x=>x.id===c.in[0]).line)}</p>`:`<ul>${l.map(x=>`<li><a href="${x.href}">${esc(x.name)}</a></li>`).join("")}</ul>`}</div>`;}).join("");
   const row=({s,l})=>{const top=l.slice(0,s.show||3);
     return `<section class="h-shelf h-wide${s.ages?" big":""}" id="${s.id}" aria-labelledby="${s.id}-h"><div class="s-head"><h2 id="${s.id}-h">${esc(s.name)}</h2><p>${esc(s.line)}</p>
      ${s.ages?`<div class="chips s-ages" role="group" aria-label="Age">${s.ages.map(([a,b],i)=>`<button type="button" data-band="${i}" aria-pressed="false">${a} to ${b}</button>`).join("")}</div>`:""}
@@ -1141,7 +1175,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12260720",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=122607506",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1152,7 +1186,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12260720`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=122607506`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

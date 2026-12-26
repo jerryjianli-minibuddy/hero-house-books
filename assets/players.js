@@ -40,13 +40,26 @@ const BODIES={
  sc4:{head:[.3064,.0152,.6978,.2853],px:1318,shirt:[.5014,.4408],r:.5447},
  sc5:{head:[.2899,.0152,.7209,.286],px:1318,shirt:[.5092,.4439],r:.4947},
  sc6:{head:[.3914,.0615,.8228,.3189],px:1383,shirt:[.6055,.4751],r:.4693},
+ fb1:{head:[.4361,.0152,.8352,.286],px:1318,shirt:[.6364,.4272],r:.534},
+ fb2:{head:[.2978,.0149,.7022,.2798],px:1344,shirt:[.4993,.4167],r:.5173,up:3},
+ fb3:{head:[.3535,.0152,.74,.286],px:1318,shirt:[.5502,.4234],r:.5513},
+ fb4:{head:[.3595,.0152,.7855,.2853],px:1318,shirt:[.571,.4211],r:.502},
+ fb5:{head:[.3617,.0152,.8135,.2853],px:1318,shirt:[.5916,.4287],r:.472},
+ fb6:{head:[.3783,.0449,.7903,.3066],px:1360,shirt:[.5806,.4434],r:.5013},
+ vb1:{head:[.4202,.0152,.81,.2853],px:1318,shirt:[.6061,.4355],r:.5473},
+ vb2:{head:[.2968,.0149,.7017,.2798],px:1344,shirt:[.5029,.4323],r:.5167,up:3},
+ vb3:{head:[.3223,.0152,.7283,.286],px:1318,shirt:[.5101,.4279],r:.5253},
+ vb4:{head:[.2732,.0152,.7301,.286],px:1318,shirt:[.4992,.4416],r:.4667},
+ vb5:{head:[.3413,.0152,.8183,.286],px:1318,shirt:[.584,.4431],r:.4467},
+ vb6:{head:[.4006,.0525,.8303,.3129],px:1371,shirt:[.6131,.4675],r:.4773},
  cm:{head:[.3276,.0122,.795,.3085],px:1313,shirt:[.5652,.4577],r:.4907},
  cw:{head:[.2655,.0122,.8,.3085],px:1313,shirt:[.5274,.4524],r:.43}};
 /* what is drawn for each sport */
 /* pack = poses with both hands low, for a team in three rows, so nobody hides a face behind them */
 const BALL={pose:["bb1","bb2","bb3","bb4","bb5","bb6"],pack:["bb4","bb1","bb2"],place:"baseball-field"},SPORTS={Baseball:BALL,Softball:BALL,"T-ball":BALL,
  Basketball:{pose:["bk1","bk2","bk3","bk4","bk5","bk6"],pack:["bk6","bk3","bk5"],place:"basketball-court"},
- Soccer:{pose:["sc1","sc2","sc3","sc4","sc6","sc5"],pack:["sc1","sc3","sc5"],place:"soccer-field"}};
+ Soccer:{pose:["sc1","sc2","sc3","sc4","sc6","sc5"],pack:["sc1","sc3","sc5"],place:"soccer-field"},
+ Football:{pose:["fb1","fb2","fb3","fb4","fb5","fb6"],pack:["fb4","fb5","fb3"],place:"football-field"}};
 /* all bodies are drawn at one scale; a ball over the head makes the picture taller, not the player smaller */
 const tall=t=>t.px/1321;
 const SKIN={a:"#f3d2a7",b:"#e3b184",c:"#c58a5c",d:"#8d5a3b",e:"#5f3a28"},SKINS={a:"light",b:"light tan",c:"tan",d:"brown",e:"dark brown"};

@@ -1,10 +1,10 @@
-/* PREVIEW, not on the live home page yet (preview-home.html). Jian, Dec 26, 2026: "people being able to see the personalized content is very important too",
-   then "the book cover should be the bigger part", and on You're Welcome's empty photo frame: "One stone, two birds. Because your photo part can show parents that it's customizable."
-   So the covers stay closed and large, and the cover itself shows what the family gives: the name has a dotted outline and changes, and a cover with a real photo or drawing spot says so.
+/* The opening screen's covers show what the family gives (Jian, Dec 26, 2026: "your photo part can show parents that it's customizable").
+   The covers stay closed and large. The name on the middle one has a dotted outline and changes to another name and back, a name typed in the box goes on all of them,
+   and a cover with a real spot for a photo or a drawing says so. Moving the books stays in motion.js (stage.hs).
    spread() draws real inside pages for the shop photos (tools/mockup/flat-spread.mjs). */
 (()=>{
 const stage=document.getElementById("float-stage"),P=window.HHPrint;
-if(!document.body.dataset.look||!stage||!P)return;
+if(!stage||!P)return;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,B="assets/books/",YW=B+"youre-welcome/";
 /* at = which open pages, name = the field the box fills, mark = fields shown in yellow, keep = the page a phone shows whole (l or r), eg = our sample photo for an empty photo spot, chip = what the picture is */
 const PAGE={
@@ -26,12 +26,12 @@ const PAGE={
   "goodnight":{at:"end",name:"Kid",mark:["Kid"],keep:"l",eg:YW+"eg-quiet.webp"}
 };
 const esc=P.site.esc,gift=id=>P.gift(id);
-let typed="";
+const NM=window.HHName;let typed=NM.name();
 const givenOf=id=>{const s=PAGE[id],t=typed.trim();return !t||!s?{}:{[s.name]:id==="how-we-got-coach"&&!/^coach\b/i.test(t)?"Coach "+t:t};};
 
 /* ---------- the four books with their own page layouts load when they are needed ---------- */
 const got={},load=src=>got[src]||(got[src]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.append(s);}));
-const OWN=new Set(["in-my-words","grandpas-stories","how-we-got-coach","fridge-gallery"]);
+const OWN=new Set(["each-other","in-my-words","grandpas-stories","how-we-got-coach","fridge-gallery"]);
 const ready=id=>!OWN.has(id)?Promise.resolve():Promise.all([load("assets/book.js"),id==="how-we-got-coach"?load("assets/team.js"):0]).then(()=>load(`${B}${id}/book.js`));
 
 /* ---------- yellow marker over the family's own words ---------- */
@@ -46,7 +46,7 @@ const wrap=q=>{if(q.closest("mark")||q.querySelector("mark"))return;const k=docu
 /* ---------- one open spread as HTML, fitted off screen so the 3D turn can't disturb the measuring ---------- */
 const bench=document.createElement("div");bench.className="io-bench";bench.setAttribute("aria-hidden","true");bench.inert=true;document.body.append(bench);
 async function spread(id,w,h){await ready(id);if(document.fonts)await document.fonts.ready;
-  const g=gift(id),s=PAGE[id],base=`${B}${id}/`,given=givenOf(id),el=document.createElement("div");let o,vals;el.style.cssText=`width:${w*2}px;--ph:${h}px`;
+  const g=gift(id),s=PAGE[id],base=`${B}${id}/`,given={...givenOf(id),...s.given},el=document.createElement("div");let o,vals;el.style.cssText=`width:${w*2}px;--ph:${h}px`;
   const K=OWN.has(id)&&window.HHBooks&&HHBooks[id];
   if(K){o=P.vars(g,given);const own=P.ownPages(g),k=HHBook.shape(K,o,own),st=(k.styles||HHBook.STYLES)[0][0];el.className="io-sp hb";el.innerHTML=`<div class="hb-book hb-${st}">${HHBook.spreadHtml(k,s.at,o,{book:k,base,photos:[],own,style:st})}</div>`;bench.append(el);HHBook.fit(el);}
   else{o=P.storyVars(g,given);const S=s.at==="end"?[{end:"photo"},{end:"words"}]:s.at==="first"?[{ded:1},P.storySpreads(g,o)[0][1]]:P.storySpreads(g,o)[s.at];el.className="io-sp "+P.storyCls(g,S)+"";el.innerHTML=`<div class="spread">${S.map(p=>P.storyPage(g,o,p,base)).join("")}</div>`;bench.append(el);P.storyFit(el);}
@@ -62,7 +62,7 @@ async function spread(id,w,h){await ready(id);if(document.fonts)await document.f
 
 /* ---------- the covers ---------- */
 /* say = the sample's names as the cover prints them, alt = what they change to for a moment, name = the field the box fills if it isn't PAGE's,
-   slip = [words, left, top, tilt] on a spot the family really fills, line = names this cover doesn't print yet (if Jian says yes: coverBy in gifts.js) */
+   slip = [words, left, top, tilt] on a spot the family really fills, line = the small line under the title (coverBy in gifts.js) */
 const COVER={
   "goat-reason":{say:"Nora",alt:"Ella"},
   "in-my-words":{say:"Leo",alt:"Max",slip:["Your child’s drawing",64,96,-2]},
@@ -80,8 +80,8 @@ const COVER={
 };
 function start(){
   const hs=stage.hs,{items,books,info}=hs;
-  const bar=document.createElement("form");bar.className="io-name";bar.innerHTML=`<label for="io-in">Try a name</label><input id="io-in" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Nora">`;stage.before(bar);
-  const input=bar.querySelector("input");bar.addEventListener("submit",e=>{e.preventDefault();input.blur();});
+  const bar=document.createElement("form");bar.className="io-name";bar.innerHTML=`<label for="io-in">Try a name</label><input id="io-in" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Nora"><button type="button" class="io-x" aria-label="Clear the name" hidden>&#215;</button>`;stage.before(bar);
+  const input=bar.querySelector("input"),x=bar.querySelector(".io-x");input.value=typed;bar.addEventListener("submit",e=>{e.preventDefault();input.blur();});
   const covers=items.map((it,i)=>{const c=COVER[it.id];if(!c)return null;const f=books[i].querySelector(".front"),h=f.querySelector("b"),in1=document.createElement("span");in1.append(...h.childNodes);h.append(in1); /* one box, so a title split by the outline still breaks its lines the same way */
     if(c.line)f.querySelector("b").insertAdjacentHTML("beforeend",`<small class="io-line">${esc(c.line)}</small>`);
     if(c.down){f.style.setProperty("--down",c.down);f.style.background=c.bg;}
@@ -90,28 +90,30 @@ function start(){
     const w=document.createTreeWalker(f,NodeFilter.SHOW_TEXT),t=[],spots=[];while(w.nextNode())if(w.currentNode.data.includes(c.say))t.push(w.currentNode);
     t.forEach(n=>{const at=n.data.indexOf(c.say),s=document.createElement("span");s.className="io-nm";s.textContent=c.say;const rest=n.splitText(at);rest.data=rest.data.slice(c.say.length);const w=document.createElement("span"),end=/^\S*/.exec(rest.data)[0];w.className="io-w"+(c.say.includes(" ")?"":" one");rest.data=rest.data.slice(end.length);w.append(s,end);rest.before(w);spots.push(s);}); /* w keeps the comma or the ’s with its name */
     const g=gift(it.id),field=c.name||PAGE[it.id].name,def=(g.fields.find(x=>x.k===field)||{}).def||"";
-    return {id:it.id,c,g,field,def,spots,f,href:it.href};});
+    return {id:it.id,c,g,field,def,spots,f};});
   const given=c=>{const t=typed.trim();return !t?null:{[c.field]:c.id==="how-we-got-coach"&&!/^coach\b/i.test(t)?"Coach "+t:t};};
   /* the box fills one name; a line that holds two names keeps the other one */
-  const names=()=>covers.forEach((c,i)=>{if(!c)return;const v=given(c),n=v&&v[c.field];
+  const both=(c,n)=>{const re=new RegExp(`(?<![\\p{L}])(${rx(c.def)}|${rx(n)})(?![\\p{L}])`,"gu");return c.c.say.replace(re,w=>w===c.def?n:c.def);}; /* June, on "Nora, Sam and June": June, Sam and Nora */
+  const names=()=>{x.hidden=!typed.trim();covers.forEach(c=>{if(!c)return;const v=given(c),n=v&&v[c.field];
     c.f.querySelectorAll(".io-was").forEach(s=>{s.textContent=s.dataset.was;s.classList.remove("io-was");});
-    c.spots.forEach(s=>{s.textContent=n&&c.c.say.includes(c.def)?c.c.say.replace(c.def,n):c.c.say;});
+    c.spots.forEach(s=>{s.textContent=n&&c.c.say.includes(c.def)?both(c,n):c.c.say;});
     /* the box's name can also stand outside the outline: "Told by Grandpa Walt, for Noah" */
     if(n&&!c.c.say.includes(c.def)){const w=document.createTreeWalker(c.f,NodeFilter.SHOW_TEXT);let x;while((x=w.nextNode()))if(c.def&&x.data.includes(c.def)){const s=document.createElement("span");s.className="io-was";s.dataset.was=c.def;s.textContent=n;const r=x.splitText(x.data.indexOf(c.def));r.data=r.data.slice(c.def.length);r.before(s);break;}}
-    c.f.classList.toggle("io-long",!!n&&n.length>8);items[i].href=n?P.site.giftUrl(c.g,v):c.href;if(i===hs.mid())info.querySelector(".hs-text").href=items[i].href;});
+    c.f.classList.toggle("io-long",!!n&&n.length>8);});};
   /* the middle book shows once that its name is not fixed: another family's name, and back */
   let t=[],turned=-1;const stop=()=>{t.forEach(clearTimeout);t=[];if(turned>=0){const c=covers[turned];c.spots.forEach(s=>s.classList.remove("io-out"));turned=-1;names();}};
   const swap=(c,words)=>{c.spots.forEach(s=>s.classList.add("io-out"));t.push(setTimeout(()=>c.spots.forEach(s=>{s.textContent=words;s.classList.remove("io-out");}),200));};
   const demo=()=>{stop();const i=hs.mid(),c=covers[i];if(!c||reduce||typed.trim()||document.activeElement===input)return;turned=i;t.push(setTimeout(()=>swap(c,c.c.alt),900),setTimeout(()=>swap(c,c.c.say),2700));};
   let seen=-1;stage.addEventListener("hs-mid",()=>{stop();seen=-1;});stage.addEventListener("hs-still",()=>{if(seen!==hs.mid()){seen=hs.mid();demo();}});
-  const hold=()=>hs.hold(document.activeElement===input||!!typed.trim());
+  const hold=()=>hs.hold(document.activeElement===input); /* the books stand still while somebody types, then they move on with the name */
   input.addEventListener("focus",()=>{stop();hold();});input.addEventListener("blur",hold);
-  input.addEventListener("input",()=>{stop();typed=input.value.replace(/[<>{}]/g,"");names();hold();});
-  names();demo();
+  input.addEventListener("input",()=>{stop();typed=input.value.replace(/[<>{}]/g,"");NM.set(typed);names();hold();});
+  x.addEventListener("click",()=>{stop();input.value=typed="";NM.clear();names();input.focus();});
+  /* typed further down the page, in another tab, or before coming back with the Back button */
+  const again=()=>{const n=NM.name();if(document.activeElement===input||n===typed)return;stop();input.value=typed=n;names();hold();};
+  document.addEventListener("hh-name",again);addEventListener("storage",again);addEventListener("pageshow",e=>{if(e.persisted)again();});
+  names();hold();demo();
 }
 window.HHInside={PAGE,spread};
-/* two shop photos in the old arrangement, with the open book on a personal page (tools/mockup/flat-spread.mjs and make-mockup.py) */
-const OPEN=/assets\/img\/(eight-oh-one|goodnight)(-sm)?\.webp/,shop=()=>document.querySelectorAll("img").forEach(i=>{const u=i.getAttribute("src")||"";if(OPEN.test(u))i.src=u.replace(OPEN,"assets/img/open/$1$2.webp");});
-if(document.body.dataset.look==="inside"){shop();new MutationObserver(shop).observe(document.getElementById("app"),{childList:true,subtree:true});}if(document.body.dataset.look!=="inside")return;
 if(stage.hs)start();else stage.addEventListener("hs-ready",start,{once:true});
 })();

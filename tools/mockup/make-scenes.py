@@ -1,5 +1,6 @@
 """Product photos for the made-for-you books: puts a book's real cover and one real spread into its photo (dock, rug, party table, ...).
 Run: python3 tools/mockup/make-scenes.py <book> <photo> <cover.pdf> <interior.pdf> <out>   (add --outline to see the traced lines)
+To change only the open pages of a photo already made (the books in O): python3 tools/mockup/make-scenes.py <book> <that photo> keep <spread.png from flat-spread.mjs> <out>
 The PDFs come from tools/print/print.html (the finished example). Needs opencv, scipy, numpy and pdftoppm.
 Every line below was traced once on that book's photo at 1152 x 864. (ox, X, oy, Y, s) turns a point measured on an enlarged part back into the photo."""
 import subprocess, sys, tempfile
@@ -66,8 +67,21 @@ B = {
 for b, c, n in [('youre-welcome', (61, 107, 255), 8), ('kid-parade', (203, 236, 244), 8), ('coming-this-way', (125, 81, 96), 18), ('bear-smaller', YELLOW, 32)]: S[b] = dict(S['the-year-you-were'], ink=c, page=n); B[b] = B['the-year-you-were']
 for b in ('kid-parade', 'coming-this-way'): S[b].update(LB=[(1190,1195),(1655,1048)], RB=[(1655,1048),(2060,940)])  # the finished photo of the old birthday book is the base here; its pages end in a straight line
 S['stork'] = dict(S['from-all-of-us'], page=24); B['stork'] = B['from-all-of-us']  # the sunflower table
+# photos whose open pages alone are changed: lines traced on the shop's own webp; hold = the closed book that lies or stands in front of the pages, paper = the page to read the paper's color from
+O = {
+ 'stork': dict(paper='R', hold=[(574,408.5),(880,452),(880,765),(499,765),(499,618)],
+   LT=[(72.5,420),(100,403),(153,380),(198,363),(242,349),(287,344),(315,347),(333.5,354.6)], LB=[(144.5,623),(161,609.5),(222,587.5),(297,558.5),(352,532),(380,525),(414,525),(432.5,530.5)],
+   RT=[(333.5,354.6),(352,336),(380,322.6),(407,316),(462,312),(545,307.5),(593,308)], RB=[(432.5,530.5),(452,513),(476,503),(514,493),(545,488),(620,478),(700,468)]),
+ 'thank-you-coach': dict(T=(483,0,475,0,2.4),
+   LT=[(435,103),(520,97),(620,93),(720,92),(790,97),(840,115),(880,142),(903,163)], LB=[(183,377),(300,373),(400,371),(470,376),(560,391),(640,410),(700,435),(742,459)],
+   RT=[(903,163),(930,145),(965,133),(1010,130),(1080,135),(1200,161),(1330,197),(1433,230)], RB=[(742,459),(780,440),(830,432),(880,434),(960,446),(1100,485),(1250,530),(1393,571)]),
+ 'boring-day': dict(LT=[(588,549),(660,548),(720,546),(775,545.5),(810,553),(840,567),(862,585)], LB=[(488,740),(600,741),(680,739),(720,741),(760,751),(780,765),(793.6,780)],
+   RT=[(862,585),(880,577),(905,573),(935,573.5),(980,579),(1060,598),(1143,612.5)], RB=[(793.6,780),(815,774),(845,771.5),(880,775),(960,788),(1040,805),(1115,822)]),
+ 'night-shift': dict(LT=[(648,631),(700,631),(750,627),(795,624),(830,628),(865,640),(895,660)], LB=[(518,782),(560,783),(620,783),(680,779),(710,779),(750,785),(785,797),(815,816)],
+   RT=[(895,660),(920,648),(950,643),(985,645),(1050,659),(1120,677),(1158,686)], RB=[(815,816),(840,805),(880,799),(920,801),(1000,817),(1080,837),(1124,853)]),
+}
 book, photo, cover, inside, out = [a for a in sys.argv[1:] if a[0] != '-'][:5]
-d = S[book]; im = cv2.imread(photo).astype(np.float32); H, W = im.shape[:2]
+keep = cover == 'keep'; d = O[book] if keep else S[book]; im = cv2.imread(photo).astype(np.float32); H, W = im.shape[:2]
 def pt(p, T): return np.array(p, float) if not T else np.array([((x - T[1]) / T[4] + T[0], (y - T[3]) / T[4] + T[2]) for x, y in p])
 def page(pdf, n, dpi):
     with tempfile.TemporaryDirectory() as t:
@@ -108,22 +122,23 @@ def tint(m):  # recolor a cream board, keep its light and shadow
 def strip(line, w):
     a = np.array(line, float); t = np.gradient(a, axis=0); t /= np.hypot(*t.T)[:, None]; return np.r_[a, (a + np.c_[t[:, 1], -t[:, 0]] * w)[::-1]]
 orig = im.copy(); T = d.get('T'); lines = []
+if keep: B = {}
 for l, w in B.get(book, []): lines.append(strip(l, w))
 for l, w in B.get(book, []): tint(mask(strip(l, w)))
-for c in d['covers']:  # the end of the spine, at the lower left of the closed book
+for c in d.get('covers', []):  # the end of the spine, at the lower left of the closed book
     if 'area' in c:
         ct = c.get('T', T); q, a = pt(c['q'], ct), pt(c['area'], ct); low = a[-2] if len(a) == 6 else a[-1]; tint(mask([q[3], q[3] + (6, 1), low + (6, 1), low]))
 base = im.copy()
 def pages():
     global lines
     p = {k: pt(d[k], T) for k in ('LT', 'LB', 'RT', 'RB')}; b = 18; lines += list(p.values())
-    L, R = (page(inside, d['page'] + i, 144)[b:-b, b:-b] for i in (0, 1)); ml = mask(np.r_[p['LT'], p['LB'][::-1]])
-    lt = white(ml); gut = lambda x: 1 - .24 * np.exp(-x / .07)
+    L, R = np.hsplit(cv2.imread(inside), 2) if keep else (page(inside, d['page'] + i, 144)[b:-b, b:-b] for i in (0, 1)); ml = mask(np.r_[p['LT'], p['LB'][::-1]])
+    lt = white(mask(np.r_[p['RT'], p['RB'][::-1]]) if d.get('paper') == 'R' else ml); gut = lambda x: 1 - .24 * np.exp(-x / .07)
     curved(L, p['LT'], p['LB'], lambda u, v: gut(1 - u) * (.95 + .05 * u), lt)
     curved(R, p['RT'], p['RB'], lambda u, v: gut(u) * (1 - .03 * v), lt)
-if 'page' in d and not d.get('under'): pages()
+if (keep or 'page' in d) and not d.get('under'): pages()
 for q in d.get('tint', []): tint(mask(q)); lines.append(np.array(q + q[:1], float))
-for c in d['covers']:
+for c in d.get('covers', []):
     ct = c.get('T', T); q = pt(c['q'], ct); lt = white(mask(q)); lines.append(np.r_[q, q[:1]])
     if 'area' in c:
         a = pt(c['area'], ct); m = mask(a); m = cv2.GaussianBlur(m, (3, 3), 0)[..., None]; im[:] = im * (1 - m) + base * m; lines.append(np.r_[a, a[:1]])
@@ -131,6 +146,7 @@ for c in d['covers']:
     C = page(cover, 1, 200); h, w = C.shape[:2]; F = C[150:-150, w // 2 + 25:-150]
     flat(F, q, lambda u, v: (1 - .04 * v) * (1 - .2 * np.exp(-((u - .06) / .009) ** 2)) * (1 + .10 * np.exp(-((u - .042) / .008) ** 2)), np.minimum(lt * 1.03, 1))
 if d.get('under'): pages()  # here the open book lies in front of the closed one
+if 'hold' in d: m = cv2.GaussianBlur(mask(d['hold']), (3, 3), 0)[..., None]; im[:] = im * (1 - m) + orig * m
 if '--outline' in sys.argv:
     im = orig.copy()
     for l in lines: cv2.polylines(im, [np.round(l * 8).astype(np.int32)], False, (0, 0, 255), 1, cv2.LINE_AA, 3)

@@ -5,10 +5,10 @@ A sample with recordings gets a "Read to me" button. Each book has one voice, pi
 ## Who reads what
 Keep it about half and half when a book is added. `tools/listen/listen.py` reads these four lines too, so a printed book has the same kind of reader as its sample: keep their shape.
 
-- Mom (Sulafat): keys-asleep, other-sock, wave, boring-day, one-second-ouch, night-shift, heard-half, eight-oh-one, our-words, oldest-quits, used-to-be-quiet, shh
-- Grandma (Gacrux): goes-first, goodnight-goes, old-house, very-old, call-back
-- Dad (Achird): goodnight, disappear, one-question, just-a-minute, voted-to-keep, loudest-no, nervous-food, not-a-hat, illustrator, you-asleep, clang, socks
-- Grandpa (Algenib): goat-reason, never-bremen, best-loser, a-pear
+- Mom (Sulafat): keys-asleep, other-sock, wave, boring-day, one-second-ouch, night-shift, heard-half, eight-oh-one, our-words, oldest-quits, used-to-be-quiet, shh, everybodys-nose, good-dad, nothing-to-see, one-of-each, slowpoke, starts-with-u, two-mints
+- Grandma (Gacrux): goes-first, goodnight-goes, old-house, very-old, call-back, cant-find-shoe, doctor-now, except, has-feet, stork
+- Dad (Achird): goodnight, disappear, one-question, just-a-minute, voted-to-keep, loudest-no, nervous-food, not-a-hat, illustrator, you-asleep, clang, socks, all-did-it, carry, found-a-hand, our-bed, same-age, stay-there, you-were-right, youre-welcome
+- Grandpa (Algenib): goat-reason, never-bremen, best-loser, a-pear, applause, kid-parade, needs-something, step-over
 
 This is the plan; the books that are recorded are the ones in `VOICES`.
 

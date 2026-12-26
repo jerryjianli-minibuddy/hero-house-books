@@ -26,10 +26,11 @@
 .cv.bk-two-mints{background:#6b5643;color:#fdf6e4}.cv.bk-two-mints .front h1{color:#b3261e;text-shadow:none}
 .cv.bk-same-age{background:#24406b;color:#eaf3f6}.cv.bk-same-age .front h1{color:#b3261e;text-shadow:none}
 .cv.bk-found-a-hand{background:#17403c;color:#f7ecd2}.cv.bk-found-a-hand .front h1{color:#f7ecd2;text-shadow:none;top:.8in!important}
-.cv.bk-our-bed{background:#cbd8d9;color:#22303f}.cv.bk-our-bed .front h1{color:#22303f;text-shadow:none;top:.75in!important}
+.cv.bk-our-bed{background:#cbd8d9;color:#22303f}.cv.bk-our-bed .front h1{color:#22303f;text-shadow:none;top:1.12in!important}
 .cv.bk-except{background:#c8432c;color:#f7ead0}.cv.bk-except .front h1{color:#b3261e;text-shadow:none;top:1.2in!important;padding:0 .5in}
 .cv.bk-stay-there{background:#c8431c;color:#fdf3e4}.cv.bk-stay-there .front h1{color:#c23a17;text-shadow:none}
 .cv.bk-has-feet{background:#1f6b3a;color:#fbf7ea}.cv.bk-has-feet .front h1{color:#1f6b3a;text-shadow:none}
+.cv.bk-one-of-each{background:#1d6f80;color:#fff}.cv.bk-one-of-each .front{background:#fff}.cv.bk-one-of-each .front h1{color:#a8245c;text-shadow:none;top:1.12in!important;font-size:.74in}.cv.bk-one-of-each .front h1 small{color:#33343c;text-shadow:none;font-size:.27in}
 .cv.type.bk-call-back{background:#2a2140;color:#fbeedd}.cv.type.bk-call-back .front h1{color:#fbeedd}
 .cv.bk-you-were-right{background:#c9301f;color:#fbf5e4}.cv.bk-you-were-right .front h1{color:#22211d;text-shadow:none}
 .cv.bk-step-over{background:#f3dfa6;color:#33302a}.cv.bk-step-over .front{background:#f6f6f2}.cv.bk-step-over .front img{inset:auto auto .5in .75in;width:calc(100% - 2.25in);height:auto}.cv.bk-step-over .front h1{color:#2b2a29;text-shadow:none;top:1.02in!important}
@@ -65,3 +66,7 @@
 .cv:is(.bk-youre-welcome,.bk-kid-parade,.bk-coming-this-way,.bk-do-it,.bk-knock-knock) .front .ph-slot{position:absolute;left:50%!important;width:10.25in!important;height:10.25in!important;transform:translateX(-50%);border:0;padding:0;background:none}
 .cv.bk-kid-parade :is(.back,.sp){background:#cbecf4;color:#1b1a1f}.cv.bk-kid-parade .back{background:url(books/kid-parade/tortoise.webp) 6.4in 8.05in/1.9in auto no-repeat,url(books/kid-parade/confetti.webp) .2in 8.75in/9.2in auto no-repeat,#cbecf4}.cv.bk-kid-parade .front h1{color:#1b1a1f;text-shadow:none;top:1.05in!important;max-width:7in;margin-left:auto;margin-right:auto;text-wrap:balance;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1}
 .cv.bk-youre-welcome .front h1{color:#fff8ea;text-shadow:none;top:1.05in!important;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1}
+/* a photo stuck on a cover that is only type */
+.cv .cv-stick{position:absolute;left:.95in;top:1.55in;width:3.7in;height:3.7in}
+.cv.bk-you-were-right .front .ph-win{box-shadow:0 0 0 .1in #fff,0 .06in .2in .08in rgba(40,25,0,.35)}.cv.bk-you-were-right .front .ph-slot{position:absolute;left:calc(50% - 3.79in)!important;top:4in!important;width:2.15in!important;height:2.15in!important;border:0;padding:0;background:none;box-shadow:none}
+.cv.type .front h1 small{font-size:.4in}.cv.type.bk-clang .front h1 small{font:600 .44in/1.2 var(--body);margin-top:.2in}

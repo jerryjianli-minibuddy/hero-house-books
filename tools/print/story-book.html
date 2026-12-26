@@ -6,7 +6,7 @@
      ?part=interior|cover [&lang=es] [&w=19&h=10.25&spine=.25] [&check=1 trim and safety lines] -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=1226111500"><link rel="stylesheet" href="../../assets/cover.css?v=1226111500">
+<link rel="stylesheet" href="../../assets/style.css?v=122700050"><link rel="stylesheet" href="../../assets/cover.css?v=122700050">
 <style>
 @page{margin:0}
 /* the site hides everything but its gift card when printing */
@@ -25,6 +25,8 @@ body>:not(#out){display:none!important}
 .ppg.big-words.bk-carry .spread .page:not(.has-wt):not(.ph-page):not(.bd-one){font-size:calc(.535in*var(--fit,1))}
 .ppg.big-words .spread .page.os-big{font-size:calc(.85in*var(--fit,1))}
 .ppg.big-words .spread .page.os-plop{font-size:calc(1.87in*var(--fit,1))}
+.ppg.bk-one-of-each .spread .page{font-size:calc(.41in*var(--fit,1))}
+.ppg.bk-one-of-each .spread .page:not(.img-page){padding-inline:.6in}
 .ppg.bk-keys-asleep .spread .page{font-size:calc(.595in*var(--fit,1))}
 .ppg .spread .page.goat-log{font-size:calc(.51in*var(--fit,1))}
 .ppg.bk-other-sock .spread .page:not(.os-night){background:#f8f3e7}
@@ -42,6 +44,7 @@ body>:not(#out){display:none!important}
 .ppg .spread .page.x-mid h4{font-size:.34in;font-weight:500;margin:0}
 .ppg .spread::before,.ppg .spread::after{display:none!important}
 .ppg .spread .page.x-mid .nm{font:700 .95in/1.1 var(--hand);margin:.1in 0 0!important;overflow-wrap:anywhere}
+.ppg .spread .colo-foot{position:absolute;left:0;right:0;bottom:.5in;text-align:center;transform:none}.ppg .spread .page .colo-foot p{font:400 .16in/1.5 'Source Serif 4',Georgia,serif;color:inherit;margin:0;opacity:.75}.ppg .spread .page.os-ded:has(.colo-foot){padding-bottom:1.25in}.ppg.late-title .hear{left:auto;right:.7in}
 .ppg .spread .page.x-colo p{font-size:.2in;opacity:.8}
 .ppg .spread .page.x-log{justify-content:flex-start}
 .ppg .spread .page.x-log h4{font-size:.42in;margin:0 0 .15in}
@@ -53,7 +56,7 @@ body>:not(#out){display:none!important}
 .check .ppg::after{content:"";position:absolute;inset:.125in;outline:1px solid red;box-shadow:inset 0 0 0 .5in rgba(47,111,214,.14);pointer-events:none}
 .check .cv .board{position:absolute;outline:1px dashed red}
 </style></head><body><div id="out"></div>
-<script src="../../assets/art.js?v=1226111500"></script><script src="../../assets/gifts.js?v=1226111500"></script><script src="../../assets/es.js?v=1226111500"></script><script src="../../assets/photos.js?v=1226111500"></script><script src="order.js"></script><script src="../../assets/qr.js?v=1226111500"></script><script src="listen.js"></script><script src="../../assets/site.js?v=1226111500"></script><script src="../../assets/size.js?v=1226111500"></script>
+<script src="../../assets/art.js?v=122700050"></script><script src="../../assets/gifts.js?v=122700050"></script><script src="../../assets/es.js?v=122700050"></script><script src="../../assets/photos.js?v=122700050"></script><script src="order.js"></script><script src="../../assets/qr.js?v=122700050"></script><script src="listen.js"></script><script src="../../assets/site.js?v=122700050"></script><script src="../../assets/size.js?v=122700050"></script>
 <script>
 (async()=>{
 const q=new URLSearchParams(location.search),O=window.ORDER||{book:q.get("book")||"goat-reason",answers:{}},P=window.HHPrint,g0=P.gift(O.book),L=P.L;
@@ -70,22 +73,23 @@ const cls=`bedtime night-book${g0.sample.big?" big-words":""}${g0.sample.day?" d
 const esc=t=>P.fill("{x}",{x:t}),x=(c,h)=>`<div class="page ${c}">${h}</div>`;
 if(part==="interior"){
   /* 1 name page, 2 blank, 3 title page, then every spread as designed (left pages even), then the colophon (the pet in step-over has died, so it can't own the book), a page to write on, and blanks up to the page count we sell */
-  const want=(g0.pagesBy&&g0.pagesBy[o.nn])||+(/(\d+) pages/.exec(g0.priceNote)||[,24])[1];
+  let want=(g0.pagesBy&&g0.pagesBy[o.nn])||+(/(\d+) pages/.exec(g0.priceNote)||[,24])[1];
   /* three names or more go on lines of their own */
   const sibs=g.siblings?[1,2,3,4,5].slice(0,+o.nn).map(i=>o["Sib"+i]).filter(Boolean):[],owner=sibs.length>2?sibs.map(esc).join("<br>"):esc(o.Owner||o.Kid);
-  const pages=[x("x-mid",`<h4>${g0.id==="step-over"?L("In memory of","En memoria de"):L("This book belongs to","Este libro es de")}</h4><p class="nm">${owner}</p>${P.ageLine(o)}${HHListen.tile(L)}`),g.spots?P.storyPage(g,o,{ded:1},base):x("",""),P.storyPage(g,o,S[0].find(p=>p.html&&!p.img)||S[0].find(p=>p.html),base),...S.slice(1).flat().map(p=>P.storyPage(g,o,p,base))],look=["","","",...S.slice(1).flat().map(p=>g.parts?P.storyCls(g,p):"")];
+  /* photoLast: the title page comes first and carries the code; the family's photo and the colophon share the last page */
+  const late=!!g0.sample.photoLast,into=(h,t)=>h.replace(/<\/div>\s*$/,t+"</div>"),pages=late?[into(P.storyPage(g,o,S[0].find(p=>p.html),base),HHListen.tile(L)),...S.slice(1).flat().map(p=>P.storyPage(g,o,p,base))]:[x("x-mid",`<h4>${g0.id==="step-over"?L("In memory of","En memoria de"):L("This book belongs to","Este libro es de")}</h4><p class="nm">${owner}</p>${P.ageLine(o)}${HHListen.tile(L)}`),g.spots?P.storyPage(g,o,{ded:1},base):x("",""),P.storyPage(g,o,S[0].find(p=>p.html&&!p.img)||S[0].find(p=>p.html),base),...S.slice(1).flat().map(p=>P.storyPage(g,o,p,base))],look=[...(late?[""]:["","",""]),...S.slice(1).flat().map(p=>g.parts?P.storyCls(g,p):"")];
   const colo=x("x-mid x-colo",`<p>${g0.id==="step-over"?L("Made for everybody who stepped over","Hecho para quienes pasaron por encima de"):L("Made for","Hecho para")} ${esc(o.Owner||o.Kid)}.</p><p>© ${new Date().getFullYear()} Chimney Books</p>`),log=g0.sample.log?x("x-log",`<h4>${g0.sample.log[0]}</h4><div class="cols">${g0.sample.log.slice(1).map(c=>`<div><b>${c}</b>${"<i></i>".repeat(8)}</div>`).join("")}</div>`):x("x-log",`<h4>${L("Nights we read this","Noches que lo leímos")}</h4>${"<i></i>".repeat(9)}`);
   if(P.endUsed(g))pages.push(P.storyPage(g,o,{end:"photo"},base),P.storyPage(g,o,{end:"words"},base));else if(P.endKept(g))pages.push(P.storyPage(g,o,{end:"words"},base));
-  const told=pages.length;/* pages 2 to here are the story, and the voice reads them */const left=want-pages.length;if(left>=2)pages.push(log);
+  const told=pages.length;/* pages 2 to here are the story, and the voice reads them *//* a closing photo or closing words are two pages more: in a book without room at the end they are added to it */if((P.endUsed(g)||P.endKept(g))&&pages.length>=want)want=pages.length+1;const left=want-pages.length;if(left>=2)pages.push(log);
   /* the list of nights goes on across the page beside it, so that page isn't empty */
-  if(left>=3&&!g0.sample.log&&pages.length%2===0)pages.push(x("x-log",`<h4>&nbsp;</h4>${"<i></i>".repeat(9)}`));while(pages.length<want-1)pages.push(x("",""));pages.push(colo);
+  if(left>=3&&!g0.sample.log&&pages.length%2===0)pages.push(x("x-log",`<h4>&nbsp;</h4>${"<i></i>".repeat(9)}`));while(pages.length<want-1)pages.push(x("",""));pages.push(late?into(P.storyPage(g,o,{ded:1},base),`<div class="colo-foot">${/<p>.*<\/p>/s.exec(colo)[0]}</div>`):colo);
   /* a made-for-you book has only a few sample spreads here: without its own pages it would print blank */
   const bare=pages.filter(h=>!/<(img|svg|i)\b/.test(h)&&!h.replace(/<[^>]*>/g,"").trim()).length;if(bare>5)problems.push(`${bare} empty pages: this book has no finished pages to print yet`);
   if(pages.some(h=>/>[^<]*\bundefined\b/.test(h)))problems.push('A page says "undefined": an answer is missing');
   if(pages.length!==want)problems.push(`${pages.length} pages, but we sell ${want}`);if(pages.length%2)problems.push("Odd number of pages");if(pages.length<24)problems.push("Under the printer's 24 pages");
   pages.forEach((h,i)=>{const l=/ wide-l/.test(h),r=/ wide-r/.test(h);if((l&&(i%2===0||!/ wide-r/.test(pages[i+1]||"")))||(r&&!/ wide-l/.test(pages[i-1]||"")))problems.push(`Page ${i+1}: half of a picture across both pages is not next to its other half`);});
   document.head.insertAdjacentHTML("beforeend","<style>@page{size:8.75in 8.75in}</style>");
-  out.innerHTML=pages.map((h,i)=>`<div class="ppg book ${look[i]||cls}"${i&&i<told?" data-read":""}><div class="spread">${h}</div></div>`).join("");
+  out.innerHTML=pages.map((h,i)=>`<div class="ppg book ${look[i]||cls}${late&&!i?" late-title":""}"${(late||i)&&i<told?" data-read":""}><div class="spread">${h}</div></div>`).join("");
   /* the list of nights is written on with a pencil or pen: in a dark book it gets cream paper and dark lines */
   const dark=c=>{const m=(c.match(/[\d.]+/g)||[]).map(Number);return (m.length<4||m[3]>0)&&m[0]+m[1]+m[2]<330;};
   out.querySelectorAll(".x-log").forEach(p=>{const c=getComputedStyle(p).backgroundColor;if(dark(/, 0\)$/.test(c)?getComputedStyle(p.parentElement).backgroundColor:c))p.classList.add("pale");});
@@ -93,7 +97,7 @@ if(part==="interior"){
   /* a thick book has a wider spine and a wider cover sheet */
   const sp=+q.get("spine")||g0.sample.spine||.25,W=+q.get("w")||18.75+sp,H=+q.get("h")||10.25,wrap=.75,fw=(W-sp)/2,t=HHSize.title(P,g,o);
   document.head.insertAdjacentHTML("beforeend",`<style>@page{size:${W}in ${H}in}</style>`);
-  out.innerHTML=`<div class="${HHSize.cls(S[0][0],g0)}" style="width:${W}in;height:${H}in"><div class="back" style="width:${fw}in;padding:0 ${wrap+.3}in;box-sizing:border-box"><p>${P.fill((P.ES?g0.backEs:g.back)||g.sample.title,o)}</p><p class="m">Chimney Books</p></div>
+  out.innerHTML=`<div class="${HHSize.cls(S[0][0],g0)}" style="width:${W}in;height:${H}in"><div class="back" style="width:${fw}in;padding:0 ${wrap+.3}in;box-sizing:border-box"><p>${P.curly(P.fill((P.ES?g0.backEs:g.back)||g.sample.title,o))}</p><p class="m">Chimney Books</p></div>
    <div class="sp" style="left:${fw}in;width:${sp}in"><span>${t}</span></div>${HHSize.front(P,g,g0,o,base,{wrap,width:fw})}
    ${[0,fw+sp].map((l,i)=>`<div class="board" style="left:${i?l:wrap}in;top:${wrap}in;width:${fw-wrap}in;height:${H-2*wrap}in"></div>`).join("")}</div>`;
 }
@@ -106,6 +110,8 @@ if(part==="interior"){let k=P.storyFit(out);
     for(let f=parseFloat(x.style.getPropertyValue("--fit"))||1;f>.5&&over();){x.style.setProperty("--fit",f=Math.round((f-.04)*100)/100);k=Math.min(k,f);}});
   if(k<.75)warnings.push(`A page's words were shrunk to ${Math.round(k*100)}% to fit; look at it`);
   out.querySelectorAll(".page:not(.img-page):not(.ph-full)").forEach((p,i)=>{const f=p.firstElementChild;if(f&&f.getBoundingClientRect().top<p.getBoundingClientRect().top+20||p.scrollWidth>p.clientWidth+2)problems.push(`Words don't fit on a page: "${p.textContent.trim().slice(0,40)}"`);});
+  /* the family's words on the last page stay clear of the colophon under them */
+  out.querySelectorAll(".page:has(.colo-foot)").forEach(p=>{const c=p.querySelector(".colo-foot").getBoundingClientRect().top;if([...p.children].some(e=>!e.matches(".colo-foot")&&e.textContent.trim()&&e.getBoundingClientRect().bottom>c-14))problems.push("The words on the last page touch the colophon");});
   out.querySelectorAll(".page.has-wt").forEach(p=>{const w=p.querySelector(".wt");if(w.offsetHeight>p.clientHeight*.52||w.scrollWidth>w.clientWidth+2)problems.push(`Words don't fit on a picture: "${w.textContent.trim().slice(0,40)}"`);});}
 /* the pictures keep the top of the cover clear for two full-size lines, so a longer title gets smaller letters instead of running over the art */
 if(part==="cover"&&HHSize.fitTitle(out.querySelector(".front h1"),!S[0][0].img,g0))warnings.push("The cover title is very long; look at the cover");

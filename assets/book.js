@@ -124,12 +124,16 @@ function taleSpots(book,sp){const E=(i,j)=>sp&&sp.spreads[i]&&sp.spreads[i][j]||
     else if(p.t==="photo"||p.t==="art"){p.more=e.more=true;c.l.push({k:key(p,e,"pk","p"+c.n),ratio:1,inch:8.75,art:true,src:null,...P,name:"A photo that fills the last page",nameEs:"Una foto que llena la última página",note:"Leave it out and the page has lines, for what {Elder} remembers later.",noteEs:"Si la dejas vacía, la página lleva renglones para lo que {Elder} recuerde después."});
       c.l.push({k:key(p,e,"wk","c"+c.n),max:34,opt:true,name:"The words under that photo",nameEs:"Las palabras debajo de esa foto",note:"A place and a year are enough.",noteEs:"Con un lugar y un año basta.",def:p.cap||book.cap,defEs:e.cap||sp&&sp.cap});}}));
   return [...cover.map(x=>Object.assign(x,{grp:"cover"})),...chs.flatMap(h=>h.l.map(x=>Object.assign(x,{grp:h.grp,ch:h.n})))];}
-const sents=t=>(t.match(/[^.!?\u2026]+(?:[.!?\u2026]+["\u201d\u2019')]*|$)\s*/g)||[t]).filter(x=>x.trim());
+/* "Mr. Ruiz" and "J. Smith" are one sentence: a page must never end on "Mr." */
+const ABBR=/(?:^|[\s(\u201c"])(?:Mr|Mrs|Ms|Dr|St|Jr|Sr|Sra|Srta|Dra|Prof|Rev|Sgt|Capt|Lt|Col|Gen|Fr|Mt|vs|a\.m|p\.m|[A-HJ-Z])\.\s*$/,sents=t=>(t.match(/[^.!?\u2026]+(?:[.!?\u2026]+["\u201d\u2019')]*|$)\s*/g)||[t]).reduce((a,x)=>{const l=a[a.length-1];if(l&&(ABBR.test(l)||/[.!?]$/.test(l)||/^\s*\p{Ll}/u.test(x)))a[a.length-1]+=x;else a.push(x);return a;},[]).filter(x=>x.trim());
 /* one story over three pages: a short opening under the title, then two even pages, cut only between sentences */
 function flow(t){const u=[];String(t).split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach((p,i)=>sents(p).forEach(s=>u.push([i,s])));const all=u.reduce((n,x)=>n+x[1].length,0),out=[[],[],[]];let k=0,n=0;
   const put=(w,x)=>{const l=out[w],e=l[l.length-1];if(e&&e[0]===x[0])e[1]+=x[1];else l.push([...x]);};
   while(k<u.length&&(k===0||all<=330||n+u[k][1].length<=260)){n+=u[k][1].length;put(0,u[k++]);}
-  const rest=all-n;let m=0;while(k<u.length){const w=rest<=240||m+u[k][1].length/2<=rest/2?1:2;m+=u[k][1].length;put(w,u[k++]);}
+  /* better to stop where the teller stopped: back to the end of the last whole paragraph when enough is left on the page */
+  if(k&&k<u.length&&u[k][0]===u[k-1][0]){let j=k,m=n;while(j>0&&u[j-1][0]===u[k][0])m-=u[--j][1].length;if(m>=90){out[0]=[];k=0;n=0;while(k<j){n+=u[k][1].length;put(0,u[k++]);}}}
+  const rest=all-n;let m=0,cut=0;if(rest>240){let c=0,best=1e9;for(let j=k;j<u.length-1;j++){c+=u[j][1].length;const long=Math.max(c,rest-c);if(u[j+1][0]!==u[j][0]&&long<=Math.max(rest*.6,420)&&long<best){best=long;cut=j+1;}}}
+  while(k<u.length){const w=rest<=240||(cut?k<cut:m+u[k][1].length/2<=rest/2)?1:2;m+=u[k][1].length;put(w,u[k++]);}
   return out.map(l=>l.map(x=>x[1].trim()));}
 /* the end of a story, when nobody picked a line from it */
 function lastLine(t){const s=sents(String(t).replace(/\s+/g," ").trim());let l=(s.pop()||"").trim();while(s.length&&l.length<28&&l.length+s[s.length-1].length<140)l=s.pop().trim()+" "+l;return l.length>170?l.slice(0,l.lastIndexOf(" ",160))+"\u2026":l;}

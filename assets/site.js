@@ -332,11 +332,13 @@ const SHELVES=[
  {id:"hard-things",name:"Big feelings & firsts",line:"A funny story about the one thing they're stuck on, with something to practice at the end.",pic:"loudest-no",lead:["loudest-no","best-loser","night-shift"],has:g=>!g.set&&g.sample&&g.sample.night&&!/bedtime/i.test(g.forLine)},
  {id:"pets",name:"Pets",line:"The dog's side of it, and yours.",pic:"our-pet",lead:["our-pet","socks"],sets:["pets"]},
  {id:"siblings",name:"Siblings",nav:"Siblings",line:"Two to five kids in one book. Everybody's name is in it, and everybody gets something to say.",pic:"very-old",lead:["very-old","each-other","oldest-quits"],sets:["siblings"]},
- {id:"grandparents",name:"Grandparents",nav:"Grandparents",line:"Their stories written down, or a book to read to the grandkids.",pic:"grandpas-stories",lead:["grandpas-stories","old-house","a-pear","in-my-words"],sets:["grandparents"]},
+ {id:"grandparents",name:"Grandparents",line:"Their stories written down, or a book to read to the grandkids.",pic:"grandpas-stories",lead:["grandpas-stories","old-house","a-pear","in-my-words"],sets:["grandparents"]},
  {id:"family",name:"The whole family",line:"One book for everybody who lives there.",pic:"family-epic",lead:["family-epic","our-words"],sets:["trip","group"],has:g=>!g.set},
- {id:"thanks",name:"Teachers, coaches & graduates",line:"For the end of a season, a school year or a job.",pic:"thank-you-coach",lead:["thank-you-coach","everybodys-here","far-youve-come","from-all-of-us"],sets:["coach","teacher","graduation"],after:[["teacher","Teacher thank-you"],["farewell","Farewells"]]},
+ {id:"thanks",name:"Coaches, teachers & graduates",nav:"Coaches & teachers",line:"For the end of a season, a school year or a job.",pic:"thank-you-coach",show:7,lead:["thank-you-coach","everybodys-here","how-we-got-coach","tell-you-something","coach-rules","again","far-youve-come","from-all-of-us"],sets:["coach","teacher","graduation"],after:[["teacher","Teacher thank-you"],["farewell","Farewells"]]},
  {id:"memory",name:"In memory",line:"For a family missing somebody, on two legs or four.",pic:"in-loving-memory",lead:["in-loving-memory","our-pet"],sets:["memory"]}
 ];
+/* the header's own order. Coaches & teachers stands early because baseball teams are among the first customers (Jian, Dec 25); Grandparents left the header to make room, its shelf and tile stay */
+const MENU=["bedtime","birthday","parents","thanks","couples","art","baby","siblings"].map(id=>SHELVES.find(s=>s.id===id));
 /* from-all-of-us shares a set with a family book, but it is for a coworker or a coach */
 const homeShelf=g=>g.id==="from-all-of-us"?"thanks":(SHELVES.find(s=>s.sets&&s.sets.includes(g.set))||SHELVES.find(s=>s.has&&s.has(g))||SHELVES.find(s=>s.id==="family")).id;
 const onShelf=s=>{const l=s.lead.map(id=>G.find(g=>g.id===id)).filter(Boolean);return l.concat(G.filter(g=>homeShelf(g)===s.id&&!l.includes(g)));};
@@ -351,7 +353,7 @@ function chrome(){
   <nav class="nav" aria-label="Menú"><a href="${root}es.html#libros">Todos los libros</a><a class="nav-hide" href="${root}es.html#como">Cómo funciona</a><a class="lang-sw" href="${enUrl}" lang="en" hreflang="en">English</a></nav><a class="nav-cta" href="${root}es.html#libros">Empieza tu libro</a></div></header>`:`<div class="testbar">Test site.<span class="ob-more"> Every person, quote, drawing and photo here is made up, and nothing is for sale yet.</span><span class="ob-short"> Nothing is for sale yet.</span></div>
   <div class="offerbar">${HI?`<b>${HI.hi}.</b> ${OFFER}.`:`<b>${OFFER}.</b>`}<span class="ob-more"> One for Mom, one for Grandma. No code needed.</span></div>
   <header class="site-head"><div class="wrap"><a class="brand" href="${root}index.html">${logo}${logoWord}</a>
-  <nav class="nav" aria-label="Main">${SHELVES.filter(s=>s.nav).map(s=>`<a href="${root}index.html#${s.id}">${s.nav}</a>`).join("")}<a href="${root}index.html#gifts">All books</a></nav>${SHOP&&+localStorage.getItem("hh-cart")?`<a class="nav-cta nav-order" href="${root}cart.html">Your order (${+localStorage.getItem("hh-cart")})</a>`:""}<a class="nav-cta" href="${root}choose.html">Start<span class="cta-more"> your book</span></a></div></header>`;
+  <nav class="nav" aria-label="Main">${MENU.map(s=>`<a href="${root}index.html#${s.id}">${s.nav}</a>`).join("")}<a href="${root}index.html#gifts">All books</a></nav>${SHOP&&+localStorage.getItem("hh-cart")?`<a class="nav-cta nav-order" href="${root}cart.html">Your order (${+localStorage.getItem("hh-cart")})</a>`:""}<a class="nav-cta" href="${root}choose.html">Start<span class="cta-more"> your book</span></a></div></header>`;
   document.body.prepend(...head.childNodes);
   const foot=document.createElement("footer");foot.className="site-foot";
   foot.innerHTML=ES?`<div class="wrap"><div class="foot-grid"><div class="foot-brand"><span class="brand">${logo}${logoWord}</span><p>Libros que tienen de protagonista a quien más quieres.</p></div>
@@ -1119,7 +1121,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12260603",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12260640",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1130,7 +1132,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12260603`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12260640`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

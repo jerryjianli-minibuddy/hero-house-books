@@ -191,6 +191,7 @@ function vars(g,given){
     const m=man(o.Elder,o.ElderIs),d=man(o.Parent||o.Grown,o.ParentIs||o.GrownIs);
     Object.assign(o,{he:w[0],He:cap(w[0]),his:w[1],mine:w[2],she:m?"he":"she",She:m?"He":"She",hers:m?"his":"her",phe:d?"he":"she",PHe:d?"He":"She"});
   }
+  if(g.id==="same-age")o.Mo=o.GrownIs==="A mom"||!man(o.Grown,"A man")?"m":"";
   if(g.id==="has-feet")Object.assign(o,{elder:/^grand(ma|pa|mother|father)$/i.test(o.Elder)?o.Elder.toLowerCase():o.Elder,Copy:o.Elder,CopyShort:o.Elder});
   /* six sayings out of eleven, never the same one twice; words the customer wrote get the plain picture */
   if(g.id==="older-now"){const opts=g.fields.find(f=>f.k==="S1").opts,used=[];o.Kid=o.Elder;for(let i=1;i<=6;i++){let n=o["S"+i];if(used.includes(n)||!SAYINGS[n])n=opts.find(x=>!used.includes(x)&&![1,2,3,4,5,6].some(j=>j>i&&o["S"+j]===x));used.push(n);const [im,q,a,u]=SAYINGS[n],own=window.HHPhotos&&HHPhotos.book===g.id&&HHPhotos.words("q"+i).trim();Object.assign(o,{["SI"+i]:own?"plain":im,["SQ"+i]:q,["SA"+i]:own?"I get it now.":a,["SU"+i]:own?"":u});}}

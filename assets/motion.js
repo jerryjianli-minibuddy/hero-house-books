@@ -396,10 +396,11 @@ ready(()=>{
     stage.addEventListener("pointerup",()=>end(true));stage.addEventListener("pointercancel",()=>end(false));
     /* a category in the menu brings its book to the middle, larger. The way down to the book keeps it that way. */
     let offT=0;const light=id=>{const i=items.findIndex(it=>it.shelf===id);if(i<0)return;clearTimeout(offT);lit=true;show(i);},off=ms=>{clearTimeout(offT);offT=setTimeout(()=>{lit=false;kick();},ms);};
-    document.querySelectorAll('.site-head .nav a[href*="#"]').forEach(a=>{const id=a.getAttribute("href").split("#")[1];let onT=0;
+    document.querySelectorAll('.site-head .nav [data-shelf]').forEach(a=>{const id=a.dataset.shelf;let onT=0;
       a.addEventListener("pointerenter",e=>{if(e.pointerType!=="mouse")return;clearTimeout(onT);onT=setTimeout(()=>light(id),lit?40:90);});
       a.addEventListener("pointerleave",()=>{clearTimeout(onT);off(700);});
-      a.addEventListener("focus",()=>{if(a.matches(":focus-visible"))light(id);});a.addEventListener("blur",()=>off(200));});
+      a.addEventListener("focus",()=>{if(a.matches(":focus-visible"))light(id);});a.addEventListener("blur",()=>off(200));
+      if(a.tagName==="BUTTON")a.addEventListener("click",()=>{light(id);off(6000);});});
     [stage,info].forEach(el=>{el.addEventListener("pointerenter",()=>clearTimeout(offT));el.addEventListener("pointerleave",()=>off(700));});
     size();paint();kick();
     let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{size();paint();kick();},120);});

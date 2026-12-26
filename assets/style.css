@@ -2362,3 +2362,33 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .hb-center.imprint::after{font-size:2.5cqw}
 .night-book .page.rd.imprint::after{left:11%;bottom:10%}
 .ppg .spread .page.imprint{padding-bottom:1.2in}.ppg .page.imprint::after{font-size:.19in;left:.72in;right:.72in;bottom:.7in}.ppg .page.rd.imprint::after{left:.95in;bottom:.9in}
+
+/* ---- cartoon players in the coach books (assets/players.js) ---- */
+.pl{position:relative;width:100%}.pl.flip{transform:scaleX(-1)}.pl.flip .pl-nm{transform:translate(-50%,-50%) scaleX(-1)}
+.pl .ly,.pl .ly>*{position:absolute;inset:0;width:100%;height:100%;display:block}.pl i,.pl-face i{-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.pl .pl-hd{position:absolute;inset:auto}.pl .pl-hd>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border:0}.pl-hd.long{clip-path:inset(0 0 1.5% 0 round 0 0 26% 26%/0 0 14% 14%)}
+.pl .pl-hd.wait>img{border-radius:50%;opacity:.55}
+.pl-nm{position:absolute;width:31.5%;aspect-ratio:1;transform:translate(-50%,-50%);overflow:visible;pointer-events:none}.pl-nm text{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;fill:var(--ti,#fff);text-anchor:middle;letter-spacing:.02em}
+.pl-squad{position:relative;width:100%;container-type:size;overflow:hidden;text-align:left}.pl-squad.one{height:100%}.pl-squad>.pl-place{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;display:block;border:0!important;padding:0!important}
+.pl-squad .pl img{border:0!important;padding:0!important}.pl-at{position:absolute}.pl-squad>s{position:absolute;border-radius:50%;background:rgba(40,40,20,.24)}
+.pl-face{position:relative;display:block}.pl-face>*{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tm-al{position:absolute;inset:-2cqw;background:linear-gradient(color-mix(in srgb,var(--tc) 15%,#fff) 84%,color-mix(in srgb,var(--tc) 40%,#fff) 84%)}
+.tm-alp{position:absolute;bottom:7cqw}.a>.tm-alp{left:calc(var(--x) + 2cqw)}.b>.tm-alp{right:calc(var(--x) + 2cqw)}.tm-alp .ph-own{height:auto}.tm-alp .ph-chip{top:auto;bottom:-1cqw;right:auto;left:50%;transform:translateX(-50%)}
+.tm-alt{position:absolute;top:11cqw;bottom:8cqw;width:46cqw;overflow:hidden;padding:0 4cqw;box-sizing:content-box;display:flex;flex-direction:column}.a>.tm-alt{right:4.5cqw}.b>.tm-alt{left:4.5cqw}
+.tm .tm-alt h4{font-size:calc(8.8cqw*var(--k,1));color:var(--td);margin:.6cqw 0 calc(2cqw*var(--k,1))}.tm-alt .tm-why{font-size:calc(4.1cqw*var(--k,1))}
+.tm-bub{position:relative;background:#fff;border:.75cqw solid #1c1c26;border-radius:6cqw;padding:calc(3.4cqw*var(--k,1)) 4.4cqw;color:#1c1c26}.tm-alt .tm-bub{margin-top:calc(4.5cqw*var(--k,1))}
+.tm .tm-bub p{font-family:var(--hand);font-weight:700;font-size:calc(6.1cqw*var(--k,1));line-height:1.08;text-wrap:pretty;overflow-wrap:break-word}
+.tm-bub::after{content:"";position:absolute;top:min(6cqw,40%);width:3.6cqw;height:4.4cqw;background:linear-gradient(#1c1c26,#1c1c26);clip-path:polygon(100% 0,0 78%,100% 100%)}.tm-bub::before{content:"";position:absolute;z-index:1;top:calc(min(6cqw,40%) + 1cqw);width:3.1cqw;height:2.7cqw;background:#fff;clip-path:polygon(100% 0,0 82%,100% 100%)}
+.a>*>.tm-bub::after,.a>.tm-bub::after{left:-4.1cqw}.a>*>.tm-bub::before,.a>.tm-bub::before{left:-3cqw}.b>*>.tm-bub::after,.b>.tm-bub::after{right:-4.1cqw;transform:scaleX(-1)}.b>*>.tm-bub::before,.b>.tm-bub::before{right:-3cqw;transform:scaleX(-1)}
+.tm-pair{position:absolute;inset:-2cqw}.tm-al.s{inset:0 0 50% 0}.tm-al.s.b{inset:50% 0 0 0;background:linear-gradient(color-mix(in srgb,var(--tc) 27%,#fff) 82%,color-mix(in srgb,var(--tc) 52%,#fff) 82%)}
+.s>.tm-alp{bottom:4cqw}.s.a>.tm-alp{bottom:3cqw}.s>.tm-alt{top:5.4cqw;bottom:2cqw;width:61cqw}.s.b>.tm-alt{top:3.4cqw;bottom:4cqw}.tm .s>.tm-alt h4{font-size:calc(6cqw*var(--k,1));margin:.2cqw 0 0}.s .tm-name{font-size:calc(4.4cqw*var(--k,1))}.s .tm-bub{margin-top:calc(2.2cqw*var(--k,1))!important;border-radius:4.6cqw;padding:calc(2.2cqw*var(--k,1)) 3.6cqw}.tm .s .tm-bub p{font-size:calc(5.3cqw*var(--k,1))}
+.tm-squad{position:absolute;top:-2cqw;width:208cqw;height:104cqw}.tm-squad.l{left:-4cqw}.tm-squad.r{left:-104cqw}
+.tm .tm-sqt{position:absolute;left:8cqw;top:6cqw;font-size:8.4cqw;color:var(--td)}.tm-sqn{position:absolute;right:7cqw;top:5cqw;width:85cqw;max-height:15cqw;overflow:hidden;font-family:var(--story);font-size:calc(3.6cqw*var(--k,1));line-height:1.3;text-align:right;text-wrap:balance;color:#1c2340}
+.tm-says{position:absolute;inset:7cqw 8cqw;overflow:hidden;display:flex;align-items:center}.tm-says ul{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:calc(3.6cqw*var(--k,1))}
+.tm-says li{display:flex;align-items:center;gap:5.4cqw}.tm-says li.b{flex-direction:row-reverse}.tm-sayh{flex:none;width:calc(13cqw*var(--k,1))}.tm-says .tm-bub{flex:0 1 auto;border-width:.6cqw;border-radius:4.6cqw;padding:calc(2cqw*var(--k,1)) 3.6cqw}.tm .tm-says .tm-bub p{font-size:calc(5.2cqw*var(--k,1))}.tm-says b{font-family:var(--story);font-weight:600;font-size:calc(3.3cqw*var(--k,1));display:block;margin-top:.5cqw}
+.pl-pick{display:grid;gap:8px;margin-bottom:6px}.pl-pick p{margin:0;font-weight:600;font-size:14px}.pl-pick small{font-weight:400;color:var(--muted)}.pl-heads,.pl-skins{display:flex;flex-wrap:wrap;gap:6px}
+.pl-heads button{width:52px;height:56px;padding:4px;border:2px solid transparent;border-radius:12px;background:#eef3ea;display:grid;place-items:center;cursor:pointer}.pl-heads .pl-face{height:44px}.pl-skins button{width:44px;height:44px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.pl-heads button[aria-pressed=true]{border-color:var(--ink)}.pl-skins button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}.tm-coach{margin:0 0 14px}.tm-coach[hidden],[data-plpick][hidden]{display:none}
+@media(forced-colors:active){.pl i,.pl-face i,.pl-skins button{forced-color-adjust:none}}
+.tm-alp .ph-chip{white-space:nowrap}.s>.tm-alp .ph-chip{font-size:max(9px,2.5cqw);padding:1cqw 2cqw;bottom:-2cqw}.ph-own:has(.pl-squad.one)>.ph-chip{top:1.5cqw;right:1.5cqw}
+.tm-says .tm-bub{border-radius:3.4cqw}.tm-says .tm-bub::after{height:3.4cqw;top:calc(50% - 1.7cqw)}.tm-says .tm-bub::before{height:2cqw;top:calc(50% - .95cqw)}

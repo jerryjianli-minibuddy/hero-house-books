@@ -1201,7 +1201,7 @@ function photoPanel(el,g,given){HHPhotos.book=g.id;LAST_GIVEN=given;
       });names();};
   const hint=()=>ws.forEach(w=>{const s=wordSpot(g,w.dataset.wk);w.placeholder=TM&&s.n?(s.def?`Like: ${plain(fill(s.def,V(g,given)))}`:""):s.tale?L("Start anywhere.","Empieza por donde quieras."):s.qk&&HHPhotos.words(s.qk)?MB?"":L("What did they say?","¿Qué dijo?"):plain(fill(L(s.def||"",s.defEs||s.def||""),V(g,given)));});const alts=()=>el.querySelectorAll("[data-alts]").forEach(d=>{const s=wordSpot(g,d.dataset.alts),now=HHPhotos.words(s.k).trim(),h=`<small>${s.pick?L("Tap the one that's true, or write your own.","Toca la que sea verdad, o escribe la tuya."):L("Or tap one of ours.","O toca una de las nuestras.")}</small>`+altsOf(g,s).map(t=>`<button type="button" aria-pressed="${t===now}" data-alt>${esc(t)}</button>`).join("");if(d._h!==h){d._h=h;d.innerHTML=h;}});draw();hint();alts();
   el.addEventListener("click",e=>{const b=e.target.closest("[data-alt]");if(b){const s=wordSpot(g,b.parentNode.dataset.alts);HHPhotos.setWords(s,b.textContent);ws.forEach(w=>{if(w.dataset.wk===s.k)w.value=b.textContent;});}});
-  const players=TM?HHTeam.wire(el,g,()=>V(g,given),n=>{given.Size=String(n);document.querySelectorAll('select[data-k="Size"]').forEach(s=>{s.value=String(n);s.dispatchEvent(new Event("input",{bubbles:true}));});}):()=>{};
+  const players=TM?HHTeam.wire(el,g,()=>V(g,given),n=>{given.Size=String(n);document.querySelectorAll('select[data-k="Size"]').forEach(s=>{s.value=String(n);s.dispatchEvent(new Event("input",{bubbles:true}));});hint();draw();}):()=>{};
   document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.k&&el.isConnected){hint();draw();players();}});
   el.addEventListener("click",e=>{const b=e.target.closest("[data-unseal]");if(b)HHPhotos.unseal(sideSpots(g,b.dataset.unseal).map(s=>s.k));});
   el.addEventListener("input",async e=>{const t=e.target;if(!t.hasAttribute("data-inside")||!t.value.trim())return;const m=t.parentNode.querySelector(".side-in");try{const r=await openSide(g,t.value);HHPhotos.seal(r.words);}catch(x){m.textContent=sideErr(x);}});
@@ -2443,6 +2443,8 @@ function start(){
     g.fields.forEach(f=>{if(f.min&&f.sibling&&+f.min>+(v.SibCount||3))return;const t=String(given[f.k]===undefined||given[f.k]===null?"":given[f.k]).trim();
       /* nobody told us: the answer stays out of the order, and the print tool leaves the name out of the pages the same way (short) */
       if(Q&&!t&&f.type!=="select"&&!oursLeft(g,given).includes(f))return;answers[f.k]=t||String(f.def===undefined?"":f.def);if(!t&&f.type!=="select")ours.push(f.k);});
+    /* players past the team's size stay on this device and out of the order */
+    if(g.team)(g.spots||[]).forEach(s=>{if(s.n>+v.Size){delete w.photos[s.k];delete w.words[s.k];}});
     for(const k in w.photos){photos[k]={crop:w.photos[k].crop};files.push({k:"p-"+k,file:HHPhotos.get(k).file});}
     const free=Object.assign({},ac&&acL().length?{ac:"1",acl:acl.slice(0,acL().length).map(x=>x.replace(/\|/g," ").trim()).join("|")}:{},pat?{pat:pfav.join(","),pal:ppal}:{},lnyc?{lny:"1",lw:lwish.trim()}:{},np&&npOk(g)?{np:"1",why:why.trim()}:{},o18?{o18:"1",o18f:o18f.trim(),o18t:o18t.trim()}:{},wd?{wd}:{},rh&&rhUrl&&!quiet(g)?{rh:"1"}:{},bigOn()?{big:"1"}:{},bed?{bed:"1",gn:gnames.trim(),gp:gpet.trim()}:{},g.artUp&&LOOK?{style:LOOK}:{});
     if(rh&&rhUrl&&!quiet(g))files.push({k:"rh",file:rhUrl});

@@ -2542,3 +2542,10 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .hb-panels.night{background:#1c2340;align-content:center;grid-auto-rows:auto}.hb-panels.night .hb-panel{aspect-ratio:2/1;overflow:visible;border-color:#fffdf7}.hb-panels.night .hb-cap{top:auto;bottom:100%;left:0;max-width:100%;margin:0 0 4cqw -1.1cqw;font-size:4.2cqw}
 .hb-panel.bar{display:flex;flex-direction:column-reverse;justify-content:flex-end}.hb-panel.bar img{flex:1;min-height:0}.hb-panel.bar .hb-cap{position:static;max-width:none;border-right:0;font-size:3cqw}
 .hb-panel.low .hb-cap{top:auto;bottom:0;border-bottom:0;border-top:.6cqw solid #1c2340}
+/* Except: cream paper like the list on the pantry door, tomato for the rules, gray pencil for the ends */
+.bk-except .spread,.bk-except .spread .page,.book.bk-except .spread .page.os-name{background:#f3e8d0;color:#3a2519}
+.bk-except .page h4{color:#a83220}.bk-except .page .small{color:#6b4f3c}
+.bk-except .page .rule{color:#a83220}.bk-except .page .pcl{color:#5d5852}.bk-except .page .kidpen{color:#4a4640;display:inline-block;transform:rotate(-2deg)}
+.bk-except .page .lt .rule,.bk-except .page .wt.at-tl .rule{color:#f7ead0}.bk-except .page .wt.at-tl .pcl{color:#e9dcc0}
+.bk-except .page.wide-r .wt.at-t{left:19%;right:23%;top:15%;font-size:1.02em;text-align:left}
+.bk-except .page .wt .rest{margin:.35em 0 0;padding:0;list-style-position:inside;font-size:.5em;line-height:1.3;color:#a83220;font-weight:600}.bk-except .page .wt .rest li{margin:0 0 .3em}.bk-except .page .wt .rest i{font-family:Caveat,cursive;font-style:normal;font-weight:500;color:#5d5852;font-size:1.12em}

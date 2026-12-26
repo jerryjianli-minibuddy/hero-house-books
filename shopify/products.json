@@ -4773,5 +4773,61 @@
     }
    ]
   }
+ },
+ {
+  "handle": "no-jumping-on-the-beds-except-you",
+  "input": {
+   "title": "No Jumping on the Beds, Except You",
+   "handle": "no-jumping-on-the-beds-except-you",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "grandparents gift",
+    "grandma",
+    "grandpa",
+    "kids",
+    "book"
+   ],
+   "descriptionHtml": "<p>The rules from when Mom was small are still on Grandma's pantry door. One by one, in pencil, every rule gets the same two words. Then Mom comes to pick up, and opens the pantry.</p><p><strong>Hardcover, 8.5 × 8.5 in, 50 pages, ages 4 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tell us four names.</strong> The child, the grandparent, and both names for the parent in the middle.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud</li><li>Your child's name in the rules themselves, in pencil</li><li>Two words your child will shout before you get to them</li><li>The parent's childhood name, spelled out seven times</li><li>One lion</li><li>A page for your own family's rules, with room for exceptions</li><li>Up to two of your own photos</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $7.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Can it be Grandpa's house?</strong><br>Yes. Type whatever they're called, and pick grandmother or grandfather. The words and the pictures follow.</p><p><strong>Does the child look like mine?</strong><br>You pick girl or boy and the skin. The child is a lion for the weekend, with dark braids or short dark hair coming out of the mane.</p><p><strong>What if the parent is the dad?</strong><br>Type Dad, and his name, and pick father. The words and the pictures follow.</p><p><strong>Is it making fun of Grandma?</strong><br>A little. She gets the last word.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "No Jumping on the Beds, Except You | Chimney Books",
+    "description": "A funny personalized book for a grandchild and the grandparent whose rules went soft. Girl or boy, Grandma or Grandpa, Mom or Dad. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/except.webp",
+     "alt": "The book No Jumping on the Beds, Except Nora on a nightstand under a lamp, a child in a lion suit in the air over a brass bed on its cover, with a copy open to a page inside",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

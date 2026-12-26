@@ -1,5 +1,8 @@
 /* Chimney Books gift lineup. Test site: every person, quote and drawing here is made up.
    Sample text uses {Tokens} filled from the names a shopper types; defaults come from each field's def. */
+/* the list on the pantry door in "except", set as real type on the blank sheet in the picture. x, w: left edge and width of the writing; y0, y1: first and last row at the left edge; r0, r1: tilt of the first and last row; n: which rules; end: what the pencil added */
+const pantryList=(x,w,y0,y1,r0,r1,n,end)=>{const R=["1. No jumping on the beds,","2. No dessert before dinner,","3. No animals in the house,","4. No singing at the table,","5. Nobody sits in {Elder}'s chair,","6. Bed is at eight, and eight means eight,","7. Everybody goes home on Sunday,"].slice(0,n),h=(y1-y0)/(n*2-1);
+  return R.flatMap((t,i)=>[[end?t:t.replace(/,$/,"."),"#a83220","story",0],...(end?[[end,"#5d5852","hand",1]]:[])].map(([t,ink,f,k])=>{const q=(i*2+k)/(n*2-1);return {t,x,y:y0+(y1-y0)*q,w,h:h*(k?.8:.82),r:r0+(r1-r0)*q,ink,f,fit:true,one:true,a:"start"};}));};
 window.HHGifts=[
 {
  id:"fridge-gallery", artUp:60, gcopy:true, sibIdx:1, sib:["A gallery for {Kid}\u2019s brother, sister or cousin","Their own art book, same frames and layout."], look:4, photo:"The yellow hardcover Maya's Year in Art on a kitchen table, with a copy open to a crayon rainbow cat and a taco dinosaur, and a fridge full of drawings behind", name:"My First Art Book", short:"Maya's Year in Art",
@@ -2279,7 +2282,8 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 }
 ,
 {
- id:"except", draft:true, set:"grandparents", pick:"A funny one for grandparents who used to have rules", back:"The rules at {Elder}'s house are very strict. They're on the pantry door. {Kid} should read them to the end.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Same rules, their name at the end of them."], name:"No Jumping on the Beds, Except You", short:"No Jumping on the Beds, Except Nora",
+ id:"except", set:"grandparents", pick:"A funny one for grandparents who used to have rules", back:"The rules at {Elder}'s house are very strict. They're on the pantry door. {Kid} should read them to the end.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Same rules, their name at the end of them."], name:"No Jumping on the Beds, Except You", short:"No Jumping on the Beds, Except Nora",
+ photo:"The book No Jumping on the Beds, Except Nora on a nightstand under a lamp, a child in a lion suit in the air over a brass bed on its cover, with a copy open to a page inside",
  tags:["grandparents","kids","parents"], forLine:"For grandparents who used to have rules, ages 4 to 8", card:"kidSun",
  tagline:"The rules from when Mom was small are still on Grandma's pantry door. One by one, in pencil, every rule gets the same two words. Then Mom comes to pick up, and opens the pantry.",
  price:39.99, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 50 pages, one story",
@@ -2298,29 +2302,29 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  how:[["Tell us four names","The child, the grandparent, and both names for the parent in the middle."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order."]],
  inside:["One story, about five minutes read aloud","Your child's name in the rules themselves, in pencil","Two words your child will shout before you get to them","The parent's childhood name, spelled out seven times","One lion","A page for your own family's rules, with room for exceptions","Up to two of your own photos"],
  faq:[["Can it be Grandpa's house?","Yes. Type whatever they're called, and pick grandmother or grandfather. The words and the pictures follow."],["Does the child look like mine?","You pick girl or boy and the skin. The child is a lion for the weekend, with dark braids or short dark hair coming out of the mane."],["What if the parent is the dad?","Type Dad, and his name, and pick father. The words and the pictures follow."],["Is it making fun of Grandma?","A little. She gets the last word."],["Who writes the stories?","We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
- sample:{title:"No Jumping on the Beds, Except {Kid}", caption:"Sample book. {Kid} and the family are made up. Change a name above and the rules change.", night:true, big:true, day:true, bleed:true, spreads:[
-  [{img:"cover",lay:"s"},{html:`<h4>No Jumping on the Beds, Except {Kid}</h4><p class="small">The rules at {Elder}'s house.</p>`}],
-  [{img:"r1",lay:"s"},{html:`<p>There is a list on the inside of {Elder}'s pantry door.</p><p>It has been there since {Parent} was small. It's in pen. {Elder} meant it.</p>`}],
-  [{img:"r2",lay:"s"},{html:`<p class="rule">1. No jumping on the beds.</p><p>{Kid} found the list on Friday at four o'clock.</p><p>By then, {he} had already done two of the beds.</p>`}],
-  [{img:"r3",lay:"s"},{html:`<p>{Elder} read the rule. {She} looked at {Kid}.</p><p>Then {she} found a pencil.</p><p class="rule">1. No jumping on the beds, <span class="pcl">except {Kid}.</span></p>`}],
-  [{img:"r4",lay:"s"},{html:`<p class="rule">2. No dessert before dinner, <span class="pcl">except {Kid}.</span></p><p>It was only a small dessert.</p><p>Afterward they had a small dinner, to go with it.</p>`}],
-  [{img:"r5",lay:"s"},{html:`<p class="rule">3. No animals in the house, <span class="pcl">except {Kid}.</span></p><p>{Kid} was a lion that weekend. It had to be written down.</p>`}],
-  [{img:"r6",lay:"s"},{html:`<p class="rule">4. No singing at the table, <span class="pcl">except {Kid}.</span></p><p>It was a long song, mostly about a truck.</p><p>{Elder} did the horn.</p>`}],
-  [{img:"r7",lay:"s"},{html:`<p class="rule">5. Nobody sits in {Elder}'s chair, <span class="pcl">except {Kid}.</span></p><p>So {Elder} sat on the footstool, and asked the lion if it was comfortable.</p>`}],
-  [{img:"r8",wide:"l",lay:"s",html:`<p class="rule">6. Bed is at eight, and eight means eight, <span class="pcl">except {Kid}.</span></p>`,at:"tl",ink:"light"},{img:"r8",wide:"r",lay:"s",html:`<p>At nine, they were on the back step in the dark, eating toast.</p>`,at:"tr",ink:"light"}],
-  [{img:"r9",lay:"s"},{html:`<p>The pencil got short.</p><p>{Elder} liked to read the list out loud. {She} did the rules, and {Kid} did the ends.</p><p>"No jumping on the beds," read {Elder}.</p><p class="pcl">"Except {Kid}!"</p>`}],
-  [{img:"r10",lay:"s"},{html:`<p>On Sunday, {Parent} came to take {Kid} home.</p><p>"{PName}!" said {Elder}. That's {Parent}'s real name. {Elder} picked it out.</p><p>{Parent} was hungry. {PHe} opened the pantry to look for a cracker.</p>`}],
-  [{img:"r11",lay:"s"},{html:`<p>"Bed is at eight," read {Parent}, "and eight means eight."</p><p>Then {phe} got to the end of it.</p><p>"Except <i>who?</i>"</p>`}],
-  [{img:"r12",lay:"s"},{html:`<p>"I went to bed at eight in the <i>summer</i>," said {Parent}. "It was still light out. I could hear the other kids."</p><p>{Elder} started to dry a cup. It was a dry cup.</p>`}],
-  [{img:"r13",lay:"s"},{html:`<p>"And do you know what I asked for, {Kid}?" said {Parent}. "{w:worst}"</p><p>{Kid} knew that face. It wasn't a grown-up face at all.</p><p>It was the one you get when somebody else's piece of cake is bigger.</p>`}],
-  [{img:"r14",lay:"s"},{html:`<p>{Kid} liked that list. It was the best list in the world. There was only one name on it.</p><p>{He} held out a hand for the pencil.</p>`}],
-  [{img:"r15",wide:"l",lay:"s"},{img:"r15",wide:"r",lay:"s",html:`<p class="rule">1. No jumping on the beds, <span class="pcl">except {Kid}</span> <span class="kidpen">and {PName}.</span></p>`,at:"t",ink:"dark"}],
-  [{img:"r16",lay:"s"},{html:`<p>{Kid} did all six rules.</p><p>{He} had to ask how you spell {PName}. After that it went faster.</p>`}],
-  [{img:"r17",lay:"s"},{html:`<p>{Parent} read it all the way down, and up again.</p><p>"You were so small, {PName}," said {Elder}. "I thought a lot of rules would keep you safe."</p>`}],
-  [{img:"r18",lay:"s"},{html:`<p>"Does it still count?" asked {Parent}. "Now that I'm big?"</p><p>"It's in writing," said {Kid}.</p>`}],
-  [{img:"r19",wide:"l",lay:"s"},{img:"r19",wide:"r",lay:"s"}],
-  [{img:"r20",lay:"s"},{html:`<p class="rule">7. Everybody goes home on Sunday, <span class="pcl">except</span> <span class="kidpen">{Kid} and {PName}.</span></p><p>So they stayed. It took all three of them to write that one.</p>`}],
-  [{img:"r21",lay:"s"},{html:`<p>On Monday, the house was very tidy.</p><p>{Elder} put the crackers back in the pantry, and read the list out loud. Nobody did the ends.</p><p>There was a little bit of pencil left.</p>`}],
+ sample:{title:"No Jumping on the Beds, Except {Kid}", caption:"Sample book. {Kid} and the family are made up. Change a name above and the rules change.", night:true, big:true, day:true, bleed:true, coverPad:[8.72,.79], paper:true, spreads:[
+  [{img:"cover{KG}{EP}",lay:"s"},{html:`<h4>No Jumping on the Beds, Except {Kid}</h4><p class="small">The rules at {Elder}'s house.</p>`}],
+  [{img:"r1",tags:pantryList(19.6,14.6,27.6,53,7.5,0,6)},{html:`<p>There is a list on the inside of {Elder}'s pantry door.</p><p>It was there before {Kid}. It was there when {Parent} was small. It's in pen. {Elder} meant it.</p>`}],
+  [{img:"r2{KG}",lay:"s"},{html:`<p class="rule">1. No jumping on the beds.</p><p>{Kid} found the list on Friday at four o'clock.</p><p>By then, {he} had already done two of the beds.</p>`}],
+  [{img:"r3{EP}",lay:"s"},{html:`<p>{Elder} read the rule. {She} looked at {Kid}.</p><p>Then {she} found a pencil.</p><p class="rule">1. No jumping on the beds, <span class="pcl">except {Kid}.</span></p>`}],
+  [{img:"r4"},{html:`<p class="rule">2. No dessert before dinner, <span class="pcl">except {Kid}.</span></p><p>It was only a small dessert.</p><p>Afterward they had a small dinner, to go with it.</p>`}],
+  [{img:"r5{KG}",lay:"s"},{html:`<p class="rule">3. No animals in the house, <span class="pcl">except {Kid}.</span></p><p>{Kid} was a lion that weekend. It had to be written down.</p>`}],
+  [{img:"r6{KG}{EP}",lay:"s"},{html:`<p class="rule">4. No singing at the table, <span class="pcl">except {Kid}.</span></p><p>It was a long song, mostly about a truck.</p><p>{Elder} did the horn.</p>`}],
+  [{img:"r7{KG}{EP}",lay:"s"},{html:`<p class="rule">5. Nobody sits in {Elder}'s chair, <span class="pcl">except {Kid}.</span></p><p>So {Elder} sat on the footstool, and asked the lion if it was comfortable.</p>`}],
+  [{img:"r8{KG}{EP}",wide:"l",lay:"s",html:`<p class="rule">6. Bed is at eight, and eight means eight, <span class="pcl">except {Kid}.</span></p>`,at:"tl",ink:"light"},{img:"r8{KG}{EP}",wide:"r",lay:"s",html:`<p>At nine, they were on the back step in the dark, eating toast.</p>`,at:"tr",ink:"light"}],
+  [{img:"r9{KG}{EP}",lay:"s"},{html:`<p>The pencil got short.</p><p>{Elder} liked to read the list out loud. {She} did the rules, and {Kid} did the ends.</p><p>"No jumping on the beds," read {Elder}.</p><p class="pcl">"Except {Kid}!"</p>`}],
+  [{img:"r10{PD}",lay:"s"},{html:`<p>On Sunday, {Parent} came to take {Kid} home.</p><p>"{PName}!" said {Elder}. That's {Parent}'s real name. {Elder} picked it out.</p><p>{Parent} was hungry. {PHe} opened the pantry to look for a cracker.</p>`}],
+  [{img:"r11{PD}",lay:"s"},{html:`<p>"Bed is at eight," read {Parent}, "and eight means eight."</p><p>Then {phe} got to the end of it.</p><p>"Except <i>who?</i>"</p><p>{Kid} put up a paw.</p>`}],
+  [{img:"r12{EP}{PD}",lay:"s"},{html:`<p>"I went to bed at eight in the <i>summer</i>," said {Parent}. "It was still light out. I could hear the other kids."</p><p>{Elder} started to dry a cup. It was a dry cup.</p>`}],
+  [{img:"r13{PD}",lay:"s"},{html:`<p>"And do you know what I asked for, {Kid}?" said {Parent}. "{w:worst}"</p><p>{Kid} knew that face. It wasn't a grown-up face at all.</p><p>It was the one you get when somebody else's piece of cake is bigger.</p>`}],
+  [{img:"r14{KG}",lay:"s"},{html:`<p>{Kid} liked that list. It was the best list in the world. There was only one name on it.</p><p>{He} held out a hand for the pencil.</p>`}],
+  [{img:"r15{KG}",wide:"l",lay:"s"},{img:"r15{KG}",wide:"r",lay:"s",html:`<p class="rule">1. No jumping on the beds, <span class="pcl">except {Kid}</span> <span class="kidpen">and {PName}.</span></p><ol class="rest" start="2"><li>No dessert before dinner, <i>except {Kid}.</i></li><li>No animals in the house, <i>except {Kid}.</i></li><li>No singing at the table, <i>except {Kid}.</i></li><li>Nobody sits in {Elder}'s chair, <i>except {Kid}.</i></li><li>Bed is at eight, and eight means eight, <i>except {Kid}.</i></li></ol>`,at:"t",ink:"dark"}],
+  [{img:"r16{KG}{PD}",lay:"s",tags:pantryList(65.6,18.4,11,31.5,-4.5,-1.5,6,"except {Kid} and {PName}.")},{html:`<p>{Kid} did all six rules.</p><p>{He} had to ask how you spell {PName}. After that it went faster.</p>`}],
+  [{img:"r17{EP}",lay:"s"},{html:`<p>{Parent} read it all the way down, and up again.</p><p>"You were so small, {PName}," said {Elder}. "I thought a lot of rules would keep you safe."</p>`}],
+  [{img:"r18{KG}{EP}{PD}",lay:"s"},{html:`<p>"Does it still count?" asked {Parent}. "Now that I'm big?"</p><p>"It's in writing," said {Kid}.</p>`}],
+  [{img:"r19{KG}{EP}{PD}",wide:"l",lay:"s"},{img:"r19{KG}{EP}{PD}",wide:"r",lay:"s"}],
+  [{img:"r20{KG}{PD}",lay:"s"},{html:`<p class="rule">7. Everybody goes home on Sunday, <span class="pcl">except</span> <span class="kidpen">{Kid} and {PName}.</span></p><p>So they stayed. It took all three of them to write that one.</p>`}],
+  [{img:"r21{EP}",lay:"s",tags:pantryList(8.9,9.6,26.8,47,10.5,1,7,"except {Kid} and {PName}.")},{html:`<p>On Monday, the house was very tidy.</p><p>{Elder} put the crackers back in the pantry, and read the list out loud. Nobody did the ends.</p><p>There was a little bit of pencil left.</p>`}],
   [{img:"r22",lay:"s"},{html:`<p class="rule">1. No jumping on the beds, <span class="pcl">except {Kid}</span> <span class="kidpen">and {PName}</span> <span class="pcl">and {Elder}.</span></p>`}],
   [{cls:"doing",html:`<h4>The rules at our house</h4><table><tr><th>The rule</th><th>Except</th></tr>${"<tr><td><i></i></td><td><i></i></td></tr>".repeat(7)}</table><p class="small">Pen for the rules. Pencil for the ends.</p>`},{cls:"doing",html:`<h4>Things to ask {Parent}</h4><ol><li>Which rule was the worst one?</li><li>Which one did you break, and did {Elder} ever find out?</li><li>What time was bed, really?</li><li>Is there anything you still want? {Elder} has a pencil.</li></ol>`}]
  ]}
@@ -4259,6 +4263,7 @@ Object.entries({
  "best-loser":{ask:"Kid Pal Skin Grown"},
  "not-a-hat":{ask:"Kid Skin Grown"},
  "illustrator":{ask:"Kid"},
+ except:{ask:"Kid Sex Skin Elder Parent PName",who:{Elder:["Grandma","Grandpa"],Parent:["Mom","Dad"]}},
  "same-age":{ask:"Kid Age Skin Grown",who:{Grown:["Dad","Mom"]}},
  "you-were-right":{ask:"A B Years"},
  "found-a-hand":{ask:"Baby Skin Grown",who:{Grown:P}},

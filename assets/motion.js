@@ -126,7 +126,7 @@ const TUNES={"first-star":[68.57143,"goodnight goodnight-warm big-bedtime hold-y
   "tiptoe":[73.84615,"night-shift stay-there bottom-drawer fairest"],
   "island-porch":[68.57143,"each-other not-a-hat not-monday in-my-words coach-at-home"],
   "jig-in-boots":[55.38463,"cant-find-shoe never-bremen one-of-each not-yet-hose"],
-  "march-of-socks":[65.08474,"carry voted-to-keep same-age applause two-against coach-rules"],
+  "march-of-socks":[65.08474,"carry voted-to-keep same-age applause two-against coach-rules kid-parade"],
   "banjo-fence":[68.57143,"slowpoke socks three-houses picked-us our-pet"],
   "rag-tag":[72.91138,"all-did-it best-loser clang we-forgot fridge-gallery"],
   "kitchen-polka":[80.0,"good-dad oldest-quits a-pear two-stars two-and-two how-we-got-coach"],

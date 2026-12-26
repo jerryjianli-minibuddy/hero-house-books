@@ -961,6 +961,7 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .page.img-page img{width:100%;height:100%;object-fit:cover;display:block}
 .lay-box{position:relative;width:100%;height:100%}
 .page.img-page .lay-box .lay{position:absolute;inset:0}
+.page.img-page .lay-box .lay.lay-on{inset:auto;height:auto;max-width:none;max-height:none;object-fit:fill;pointer-events:none}.page.img-page .lay-box .ph-slot~.lay-on{z-index:2}
 /* a name set on a blank surface inside a picture (storyTags in site.js) */
 .page.img-page .lay-box .name-tags{width:100%;height:100%;display:block;pointer-events:none}
 .bedtime .page.img-page::after{display:none}
@@ -2540,11 +2541,23 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .page.wide-l .wt.at-tr:has(.gnw1){left:27%;right:5%;top:4.1%;gap:.18em}.page.wide-l .wt .gnw1,.page.wide-l .wt .gnw1~p{font-size:.84em;line-height:1.42;text-wrap:balance}
 .page.wide-l .wt.at-t:has(.gnw2){left:8%;right:6%;top:5.6%;text-align:left;gap:.25em}.page.wide-l .wt .gnw2,.page.wide-l .wt .gnw2~p{font-size:.93em}
 .page.wide-l .wt.at-t:has(.gn-last){left:6%;right:6%;top:7.2%;gap:.3em}.page.wide-l .wt.at-t .gn-last{color:#a03a2c;font-size:1.35em;line-height:1.1}
+.fields>.fld-many{grid-column:1/-1}.fld-many .many-own{display:flex;gap:8px;margin-top:10px}.fld-many .many-own input{flex:1;min-width:0}.fld-many .many-own .btn{flex:none;padding:8px 18px}.fld-many .many-say{font-weight:600}
+/* The {Kid} Parade: the goose shouts in big letters, the rest talks */
+.bk-kid-parade .spread .page{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;color:#1b1a1f}
+.bk-kid-parade .spread .page p{font-weight:600;line-height:1.28}.bk-kid-parade .spread .page .wt p:not(.yell){font-size:.74em}
+.bk-kid-parade .spread .page :is(h4,p.yell){font:700 1.36em/1.08 "Bricolage Grotesque",sans-serif;letter-spacing:-.015em;color:inherit;text-wrap:balance}
+.bk-kid-parade .page .wt{left:9%;right:7%;top:5%;text-align:left;text-wrap:pretty;gap:.5em;color:#1b1a1f}
+.bk-kid-parade .page.wide-l .wt{left:7%;right:9%}
+.bk-kid-parade .spread .page .wt h4{font-size:2.1em;line-height:.96;text-align:center}.bk-kid-parade .page .wt:has(h4){top:3.2%}
+.bk-kid-parade .spread .page.pa-sky{background:#cbecf4;padding:9%;gap:.8em}.bk-kid-parade .spread .page.pa-sky h4{font-size:2.5em}
+.bk-kid-parade .spread .page .wt p.rush{font-size:.82em!important;font-weight:700;line-height:1.16}.bk-kid-parade .spread .page .wt p.big{font-size:1.12em!important;font-weight:700;line-height:1.16}.bk-kid-parade .spread .page .wt p.hand{font:700 1.5em/1.12 var(--hand)!important}.bk-kid-parade .spread .page .wt p.tight{font-size:.68em!important;line-height:1.24}
+.bk-kid-parade .ph-win>.ph-chip{left:50%}
+.bk-kid-parade .spread .page .wt p.yell.low{font-size:1.12em}.lay-name text{font-family:var(--hand);font-weight:700;fill:#2b4a9b}
 .hb-panel img,.hb-panel .hb-kid{object-position:var(--pos,50% 50%)}
 .hb-half{position:absolute;top:0;width:200%;height:100%;display:block}
 .hb-panels.bleed{padding:0;gap:0}.hb-panels.bleed .hb-panel{border:0}.hb-panels.bleed .hb-cap{left:4.5cqw;top:4.5cqw;border:.6cqw solid #1c2340}
 .hb-panels.night{background:#1c2340;align-content:center;grid-auto-rows:auto}.hb-panels.night .hb-panel{aspect-ratio:2/1;overflow:visible;border-color:#fffdf7}.hb-panels.night .hb-cap{top:auto;bottom:100%;left:0;max-width:100%;margin:0 0 4cqw -1.1cqw;font-size:4.2cqw}
-.hb-panel.bar{display:flex;flex-direction:column-reverse;justify-content:flex-end}.hb-panel.bar img{flex:1;min-height:0}.hb-panel.bar .hb-cap{position:static;max-width:none;border-right:0;font-size:3cqw}
+.hb-panel.bar{display:flex;flex-direction:column-reverse;justify-content:flex-end}.hb-in{position:relative;flex:1;min-height:0;display:block;overflow:hidden}.hb-panel.bar .hb-cap{position:static;max-width:none;border-right:0;font-size:3cqw}
 .hb-panel.low .hb-cap{top:auto;bottom:0;border-bottom:0;border-top:.6cqw solid #1c2340}
 /* Except: cream paper like the list on the pantry door, tomato for the rules, gray pencil for the ends */
 .bk-except .spread,.bk-except .spread .page,.book.bk-except .spread .page.os-name{background:#f3e8d0;color:#3a2519}

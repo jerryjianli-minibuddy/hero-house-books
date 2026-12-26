@@ -6,7 +6,7 @@
      ?part=interior|cover [&lang=es] [&w=19&h=10.25&spine=.25] [&check=1 trim and safety lines] -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12260143"><link rel="stylesheet" href="../../assets/cover.css?v=12260143">
+<link rel="stylesheet" href="../../assets/style.css?v=1226084201"><link rel="stylesheet" href="../../assets/cover.css?v=1226084201">
 <style>
 @page{margin:0}
 /* the site hides everything but its gift card when printing */
@@ -52,17 +52,19 @@ body>:not(#out){display:none!important}
 .check .ppg::after{content:"";position:absolute;inset:.125in;outline:1px solid red;box-shadow:inset 0 0 0 .5in rgba(47,111,214,.14);pointer-events:none}
 .check .cv .board{position:absolute;outline:1px dashed red}
 </style></head><body><div id="out"></div>
-<script src="../../assets/art.js?v=12260143"></script><script src="../../assets/gifts.js?v=12260143"></script><script src="../../assets/es.js?v=12260143"></script><script src="../../assets/photos.js?v=12260143"></script><script src="order.js"></script><script src="../../assets/qr.js?v=12260143"></script><script src="listen.js"></script><script src="../../assets/site.js?v=12260143"></script><script src="../../assets/size.js?v=12260143"></script>
+<script src="../../assets/art.js?v=1226084201"></script><script src="../../assets/gifts.js?v=1226084201"></script><script src="../../assets/es.js?v=1226084201"></script><script src="../../assets/photos.js?v=1226084201"></script><script src="order.js"></script><script src="../../assets/qr.js?v=1226084201"></script><script src="listen.js"></script><script src="../../assets/site.js?v=1226084201"></script><script src="../../assets/size.js?v=1226084201"></script>
 <script>
 (async()=>{
 const q=new URLSearchParams(location.search),O=window.ORDER||{book:q.get("book")||"goat-reason",answers:{}},P=window.HHPrint,g0=P.gift(O.book),L=P.L;
 const problems=[],warnings=[],out=document.getElementById("out"),part=q.get("part")||"interior";
 await HHOrder(O,g0,problems,warnings);
 /* custom:true = pictures drawn for this one order (tools/custom): no skin or hair layers, names on pictures only where the order places them */
-const g=O.custom?P.customGift(P.esGift(g0),O):P.esGift(g0),given=O.answers||{},o=P.storyVars(g,given),base=O.img||`../../assets/books/${O.book}/`;
+/* short: a name the family never gave is left out of the pages, the way the order page showed it. Checks (qc) and samples print the book with our example names. */
+const given=O.answers||{},g=(x=>window.ORDER&&!O.qc?P.short(x,given):x)(O.custom?P.customGift(P.esGift(g0),O):P.esGift(g0)),o=P.storyVars(g,given),base=O.img||`../../assets/books/${O.book}/`;
 if(g0.draft)problems.push("This book is still a draft: its pictures aren't finished");
 /* a missing answer would print the sample's name, so it stops the order */
-if(window.ORDER)g0.fields.filter(f=>!f.sibling||!f.min||f.min<=+o.nn).forEach(f=>{const v=String(given[f.k]??"").trim();if(f.skip&&given[f.skip[0]]===f.skip[1])return;if(f.must&&v&&g0.fields.some(x=>x!==f&&x.must&&String(x.opts)===String(f.opts)&&given[x.k]===v))problems.push(`"${v}" was picked twice`);if(f.stop&&new RegExp(`\\b(${f.stop})\\b`,"i").test(v))problems.push(`"${v}" was typed for "${f.label}": read the book with it before printing`);if(f.warn&&v===f.warn[0])problems.push(`"${v}" was picked for "${f.label}": check that the pictures and the story fit this order`);if(!v)problems.push(`No answer for "${f.label}"`);else if(f.opts&&!f.opts.includes(v))problems.push(`"${v}" is not a choice for "${f.label}"`);else if(v.length>(f.max||40))problems.push(`"${f.label}" is longer than ${f.max||40} letters and would be cut`);});
+if(window.ORDER&&!O.qc)(g0.spots||[]).forEach(s=>{if(s.must&&s.ratio&&(!s.on||s.on.includes(o.Stage))&&!(O.photos||{})[s.k])problems.push(`No photo for "${P.fill(s.name,o).replace(/<[^>]*>/g,"")}": the book needs this one`);});
+if(window.ORDER)g0.fields.filter(f=>!f.sibling||!f.min||f.min<=+o.nn).forEach(f=>{const v=String(given[f.k]??"").trim();if(f.skip&&given[f.skip[0]]===f.skip[1])return;if(f.must&&v&&g0.fields.some(x=>x!==f&&x.must&&String(x.opts)===String(f.opts)&&given[x.k]===v))problems.push(`"${v}" was picked twice`);if(f.stop&&new RegExp(`\\b(${f.stop})\\b`,"i").test(v))problems.push(`"${v}" was typed for "${f.label}": read the book with it before printing`);if(f.warn&&v===f.warn[0])problems.push(`"${v}" was picked for "${f.label}": check that the pictures and the story fit this order`);if(!v&&!O.qc&&g0.quick&&!P.ES&&!g0.quick.ask.includes(f.k)&&!f.opts)return;if(!v)problems.push(`No answer for "${f.label}"`);else if(f.opts&&!f.opts.includes(v))problems.push(`"${v}" is not a choice for "${f.label}"`);else if(v.length>(f.max||40))problems.push(`"${f.label}" is longer than ${f.max||40} letters and would be cut`);});
 const cls=`bedtime night-book${g0.sample.big?" big-words":""}${g0.sample.day?" day-book":""}${g0.sample.bleed?" bleed-book":""}${g0.sample.look?` ${g0.sample.look}-book`:""}${g0.sample.look==="pen"?" pen-book":""} bk-${g0.id}`,S=P.storySpreads(g,o);
 const esc=t=>P.fill("{x}",{x:t}),x=(c,h)=>`<div class="page ${c}">${h}</div>`;
 if(part==="interior"){
@@ -70,7 +72,7 @@ if(part==="interior"){
   const want=(g0.pagesBy&&g0.pagesBy[o.nn])||+(/(\d+) pages/.exec(g0.priceNote)||[,24])[1];
   /* three names or more go on lines of their own */
   const sibs=g.siblings?[1,2,3,4,5].slice(0,+o.nn).map(i=>o["Sib"+i]).filter(Boolean):[],owner=sibs.length>2?sibs.map(esc).join("<br>"):esc(o.Owner||o.Kid);
-  const pages=[x("x-mid",`<h4>${g0.id==="step-over"?L("In memory of","En memoria de"):L("This book belongs to","Este libro es de")}</h4><p class="nm">${owner}</p>${P.ageLine(o)}${HHListen.tile(L)}`),g.spots?P.storyPage(g,o,{ded:1},base):x("",""),P.storyPage(g,o,S[0].find(p=>p.html),base),...S.slice(1).flat().map(p=>P.storyPage(g,o,p,base))],look=["","","",...S.slice(1).flat().map(p=>g.parts?P.storyCls(g,p):"")];
+  const pages=[x("x-mid",`<h4>${g0.id==="step-over"?L("In memory of","En memoria de"):L("This book belongs to","Este libro es de")}</h4><p class="nm">${owner}</p>${P.ageLine(o)}${HHListen.tile(L)}`),g.spots?P.storyPage(g,o,{ded:1},base):x("",""),P.storyPage(g,o,S[0].find(p=>p.html&&!p.img)||S[0].find(p=>p.html),base),...S.slice(1).flat().map(p=>P.storyPage(g,o,p,base))],look=["","","",...S.slice(1).flat().map(p=>g.parts?P.storyCls(g,p):"")];
   const colo=x("x-mid x-colo",`<p>${g0.id==="step-over"?L("Made for everybody who stepped over","Hecho para quienes pasaron por encima de"):L("Made for","Hecho para")} ${esc(g0.id==="our-bed"?o.Owner:o.Kid)}.</p><p>© ${new Date().getFullYear()} Chimney Books</p>`),log=g0.sample.log?x("x-log",`<h4>${g0.sample.log[0]}</h4><div class="cols">${g0.sample.log.slice(1).map(c=>`<div><b>${c}</b>${"<i></i>".repeat(8)}</div>`).join("")}</div>`):x("x-log",`<h4>${L("Nights we read this","Noches que lo leímos")}</h4>${"<i></i>".repeat(9)}`);
   if(P.endUsed(g))pages.push(P.storyPage(g,o,{end:"photo"},base),P.storyPage(g,o,{end:"words"},base));else if(P.endKept(g))pages.push(P.storyPage(g,o,{end:"words"},base));
   const told=pages.length;/* pages 2 to here are the story, and the voice reads them */const left=want-pages.length;if(left>=2)pages.push(log);
@@ -87,7 +89,7 @@ if(part==="interior"){
   /* a thick book has a wider spine and a wider cover sheet */
   const sp=+q.get("spine")||g0.sample.spine||.25,W=+q.get("w")||18.75+sp,H=+q.get("h")||10.25,wrap=.75,fw=(W-sp)/2,t=HHSize.title(P,g,o);
   document.head.insertAdjacentHTML("beforeend",`<style>@page{size:${W}in ${H}in}</style>`);
-  out.innerHTML=`<div class="${HHSize.cls(S[0][0],g0)}" style="width:${W}in;height:${H}in"><div class="back" style="width:${fw}in;padding:0 ${wrap+.3}in;box-sizing:border-box"><p>${P.fill((P.ES?g0.backEs:g0.back)||g.sample.title,o)}</p><p class="m">Chimney Books</p></div>
+  out.innerHTML=`<div class="${HHSize.cls(S[0][0],g0)}" style="width:${W}in;height:${H}in"><div class="back" style="width:${fw}in;padding:0 ${wrap+.3}in;box-sizing:border-box"><p>${P.fill((P.ES?g0.backEs:g.back)||g.sample.title,o)}</p><p class="m">Chimney Books</p></div>
    <div class="sp" style="left:${fw}in;width:${sp}in"><span>${t}</span></div>${HHSize.front(P,g,g0,o,base,{wrap,width:fw})}
    ${[0,fw+sp].map((l,i)=>`<div class="board" style="left:${i?l:wrap}in;top:${wrap}in;width:${fw-wrap}in;height:${H-2*wrap}in"></div>`).join("")}</div>`;
 }

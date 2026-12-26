@@ -6,6 +6,9 @@
 //   node tools/qc/qc.mjs gate <book id ...|--live> [--reviews dir]
 //     says whether a book is ready. A book passes only if every picture was looked at, nothing is open,
 //     and neither the pictures nor the words changed since. Exit code 0 = ready, 2 = not ready.
+//   node tools/qc/qc.mjs words <book id ...|--live> [--shots dir]
+//     opens the sample on the website (phone, narrow, desktop) and the print pages with normal, long and short names, sibling books with 2 to 5 children,
+//     and stops when words print over other words, leave their page, or a picture isn't on its own page. "look" runs it, too.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url'; import {createRequire} from 'node:module';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
@@ -19,6 +22,9 @@ function gifts(){const win={ORDER:{}};new Function('window','document',fs.readFi
 function wordsOf(g){const f=path.join(bookDir(g.id),'book.js');return JSON.stringify([g.sample&&g.sample.title,g.sample&&g.sample.spreads,fs.existsSync(f)?fs.readFileSync(f,'utf8'):''].concat(g.parts?g.parts.map(x=>wordsOf(gifts().find(y=>y.id===x.id))):[]));}
 /* a thick book (parts) keeps only its cover in its own folder, the stories stay in theirs */
 let shelf;const picHash=(id,n)=>{const g=(shelf=shelf||gifts()).find(x=>x.id===id),dirs=[id,...((g&&g.parts)||[]).map(x=>x.id)],f=dirs.map(d=>path.join(bookDir(d),n)).find(x=>fs.existsSync(x))||'';return fs.existsSync(f)?sha(fs.readFileSync(f)):'missing';};
+
+/* without night:true the website draws a picture book with the plain layout: both pages of a wide picture put their words in one place (three sibling books, Dec 25). The print pages always look right, so they don't show it. */
+const noLayout=g=>g.sample&&(g.sample.spreads||[]).flat().some(p=>p&&p.img)&&!g.sample.night?'"night:true" is missing in the sample: the website shows this book with the wrong layout':'';
 
 /* ---------- gate ---------- */
 const STATUS=['open','fixed','accepted'],LEVEL=['stop','fix','note'];
@@ -38,6 +44,7 @@ function gate(g){
     if(!Array.isArray(p.claims))no.push(`${n}: "claims" is missing`);else p.claims.forEach(c=>{if(!c.words||!c.where)no.push(`${n}: a claim needs words and where`);});
     list(n,p.problems);}
   for(const k of ['lineup','read_aloud','skins','names','cover','print_file']){const b=(r.book||{})[k];if(!b||!b.saw||b.saw.length<30)no.push(`book: "${k}" was not checked`);else list('book, '+k,b.problems);}
+  if(noLayout(g))no.push(noLayout(g));
   const m=r.machine||{};if(!m.date)no.push('run "look" first');(m.stops||[]).forEach(s=>{if(!(r.cleared||{})[s])no.push('computer check: '+s);});
   return no;}
 
@@ -48,15 +55,54 @@ function serve(img){return new Promise(ok=>{const s=http.createServer((q,r)=>{le
 const RETIRED=[/\beleven\b/i,/for a long time/i,/for a while/i,/thought about that/i,/it turned out/i,/nobody said anything/i];
 const NUM=/\b(one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|forty|fifty|hundred|\d+)\b/i;
 
+/* the same answers in three sizes of name: ours, long ones, short ones */
+function nameSets(g){const def={};(g.fields||[]).forEach(f=>{if(f.def!=null)def[f.k]=String(f.def);});
+  const text=f=>!f.opts&&f.type!=='select',mk=v=>{const a={...def};(g.fields||[]).filter(text).forEach((f,i)=>{if(/^(Kid|Sib\d?|A|B|C|D|Name|Baby|Pet|Coach|Honoree|Elder|Teacher|Cook|Grown|Tuck|Grandkid|Loved|Family|Far|Neighbor|Friend|Cat|Dog|Parent|Small|Toy|Animal|Visitor|Host|VoteFor|First|Over|Sings|Teach|PalName|FurName|Nurse|Sneezer|Pal|Bud|P1|P2|K1|K2|Caller|Near|Loud|Grand|You|G1|G2|Grad|Full)$/.test(f.k))a[f.k]=v[i%v.length];});return a;};
+  return {default:def,long:mk(['Maximiliana-Rose','Great-Grandma Henrietta','Christopher-James']),short:mk(['Al','Jo','Bo'])};}
+
+/* ---------- words over words ---------- */
+/* runs in the page: every line of words on the open pages, compared with every other line, with its page, and every picture with its page */
+function overlaps(q){
+  const bad=[],R=[],shown=e=>{for(let x=e;x&&x!==document.body;x=x.parentElement){const c=getComputedStyle(x);if(c.display==='none'||c.visibility==='hidden'||+c.opacity<.05)return false;}return true;},cut=t=>t.trim().replace(/\s+/g,' ').slice(0,45);
+  document.querySelectorAll(q).forEach((x,n)=>{const pg=x.matches('.ppg')&&x.querySelector('.page,.hb-pg')||x,P=pg.getBoundingClientRect();if(!P.width)return;
+    const w=document.createTreeWalker(pg,4);for(let t;t=w.nextNode();){const e=t.parentElement;if(!t.data.trim()||e.closest('svg.big,svg.pile,.huge,.ph-slot,.ph-chip,.ph-own,button:not(.ws),style,script,[aria-hidden="true"]:not(.name-tags)')||!shown(e))continue;
+      const block=e.closest('p,h1,h2,h3,h4,h5,li,td,th,blockquote,figcaption,text,div')||e,r=document.createRange();r.selectNodeContents(t);
+      /* letters as tall as the page (.big, .huge) and a heap of names (.pile) are drawn that way on purpose */
+      /* a name inside a wide picture is drawn on both pages and cut at the fold: each page keeps its own piece */
+      const half=e.closest('.name-tags')&&/wide-(l|r)/.exec(pg.className);
+      for(const b of r.getClientRects()){let l=b.left,x=b.right;if(half){if(half[1]==='l')x=Math.min(x,P.right);else l=Math.max(l,P.left);}if(x-l>1&&b.height>1)R.push({n,P,block,t:cut(t.data),l,r:x,y:b.top+b.height*.27,b:b.bottom-b.height*.27});}}
+    /* half of a wide picture hangs over its page's edge and is cut there; it still has to start at its own page's edge */
+    pg.querySelectorAll('img').forEach(m=>{const wide=/wide-(l|r)/.exec(pg.className);if(!wide||m.closest('.ph-slot,.wt'))return;const b=m.getBoundingClientRect(),want=wide[1]==='l'?P.left:P.left-P.width;if(Math.abs(b.left-want)>P.width*.03||Math.abs(b.width-2*P.width)>P.width*.06)bad.push('a wide picture isn\u2019t on its two pages');});});
+  const tol=Math.max(1.5,innerWidth*.0015);
+  R.forEach((a,i)=>{const out=Math.max(a.P.left-a.l,a.r-a.P.right,a.P.top-a.y,a.b-a.P.bottom);if(out>tol)bad.push(`"${a.t}" leaves its page by ${Math.round(out/a.P.width*100)}% of the page`);
+    for(let j=i+1;j<R.length;j++){const c=R[j];if(c.block===a.block)continue;const x=Math.min(a.r,c.r)-Math.max(a.l,c.l),y=Math.min(a.b,c.b)-Math.max(a.y,c.y);if(x>tol&&y>tol)bad.push(`"${a.t}" and "${c.t}" are printed over each other`);}});
+  return {bad:[...new Set(bad)],lines:R.length};}
+async function words(g,b,U,shots){
+  const id=g.id,stops=new Set(),fam=g.siblings&&!g.sibSize?[2,3,4,5]:[0],seen={site:0,print:0},no=noLayout(g);if(no)stops.add(no);
+  const own=fs.existsSync(path.join(bookDir(id),'book.js'))&&!(g.sample&&g.sample.spreads.flat().some(p=>p.img)),page=path.join(ROOT,'gifts',id+'.html');let shot=0;
+  for(const [n,a0] of Object.entries(nameSets(g)))for(const k of fam){const a=k?{...a0,SibCount:String(k)}:a0,who=`${n} names${k?`, ${k} children`:''}`,add=async(p,where,x,sel)=>{x.forEach(y=>stops.add(`${where} (${who}): ${y}`));if(shots&&x.length&&shot<40){fs.mkdirSync(shots,{recursive:true});await p.locator(sel).first().screenshot({path:path.join(shots,`${id}-${++shot}.png`)}).catch(()=>{});}};
+    if(fs.existsSync(page)){const p=await b.newPage({viewport:{width:1300,height:900}});await p.goto(`${U}gifts/${id}.html?${new URLSearchParams({...a,...(g.draft?{draft:1}:{})})}`);await p.waitForSelector('.spread .page,.hb-spread .hb-pg',{timeout:15000}).catch(()=>{});
+      const kind=await p.evaluate(()=>document.querySelector('.hb-spread .hb-pg')?'hb':document.querySelector('.spread .page')?'st':'');if(!kind){stops.add('the sample on the website never opened');await p.close();continue;}
+      const sel=kind==='hb'?'.hb-spread':'.spread',q=kind==='hb'?'.hb-spread .hb-pg':'.spread .page',step=d=>p.evaluate(async([kind,d])=>{const e=document.querySelector(kind==='hb'?'.hb-stage':'.spread'),read=()=>{const x=document.querySelector(kind==='hb'?'.hb-count':'.pager span');return x?x.textContent:'';},was=read();e.dispatchEvent(new KeyboardEvent('keydown',{key:d>0?'ArrowRight':'ArrowLeft',bubbles:true}));await document.fonts.ready;await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)));return {moved:read()!==was,at:read()};},[kind,d]);
+      for(const w of [1300,575,390]){await p.setViewportSize({width:w,height:900});for(let i=0;i<80&&(await step(-1)).moved;i++);await p.waitForTimeout(120);let at=await p.evaluate(()=>(document.querySelector('.hb-count,.pager span')||{}).textContent);
+        for(let i=0;i<80;i++){const r=await p.evaluate(overlaps,q);seen.site++;await add(p,`website ${w} wide, ${at}`,r.bad,sel);const s=await step(1);if(!s.moved)break;at=s.at;}}
+      await p.close();}
+    const p=await b.newPage({viewport:{width:1700,height:1000}});if(!own)await p.addInitScript(o=>{window.ORDER=o;},{book:id,qc:true,lang:'en',answers:a});
+    await p.goto(`${U}tools/print/${own?'print':'story-book'}.html?part=interior&book=${id}${own?'&'+new URLSearchParams(a):''}`);await p.waitForFunction(own?`document.querySelector('.ppg')&&[...document.images].every(i=>i.complete)`:'window.__report',null,{timeout:60000}).catch(()=>{});await p.evaluate(()=>document.fonts.ready);
+    /* some pages shrink their words a moment after the letters are in: wait until nothing moves any more */
+    for(let was='',i=0;i<20;i++){const now=await p.evaluate(()=>[...document.querySelectorAll('.ppg *')].map(e=>e.getBoundingClientRect().height|0).join());if(i>1&&now===was)break;was=now;await p.waitForTimeout(400);}
+    const N=await p.evaluate(()=>{const x=[...document.querySelectorAll('.ppg')];x.forEach((e,i)=>e.dataset.qc=i);return x.length;});for(let i=0;i<N;i++){const r=await p.evaluate(overlaps,`.ppg[data-qc="${i}"]`);seen.print++;await add(p,`print page ${i+1}`,r.bad,`.ppg[data-qc="${i}"]`);}
+    await p.close();}
+  return {stops,seen};}
+
 async function look(g){
   const {chromium}=createRequire(import.meta.url)('playwright'),id=g.id,out=path.resolve(opt.out||path.join('/tmp/qc',id)),own=fs.existsSync(path.join(bookDir(id),'book.js'))&&!(g.sample&&g.sample.spreads.flat().some(p=>p.img));
   fs.rmSync(out,{recursive:true,force:true});for(const d of ['spreads','pictures','zoom','skins'])fs.mkdirSync(path.join(out,d),{recursive:true});
   const stops=new Set(),fixes=new Set(),notes=new Set(),s=await serve(opt.img),U=`http://127.0.0.1:${s.address().port}/`,b=await chromium.launch();
   const KEY=(g.fields||[]).find(f=>/^(Kid|Sib1)$/.test(f.k)),skin=(g.fields||[]).find(f=>f.k==='Skin'),def={};(g.fields||[]).forEach(f=>{if(f.def!=null)def[f.k]=String(f.def);});
-  const text=f=>!f.opts&&f.type!=='select',mk=v=>{const a={...def};(g.fields||[]).filter(text).forEach((f,i)=>{if(/^(Kid|Sib\d?|A|B|C|D|Name|Baby|Pet|Coach|Honoree|Elder|Teacher|Cook|Grown|Tuck|Grandkid|Loved|Family|Far|Neighbor|Friend|Cat|Dog|Parent|Small|Toy|Animal|Visitor|Host|VoteFor|First|Over|Sings|Teach|PalName|FurName|Nurse|Sneezer|Pal|Bud|P1|P2|K1|K2|Caller|Near|Loud|Grand|You|G1|G2|Grad|Full)$/.test(f.k))a[f.k]=v[i%v.length];});return a;};
-  const sets={default:def,long:mk(['Maximiliana-Rose','Great-Grandma Henrietta','Christopher-James']),short:mk(['Al','Jo','Bo'])};
+  const sets=nameSets(g);
   const open=async(part,answers,dpr=1)=>{const p=await b.newPage({viewport:{width:1700,height:1000},deviceScaleFactor:dpr});p.on('pageerror',e=>stops.add('The page breaks: '+e.message));
-    if(!own)await p.addInitScript(o=>{window.ORDER=o;},{book:id,lang:'en',answers,...(opt.img?{img:'/__img/'}:{})});
+    if(!own)await p.addInitScript(o=>{window.ORDER=o;},{book:id,qc:true,lang:'en',answers,...(opt.img?{img:'/__img/'}:{})});
     await p.goto(`${U}tools/print/${own?'print':'story-book'}.html?part=${part}&book=${id}${own?'&'+new URLSearchParams(answers):''}`);await p.waitForFunction(own?`document.querySelector('.ppg,.cv')&&[...document.images].every(i=>i.complete)`:'window.__report',null,{timeout:60000}).catch(()=>stops.add(`The ${part} never finished loading`));
     await p.evaluate(()=>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]));return p;};
   let pics=[],spreads=[];
@@ -84,10 +130,16 @@ async function look(g){
     if(n==='default'){const m=new Map();for(const q of pages)for(const im of q.imgs.filter(z=>!z.lay&&z.src&&!z.src.startsWith('data:'))){const nm=opt.img&&im.src.startsWith('/__img/')?im.src.slice(7):(/assets\/books\/[^/]+\/(.+)$/.exec(im.src)||[])[1];if(!nm)continue;
         if(!m.has(nm))m.set(nm,{name:nm,src:im.src,w:im.w,h:im.h,pages:[],ppi:Math.round(im.w/(im.box/96))});m.get(nm).pages.push(q.n);}pics=[...m.values()];}
     await p.close();}
+  // books with several versions of a picture (girl or boy, Mom or Dad): "looks" in gifts.js lists the other answers; every version is a picture of its own and gets looked at
+  for(const [i,a] of (g.looks||[]).entries()){const p=await open('interior',{...def,...a});const v=await p.evaluate(()=>[...document.querySelectorAll('.ppg')].flatMap((x,n)=>[...x.querySelectorAll('img:not(.lay)')].map(m=>({page:n+1,src:m.getAttribute('src'),w:m.naturalWidth,h:m.naturalHeight,box:m.getBoundingClientRect().width}))));
+    for(const m of v){if(!m.src||m.src.startsWith('data:'))continue;const nm=opt.img&&m.src.startsWith('/__img/')?m.src.slice(7):(/assets\/books\/[^/]+\/(.+)$/.exec(m.src)||[])[1],was=pics.find(x=>x.name===nm);if(!nm)continue;
+      if(was){if(was.look===i&&!was.pages.includes(m.page))was.pages.push(m.page);continue;}pics.push({name:nm,src:m.src,w:m.w,h:m.h,pages:[m.page],look:i,ppi:Math.round(m.w/(m.box/96))});}
+    if(opt.img)pics.filter(x=>x.look===i&&x.ppi<150).forEach(x=>stops.add(`${x.name}: only ${x.ppi} ppi`));await p.close();}
   // the cover, also with long names
   for(const n of own?['default']:['default','long']){const p=await open('cover',sets[n],1);const z=await p.evaluate(()=>{const e=document.querySelector('#out>*');const r=e&&e.getBoundingClientRect();return {p:(window.__report||{}).problems||[],r:r?{x:r.x,y:r.y,width:r.width,height:r.height}:null};});
     z.p.filter(x=>!/draft|^Nobody has chosen/i.test(x)&&!(/ppi/.test(x)&&!opt.img)).forEach(x=>stops.add('cover: '+x));if(z.r)await p.screenshot({path:path.join(out,`cover${n==='default'?'':'-'+n}.jpg`),type:'jpeg',quality:88,fullPage:true,clip:z.r});await p.close();}
-  if(!own&&!pics.some(x=>x.name==='cover.webp')&&fs.existsSync(path.join(bookDir(id),'cover.webp')))pics.unshift({name:'cover.webp',src:opt.img?'/__img/cover.webp':`/assets/books/${id}/cover.webp`,w:0,h:0,pages:['cover'],ppi:0});
+  if(g.looks)pics.unshift(...fs.readdirSync(bookDir(id)).filter(n=>/^cover[\w-]*\.webp$/.test(n)).map(n=>({name:n,src:opt.img?'/__img/'+n:`/assets/books/${id}/${n}`,w:0,h:0,pages:['cover'],ppi:0})));
+  else if(!own&&!pics.some(x=>x.name==='cover.webp')&&fs.existsSync(path.join(bookDir(id),'cover.webp')))pics.unshift({name:'cover.webp',src:opt.img?'/__img/cover.webp':`/assets/books/${id}/cover.webp`,w:0,h:0,pages:['cover'],ppi:0});
   // every picture: whole, in six overlapping crops, and the numbers a computer can check
   const p=await b.newPage({viewport:{width:1000,height:1000}});await p.goto(U+'tools/qc/blank.html');
   const save=(f,d)=>fs.writeFileSync(path.join(out,f),Buffer.from(d.split(',')[1],'base64')),tones=skin?skin.opts.slice(1).map(x=>x.split(' ')[0].toLowerCase()):[];
@@ -112,7 +164,8 @@ async function look(g){
           return {d:c.toDataURL('image/jpeg',.88),cov,off};},[u,have.map(x=>`${U}assets/books/${id}/${x}`)]);
         save(`skins/${short}.jpg`,z.d);z.off.forEach(x=>stops.add(`${x.split('/').pop()}: not the same shape as its picture`));if(Math.max(...z.cov)>Math.min(...z.cov)*1.25+.001)fixes.add(`${im.name}: the skin tones don't cover the same area`);}}
   }
-  const ham=(a,c)=>[...a].filter((x,i)=>x!==c[i]).length;pics.forEach((x,i)=>{const y=pics.slice(i+1).filter(z=>x.dh&&z.dh&&ham(x.dh,z.dh)<=6);if(y.length)notes.add(`${x.name} looks almost like ${y.map(z=>z.name).join(', ')}: the same shot twice?`);});
+  (await words(g,b,U,path.join(out,'words'))).stops.forEach(x=>stops.add(x));
+  const ham=(a,c)=>[...a].filter((x,i)=>x!==c[i]).length;pics.forEach((x,i)=>{const y=pics.slice(i+1).filter(z=>x.dh&&z.dh&&ham(x.dh,z.dh)<=6);if(x.look===undefined&&y.some(z=>z.look===undefined))notes.add(`${x.name} looks almost like ${y.filter(z=>z.look===undefined).map(z=>z.name).join(', ')}: the same shot twice?`);});
   // all pictures in reading order on one sheet: only for comparing people, places and sizes, never for finding mistakes
   if(pics.length){const cells=pics.map(x=>`<figure style="margin:0;flex:0 0 ${x.w>x.h*1.5?964:480}px"><img style="width:100%;display:block" src="${new URL(x.src.replace(/^\.\.\/\.\.\//,'/'),U).href}"><figcaption style="font:16px sans-serif">${x.name}, page ${x.pages.join(' and ')}</figcaption></figure>`);
     for(let i=0;i<cells.length;i+=9){await p.setViewportSize({width:1460,height:900});await p.setContent(`<div style="display:flex;flex-wrap:wrap;gap:4px;width:1460px">${cells.slice(i,i+9).join('')}</div>`,{waitUntil:'load'});await p.screenshot({path:path.join(out,`lineup-${i/9+1}.jpg`),type:'jpeg',quality:85,fullPage:true});}}
@@ -124,7 +177,7 @@ async function look(g){
   await b.close();s.close();
   // the review to fill in: keeps the answers for pictures that did not change
   const f=path.join(REVIEWS,id+'.json');let old={};try{old=JSON.parse(fs.readFileSync(f,'utf8'));}catch{}
-  const seen=(old.pictures)||{},pictures={};pics.forEach(x=>{const h=picHash(id,x.name),was=seen[x.name],i=spreads.filter(y=>y.pics.includes(x.src)),w=i.map(y=>y.text.replace(/\s+/g,' ')).join(' ');
+  const seen=(old.pictures)||{},pictures={};pics.forEach(x=>{const h=picHash(id,x.name),was=seen[x.name],i=spreads.filter(y=>x.look===undefined?y.pics.includes(x.src):x.pages.some(n=>Math.floor(n/2)+1===+y.k)),w=i.map(y=>y.text.replace(/\s+/g,' ')).join(' ');
     pictures[x.name]=was&&was.hash===h?{...was,page_words:w}:{hash:h,page_words:w,count_in_words:w.split(/(?<=[.!?”])\s/).filter(t=>NUM.test(t)),saw:'',figures:[],claims:null,problems:(was&&was.problems||[]).map(y=>y.status==='open'?{...y,was_open_before_redraw:true}:y)};});
   const review={title:g.sample&&g.sample.title||g.name,words:sha(wordsOf(g)),machine:{date:new Date().toISOString().slice(0,10),print_size:!!opt.img,stops:[...stops],fixes:[...fixes],notes:[...notes]},cleared:old.cleared||{},...(pics.length?{}:{no_pictures:true}),pictures,
     };
@@ -137,6 +190,11 @@ async function look(g){
 
 const books=gifts();
 const want=opt.live?books.filter(g=>!g.draft):ids.map(i=>books.find(g=>g.id===i)||(console.error('No book called '+i),process.exit(1)));
-if(!want.length||!['look','gate'].includes(cmd)){console.error('usage: qc.mjs look <book id> [--out dir] [--img folder] | gate <book id ...|--live>  [--reviews dir]');process.exit(1);}
+if(!want.length||!['look','gate','words'].includes(cmd)){console.error('usage: qc.mjs look <book id> [--out dir] [--img folder] | words <book id ...|--live> [--shots dir] | gate <book id ...|--live>  [--reviews dir]');process.exit(1);}
 if(cmd==='look'){for(const g of want)await look(g);}
-else{let bad=0;for(const g of want){const no=gate(g);if(no.length){bad++;console.log(`NOT READY ${g.id}: ${no.length} open`);(opt.live?no.slice(0,2):no).forEach(x=>console.log('  - '+x));}else console.log(`READY ${g.id}`);}console.log(`${want.length-bad} of ${want.length} ready`);process.exit(bad?2:0);}
+else if(cmd==='words'){const {chromium}=createRequire(import.meta.url)('playwright'),s=await serve(),b=await chromium.launch();let bad=0;
+  const todo=[...want];await Promise.all([1,2,3,4].map(async()=>{for(let g;g=todo.shift();){const r=await words(g,b,`http://127.0.0.1:${s.address().port}/`,opt.shots);if(r.stops.size)bad++;console.log([`${r.stops.size?'STOP':'CLEAN'} ${g.id}: ${r.seen.site} website views, ${r.seen.print} print pages`,...[...r.stops].map(x=>'  - '+x)].join('\n'));}}));
+  await b.close();s.close();console.log(`${want.length-bad} of ${want.length} clean`);process.exit(bad?2:0);}
+/* a gate for named books also opens them on the website and in print: words over words is a stop. --live only reads the reviews, so it stays quick. */
+else{let bad=0,b,s;if(!opt.live){const {chromium}=createRequire(import.meta.url)('playwright');s=await serve();b=await chromium.launch();}
+  for(const g of want){const no=gate(g);if(b)(await words(g,b,`http://127.0.0.1:${s.address().port}/`,opt.shots)).stops.forEach(x=>{if(!no.includes(x))no.push(x);});if(no.length){bad++;console.log(`NOT READY ${g.id}: ${no.length} open`);(opt.live?no.slice(0,2):no).forEach(x=>console.log('  - '+x));}else console.log(`READY ${g.id}`);}if(b){await b.close();s.close();}console.log(`${want.length-bad} of ${want.length} ready`);process.exit(bad?2:0);}

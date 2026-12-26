@@ -2555,4 +2555,4 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 /* You Stay There: white linen, dark thread, and the kitchen's orange for every noise */
 .bk-stay-there .spread,.bk-stay-there .spread .page,.book.bk-stay-there .spread .page.os-name{background:#f3f2ee;color:#35302c}
 .bk-stay-there .page h4,.bk-stay-there .page .gn-last,.bk-stay-there .page .shout{color:#c23a17}.bk-stay-there .page .small{color:#6d645c}
-.bk-stay-there .page.wide-r .wt.at-tr{left:62%;right:4%}
+.bk-stay-there .page.wide-r .wt.at-tr{left:28%;right:4%}

@@ -2440,15 +2440,11 @@ function start(){
     payLink();if(SHOP&&window.HHOrder)HHOrder.mount(document.getElementById("st-order"),{g,make:orderItem});}
   /* everything the print tool needs for this book, and the photos themselves. shop/orders.mjs turns it into an order.json. */
   function orderItem(){const v=o(),answers={},ours=[],photos={},files=[],w=window.HHPhotos&&(spots||g.artUp)?HHPhotos.order():{photos:{},words:{}};
-<<<<<<< HEAD
-    g.fields.forEach(f=>{if(f.min&&f.sibling&&+f.min>+(v.SibCount||3))return;const t=String(given[f.k]===undefined||given[f.k]===null?"":given[f.k]).trim();answers[f.k]=t||String(f.def===undefined?"":f.def);if(!t&&f.type!=="select")ours.push(f.k);});
-    /* players past the team's size stay on this device and out of the order */
-    if(g.team)(g.spots||[]).forEach(s=>{if(s.n>+v.Size){delete w.photos[s.k];delete w.words[s.k];}});
-=======
     g.fields.forEach(f=>{if(f.min&&f.sibling&&+f.min>+(v.SibCount||3))return;const t=String(given[f.k]===undefined||given[f.k]===null?"":given[f.k]).trim();
       /* nobody told us: the answer stays out of the order, and the print tool leaves the name out of the pages the same way (short) */
       if(Q&&!t&&f.type!=="select"&&!oursLeft(g,given).includes(f))return;answers[f.k]=t||String(f.def===undefined?"":f.def);if(!t&&f.type!=="select")ours.push(f.k);});
->>>>>>> origin/main
+    /* players past the team's size stay on this device and out of the order */
+    if(g.team)(g.spots||[]).forEach(s=>{if(s.n>+v.Size){delete w.photos[s.k];delete w.words[s.k];}});
     for(const k in w.photos){photos[k]={crop:w.photos[k].crop};files.push({k:"p-"+k,file:HHPhotos.get(k).file});}
     const free=Object.assign({},ac&&acL().length?{ac:"1",acl:acl.slice(0,acL().length).map(x=>x.replace(/\|/g," ").trim()).join("|")}:{},pat?{pat:pfav.join(","),pal:ppal}:{},lnyc?{lny:"1",lw:lwish.trim()}:{},np&&npOk(g)?{np:"1",why:why.trim()}:{},o18?{o18:"1",o18f:o18f.trim(),o18t:o18t.trim()}:{},wd?{wd}:{},rh&&rhUrl&&!quiet(g)?{rh:"1"}:{},bigOn()?{big:"1"}:{},bed?{bed:"1",gn:gnames.trim(),gp:gpet.trim()}:{},g.artUp&&LOOK?{style:LOOK}:{});
     if(rh&&rhUrl&&!quiet(g))files.push({k:"rh",file:rhUrl});

@@ -1,9 +1,10 @@
-/* PREVIEW, not on the live home page yet (preview-home.html). Jian, Dec 26, 2026: "people being able to see the personalized content is very important too".
-   The book in the middle of the opening screen opens by itself to a real inside page. What a family gives us is marked in yellow, and a name typed in the box goes into the books.
-   The moving of the books stays in motion.js (stage.hs). */
+/* The opening screen's covers show what the family gives (Jian, Dec 26, 2026: "your photo part can show parents that it's customizable").
+   The covers stay closed and large. The name on the middle one has a dotted outline and changes to another name and back, a name typed in the box goes on all of them,
+   and a cover with a real spot for a photo or a drawing says so. Moving the books stays in motion.js (stage.hs).
+   spread() draws real inside pages for the shop photos (tools/mockup/flat-spread.mjs). */
 (()=>{
 const stage=document.getElementById("float-stage"),P=window.HHPrint;
-if(!document.body.dataset.look||!stage||!P)return;
+if(!stage||!P)return;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,B="assets/books/",YW=B+"youre-welcome/";
 /* at = which open pages, name = the field the box fills, mark = fields shown in yellow, keep = the page a phone shows whole (l or r), eg = our sample photo for an empty photo spot, chip = what the picture is */
 const PAGE={
@@ -20,9 +21,9 @@ const PAGE={
   "grandpas-stories":{at:7,name:"Grandkid",mark:["Elder","Grandkid"],words:".hb-a",keep:"r",chip:[".hb-photo","Your photo"]},
   "youre-welcome":{at:3,name:"Kid",mark:["Kid"],text:["You rode a bike."],keep:"l"},
   "fridge-gallery":{at:7,name:"Kid",mark:["Kid"],words:".hb-said,em",keep:"l",chip:[".hb-photo,.hb-frame","Your photo","Their drawing"]},
-  /* only for the shop photos (tools/mockup/make-open.mjs) */
-  "eight-oh-one":{at:1,name:"Kid",mark:["Kid"],text:["seven","eight o’clock"],keep:"l"},
-  "goodnight":{at:10,name:"Kid",mark:["Kid","Tuck"],keep:"r",eg:"tools/mockup/eg-grandma.jpg"}
+  /* only for the shop photos */
+  "eight-oh-one":{at:16,name:"Kid",mark:["Kid"],keep:"l",eg:YW+"eg-face.webp"},
+  "goodnight":{at:"end",name:"Kid",mark:["Kid"],keep:"l",eg:YW+"eg-quiet.webp"}
 };
 const esc=P.site.esc,gift=id=>P.gift(id);
 let typed="";
@@ -48,7 +49,7 @@ async function spread(id,w,h){await ready(id);if(document.fonts)await document.f
   const g=gift(id),s=PAGE[id],base=`${B}${id}/`,given=givenOf(id),el=document.createElement("div");let o,vals;el.style.cssText=`width:${w*2}px;--ph:${h}px`;
   const K=OWN.has(id)&&window.HHBooks&&HHBooks[id];
   if(K){o=P.vars(g,given);const own=P.ownPages(g),k=HHBook.shape(K,o,own),st=(k.styles||HHBook.STYLES)[0][0];el.className="io-sp hb";el.innerHTML=`<div class="hb-book hb-${st}">${HHBook.spreadHtml(k,s.at,o,{book:k,base,photos:[],own,style:st})}</div>`;bench.append(el);HHBook.fit(el);}
-  else{o=P.storyVars(g,given);const S=P.storySpreads(g,o)[s.at];el.className="io-sp "+P.storyCls(g,S)+"";el.innerHTML=`<div class="spread">${S.map(p=>P.storyPage(g,o,p,base)).join("")}</div>`;bench.append(el);P.storyFit(el);}
+  else{o=P.storyVars(g,given);const S=s.at==="end"?[{end:"photo"},{end:"words"}]:s.at==="first"?[{ded:1},P.storySpreads(g,o)[0][1]]:P.storySpreads(g,o)[s.at];el.className="io-sp "+P.storyCls(g,S)+"";el.innerHTML=`<div class="spread">${S.map(p=>P.storyPage(g,o,p,base)).join("")}</div>`;bench.append(el);P.storyFit(el);}
   vals=s.mark.map(k=>o[k]);if(K&&K.players)vals.push(...K.players.map(p=>p[0]));
   if(s.eg)el.querySelectorAll(".ph-win.empty").forEach(x=>{x.classList.remove("empty");x.innerHTML=`<img src="${s.eg}" alt="">`;x.parentElement.insertAdjacentHTML("beforeend",`<span class="ph-chip io-under"></span>`);});
   el.querySelectorAll(".ph-chip").forEach(c=>{c.textContent="Your photo";});
@@ -59,48 +60,55 @@ async function spread(id,w,h){await ready(id);if(document.fonts)await document.f
   el.querySelectorAll("button,[tabindex],[role]").forEach(b=>{b.removeAttribute("role");b.removeAttribute("title");b.tabIndex=-1;});
   const html=el.outerHTML;el.remove();return html;}
 
-/* ---------- opening and closing ---------- */
+/* ---------- the covers ---------- */
+/* say = the sample's names as the cover prints them, alt = what they change to for a moment, name = the field the box fills if it isn't PAGE's,
+   slip = [words, left, top, tilt] on a spot the family really fills, line = the small line under the title (coverBy in gifts.js) */
+const COVER={
+  "goat-reason":{say:"Nora",alt:"Ella"},
+  "in-my-words":{say:"Leo",alt:"Max",slip:["Your child’s drawing",64,96,-2]},
+  "our-bed":{say:"Dana and Marcus",alt:"Priya and Tom",line:"Dana and Marcus",down:"7%",bg:"#cfdbdb"},
+  "our-words":{say:"Riveras",alt:"Parkers"},
+  "very-old":{say:"Nora, Sam and June",alt:"Ella, Max and Ruby"},
+  "clang":{say:"Luna",alt:"Theo",line:"Luna is asleep."},
+  "best-loser":{say:"Otis",alt:"Milo"},
+  "how-we-got-coach":{say:"Coach Dan",alt:"Coach Kim"},
+  "socks":{say:"Biscuit",alt:"Pepper",name:"Dog"},
+  "two-mints":{say:"Otis",alt:"Ezra",line:"For Otis, about Grandpa’s coat"},
+  "grandpas-stories":{say:"Walt",alt:"Joe",slip:["Your photo",50,93,-2]},
+  "youre-welcome":{say:"Sam",alt:"Ava"},
+  "fridge-gallery":{say:"Maya",alt:"Lucy",slip:["Your child’s drawing",50,95,-2]}
+};
 function start(){
-  const hs=stage.hs,{items,books,info}=hs,made=new Map();hs.own();
-  /* the name box and the one line that explains the yellow */
-  const bar=document.createElement("form");bar.className="io-name";bar.innerHTML=`<label for="io-in">Try a name</label><input id="io-in" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Nora"><p><mark>Yellow</mark> is what you tell us.</p>`;stage.before(bar);
+  const hs=stage.hs,{items,books,info}=hs;
+  const bar=document.createElement("form");bar.className="io-name";bar.innerHTML=`<label for="io-in">Try a name</label><input id="io-in" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Nora">`;stage.before(bar);
   const input=bar.querySelector("input");bar.addEventListener("submit",e=>{e.preventDefault();input.blur();});
-
-  /* names on the covers: the sample name in a cover's own words is swapped for the typed one */
-  const covers=items.map((it,i)=>{const g=gift(it.id),s=PAGE[it.id];if(!s)return null;const d=(g.fields.find(f=>f.k===s.name)||{}).def,l=[];books[i].querySelectorAll(".front b,.front small,.front u,.page b").forEach(n=>{if(d&&n.textContent.includes(d))l.push([n,n.textContent]);});return {d,l,id:it.id};}),href=items.map(it=>it.href);
-  const names=()=>{covers.forEach((c,i)=>{if(!c)return;const v=givenOf(c.id),n=Object.values(v)[0];c.l.forEach(([el,t])=>{el.textContent=n?t.split(c.d).join(n):t;});items[i].href=n?P.site.giftUrl(gift(c.id),v):href[i];});info.querySelector(".hs-text").href=items[hs.mid()].href;};
-
-  /* a page as wide as the book, or square where the cover is wider than its pages are drawn */
-  const dims=i=>{const b=books[i],h=b.offsetHeight,w=Math.min(b.offsetWidth,OWN.has(items[i].id)?h:1e4);return [w,h,w/hs.size().u];};
-  const key=i=>{const [w,h]=dims(i);return `${w}x${h}|${typed.trim()}`;};
-  async function build(i){const it=items[i];if(!PAGE[it.id])return false;const k=key(i);if(made.get(i)===k)return true;const [w,h]=dims(i),html=await spread(it.id,w,h);if(k!==key(i))return build(i);
-    const b=books[i].querySelector(".hs-b");b.style.setProperty("--pw",w+"px");b.classList.toggle("slim",w<books[i].offsetWidth-2);b.querySelectorAll(".io-half").forEach(x=>x.remove());
-    b.insertAdjacentHTML("beforeend",`<div class="f io-half io-r" inert>${html}</div><div class="f io-half io-l" inert>${html}</div>`);
-    await Promise.all([...b.querySelectorAll(".io-l img,.io-r img")].map(m=>m.decode?m.decode().catch(()=>{}):0));made.set(i,k);return true;}
-
-  let open=-1,wait=0,next=0;
-  const shut=()=>{clearTimeout(wait);clearTimeout(next);if(open<0)return;books[open].classList.remove("open","told");open=-1;stage.classList.remove("io-on");hs.gap(0);};
-  const lay=i=>{const {W}=hs.size(),[w,,aw]=dims(i),phone=W<700,s=PAGE[items[i].id],
-      /* computers: both pages. Phones: one page nearly fills the screen, and the other one shows its edge. */
-      k=phone?Math.min((W-58)/w,1.3):Math.min(1.2,(W-40)/(w*2)),b=books[i],off=(b.offsetWidth-w)/2*k;
-    b.style.setProperty("--os",k.toFixed(3));b.style.setProperty("--ox",((phone?(s.keep==="l"?w*k:0)+(s.keep==="l"?-13:13):w*k/2)+off).toFixed(1)+"px");return phone?1.2:k*aw-b.offsetWidth/hs.size().u/2+.02;};
-  async function show(){const i=hs.mid();if(open===i||hs.moving()||!await build(i).catch(()=>false)||hs.mid()!==i||hs.moving())return;
-    open=i;hs.gap(lay(i));stage.classList.add("io-on");books[i].classList.add("open");setTimeout(()=>{if(open===i)books[i].classList.add("told");},reduce?0:900);
-    [1,-1].forEach(d=>build((i+d+items.length)%items.length).catch(()=>{}));plan();}
-  /* on to the next book, unless somebody is looking, typing or has taken over */
-  const plan=()=>{clearTimeout(next);if(reduce)return;next=setTimeout(()=>{if(!hs.idle()||document.activeElement===input||typed.trim())return plan();shut();setTimeout(()=>hs.go(1,22),380);},7200);};
-  const soon=ms=>{clearTimeout(wait);wait=setTimeout(show,reduce?0:ms);};
-  stage.addEventListener("hs-move",shut);
-  stage.addEventListener("hs-mid",()=>{if(open>=0&&open!==hs.mid())shut();soon(700);});
-  stage.addEventListener("hs-still",()=>{if(open<0)soon(260);});
-  const redo=async()=>{const i=open;names();if(i<0)return soon(200);if(await build(i).catch(()=>false)&&open===i)hs.gap(lay(i));};
-  let t=0;input.addEventListener("input",()=>{typed=input.value.replace(/[<>{}]/g,"");names();clearTimeout(t);t=setTimeout(redo,90);});
-  addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(redo,260);});
-  soon(1500);
+  const covers=items.map((it,i)=>{const c=COVER[it.id];if(!c)return null;const f=books[i].querySelector(".front"),h=f.querySelector("b"),in1=document.createElement("span");in1.append(...h.childNodes);h.append(in1); /* one box, so a title split by the outline still breaks its lines the same way */
+    if(c.line)f.querySelector("b").insertAdjacentHTML("beforeend",`<small class="io-line">${esc(c.line)}</small>`);
+    if(c.down){f.style.setProperty("--down",c.down);f.style.background=c.bg;}
+    if(c.slip)(f.querySelector("i")||f).insertAdjacentHTML("beforeend",`<span class="io-slip" style="left:${c.slip[1]}%;top:${c.slip[2]}%;rotate:${c.slip[3]}deg">${esc(c.slip[0])}</span>`);
+    /* the names get their own element, so they can have the outline and change */
+    const w=document.createTreeWalker(f,NodeFilter.SHOW_TEXT),t=[],spots=[];while(w.nextNode())if(w.currentNode.data.includes(c.say))t.push(w.currentNode);
+    t.forEach(n=>{const at=n.data.indexOf(c.say),s=document.createElement("span");s.className="io-nm";s.textContent=c.say;const rest=n.splitText(at);rest.data=rest.data.slice(c.say.length);const w=document.createElement("span"),end=/^\S*/.exec(rest.data)[0];w.className="io-w"+(c.say.includes(" ")?"":" one");rest.data=rest.data.slice(end.length);w.append(s,end);rest.before(w);spots.push(s);}); /* w keeps the comma or the ’s with its name */
+    const g=gift(it.id),field=c.name||PAGE[it.id].name,def=(g.fields.find(x=>x.k===field)||{}).def||"";
+    return {id:it.id,c,g,field,def,spots,f,href:it.href};});
+  const given=c=>{const t=typed.trim();return !t?null:{[c.field]:c.id==="how-we-got-coach"&&!/^coach\b/i.test(t)?"Coach "+t:t};};
+  /* the box fills one name; a line that holds two names keeps the other one */
+  const names=()=>covers.forEach((c,i)=>{if(!c)return;const v=given(c),n=v&&v[c.field];
+    c.f.querySelectorAll(".io-was").forEach(s=>{s.textContent=s.dataset.was;s.classList.remove("io-was");});
+    c.spots.forEach(s=>{s.textContent=n&&c.c.say.includes(c.def)?c.c.say.replace(c.def,n):c.c.say;});
+    /* the box's name can also stand outside the outline: "Told by Grandpa Walt, for Noah" */
+    if(n&&!c.c.say.includes(c.def)){const w=document.createTreeWalker(c.f,NodeFilter.SHOW_TEXT);let x;while((x=w.nextNode()))if(c.def&&x.data.includes(c.def)){const s=document.createElement("span");s.className="io-was";s.dataset.was=c.def;s.textContent=n;const r=x.splitText(x.data.indexOf(c.def));r.data=r.data.slice(c.def.length);r.before(s);break;}}
+    c.f.classList.toggle("io-long",!!n&&n.length>8);items[i].href=n?P.site.giftUrl(c.g,v):c.href;if(i===hs.mid())info.querySelector(".hs-text").href=items[i].href;});
+  /* the middle book shows once that its name is not fixed: another family's name, and back */
+  let t=[],turned=-1;const stop=()=>{t.forEach(clearTimeout);t=[];if(turned>=0){const c=covers[turned];c.spots.forEach(s=>s.classList.remove("io-out"));turned=-1;names();}};
+  const swap=(c,words)=>{c.spots.forEach(s=>s.classList.add("io-out"));t.push(setTimeout(()=>c.spots.forEach(s=>{s.textContent=words;s.classList.remove("io-out");}),200));};
+  const demo=()=>{stop();const i=hs.mid(),c=covers[i];if(!c||reduce||typed.trim()||document.activeElement===input)return;turned=i;t.push(setTimeout(()=>swap(c,c.c.alt),900),setTimeout(()=>swap(c,c.c.say),2700));};
+  let seen=-1;stage.addEventListener("hs-mid",()=>{stop();seen=-1;});stage.addEventListener("hs-still",()=>{if(seen!==hs.mid()){seen=hs.mid();demo();}});
+  const hold=()=>hs.hold(document.activeElement===input||!!typed.trim());
+  input.addEventListener("focus",()=>{stop();hold();});input.addEventListener("blur",hold);
+  input.addEventListener("input",()=>{stop();typed=input.value.replace(/[<>{}]/g,"");names();hold();});
+  names();demo();
 }
 window.HHInside={PAGE,spread};
-/* two shop photos with the book open to a personal page (tools/mockup/make-open.mjs), to compare with the old ones */
-const OPEN=/assets\/img\/(eight-oh-one|goodnight)(-sm)?\.webp/,shop=()=>document.querySelectorAll("img").forEach(i=>{const u=i.getAttribute("src")||"";if(OPEN.test(u))i.src=u.replace(OPEN,"assets/img/open/$1$2.webp");});
-if(document.body.dataset.look==="inside"){shop();new MutationObserver(shop).observe(document.getElementById("app"),{childList:true,subtree:true});}if(document.body.dataset.look!=="inside")return;
 if(stage.hs)start();else stage.addEventListener("hs-ready",start,{once:true});
 })();

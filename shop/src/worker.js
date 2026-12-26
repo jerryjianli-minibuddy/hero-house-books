@@ -5,6 +5,7 @@ import {price,sells} from './price.js';
 import {createSession,readSession,checkHook} from './stripe.js';
 import {DAY,MB,now,json,Stop,stop,hmac,same,live,bearer,str,kind,file,wipe} from './lib.js';
 import {customerMail,letter,tellOwner} from './mail.js';
+import {readSend} from './send.js';
 import {teams,teamsDaily} from './teams.js';
 import {messages,messageList,messagesDaily} from './messages.js';
 
@@ -26,7 +27,7 @@ function readItem(it){
   const copies=it.copies===undefined?1:it.copies,fam=it.fam||0;
   if(!Number.isInteger(copies)||copies<1||copies>LIMIT.copies||!Number.isInteger(fam)||fam<0||fam>40)stop(400,'That number of copies is too high.');
   if(it.lang!=='en')stop(400,'Only English books are on sale for now.');
-  return {book:it.book,title:str(it.title,200)?it.title:'',copies,fam,lang:'en',answers:flat(it.answers,60,4000,'the names'),words:flat(it.words||{},300,2000,'your words'),free:flat(it.free||{},40,2000,'the free pages'),
+  return {book:it.book,title:str(it.title,200)?it.title:'',copies,fam,send:readSend(it.send,copies+fam),lang:'en',answers:flat(it.answers,60,4000,'the names'),words:flat(it.words||{},300,2000,'your words'),free:flat(it.free||{},40,2000,'the free pages'),
     ours:Array.isArray(it.ours)?it.ours.filter(x=>str(x,40)).slice(0,60):[],photos:it.photos&&typeof it.photos==='object'?it.photos:{},art:it.art&&typeof it.art==='object'?it.art:null};
 }
 async function create(env,req){
@@ -65,7 +66,7 @@ async function pay(env,o){
   if(o.status!=='draft')stop(409,'This order is already paid.');
   const left=await env.DB.prepare('SELECT count(*) n FROM files WHERE order_id=? AND done=0').bind(o.id).first();if(left.n)stop(409,`${left.n} photo${left.n>1?'s are':' is'} still missing. Please try again.`);
   if(!live(env))return json({url:`${env.SITE}/order.html?pay=demo#${o.id}.${await linkToken(env,o.id)}`});
-  const s=await createSession(env,o,price(JSON.parse(o.items)).lines);
+  const s=await createSession(env,o,price(JSON.parse(o.items)));
   await env.DB.prepare('UPDATE orders SET session=?,updated=? WHERE id=?').bind(s.id,now(),o.id).run();
   return json({url:s.url});
 }
@@ -74,7 +75,7 @@ async function markPaid(env,id,d){
   if(!ok)return false;const o=await getOrder(env,id);
   await customerMail(env,o,'paid',await orderLink(env,id));await tellOwner(env,`New order ${id}`,`${d.name} paid ${(d.paid/100).toFixed(2)}. Books: ${JSON.parse(o.items).map(i=>i.book).join(', ')}.`);return true;
 }
-const view=o=>({id:o.id,status:o.status,items:JSON.parse(o.items).map(i=>({book:i.book,title:i.title,copies:i.copies,fam:i.fam})),subtotal:o.subtotal,shipping:o.shipping,paid:o.paid,tax:o.tax,name:o.name,address:o.address?JSON.parse(o.address):null,proof:o.proof_n,rev:o.proof_rev,note:o.note,tracking:o.tracking});
+const view=o=>({id:o.id,status:o.status,items:JSON.parse(o.items).map(i=>({book:i.book,title:i.title,copies:i.copies,fam:i.fam,send:i.send||[]})),subtotal:o.subtotal,shipping:o.shipping,paid:o.paid,tax:o.tax,name:o.name,address:o.address?JSON.parse(o.address):null,proof:o.proof_n,rev:o.proof_rev,note:o.note,tracking:o.tracking});
 async function answer(env,req,o){
   const b=await req.json().catch(()=>({}));
   /* the yes counts only for the pages they looked at, not for a newer set */
@@ -124,7 +125,8 @@ async function shopSide(env,req,p){
       for(let i=1;i<=n;i++)if(!have.has(i))stop(409,`Page ${i} is missing.`);
       ok=await move(env,o.id,['paid','change'],'proof',{proof_n:n,proof_rev:o.proof_rev+1,note:null});if(ok)await wipe(env,`${o.id}/proof/${o.proof_rev}/`);}
     else if(b.to==='printing')ok=await move(env,o.id,['approved'],'printing');
-    else if(b.to==='shipped'){if(b.tracking&&!/^https:\/\/\S{4,400}$/.test(b.tracking))stop(400,'The tracking link must start with https://');ok=await move(env,o.id,['printing'],'shipped',{tracking:b.tracking||null,shipped:now()});}
+    else if(b.to==='shipped'){const links=(str(b.tracking||'',4000)?b.tracking||'':'x').split(/\s+/).filter(Boolean); /* one for each box */
+      if(links.length>41||links.some(l=>!/^https:\/\/\S{4,400}$/.test(l)))stop(400,'Each tracking link must start with https://');ok=await move(env,o.id,['printing'],'shipped',{tracking:links.join('\n')||null,shipped:now()});}
     else stop(400,'Not a step.');
     if(!ok)stop(409,b.to==='printing'?"The customer hasn't said yes to these pages, so it can't be printed.":`A ${o.status} order can't go to ${b.to}.`);
     const mail=await customerMail(env,await getOrder(env,o.id),b.to,await orderLink(env,o.id));return json({ok:true,mail});}

@@ -1,6 +1,7 @@
 // What an order costs, in cents. The browser shows the same numbers, but only these are charged.
 import cfg from '../config.json';
 import books from './books.json';
+import {places} from './send.js';
 
 export const sells=id=>cfg.sell.includes(id)&&!!books[id];
 const family=(b,n)=>b.bulk.reduce((p,t)=>n>=t[0]?t[1]:p,b.bulk[0][1]);
@@ -14,6 +15,7 @@ export function price(items){
   main.forEach((p,k)=>{const unit=k?p.unit-cfg.extra_off:p.unit,had=lines.find(l=>l.i===p.i&&l.unit===unit);if(had)had.n++;else lines.push({i:p.i,name:p.name,unit,n:1});});
   /* copies for the families of a team or class have their own price steps */
   items.forEach((it,i)=>{const b=books[it.book];if(b.bulk&&it.fam)lines.push({i,name:b.name+', family copy',unit:family(b,it.fam),n:it.fam});});
-  const subtotal=lines.reduce((s,l)=>s+l.unit*l.n,0),shipping=subtotal>=cfg.free_at?0:cfg.ship;
-  return {lines,subtotal,shipping,total:subtotal+shipping};
+  const subtotal=lines.reduce((s,l)=>s+l.unit*l.n,0),away=places(items),shipping=(subtotal>=cfg.free_at?0:cfg.ship)+away*cfg.ship;
+  /* away: extra addresses. Each one is another box and costs one more shipping, also when the order ships free (Jian, Dec 26, 2026) */
+  return {lines,subtotal,shipping,away,total:subtotal+shipping};
 }

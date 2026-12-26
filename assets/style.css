@@ -2235,10 +2235,31 @@ html.motion-full .hs-ctas{animation:fadeUp .8s .5s var(--ease-out) both}
 .sz-book .ph-chip{display:none}
 .s-card .price small{font-weight:500;color:var(--muted);margin-left:5px}
 /* nine tabs in the header: a little closer together, so they stay on one line */
-/* nine links stay in one row at every size: a wider header, a shorter button on small laptops, and a row of their own on tablets */
-@media (min-width:901px){.site-head .wrap{max-width:1400px}.site-head .nav{gap:16px;flex-wrap:nowrap}.site-head .nav a{white-space:nowrap}}
-@media (min-width:901px) and (max-width:1365px){.site-head .cta-more{display:none}.site-head .nav{gap:14px}}
-@media (min-width:901px) and (max-width:1199px){.site-head .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding-bottom:10px}.site-head .nav{grid-column:1/-1;order:3;margin:0;justify-content:space-between}}
+/* The menu (Jian, Dec 25): four big categories; the collections inside open in one slim row under the header, so the books on the opening screen stay in sight */
+.site-head .nav{gap:30px;flex-wrap:nowrap}.site-head .nav a,.nav-g button{white-space:nowrap}
+.nav-g button{display:inline-flex;align-items:center;gap:6px;font:500 inherit;font-family:inherit;font-size:inherit;color:var(--ink);background:none;border:0;padding:12px 0;margin:-12px 0;cursor:pointer}
+.nav-g svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.65;transition:transform .16s var(--ease-out)}
+.nav-g button[aria-expanded=true]{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}.nav-g button[aria-expanded=true] svg{transform:rotate(180deg)}
+.nav-g button:focus-visible,.nav-p a:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:4px}
+.nav-p{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 14px 26px -18px rgba(20,40,35,.45)}.nav-p[hidden]{display:none}
+.nav-l{max-width:1240px;margin:auto;padding:0 18px;display:flex;justify-content:center;gap:0 34px}
+.nav-l a{padding:15px 0}.nav-l .nav-all{display:none}
+.site-head .nav>.nav-all{color:var(--muted)}
+@media (hover:hover) and (pointer:fine){.nav-l a:hover{text-decoration:underline;text-underline-offset:6px}}
+@media (max-width:900px){
+ .site-head .nav{gap:12px;justify-content:space-between;overflow:visible;mask-image:none;margin:0;padding:2px 0 10px}.site-head .nav>.nav-all{display:none}
+ .nav-g button{gap:4px}
+ .nav-l{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding:6px 18px 12px}.nav-l a{padding:13px 0;font-size:16px;border-bottom:1px solid var(--line)}.nav-l .nav-all{display:block;color:var(--muted)}
+}
+@media (min-width:640px) and (max-width:900px){.site-head .nav{justify-content:flex-start;gap:34px}}
+@media (min-width:901px) and (max-width:1040px){.site-head .cta-more{display:none}.site-head .nav{gap:24px}}
+@media (max-width:374px){.site-head .nav{gap:8px;font-size:13.5px}}
+/* the four tiles on the home page, each with its collections under it */
+.h-kinds{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px}
+.h-kind-top b{font-size:22px}.h-kind ul{list-style:none;margin:8px 0 0;padding:0;font-size:15.5px}.h-kind p{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+.h-kinds .h-kind li a{display:block;padding:5px 0;color:var(--muted)}.h-kinds .h-kind li a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:760px){.h-kinds{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}.h-kind-top b{font-size:19px}.h-kinds .h-kind li a{padding:8px 0}}
+.chips.sub{flex-basis:100%;padding-top:4px}.chips.sub[hidden]{display:none}.chips.sub button{font-weight:500;padding:6px 13px}
 /* Two Butterscotches: the cream paper of its drawings; the shopping list is written on the drawn sheet */
 .bk-two-mints .spread,.bk-two-mints .spread .page,.book.bk-two-mints .spread .page.os-name{background:#fdf6e4}
 .bk-two-mints .page.wide-l .wt.at-tl{right:6%}
@@ -2404,20 +2425,40 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .tl-self summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 
 /* ---------- Season looks: which one is on, and when, is in assets/season.js. A look changes the tint of the opening screen, the offer bar, one accent and the garland. Logo, buttons and layout stay. ---------- */
-[data-season="holidays"]{--s-bar:#8f1f2d;--s-on:#fff;--s-accent:#8f1f2d;--s-garland:url(season/holidays.svg)}
-[data-season="winter"]{--sage:#d5e2de;--s-bar:#1d5550;--s-on:#fff;--s-accent:#163f3b;--s-garland:url(season/winter.svg)}
-[data-season="spring"]{--sage:#d6e6cd;--s-bar:#f2c3cc;--s-on:#3b1622;--s-accent:#8a2c4c;--s-garland:url(season/spring.svg)}
-[data-season="summer"]{--sage:#c6e2da;--s-bar:#f6c344;--s-on:#2b2206;--s-accent:#163f3b;--s-garland:url(season/summer.svg)}
-[data-season="fall"]{--sage:#dcdec6;--s-bar:#8a3a1b;--s-on:#fff;--s-accent:#8a3a1b;--s-garland:url(season/fall.svg)}
-[data-season="mothers"]{--sage:#f1d9d6;--s-bar:#8a2c4c;--s-on:#fff;--s-accent:#8a2c4c;--s-garland:url(season/mothers.svg)}
+[data-season="holidays"]{--s-bar:#8f1f2d;--s-on:#fff;--s-accent:#8f1f2d}
+[data-season="winter"]{--sage:#d5e2de;--s-bar:#1d5550;--s-on:#fff;--s-accent:#163f3b}
+[data-season="spring"]{--sage:#d6e6cd;--s-bar:#f2c3cc;--s-on:#3b1622;--s-accent:#8a2c4c}
+[data-season="summer"]{--sage:#c6e2da;--s-bar:#f6c344;--s-on:#2b2206;--s-accent:#163f3b}
+[data-season="fall"]{--sage:#dcdec6;--s-bar:#8a3a1b;--s-on:#fff;--s-accent:#8a3a1b}
+[data-season="mothers"]{--sage:#f1d9d6;--s-bar:#8a2c4c;--s-on:#fff;--s-accent:#8a2c4c}
 /* what falls on arrival (falling.js): on top of the tint, behind everything else */
 .home2 .hs{isolation:isolate}.hs-fall{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 [data-season] .offerbar{background:var(--s-bar);color:var(--s-on)}
 [data-season] .hs h1 em,[data-season] .hs-text small{color:var(--s-accent)}
-[data-season] .home2 .hs{padding-top:clamp(42px,5.4vh,66px)}
-[data-season] .home2 .hs::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;background:var(--s-garland) 50% 0/240px 46px repeat-x;pointer-events:none}
+[data-season] .home2 .hs{padding-top:clamp(56px,7.2vh,76px)}[data-season] .hs-stage{margin-top:clamp(0px,.4vh,8px)}
+/* The garland: garland.js puts the pieces in place. Only turning and fading, which phones do without effort. Lights never go faster than one glow in 2.4 seconds. */
+.gl{position:absolute;left:0;top:0;width:100%;height:90px;z-index:-1;pointer-events:none;animation:glIn .7s ease-out both}
+.gl i{position:absolute;display:block}
+.gl-b,.gl-o{background-image:var(--art);background-repeat:no-repeat}
+.gl-b{transform:var(--p);animation:glSway var(--t) var(--w) ease-in-out infinite alternate}
+.gl-sit{animation:glSway var(--t) var(--w) ease-in-out infinite alternate;--p:rotate(0deg);--a:var(--deg)}
+.gl-hang{transform-origin:50% 0;animation:glSwing var(--t) var(--w) ease-in-out infinite alternate}
+.gl-bell{transform-origin:50% 0;transform:rotate(var(--deg));animation:glRing var(--t) var(--w) ease-in-out infinite}
+.gl-wire{position:absolute;left:0;top:0;overflow:visible}.gl-wire path{fill:none;stroke:#14332f;stroke-width:1.1;opacity:.75}
+.gl-lamp{width:5px;height:9px;margin-left:-2.5px;border-radius:45% 45% 50% 50%/30% 30% 70% 70%;background:#c98a1e;box-shadow:0 -2px 0 -.5px #14332f;transform:rotate(var(--r));transform-origin:50% 0}
+.gl-lamp::before,.gl-lamp::after{content:"";position:absolute;animation:glGlow var(--t) var(--w) ease-in-out infinite alternate}
+.gl-lamp::before{inset:-13px -15px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,205,92,.95),rgba(255,190,70,.42) 45%,rgba(255,190,70,0))}
+.gl-lamp::after{inset:0;border-radius:inherit;background:radial-gradient(circle at 50% 60%,#fffdf0 25%,#ffe08a)}
+.gl-lamp.cool{background:#8fb0b8}.gl-lamp.cool::before{background:radial-gradient(closest-side,rgba(255,255,255,1),rgba(255,250,225,.5) 45%,rgba(255,255,255,0))}.gl-lamp.cool::after{background:radial-gradient(circle at 50% 60%,#fff 35%,#fff3c9)}
+@keyframes glIn{from{opacity:0}}
+@keyframes glSway{from{transform:var(--p) rotate(calc(var(--a,1.8deg)*-1))}to{transform:var(--p) rotate(var(--a,1.8deg))}}
+@keyframes glSwing{from{transform:rotate(calc(var(--deg)*-1))}to{transform:rotate(var(--deg))}}
+@keyframes glRing{0%,46%,100%{transform:rotate(var(--deg))}52%{transform:rotate(calc(var(--deg)*-1.1))}59%{transform:rotate(calc(var(--deg)*2.3))}66%{transform:rotate(calc(var(--deg)*-.7))}73%{transform:rotate(calc(var(--deg)*1.8))}80%{transform:rotate(calc(var(--deg)*.1))}87%{transform:rotate(calc(var(--deg)*1.35))}94%{transform:rotate(calc(var(--deg)*.8))}}
+@keyframes glGlow{0%,12%{opacity:.08}70%,100%{opacity:1}}
+.gl.rest *,.gl.rest ::before,.gl.rest ::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.gl,.gl *,.gl ::before,.gl ::after{animation:none!important}}
 @media (max-width:350px){[data-season="mothers"] .offerbar{font-size:12px}}
-@media (max-width:700px){[data-season] .home2 .hs{padding-top:37px}[data-season] .hs-stage{margin-top:-6px}[data-season] .home2 .hs::before{height:36px;background-size:188px 36px}}
+@media (max-width:700px){[data-season] .home2 .hs{padding-top:46px}[data-season] .hs-stage{margin-top:-6px}}
 /* You're Welcome, {Kid}: big plain letters on flat colors, the monsters below them */
 .bk-youre-welcome .spread .page{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;color:#1b1a1f}
 .bk-youre-welcome .spread .page p{line-height:1.32;font-weight:600}
@@ -2430,7 +2471,9 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-youre-welcome .spread .page.yw-green{background:#a9d96c}.bk-youre-welcome .spread .page.yw-gray{background:#cdd8dd}.bk-youre-welcome .spread .page.yw-cream{background:#fff8ea}
 .bk-youre-welcome .spread .page .wt h4{font-size:1.95em;line-height:1.02;color:#fff8ea;text-align:center;text-wrap:balance}
 .bk-youre-welcome .spread .page.yw-title h4{font-size:2.3em}
-.bk-youre-welcome .spread .page p.yw.two{font-size:1.22em}
+.bk-youre-welcome .spread .page p.yw.two{font-size:1.22em}.bk-youre-welcome .page p.yw.two span{display:block}
+/* the ceiling Lou holds up goes on over the words */
+.bk-youre-welcome .spread .page.yw-ceil{background:linear-gradient(#fff8ea 0 9.25%,#2a2320 9.25% 10%,#ffd23f 10%)}
 .bk-youre-welcome .spread .page.yw-list{padding:6% 6% 6% 8%;gap:.5em}.bk-youre-welcome .spread .page.yw-list p{line-height:1.22}
 .bk-youre-welcome .spread .page p.yw-hand{font:700 1.5em/1.15 var(--hand)}
 .bk-youre-welcome .spread .page .m-mo{color:#8a2f05}.bk-youre-welcome .spread .page .m-dot{color:#1f5a14}.bk-youre-welcome .spread .page .m-fern{color:#a3154e}.bk-youre-welcome .spread .page .m-lou{color:#114a78}.bk-youre-welcome .spread .page .m-pip{color:#56308f}

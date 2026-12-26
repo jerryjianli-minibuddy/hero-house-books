@@ -356,11 +356,15 @@ const SHELVES=[
  {id:"thanks",name:"Coaches, teachers & graduates",nav:"Coaches & teachers",line:"For the end of a season, a school year or a job. They have enough mugs.",pic:"thank-you-coach",show:7,lead:["thank-you-coach","everybodys-here","how-we-got-coach","tell-you-something","coach-rules","again","far-youve-come","from-all-of-us"],sets:["coach","teacher","graduation"],after:[["teacher","Teacher thank-you"],["farewell","Farewells"]]},
  {id:"memory",name:"In memory",line:"For a family missing somebody, on two legs or four.",pic:"in-loving-memory",lead:["in-loving-memory","our-pet"],sets:["memory"]}
 ];
+/* Birthdays by age (Jian, Dec 25: a dropdown with 0, 1 ... 10, and then 11 to 122). age -> the books made for it, best first; a draft doesn't count.
+   Every age has an address: index.html#age-0 to #age-10, and #age-11 for everybody older. The birthday shelf answers it. */
+const AGE_BOOKS={0:["clang","other-sock"],1:["found-a-hand"],2:[],3:[],4:["youre-welcome"],5:["youre-welcome"],6:["youre-welcome"],7:["youre-welcome"],8:["youre-welcome"],9:[],10:[]},
+ OLDEST=122; /* the oldest age ever verified: Jeanne Calment, 122 years and 164 days (Guinness World Records) */
 /* The four big categories (Jian, Dec 25: "there should be only 4 big categories, under which we can see more collections"). They make the menu, the four tiles on the home page and the filter buttons.
    in = the shelves inside, in the order shown; a shelf without books stays out by itself. parts = collections that are only a part of one shelf: [name, `set` in gifts.js].
    A category with one collection is a plain link to it. New collections (birthdays by age, a coach's sport) go in here, never as a fifth category. Art gallery stays near the top of Kids: Jian looked for it twice. */
 const GROUPS=[
- {id:"birthday",name:"Birthdays",pic:"the-year-you-were",in:["birthday"]},
+ {id:"birthday",name:"Birthdays",pic:"the-year-you-were",in:["birthday"],ages:true},
  {id:"for-kids",name:"Kids",pic:"goat-reason",in:["bedtime","art","siblings","hard-things","jobs","fairy-tales"]},
  {id:"for-family",name:"Family",pic:"grandpas-stories",in:["parents","couples","grandparents","baby","family","pets","memory"]},
  {id:"thanks",name:"Coaches & teachers",pic:"thank-you-coach",in:["thanks"],parts:[["Coaches","coach"],["Teachers","teacher"],["Graduates","graduation"]]}
@@ -370,9 +374,9 @@ const homeShelf=g=>g.id==="from-all-of-us"?"thanks":(SHELVES.find(s=>s.sets&&s.s
 const onShelf=s=>{const l=s.lead.map(id=>G.find(g=>g.id===id)).filter(Boolean);return l.concat(G.filter(g=>homeShelf(g)===s.id&&!l.includes(g)));};
 /* the collections of a big category: {name, shelf, href}. On the home page the links stay on the page. */
 const homeUrl=h=>`${document.getElementById("shelves-a")?"":root+"index.html"}${h}`;
-const collections=c=>c.parts?c.parts.map(([name,set])=>({name,shelf:c.in[0],href:homeUrl(`?for=${set}#gifts`)})):c.in.map(id=>SHELVES.find(s=>s.id===id)).filter(s=>s&&onShelf(s).length).map(s=>({name:s.nav||s.name,shelf:s.id,href:homeUrl("#"+s.id)}));
+const collections=c=>c.ages?[...Object.keys(AGE_BOOKS).map(n=>({name:n,label:n==="0"?"Birthday books for a new baby":`Birthday books for age ${n}`,shelf:"birthday",href:homeUrl(`#age-${n}`)})),{name:`11 to ${OLDEST}`,shelf:"birthday",href:homeUrl("#age-11")}]:c.parts?c.parts.map(([name,set])=>({name,shelf:c.in[0],href:homeUrl(`?for=${set}#gifts`)})):c.in.map(id=>SHELVES.find(s=>s.id===id)).filter(s=>s&&onShelf(s).length).map(s=>({name:s.nav||s.name,shelf:s.id,href:homeUrl("#"+s.id)}));
 const menu=()=>GROUPS.map(c=>{const l=collections(c);return l.length<2?`<a href="${l[0].href}" data-shelf="${l[0].shelf}">${esc(c.name)}</a>`:
-  `<div class="nav-g"><button type="button" aria-expanded="false" aria-controls="nav-${c.id}" data-shelf="${l[0].shelf}">${esc(c.name)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="nav-p" id="nav-${c.id}" hidden><div class="nav-l">${l.map(x=>`<a href="${x.href}" data-shelf="${x.shelf}">${esc(x.name)}</a>`).join("")}<a class="nav-all" href="${homeUrl("#gifts")}">All books</a></div></div></div>`;}).join("")+`<a class="nav-all" href="${homeUrl("#gifts")}">All books</a>`;
+  `<div class="nav-g"><button type="button" aria-expanded="false" aria-controls="nav-${c.id}" data-shelf="${l[0].shelf}">${esc(c.name)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="nav-p" id="nav-${c.id}" hidden><div class="nav-l${c.ages?" ages":""}">${c.ages?"<span>How old are they turning?</span>":""}${l.map(x=>`<a href="${x.href}" data-shelf="${x.shelf}"${x.label?` aria-label="${x.label}"`:""}>${esc(x.name)}</a>`).join("")}<a class="nav-all" href="${homeUrl("#gifts")}">All books</a></div></div></div>`;}).join("")+`<a class="nav-all" href="${homeUrl("#gifts")}">All books</a>`;
 /* the row of collections under a big category: opens with a tap, a click, Enter, or by resting the mouse on it. Escape, a tap elsewhere or leaving it closes it. */
 function menuWork(){
   const head=document.querySelector(".site-head"),gs=[...head.querySelectorAll(".nav-g")];if(!gs.length)return;
@@ -615,10 +619,21 @@ const HOME_LINES={"carry":"Too tired to walk to bed. So is everybody else.","goa
 const agesOf=g=>g.fit&&g.fit.ages&&g.fit.ages[1]<=18?g.fit.ages:null;
 function shelfCard(g,ages){const a=ages&&agesOf(g);
   return `<a class="s-card" href="${root}gifts/${g.id}.html"><div class="art">${photoTag(g)}${pic(g)}</div>${a?`<span class="for">Ages ${a[0]} to ${a[1]}</span>`:""}<h3>${esc(g.name)}</h3><p>${esc(HOME_LINES[g.id]||g.pick||g.tagline)}</p><span class="price">$${g.price}</span></a>`;}
+/* what the birthday shelf says for an age picked in the menu: the books made for it, or plainly that there is none yet, with the ones that fit any birthday */
+function ageAnswer(n){
+  const el=document.getElementById("birthday"),r=el&&el.querySelector(".s-row");if(!r)return;
+  let a=document.getElementById("age-answer");if(!a){r.insertAdjacentHTML("beforebegin",`<div id="age-answer" tabindex="-1"></div>`);a=document.getElementById("age-answer");}
+  const old=n>10,get=l=>l.map(id=>G.find(g=>g.id===id)).filter(Boolean),own=get(AGE_BOOKS[n]||[]),any=get(["the-year-you-were","shh","from-all-of-us"]).filter(g=>{const f=g.fit&&g.fit.ages;return old?g.id!=="the-year-you-were":!f||f[0]<=n&&f[1]>=n;}).filter(g=>old||g.id!=="from-all-of-us");
+  const ask=old?"A birthday book for an age over 10":`A birthday book for age ${n}`;
+  a.innerHTML=`<h3>${old?`Turning 11 to ${OLDEST}`:n?`Turning ${n}`:"Brand new"}</h3><p>${own.length?(n?`${own.length>1?"These were":"This one was"} made for this birthday.${any.some(g=>!own.includes(g))?" The next one works for any age up to 18.":""}`:"No birthday yet, but here are books for a new baby."):`We don't have a book made just for ${old?"these ages":`age ${n}`} yet. ${any.length>1?"These fit":"This one fits"} ${old?"a grown-up birthday":"this birthday"} too.${any.some(g=>g.id==="the-year-you-were")?" The number on the cover is the age you type.":""}`}</p>${n?`<a class="h-link" href="${root}contact.html?about=${encodeURIComponent(ask)}">${old?"Ask for an age":`Ask for a book for age ${n}`}</a>`:`<a class="h-link" href="#baby">See all books for a new baby</a>`}`;
+  const l=own.concat(n?any.filter(g=>!own.includes(g)):[]).slice(0,3);r.className=`s-row n${l.length}`;r.innerHTML=l.map(g=>shelfCard(g)).join("");r.scrollLeft=0;
+  el.scrollIntoView();
+}
+const ageHash=()=>{const m=/^#age-(\d{1,3})$/.exec(location.hash);if(m&&+m[1]<=OLDEST)ageAnswer(+m[1]);};
 function shelves(){
   const nav=document.getElementById("kinds-nav"),A=document.getElementById("shelves-a"),B=document.getElementById("shelves-b");if(!nav||!A||!B)return;
   const all=SHELVES.map(s=>({s,l:onShelf(s)})).filter(x=>x.l.length);
-  nav.innerHTML=GROUPS.map(c=>{const l=collections(c);return `<div class="h-kind"><a class="h-kind-top" href="${l.length<2||c.parts?homeUrl("#"+c.in[0]):`?for=${c.id}#gifts`}"><img src="${root}assets/img/${c.pic}-sm.webp" alt="" width="640" height="480"><b>${esc(c.name)}</b></a>${l.length<2?`<p>${esc(SHELVES.find(x=>x.id===c.in[0]).line)}</p>`:`<ul>${l.map(x=>`<li><a href="${x.href}">${esc(x.name)}</a></li>`).join("")}</ul>`}</div>`;}).join("");
+  nav.innerHTML=GROUPS.map(c=>{const l=collections(c);return `<div class="h-kind"><a class="h-kind-top" href="${l.length<2||c.parts||c.ages?homeUrl("#"+c.in[0]):`?for=${c.id}#gifts`}"><img src="${root}assets/img/${c.pic}-sm.webp" alt="" width="640" height="480"><b>${esc(c.name)}</b></a>${l.length<2?`<p>${esc(SHELVES.find(x=>x.id===c.in[0]).line)}</p>`:`<ul${c.ages?' class="ages"':""}>${l.map(x=>`<li><a href="${x.href}"${x.label?` aria-label="${x.label}"`:""}>${esc(x.name)}</a></li>`).join("")}</ul>`}</div>`;}).join("");
   const row=({s,l})=>{const top=l.slice(0,s.show||3);
     return `<section class="h-shelf h-wide${s.ages?" big":""}" id="${s.id}" aria-labelledby="${s.id}-h"><div class="s-head"><h2 id="${s.id}-h">${esc(s.name)}</h2><p>${esc(s.line)}</p>
      ${s.ages?`<div class="chips s-ages" role="group" aria-label="Age">${s.ages.map(([a,b],i)=>`<button type="button" data-band="${i}" aria-pressed="false">${a} to ${b}</button>`).join("")}</div>`:""}
@@ -631,6 +646,9 @@ function shelves(){
       r.innerHTML=(on?l.filter(g=>agesOf(g)&&agesOf(g)[0]<=hi&&agesOf(g)[1]>=lo):l.slice(0,s.show)).map(g=>shelfCard(g,true)).join("");r.scrollLeft=0;}));});
   /* the shelves are written by script, so a link to one from another page has to scroll again */
   const h=location.hash.slice(1);if(SHELVES.some(s=>s.id===h))requestAnimationFrame(()=>document.getElementById(h)&&document.getElementById(h).scrollIntoView());
+  requestAnimationFrame(ageHash);addEventListener("hashchange",ageHash);
+  /* the same age tapped twice: the address doesn't change, but the shelf still has to come into view */
+  document.addEventListener("click",e=>{const x=e.target.closest('a[href*="#age-"]');if(x&&x.hash===location.hash&&x.pathname===location.pathname){e.preventDefault();ageHash();}});
 }
 /* "Put your photo in the story" on the home page: real pages of a book that takes photos. Tapping a frame opens the same photo box as on the book's own page,
    and the photos, name and choices carry over to the order page. */
@@ -1179,7 +1197,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12260760",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12260830",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1190,7 +1208,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12260760`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12260830`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

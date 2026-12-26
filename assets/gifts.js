@@ -3982,8 +3982,9 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 }
 ,
 {
- id:"bear-smaller", draft:true, own:true, plot:true, set:"baby", pick:"The whole first year, in the photos you take next to the same stuffed animal", gcopy:true, name:"Bear Is Getting Smaller", short:"Bear Is Getting Smaller",
+ id:"bear-smaller", own:true, plot:true, set:"baby", pick:"The whole first year, in the photos you take next to the same stuffed animal", gcopy:true, name:"Bear Is Getting Smaller", short:"Bear Is Getting Smaller",
  tags:["kids","parents","grandparents"], forLine:"For the end of the first year, with a photo from every month", card:"kidBaby",
+ photo:"The book Bear Is Getting Smaller on a birthday table next to a slice of cake with one candle, with a copy open to the first photo of the baby and the bear and the last one",
  tagline:"You take a photo every month next to the same stuffed bear. Everybody says how big the baby is getting. The baby has noticed something else: that bear is shrinking, and nobody is doing anything about it.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 38 pages",
  pair:[["A copy for {Copy}","The same book, so the grandparents have every month, too."],["Welcome to the World","For everything that happened before the first photo."]],

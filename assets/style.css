@@ -2557,7 +2557,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .hb-half{position:absolute;top:0;width:200%;height:100%;display:block}
 .hb-panels.bleed{padding:0;gap:0}.hb-panels.bleed .hb-panel{border:0}.hb-panels.bleed .hb-cap{left:4.5cqw;top:4.5cqw;border:.6cqw solid #1c2340}
 .hb-panels.night{background:#1c2340;align-content:center;grid-auto-rows:auto}.hb-panels.night .hb-panel{aspect-ratio:2/1;overflow:visible;border-color:#fffdf7}.hb-panels.night .hb-cap{top:auto;bottom:100%;left:0;max-width:100%;margin:0 0 4cqw -1.1cqw;font-size:4.2cqw}
-.hb-panel.bar{display:flex;flex-direction:column-reverse;justify-content:flex-end}.hb-panel.bar img{flex:1;min-height:0}.hb-panel.bar .hb-cap{position:static;max-width:none;border-right:0;font-size:3cqw}
+.hb-panel.bar{display:flex;flex-direction:column-reverse;justify-content:flex-end}.hb-in{position:relative;flex:1;min-height:0;display:block;overflow:hidden}.hb-panel.bar .hb-cap{position:static;max-width:none;border-right:0;font-size:3cqw}
 .hb-panel.low .hb-cap{top:auto;bottom:0;border-bottom:0;border-top:.6cqw solid #1c2340}
 /* Except: cream paper like the list on the pantry door, tomato for the rules, gray pencil for the ends */
 .bk-except .spread,.bk-except .spread .page,.book.bk-except .spread .page.os-name{background:#f3e8d0;color:#3a2519}
@@ -2570,3 +2570,5 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-stay-there .spread,.bk-stay-there .spread .page,.book.bk-stay-there .spread .page.os-name{background:#f3f2ee;color:#35302c}
 .bk-stay-there .page h4,.bk-stay-there .page .gn-last,.bk-stay-there .page .shout{color:#c23a17}.bk-stay-there .page .small{color:#6d645c}
 .bk-stay-there .page.wide-r .wt.at-tr{left:28%;right:4%}
+.hb-bub{z-index:1}.hb-panel.bub-up .hb-bub{bottom:auto;top:5%;padding-top:1.2cqw;padding-bottom:1.2cqw}.hb-panel:not(.wide).bub-up .hb-bub{right:3%;max-width:88%}.hb-panel.bub-foot .hb-bub{left:3%;right:3%;bottom:2.5%;max-width:none;padding:.9cqw 1.6cqw;font-size:4.2cqw;text-align:center}.hb-panel.bub-foot .hb-bub::after{top:-2.9cqw;bottom:auto;left:50%;border-top-color:transparent;border-bottom:1.6cqw solid #1c2340}
+.hb-panel.sfx-foot .hb-cap~.hb-sfx{bottom:1%;right:2%;font-size:5.4cqw;transform:rotate(-3deg)}

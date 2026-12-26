@@ -111,7 +111,7 @@ async function open(slot,file,crop,done){
   async function take(f,c){okb.disabled=true;say.textContent="";say.dataset.level=0;im=null;pic.removeAttribute("src");
     try{const n=await load(f);if(dlg!==d)return;if(!c&&slot.aim){c=await(HEAD?aimHead(n):aimFace(n,R)).catch(()=>null);if(dlg!==d)return;}tilt=c&&c.tilt||0;if(HEAD){if(now)now.hidden=true;set(!!(c&&c.oval));}im=n;mine=f;pic.src=n.src;rot=c?c.rot||0:0;z=1;cx=.5;
       const [W,H]=turned(im,rot);cy=H*R>W*1.15?.38:.5;/* in a tall photo the faces are usually above the middle */
-      if(!c&&slot.air){const f=await aimFace(im,W/H>1?1:Math.min(1,R)).catch(()=>null);if(dlg!==d)return;/* some air above the hair, when the face is found */if(f){const h=Math.min(W,H*R)/R/H,top=f.y-.12*f.h;cy=Math.max(h/2,Math.min(cy,top+h/2));}}
+      if(!c&&slot.air){const f=await aimFace(im,W/H>1?1:Math.min(1,R)).catch(()=>null);if(dlg!==d)return;/* some air above the hair, when the face is found */if(f){let w=Math.min(W,H*R)/W;/* side: where across the picture the face belongs, when something stands on the other side */if(slot.side){const fx=f.x+f.w/2,want=Math.min(w,fx/slot.side,(1-fx)/(1-slot.side));z=Math.max(1,Math.min(1.35,w/want));w/=z;cx=fx+(.5-slot.side)*w;}const h=w*W/R/H,top=f.y-.12*f.h;cy=Math.max(h/2,Math.min(cy,top+h/2));}}
       if(c){cx=c.x+c.w/2;cy=c.y+c.h/2;z=Math.max(less,Math.min(most,Math.min(W,H*R)/W/c.w));}
       okb.disabled=false;fit();lay();}
     catch(e){say.dataset.level=2;say.textContent=L("We couldn't open that file. Try a JPEG or PNG photo.","No pudimos abrir ese archivo. Prueba con una foto JPEG o PNG.");}}

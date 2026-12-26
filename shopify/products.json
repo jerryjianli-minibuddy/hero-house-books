@@ -4664,6 +4664,62 @@
   }
  },
  {
+  "handle": "coming-this-way",
+  "input": {
+   "title": "Ella Is Coming This Way",
+   "handle": "coming-this-way",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "birthday",
+    "birthday gift",
+    "kids",
+    "photo book",
+    "book"
+   ],
+   "descriptionHtml": "<p>Two mice live under your couch, where it's quiet. Then somebody moves in, and every month your photos show them how much nearer that somebody has come. The suitcase is packed. Then the baby looks under the couch.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for a 1st birthday. Paper pages, not a board book</strong></p><h3>How it works</h3><ol><li><strong>Tap a few answers.</strong> How they get around, what they say, and which food fell the most.</li><li><strong>Add your photos.</strong> Four are enough, nine fit.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about three minutes read aloud</li><li>Up to nine of your own photos of the first year</li><li>Two mice, one couch, one suitcase</li><li>Your baby's own word, and what the mice think it means</li><li>Your baby's face across two whole pages</li><li>A last page with your own words</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Is it a board book?</strong><br>No. The pages are paper, and one-year-olds eat paper. You read it, they look, and it's still there when they're four.</p><p><strong>My baby doesn't walk yet.</strong><br>Most don't walk well at one, and nobody in this book expects it. Pick how yours gets around. In somebody's arms counts.</p><p><strong>What if we have only a few photos?</strong><br>Four are enough: the cover, the first days, the face, and a photo from this week. The other pages work without one.</p><p><strong>Is there a birthday party in it?</strong><br>No. It's about the year before the birthday, so you can give it that morning.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. The year in it is yours.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Coming This Way: A First Birthday Book With Your Photos | Chimney Books",
+    "description": "A personalized book for a 1st birthday: two mice under your couch, your photos of the first year, and a baby who gets nearer every month. See it free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/coming-this-way.webp",
+     "alt": "The book Ella Is Coming This Way on a birthday table, two mice looking out from under a couch at a photo of a laughing baby on its cover, with a copy open to the same mice at home",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "kid-parade",
   "input": {
    "title": "The Sam Parade",

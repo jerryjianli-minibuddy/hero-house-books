@@ -2555,6 +2555,13 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .page.wide-l .wt.at-t:has(.gnw2){left:8%;right:6%;top:5.6%;text-align:left;gap:.25em}.page.wide-l .wt .gnw2,.page.wide-l .wt .gnw2~p{font-size:.93em}
 .page.wide-l .wt.at-t:has(.gn-last){left:6%;right:6%;top:7.2%;gap:.3em}.page.wide-l .wt.at-t .gn-last{color:#a03a2c;font-size:1.35em;line-height:1.1}
 .fields>.fld-many{grid-column:1/-1}.fld-many .many-own{display:flex;gap:8px;margin-top:10px}.fld-many .many-own input{flex:1;min-width:0}.fld-many .many-own .btn{flex:none;padding:8px 18px}.fld-many .many-say{font-weight:600}
+/* {Kid} Is Coming This Way: words on the smooth front of the couch (cc), or in cream on the wall behind it */
+.bk-coming-this-way .spread .page{font-family:"Fraunces",serif;font-weight:500;color:#fdf1d8}.bk-coming-this-way .spread .page.ct-plum{background:#7d5160;color:#fdf1d8;padding:12%}.bk-coming-this-way .page.ct-plum h4{font:600 2.4em/1.08 "Fraunces",serif;color:inherit;text-wrap:balance}
+.bk-coming-this-way .spread .page .wt h4{font:600 1.85em/1 "Fraunces",serif;letter-spacing:-.02em;color:#33190f;text-align:center;text-wrap:balance}.bk-coming-this-way .spread .page .wt.wt:has(h4){top:6%;left:4%;right:4%}
+.bk-coming-this-way .spread .page .wt{font-size:.765em}.ppg.bk-coming-this-way .spread .page .wt.wt,.ppg .bk-coming-this-way .spread .page .wt.wt{font-size:1em}
+.bk-coming-this-way .spread .page .wt{left:8%;right:8%;top:16.5%;text-align:left;text-wrap:pretty;gap:.42em;color:#fdf1d8}.bk-coming-this-way .spread .page .wt p{font-size:.94em;line-height:1.22;font-weight:500}.bk-coming-this-way .spread .page .wt:has(.cc){top:14.9%;left:7%;right:5%;gap:.06em}
+.bk-coming-this-way .spread .page .wt p.cc{color:#33190f;font-weight:600;font-size:.88em;line-height:1.16}.bk-coming-this-way .spread .page .wt p.cc:only-child{font-size:1.04em}.bk-coming-this-way .spread .page .wt .wall{font-size:1.08em}.bk-coming-this-way .spread .page .wt p.cc+.wall{margin-top:17%}.bk-coming-this-way .spread .page .wt p.cc.lt{color:#fdf1d8}.bk-coming-this-way .spread .page .wt p.big{font-size:1.24em}.bk-coming-this-way .spread .page .wt p.cc.big{font-size:1.24em;line-height:1.08}.bk-coming-this-way .spread .page .wt p.sill{font-size:1.24em}.bk-coming-this-way .page .wt:has(.sill){top:2.2%;text-align:center}
+.bk-coming-this-way .spread .page .wt p.hand{font:700 1.08em/1.12 var(--hand);margin-top:.5em}
 /* The {Kid} Parade: the goose shouts in big letters, the rest talks */
 .bk-kid-parade .spread .page{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;color:#1b1a1f}
 .bk-kid-parade .spread .page p{font-weight:600;line-height:1.28}.bk-kid-parade .spread .page .wt p:not(.yell){font-size:.74em}

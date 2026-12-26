@@ -17,12 +17,12 @@ def fit(im, w):
     W = min(round(w * U), im.width); return im.resize((W, round(im.height * W / im.width)), Image.LANCZOS) if W < im.width else im
 INK = (58, 24, 16, 255)
 
-for n in ('nothing-to-do', 'all-shoes', 'knot'):
+for n in ('all-shoes', 'knot'):
     if os.path.exists(f'{P}/{n}.png'): save(get(n).convert('RGB').resize((PX * 2, PX), Image.LANCZOS), n, 88)
 for n, c in {'pink': (250, 200, 212), 'mint': (183, 230, 212), 'butter': (252, 238, 165), 'lilac': (215, 203, 240), 'sky': (161, 215, 243), 'cream': (255, 246, 224)}.items(): Image.new('RGB', (400, 200), c).save(f'{OUT}/g-{n}.webp', lossless=True)
 
 # name -> the widest it ever stands on a page
-PIECES = {'hello': 206, 'noodles': 96, 'ball': 96, 'hats': 98, 'button': 98, 'clap': 90, 'close-book': 84, 'sad': 60, 'spoon': 90, 'shoe-1-sneaker': 34, 'shoe-2-rainboot': 34, 'shoe-3-sandal': 34, 'shoe-4-slipper': 34, 'shoe-5-ballet': 34, 'shoe-6-snowboot': 34, 'shoe-7-clog': 34, 'shoe-8-baby': 24}
+PIECES = {'hello': 164, 'nothing': 48, 'noodles': 96, 'ball': 96, 'hats': 98, 'button': 98, 'clap': 90, 'close-book': 84, 'sad': 60, 'spoon': 90, 'shoe-1-sneaker': 34, 'shoe-2-rainboot': 34, 'shoe-3-sandal': 34, 'shoe-4-slipper': 34, 'shoe-5-ballet': 34, 'shoe-6-snowboot': 34, 'shoe-7-clog': 34, 'shoe-8-baby': 24}
 for n, w in PIECES.items(): save(fit(get(n), w), n)
 
 def frame(w, h, line=1.2, white=2.6):

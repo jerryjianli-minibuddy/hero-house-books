@@ -258,7 +258,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"other-sock", back:"Somebody knows where the sock is. Nobody is asking {Kid}.", backEs:"Alguien sabe dónde está el calcetín. Nadie le pregunta a {Kid}.", gcopy:true, sibIdx:1, sib:["A sock book for {Kid}\u2019s brother, sister or cousin","Same missing sock, their name, their word, their own people asleep on the job."], photo:"The book Nora's Other Sock on a nightstand beside a warm lamp and a plush bunny, with a copy open to a picture from the story", name:"The Other Sock", short:"Nora's Other Sock",
+ id:"other-sock", back:"Somebody knows where the sock is. Nobody is asking {Kid}.", backEs:"Alguien sabe dónde está el calcetín. Nadie le pregunta a {Kid}.", gcopy:true, sibIdx:1, sib:["A sock book for {Kid}\u2019s brother, sister or cousin","Same missing sock, their name, their word, their own people asleep on the job."], photo:"The book Nora's Other Sock on a nightstand beside a warm lamp and a plush bunny, with a copy open to the question where Nora's other sock is", name:"The Other Sock", short:"Nora's Other Sock",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 0 to 2", card:"kidSun",
  tagline:"The whole family hunts for one missing sock, and one by one they fall asleep looking. The baby knows exactly where it is, and has been saying so all along.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 24 pages, one very short story",
@@ -290,7 +290,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"goes-first", back:"Every light on {Street} is on. Everybody is waiting for somebody else. {Kid} has an idea.", backEs:"Todas las luces de {Street} están prendidas. Todos esperan a que alguien más empiece. {Kid} tiene una idea.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same street, with their name, their hair and their own color of light."], photo:"The book Nora Goes First on a nightstand beside a warm lamp and a plush bunny, with a copy open to a picture from the story", name:"Somebody Has to Go First", short:"Nora Goes First",
+ id:"goes-first", back:"Every light on {Street} is on. Everybody is waiting for somebody else. {Kid} has an idea.", backEs:"Todas las luces de {Street} están prendidas. Todos esperan a que alguien más empiece. {Kid} tiene una idea.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same street, with their name, their hair and their own color of light."], photo:"The book Nora Goes First on a nightstand beside a warm lamp and a plush bunny, with a copy open to a family's own photo and last words", name:"Somebody Has to Go First", short:"Nora Goes First",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 2 to 5", card:"kidSun",
  tagline:"The whole street is awake, because the whole street is awake. Nobody will turn their light off until somebody else does. Your child goes first, and finds out what was behind the lights all along.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 46 pages, one story",
@@ -334,7 +334,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"goodnight-goes", back:"{Kid} said it once, at bedtime. It was heard on a bus, in a bakery, on a ship and in {Place}.", backEs:"{Kid} lo dijo una vez, a la hora de dormir. Se oyó en un autobús, en una panadería, en un barco y en {Place}.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Their name, their own goodnight, their own way around the world."], photo:"The book Where Nora's Goodnight Went on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"Where Goodnight Goes", short:"Where Nora's Goodnight Went",
+ id:"goodnight-goes", back:"{Kid} said it once, at bedtime. It was heard on a bus, in a bakery, on a ship and in {Place}.", backEs:"{Kid} lo dijo una vez, a la hora de dormir. Se oyó en un autobús, en una panadería, en un barco y en {Place}.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Their name, their own goodnight, their own way around the world."], photo:"The book Where Nora's Goodnight Went on a nightstand beside a warm lamp, with a copy open to the page where Grandma Lu recognizes Nora's goodnight", name:"Where Goodnight Goes", short:"Where Nora's Goodnight Went",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 4 to 6", card:"kidSun",
  tagline:"Your child says goodnight, and it keeps going: to the neighbor, the bus driver, the baker, a ship at sea. Everyone hears it a little wrong, except the one person far away who would know it anywhere.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 34 pages, one story",
@@ -366,7 +366,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"goat-reason", back:"There is a goat on a ladder in {Kid}'s dream. The goat would like to explain.", backEs:"Hay una cabra en una escalera en el sueño de {Kid}. A la cabra le gustaría explicarlo.", gcopy:true, sibIdx:1, sib:["A goat book for {Kid}\u2019s brother, sister or cousin","Same goat, with their name and their friend."], photo:"The book Nora and the Goat Who Had a Reason on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"The Goat Who Had a Reason", short:"Nora and the Goat Who Had a Reason",
+ id:"goat-reason", back:"There is a goat on a ladder in {Kid}'s dream. The goat would like to explain.", backEs:"Hay una cabra en una escalera en el sueño de {Kid}. A la cabra le gustaría explicarlo.", gcopy:true, sibIdx:1, sib:["A goat book for {Kid}\u2019s brother, sister or cousin","Same goat, with their name and their friend."], photo:"The book Nora and the Goat Who Had a Reason on a nightstand beside a warm lamp, with a copy open to the goat's report on Nora, with a photo of the child", name:"The Goat Who Had a Reason", short:"Nora and the Goat Who Had a Reason",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 6 to 8", card:"kidSun",
  tagline:"Dreams make perfect sense. You just keep getting there late and missing the beginning. Tonight a goat with a ladder comes to take your child to see it, on time, for once.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, one story",
@@ -408,7 +408,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{html:`<p>That night, {Kid} was in bed by ten past eight.</p><p>Downstairs, a spoon went <i>clink.</i></p><p>{Kid} heard it, and closed two eyes.</p><p>And at half past eight, very quietly, the door opened. Just a little.</p><p>The goat wrote it down.</p><p class="snd">Friday. On time: {Kid}.</p>`},{img:"g13{KidLook}",whole:true,lay:"sju"}]
  ]}
 },
- {id:"everybodys-nose", bed:true, back:"Nobody in this house has a nose. {Kid} knows something about it.", backEs:"En esta casa nadie tiene nariz. {Kid} sabe algo.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same story, with their name in it."], photo:"The book Nora Got Everybody's Nose on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"Nora Got Everybody's Nose", short:"Nora Got Everybody's Nose",
+ {id:"everybodys-nose", bed:true, back:"Nobody in this house has a nose. {Kid} knows something about it.", backEs:"En esta casa nadie tiene nariz. {Kid} sabe algo.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same story, with their name in it."], photo:"The book Nora Got Everybody's Nose on a nightstand beside a warm lamp, with a copy open to the words Goodnight, Nora's nose", name:"Nora Got Everybody's Nose", short:"Nora Got Everybody's Nose",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 0 to 2", card:"kidSun",
  tagline:"Somebody plays \"got your nose\" with the baby, and the baby plays it back until nobody in the house has a nose left to snore with.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 26 pages, one very short story",
@@ -439,7 +439,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"n9",lay:"s"},{html:`<p>"Here, {Kid}," said {A}.</p><p class="snd bd-soft">Bop.</p>`}],
   [{img:"n10",lay:"s",tags:[{t:"{Kid}",x:49.7,y:88.5,w:56,h:14,ink:"#8a5a3c",f:"hand",fit:true}]},{html:`<p><i>Snore,</i> went {A}.<br><i>Snore,</i> went {C}.<br><i>Snore,</i> went {D}.</p><p>Goodnight, {Kid}'s nose.</p>`}]
  ]}},
- {id:"big-bedtime", bed:true, parts:[{id:"goat-reason",map:{}},{id:"old-house",map:{Cap:"Fav"}},{id:"goodnight",map:{Far:"Elder"}}], back:"One story. Just one. That was the plan.", backEs:"Un cuento. Nada más uno. Ese era el plan.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same three stories, with their name in them."], photo:"The Big Bedtime Book on a nightstand beside a warm lamp, with a copy open to a picture from one of its three stories", name:"The Big Bedtime Book", short:"Nora's Big Bedtime Book",
+ {id:"big-bedtime", bed:true, parts:[{id:"goat-reason",map:{}},{id:"old-house",map:{Cap:"Fav"}},{id:"goodnight",map:{Far:"Elder"}}], back:"One story. Just one. That was the plan.", backEs:"Un cuento. Nada más uno. Ese era el plan.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same three stories, with their name in them."], photo:"The Big Bedtime Book on a nightstand beside a warm lamp, with a copy open to a picture of Nora's house at night, with a real photo of the child on the refrigerator", name:"The Big Bedtime Book", short:"Nora's Big Bedtime Book",
  tags:["kids","parents","grandparents"], forLine:"Three bedtime stories, ages 4 to 8", card:"kidSun",
  tagline:"Three whole stories in one book: The Goat Who Had a Reason, Grandma's House Thinks I'm Mom, and Goodnight, Little Hero. For the child who says \"one more.\"",
  price:69.99, priceNote:"Hardcover, 8.5 × 8.5 in, 122 pages, three stories, ships free",
@@ -466,7 +466,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{cls:"bd-dark bt-more",html:`<p>{Tuck} closed the book.</p><p>{Kid} was asleep.</p>`},{cls:"bd-dark bt-more",html:`<p>{Tuck} sat there for a minute.</p>`}],
   [{cls:"bd-dark bt-more",html:``},{cls:"bd-dark bt-more",html:`<p>“One more,” said {Tuck}.</p>`}]
  ]}},
- {id:"first-big-bedtime", bed:true, parts:[{id:"other-sock",map:{}},{id:"keys-asleep",map:{A:"B",B:"A"}},{id:"wave",map:{}}], back:"The end. Book.", backEs:"Fin. Libro.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same three stories, with their name in them."], photo:"The First Big Bedtime Book on a nightstand beside a warm lamp, with a copy open to a picture from one of its three stories", name:"The First Big Bedtime Book", short:"Nora's First Big Bedtime Book",
+ {id:"first-big-bedtime", bed:true, parts:[{id:"other-sock",map:{}},{id:"keys-asleep",map:{A:"B",B:"A"}},{id:"wave",map:{}}], back:"The end. Book.", backEs:"Fin. Libro.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same three stories, with their name in them."], photo:"The First Big Bedtime Book on a nightstand beside a warm lamp, with a copy open to a page with the child's photo and a cup that says Nora", name:"The First Big Bedtime Book", short:"Nora's First Big Bedtime Book",
  tags:["kids","parents","grandparents"], forLine:"Three bedtime stories, ages 1 to 4", card:"kidSun",
  tagline:"Three whole stories in one book: The Other Sock, The Keys Are Asleep, and Wave. For the child who says \"book\" when the book is over.",
  price:69.99, priceNote:"Hardcover, 8.5 × 8.5 in, 96 pages, three stories, ships free",
@@ -491,7 +491,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{cls:"bd-dark bt-more",html:`<p>“The end,” said {A}. “Really.”</p>`},{cls:"bd-dark bt-more",html:`<p>“Book,” said {Kid}. “Really.”</p>`}],
   [{cls:"bd-dark bt-more",html:`<p>“The end,” said {A}.</p>`},{cls:"bd-dark bt-more",html:`<p>{Kid} was asleep, right on top of the last page.</p><p>{A} couldn’t close the book.</p>`}]
  ]}},
- {id:"wave", bed:true, back:"{Kid} always waves goodbye. Just not yet.", backEs:"{Kid} siempre dice adiós. Pero todavía no.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same story, with their name in it."], photo:"The book Wave, Nora! on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"Wave, Nora!", short:"Wave, Nora!",
+ {id:"wave", bed:true, back:"{Kid} always waves goodbye. Just not yet.", backEs:"{Kid} siempre dice adiós. Pero todavía no.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same story, with their name in it."], photo:"The book Wave, Nora! on a nightstand beside a warm lamp, with a copy open to the words Night-night, Nora", name:"Wave, Nora!", short:"Wave, Nora!",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 0 to 2", card:"kidSun",
  tagline:"Everybody asks the baby to wave goodbye, and the baby always does, as soon as they have gone. Then somebody waits at the door.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 28 pages, one very short story",
@@ -523,7 +523,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"w7",lay:"s"},{cls:"bd-dark",html:`<p>And {A} waved back.</p>`}],
   [{img:"w8",lay:"s",tags:[{t:"{Kid}",x:17.4,y:34.3,w:15.2,h:6,ink:"#1d4668",f:"print"}]},{cls:"bd-dark",html:`<p>{Night}, {Kid}.</p>`}]
  ]}},
- {id:"good-dad", bed:true, back:"It isn't dropping. It's training.", backEs:"No se le cae. Está entrenando a alguien.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same story, with their name in it."], photo:"The book Good Dad! on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"Good Dad!", short:"Good Dad!",
+ {id:"good-dad", bed:true, back:"It isn't dropping. It's training.", backEs:"No se le cae. Está entrenando a alguien.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same story, with their name in it."], photo:"The book Good Dad! on a nightstand beside a warm lamp, with a copy open to the words Good Dad. Goodnight, Nora.", name:"Good Dad!", short:"Good Dad!",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 0 to 2", card:"kidSun",
  tagline:"Your baby isn't dropping the spoon. Your baby is teaching somebody to fetch, and it's going very well.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 32 pages, one very short story",
@@ -557,7 +557,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"g9",lay:"s",wide:"l"},{img:"g9",lay:"s",wide:"r"}],
   [{img:"g10",lay:"s"},{html:`<p>{A} got it.</p><p>Good {A}.</p><p>Goodnight, {Kid}.</p>`}]
  ]}},
- {id:"disappear", bed:true, back:"No wand. No hat. Only two hands.", backEs:"Sin varita. Sin sombrero. Con dos manos.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same story, with their name in it."], photo:"The book Nora Can Make Anything Disappear on a nightstand beside a warm lamp, with a copy open to a picture of the whole house", name:"Nora Can Make Anything Disappear", short:"Nora Can Make Anything Disappear",
+ {id:"disappear", bed:true, back:"No wand. No hat. Only two hands.", backEs:"Sin varita. Sin sombrero. Con dos manos.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same story, with their name in it."], photo:"The book Nora Can Make Anything Disappear on a nightstand beside a warm lamp, with a copy open to a photo of the child and the words There you are", name:"Nora Can Make Anything Disappear", short:"Nora Can Make Anything Disappear",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 2 to 4", card:"kidSun",
  tagline:"Two hands over two eyes, and the toothbrush is gone. So is Mom, and so is the house. Then the lights go out, and it isn't a trick.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one story",
@@ -598,7 +598,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"d18{KidLook}",lay:"s",whole:true},{cls:"bd-one",html:`<p>And...</p><p class="snd">BACK!</p>`}],
   [{cls:"bd-one",html:`<p>Good morning, {Kid}.</p>`},{cls:"ph-page",html:`{ph:morning}<p>{w:morning}</p>`}]
  ]}},
- {id:"carry", bed:true, back:"Lift with your knees.", backEs:"Doblen bien las rodillas.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same story, with their name in it."], photo:"The book Somebody Carry Nora on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"Somebody Carry Nora", short:"Somebody Carry Nora",
+ {id:"carry", bed:true, back:"Lift with your knees.", backEs:"Doblen bien las rodillas.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same story, with their name in it."], photo:"The book Somebody Carry Nora on a nightstand beside a warm lamp, with a copy open to a clipboard signed by Nora", name:"Somebody Carry Nora", short:"Somebody Carry Nora",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 2 to 4", card:"kidSun",
  tagline:"Too tired to walk to bed. So somebody carries the child, who carries the bunny, who carries the duck, who carries a full cup of water, up ten stairs.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 40 pages, one story",
@@ -755,7 +755,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"p14"},{html:`<p>"Are {Kid} and {Kid2} asleep?" said {B}.</p><p>"They're pretending," said {A}. "They're getting very good at it."</p><p>"One of us should go and check," said {B}.</p><p>And right away, {A} and {B} both pretended to be asleep.</p>`}],
   [{img:"p15",lay:"sd",tags:[{t:"{Kid2}",x:50,y:80,w:22,h:10,ink:"#1f2c50",f:"print"}]},{html:`<p>So everybody in the whole house was pretending.</p><p>They pretended all night long, and nobody got caught.</p><p>In the morning, there were pancakes.</p><p>"We're still asleep," said {Kid2}.</p><p>"Two, please," said {Kid}.</p>`}]
  ]}},
- {id:"keys-asleep", back:"Everybody is looking for the keys. Everybody should whisper.", backEs:"Todos buscan las llaves. Todos deberían hablar bajito.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same tired keys, with their name on it."], photo:"The book Nora Put the Keys to Bed on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"The Keys Are Asleep", short:"Nora Put the Keys to Bed",
+ {id:"keys-asleep", back:"Everybody is looking for the keys. Everybody should whisper.", backEs:"Todos buscan las llaves. Todos deberían hablar bajito.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same tired keys, with their name on it."], photo:"The book Nora Put the Keys to Bed on a nightstand beside a warm lamp, with a copy open to a framed photo of the child and the words Shh, Nora", name:"The Keys Are Asleep", short:"Nora Put the Keys to Bed",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 1 to 4", card:"kidSun",
  tagline:"The keys are in a shoe. The remote is in the bread. Your toddler isn't losing things. The things had a long day, nobody had put them to bed, and somebody had to do it.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 38 pages, one story",
@@ -822,7 +822,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{"cls": "hh d1", "html": "<p>{Kid}’s feet stuck out at the end.</p>"}, {"cls": "hh d1", "html": "<p>{A} took one of them and held it, to see how big it was.</p><p>It took both hands.</p>"}],
   [{"cls": "hh d0", "html": "<p>Then the light was off, and {A} was back in the kitchen, and the humming started again.</p>"}, {"cls": "hh talk d0 last", "html": "<p><i class=\"u\">“Did you see </i><b>{Kid}</b><i class=\"u\">’s face?” said {B}.</i></p><p><i class=\"u\">“</i><b>{Kid}</b><i class=\"u\"> can be <em>smaller</em>,” said {A}. “I’ll never get over it.”</i></p><p><i class=\"u\">“Are you crying?”</i></p><p><i class=\"u\">“Not a word to </i><b>{Kid}</b><i class=\"u\">.”</i></p><p><i class=\"u\">{w:hid}</i></p><p><i class=\"u\">“Say it a little louder. </i><b>{Kid}</b><i class=\"u\"> might hear.”</i></p>"}],
   [{"cls": "hh d0", "html": "<p>{Kid} heard it. Only the one word, all the way through the wall.</p>"}, {"cls": "hh d0", "html": "<p>This time, {Kid} didn’t get up for the rest.</p><p>{Kid} knew the other half.</p>"}]]}},/*end heard-half*/
- {id:"one-question", back:"Do fish know they're wet? Do not read this book if you have to get up in the morning.", backEs:"¿Los peces saben que están mojados? No leas este libro si mañana tienes que madrugar.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same fish, with their name and a question of their own."], photo:"The book Nora Has One Question on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"One Question", short:"Nora Has One Question",
+ {id:"one-question", back:"Do fish know they're wet? Do not read this book if you have to get up in the morning.", backEs:"¿Los peces saben que están mojados? No leas este libro si mañana tienes que madrugar.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same fish, with their name and a question of their own."], photo:"The book Nora Has One Question on a nightstand beside a warm lamp, with a copy open to a photo of the child with a bike and the family's last words", name:"One Question", short:"Nora Has One Question",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 5 to 8", card:"kidSun",
  tagline:"Every kid has one more question at bedtime. In this book the question is so good that the grown-up can't sleep, and comes back to ask for water. The last page is a question your child really asked.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, one story",
@@ -860,7 +860,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"q14",lay:"s"},{html:`<p>{Kid} walked {A} back down the hall, and waited until {A} was all the way in.</p><p>"Good night, {A}," said {Kid}.</p><p>"Good night," said {A}.</p><p>And {Kid} turned off the light, and it was dark, and it was quiet, and everybody was almost asleep.</p>`}],
   [{img:"q15"},{html:`<p>"{Ask}" said {Kid}.</p><p class="snd">Click.</p>`}]
  ]}},
- {id:"just-a-minute", back:"Everybody in this house is asleep in {Kid}'s bed. Everybody but {Kid}.", backEs:"En esta casa todos están dormidos en la cama de {Kid}. Todos menos {Kid}.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same crowded bed, with their name on it."], photo:"The book Everybody Is Asleep in Nora's Bed on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"Just for a Minute", short:"Everybody Is Asleep in Nora's Bed",
+ {id:"just-a-minute", back:"Everybody in this house is asleep in {Kid}'s bed. Everybody but {Kid}.", backEs:"En esta casa todos están dormidos en la cama de {Kid}. Todos menos {Kid}.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same crowded bed, with their name on it."], photo:"The book Everybody Is Asleep in Nora's Bed on a nightstand beside a warm lamp, with a copy open to a photo of a mom and her child and the words Just for a minute", name:"Just for a Minute", short:"Everybody Is Asleep in Nora's Bed",
  tags:["kids","parents","grandparents"], forLine:"For bedtime, ages 3 to 6", card:"kidSun",
  tagline:"You lie down with your child just for a minute. You know what happens next. In this book it happens to the whole family and a very large dog nobody knows, and your child is the only one left awake.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, one story",
@@ -897,7 +897,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"j14"},{html:`<p>In the morning, {A} woke up with an elbow in one ear.</p><p>{B} woke up with a dish.</p><p>{C} woke up with a tongue on one cheek.</p><p>"Who's <i>that?</i>" said {C}.</p><p>{A} read the tag. "Steve," said {A}.</p><p>"Wait," said {B}. "Where's {Kid}?"</p>`}],
   [{img:"j15",lay:"s"},{html:`<p>They found {Kid} in the exact middle of the big bed.</p><p>"{Kid}," whispered {A}. "Is there any room in there?"</p><p>{Kid} opened one eye, and moved over. Not very much.</p><p>"Okay," said {Kid}. "Just for a minute."</p>`}]
  ]}},
- {id:"old-house", set:"grandparents", pick:"A story for a child who sleeps over at their house", back:"The stairs think {Kid} is {Parent}. So do the pipes. Somebody is going to have to tell the house.", backEs:"Las escaleras creen que {Kid} es {Parent}. La tubería también. Alguien se lo va a tener que decir a la casa.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same house, with their name in it. It gets a new noise for every kid."], photo:"The book Grandma's House Thinks Nora Is Mom on a nightstand beside a warm lamp, with a copy open to a picture from the story", name:"Grandma's House Thinks I'm Mom", short:"Grandma's House Thinks Nora Is Mom",
+ {id:"old-house", set:"grandparents", pick:"A story for a child who sleeps over at their house", back:"The stairs think {Kid} is {Parent}. So do the pipes. Somebody is going to have to tell the house.", backEs:"Las escaleras creen que {Kid} es {Parent}. La tubería también. Alguien se lo va a tener que decir a la casa.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","The same house, with their name in it. It gets a new noise for every kid."], photo:"The book Grandma's House Thinks Nora Is Mom on a nightstand beside a warm lamp, with a copy open to a wall with the child's own photo in the frames", name:"Grandma's House Thinks I'm Mom", short:"Grandma's House Thinks Nora Is Mom",
  tags:["kids","grandparents","parents"], forLine:"For a sleepover at the grandparents' house, ages 4 to 7", card:"kidSun",
  tagline:"The stairs creak because they think your child is you, sneaking out of bed. The refrigerator is covering for you. It's an old house, and nobody has told it that you grew up.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one story",
@@ -945,7 +945,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}},
  /* The sibling collection (Jian, Dec 21): every child's name is in the story, two to five of them, oldest to youngest.
     A spread with n:[...] is only in books for that many children. The words and pictures never depend on boys, girls or ages. */
- {id:"slowpoke", siblings:true, set:"siblings", pick:"For the youngest, and the word only you can use", photo:"The book Only Nora and Sam Can Call June Slowpoke on a bedroom table beside a warm lamp, with a copy open to a child in a yellow sun hat looking out from the top of a slide", sibCard:["For the youngest, who stops to look","They call the youngest slowpoke all day long. Then somebody else does."], back:"There were thirty-seven steps to the top. {KL} counted every one.", gcopy:true, multi:true, name:"Only We Can Say That", short:"Only Nora and Sam Can Call June Slowpoke",
+ {id:"slowpoke", siblings:true, set:"siblings", pick:"For the youngest, and the word only you can use", photo:"The book Only Nora and Sam Can Call June Slowpoke on a bedroom table beside a warm lamp, with a copy open to a photo of two laughing children and the family's last words", sibCard:["For the youngest, who stops to look","They call the youngest slowpoke all day long. Then somebody else does."], back:"There were thirty-seven steps to the top. {KL} counted every one.", gcopy:true, multi:true, name:"Only We Can Say That", short:"Only Nora and Sam Can Call June Slowpoke",
  tags:["kids","parents","grandparents"], forLine:"For brothers and sisters who tease, ages 4 to 8", card:"kidSun",
  tagline:"They call the youngest slowpoke all the way to the playground. Then a boy at the top of the slide says it, and everybody comes running.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 40 pages, one story with every kid's name",
@@ -988,7 +988,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"a16"},{html:`<p>"Come on, {slow}," said {E2}. "It's almost dinner." {E4} was carrying the stick.</p><p>But {KL} had stopped.</p><p>The snail had made it to the mailbox.</p>`}],
   [{img:"a17-{nn}",wide:"l",html:`<p>{WaitL}</p>`,at:"tr",ink:"dark"},{img:"a17-{nn}",wide:"r",html:`<p>{WaitR}The light turned green, and {NoGo}.</p><p>{WaitLast} waiting for {KL}.</p>`,at:"t",ink:"dark"}]
  ]}},
- {id:"all-did-it", siblings:true, set:"siblings", pick:"Something broke. Everybody confesses.", pagesBy:{2:40,3:44,4:46,5:48}, photo:"The book Nora Did It. So Did Sam. So Did June. on a bedroom table beside a warm lamp, with a copy open to a big kid in a saucepan helmet hiding a little one behind a cape", sibCard:["For kids who stick together","Somebody broke the rooster. Everybody says it was them, except the one nobody believes."], back:"The rooster could not be reached for comment.", gcopy:true, multi:true, name:"Everybody Did It", short:"Nora Did It. So Did Sam. So Did June.",
+ {id:"all-did-it", siblings:true, set:"siblings", pick:"Something broke. Everybody confesses.", pagesBy:{2:40,3:44,4:46,5:48}, photo:"The book Nora Did It. So Did Sam. So Did June. on a bedroom table beside a warm lamp, with a copy open to a photo of three children and the words The usual suspects", sibCard:["For kids who stick together","Somebody broke the rooster. Everybody says it was them, except the one nobody believes."], back:"The rooster could not be reached for comment.", gcopy:true, multi:true, name:"Everybody Did It", short:"Nora Did It. So Did Sam. So Did June.",
  tags:["kids","parents","grandparents"], forLine:"For brothers and sisters, ages 4 to 8", card:"kidSun",
  tagline:"The yellow rooster is in pieces. The oldest says it was a bowling ball, and the stories get better from there. Only one kid is telling the truth, and it's the worst story of all.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 40 to 48 pages depending on how many kids",
@@ -1030,7 +1030,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"b20-{nn}"},{html:`<p>Then {Grown} brought back the bowl.</p><p>One bowl, {n} spoons.</p><p>{KL} went first.</p>`}],
   [{img:"b21-{nn}",wide:"l",html:`<p>On Sunday {Visitor} stopped in front of the shelf.</p><p>"What happened to the rooster?" said {Visitor}.</p>`,at:"t",ink:"dark"},{img:"b21-{nn}",wide:"r",html:`<p>"I did it," said {KL}.</p><p>{SoDid}</p>`,at:"t",ink:"dark"}]
  ]}},
- {id:"cant-find-shoe", siblings:true, set:"siblings", pick:"For cousins who don't want to go home", photo:"The book Nobody Can Find June's Shoe on a bedroom table beside a warm lamp, with a copy open to a child whispering to Grandma in a flowered headscarf", pagesBy:{2:36,3:38,4:40,5:42}, sibCard:["For cousins at Grandma's house","It's time to go home, and nobody can find the last shoe. Nobody has asked Grandma."], back:"Has anybody looked in the piano?", gcopy:true, multi:true, name:"Nobody Can Find the Shoe", short:"Nobody Can Find June's Shoe",
+ {id:"cant-find-shoe", siblings:true, set:"siblings", pick:"For cousins who don't want to go home", photo:"The book Nobody Can Find June's Shoe on a bedroom table beside a warm lamp, with a copy open to a photo of three children and the title page", pagesBy:{2:36,3:38,4:40,5:42}, sibCard:["For cousins at Grandma's house","It's time to go home, and nobody can find the last shoe. Nobody has asked Grandma."], back:"Has anybody looked in the piano?", gcopy:true, multi:true, name:"Nobody Can Find the Shoe", short:"Nobody Can Find June's Shoe",
  tags:["kids","grandparents"], forLine:"For cousins, or brothers and sisters, ages 3 to 8", card:"kidSun",
  tagline:"It's time to leave Grandma's house, and the shoes keep disappearing. The cousins know where most of them are. Only one is really lost, and the person sitting on it is humming.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 36 to 42 pages depending on how many kids",
@@ -1070,7 +1070,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"h17"},{html:`<p>{Host} waved from the porch until the last car was very small.</p><p>"Good-bye, {KL}!" yelled {Host}. "Good-bye, {Elders}!"</p><p>Then it was quiet, and {Host} went in to make some toast.</p>`}],
   [{img:"h18-{nn}"},{html:`<p>{LeftThings}</p><p>{KL}'s mitten was in the big chair.</p><p>{Host} left everything right where it was.</p>`}]
  ]}},
- {id:"each-other", siblings:true, set:"siblings", pick:"Their own answers about each other, with the door closed", photo:"The book Nora, Sam and June, According to Each Other on a bedroom table beside a warm lamp, with a copy open to a child’s drawing of a restaurant under a table", book:true, own:true, sibCard:["In their own words","You ask 13 questions. They answer about each other, one at a time, with the door closed."], gcopy:true, multi:true, bookNote:"The kids and their answers are made up.", name:"According to Each Other", short:"Nora, Sam and June, According to Each Other",
+ {id:"each-other", siblings:true, set:"siblings", pick:"Their own answers about each other, with the door closed", photo:"The book Nora, Sam and June, According to Each Other on a bedroom table beside a warm lamp, with a copy open to a photo of three children and what Nora says about Sam", book:true, own:true, sibCard:["In their own words","You ask 13 questions. They answer about each other, one at a time, with the door closed."], gcopy:true, multi:true, bookNote:"The kids and their answers are made up.", name:"According to Each Other", short:"Nora, Sam and June, According to Each Other",
  tags:["kids","parents","grandparents"], forLine:"By brothers and sisters or cousins, ages 3 to 14", card:"kidSun",
  tagline:"Ask your kids about each other, one at a time. Every answer goes in the book exactly as they said it, next to the drawings they made to prove it.",
  price:39.99, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 28 pages",
@@ -1087,7 +1087,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{art:"kidSun"},{html:`<h4>{Kids}, According to Each Other</h4><p class="small">Everything in this book is exactly what they said.</p>`}],
   [{html:`<p class="who">{X2}, what is {Y2} bad at?</p><p class="said">"Whispering."</p>`},{html:`<p class="who">{X12}, what do you want to tell {Y12}?</p><p class="said">"You can use the blue marker. Until Friday."</p>`}]
  ]}},
- {id:"voted-to-keep", siblings:true, set:"siblings", pick:"From all the kids to one grown-up. They vote.", photo:"The book Nora, Sam and June Voted to Keep Dad on a bedroom table beside a warm lamp, with a copy open to four hands raised in the flashlight under the table", sibCard:["From all the kids, to one grown-up","A secret meeting under the kitchen table. There's one thing on the list, and it's you."], back:"The meeting was held under the kitchen table. {VoteFor} was not invited.", gcopy:true, multi:true, name:"We Voted to Keep You", short:"Nora, Sam and June Voted to Keep Dad",
+ {id:"voted-to-keep", siblings:true, set:"siblings", pick:"From all the kids to one grown-up. They vote.", photo:"The book Nora, Sam and June Voted to Keep Dad on a bedroom table beside a warm lamp, with a copy open to the decision to keep Dad, with a line for each child to sign", sibCard:["From all the kids, to one grown-up","A secret meeting under the kitchen table. There's one thing on the list, and it's you."], back:"The meeting was held under the kitchen table. {VoteFor} was not invited.", gcopy:true, multi:true, name:"We Voted to Keep You", short:"Nora, Sam and June Voted to Keep Dad",
  tags:["kids","parents"], forLine:"From all the kids to one grown-up, ages 4 to 9", card:"kidSun",
  tagline:"Your kids hold a secret meeting under the kitchen table. There's one thing on the list, and it's you. The complaints take four pages.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, one story with every kid's name",
@@ -1125,7 +1125,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"v14"},{html:`<p>"It wasn't close," said {KL}.</p><p>"So I can stay?" said {VoteFor}. "For how long?"</p><p>They hadn't talked about that. They had to have a whole other meeting.</p><p>It took about one second.</p>`}],
   [{img:"v15",tags:[{t:"{Sib1}",x:53.8,y:43.2,w:21,h:6.6,n:[2],ink:"#2c5a3f"},{t:"{Sib2}",x:53.8,y:50.2,w:21,h:6.6,n:[2],ink:"#2c5a3f"},{t:"{Sib1}",x:53.8,y:41.3,w:21,h:5.4,n:[3],ink:"#2c5a3f"},{t:"{Sib2}",x:53.8,y:46.7,w:21,h:5.4,n:[3],ink:"#2c5a3f"},{t:"{Sib3}",x:53.8,y:52.1,w:21,h:5.4,n:[3],ink:"#2c5a3f"},{t:"{Sib1}",x:53.8,y:40.6,w:21,h:4.3,n:[4],ink:"#2c5a3f"},{t:"{Sib2}",x:53.8,y:44.7,w:21,h:4.3,n:[4],ink:"#2c5a3f"},{t:"{Sib3}",x:53.8,y:48.8,w:21,h:4.3,n:[4],ink:"#2c5a3f"},{t:"{Sib4}",x:53.8,y:52.9,w:21,h:4.3,n:[4],ink:"#2c5a3f"},{t:"{Sib1}",x:53.8,y:40.1,w:21,h:3.5,n:[5],ink:"#2c5a3f"},{t:"{Sib2}",x:53.8,y:43.4,w:21,h:3.5,n:[5],ink:"#2c5a3f"},{t:"{Sib3}",x:53.8,y:46.7,w:21,h:3.5,n:[5],ink:"#2c5a3f"},{t:"{Sib4}",x:53.8,y:50.0,w:21,h:3.5,n:[5],ink:"#2c5a3f"},{t:"{Sib5}",x:53.8,y:53.3,w:21,h:3.5,n:[5],ink:"#2c5a3f"}]},{cls:"sib-sign",html:`<h4>What we decided</h4><p>1. We're keeping {VoteFor}.</p><p>2. Forever.</p><p>3. {VoteFor} owes us candy.</p><div class="sib-lines">{SignLines}</div>`}]
  ]}},
- {id:"used-to-be-quiet", siblings:true, set:"siblings", pick:"For a loud house, and how it got that way", photo:"The book It Was Quiet Until Nora, Sam and June on a bedroom table beside a warm lamp, with a copy open to children in raincoats bursting through a door", sibCard:["For loud families","Every kid makes the house a little louder. Then comes one quiet night."], back:"It's hard to hear a refrigerator in this house.", gcopy:true, multi:true, name:"It Was Quiet Until", short:"It Was Quiet Until Nora, Sam and June",
+ {id:"used-to-be-quiet", siblings:true, set:"siblings", pick:"For a loud house, and how it got that way", photo:"The book It Was Quiet Until Nora, Sam and June on a bedroom table beside a warm lamp, with a copy open to a refrigerator with the names Nora, Sam and June on it", sibCard:["For loud families","Every kid makes the house a little louder. Then comes one quiet night."], back:"It's hard to hear a refrigerator in this house.", gcopy:true, multi:true, name:"It Was Quiet Until", short:"It Was Quiet Until Nora, Sam and June",
  tags:["kids","parents","grandparents"], forLine:"The story of how the family got this loud, ages 3 to 7", card:"kidSun",
  tagline:"There was a time when you could hear the refrigerator. Then your kids came, one at a time. This is what happened to the house, and what happened on the one night it was quiet again.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, one story with every kid's name",
@@ -1165,7 +1165,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"q9-{nn}",lay:"s"},{html:`<p>Then the door flew open, and there was {LoudAll}, all at once, and {KL} was wearing the cup.</p>`}],
   [{img:"q10",tags:[{t:"{Sib1}",x:50.1,y:41.4,w:24,h:11,r:-4,n:[2],ink:"#d99a00"},{t:"{Sib2}",x:53.1,y:53.4,w:24,h:11,r:3,n:[2],ink:"#d8322b"},{t:"{Sib1}",x:50.1,y:37.8,w:24,h:9.5,r:-4,n:[3],ink:"#d99a00"},{t:"{Sib2}",x:53.1,y:47.4,w:24,h:9.5,r:3,n:[3],ink:"#d8322b"},{t:"{Sib3}",x:50.6,y:57.0,w:24,h:9.5,r:-2,n:[3],ink:"#2b78c2"},{t:"{Sib1}",x:50.1,y:36.0,w:24,h:7.8,r:-4,n:[4],ink:"#d99a00"},{t:"{Sib2}",x:53.1,y:43.6,w:24,h:7.8,r:3,n:[4],ink:"#d8322b"},{t:"{Sib3}",x:50.6,y:51.2,w:24,h:7.8,r:-2,n:[4],ink:"#2b78c2"},{t:"{Sib4}",x:53.1,y:58.8,w:24,h:7.8,r:4,n:[4],ink:"#4f9327"},{t:"{Sib1}",x:50.1,y:35.0,w:24,h:6.6,r:-4,n:[5],ink:"#d99a00"},{t:"{Sib2}",x:53.1,y:41.2,w:24,h:6.6,r:3,n:[5],ink:"#d8322b"},{t:"{Sib3}",x:50.6,y:47.4,w:24,h:6.6,r:-2,n:[5],ink:"#2b78c2"},{t:"{Sib4}",x:53.1,y:53.6,w:24,h:6.6,r:4,n:[5],ink:"#4f9327"},{t:"{Sib5}",x:51.6,y:59.8,w:24,h:6.6,r:-3,n:[5],ink:"#d84a96"}]},{html:`<p>"What did you do all night without us?" said {Sib1}.</p><p>"Oh," said {First}, "nothing much. Just sat and listened to the refrigerator. {KL}, please get down from the</p>`}]
  ]}},
- {id:"oldest-quits", siblings:true, set:"siblings", pick:"For the one who is always in charge, until today", sibCard:["For the one who's always in charge","The oldest quits. The others put up a sign and interview a goose."], photo:"The book Nora Quits on a bedroom table beside a warm lamp, with a copy open to a kind gray bear at a job interview, a blue whale hood on one ear", back:"HELP WANTED. One oldest. Must know things.", gcopy:true, multi:true, name:"The Oldest Quits", short:"Nora Quits",
+ {id:"oldest-quits", siblings:true, set:"siblings", pick:"For the one who is always in charge, until today", sibCard:["For the one who's always in charge","The oldest quits. The others put up a sign and interview a goose."], photo:"The book Nora Quits on a bedroom table beside a warm lamp, with a copy open to a door with Nora's name on it and a help wanted sign", back:"HELP WANTED. One oldest. Must know things.", gcopy:true, multi:true, name:"The Oldest Quits", short:"Nora Quits",
  tags:["kids","parents","grandparents"], forLine:"For the oldest, and whoever is stuck with them, ages 4 to 8", card:"kidSun",
  tagline:"Being the oldest is a lot of work, so your oldest quits. The others put up a sign and start interviewing. There's a goose, a man in a very good suit, and a bear who's almost perfect.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, one story with every kid's name",
@@ -1202,7 +1202,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"o14",lay:"s",tags:[{t:"{Sib1}",x:49.4,y:89.7,w:14.5,h:5.2,ink:"#3b3b38"}]},{html:`<p>"Do you have any experience?" said {KL}.</p><p>"Yes," said {Sib1}.</p><p>"How much?"</p><p>"Since the day you were born," said {Sib1}.</p>`}],
   [{img:"o15",lay:"s",wide:"l",html:`<p>{Sib1} got the job, and the whale. The bear got a job, too, across the street, and they're happy with the bear.</p>`,at:"t",ink:"light"},{img:"o15",lay:"s",wide:"r",html:`<p>That night it was dark at the top of the stairs.</p><p>"{Sib1}?" said {KL}.</p><p>"I know," said {Sib1}, and went first.</p>`,at:"t",ink:"light"}]
  ]}},
- {id:"very-old", siblings:true, set:"siblings", pick:"The same kids, eighty years from now, same argument", sibCard:["For kids who argue","They're eighty-nine now, and they still can't agree on the window seat."], photo:"The book Nora, Sam and June Are Very, Very Old on a bedroom table beside a warm lamp, with a copy open to two old siblings nose to nose on a bus", back:"One of them is breathing too loudly.", gcopy:true, multi:true, name:"Very, Very Old", short:"Nora, Sam and June Are Very, Very Old",
+ {id:"very-old", siblings:true, set:"siblings", pick:"The same kids, eighty years from now, same argument", sibCard:["For kids who argue","They're eighty-nine now, and they still can't agree on the window seat."], photo:"The book Nora, Sam and June Are Very, Very Old on a bedroom table beside a warm lamp, with a copy open to a photo of three children and the words Right now", back:"One of them is breathing too loudly.", gcopy:true, multi:true, name:"Very, Very Old", short:"Nora, Sam and June Are Very, Very Old",
  tags:["kids","parents","grandparents"], forLine:"For kids who argue about the window seat, ages 5 to 9", card:"kidSun",
  tagline:"It's about eighty years from now. Your kids are very, very old. They're still arguing about whose turn it is to push the button.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, one story with every kid's name",
@@ -1916,7 +1916,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 
 
 {
- id:"boring-day", back:"{Kid} wants to know where {Grown} goes all day. {Grown} is going to say. It is very, very boring.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Their name, their teacher, their own way to say goodbye."], photo:"The book The Most Boring Day in the World on a wooden bench beside a child's green backpack, a lunch box and a small gray rock, with a copy open to the worm and the pickup", name:"The Most Boring Day in the World", short:"The Most Boring Day in the World",
+ id:"boring-day", back:"{Kid} wants to know where {Grown} goes all day. {Grown} is going to say. It is very, very boring.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Their name, their teacher, their own way to say goodbye."], photo:"The book The Most Boring Day in the World on a wooden bench beside a child's green backpack, a lunch box and a small gray rock, with a copy open to a photo of a child with a red backpack and a parent's words", name:"The Most Boring Day in the World", short:"The Most Boring Day in the World",
  tags:["kids","parents","grandparents"], forLine:"For a hard school goodbye, ages 3 to 6", card:"kidSun",
  tagline:"Your child gets a tower, a worm and a girl in yellow boots. You get nineteen emails. A funny book for kids who don't want you to go, with your real goodbye, their real teacher and your own very dull day.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 38 pages, one story",
@@ -1997,7 +1997,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"night-shift", back:"Somebody has to stay awake all night. {Kid} is about to meet the ones who already do.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Their name, and the noises outside their own room."], photo:"The book The Night Shift on a bedside table with a lamp, a flashlight and a metal colander, with a copy open to the fridge and the dishwasher at work", name:"The Night Shift", short:"The Night Shift",
+ id:"night-shift", back:"Somebody has to stay awake all night. {Kid} is about to meet the ones who already do.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Their name, and the noises outside their own room."], photo:"The book The Night Shift on a bedside table with a lamp, a flashlight and a metal colander, with a copy open to a photo of the child and the words Sam works days", name:"The Night Shift", short:"The Night Shift",
  tags:["kids","parents","grandparents"], forLine:"For kids scared of the dark, ages 3 to 7", card:"kidSun",
  tagline:"Your child stands guard every night, because somebody has to stay awake. Then they meet who already does: the fridge, the stairs, the tree at the window and the Dark, who has the biggest job of all.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 34 pages, one story",
@@ -2036,7 +2036,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"nervous-food", back:"Broccoli is having dinner at {Kid}'s house tonight. Broccoli has heard things.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Their name, their hat, and the same very nervous broccoli."], photo:"The book The Very Nervous Broccoli on a table beside a warm lamp, with a copy open to a picture from the story", name:"The Very Nervous Broccoli", short:"The Very Nervous Broccoli",
+ id:"nervous-food", back:"Broccoli is having dinner at {Kid}'s house tonight. Broccoli has heard things.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Their name, their hat, and the same very nervous broccoli."], photo:"The book The Very Nervous Broccoli on a table beside a warm lamp, with a copy open to a photo of a child looking at a piece of broccoli and the child's own words", name:"The Very Nervous Broccoli", short:"The Very Nervous Broccoli",
  tags:["kids","parents","grandparents"], forLine:"For picky eaters, ages 2 to 6", card:"kidSun",
  tagline:"Broccoli is coming to dinner, and Broccoli has heard about your child. A funny book about meeting a new food, told by the food. Nobody has to take a bite. They only have to say hello.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one story",
@@ -2080,7 +2080,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"one-second-ouch", back:"{Kid} is getting a shot today. {Kid} is also a bee.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Their name, and where they like to look."], photo:"The book The One-Second Ouch on a table beside a warm lamp, with a copy open to a picture from the story", name:"The One-Second Ouch", short:"The One-Second Ouch",
+ id:"one-second-ouch", back:"{Kid} is getting a shot today. {Kid} is also a bee.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Their name, and where they like to look."], photo:"The book The One-Second Ouch on a table beside a warm lamp, with a copy open to the waiting room with a photo of the child on the wall", name:"The One-Second Ouch", short:"The One-Second Ouch",
  tags:["kids","parents","grandparents"], forLine:"For kids getting a shot, ages 3 to 7", card:"kidSun",
  tagline:"\"Will it hurt?\" \"Yes. For about one second.\" A funny, honest book for the days before a shot, starring your child, who is dressed as a bee at the time.",
  price:39.99, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 44 pages, one story",
@@ -2125,7 +2125,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"best-loser", back:"{Kid} lost. {Grown} has lost nine hundred and twelve times. There's room under the table for both of them.", gcopy:true, sibIdx:1, sib:["A book for the one who won","Same table, their turn to lose."], photo:"The book The Best Loser in the World on a table beside a warm lamp, with a copy open to a picture from the story", name:"The Best Loser in the World", short:"The Best Loser in the World",
+ id:"best-loser", back:"{Kid} lost. {Grown} has lost nine hundred and twelve times. There's room under the table for both of them.", gcopy:true, sibIdx:1, sib:["A book for the one who won","Same table, their turn to lose."], photo:"The book The Best Loser in the World on a table beside a warm lamp, with a copy open to a card game under the table, with a photo of the child on the wall", name:"The Best Loser in the World", short:"The Best Loser in the World",
  tags:["kids","parents","grandparents"], forLine:"For kids who hate losing, ages 4 to 8", card:"kidSun",
  tagline:"Your child lost, and has moved under the table. Then Grandpa, who has lost nine hundred and twelve times, folds up and moves in, too. A funny book about the worst part of any game.",
  price:39.99, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 42 pages, one story",
@@ -2169,7 +2169,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 }
 ,
 {
- id:"not-a-hat", back:"A box came for {Kid}. It's not a hat.", gcopy:true, sibIdx:1, sib:["A book for the next one","Their name on the box, and their own bunny."], photo:"The book The Potty Went to the Bank on a table beside a warm lamp, with a copy open to a picture from the story", name:"The Potty Went to the Bank", short:"The Potty Went to the Bank",
+ id:"not-a-hat", back:"A box came for {Kid}. It's not a hat.", gcopy:true, sibIdx:1, sib:["A book for the next one","Their name on the box, and their own bunny."], photo:"The book The Potty Went to the Bank on a table beside a warm lamp, with a copy open to a photo of the child and the family's last words", name:"The Potty Went to the Bank", short:"The Potty Went to the Bank",
  tags:["kids","parents","grandparents"], forLine:"For learning the potty, ages 2 to 4", card:"kidSun",
  tagline:"Your child gets a potty and uses it for everything. It's a hat, a drum, a car and a soup bowl. A very silly book about finding out what it's for.",
  price:39.99, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 44 pages, one story",
@@ -2215,7 +2215,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"illustrator", "photo": "The book The Illustrator Ran Away on a wooden nightstand under a lamp, with a copy open to a page where the child draws", "back": "Every monster in this book was drawn by {Kid}. That's why they're so good.", "gcopy": true, "sibIdx": 1, "sib": ["A copy for each kid", "Two kids, two very different monsters."], "name": "The Illustrator Ran Away", "short": "The Illustrator Ran Away", "tags": ["kids", "parents", "grandparents"], "forLine": "For kids who are scared of monsters, ages 4 to 7", "card": "kidSun", "tagline": "This was going to be a scary monster book. Then the illustrator saw the monster and ran. So your child has to draw it, and it comes out exactly as scary as your child wants.", "price": 39.99, "priceNote": "Hardcover, 8.5 × 8.5 in, 42 pages, with seven drawings to make", "pair": [["The Night Shift", "For noises in the night. Everybody who makes one has a job."], ["A copy for each kid", "Two kids, two very different monsters."]], "facts": [["Who buys it", "Whoever checks under the bed"], ["The moment", "Any afternoon, long before bedtime"], ["Best for kids aged", "4 to 7"], ["You see it first", "Every page, with one free round of changes"]], "fit": {"occ": ["birthday", "holidays", "just", "grandparent"], "to": ["child"], "from": ["me", "family", "mekids"], "ages": [4, 7]}, "time": {"collect": 0, "make": 3, "needs": "their name, and a pencil when it comes"}, "fields": [{"k": "Kid", "label": "Child's name", "def": "Ivy"}], "spots": [{"k": "ded", "ratio": 1, "inch": 4.7, "name": "A photo on the first page", "note": "Your child with a pencil, a crayon, or crayon on the wall."}, {"k": "ded", "max": 120, "name": "Your words on the first page", "note": "They go under the photo.", "def": "For {Kid}. You're going to need a pencil."}, {"k": "doing", "max": 60, "name": "What the monster is doing", "note": "Ask {Kid}: what does a monster do when it thinks nobody is looking? The sillier, the better.", "def": "It's picking its nose", "alts": ["It's putting on a tutu", "It can't find its other shoe", "It's asking for its mom"]}, {"k": "end", "ratio": 1, "inch": 8.75, "name": "A photo for the end", "note": "The illustrator at work. Or the illustrator asleep."}, {"k": "end", "max": 240, "name": "About the illustrator", "note": "Two lines about your child, the way the back of a book would say it.", "def": "{Kid} did all the pictures in this book, and stayed until the end."}], "end": {"k": "end", "title": "About the illustrator"}, "peek": 3, "why": "You can tell a child that there's no monster. You can check under the bed four times. This book does something else: it hands over the pencil. Somebody who has just drawn a monster with one wobbly tooth is in charge of it.", "how": [["Type a name", "It's on the cover, too: Pictures by your child."], ["See the whole book", "Every page, free, right away. Change anything once for free."], ["We print it", "A hardcover, made to order, with real empty pages."], ["Get a pencil", "Pencil, colored pencil or crayon. Felt pens go through the paper."]], "inside": ["One story, about four minutes read aloud, longer with a pencil", "A cover that says “Pictures by” and your child’s name", "Six empty pages to draw on, and one drawing that goes across two", "A writer who hides under a desk", "One word for your child to shout", "Up to two of your own photos, and a page about the illustrator", "A short page for the grown-up"], "faq": [["Are there really no pictures?", "Really. That's the joke, and it's the point. Your child draws the monster, so nobody else decides how scary it is."], ["My child says they can’t draw.", "Neither can the writer. Three feet and one tooth is a whole monster."], ["Is any page scary?", "There's one dark page. It has a few quiet words on it, and on the next page your child shouts at the monster."], ["What if it gets messy?", "Good. If you want a second try, there's a free sheet with the same empty frames that you can print at home. It works for brothers and sisters, too.",["The free sheet","monster-sheet.html"]], ["Will this cure a fear of monsters?", "No book can promise that, and this isn't a treatment. If the fear is big or it won't let up, talk to their doctor."], ["Who writes the stories?", "We plan every story ourselves and edit every line. AI tools help us draft. The pictures are all your child’s."], ["Can I change the words?", "Yes. You see every page before we print and get one free round of changes."]], "sample": {"coverBy": "Pictures by {Kid}", "log": ["More monsters we drew","Its name","The date","What was it bad at?"], "title": "The Illustrator Ran Away", "caption": "Sample book. {Kid} is made up. Change the name above, or tap the words to write your own.", "night": true, "day": true, "spreads":[
+ id:"illustrator", "photo": "The book The Illustrator Ran Away on a wooden nightstand under a lamp, with a copy open to a photo of a child holding up a drawing and a page about the illustrator, Nico", "back": "Every monster in this book was drawn by {Kid}. That's why they're so good.", "gcopy": true, "sibIdx": 1, "sib": ["A copy for each kid", "Two kids, two very different monsters."], "name": "The Illustrator Ran Away", "short": "The Illustrator Ran Away", "tags": ["kids", "parents", "grandparents"], "forLine": "For kids who are scared of monsters, ages 4 to 7", "card": "kidSun", "tagline": "This was going to be a scary monster book. Then the illustrator saw the monster and ran. So your child has to draw it, and it comes out exactly as scary as your child wants.", "price": 39.99, "priceNote": "Hardcover, 8.5 × 8.5 in, 42 pages, with seven drawings to make", "pair": [["The Night Shift", "For noises in the night. Everybody who makes one has a job."], ["A copy for each kid", "Two kids, two very different monsters."]], "facts": [["Who buys it", "Whoever checks under the bed"], ["The moment", "Any afternoon, long before bedtime"], ["Best for kids aged", "4 to 7"], ["You see it first", "Every page, with one free round of changes"]], "fit": {"occ": ["birthday", "holidays", "just", "grandparent"], "to": ["child"], "from": ["me", "family", "mekids"], "ages": [4, 7]}, "time": {"collect": 0, "make": 3, "needs": "their name, and a pencil when it comes"}, "fields": [{"k": "Kid", "label": "Child's name", "def": "Ivy"}], "spots": [{"k": "ded", "ratio": 1, "inch": 4.7, "name": "A photo on the first page", "note": "Your child with a pencil, a crayon, or crayon on the wall."}, {"k": "ded", "max": 120, "name": "Your words on the first page", "note": "They go under the photo.", "def": "For {Kid}. You're going to need a pencil."}, {"k": "doing", "max": 60, "name": "What the monster is doing", "note": "Ask {Kid}: what does a monster do when it thinks nobody is looking? The sillier, the better.", "def": "It's picking its nose", "alts": ["It's putting on a tutu", "It can't find its other shoe", "It's asking for its mom"]}, {"k": "end", "ratio": 1, "inch": 8.75, "name": "A photo for the end", "note": "The illustrator at work. Or the illustrator asleep."}, {"k": "end", "max": 240, "name": "About the illustrator", "note": "Two lines about your child, the way the back of a book would say it.", "def": "{Kid} did all the pictures in this book, and stayed until the end."}], "end": {"k": "end", "title": "About the illustrator"}, "peek": 3, "why": "You can tell a child that there's no monster. You can check under the bed four times. This book does something else: it hands over the pencil. Somebody who has just drawn a monster with one wobbly tooth is in charge of it.", "how": [["Type a name", "It's on the cover, too: Pictures by your child."], ["See the whole book", "Every page, free, right away. Change anything once for free."], ["We print it", "A hardcover, made to order, with real empty pages."], ["Get a pencil", "Pencil, colored pencil or crayon. Felt pens go through the paper."]], "inside": ["One story, about four minutes read aloud, longer with a pencil", "A cover that says “Pictures by” and your child’s name", "Six empty pages to draw on, and one drawing that goes across two", "A writer who hides under a desk", "One word for your child to shout", "Up to two of your own photos, and a page about the illustrator", "A short page for the grown-up"], "faq": [["Are there really no pictures?", "Really. That's the joke, and it's the point. Your child draws the monster, so nobody else decides how scary it is."], ["My child says they can’t draw.", "Neither can the writer. Three feet and one tooth is a whole monster."], ["Is any page scary?", "There's one dark page. It has a few quiet words on it, and on the next page your child shouts at the monster."], ["What if it gets messy?", "Good. If you want a second try, there's a free sheet with the same empty frames that you can print at home. It works for brothers and sisters, too.",["The free sheet","monster-sheet.html"]], ["Will this cure a fear of monsters?", "No book can promise that, and this isn't a treatment. If the fear is big or it won't let up, talk to their doctor."], ["Who writes the stories?", "We plan every story ourselves and edit every line. AI tools help us draft. The pictures are all your child’s."], ["Can I change the words?", "Yes. You see every page before we print and get one free round of changes."]], "sample": {"coverBy": "Pictures by {Kid}", "log": ["More monsters we drew","Its name","The date","What was it bad at?"], "title": "The Illustrator Ran Away", "caption": "Sample book. {Kid} is made up. Change the name above, or tap the words to write your own.", "night": true, "day": true, "spreads":[
   [{"cls": "dm hot front", "html": "<h4>The Illustrator Ran Away</h4><p>Pictures by {Kid}</p>"}, {"html": "<h4>The Illustrator Ran Away</h4><p class=\"small\">A monster book with no pictures in it yet.</p><p class=\"small\">Pictures by {Kid}</p>"}],
   [{"cls": "dm", "html": "<p>This is a book about a monster.</p><p>It was going to have pictures.</p>"}, {"cls": "dm", "html": "<p>But the illustrator took one look at the monster.</p><p>Then there was a chair on the floor and an open door.</p>"}],
   [{"cls": "dm fr", "html": "<div class=\"draw\"></div><p class=\"lab\">This is where the monster was going to be.</p>"}, {"cls": "dm", "html": "<p>I'm only the writer. I can't draw. I can't even look.</p><p>{Kid}, do you have a pencil?</p>"}],
@@ -2238,7 +2238,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 },
 {
  id:"same-age", set:"parents", pick:"For one parent, from one kid: they started on the same day", back:"{Kid} is {AgeWord}. {Grown} is {AgeWord}, too. It explains a lot.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother or sister","Same {Grown}, different age."], name:"Dad Is Six, Too", short:"Dad Is Six, Too",
- photo:"The book Dad Is Six, Too on a nightstand under a lamp, a child in a big gray hat and a dad exactly as small on its cover, with a copy open to a page inside",
+ photo:"The book Dad Is Six, Too on a nightstand under a lamp, a child in a big gray hat and a dad exactly as small on its cover, with a copy open to a page with a photo from the day the child was born",
  tags:["parents","kids"], forLine:"For a parent, from a kid aged 4 to 9", card:"kidSun",
  tagline:"Your child has worked it out. You became their parent on the day they were born, so you're exactly the same age. A patient six-year-old explains what a six-year-old dad, or mom, can and can't do yet.",
  price:39.99, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 44 pages, one story",
@@ -2283,7 +2283,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 ,
 {
  id:"except", set:"grandparents", pick:"A funny one for grandparents who used to have rules", back:"The rules at {Elder}'s house are very strict. They're on the pantry door. {Kid} should read them to the end.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Same rules, their name at the end of them."], name:"No Jumping on the Beds, Except You", short:"No Jumping on the Beds, Except Nora",
- photo:"The book No Jumping on the Beds, Except Nora on a nightstand under a lamp, a child in a lion suit in the air over a brass bed on its cover, with a copy open to a page inside",
+ photo:"The book No Jumping on the Beds, Except Nora on a nightstand under a lamp, a child in a lion suit in the air over a brass bed on its cover, with a copy open to a photo of the child and a last message to Grandma",
  tags:["grandparents","kids","parents"], forLine:"For grandparents who used to have rules, ages 4 to 8", card:"kidSun",
  tagline:"The rules from when Mom was small are still on Grandma's pantry door. One by one, in pencil, every rule gets the same two words. Then Mom comes to pick up, and opens the pantry.",
  price:39.99, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 50 pages, one story",
@@ -2332,7 +2332,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 ,
 {
  id:"you-were-right", set:"couples", pick:"One of you owes the other a full list of corrections", back:"Everything {A} got wrong in {YearsTxt}. And one thing {A} didn't.", name:"You Were Right", short:"You Were Right, Dana",
- photo:"The book You Were Right on a nightstand under a lamp, a red jacket on its cover, with a copy open to a page about french fries",
+ photo:"The book You Were Right on a nightstand under a lamp, a red jacket on its cover, with a copy open to a photo of a couple on a bench and the words For the record",
  tags:["partner"], forLine:"For the one who was right about the jacket", card:"kidSun",
  tagline:"A full list of corrections, from the one who was wrong to the one who said to bring a jacket. It's funny for nine corrections. Then it gets to the older ones.",
  price:39.99, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 34 pages, every correction can be your own",
@@ -2382,7 +2382,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 ,
 {
  id:"found-a-hand", set:"baby", pick:"For the first birthday: a full report on a very busy year", back:"It has been a big year for {Baby}. The lamp has been looked at. The spoon has been dropped. Hands have been found.", gcopy:true, name:"Found a Hand", short:"Luna Found a Hand",
- photo:"The book Luna Found a Hand on a nightstand under a lamp, a baby in a white cap staring at one open hand on its cover, with a copy open to a page inside",
+ photo:"The book Luna Found a Hand on a nightstand under a lamp, a baby in a white cap staring at one open hand on its cover, with a copy open to month ten, with a photo of the baby's feet",
  tags:["parents","grandparents","kids"], forLine:"For a first birthday, ages 0 to 3", card:"kidBaby",
  tagline:"A baby's first year, written up as a very serious report. Found a hand. Lost the hand. Found it again; it may be the same one. Most of the book is funny. The last hand isn't.",
  price:39.99, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 42 pages, one story",
@@ -2430,7 +2430,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 ,
 {
  id:"step-over", set:"pets", pick:"For a pet who has died, and the place on the floor that's still theirs", back:"{Pet} always slept {where}. Nobody ever stepped on {him}. Nobody is going to start now.", name:"We Still Step Over You", short:"We Still Step Over Biscuit",
- photo:"The book We Still Step Over You on a nightstand under a lamp, a striped sock on its cover, with a copy open to a drawing of a family carrying a couch",
+ photo:"The book We Still Step Over You on a nightstand under a lamp, a striped sock on its cover, with a copy open to a drawing of the family on the floor and a photo of the dog",
  tags:["parents","kids"], forLine:"For a family who lost a dog or a cat", card:"pet",
  tagline:"For years, the whole family stepped over the dog, with laundry, with soup and once with a couch. Now the dog is gone, and everybody still steps over him. Then a friend comes over and asks why.",
  price:39.99, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 40 pages, one story",
@@ -2474,7 +2474,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 ,
 {
  /* before sale: somebody who works with grieving children reads the page "For the one on the stair" */ id:"two-mints", set:"memory", pick:"For a child who lost a grandparent", back:"There are four pockets in {Elder}'s coat. {Kid} has been asked to check them.", gcopy:true, multi:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother, sister or cousin","Same coat, their name on the list."], name:"Two Butterscotches", short:"Two Butterscotches",
- photo:"The book Two Butterscotches on a nightstand under a lamp, a child in a much too big coat on its cover, with a copy open to a page about a pocket",
+ photo:"The book Two Butterscotches on a nightstand under a lamp, a child in a much too big coat on its cover, with a copy open to an old photo of Grandpa as a boy and the words For Otis",
  tags:["kids","parents","grandparents"], forLine:"For a child who lost a grandparent, ages 4 to 9", card:"kidSun",
  tagline:"The coat is going to be given away, and somebody has to check the pockets. There's a tool, some lunch for the birds, a list, and the thing that was always there twice.",
  price:39.99, priceNote:"Hardcover, 8.5 \u00d7 8.5 in, 44 pages, one story",
@@ -2803,7 +2803,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 ,
 {
  id:"our-bed", set:"couples", pick:"The history of two small countries and one blanket", back:"It has never been drawn on any map. Everybody in the bed knows where it is.", name:"A Short History of Our Bed", short:"A Short History of Our Bed",
- photo:"The book A Short History of Our Bed on a nightstand under a lamp, a bed drawn as an island with two pillows and a pink and green quilt on its cover, with a copy open to a page inside",
+ photo:"The book A Short History of Our Bed on a nightstand under a lamp, a bed drawn as an island with two pillows and a pink and green quilt on its cover, with a copy open to two countries named Dana and Marcus",
  tags:["partner"],
  forLine:"For two people who share a blanket, in theory",
  card:"couple",
@@ -3139,7 +3139,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 ,
 {
  id:"stay-there", set:"parents", pick:"For a parent who has to stay in bed and listen to breakfast being made", back:"Everything is under control. {Elder} shouldn't come down. {Elder} should not worry about the noise.", gcopy:true, name:"You Stay There, Mom", short:"You Stay There, Mom",
- photo:"The book You Stay There, Mom on a nightstand under a lamp, a white stitched bedroom door with bright threads coming out from under it and a white cat in front on its cover, with a copy open to a page inside",
+ photo:"The book You Stay There, Mom on a nightstand under a lamp, a white stitched bedroom door with bright threads coming out from under it and a white cat in front on its cover, with a copy open to a photo of a mom and her child and a thank you to Mom",
  tags:["kids","parents"],
  forLine:"For Mother's Day, Father's Day or a birthday, from the kids",
  tagline:"Breakfast in bed, told from the bed. Nobody can see the kitchen. But you can hear it. “Is it supposed to do that?” “Don't look at the juice, look at the stairs!” The hardest part is not getting up.",
@@ -3226,7 +3226,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"our-words", photo:"The book The Dictionary of the Riveras on a wooden nightstand under a lamp, with a copy open to a yellow page and a green page", set:"group", pick:"The words your family uses, with what they really mean", back:"Fine: not fine. In a minute: between four minutes and never. This is a dictionary of one house.", gcopy:true, name:"The Dictionary of Us", short:"The Dictionary of the Riveras",
+ id:"our-words", photo:"The book The Dictionary of the Riveras on a wooden nightstand under a lamp, with a copy open to a photo of a dad and his child and the family's last words", set:"group", pick:"The words your family uses, with what they really mean", back:"Fine: not fine. In a minute: between four minutes and never. This is a dictionary of one house.", gcopy:true, name:"The Dictionary of Us", short:"The Dictionary of the Riveras",
  tags:["parents","grandparents","kids"],
  forLine:"For a whole family, from anybody in it",
  tagline:"Every family speaks its own language. “Fine” isn't fine. “In a minute” isn't a minute. Look up what you all really mean, add three words nobody else has, and then try to find “I love you.”",
@@ -3269,7 +3269,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"call-back", photo:"The book You Don’t Have to Call Back on a wooden nightstand under a lamp, with a copy open to a message about soup and what was recorded after it", set:"parents", pick:"What a parent says on your voicemail, and what gets recorded after “Bye”", back:"{Caller} has never found the button that hangs up. {Kid} has never said anything about it.", gcopy:true, name:"You Don't Have to Call Back", short:"You Don't Have to Call Back, for Mom",
+ id:"call-back", photo:"The book You Don’t Have to Call Back on a wooden nightstand under a lamp, with a copy open to a photo of a grown daughter and her saved message to Mom", set:"parents", pick:"What a parent says on your voicemail, and what gets recorded after “Bye”", back:"{Caller} has never found the button that hangs up. {Kid} has never said anything about it.", gcopy:true, name:"You Don't Have to Call Back", short:"You Don't Have to Call Back, for Mom",
  tags:["parents","grandparents"],
  forLine:"For a parent or a grandparent, from a grown child",
  tagline:"A message about soup. “Okay. Bye.” And the button that hangs up is never found, so the phone goes on listening. A funny book about everything that gets said after goodbye.",
@@ -3317,7 +3317,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  price:39.99,
  priceNote:"Hardcover, 8.5 × 8.5 in, 54 pages, for two people and one lamp",
  pair:[["Two Sides of Us","The same story, told by both of you."],["The Dictionary of Us","For daytime. What you two really mean."]],
- photo:"The book Are You Asleep on a wooden nightstand under a lamp, with a copy open to a question about a potato",
+ photo:"The book Are You Asleep on a wooden nightstand under a lamp, with a copy open to a photo of a couple on a porch swing and the words Good night, Marcus",
  facts:[["Who buys it","Either the one who asks, or the one who was asleep"],["The moment","An anniversary, a wedding, Valentine's Day, or a very normal Tuesday"],["Best for","Two people, out loud, one page each"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["anniversary","valentines","birthday","holidays","just"], to:["partner"], from:["me"], ages:[18,99]},
  time:{collect:1, make:3, needs:"two names, and one thing that's easier to say in the dark"},
@@ -3366,7 +3366,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  price:39.99,
  priceNote:"Hardcover, 8.5 × 8.5 in, 50 pages, for a baby and a loud house",
  pair:[["Welcome to the World","The day the baby came."],["The Dictionary of Us","For the whole house, once everybody is awake."]],
- photo:"The book Clang on a nightstand under a lamp, with a copy open to a big BEEP and a pan that fell down",
+ photo:"The book Clang on a nightstand under a lamp, with a copy open to a photo of a baby's feet and the words Good night, Luna",
  facts:[["Who buys it","The aunt, uncle or friend who rang the doorbell"],["The moment","A baby shower, a first visit, a first birthday"],["Best for","Ages 0 to 5, and a grown-up who isn't afraid of a CLANG"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["baby","birthday","just","holidays"], to:["child","family"], from:["me","family","group"], ages:[0,5]},
  time:{collect:1, make:3, needs:"three names"},
@@ -3412,7 +3412,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  price:39.99,
  priceNote:"Hardcover, 8.5 × 8.5 in, 46 pages, for a grandparent with a lap and no glasses",
  pair:[["Tell Me When You Were Little","The true ones, in their own words."],["You Don't Have to Call Back","For the days in between visits."]],
- photo:"The book Once There Was a Pear on a nightstand under a lamp, with a copy open to a page that Grandpa reads wrong",
+ photo:"The book Once There Was a Pear on a nightstand under a lamp, with a copy open to a photo of the child and a message to Otis",
  facts:[["Who buys it","Anybody who has found a pair of glasses in the fridge"],["The moment","Grandparents Day, a birthday, the holidays, a sleepover"],["Best for","Ages 4 to 8, on a lap, with a grown-up who will do it properly wrong"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["grandparent","birthday","holidays","just","fathers","mothers"], to:["grandparent","grandma","grandpa","child"], from:["me","mekids","family"], ages:[4,8]},
  time:{collect:1, make:3, needs:"two names"},
@@ -3673,7 +3673,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  price:39.99,
  priceNote:"Hardcover, 8.5 × 8.5 in, 52 pages, for everybody in the car",
  pair:[["The Family Epic","Your real trip, told as a legend."],["The Dictionary of Us","The words that only your family uses."]],
- photo:"The book Something That Starts with U on a nightstand under a lamp, with a copy open to one very large letter",
+ photo:"The book Something That Starts with U on a nightstand under a lamp, with a copy open to a photo of two children and a message to Milo and June",
  facts:[["Who buys it","Whoever drives"],["The moment","Before a trip, after a trip, or for the kid who always wins"],["Best for","Ages 5 to 10, out loud, with guessing"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["trip","birthday","holidays","just"], to:["child","family","kids"], from:["me","family","mekids"], ages:[5,10]},
  time:{collect:1, make:3, needs:"three names, and where you were going"},
@@ -3938,7 +3938,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  how:[["Tell us a few things","Their name, the best cook in the family, and what that cook puts in plenty of."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order."],["Then make the soup","The last pages have a real one, with room for what it needs."]],
  inside:["One story, about five minutes read aloud","Your child as the chef, on the biggest night of the year","“It needs something,” to say together, and a big slurp","Your family's best cook, and the thing that saves the soup","A pot that gets emptier in every picture, and nobody says so","A real soup to make together","A photo on the first page, and another at the end"],
  faq:[["Does the child look like mine?","You pick the skin. A tall chef's hat covers the hair. It's a drawn picture, not a portrait."],["What if our secret ingredient is odd?","The odder the better. It goes in the soup and it saves the evening."],["Does the child use the stove alone?","No. There are always grown-up cooks at the stove, and the last page says who does the hot part."],["Do I have to add photos?","No. A spot you leave empty is left out, and our words stay in its place."],["Who writes the stories?","We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it."]],
- photo:"The book Chef Maya Says It Needs Something on a bedroom table beside a warm lamp, with a copy open to a small chef tipping a paper bag into a big pot of orange soup",
+ photo:"The book Chef Maya Says It Needs Something on a bedroom table beside a warm lamp, with a copy open to a photo of two people cooking together and the words Maya, there's always a chair for you by the stove",
  sample:{title:"Chef {Kid} Says It Needs Something", coverMax:1.4, caption:"Sample book. {Kid} and the family are made up. Change the details above and watch the story change.", night:true, big:true, day:true, bleed:true, spreads:[
   [{img:"cover",lay:"s"},{html:"<h4>Chef {Kid} Says It Needs Something</h4><p class=\"small\">As told by the waiter, who waited.</p>"}],
   [{img:"s1"},{html:"<p>Good evening. I am the waiter.</p><p>I have waited in the finest restaurants. I have waited in the rain. But I have never waited for anything the way I waited for Chef {Kid}'s soup.</p>"}],
@@ -3972,7 +3972,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  price:39.99,
  priceNote:"Hardcover, 8.5 × 8.5 in, 38 pages, one secret",
  pair:[["A copy for {Copy}","So nobody finds out second."],["Welcome to the World","For the baby, once everybody knows."]],
- photo:"The book There Is Nothing to See Here on a nightstand under a lamp, with a copy open to a very boring shopping list",
+ photo:"The book There Is Nothing to See Here on a nightstand under a lamp, with a copy open to a framed ultrasound photo",
  facts:[["Who buys it","The only people who know"],["The moment","After dinner, when somebody can read it out loud"],["Works for","Future grandparents, or an aunt, an uncle or a best friend"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["baby","just","mothers","fathers","grandparent"], to:["parents","mom","dad","grandparent","grandma","grandpa","family","friend"], from:["me","family"]},
  time:{collect:0, make:3, needs:"what you call them now, what the baby will call them, and the month"},
@@ -4009,7 +4009,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  id:"stork", set:"baby", pick:"The stork's side of it: who sent the nose, the big feet and the laugh", back:"“Straight there,” said the stork. “No stops.”", gcopy:true, name:"The Stork Made a Few Stops", short:"The Stork Made a Few Stops",
  tags:["kids","parents","grandparents","new baby"],
  forLine:"For a new baby, from the whole family",
- photo:"The book The Stork Made a Few Stops on a wooden table with sunflowers and a cup of coffee, with a copy open to the stork riding a city bus",
+ photo:"The book The Stork Made a Few Stops on a wooden table with sunflowers and a cup of coffee, with a copy open to a photo of a baby's feet and the words That's just Luna",
  tagline:"The stork has one baby to bring, and no plans to stop. Then Grandma waves from a window with a nose, wrapped in brown paper. By the last hill, half the family is in that blanket, and the stork has to take the bus.",
  price:39.99,
  priceNote:"Hardcover, 8.5 × 8.5 in, 48 pages, one story",

@@ -38,9 +38,14 @@ if inside.endswith('.png'):
 else:
     tl, tr = page(inside, left)[0], page(inside, left + 1)[0]
     b = int(.125 * 140); tl, tr = tl[b:-b, b:-b], tr[b:-b, b:-b]
+STRIP = {(720, 602): (59, 73, 91), (740, 604): (57, 70, 79), (780, 613): (42, 56, 69), (820, 628): (53, 62, 76)}  # page edges under the right page: blue, green, red
 gut = lambda d: 1 - .42 * np.exp(-d / .07)
-paste(tl, [(607, 384), (740, 390), (880, 408), (950, 435), (1000, 477)], [(470, 690), (600, 700), (745, 742), (820, 768), (865, 796)], lambda u, v: gut(1 - u) * .93)
-paste(tr, [(1002, 477), (1060, 448), (1140, 452), (1270, 490), (1424, 542)], [(866, 796), (935, 787), (1060, 805), (1200, 860), (1357, 921)], lambda u, v: gut(u) * (.97 - .1 * v))
+LB, RB = [(470, 690), (600, 700), (745, 742), (820, 768), (865, 796)], [(866, 796), (935, 787), (1060, 805), (1200, 860), (1357, 921)]
+# half of the photos already made have pages that reach straight down to the board, with no page edges showing under them: look at that strip
+if cover == 'keep' and np.mean([np.abs(orig[y, x] - e).mean() for (x, y), e in STRIP.items()]) > 12:
+    LB, RB = [(469, 690), (600, 725), (745, 763), (802, 779), (865, 796)], [(865, 795), (971, 823), (1104, 856), (1237, 891), (1357, 920)]
+paste(tl, [(607, 384), (740, 390), (880, 408), (950, 435), (1000, 477)], LB, lambda u, v: gut(1 - u) * .93)
+paste(tr, [(1002, 477), (1060, 448), (1140, 452), (1270, 490), (1424, 542)], RB, lambda u, v: gut(u) * (.97 - .1 * v))
 # the closed book lies on top of the open one: put its whole photo area back, then its new cover
 quad = P((134, 572), (658, 480), (800, 905), (800, 942), (222, 1054), (205, 1030)).astype(np.int32)
 m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [quad], 255); m = cv2.GaussianBlur(m, (3, 3), 0)[..., None] / 255.

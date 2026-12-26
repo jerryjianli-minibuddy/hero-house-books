@@ -18,7 +18,7 @@ if(SHOP)document.documentElement.classList.add("shop-on");
 const money=n=>"$"+(Math.round(n*100)%100?n.toFixed(2):String(Math.round(n)));
 /* every book after the first in an order is $10 off (Jian, Dec 24) */
 const addOn=g=>g.bulk?g.bulk[0][1]:g.price-C.EXTRA_OFF, pairTotal=g=>g.price+addOn(g);
-const OFFER="$10 off every extra book";
+const OFFER="$10 off every extra book",HI=window.HHSeason; /* HI: the holiday look that is on, from season.js, or nothing */
 const label=(list,k)=>(list.find(x=>x[0]===k)||[,""])[1];
 
 /* ---------- names in samples ---------- */
@@ -346,10 +346,10 @@ function chrome(){
   const head=document.createElement("div");
   const enUrl=(()=>{if(document.body.dataset.page==="paper")return `${root}paper-anniversary.html`;if(document.body.dataset.page!=="start")return `${root}index.html`;const q=new URLSearchParams(location.search);q.delete("lang");return `${root}start.html?${q}`;})();
   head.innerHTML=ES?`<div class="testbar">Sitio de prueba. Todas las personas, frases, dibujos y fotos son inventados, y nada está a la venta todavía. <b lang="en">Spanish text not yet checked by a native speaker.</b></div>
-  <div class="offerbar"><b>$10 menos en cada libro extra.</b><span class="ob-more"> Uno para mamá, otro para la abuela. Sin código.</span></div>
+  <div class="offerbar">${HI?`<b>${HI.es}.</b> $10 menos en cada libro extra.`:"<b>$10 menos en cada libro extra.</b>"}<span class="ob-more"> Uno para mamá, otro para la abuela. Sin código.</span></div>
   <header class="site-head"><div class="wrap"><a class="brand" href="${root}es.html">${logo}${logoWord}</a>
   <nav class="nav" aria-label="Menú"><a href="${root}es.html#libros">Todos los libros</a><a class="nav-hide" href="${root}es.html#como">Cómo funciona</a><a class="lang-sw" href="${enUrl}" lang="en" hreflang="en">English</a></nav><a class="nav-cta" href="${root}es.html#libros">Empieza tu libro</a></div></header>`:`<div class="testbar">Test site.<span class="ob-more"> Every person, quote, drawing and photo here is made up, and nothing is for sale yet.</span><span class="ob-short"> Nothing is for sale yet.</span></div>
-  <div class="offerbar"><b>${OFFER}.</b><span class="ob-more"> One for Mom, one for Grandma. No code needed.</span></div>
+  <div class="offerbar">${HI?`<b>${HI.hi}.</b> ${OFFER}.`:`<b>${OFFER}.</b>`}<span class="ob-more"> One for Mom, one for Grandma. No code needed.</span></div>
   <header class="site-head"><div class="wrap"><a class="brand" href="${root}index.html">${logo}${logoWord}</a>
   <nav class="nav" aria-label="Main">${SHELVES.filter(s=>s.nav).map(s=>`<a href="${root}index.html#${s.id}">${s.nav}</a>`).join("")}<a href="${root}index.html#gifts">All books</a></nav>${SHOP&&+localStorage.getItem("hh-cart")?`<a class="nav-cta nav-order" href="${root}cart.html">Your order (${+localStorage.getItem("hh-cart")})</a>`:""}<a class="nav-cta" href="${root}choose.html">Start<span class="cta-more"> your book</span></a></div></header>`;
   document.body.prepend(...head.childNodes);
@@ -1119,7 +1119,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12260400",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12260520",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1130,7 +1130,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12260400`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12260520`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

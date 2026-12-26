@@ -2394,3 +2394,11 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .tm-says .tm-bub{border-radius:3.4cqw}.tm-says .tm-bub::after{height:3.4cqw;top:calc(50% - 1.7cqw)}.tm-says .tm-bub::before{height:2cqw;top:calc(50% - .95cqw)}
 .tl-offer{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}.tl-offer .notice:empty{display:none}
 .tl-self summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+
+/* ---------- Holiday looks: which one is on, and when, is in assets/season.js ---------- */
+[data-season="christmas"]{--berry:#8f1f2d}
+[data-season="christmas"] .offerbar{background:var(--berry);color:#fff}
+[data-season="christmas"] .hs h1 em,[data-season="christmas"] .hs-text small{color:var(--berry)}
+[data-season="christmas"] .home2 .hs{padding-top:clamp(42px,5.4vh,66px)}
+[data-season="christmas"] .home2 .hs::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;background:url(season/garland.svg) 50% 0/240px 46px repeat-x;pointer-events:none}
+@media (max-width:700px){[data-season="christmas"] .home2 .hs{padding-top:37px}[data-season="christmas"] .hs-stage{margin-top:-6px}[data-season="christmas"] .home2 .hs::before{height:36px;background-size:188px 36px}}

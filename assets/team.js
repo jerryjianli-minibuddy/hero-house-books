@@ -18,7 +18,7 @@ const TEAM={one:"player",many:"players",cap:"Player",all:"team",roster:"The play
    say = the words on the order page: what the group note says, what the counter counts, the page's heading */
 const KINDS={
  titles:{keys:[["n",24,"i","First name","First names only."],["t",36,"i","Their title","Funny, true and kind."],["y",90,"t","How they earned it","One line the whole team will recognize."],["q",130,"t","What they want to tell {Coach}","In their own words. Leave it empty and we write a short thank-you."]],
-  toon:true,photo:{ratio:1,inch:3.3,aim:"head"},aim:true,need:"title",note:"A cartoon player for every kid, with a title and their own words to {Coach}. Add a photo of the face, and their real head goes on the cartoon.",head:"The players and the season",idea:"Give me title ideas"},
+  toon:true,photo:{ratio:1,inch:4.2,aim:"head"},aim:true,need:"title",note:"A cartoon player for every kid, with a title and their own words to {Coach}. Add a photo of the face, and their real head goes on the cartoon.",head:"The players and the season",idea:"Give me title ideas"},
  rules:{keys:[["n",24,"i","First name","First names only."],["t",60,"i","The rule","It doesn’t have to be about the sport."],["y",110,"t","How they learned it","The way they’d say it."]],
   toon:true,photo:{ratio:1,inch:2.6},need:"rule",note:"One rule from each player, the way they’d say it. Photos are a bonus.",head:"The rules and the season",idea:"Give me rule ideas"},
  home:{keys:[["n",24,"i","First name","First names only."],["t",140,"t","What happens at home","Something small that {Coach} would never see."],["y",36,"i","Who’s telling it","Like: his grandmother"]],

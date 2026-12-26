@@ -12,3 +12,12 @@ Somebody then looks at every picture and fills in the form. The rules, the quest
 A computer can't see a third arm or a missing ladle. "No problems" from `look` never means a book is ready.
 
 The page around the book (layout, buttons, forms, prices) belongs to the weekly check of the whole site, not here.
+
+## The short start
+
+Parents are asked for a name and a few taps, then see the finished book (`g.quick`, at the end of `assets/gifts.js`). After adding a story there, or changing its words or fields:
+
+    python3 -m http.server 8123 &
+    node tools/qc/short-start.mjs --ids <book id>
+
+It orders the book with only that first screen filled in, and checks that none of our example names is printed, that no page is empty, and that the print file says the same as the preview. Then read `/tmp/short/<book id>.txt` yourself: a sentence without a name has to sound as if it was written that way.

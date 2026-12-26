@@ -130,6 +130,9 @@ window.HHPhotos={faces:see,peek,bring,use,swap,stash,unstash,pick,cropCanvas,che
   /* tap on a spot: a new photo, or the same one opened again to move it */
   tap(slot){const p=S.pics[slot.k];p?open(slot,p.file,p.crop,put(slot.k)):pick(slot,put(slot.k));},
   change(slot){pick(slot,put(slot.k));},
+  /* several photos picked at once (assets/quick.js): no cropper opens, the largest crop goes in and a tap on the photo moves it */
+  async place(slot,file){const im=await load(file),R=slot.ratio,W=im.naturalWidth,H=im.naturalHeight,bw=Math.min(W,H*R),w=bw/W,h=bw/R/H,cy=H*R>W*1.15?.38:.5,crop={x:(1-w)/2,y:Math.max(0,Math.min(1-h,cy-h/2)),w,h,rot:0},v=check(im,crop,slot);
+    put(slot.k)({file,name:file.name||"",crop,url:await cut(im,crop),src:im.src,level:v.level,text:v.text});},
   remove(k){const p=S.pics[k];if(!p)return;URL.revokeObjectURL(p.url);delete S.pics[k];save();tell();},
   fit:(slot,file,done)=>open(slot,file,null,done),
   /* what an order needs so the print file matches: the original's file name and its crop */

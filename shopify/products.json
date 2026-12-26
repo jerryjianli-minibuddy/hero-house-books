@@ -254,7 +254,7 @@
   "input": {
    "title": "The Year You Were Five",
    "handle": "the-year-you-were",
-   "status": "ACTIVE",
+   "status": "DRAFT",
    "vendor": "Chimney Books",
    "productType": "Personalized book",
    "tags": [
@@ -4006,7 +4006,7 @@
   "input": {
    "title": "Shh, Here Comes Sam",
    "handle": "shh-here-comes-sam",
-   "status": "ACTIVE",
+   "status": "DRAFT",
    "vendor": "Chimney Books",
    "productType": "Personalized book",
    "tags": [
@@ -4686,6 +4686,62 @@
     {
      "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/our-bed.webp",
      "alt": "The book A Short History of Our Bed on a nightstand under a lamp, a bed drawn as an island with two pillows and a pink and green quilt on its cover, with a copy open to a page inside",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "youre-welcome",
+  "input": {
+   "title": "You're Welcome, Sam",
+   "handle": "youre-welcome",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "birthday",
+    "birthday gift",
+    "kids",
+    "photo book",
+    "book"
+   ],
+   "descriptionHtml": "<p>Five monsters climb around in your real photos of the past year and take credit for all of it: the bike, the smile, the deep end. Then they read the list to see who did what, and nobody can say who was holding your child up.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for a 6th birthday</strong></p><h3>How it works</h3><ol><li><strong>Pick what happened.</strong> The new thing, the big one, a food, a friend. Tap or type.</li><li><strong>Add your photos.</strong> Three are enough, nine fit. The monsters climb the frames and stay off the faces.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>Up to nine of your own photos of the past year</li><li>Five monsters: Mo, Lou, Dot, Fern and Pip</li><li>A joke for every new thing you pick, and one for your own</li><li>The best photo of the year twice, the second time with nobody in the way</li><li>A last page in your own words</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>We didn't have a big year.</strong><br>Most years are shoes and soup, and there's a page for each. The big one can be anything your child was proud of for a day.</p><p><strong>What if we have only a few photos?</strong><br>Three are enough: the cover, the new thing and the big one. On the other pages the monsters fill in.</p><p><strong>Is there a birthday party in it?</strong><br>No. It's about the year before the birthday, so you can give it that morning.</p><p><strong>Are the monsters scary?</strong><br>No. One is afraid to look, and one is afraid of the pool.</p><p><strong>Was it a hard year?</strong><br>There's one quiet page for the days that weren't good. It doesn't say what happened, and a photo there is up to you.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. The year in it is yours.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "You're Welcome: A Birthday Book With Your Photos | Chimney Books",
+    "description": "A personalized book for a 6th birthday: your photos of the past year, and five monsters who take credit for all of it. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/youre-welcome.webp",
+     "alt": "The book You're Welcome, Sam on a birthday table, five cartoon monsters around a photo of a smiling child on its cover, with a copy open to a photo of a child and a bike",
      "contentType": "IMAGE"
     }
    ],

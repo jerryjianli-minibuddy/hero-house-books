@@ -2231,10 +2231,31 @@ html.motion-full .hs-ctas{animation:fadeUp .8s .5s var(--ease-out) both}
 .sz-book .ph-chip{display:none}
 .s-card .price small{font-weight:500;color:var(--muted);margin-left:5px}
 /* nine tabs in the header: a little closer together, so they stay on one line */
-/* nine links stay in one row at every size: a wider header, a shorter button on small laptops, and a row of their own on tablets */
-@media (min-width:901px){.site-head .wrap{max-width:1400px}.site-head .nav{gap:16px;flex-wrap:nowrap}.site-head .nav a{white-space:nowrap}}
-@media (min-width:901px) and (max-width:1365px){.site-head .cta-more{display:none}.site-head .nav{gap:14px}}
-@media (min-width:901px) and (max-width:1199px){.site-head .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding-bottom:10px}.site-head .nav{grid-column:1/-1;order:3;margin:0;justify-content:space-between}}
+/* The menu (Jian, Dec 25): four big categories; the collections inside open in one slim row under the header, so the books on the opening screen stay in sight */
+.site-head .nav{gap:30px;flex-wrap:nowrap}.site-head .nav a,.nav-g button{white-space:nowrap}
+.nav-g button{display:inline-flex;align-items:center;gap:6px;font:500 inherit;font-family:inherit;font-size:inherit;color:var(--ink);background:none;border:0;padding:12px 0;margin:-12px 0;cursor:pointer}
+.nav-g svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.65;transition:transform .16s var(--ease-out)}
+.nav-g button[aria-expanded=true]{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}.nav-g button[aria-expanded=true] svg{transform:rotate(180deg)}
+.nav-g button:focus-visible,.nav-p a:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:4px}
+.nav-p{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 14px 26px -18px rgba(20,40,35,.45)}.nav-p[hidden]{display:none}
+.nav-l{max-width:1240px;margin:auto;padding:0 18px;display:flex;justify-content:center;gap:0 34px}
+.nav-l a{padding:15px 0}.nav-l .nav-all{display:none}
+.site-head .nav>.nav-all{color:var(--muted)}
+@media (hover:hover) and (pointer:fine){.nav-l a:hover{text-decoration:underline;text-underline-offset:6px}}
+@media (max-width:900px){
+ .site-head .nav{gap:12px;justify-content:space-between;overflow:visible;mask-image:none;margin:0;padding:2px 0 10px}.site-head .nav>.nav-all{display:none}
+ .nav-g button{gap:4px}
+ .nav-l{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding:6px 18px 12px}.nav-l a{padding:13px 0;font-size:16px;border-bottom:1px solid var(--line)}.nav-l .nav-all{display:block;color:var(--muted)}
+}
+@media (min-width:640px) and (max-width:900px){.site-head .nav{justify-content:flex-start;gap:34px}}
+@media (min-width:901px) and (max-width:1040px){.site-head .cta-more{display:none}.site-head .nav{gap:24px}}
+@media (max-width:374px){.site-head .nav{gap:8px;font-size:13.5px}}
+/* the four tiles on the home page, each with its collections under it */
+.h-kinds{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px}
+.h-kind-top b{font-size:22px}.h-kind ul{list-style:none;margin:8px 0 0;padding:0;font-size:15.5px}.h-kind p{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+.h-kinds .h-kind li a{display:block;padding:5px 0;color:var(--muted)}.h-kinds .h-kind li a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:760px){.h-kinds{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}.h-kind-top b{font-size:19px}.h-kinds .h-kind li a{padding:8px 0}}
+.chips.sub{flex-basis:100%;padding-top:4px}.chips.sub[hidden]{display:none}.chips.sub button{font-weight:500;padding:6px 13px}
 /* Two Butterscotches: the cream paper of its drawings; the shopping list is written on the drawn sheet */
 .bk-two-mints .spread,.bk-two-mints .spread .page,.book.bk-two-mints .spread .page.os-name{background:#fdf6e4}
 .bk-two-mints .page.wide-l .wt.at-tl{right:6%}

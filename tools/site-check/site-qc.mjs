@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The weekly check of the whole website. What is inside the books (pictures, story, print) is tools/qc/qc.mjs. See README.md in this folder.
 //
-//   node tools/site-check/site-qc.mjs --out /tmp/qc [--only pages,books,orders,speed,files] [--ids a,b] [--axe path/to/axe.min.js] [--previous last/report.json]
+//   node tools/site-check/site-qc.mjs --out /tmp/qc [--only pages,helper,books,orders,speed,files] [--ids a,b] [--axe path/to/axe.min.js] [--previous last/report.json]
 //
 // It serves this checkout on this machine, so it checks what is about to be live. Exit code 1 when anything is found.
 import http from 'node:http';
@@ -15,7 +15,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../..');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i < 0 ? d : process.argv[i + 1]; };
-const OUT = path.resolve(arg('out', '/tmp/qc')), ONLY = arg('only', 'files,pages,books,orders,speed').split(','), IDS = arg('ids', '') ? arg('ids', '').split(',') : null, WORKERS = +arg('workers', 4);
+const OUT = path.resolve(arg('out', '/tmp/qc')), ONLY = arg('only', 'files,pages,helper,books,orders,speed').split(','), IDS = arg('ids', '') ? arg('ids', '').split(',') : null, WORKERS = +arg('workers', 4);
 const AXE = arg('axe', ''), axeSrc = AXE ? fs.readFileSync(AXE, 'utf8') : '';
 const EXP = JSON.parse(fs.readFileSync(path.join(HERE, 'expected.json'))), OK = JSON.parse(fs.readFileSync(path.join(HERE, 'accepted.json'))).accepted;
 const IN_PAGE = fs.readFileSync(path.join(HERE, 'in-page.js'), 'utf8');
@@ -198,6 +198,29 @@ async function orders() {
   for (const [k, v] of found) if (v.kind === '_mustpick') found.delete(k);
 }
 
+/* ---------- the book helper: Go always answers where the visitor can see it (Jian, Dec 25, 2026: "nothing happens when i hit go") ---------- */
+async function helper() {
+  // what is typed, and whether the helper should understand it
+  const SAY = [['', 0], ['   ', 0], ['asdf', 0], ['hello', 0], ['Leo', 0], ['mi hijo tiene 4 a\u00f1os', 0], ['boy', 1], ['4', 1], ['my mom', 1], ['scared of the dark', 1], ['Leo, 4, not tired', 1], ['My son Leo is 4 and scared of the dark', 1]];
+  const jobs = [['phone', PHONE], ['computer', DESK]].flatMap(([view, o]) => ['click', 'Enter'].flatMap(how => [...SAY.map(([x, ok]) => [view, o, how, x, ok, false]), ['', 0], ['asdf', 0], ['potty', 1]].map(j => j.length > 2 ? j : [view, o, how, ...j, true])));
+  await pool(jobs, async ([view, o, how, text, ok, later]) => {
+    const ctx = await browser.newContext(o), p = await open(ctx, 'choose.html', 'helper', 'choose.html', view), name = `"${text}", ${how}${later ? ', at "What\'s the book for?"' : ''}`, bad = (k, d = '') => add('helper', 'choose.html', view, k, `${name} ${d}`);
+    if (later) { await p.locator('[data-opt=child]').click(); for (let i = 0; i < 5 && !await p.locator('#ad-text').count(); i++) await p.locator('[data-do=next]').first().click(); }
+    const box = p.locator('#ad-text'); if (!await box.count()) { bad('book helper has no box to type in'); return ctx.close(); }
+    const ask = () => p.evaluate(() => (document.getElementById('ad-q') || {}).innerText), q = await ask(); await box.fill(text);
+    for (const again of ok ? [0] : [0, 1]) {
+      if (how === 'click') await p.locator('[data-say] button').click(); else await box.press('Enter');
+      await p.waitForTimeout(900);
+      const s = await p.evaluate(() => { const e = document.querySelector('.ad-miss') || document.querySelector('.ad-echo') || document.getElementById('ad-h'); /* ad-h: straight to the books */ if (!e) return null; const r = e.getBoundingClientRect(), t = document.elementFromPoint(r.left + 5, r.top + r.height / 2); return { miss: e.matches('.ad-miss'), seen: r.top >= 0 && r.bottom <= innerHeight && !!t && e.contains(t) }; });
+      if (!s) bad('Go does nothing in the book helper'); else if (!s.seen) bad('the answer to Go is out of sight');
+      if (ok ? !s || s.miss || await ask() === q : s && !s.miss) bad(ok ? 'book helper does not understand a plain sentence' : 'book helper says it understood when it did not');
+      if (!ok && await box.inputValue() !== text) bad('book helper loses what was typed');
+    }
+    for (const [k, d] of await p.evaluate(w => HHQC.layout(w), o.viewport.width)) add('helper', 'choose.html', view, k, d);
+    await ctx.close();
+  }); stats.helperTries = jobs.length;
+}
+
 /* ---------- 4. speed on an ordinary phone connection ---------- */
 async function speed() {
   stats.speed = {};
@@ -234,7 +257,7 @@ async function files() {
   const rb = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8'); if (/Disallow: \/\s*$/m.test(rb) !== EXP.hiddenFromSearch) add('files', 'robots.txt', 'file', 'search setting does not match the plan');
 }
 
-const T = Date.now(); for (const [k, f] of Object.entries({ files, pages, books, orders, speed })) if (ONLY.includes(k)) { const t = Date.now(); await f(); console.error(`${k}: ${((Date.now() - t) / 1000).toFixed(0)}s, ${found.size} findings so far`); }
+const T = Date.now(); for (const [k, f] of Object.entries({ files, pages, helper, books, orders, speed })) if (ONLY.includes(k)) { const t = Date.now(); await f(); console.error(`${k}: ${((Date.now() - t) / 1000).toFixed(0)}s, ${found.size} findings so far`); }
 if (!axeSrc && ONLY.includes('pages')) skipped.push('accessibility (no --axe file given)');
 await browser.close(); server.close();
 const list = [...found.values()], prevF = arg('previous', ''), keyOf = x => `${x.kind}|${x.page}|${x.detail.replace(/\d+(\.\d+)?/g, '#')}`;

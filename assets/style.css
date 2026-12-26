@@ -2035,6 +2035,11 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .ad-say{display:grid;gap:8px}.ad-say label{font:600 15px var(--body)}
 .ad-say div{display:flex;gap:8px}.ad-say input{flex:1;min-width:0;font:16px var(--body);color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:13px 14px}
 .ad-say input:focus,.ad-form .fld input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.ad-talk .opts button{text-wrap:balance}
+.ad-eg{margin:0;color:var(--muted);font-size:15px;line-height:1.45}
+.ad-miss{scroll-margin:24px;margin:2px 0 0;font:500 16px/1.45 var(--body);color:var(--accent);max-width:56ch;animation:ad-miss .28s ease-out}
+@keyframes ad-miss{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.ad-miss{animation:none}}
 .ad-say.small{margin-top:4px}.ad-say.small label{font-weight:500;color:var(--muted)}
 .ad-or{margin:0;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px}.ad-or::before,.ad-or::after{content:"";height:1px;flex:1;background:var(--line)}
 .ad-form{display:grid;gap:18px}.ad-form .fld{font-size:15px;color:var(--ink);font-weight:600}.ad-form .fld input{background:#fff;font-weight:400}.ad-form>.fld>input{max-width:380px}

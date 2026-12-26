@@ -226,7 +226,7 @@ function vars(g,given){
   if(g.siblings)siblingVars(g,o);
   if(o.Old!==undefined)o.old=WORDS[+o.Old]||String(o.Old);
   /* color choices: a field with lay:"j:pj" paints letter j with the layers hero/pj-<picture>-<color>; its first choice is the color in the picture itself, unless the field has all:true (then that choice has layers too) */
-  o.Lays={};g.fields.forEach(f=>{if(f.lay){const [c,p]=f.lay.split(":"),v=o[f.k];o.Lays[c]=v&&(f.all||v!==f.opts[0])&&f.opts.includes(v)?[p,v.toLowerCase().replace(/ /g,"-")]:[p,""];}});
+  o.Lays={};g.fields.forEach(f=>{if(f.lay){const [c,p]=f.lay.split(":"),v=o[f.k];o.Lays[c]=v&&(f.all||v!==f.opts[0])&&f.opts.includes(v)?[p,v.toLowerCase().replace(/ /g,"-"),f.one]:[p,""];}});
   return o;
 }
 /* One story for each mix of girls and boys (g.mix in gifts.js): who is she, who is he, and the parent. A name nobody typed is a girl's for a girl and a boy's for a boy. */
@@ -380,8 +380,9 @@ function hhLater(f){if(window.HHMotion||document.readyState!=="loading")f();else
    Letters in lay: s skin, h or t hair, b buddy, w light, c the table in front, n the friend on the plate, v the nervous food, p the pet, x the bandage, m the grown-up's hair, k the game; any other letter comes from a field's own lay (see vars).
    The hero's skin and hair are thin color layers over the same picture (assets/books/<id>/hero); light skin is the picture itself.
    Sibling books have one picture, and one layer, per family size: y11-3 and hero/sk-y11-3-tan.
-   In other books the versions of a picture (c7-cat, c7-dog) share one layer, sk-c7-tan, unless the page says whole:true: then each has its own, sk-p3-fridge-tan. */
-function storyLays(g,o,p,base){if(p.part!==undefined&&g.parts)return storyLays(partsOf(g)[p.part].g,o.PV[p.part],Object.assign({},p,{part:undefined}),partBase(g,p,base));const f0=fill(p.img||"",o),f=g.siblings||p.whole?f0:f0.split("-")[0];return fill(p.lay||"",o).split("").map(c=>c==="w"?`wl-${f}-${o.LightKey}`:c==="t"?`ht-${f}-${o.CutKey}-${o.HairKey}`:c==="b"?`bd-${f}-${o.BuddyImg}`:c==="c"?`fr-${f}`:c==="n"?`nd-${f}-${o.PalKey}`:c==="v"?`fd-${f}-${o.FoodKey}`:c==="p"?`pt-${f}-${o.PetKey}`:c==="x"?`bg-${f}-${o.BandKey}`:c==="m"?`gh-${f}-${o.GrKey}`:c==="k"?`gm-${f}-${o.GameKey}`:o.Lays&&o.Lays[c]?o.Lays[c][1]&&`${o.Lays[c][0]}-${f}-${o.Lays[c][1]}`:c==="s"?o.SkinKey&&`sk-${f}-${o.SkinKey}`:`hr-${f}-${o.HairKey}`).filter(Boolean).map(x=>`${base}hero/${x}.webp`);}
+   In other books the versions of a picture (c7-cat, c7-dog) share one layer, sk-c7-tan, unless the page says whole:true: then each has its own, sk-p3-fridge-tan.
+   A choice with one:true (the bandage in Doctor Nora) keeps one layer for all versions even then. */
+function storyLays(g,o,p,base){if(p.part!==undefined&&g.parts)return storyLays(partsOf(g)[p.part].g,o.PV[p.part],Object.assign({},p,{part:undefined}),partBase(g,p,base));const f0=fill(p.img||"",o),f=g.siblings||p.whole?f0:f0.split("-")[0];return fill(p.lay||"",o).split("").map(c=>c==="w"?`wl-${f}-${o.LightKey}`:c==="t"?`ht-${f}-${o.CutKey}-${o.HairKey}`:c==="b"?`bd-${f}-${o.BuddyImg}`:c==="c"?`fr-${f}`:c==="n"?`nd-${f}-${o.PalKey}`:c==="v"?`fd-${f}-${o.FoodKey}`:c==="p"?`pt-${f}-${o.PetKey}`:c==="x"?`bg-${f}-${o.BandKey}`:c==="m"?`gh-${f}-${o.GrKey}`:c==="k"?`gm-${f}-${o.GameKey}`:o.Lays&&o.Lays[c]?o.Lays[c][1]&&`${o.Lays[c][0]}-${o.Lays[c][2]?f0.split("-")[0]:f}-${o.Lays[c][1]}`:c==="s"?o.SkinKey&&`sk-${f}-${o.SkinKey}`:`hr-${f}-${o.HairKey}`).filter(Boolean).map(x=>`${base}hero/${x}.webp`);}
 /* printer's quotes: straight " and ' in a story become curly ones, also in names and in the parents' own words */
 function curly(h){let last="";return String(h).split(/(<[^>]*>)/).map((x,i)=>{if(i%2){if(!/^<\/?(i|b|em|strong|span|small|u)\b/i.test(x))last="";return x;}
   return x.replace(/&quot;|&#34;/g,'"').replace(/&#0?39;/g,"'").replace(/["']|[^"']+/g,m=>{const open=!last||/[\s(\[\u2014\u2013\u201c\u2018\u00bf\u00a1]/.test(last);if(m==='"')m=open?"\u201c":"\u201d";else if(m==="'")m=open?"\u2018":"\u2019";last=m.slice(-1);return m;});}).join("");}

@@ -84,10 +84,16 @@ async function look(g){
     if(n==='default'){const m=new Map();for(const q of pages)for(const im of q.imgs.filter(z=>!z.lay&&z.src&&!z.src.startsWith('data:'))){const nm=opt.img&&im.src.startsWith('/__img/')?im.src.slice(7):(/assets\/books\/[^/]+\/(.+)$/.exec(im.src)||[])[1];if(!nm)continue;
         if(!m.has(nm))m.set(nm,{name:nm,src:im.src,w:im.w,h:im.h,pages:[],ppi:Math.round(im.w/(im.box/96))});m.get(nm).pages.push(q.n);}pics=[...m.values()];}
     await p.close();}
+  // books with several versions of a picture (girl or boy, Mom or Dad): "looks" in gifts.js lists the other answers; every version is a picture of its own and gets looked at
+  for(const [i,a] of (g.looks||[]).entries()){const p=await open('interior',{...def,...a});const v=await p.evaluate(()=>[...document.querySelectorAll('.ppg')].flatMap((x,n)=>[...x.querySelectorAll('img:not(.lay)')].map(m=>({page:n+1,src:m.getAttribute('src'),w:m.naturalWidth,h:m.naturalHeight,box:m.getBoundingClientRect().width}))));
+    for(const m of v){if(!m.src||m.src.startsWith('data:'))continue;const nm=opt.img&&m.src.startsWith('/__img/')?m.src.slice(7):(/assets\/books\/[^/]+\/(.+)$/.exec(m.src)||[])[1],was=pics.find(x=>x.name===nm);if(!nm)continue;
+      if(was){if(was.look===i&&!was.pages.includes(m.page))was.pages.push(m.page);continue;}pics.push({name:nm,src:m.src,w:m.w,h:m.h,pages:[m.page],look:i,ppi:Math.round(m.w/(m.box/96))});}
+    if(opt.img)pics.filter(x=>x.look===i&&x.ppi<150).forEach(x=>stops.add(`${x.name}: only ${x.ppi} ppi`));await p.close();}
   // the cover, also with long names
   for(const n of own?['default']:['default','long']){const p=await open('cover',sets[n],1);const z=await p.evaluate(()=>{const e=document.querySelector('#out>*');const r=e&&e.getBoundingClientRect();return {p:(window.__report||{}).problems||[],r:r?{x:r.x,y:r.y,width:r.width,height:r.height}:null};});
     z.p.filter(x=>!/draft|^Nobody has chosen/i.test(x)&&!(/ppi/.test(x)&&!opt.img)).forEach(x=>stops.add('cover: '+x));if(z.r)await p.screenshot({path:path.join(out,`cover${n==='default'?'':'-'+n}.jpg`),type:'jpeg',quality:88,fullPage:true,clip:z.r});await p.close();}
-  if(!own&&!pics.some(x=>x.name==='cover.webp')&&fs.existsSync(path.join(bookDir(id),'cover.webp')))pics.unshift({name:'cover.webp',src:opt.img?'/__img/cover.webp':`/assets/books/${id}/cover.webp`,w:0,h:0,pages:['cover'],ppi:0});
+  if(g.looks)pics.unshift(...fs.readdirSync(bookDir(id)).filter(n=>/^cover[\w-]*\.webp$/.test(n)).map(n=>({name:n,src:opt.img?'/__img/'+n:`/assets/books/${id}/${n}`,w:0,h:0,pages:['cover'],ppi:0})));
+  else if(!own&&!pics.some(x=>x.name==='cover.webp')&&fs.existsSync(path.join(bookDir(id),'cover.webp')))pics.unshift({name:'cover.webp',src:opt.img?'/__img/cover.webp':`/assets/books/${id}/cover.webp`,w:0,h:0,pages:['cover'],ppi:0});
   // every picture: whole, in six overlapping crops, and the numbers a computer can check
   const p=await b.newPage({viewport:{width:1000,height:1000}});await p.goto(U+'tools/qc/blank.html');
   const save=(f,d)=>fs.writeFileSync(path.join(out,f),Buffer.from(d.split(',')[1],'base64')),tones=skin?skin.opts.slice(1).map(x=>x.split(' ')[0].toLowerCase()):[];
@@ -112,7 +118,7 @@ async function look(g){
           return {d:c.toDataURL('image/jpeg',.88),cov,off};},[u,have.map(x=>`${U}assets/books/${id}/${x}`)]);
         save(`skins/${short}.jpg`,z.d);z.off.forEach(x=>stops.add(`${x.split('/').pop()}: not the same shape as its picture`));if(Math.max(...z.cov)>Math.min(...z.cov)*1.25+.001)fixes.add(`${im.name}: the skin tones don't cover the same area`);}}
   }
-  const ham=(a,c)=>[...a].filter((x,i)=>x!==c[i]).length;pics.forEach((x,i)=>{const y=pics.slice(i+1).filter(z=>x.dh&&z.dh&&ham(x.dh,z.dh)<=6);if(y.length)notes.add(`${x.name} looks almost like ${y.map(z=>z.name).join(', ')}: the same shot twice?`);});
+  const ham=(a,c)=>[...a].filter((x,i)=>x!==c[i]).length;pics.forEach((x,i)=>{const y=pics.slice(i+1).filter(z=>x.dh&&z.dh&&ham(x.dh,z.dh)<=6);if(x.look===undefined&&y.some(z=>z.look===undefined))notes.add(`${x.name} looks almost like ${y.filter(z=>z.look===undefined).map(z=>z.name).join(', ')}: the same shot twice?`);});
   // all pictures in reading order on one sheet: only for comparing people, places and sizes, never for finding mistakes
   if(pics.length){const cells=pics.map(x=>`<figure style="margin:0;flex:0 0 ${x.w>x.h*1.5?964:480}px"><img style="width:100%;display:block" src="${new URL(x.src.replace(/^\.\.\/\.\.\//,'/'),U).href}"><figcaption style="font:16px sans-serif">${x.name}, page ${x.pages.join(' and ')}</figcaption></figure>`);
     for(let i=0;i<cells.length;i+=9){await p.setViewportSize({width:1460,height:900});await p.setContent(`<div style="display:flex;flex-wrap:wrap;gap:4px;width:1460px">${cells.slice(i,i+9).join('')}</div>`,{waitUntil:'load'});await p.screenshot({path:path.join(out,`lineup-${i/9+1}.jpg`),type:'jpeg',quality:85,fullPage:true});}}
@@ -124,7 +130,7 @@ async function look(g){
   await b.close();s.close();
   // the review to fill in: keeps the answers for pictures that did not change
   const f=path.join(REVIEWS,id+'.json');let old={};try{old=JSON.parse(fs.readFileSync(f,'utf8'));}catch{}
-  const seen=(old.pictures)||{},pictures={};pics.forEach(x=>{const h=picHash(id,x.name),was=seen[x.name],i=spreads.filter(y=>y.pics.includes(x.src)),w=i.map(y=>y.text.replace(/\s+/g,' ')).join(' ');
+  const seen=(old.pictures)||{},pictures={};pics.forEach(x=>{const h=picHash(id,x.name),was=seen[x.name],i=spreads.filter(y=>x.look===undefined?y.pics.includes(x.src):x.pages.some(n=>Math.floor(n/2)+1===+y.k)),w=i.map(y=>y.text.replace(/\s+/g,' ')).join(' ');
     pictures[x.name]=was&&was.hash===h?{...was,page_words:w}:{hash:h,page_words:w,count_in_words:w.split(/(?<=[.!?”])\s/).filter(t=>NUM.test(t)),saw:'',figures:[],claims:null,problems:(was&&was.problems||[]).map(y=>y.status==='open'?{...y,was_open_before_redraw:true}:y)};});
   const review={title:g.sample&&g.sample.title||g.name,words:sha(wordsOf(g)),machine:{date:new Date().toISOString().slice(0,10),print_size:!!opt.img,stops:[...stops],fixes:[...fixes],notes:[...notes]},cleared:old.cleared||{},...(pics.length?{}:{no_pictures:true}),pictures,
     };

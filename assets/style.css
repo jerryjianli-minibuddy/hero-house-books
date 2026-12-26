@@ -2256,6 +2256,10 @@ html.motion-full .hs .lede{animation:fadeUp .8s .35s var(--ease-out) both}html.m
 .bk-doctor-now .page .wt:is(.at-tl,.at-tr){top:5%;font-size:.95em}
 .bk-doctor-now .page.wide-l .wt.at-tl{left:24%;right:5%}
 .bk-doctor-now .page.wide-r .wt.at-tr{left:12%;right:30%}
+.bk-doctor-now .page.wide-l:has(img[src*="/r2"]) .wt.at-tl{left:18%;right:3%}
+.bk-doctor-now .page.wide-r:has(img[src*="/r2"]) .wt.at-tr{left:10%;right:6%}
+.bk-doctor-now .page:has(img[src*="/r2"]) .wt{top:4.2%;font-size:.92em;color:#1f2430}
+.bk-doctor-now .page.wide-r:has(img[src*="/r15"]) .wt.at-tr{right:6%}
 .bk-doctor-now .page.wide-r:has(img[src*="/r12"]) .wt.at-tr{left:9%;right:10%}
 .bk-doctor-now .page.wide-r:has(img[src*="/r12"]) .wt.at-tr p:last-child{margin-right:19%}
 .bk-needs-something{--bb-hot:#c2410c}

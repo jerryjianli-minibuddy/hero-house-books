@@ -41,7 +41,7 @@ window.HHGifts=[
   [{html:`<p class="who">What is your {rel}'s job?</p><p class="said">"{He} fixes computers. And {he} fixes me when I fall off my bike."</p><p class="who">What does {Rel} cook best?</p><p class="said">"Pancakes shaped like a T-rex. They look like a potato."</p>`},{art:"kidPancakes"}],
   [{art:"kidHeart"},{html:`<p class="who">How much do you love {Rel}?</p><p class="said">"More than a hundred thousand. And also the moon."</p>`}],
   [{html:`<p class="who">What does {Rel} do when you're scared?</p><p class="said">"{He} sits on the floor by my bed until I'm asleep. {He} thinks I don't know {he}'s there, but I know."</p>`},{art:"kidSun"}],
-  [{html:`<p class="who">What do you want to tell {Rel}?</p><p class="said">"Can we go to the lake again. I'll be brave with the worms this time."</p>`},{html:`<p class="small">Recorded at the kitchen table, April 2027.</p><p class="small">{Kid}, age {Age}.</p>`}]
+  [{html:`<p class="who">What do you want to tell {Rel}?</p><p class="said">"Can we go to the lake again. I'll be brave with the worms this time."</p>`},{html:`<p class="small">Recorded at the kitchen table, one Sunday morning.</p><p class="small">{Kid}, age {Age}.</p>`}]
  ]}
 },
 {

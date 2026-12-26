@@ -21,10 +21,15 @@ for n in ('under', 'view', 'room-day', 'room-night', 'dim', 'stay', 'full'): sav
 save(get('gap-fr').resize((PX * 2, PX), Image.LANCZOS), 'gap-fr', 90)
 
 # name -> the widest it ever stands on a page
-PIECES = {'pearl-reads': 54, 'pearl-drops': 54, 'pearl-statue': 46, 'pearl-umbrella': 42, 'dill-spoon': 52, 'dill-waves': 50, 'dill-bucket': 44, 'newspaper': 24, 'run': 86, 'suitcase': 74, 'wave': 60, 'backs': 40, 'ball-block': 36, 'thing-block': 20}
+PIECES = {'pearl-reads': 54, 'pearl-drops': 54, 'pearl-statue': 46, 'pearl-umbrella': 42, 'dill-spoon': 52, 'dill-waves': 50, 'dill-bucket': 44, 'newspaper': 24, 'run': 86, 'suitcase': 74, 'wave': 60, 'backs': 40, 'thing-block': 20}
 for n in ('ball', 'sock', 'bib', 'pacifier', 'rattle'):
     if os.path.exists(f'{P}/thing-{n}.png'): PIECES['thing-' + n] = 26
-for n, w in PIECES.items(): save(fit(get(n), w), n)
+def ground(im):
+    """a soft shadow under whatever touches the floor"""
+    w, h = im.size; e = max(4, round(w * .035)); a = im.getchannel('A'); low = a.crop((0, round(h * .93), w, h)).resize((w, e), Image.BOX).point(lambda v: min(255, v * 2))
+    m = Image.new('L', (w, h + e), 0); m.paste(low, (0, h - round(e * .45))); m = m.filter(ImageFilter.GaussianBlur(e * .3)).point(lambda v: round(v * .42))
+    t = Image.new('RGBA', m.size, (92, 52, 40, 255)); t.putalpha(m); t.alpha_composite(im); return t
+for n, w in PIECES.items(): save(fit(get(n), w) if n == 'newspaper' else ground(fit(get(n), w)), n)  # the newspaper flies
 
 # the dark line around a photo: the opening the mice look out of
 def opening(w, h, line=1.1):
@@ -48,7 +53,8 @@ def put(page, m, x, y, w):
 C = dict(x=34, y=88.5, w=58.75, h=50)
 def cover(photo):
     v = get('view'); H = v.height; p = v.crop((H // 2, 0, H // 2 + H, H)).resize((PX, PX), Image.LANCZOS)
-    u = get('under'); band = u.crop((round(H * .2), round(H * .15), round(H * .9), round(H * .312))).resize((PX, round(36 * U)), Image.LANCZOS); p.paste(band, (0, 0))
+    u = get('under'); x = round(H * .2), round(H * .9); part = lambda a, b, y, h: p.paste(u.crop((x[0], round(H * a), x[1], round(H * b))).resize((PX, round(h * U)), Image.LANCZOS), (0, round(y * U)))
+    part(.16, .262, 0, 34.6); part(.295, .312, 34.5, 1.5)  # plain cloth behind the title, then the edge of the couch
     o = opening(C['w'], C['h'], .9)
     if photo:
         a = Image.new('L', p.size, 255); ImageDraw.Draw(a).rectangle(((C['x'] + .5) * U, (C['y'] - C['h'] + .5) * U, (C['x'] + C['w'] - .5) * U, (C['y'] - .5) * U), fill=0); p.putalpha(a)

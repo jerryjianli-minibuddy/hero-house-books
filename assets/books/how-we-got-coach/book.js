@@ -34,8 +34,10 @@
   [{t:"scene",src:"s12",wide:"l",alt:"Every child’s hand in the air"},{t:"scene",src:"s12",wide:"r",alt:""}],
   [{t:"last",lines:["That’s how we got {Coach}.","We’d raise our hands for you any day."]},
    {t:"photo",must:true,src:T+"coach-bucket",cap:"In case anybody asks who it was",name:"{Coach}, for real",note:"The first time we see {Coach}’s face in the whole book.",alt:"The coach sitting on a ball bucket by the empty field at dusk"}],
-  [{t:"teampic",src:T+"team",alt:"The whole team in two rows on the grass with their coach at the end"},
+  [{t:"sign",title:"Draw {Coach}",sub:"As big or as small as you like.",tail:true},
    {t:"letter",title:"And one from the grown-ups",a:"We were at that meeting. We were the ones looking at our shoes.\n\nThank you for looking up.",by:"The parents"}],
+  [{t:"teampic"},
+   {t:"teamphoto",src:T+"team",alt:"The whole team in two rows on the grass with their coach at the end"}],
   [{t:"sign",title:"Hands up",sub:"Trace yours, or sign your name."},
    {t:"end",bye:"Thank you for putting your hand up.",lines:["Love, the {Season} {Team}"]}]]};
  b.spreads=[...b.before,...b.after];return b;})();

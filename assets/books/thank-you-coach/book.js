@@ -37,10 +37,12 @@
    {t:"qa",k:"laugh",q:"The thing only we think is funny",a:"The goose. We’re not going to explain it. You had to be there, and so did the goose."}],
   [{t:"ride",q:"From the one who rides home with you",a:"At practice I call you Coach. In the car you let me pick the music. Sometimes we’re already home and you let the song finish.",by:"Zoe"},
    {t:"letter",title:"What we saw from our seats",a:"You left work early every Tuesday and never said what it took.\n\nYou learned every name at the first practice. By the second one you knew who needed a joke and who needed a minute.\n\nSomebody else’s kids, and you were always there before they were.\n\nWe watched them stand a little taller all season. We know where they got it.",by:"The parents"}],
-  [{t:"teampic",src:"team",alt:"The whole team in two rows on the grass with their coach at the end"},
+  [{t:"sign",title:"Draw {Coach}",sub:"As big or as small as you like.",tail:true},
    {t:"last",lines:["Every player on this team has a title.","There was one left."]}],
   [{t:"award",a:"The One Who Stayed Until Every Ride Came",why:"Every practice. Every game. Every {Lost} somebody forgot."},
    {t:"photo",src:"coach-bucket",slot:4,cap:"",alt:"The coach sitting on a ball bucket by the empty field at dusk, holding a small glove somebody left behind"}],
+  [{t:"teampic"},
+   {t:"teamphoto",src:"team",alt:"The whole team in two rows on the grass with their coach at the end"}],
   [{t:"sign",title:"Sign here",sub:"One pen, the whole team, at the party."},
    {t:"end",bye:"Thank you for every Tuesday.",lines:["Love, the {Season} {Team}"]}]]};
  b.spreads=[...b.before,...b.after];return b;})();

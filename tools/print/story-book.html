@@ -48,6 +48,7 @@ body>:not(#out){display:none!important}
 .x-log .cols{display:grid;grid-template-columns:1fr 1.9fr 1.3fr;gap:.3in;width:100%}.x-log .cols:not(:has(>:nth-child(3))){grid-template-columns:1fr 1.4fr}.x-log .cols b{font-size:.17in;font-weight:600;white-space:nowrap}
 .x-log i{display:block;border-bottom:1.5px solid currentColor;opacity:.4;height:.62in}
 /* a book with black pages: the page for writing on is cream, or no pen shows */
+.ppg .spread .page.x-log.pale{background:#f8f2e4;color:#2b2a3a}.ppg .spread .page.x-log.pale h4{color:#7a4a12}.x-log.pale i{opacity:.6}
 .ppg.chalk-book .spread .page.x-log{background:#f6eedb;color:#2b2a26}.ppg.chalk-book .spread .page.x-log h4{color:#a8352a}
 .check .ppg::after{content:"";position:absolute;inset:.125in;outline:1px solid red;box-shadow:inset 0 0 0 .5in rgba(47,111,214,.14);pointer-events:none}
 .check .cv .board{position:absolute;outline:1px dashed red}
@@ -85,6 +86,9 @@ if(part==="interior"){
   pages.forEach((h,i)=>{const l=/ wide-l/.test(h),r=/ wide-r/.test(h);if((l&&(i%2===0||!/ wide-r/.test(pages[i+1]||"")))||(r&&!/ wide-l/.test(pages[i-1]||"")))problems.push(`Page ${i+1}: half of a picture across both pages is not next to its other half`);});
   document.head.insertAdjacentHTML("beforeend","<style>@page{size:8.75in 8.75in}</style>");
   out.innerHTML=pages.map((h,i)=>`<div class="ppg book ${look[i]||cls}"${i&&i<told?" data-read":""}><div class="spread">${h}</div></div>`).join("");
+  /* the list of nights is written on with a pencil or pen: in a dark book it gets cream paper and dark lines */
+  const dark=c=>{const m=(c.match(/[\d.]+/g)||[]).map(Number);return (m.length<4||m[3]>0)&&m[0]+m[1]+m[2]<330;};
+  out.querySelectorAll(".x-log").forEach(p=>{const c=getComputedStyle(p).backgroundColor;if(dark(/, 0\)$/.test(c)?getComputedStyle(p.parentElement).backgroundColor:c))p.classList.add("pale");});
 }else{
   /* a thick book has a wider spine and a wider cover sheet */
   const sp=+q.get("spine")||g0.sample.spine||.25,W=+q.get("w")||18.75+sp,H=+q.get("h")||10.25,wrap=.75,fw=(W-sp)/2,t=HHSize.title(P,g,o);

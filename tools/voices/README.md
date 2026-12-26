@@ -29,3 +29,5 @@ If the words of a sample change, its recordings have to be made again.
 
 Cut by hand after `make.py`, so running it again undoes these: `disappear/00.mp3` (the voice said "Nora" twice) and `used-to-be-quiet/17.mp3`
 (the book stops in the middle of the last sentence, the voice finished it; cut at 10.49 s).
+Also cut by hand on Dec 26, 2026, until they are read again with the new words: `goat-reason/06.mp3` ("murder on the neck" is out, the end still says "Both"),
+`old-house/02.mp3` (the last sentence, about the nightcap, is out). `old-house/16.mp3` still ends with the old "I miss Katie, too".

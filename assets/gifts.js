@@ -6,7 +6,7 @@ const pantryList=(x,w,y0,y1,r0,r1,n,end)=>{const R=["1. No jumping on the beds,"
 window.HHGifts=[
 {
  id:"fridge-gallery", artUp:60, gcopy:true, sibIdx:1, sib:["A gallery for {Kid}\u2019s brother, sister or cousin","Their own art book, same frames and layout."], look:4, photo:"The yellow hardcover Maya's Year in Art on a kitchen table, with a copy open to a crayon rainbow cat and a taco dinosaur, and a fridge full of drawings behind", name:"My First Art Book", short:"Maya's Year in Art",
- tags:["kids","parents","grandparents"], forLine:"For the artist, and the grandparents who want copies", card:"kidRocket",
+ tags:["kids","parents","grandparents"], forLine:"For the artist, and the grandparents who want copies", card:"kidShip",
  tagline:"The art comes home every day, and the refrigerator is only so big. Snap a photo of each piece, and we turn the year into a private online gallery and a hardcover book.",
  price:54.99, priceNote:"40-page hardcover, up to 60 pieces, online gallery included",
  pair:[["A copy for the grandparents","The same book of {Kid}'s year, for Grandma and Grandpa's shelf."],["A book for a brother or sister","Each kid gets their own year in art."]],
@@ -19,7 +19,7 @@ window.HHGifts=[
  inside:["Each piece on its own page or paired by theme","A title and a funny note for each piece, yours to change","Six styles to choose from","A school-year index at the back","A matching online gallery to share"],
  faq:[["Do I mail in the art?","No. Phone photos are enough. Originals stay home."],["Who can see the gallery?","Only people you send the private link to."],["Can I add more than 60 pieces?","Yes, extra pages are added at cost."]],
  sample:{title:"{Kid}'s Year in Art", caption:"Sample book. {Kid} and the art are made up.", link:["See a sample online gallery","../gallery/maya.html"], spreads:[
-  [{art:"kidRocket"},{html:`<h4>{Kid}'s Big Year</h4><p class="small">{Grade}, Room 12</p><p>31 drawings, 4 paintings and 1 macaroni necklace (photographed).</p>`}],
+  [{art:"kidShip"},{html:`<h4>{Kid}'s Big Year</h4><p class="small">{Grade}, Room 12</p><p>31 drawings, 4 paintings and 1 macaroni necklace (photographed).</p>`}],
   [{art:"kidCat"},{html:`<p class="who">Rainbow Cat, September</p><p class="said">"She is rainbow because she ate a rainbow."</p><p class="small">{Kid}, age {Age}</p>`}],
   [{art:"kidDino"},{art:"kidHouse"}],
   [{html:`<p class="who">{Kid} at the end of {Grade}</p><p><b>Favorite color:</b> purple, "but sparkly."</p><p><b>Best thing I made:</b> "The dinosaur. He likes tacos."</p>`},{art:"kidFamily"}]
@@ -168,7 +168,7 @@ window.HHGifts=[
  sample:{title:"Look How Far You've Come", caption:"Sample book. {Kid} and {School} are made up.", spreads:[
   [{art:"grad",arg:"{Kid}"},{html:`<h4>Look How Far You've Come</h4><p class="small">{Kid}, {stage} graduate, {School}</p><p>You've seen the pictures. This book is about the side you couldn't see.</p>`}],
   [{art:"kidSun"},{html:`<p class="who">{FirstLabel}</p><p>This is the ninth picture we took. The first eight are blurry. It wasn't the camera.</p>`}],
-  [{html:`<p class="who">{MidLabel}</p><p>"Can we do this fast?" you said. We did it fast. Then in the hall, where nobody could see, you leaned on us for one second. There's no picture of that one.</p>`},{art:"kidRocket"}],
+  [{html:`<p class="who">{MidLabel}</p><p>"Can we do this fast?" you said. We did it fast. Then in the hall, where nobody could see, you leaned on us for one second. There's no picture of that one.</p>`},{art:"kidShip"}],
   [{art:"kidHeart"},{html:`<p>So here. You take this one. Stand where we stood. We'll go and stand by the door.</p><p class="small">Love, {From}</p>`}]
  ]}
 },
@@ -3766,7 +3766,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  gcopy:true,
  sibIdx:1,
  tags:["kids","parents","grandparents"],
- card:"kidRocket",
+ card:"kidShip",
  price:39.99,
  priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one story",
  time:{collect:0,make:3,needs:"their name, who looks after them at home, and what's on their favorite bandages"},
@@ -3817,7 +3817,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  gcopy:true,
  sibIdx:1,
  tags:["kids","parents","grandparents"],
- card:"kidRocket",
+ card:"kidShip",
  price:39.99,
  priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one story",
  time:{collect:0,make:3,needs:"their name, who'd drive the fire truck, and what takes them longest to put on"},
@@ -3867,7 +3867,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  gcopy:true,
  sibIdx:1,
  tags:["kids","parents","grandparents"],
- card:"kidRocket",
+ card:"kidShip",
  price:39.99,
  priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one story",
  time:{collect:0,make:3,needs:"their name, who they'd be with at a parade, and what that person always says"},
@@ -3917,7 +3917,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  gcopy:true,
  sibIdx:1,
  tags:["kids","parents","grandparents"],
- card:"kidRocket",
+ card:"kidShip",
  price:39.99,
  priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one story",
  time:{collect:0,make:3,needs:"their name, the best cook in your family, and what that cook always puts in too much of"},

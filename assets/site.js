@@ -1293,7 +1293,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12226181000",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12226183400",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1304,7 +1304,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12226181000`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12226183400`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }
@@ -1793,7 +1793,7 @@ function teacher(){
   if(document.body.dataset.page!=="teacher")return;
   const g=G.find(x=>x.id==="from-all-of-us");const own=29.99; /* the family-copy price of the other team books (bulk in gifts.js) */
   const st={T:"Ms. Rivera",Class:"Room 12",Size:24};const urls=[];
-  const pages=[{kid:"Leo",line:"You taught me that mistakes are how your brain grows.",art:"kidRocket",copy:true},
+  const pages=[{kid:"Leo",line:"You taught me that mistakes are how your brain grows.",art:"kidShip",copy:true},
     {kid:"Priya",line:"Thank you for reading the dragon book two times.",art:"kidCat",copy:false},
     {kid:"Sam",line:"You let me feed the class fish on my birthday.",art:"kidSun",copy:true}];
   document.getElementById("app").innerHTML=`<div class="wrap">
@@ -1878,7 +1878,7 @@ function artbox(){
   if(document.body.dataset.page!=="artbox")return;
   const fg=G.find(x=>x.id==="fridge-gallery"),yy=G.find(x=>x.id==="the-year-you-were");
   const MAX=60,urls=[];
-  const kids=[{name:"Ava",age:5,items:[["kidSun","The sun in sunglasses","Sep"],["kidCat","Our cat, but purple","Sep"],["kidHouse","Grandma's house","Oct"],["kidRocket","Rocket to the moon","Oct"],["kidDino","A dinosaur eating lunch","Nov"],["kidFamily","All of us at the beach","Nov"]]}];
+  const kids=[{name:"Ava",age:5,items:[["kidSun","The sun in sunglasses","Sep"],["kidCat","Our cat, but purple","Sep"],["kidHouse","Grandma's house","Oct"],["kidShip","Spaceship to the moon","Oct"],["kidDino","A dinosaur eating lunch","Nov"],["kidFamily","All of us at the beach","Nov"]]}];
   let cur=0;
   const thumb=it=>it.url?`<img src="${it.url}" alt="${esc(it.cap||"A drawing")}">`:fillSvg(art(it.art));
   document.getElementById("app").innerHTML=`<div class="wrap">
@@ -1886,7 +1886,7 @@ function artbox(){
    <p class="lede">A free place to keep your kids' drawings as they come home. Snap a photo, and you'll see your refrigerator door again. Once a year, in December, we send one email with everything they made, ready to become a book.</p></div>
    <div><div class="price-big">Free</div><p class="notice">No card, no subscription. You only pay if you turn the year into a book.</p></div>
    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#ab-add">Save a drawing</a><a class="btn ghost" href="#ab-dec">See the December email</a></div></div>
-   <figure class="md-fig ab-fig" aria-hidden="true">${["kidSun","kidRocket","kidCat","kidDino","kidHouse","kidHeart"].map((k,i)=>`<span style="--r:${[-6,4,-2,7,-5,3][i]}deg">${fillSvg(art(k))}</span>`).join("")}</figure></section>
+   <figure class="md-fig ab-fig" aria-hidden="true">${["kidSun","kidShip","kidCat","kidDino","kidHouse","kidHeart"].map((k,i)=>`<span style="--r:${[-6,4,-2,7,-5,3][i]}deg">${fillSvg(art(k))}</span>`).join("")}</figure></section>
   <section class="stack-lg"><div class="stack"><h2>How it works</h2></div><ol class="how">
    <li><b>Snap it when it comes home</b><span>One photo from your phone, any time. Add a few words if you like. What happens to the paper after that is your business.</span></li>
    <li><b>It's saved by child and month</b><span>Private to your family. Grandparents can look if you share the link.</span></li>
@@ -1897,7 +1897,7 @@ function artbox(){
    <form class="stack" id="ab-form" novalidate><div class="fields">
     <label class="fld"><span>Child's first name</span><input type="text" id="ab-kid" maxlength="30" autocomplete="off" placeholder="Ava"></label>
     <label class="fld"><span>Their age now</span><input type="number" id="ab-age" min="1" max="17" placeholder="5"></label>
-    <label class="fld"><span>A few words (optional)</span><input type="text" id="ab-cap" maxlength="60" autocomplete="off" placeholder="Rocket to the moon"></label></div>
+    <label class="fld"><span>A few words (optional)</span><input type="text" id="ab-cap" maxlength="60" autocomplete="off" placeholder="Spaceship to the moon"></label></div>
     <label class="fld"><span>Drawings, as many as you like</span><input type="file" id="ab-files" accept="image/*" multiple></label>
     <div><button type="submit" class="btn">Save to the Art Box</button></div>
     <p class="notice" id="ab-msg" aria-live="polite">On this test site your drawings stay on your device and are gone when you close the page. Nothing is uploaded.</p></form>
@@ -2174,7 +2174,7 @@ function farewell(){
     if(!line){m.textContent=`Add a few words for ${st.H}.`;return;}
     if(pages.length>=st.Size){m.textContent=`Everyone on the team has a page already. Raise the team size above to add more.`;return;}
     let url="";if(f&&/^image\//.test(f.type)){url=URL.createObjectURL(f);urls.push(url);}
-    pages.push({who:who.slice(0,30),line:line.slice(0,400),art:["kidFamily","kidDino","kidCat","kidRocket"][pages.length%4],url});
+    pages.push({who:who.slice(0,30),line:line.slice(0,400),art:["kidFamily","kidDino","kidCat","kidShip"][pages.length%4],url});
     e.target.reset();m.textContent=`Your page is in. It stays on your device on this test site.`;tally();});
 }
 
@@ -2668,7 +2668,7 @@ function calGrid(y,m){const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0
   for(let i=0;i<first;i++)cells.push("");for(let d=1;d<=days;d++)cells.push(d);while(cells.length%7)cells.push("");
   const wk=ES?["D","L","M","M","J","V","S"]:["S","M","T","W","T","F","S"];
   return `<table class="cal-grid"><caption>${esc(monthName(m))} ${y}</caption><thead><tr>${wk.map(w=>`<th scope="col">${w}</th>`).join("")}</tr></thead><tbody>${cells.reduce((r,c,i)=>(i%7?r[r.length-1].push(c):r.push([c]),r),[]).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;}
-const CAL_SAMPLE=["kidRocket","kidCat","kidDino","kidHouse","kidFamily"];
+const CAL_SAMPLE=["kidShip","kidCat","kidDino","kidHouse","kidFamily"];
 function calendar(){
   if(document.body.dataset.page!=="calendar")return;
   const app=document.getElementById("app"),qs=new URLSearchParams(location.search),now=new Date();

@@ -4,7 +4,7 @@ window.HHOrder=async(O,g0,problems,warnings)=>{
 window.HHPrintRun=true; /* no buttons or underlines on the pages, and empty photo spots are left out */
 const PH={},OW=Object.assign(O.ded?{ded:O.ded}:{},O.words);window.HHPhotos=Object.assign({},window.HHPhotos,{get:k=>PH[k],words:k=>String(OW[k]||"")});
 for(const [k,v] of Object.entries(O.photos||{})){const s=(g0.spots||[]).find(x=>x.k===k&&x.ratio);if(!s){problems.push(`This book has no photo spot called "${k}"`);continue;}
-  try{const im=await HHPhotos.load(v.data||v.src),c=v.crop;if(!c||!(c.w>0&&c.h>0&&c.x>=-.001&&c.y>=-.001&&c.x+c.w<=1.001&&c.y+c.h<=1.001))throw new Error("its crop is missing or wrong");
+  try{const im=await HHPhotos.load(v.data||v.src),c=v.crop;if(!c||!(c.w>0&&c.h>0&&(c.oval&&s.aim==="head"?c.x+c.w/2>=0&&c.x+c.w/2<=1&&c.y+c.h/2>=0&&c.y+c.h/2<=1:c.x>=-.001&&c.y>=-.001&&c.x+c.w<=1.001&&c.y+c.h<=1.001)))throw new Error("its crop is missing or wrong");
     const [W,H]=(c.rot||0)%180?[im.naturalHeight,im.naturalWidth]:[im.naturalWidth,im.naturalHeight];if(Math.abs(c.w*W/(c.h*H)/s.ratio-1)>.02)throw new Error("its crop is the wrong shape");
     const q=HHPhotos.check(im,c,s);if(q.level===2)problems.push(`Photo "${k}": ${q.text} (${q.ppi} ppi)`);else if(q.level)warnings.push(`Photo "${k}" may print soft (${q.ppi} ppi)`);
     PH[k]={url:HHPhotos.cropCanvas(im,c,Math.round(s.inch*300)).toDataURL("image/jpeg",.94)};}catch(e){problems.push(`Photo "${k}" (${v.src||""}): ${e.message}`);}}

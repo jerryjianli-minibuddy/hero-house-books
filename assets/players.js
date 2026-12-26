@@ -69,20 +69,24 @@ const has=s=>!!SPORTS[s],look=(v,n)=>/^([gb][1-6]|m1|w1)[a-e]$/.test(v||"")?v:n?
 const grown=v=>/^[mw]/.test(v),kids=Object.keys(HEADS).filter(k=>!grown(k));
 /* the made-up child in our example, already cut out */
 const SAMPLE="sample-head";
-const lay=(f,k,c)=>`<i style="background:${c};-webkit-mask-image:url('${HERE}${f}-${k}.webp');mask-image:url('${HERE}${f}-${k}.webp')"></i>`;
+const lay=(f,k,c,nk)=>`<i${nk?` data-neck="${nk}"`:""} style="background:${nk?shade(nk):c};-webkit-mask-image:url('${HERE}${f}-${k}.webp');mask-image:url('${HERE}${f}-${k}.webp')"></i>`;
 const head=v=>`${lay(v.slice(0,2),"s",SKIN[v[2]])}<img src="${HERE}${v.slice(0,2)}.webp" alt="">`;
 /* the name fills the chest: one line, or two when it is long and has a space */
 function shirt(team,t){const w=String(team).trim().toUpperCase().split(/\s+/),one=w.join(" ");let L=[one];if(one.length>8&&w.length>1){let best=1e9;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(" "),b=w.slice(i).join(" "),m=Math.max(a.length,b.length);if(m<best){best=m;L=[a,b];}}}
   const fs=Math.min(L.length>1?30:36,150/Math.max(...L.map(x=>[...x].reduce((s,c)=>s+(/[MW]/.test(c)?1.25:/[IJ1.' ]/.test(c)?.5:1),0))));
   return `<svg class="pl-nm" viewBox="0 0 100 100" aria-hidden="true" style="width:${(15.8/t.r/tall(t)).toFixed(1)}%;left:${t.shirt[0]*100}%;top:${t.shirt[1]*100}%">${L.map((x,i)=>`<text x="50" y="${(50+(i-(L.length-1)/2)*fs*1.02+fs*.35).toFixed(1)}" font-size="${fs.toFixed(1)}">${esc(x)}</text>`).join("")}</svg>`;}
-const spot=(t,hh,h)=>{const [x0,,x1,y1]=t.head,w=hh/t.r*h.r;return `left:${(((x0+x1)/2-w*h.mid)*100).toFixed(2)}%;top:${((y1+.008-hh*h.chin)*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;height:${(hh*100).toFixed(2)}%`;};
-const real=(t,h)=>spot(t,(t.head[3]-t.head[1])*Math.min(1.75,.925*h.tall),h);
+const spot=(t,hh,h,low)=>{const [x0,,x1,y1]=t.head,w=hh/t.r*h.r;return `left:${(((x0+x1)/2-w*h.mid)*100).toFixed(2)}%;top:${((y1+(low||.008)-hh*h.chin)*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;height:${(hh*100).toFixed(2)}%`;};
+const real=(t,h)=>spot(t,(t.head[3]-t.head[1])*Math.min(1.75,.925*h.tall),h,LOW);
+/* a real chin overlaps the neck. The neck has the face's own color, in the shade of the chin, and turns into the color of the arms further down */
+const LOW=.022,dim=(c,k)=>`rgb(${c.map(v=>Math.round(v*k)).join()})`;
+const neck=(t,d)=>{if(!d.neck)return "";const [x0,,x1,y1]=t.head,w=x1-x0;return [(x0+x1)/2,y1+LOW,w*.62,.075/(t.px/1321),dim(d.neck,.62),dim(d.neck,.86),d.tone].join("|");};
+const shade=s=>{const [x,y,a,b,p,q,r]=s.split("|"),c=v=>(v*100).toFixed(2)+"%";return `radial-gradient(ellipse ${c(a)} ${c(b)} at ${c(x)} ${c(y)},${p} 12%,${q} 48%,${r} 100%)`;};
 /* p = {body, look, team, color, photo: url, flip}. Fills the width of the box it's put in. */
-function player(p){const t=BODIES[p.body],v=look(p.look,1),h=HEADS[v.slice(0,2)],at=spot(t,h.px/t.px*.95,h),cut=((1-h.chin)*100-.9).toFixed(2);let back="",front;
-  if(p.photo){const d=p.photo===SAMPLE?{src:HERE+"sample-head.webp",r:1.1629,chin:.955,mid:.507,tall:1.373}:window.HHHeads&&HHHeads.now(p.photo);front=d?`<div class="pl-hd" style="${real(t,d)}"><img src="${d.src}" alt=""></div>`:`<div class="pl-hd wait" data-pl-head="${esc(p.photo)}" data-pl-body="${p.body}" style="${spot(t,(t.head[3]-t.head[1])*1.2,{r:.8,mid:.5,chin:.97})}"><img src="${esc(p.photo)}" alt=""></div>`;if(!d)later();}
+function player(p){const t=BODIES[p.body],v=look(p.look,1),h=HEADS[v.slice(0,2)],at=spot(t,h.px/t.px*.95,h),cut=((1-h.chin)*100-.9).toFixed(2);let back="",front,skin=SKIN[v[2]],wait="",nk="";
+  if(p.photo){const d=p.photo===SAMPLE?{src:HERE+"sample-head.webp",r:1.1629,chin:.955,mid:.507,tall:1.373}:window.HHHeads&&HHHeads.now(p.photo);front=d?`<div class="pl-hd" style="${real(t,d)}"><img src="${d.src}" alt=""></div>`:`<div class="pl-hd wait" data-pl-head="${esc(p.photo)}" data-pl-body="${p.body}" style="${spot(t,(t.head[3]-t.head[1])*1.2,{r:.8,mid:.5,chin:.97})}"><img src="${esc(p.photo)}" alt=""></div>`;if(d&&d.tone){skin=d.tone;nk=neck(t,d);}if(!d){wait=` data-pl-skin="${esc(p.photo)}" data-pl-of="${p.body}"`;later();}}
   else{/* hair longer than the chin falls behind the shoulders */
     back=`<div class="pl-hd ly${v.slice(0,2)==="g5"?" long":""}" style="${at}">${head(v)}</div>`;front=`<div class="pl-hd ly" style="${at};clip-path:inset(-5% -5% ${cut}% -5%)">${head(v)}</div>`;}
-  return `<div class="pl${p.flip?" flip":""}" style="aspect-ratio:${t.r}">${back}<div class="ly">${lay(p.body,"s",SKIN[v[2]])}${lay(p.body,"c",p.color)}<img src="${HERE}${p.body}.webp" alt=""></div>${p.team?shirt(p.team,t):""}${front}</div>`;}
+  return `<div class="pl${p.flip?" flip":""}" style="aspect-ratio:${t.r}">${back}<div class="ly"${wait}>${lay(p.body,"s",skin,nk)}${lay(p.body,"c",p.color)}<img src="${HERE}${p.body}.webp" alt=""></div>${p.team?shirt(p.team,t):""}${front}</div>`;}
 /* everybody together. l = players; a = width / height of the place; fold = the picture runs across two pages, and nobody may stand in the middle */
 function squad(l,sport,a,fold){const S=SPORTS[sport],n=l.length,W=a*100,rows=n>15?3:n>4?2:1,per=n/rows,h=Math.max(24,Math.min(rows>2?35:47,(W-24)/per*(rows>2?2.05:1.8))),feet=rows>2?[65,81,97]:rows>1?[96-Math.min(20,h*.45),96]:[94];
   /* evenly along the row; the coach gets more room, so that nobody stands in front of that face */
@@ -99,12 +103,12 @@ let due=null,busy=0;
 const lib=()=>window.HHHeads?Promise.resolve():lib.p||(lib.p=new Promise((y,n)=>{const s=document.createElement("script");s.src=HERE.replace(/players\/$/,"heads.js");s.onload=y;s.onerror=()=>{lib.p=null;n();};document.head.append(s);}));
 function later(){if(!due)due=setTimeout(()=>{due=null;fillIn();},30);}
 async function fillIn(){busy++;try{await lib();const u=[...new Set([...document.querySelectorAll("[data-pl-head]")].map(e=>e.dataset.plHead))];
-  for(const s of u){const d=await HHHeads.get(s).catch(()=>null);if(!d)continue;document.querySelectorAll("[data-pl-head]").forEach(e=>{if(e.dataset.plHead!==s)return;e.setAttribute("style",real(BODIES[e.dataset.plBody],d));e.classList.remove("wait");e.removeAttribute("data-pl-head");e.firstElementChild.src=d.src;});}}catch(e){}busy--;}
+  for(const s of u){const d=await HHHeads.get(s).catch(()=>null);if(!d)continue;document.querySelectorAll("[data-pl-head]").forEach(e=>{if(e.dataset.plHead!==s)return;e.setAttribute("style",real(BODIES[e.dataset.plBody],d));e.classList.remove("wait");e.removeAttribute("data-pl-head");e.firstElementChild.src=d.src;});if(d.tone)document.querySelectorAll("[data-pl-skin]").forEach(e=>{if(e.dataset.plSkin===s){const i=e.firstElementChild,nk=neck(BODIES[e.dataset.plOf],d);i.style.background=nk?shade(nk):d.tone;if(nk)i.dataset.neck=nk;e.removeAttribute("data-pl-skin");}});}}catch(e){}busy--;}
 /* for the print page: all heads are in, and each layered drawing is one flat picture (a PDF moves masks a little) */
 async function ready(){for(let i=0;i<600&&(due||busy);i++)await new Promise(r=>setTimeout(r,100));const left=document.querySelectorAll("[data-pl-head]").length,kept={};
   const load=async u=>{const i=new Image();i.src=u;await i.decode();return i;},sheet=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c.getContext("2d");};
   for(const e of document.querySelectorAll(".pl .ly,.pl-face")){const im=e.querySelector("img"),c=[...e.querySelectorAll("i")],key=im.src+c.map(x=>x.style.background).join();
-    if(!kept[key]){const b=await load(im.src),w=b.naturalWidth,h=b.naturalHeight,o=sheet(w,h);for(const x of c){const m=await load((x.style.maskImage||x.style.webkitMaskImage).replace(/^url\(["']?|["']?\)$/g,"")),t=sheet(w,h);t.drawImage(m,0,0,w,h);t.globalCompositeOperation="source-in";t.fillStyle=x.style.background;t.fillRect(0,0,w,h);o.drawImage(t.canvas,0,0);}o.drawImage(b,0,0);kept[key]=o.canvas.toDataURL("image/png");}
+    if(!kept[key]){const b=await load(im.src),w=b.naturalWidth,h=b.naturalHeight,o=sheet(w,h);for(const x of c){const m=await load((x.style.maskImage||x.style.webkitMaskImage).replace(/^url\(["']?|["']?\)$/g,"")),t=sheet(w,h);t.drawImage(m,0,0,w,h);t.globalCompositeOperation="source-in";const nk=x.dataset.neck;if(nk){const [cx,cy,a,b,p,q,r]=nk.split("|");t.fillStyle=r;t.fillRect(0,0,w,h);t.globalCompositeOperation="source-atop";t.save();t.translate(cx*w,cy*h);t.scale(a*w,b*h);const g=t.createRadialGradient(0,0,0,0,0,1);g.addColorStop(.12,p);g.addColorStop(.48,q);g.addColorStop(1,r);t.fillStyle=g;t.beginPath();t.arc(0,0,1,0,7);t.fill();t.restore();}else{t.fillStyle=x.style.background;t.fillRect(0,0,w,h);}o.drawImage(t.canvas,0,0);}o.drawImage(b,0,0);kept[key]=o.canvas.toDataURL("image/png");}
     c.forEach(x=>x.remove());im.src=kept[key];await im.decode();}
   return left;}
 /* the row of heads and skin colors on a player's card */

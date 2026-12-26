@@ -18,7 +18,7 @@ if(SHOP)document.documentElement.classList.add("shop-on");
 const money=n=>"$"+(Math.round(n*100)%100?n.toFixed(2):String(Math.round(n)));
 /* every book after the first in an order is $10 off (Jian, Dec 24) */
 const addOn=g=>g.bulk?g.bulk[0][1]:g.price-C.EXTRA_OFF, pairTotal=g=>g.price+addOn(g);
-const OFFER="$10 off every extra book",HI=window.HHSeason; /* HI: the holiday look that is on, from season.js, or nothing */
+const OFFER="$10 off every extra book",HI=window.HHSeason&&HHSeason.hi?HHSeason:null; /* HI: the words of the holiday that is on, from season.js, or nothing */
 const label=(list,k)=>(list.find(x=>x[0]===k)||[,""])[1];
 
 /* ---------- names in samples ---------- */

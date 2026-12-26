@@ -208,7 +208,7 @@ function vars(g,given){
   if(g.id==="disappear")for(const k of ["A","B"]){o[k+"Img"]=man(String(o[k]).trim(),o[k+"Is"])?"dad":"mom";o.KidLook=o.Sex==="Boy"?"":"-girl";}
   if(["goat-reason","old-house","big-bedtime"].includes(g.id))o.KidLook=o.Sex==="Boy"?"":"-girl";
   /* the child is drawn as a boy; "-girl" is the other one. Whoever tucks in stands in the doorway */
-  if(g.id==="goodnight"){const t=String(o.Tuck).trim(),b=/^(Boy|Short)/.test(o.Sex);Object.assign(o,{KidLook:b?"":"-girl",DoorKey:(/\b(and|y)\b|&/i.test(t)?"both":/^(grand ?(ma|mother|mom)|granny|grammy|nana|oma|abuela|abuelita|nonna)\b/i.test(t)?"grandma":man(t,o.TuckIs)?"dad":"mom")+"-"+(o.SkinKey||"light")});}
+  if(g.id==="goodnight"){const t=String(o.Tuck).trim(),b=/^(Boy|Short)/.test(o.Sex);Object.assign(o,{KidLook:b?"":"-girl",DoorKey:(/\b(and|y)\b|&/i.test(t)?"both":/^(grand ?(ma|mother|mom)|granny|grammy|nana|oma|abuela|abuelita|nonna)\b/i.test(t)?"grandma":man(t,o.TuckIs||given&&given.TuckIs)?"dad":"mom")+"-"+(o.SkinKey||"light")});}
   if(g.id==="goat-reason")o.TuckImg=man(String(o.Tuck).trim(),o.TuckIs)?"dad":"mom";
   if(["has-feet","except","some-left","we-forgot","spell-it","stay-there","not-that-much"].includes(g.id)){
     const w={Girl:["she","her","hers"],Boy:["he","his","his"]}[o.Sex]||[o.Kid,o.Kid+"'s",o.Kid+"'s"];
@@ -251,6 +251,8 @@ function vars(g,given){
   if(g.trio)trioVars(g,o);
   if(g.siblings)siblingVars(g,o);
   if(o.Old!==undefined)o.old=WORDS[+o.Old]||String(o.Old);
+  /* "a Nora", "an Al" */
+  if(o.Kid)o.aKid=(/^(eu|ew)/i.test(o.Kid)||!/^[aeiou]/i.test(String(o.Kid).normalize("NFD"))?"a ":"an ")+o.Kid;
   /* color choices: a field with lay:"j:pj" paints letter j with the layers hero/pj-<picture>-<color>; its first choice is the color in the picture itself, unless the field has all:true (then that choice has layers too) */
   o.Lays={};g.fields.forEach(f=>{if(f.lay){const [c,p]=f.lay.split(":"),v=o[f.k];o.Lays[c]=v&&(f.all||v!==f.opts[0])&&f.opts.includes(v)?[p,v.toLowerCase().replace(/ /g,"-"),f.one]:[p,""];}});
   if(g.set==="jobs")o.Lays.g=["gr",o.Gray||"",true];   /* gray hair for a grandparent, over any skin */
@@ -320,8 +322,7 @@ function partsOf(g){if(g.partList)return g.partList;if(PARTC.has(g))return PARTC
 G.filter(g=>g.parts&&!g.partSpots).forEach(g=>{g.partSpots=true;const add=partsOf(g).flatMap(q=>{const w=t=>typeof t==="string"?t.replace(/\{(\w+)\}/g,(m,k)=>{const v=q.map[k];return v===undefined?m:v[0]==="="?v.slice(1):`{${v}}`;}):t;
     return q.g.spots.map(x=>Object.assign({},x,x.frame?{frame:`../${q.g.id}/${x.frame}`}:{},Object.fromEntries(["name","nameEs","note","noteEs","def","defEs"].map(k=>[k,w(x[k])]))));});
   const e=g.spots.findIndex(x=>g.end&&x.k===g.end.k);g.spots.splice(e<0?g.spots.length:e,0,...add);});
-/* "A woman / A man" is asked once for the whole book, so it reaches the stories that don't ask it */
-const partVars=(g,o)=>partsOf(g).map(q=>V(q.g,Object.fromEntries((o.TuckIs&&q.g.fields.some(f=>f.k==="Tuck")&&!q.g.fields.some(f=>f.k==="TuckIs")?[...q.g.fields,{k:"TuckIs"}]:q.g.fields).map(f=>{const m=q.map[f.k];return [f.k,m===undefined?(g.fields.some(x=>x.k===f.k)?o[f.k]:undefined):m[0]==="="?m.slice(1):o[m]];}))));
+const partVars=(g,o)=>partsOf(g).map(q=>V(q.g,Object.fromEntries(q.g.fields.map(f=>{const m=q.map[f.k];return [f.k,m===undefined?(g.fields.some(x=>x.k===f.k)?o[f.k]:undefined):m[0]==="="?m.slice(1):o[m]];}).concat(o.TuckIs?[["TuckIs",o.TuckIs]]:[]))));   /* TuckIs also goes to a story that doesn't ask it, so the one who reads is the same person in all of them */
 const partBase=(g,p,base)=>base.replace(/[^/]+\/$/,partsOf(g)[p.part].g.id+"/");
 /* the look of the book a page belongs to */
 const lookOf=(g,p)=>g.parts&&p&&p.part!==undefined?partsOf(g)[p.part].g:g;

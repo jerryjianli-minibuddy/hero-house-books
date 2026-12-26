@@ -2302,7 +2302,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-found-a-hand .spread,.bk-found-a-hand .spread .page,.book.bk-found-a-hand .spread .page.os-name{background:#f7ecd2;color:#17403c}
 .bk-found-a-hand .page h4{color:#17403c}.bk-found-a-hand .page .small{color:#3d5a54}
 .bk-found-a-hand .page .mo{color:#a33f0c;font-weight:700;opacity:1}
-.bk-found-a-hand .page .wt.at-t p.one{font-size:.66em;white-space:nowrap;color:#17302e}
+.bk-found-a-hand .page .wt.at-t p.one{font-size:.86em;white-space:nowrap;color:#17302e}
 .bk-found-a-hand .page .wt.at-t:has(.one){left:2%;right:2%}
 .bk-found-a-hand .page.wide-r .wt.at-tl{right:40%}
 .bk-found-a-hand .page .wt.ink-light .mo{color:#f6b58f}

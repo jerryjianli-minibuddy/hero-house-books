@@ -1,0 +1,90 @@
+"""The pages of You're Welcome, {Kid}: cut-out monsters (stickers with a white edge) on flat colors, and a frame for each family photo.
+
+    python3 youre-welcome.py <stickers dir> <wide pictures dir> <out dir> [page width in px, 1100 for the site, 2625 for print]
+
+Places are in 800ths of a page. A photo page is made twice: `p3.webp`, what prints when there is no photo, and `p3-fr.webp`, the page with a
+hole in it that lies on top of the photo, so a monster can hold on to its edge. The photo's window and tilt for gifts.js are printed at the end."""
+import os, sys
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
+
+ST, WIDE, OUT = sys.argv[1:4]
+PX = int(sys.argv[4]) if len(sys.argv) > 4 else 1100
+K = PX / 800
+os.makedirs(OUT, exist_ok=True)
+
+ORANGE, YELLOW, SKY, GREEN, PINK, CREAM, LILAC, GRAY = '#ff6b3d', '#ffd23f', '#8fd3e8', '#a9d96c', '#ffb3c7', '#fff8ea', '#cdb9f2', '#cdd8dd'
+
+def sticker(page, name, x, y, w, flip=False, rot=0):
+    m = Image.open(f'{ST}/{name}.png').convert('RGBA')
+    if flip: m = m.transpose(Image.FLIP_LEFT_RIGHT)
+    W = round(w * K)
+    m = m.resize((W, round(m.height * W / m.width)), Image.LANCZOS)
+    if rot: m = m.rotate(rot, Image.BICUBIC, expand=True)
+    page.alpha_composite(m, (max(0, round(x * K)), max(0, round(y * K)))) if x >= 0 and y >= 0 else page.alpha_composite(m, (0, 0), (max(0, round(-x * K)), max(0, round(-y * K))))
+
+def flat(color): return Image.new('RGBA', (PX, PX), color)
+
+def box(x, y, w, h, rot, color, soft=0):
+    """a tilted rectangle as a mask or a color, smooth at the edges"""
+    s = 2; m = Image.new('L', (round(w * K * s), round(h * K * s)), 255); m = m.rotate(rot, Image.BICUBIC, expand=True)
+    full = Image.new('L', (PX * s, PX * s), 0); cx, cy = (x + w / 2) * K * s, (y + h / 2) * K * s
+    full.paste(m, (round(cx - m.width / 2), round(cy - m.height / 2)))
+    full = full.resize((PX, PX), Image.LANCZOS)
+    return full.filter(ImageFilter.GaussianBlur(soft * K)) if soft else full
+
+def save(im, name, alpha=False):
+    im = im if alpha else im.convert('RGB'); im.save(f'{OUT}/{name}.webp', quality=88, method=4)
+
+WIN = {}
+def photo(name, color, snap, front, bare=()):
+    """snap = x, y, w, h of the white print, its border, its tilt (counterclockwise)"""
+    x, y, w, h, b, r = snap
+    p = flat(color)
+    shade = box(x, y + 9, w, h, r, None, 12).point(lambda v: round(v * .3)); p.paste(Image.new('RGBA', p.size, '#2a1c0a'), (0, 0), shade)
+    p.paste(Image.new('RGBA', p.size, '#ffffff'), (0, 0), box(x, y, w, h, r, None))
+    hole = box(x + b, y + b, w - 2 * b, h - 2 * b, r, None); p.putalpha(hole.point(lambda v: 255 - v))
+    for s in front: sticker(p, *s)
+    save(p, name + '-fr', True)
+    q = flat(color)
+    for s in bare: sticker(q, *s)
+    save(q, name)
+    e = 1.5 # the photo runs a little way under the white border, so no gap can show
+    WIN[name] = dict(win=[round(v / 8, 2) for v in (x + b - e, y + b - e, w - 2 * b + 2 * e, h - 2 * b + 2 * e)], tilt=-r, ratio=round((w - 2 * b) / (h - 2 * b), 3), inch=round((w - 2 * b) / 800 * 8.75, 1))
+
+def page(name, color, items, before=None):
+    p = flat(color)
+    if before: before(ImageDraw.Draw(p))
+    for s in items: sticker(p, *s)
+    save(p, name)
+
+photo('cover', ORANGE, (222, 268, 330, 340, 14, 3), [('side', 507, 300, 165, False, 3), ('push', 245, 565, 290), ('boss', 48, 385, 190, True), ('peep', 545, 555, 165), ('jump', 60, 580, 165)])
+page('p1', SKY, [('bow', 60, 90, 300), ('list', 440, 70, 270), ('fshrug', 90, 445, 290), ('wavepip', 420, 480, 190), ('side', 640, 330, 200, True)])
+page('p2', YELLOW, [('ceil', 205, 62, 390)], lambda d: (d.rectangle((0, 0, PX, 74 * K), fill='#fff8ea'), d.rectangle((0, 74 * K, PX, 80 * K), fill='#2a2320')))
+page('t3', GREEN, [('late', 330, 455, 365)])
+photo('p3', GREEN, (120, 60, 560, 620, 16, -1.5), [('whistle', 14, 520, 215), ('jump', 590, 540, 200, False, -6)])
+photo('p4', SKY, (70, 70, 560, 620, 16, 1.5), [('side', 575, 190, 200, False, 1.5), ('boss', 10, 560, 215, True)], [('carry', 60, 110, 640), ('boss', 40, 585, 200, True)])
+page('t4', SKY, [('hat', 60, 480, 240), ('bow', 300, 490, 250), ('hide', 565, 510, 200)])
+page('p5', ORANGE, [('shoes', 120, 130, 570)], lambda d: (d.ellipse((150 * K, 560 * K, 285 * K, 590 * K), fill='#8fd3e8'), d.ellipse((540 * K, 565 * K, 675 * K, 595 * K), fill='#8fd3e8')))
+page('t6', LILAC, [('full', 200, 480, 470)])
+photo('p6', LILAC, (130, 95, 550, 550, 16, 1.5), [('peep', 20, 545, 195), ('me', 600, 520, 175)], [('proud', 210, 110, 420), ('me', 40, 480, 190)])
+photo('p7', PINK, (50, 80, 520, 600, 16, -1.5), [('rope', 548, 290, 240, True)], [('hug', 215, 110, 390)])
+page('t7', PINK, [('whistle', 90, 490, 240, True), ('jump', 480, 510, 230)])
+photo('p9', GRAY, (170, 45, 460, 470, 16, 0), [('sit', 105, 478, 590)], [('sit', 60, 260, 680)])
+photo('p10', YELLOW, (100, 40, 545, 665, 16, 1.5), [('jump', 590, 170, 200), ('boss', 6, 330, 200, True), ('push', 320, 575, 260)])
+photo('p10-pool', YELLOW, (100, 40, 545, 665, 16, 1.5), [('jump', 590, 170, 200), ('boss', 6, 330, 200, True), ('wave', 95, 560, 215)])
+page('p11', CREAM, [('list', 80, 458, 285), ('me', 480, 480, 210)])
+page('p12', CREAM, [('proud', 90, 470, 240), ('lookup', 530, 460, 145)])
+page('p13', SKY, [('mshrug', 40, 60, 330), ('fshrug', 430, 70, 330), ('yell', 40, 440, 290), ('lookup', 370, 400, 165), ('innocent', 560, 480, 160)])
+page('p13-pool', SKY, [('mshrug', 40, 60, 330), ('fshrug', 430, 70, 330), ('yell', 40, 440, 290), ('lookup', 350, 400, 165), ('ring', 525, 500, 235)])
+photo('p14', CREAM, (110, 45, 581, 709, 18, 0), [])
+page('p16', GREEN, [('hatoff', 80, 190, 300), ('hug', 430, 200, 290)])
+photo('p17', ORANGE, (110, 60, 560, 640, 16, -1.5), [('wavepip', 600, 530, 170), ('hatoff', 30, 560, 150)], [('carry', 70, 130, 660)])
+page('t17', ORANGE, [('bye', 200, 458, 385)])
+for n in ('nap', 'row'):
+    im = Image.open(f'{WIDE}/{n}.png').convert('RGB'); im = im.resize((PX * 2, PX), Image.LANCZOS)
+    if n == 'row': # a little smaller, on one flat red, so the words stay above the heads
+        k = .74; red = im.resize((1, 1), Image.BOX, (0, 0, PX * 2, PX // 4)).getpixel((0, 0)); w, h = round(PX * 2 * k), round(PX * k); im = im.resize((w, h), Image.LANCZOS)
+        far = ImageChops.difference(im, Image.new('RGB', im.size, red)).split(); far = ImageChops.lighter(ImageChops.lighter(far[0], far[1]), far[2]).point(lambda v: max(0, min(255, (v - 14) * 12)))
+        ground = Image.new('RGB', (PX * 2, PX), red); ground.paste(im, ((PX * 2 - w) // 2, PX - h), far); im = ground
+    im.save(f'{OUT}/{n}.webp', quality=86, method=4)
+for k, v in WIN.items(): print(k, v)

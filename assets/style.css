@@ -2402,6 +2402,8 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 [data-season="summer"]{--sage:#c6e2da;--s-bar:#f6c344;--s-on:#2b2206;--s-accent:#163f3b;--s-garland:url(season/summer.svg)}
 [data-season="fall"]{--sage:#dcdec6;--s-bar:#8a3a1b;--s-on:#fff;--s-accent:#8a3a1b;--s-garland:url(season/fall.svg)}
 [data-season="mothers"]{--sage:#f1d9d6;--s-bar:#8a2c4c;--s-on:#fff;--s-accent:#8a2c4c;--s-garland:url(season/mothers.svg)}
+/* what falls on arrival (falling.js): on top of the tint, behind everything else */
+.home2 .hs{isolation:isolate}.hs-fall{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 [data-season] .offerbar{background:var(--s-bar);color:var(--s-on)}
 [data-season] .hs h1 em,[data-season] .hs-text small{color:var(--s-accent)}
 [data-season] .home2 .hs{padding-top:clamp(42px,5.4vh,66px)}

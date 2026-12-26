@@ -26,3 +26,6 @@ This is the plan; the books that are recorded are the ones in `VOICES`.
 4. Add the book to `VOICES` in `assets/motion.js` (`n` = pairs of pages, `quiet` = the `null` ones) and bump the `?v=` tags.
 
 If the words of a sample change, its recordings have to be made again.
+
+Cut by hand after `make.py`, so running it again undoes these: `disappear/00.mp3` (the voice said "Nora" twice) and `used-to-be-quiet/17.mp3`
+(the book stops in the middle of the last sentence, the voice finished it; cut at 10.49 s).

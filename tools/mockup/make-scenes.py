@@ -63,7 +63,9 @@ B = {
  'welcome-baby': [([(112,275),(182,562)],8),([(182,562),(425,505),(440,499),(553,468)],5),([(353,230),(112,275)],4),([(633,307),(597,184)],6),([(539,568),(829,608)],5)],
 }
 # the birthday books share the party table; ink = the color of the closed book, page = the open left page
-for b, c, n in [('youre-welcome', (61, 107, 255), 8)]: S[b] = dict(S['the-year-you-were'], ink=c, page=n); B[b] = B['the-year-you-were']
+for b, c, n in [('youre-welcome', (61, 107, 255), 8), ('kid-parade', (203, 236, 244), 8), ('bear-smaller', YELLOW, 32)]: S[b] = dict(S['the-year-you-were'], ink=c, page=n); B[b] = B['the-year-you-were']
+S['kid-parade'].update(LB=[(1190,1195),(1655,1048)], RB=[(1655,1048),(2060,940)])  # the finished photo of the old birthday book is the base here; its pages end in a straight line
+S['stork'] = dict(S['from-all-of-us'], page=24); B['stork'] = B['from-all-of-us']  # the sunflower table
 book, photo, cover, inside, out = [a for a in sys.argv[1:] if a[0] != '-'][:5]
 d = S[book]; im = cv2.imread(photo).astype(np.float32); H, W = im.shape[:2]
 def pt(p, T): return np.array(p, float) if not T else np.array([((x - T[1]) / T[4] + T[0], (y - T[3]) / T[4] + T[2]) for x, y in p])
@@ -87,7 +89,11 @@ def paste(tex, uvmap, box, shade, light):
 def curved(tex, top, bottom, shade, light):
     u = np.linspace(0, 1, 50); U, V = np.meshgrid(u, u); A, B = curve(top)(U.ravel()), curve(bottom)(U.ravel()); X = A * (1 - V.ravel()[:, None]) + B * V.ravel()[:, None]
     f = LinearNDInterpolator(X, np.c_[U.ravel(), V.ravel()]); a, b = np.floor(X.min(0)).astype(int), np.ceil(X.max(0)).astype(int) + 1
-    paste(tex, lambda gx, gy: f(np.c_[gx.ravel(), gy.ravel()]).reshape(*gx.shape, 2), (*a, *b), shade, light)
+    ring = np.r_[curve(top)(u), curve(bottom)(u)[::-1]].astype(np.float32)  # a bottom edge that curves inward: nothing of the page may be smeared below it
+    def g(gx, gy):
+        z = f(np.c_[gx.ravel(), gy.ravel()]).reshape(*gx.shape, 2); m = np.zeros(gx.shape, np.uint8); k = (len(gx) - 1) / (gy[-1, 0] - gy[0, 0])
+        cv2.fillPoly(m, [np.round((ring - (gx[0, 0], gy[0, 0])) * k).astype(np.int32)], 1); z[m == 0] = np.nan; return z
+    paste(tex, g, (*a, *b), shade, light)
 def flat(tex, q, shade, light):
     M = cv2.getPerspectiveTransform(q.astype(np.float32), np.float32([(0, 0), (1, 0), (1, 1), (0, 1)])); a, b = np.floor(q.min(0)).astype(int), np.ceil(q.max(0)).astype(int) + 1
     def f(gx, gy):

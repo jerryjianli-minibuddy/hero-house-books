@@ -27,6 +27,8 @@
 .cv.bk-same-age{background:#24406b;color:#eaf3f6}.cv.bk-same-age .front h1{color:#b3261e;text-shadow:none}
 .cv.bk-found-a-hand{background:#17403c;color:#f7ecd2}.cv.bk-found-a-hand .front h1{color:#f7ecd2;text-shadow:none;top:.8in!important}
 .cv.bk-our-bed{background:#cbd8d9;color:#22303f}.cv.bk-our-bed .front h1{color:#22303f;text-shadow:none;top:.75in!important}
+.cv.bk-except{background:#c8432c;color:#f7ead0}.cv.bk-except .front h1{color:#b3261e;text-shadow:none;top:1.2in!important;padding:0 .5in}
+.cv.bk-stay-there{background:#c8431c;color:#fdf3e4}.cv.bk-stay-there .front h1{color:#c23a17;text-shadow:none}
 .cv.type.bk-call-back{background:#2a2140;color:#fbeedd}.cv.type.bk-call-back .front h1{color:#fbeedd}
 .cv.bk-you-were-right{background:#c9301f;color:#fbf5e4}.cv.bk-you-were-right .front h1{color:#22211d;text-shadow:none}
 .cv.bk-step-over{background:#f3dfa6;color:#33302a}.cv.bk-step-over .front{background:#f6f6f2}.cv.bk-step-over .front img{inset:auto auto .5in .75in;width:calc(100% - 2.25in);height:auto}.cv.bk-step-over .front h1{color:#2b2a29;text-shadow:none;top:1.02in!important}
@@ -56,5 +58,6 @@
 .cv.wall .back,.cv.wall .sp{background:#f5ead3;color:#3b2b25}.cv.wall .front h1{color:#b32a1c;background:#f5ead3;padding:.42em .5em .5em;box-shadow:0 .02in .05in rgba(50,30,20,.45)}
 .cv.type.bk-nothing-to-see{background:#d9d3c7;color:#23302f}.cv.type.bk-nothing-to-see .front h1{color:#23302f}
 /* the family's photo on the front: the square picture fills the height of the sheet and its middle shows, so the photo's place does the same */
-.cv.bk-youre-welcome{background:#ff6b3d;color:#fff8ea}.cv.bk-youre-welcome .front .ph-slot{position:absolute;left:50%!important;width:10.25in!important;height:10.25in!important;transform:translateX(-50%);border:0;padding:0;background:none}
+.cv.bk-youre-welcome{background:#ff6b3d;color:#fff8ea}.cv.bk-kid-parade{background:#cbecf4;color:#1b1a1f}.cv:is(.bk-youre-welcome,.bk-kid-parade) .front .ph-slot{position:absolute;left:50%!important;width:10.25in!important;height:10.25in!important;transform:translateX(-50%);border:0;padding:0;background:none}
+.cv.bk-kid-parade :is(.back,.sp){background:#cbecf4;color:#1b1a1f}.cv.bk-kid-parade .back{background:url(books/kid-parade/tortoise.webp) 6.4in 8.05in/1.9in auto no-repeat,url(books/kid-parade/confetti.webp) .2in 8.75in/9.2in auto no-repeat,#cbecf4}.cv.bk-kid-parade .front h1{color:#1b1a1f;text-shadow:none;top:1.05in!important;max-width:7in;margin-left:auto;margin-right:auto;text-wrap:balance;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1}
 .cv.bk-youre-welcome .front h1{color:#fff8ea;text-shadow:none;top:1.05in!important;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1}

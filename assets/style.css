@@ -194,6 +194,7 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .hb-pg p{margin:0}
 .hb-pg.l{box-shadow:inset -14px 0 18px -14px rgba(0,0,0,.28)}
 .hb-pg.r{box-shadow:inset 14px 0 18px -14px rgba(0,0,0,.22)}
+.hb-center p,.hb-qa .hb-q{text-wrap:balance}
 .hb-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12cqw;gap:3.4cqw}
 .hb-booktitle{font-family:var(--display);font-weight:700;font-size:8.4cqw;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
 .hb-sub{font-size:3.6cqw;line-height:1.4;opacity:.8}
@@ -220,7 +221,7 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .hb-hand figcaption{font-family:var(--hand);font-size:6cqw}
 .hb-reply{position:absolute;inset:0;padding:11cqw;display:flex;flex-direction:column;gap:2.4cqw}
 .hb-reply h4{margin:0;font-family:var(--display);font-size:6.4cqw;line-height:1.1}
-.hb-lines{flex:1;margin-top:4cqw;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(8.6cqw - 1px),rgba(28,35,64,.22) calc(8.6cqw - 1px),rgba(28,35,64,.22) 8.6cqw)}
+.hb-lines{flex:1;margin-top:4cqw;clip-path:inset(1cqw 0 0 0);background:repeating-linear-gradient(to bottom,transparent 0,transparent 8.4cqw,rgba(28,35,64,.22) 8.4cqw,rgba(28,35,64,.22) 8.6cqw)}
 .hb-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4.6cqw;padding:8cqw 9cqw 7cqw;text-align:center}
 .hb-cover .hb-booktitle{font-size:9.6cqw}
 .hb-cover .hb-booktitle,.hb-cover .hb-by{flex:none}
@@ -244,7 +245,7 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 /* Crayon photos sit as framed snapshots inside the safe area, so nothing drawn on them is lost to the trim or the binding. */
 .hb-crayon .hb-photo{inset:6.5cqw;background:#fff;padding:2cqw;box-shadow:0 1.4cqw 3cqw rgba(30,30,50,.2);transform:rotate(-1deg)}
 .hb-crayon .r .hb-photo{transform:rotate(.8deg)}
-.hb-crayon .hb-photo figcaption{left:-2.4cqw;bottom:5cqw}
+.hb-crayon .hb-photo figcaption{left:-2.4cqw;bottom:-1.4cqw}
 
 /* Classic: white and navy, answers set in an italic serif */
 .hb-classic .hb-pg{background:#ffffff}
@@ -253,7 +254,10 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .hb-classic .hb-qa.big .hb-a{font-size:7cqw}
 .hb-classic .hb-qa{border:.5cqw solid #1d2a52;outline:.25cqw solid #1d2a52;outline-offset:-3.4cqw;inset:5cqw;padding:10cqw 9cqw}
 .hb-classic .hb-art img{transform:none;padding:0;border:2.6cqw solid #fff;outline:.3cqw solid #1d2a52}
-.hb-classic .hb-photo figcaption{font-family:var(--story);font-style:italic;font-size:5cqw;transform:none;left:0;right:0;bottom:0;text-align:center;background:rgba(255,255,255,.92)}
+/* the photo keeps its square crop, the caption stands on the page under it, never on the photo */
+.hb-classic .hb-photo{inset:6cqw 12cqw 18cqw}
+.hb-classic .hb-photo:not(:has(figcaption)){inset:10cqw}
+.hb-classic .hb-photo figcaption{font-family:var(--story);font-style:italic;font-size:4.4cqw;line-height:1.15;transform:none;left:-4cqw;right:-4cqw;top:calc(100% + 2.6cqw);bottom:auto;padding:0;text-align:center;text-wrap:balance;background:none;box-shadow:none;color:#1d2a52}
 .hb-classic .hb-booktitle{font-family:var(--story);font-weight:600;letter-spacing:-.01em}
 .hb-classic .t-cover,.hb-classic .t-back{background:#1d2a52;color:#f4ead2}
 .hb-classic .t-cover .hb-booktitle,.hb-classic .hb-pull,.hb-classic .hb-pullwho,.hb-classic .hb-by{color:#f4ead2}
@@ -957,6 +961,7 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .page.img-page img{width:100%;height:100%;object-fit:cover;display:block}
 .lay-box{position:relative;width:100%;height:100%}
 .page.img-page .lay-box .lay{position:absolute;inset:0}
+.page.img-page .lay-box .lay.lay-on{inset:auto;height:auto;max-width:none;max-height:none;object-fit:fill;pointer-events:none}.page.img-page .lay-box .ph-slot~.lay-on{z-index:2}
 /* a name set on a blank surface inside a picture (storyTags in site.js) */
 .page.img-page .lay-box .name-tags{width:100%;height:100%;display:block;pointer-events:none}
 .bedtime .page.img-page::after{display:none}
@@ -1339,9 +1344,10 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .big-words .page{font-size:calc(clamp(11px,3.5cqi,22px)*var(--fit,1))}
 .big-words .page p{line-height:1.42}
 .big-words .page .small{font-size:.74em}
-.night-book .page.goat-log{background:#f7efdc;color:#3b2f1c;font-family:var(--hand);font-size:calc(clamp(11px,3cqi,19px)*var(--fit,1));background-image:repeating-linear-gradient(transparent 0 1.55em,#d9cba8 1.55em calc(1.55em + 1px))}
+.night-book .page.goat-log{background:#f7efdc;color:#3b2f1c;font-family:var(--hand);font-size:calc(clamp(11px,3cqi,19px)*var(--fit,1));}
 .night-book .goat-log h4{font:700 1.45em/1.1 var(--hand);color:#8a2f1c;margin:0}
-.night-book .goat-log ul{list-style:none;margin:0;padding:0;display:grid;gap:.45em;line-height:1.22}
+/* the ruled lines belong to the list, one per line of writing, so they never run through a word */
+.night-book .goat-log ul{list-style:none;margin:0;padding:0;line-height:1.4em;background:repeating-linear-gradient(transparent 0 calc(1.4em - 1px),#d9cba8 calc(1.4em - 1px) 1.4em)}
 .night-book .goat-log b{display:block;color:#8a2f1c}
 .night-book .page.goat-log .sig{text-align:right;color:#3b2f1c;font-size:1.1em}
 .night-book .goat-qa .q{color:#f6d77a;font-style:italic;margin-top:.5em}
@@ -2322,6 +2328,9 @@ html.motion-full .hs-ctas{animation:fadeUp .8s .5s var(--ease-out) both}
 .bk-doctor-now .page.wide-r:has(img[src*="/r15"]) .wt.at-tr{right:6%}
 .bk-doctor-now .page.wide-r:has(img[src*="/r12"]) .wt.at-tr{left:9%;right:7%;top:4.2%;font-size:.9em;gap:.35em}
 .bk-doctor-now .page.wide-r:has(img[src*="/r12"]) .wt.at-tr p:last-child{margin-right:19%}
+/* Two separate pictures side by side: in print each one fills its own page up to the cut edge, so no sliver of the other shows in the fold */
+.ppg.bk-doctor-now .spread .page:is(.wide-l,.wide-r):has(img[src*="/r12"])>:is(img,.lay-box){width:17.5in}
+.ppg.bk-doctor-now .spread .page.wide-r:has(img[src*="/r12"])>:is(img,.lay-box){left:-8.75in}
 .bk-needs-something{--bb-hot:#c2410c}
 .bk-needs-something.day-book .page :is(h4,.gn-last,.snd){color:var(--bb-hot)}
 .bk-needs-something .page .wt:is(.at-tl,.at-tr){top:3.6%;font-size:.88em}
@@ -2534,3 +2543,41 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .qk-up{position:relative;overflow:hidden}.qk-up input{position:absolute;width:1px;height:1px;opacity:0}.qk-pics{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;align-items:end}
 .qk-pics li{display:grid;gap:4px}.qk-pics small{color:var(--muted,#5b5662)}.qk-pic{width:100%;padding:0;border:0;border-radius:8px;overflow:hidden;background:none;cursor:pointer}.qk-pic img{display:block;width:100%;height:100%;object-fit:cover}
 .qk-pic.empty{border:1.5px dashed var(--line);font-size:28px;color:var(--accent)}.qk-acts{display:flex;flex-wrap:wrap;gap:4px 14px}
+/* Goodnight, Little Hero (also inside The Big Bedtime Book): words on the three wide pictures */
+.page.wide-l .wt.at-tr:has(.gnw1){left:27%;right:5%;top:4.1%;gap:.18em}.page.wide-l .wt .gnw1,.page.wide-l .wt .gnw1~p{font-size:.84em;line-height:1.42;text-wrap:balance}
+.page.wide-l .wt.at-t:has(.gnw2){left:8%;right:6%;top:5.6%;text-align:left;gap:.25em}.page.wide-l .wt .gnw2,.page.wide-l .wt .gnw2~p{font-size:.93em}
+.page.wide-l .wt.at-t:has(.gn-last){left:6%;right:6%;top:7.2%;gap:.3em}.page.wide-l .wt.at-t .gn-last{color:#a03a2c;font-size:1.35em;line-height:1.1}
+.fields>.fld-many{grid-column:1/-1}.fld-many .many-own{display:flex;gap:8px;margin-top:10px}.fld-many .many-own input{flex:1;min-width:0}.fld-many .many-own .btn{flex:none;padding:8px 18px}.fld-many .many-say{font-weight:600}
+/* The {Kid} Parade: the goose shouts in big letters, the rest talks */
+.bk-kid-parade .spread .page{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;color:#1b1a1f}
+.bk-kid-parade .spread .page p{font-weight:600;line-height:1.28}.bk-kid-parade .spread .page .wt p:not(.yell){font-size:.74em}
+.bk-kid-parade .spread .page :is(h4,p.yell){font:700 1.36em/1.08 "Bricolage Grotesque",sans-serif;letter-spacing:-.015em;color:inherit;text-wrap:balance}
+.bk-kid-parade .page .wt{left:9%;right:7%;top:5%;text-align:left;text-wrap:pretty;gap:.5em;color:#1b1a1f}
+.bk-kid-parade .page.wide-l .wt{left:7%;right:9%}
+.bk-kid-parade .spread .page .wt h4{font-size:2.1em;line-height:.96;text-align:center}.bk-kid-parade .page .wt:has(h4){top:3.2%}
+.bk-kid-parade .spread .page.pa-sky{background:#cbecf4;padding:9%;gap:.8em}.bk-kid-parade .spread .page.pa-sky h4{font-size:2.5em}
+.bk-kid-parade .spread .page .wt p.rush{font-size:.82em!important;font-weight:700;line-height:1.16}.bk-kid-parade .spread .page .wt p.big{font-size:1.12em!important;font-weight:700;line-height:1.16}.bk-kid-parade .spread .page .wt p.hand{font:700 1.5em/1.12 var(--hand)!important}.bk-kid-parade .spread .page .wt p.tight{font-size:.68em!important;line-height:1.24}
+.bk-kid-parade .ph-win>.ph-chip{left:50%}
+.bk-kid-parade .spread .page .wt p.yell.low{font-size:1.12em}.lay-name text{font-family:var(--hand);font-weight:700;fill:#2b4a9b}
+.hb-panel img,.hb-panel .hb-kid{object-position:var(--pos,50% 50%)}
+.hb-half{position:absolute;top:0;width:200%;height:100%;display:block}
+.hb-panels.bleed{padding:0;gap:0}.hb-panels.bleed .hb-panel{border:0}.hb-panels.bleed .hb-cap{left:4.5cqw;top:4.5cqw;border:.6cqw solid #1c2340}
+.hb-panels.night{background:#1c2340;align-content:center;grid-auto-rows:auto}.hb-panels.night .hb-panel{aspect-ratio:2/1;overflow:visible;border-color:#fffdf7}.hb-panels.night .hb-cap{top:auto;bottom:100%;left:0;max-width:100%;margin:0 0 4cqw -1.1cqw;font-size:4.2cqw}
+.hb-panel.bar{display:flex;flex-direction:column-reverse;justify-content:flex-end}.hb-in{position:relative;flex:1;min-height:0;display:block;overflow:hidden}.hb-panel.bar .hb-cap{position:static;max-width:none;border-right:0;font-size:3cqw}
+.hb-panel.low .hb-cap{top:auto;bottom:0;border-bottom:0;border-top:.6cqw solid #1c2340}
+/* Except: cream paper like the list on the pantry door, tomato for the rules, gray pencil for the ends */
+.bk-except .spread,.bk-except .spread .page,.book.bk-except .spread .page.os-name{background:#f3e8d0;color:#3a2519}
+.bk-except .page h4{color:#a83220}.bk-except .page .small{color:#6b4f3c}
+.bk-except .page .rule{color:#a83220}.bk-except .page .pcl{color:#5d5852}.bk-except .page .kidpen{color:#4a4640;display:inline-block;transform:rotate(-2deg)}
+.bk-except .page.wide-l .wt.at-tl{right:46%}.bk-except .page .lt .rule,.bk-except .page .wt.at-tl .rule{color:#f7ead0}.bk-except .page .wt.at-tl .pcl{color:#e9dcc0}
+.bk-except .page.wide-r .wt.at-t{left:19%;right:23%;top:15%;font-size:1.02em;text-align:left}
+.bk-except .page .wt .rest{margin:.35em 0 0;padding:0;list-style-position:inside;font-size:.5em;line-height:1.3;color:#a83220;font-weight:600}.bk-except .page .wt .rest li{margin:0 0 .3em}.bk-except .page .wt .rest i{font-family:Caveat,cursive;font-style:normal;font-weight:500;color:#5d5852;font-size:1.12em}
+/* You Stay There: white linen, dark thread, and the kitchen's orange for every noise */
+.bk-stay-there .spread,.bk-stay-there .spread .page,.book.bk-stay-there .spread .page.os-name{background:#f3f2ee;color:#35302c}
+.bk-stay-there .page h4,.bk-stay-there .page .gn-last,.bk-stay-there .page .shout{color:#c23a17}.bk-stay-there .page .small{color:#6d645c}
+.bk-stay-there .page.wide-r .wt.at-tr{left:28%;right:4%}
+.hb-bub{z-index:1}.hb-panel.bub-up .hb-bub{bottom:auto;top:5%;padding-top:1.2cqw;padding-bottom:1.2cqw}.hb-panel:not(.wide).bub-up .hb-bub{right:3%;max-width:88%}.hb-panel.bub-foot .hb-bub{left:3%;right:3%;bottom:2.5%;max-width:none;padding:.9cqw 1.6cqw;font-size:4.2cqw;text-align:center}.hb-panel.bub-foot .hb-bub::after{top:-2.9cqw;bottom:auto;left:50%;border-top-color:transparent;border-bottom:1.6cqw solid #1c2340}
+.hb-panel.sfx-foot .hb-cap~.hb-sfx{bottom:1%;right:2%;font-size:5.4cqw;transform:rotate(-3deg)}
+.bk-lost-grown-ups .page.wide-l:has(img[src*="/o2"]) .wt.at-tl{left:6.5%;right:3%;top:4%;font-size:.9em}
+.bk-lost-grown-ups .page.wide-r:has(img[src*="/o2"]) .wt.at-tr{left:8%;right:6.5%;top:4%;font-size:.9em}
+.bk-lost-grown-ups .page:has(img[src*="/o2"]) .wt p{max-width:none}

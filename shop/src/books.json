@@ -309,6 +309,10 @@
   "name": "Dad Is Six, Too",
   "price": 3999
  },
+ "except": {
+  "name": "No Jumping on the Beds, Except You",
+  "price": 3999
+ },
  "you-were-right": {
   "name": "You Were Right",
   "price": 3999
@@ -327,6 +331,10 @@
  },
  "our-bed": {
   "name": "A Short History of Our Bed",
+  "price": 3999
+ },
+ "stay-there": {
+  "name": "You Stay There, Mom",
   "price": 3999
  },
  "our-words": {
@@ -353,6 +361,10 @@
   "name": "Biscuit Can Explain the Socks",
   "price": 3999
  },
+ "kid-parade": {
+  "name": "The Kid Parade",
+  "price": 3999
+ },
  "youre-welcome": {
   "name": "You're Welcome",
   "price": 3999
@@ -371,6 +383,10 @@
  },
  "nothing-to-see": {
   "name": "There Is Nothing to See Here",
+  "price": 3999
+ },
+ "bear-smaller": {
+  "name": "Bear Is Getting Smaller",
   "price": 3999
  }
 }

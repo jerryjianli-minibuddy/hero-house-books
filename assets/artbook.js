@@ -37,8 +37,8 @@ const suit=p=>HOLD[p.b]?p.b:dress([p])[0];
 const FACE={k:"face",ratio:.82,inch:1.7,oval:true,aim:"face"};
 const mug=ctx=>{const P=window.HHPhotos&&HHPhotos.get(FACE.k);return HHArtBook.mug||(P?P.url:ctx.book.face?"":HERE+"maya.webp");};
 const MAXP=40,MAX=2*(MAXP-3);
-/* a title page, one piece a page (two a page past 37), open pages up to the printer's 24-page least, an end page and a colophon */
-const plan=n=>{const pages=Math.max(24,Math.min(MAXP,n+3+(n+3)%2)),art=pages-3,two=Math.max(0,n-art),one=n-2*two;return {pages,one,two,room:art-one-two};};
+/* a title page, one piece a page (two a page past 37), open pages up to the printer's 24-page least, an end page and a colophon. full = the pieces that leave no page open. */
+const plan=n=>{const pages=Math.max(24,Math.min(MAXP,n+3+(n+3)%2)),art=pages-3,two=Math.max(0,n-art),one=n-2*two;return {pages,one,two,room:art-one-two,full:art};};
 
 /* typed on a phone or by us, quotes print curly */
 const curl=t=>String(t==null?"":t).replace(/(^|[\s(\u201c])"/g,"$1\u201c").replace(/"/g,"\u201d").replace(/(^|[\s(\u201c])'/g,"$1\u2018").replace(/'/g,"\u2019");
@@ -57,10 +57,21 @@ const mast=(p,o)=>`<header class="ab-mast" aria-hidden="true">${oneLine("ab-time
 const letters=t=>t.replace(/&\w+;|&#\d+;|\S/g,c=>`<i>${c}</i>`).replace(/((?:<i>[^<]*<\/i>)+)/g,'<span class="w">$1</span>');
 
 function piece(p,o,ctx){
-  const t=T(p,"title",o),line=p.line?T(p,"line",o):p.when?T(p,"when",o):"",said=p.said?T(p,"said",o):"",note=p.note?T(p,"note",o):"",alt=`${t}${L(", a child's artwork",", un dibujo")}`;
-  if(ctx.style==="press"&&!p.small)return `<figure class="ab-piece" style="${vars(p,ctx)}">${mast(p,o)}<h4 class="ab-t">${t}</h4>${picture(p,o,ctx,alt)}<figcaption>${note?`<span class="ab-n">${note}</span>`:""}${said?`<em class="ab-s">${said}</em>`:""}${p.line?`<small class="ab-l">${line}</small>`:""}</figcaption></figure>`;
-  if(ctx.style==="hold"&&!p.small)return `<figure class="ab-piece" style="${vars(p,ctx)}">${figure(p,o,ctx,alt)}<figcaption><b class="ab-t">${t}</b>${said?`<em class="ab-s">${said}</em>`:""}${note?`<span class="ab-n">${note}</span>`:""}</figcaption></figure>`;
-  return `<figure class="ab-piece${p.small?" sm":""}" style="${vars(p,ctx)}">${picture(p,o,ctx,alt)}<figcaption><b class="ab-t">${t}</b>${line?`<small class="ab-l">${line}</small>`:""}${said?`<em class="ab-s">${said}</em>`:""}${note?`<span class="ab-n">${note}</span>`:""}</figcaption></figure>`;}
+  const t=T(p,"title",o),line=p.line?T(p,"line",o):p.when?T(p,"when",o):"",said=p.said?T(p,"said",o):"",note=p.note?T(p,"note",o):"",alt=t?`${t}${L(", a child's artwork",", un dibujo")}`:L("A child's artwork","Un dibujo"),
+    cap=h=>h?`<figcaption>${h}</figcaption>`:"",b=t?`<b class="ab-t">${t}</b>`:"",sa=said?`<em class="ab-s">${said}</em>`:"",no=note?`<span class="ab-n">${note}</span>`:"";
+  /* a piece with no words has no caption at all: no empty label, no gap */
+  if(ctx.style==="press"&&!p.small)return `<figure class="ab-piece" style="${vars(p,ctx)}">${mast(p,o)}${t?`<h4 class="ab-t">${t}</h4>`:""}${picture(p,o,ctx,alt)}${cap(no+sa+(p.line?`<small class="ab-l">${line}</small>`:""))}</figure>`;
+  if(ctx.style==="hold"&&!p.small)return `<figure class="ab-piece" style="${vars(p,ctx)}">${figure(p,o,ctx,alt)}${cap(b+sa+no)}</figure>`;
+  return `<figure class="ab-piece${p.small?" sm":""}" style="${vars(p,ctx)}">${picture(p,o,ctx,alt)}${cap(b+(line?`<small class="ab-l">${line}</small>`:"")+sa+no)}</figure>`;}
+
+/* The open pages of a book with fewer pieces than it holds: each one asks for something different, every other one about a piece in the book (shown small beside the words).
+   The first list has to work for any drawing, so it never says what is in it. */
+const ABOUT=[["What happened right after this? Draw it.","\u00bfQu\u00e9 pas\u00f3 justo despu\u00e9s? Dib\u00fajalo."],["Let a grown-up copy this one. Be nice about it.","Deja que un adulto copie este dibujo. No te r\u00edas mucho."],["What is just outside the edge of this picture?","\u00bfQu\u00e9 hay justo afuera de este dibujo?"],["Draw this again with your other hand.","Dibuja esto otra vez con la otra mano."],["The same picture, but one thing is enormous.","El mismo dibujo, pero con una cosa enorme."],["Somebody new walks into this picture. Who?","Alguien nuevo entra en este dibujo. \u00bfQui\u00e9n es?"],["Draw this again, as tiny as you can.","Dibuja esto otra vez, lo m\u00e1s chiquito que puedas."],["Save this page for a year. Then draw this again.","Guarda esta p\u00e1gina un a\u00f1o. Luego dibuja esto otra vez."]];
+const OPEN=[["Trace {Kid}\u2019s hand here. Write the date next to it.","Traza aqu\u00ed la mano de {Kid}. Escribe la fecha al lado."],["A grown-up draws {Kid}. {Kid} gives the grade.","Un adulto dibuja a {Kid}. {Kid} pone la calificaci\u00f3n."],["An animal nobody has met yet.","Un animal que nadie conoce todav\u00eda."],["Paste in one that came home after this book did.","Pega aqu\u00ed un dibujo que lleg\u00f3 despu\u00e9s que este libro."],["Close your eyes. Draw a horse.","Cierra los ojos. Dibuja un caballo."],["{Kid}, by {Kid}. Today\u2019s version.","{Kid}, por {Kid}. Versi\u00f3n de hoy."],["The best thing you ate this week, as big as the page.","Lo mejor que comiste esta semana, del tama\u00f1o de la p\u00e1gina."],["A map to something good.","Un mapa para llegar a algo bueno."],["One line. Don\u2019t lift the crayon until you\u2019re done.","Una sola l\u00ednea. No levantes el cray\u00f3n hasta terminar."],["A house with something wrong with it.","Una casa que tiene algo raro."],["The view from under the table.","Lo que se ve desde abajo de la mesa."],["Only circles on this page.","En esta p\u00e1gina, solo c\u00edrculos."],["A cake for someone who hates cake.","Un pastel para alguien que odia el pastel."],["Today\u2019s weather, on paper.","El clima de hoy, en papel."],["Draw someone at home without looking at the paper.","Dibuja a alguien de tu casa sin mirar el papel."],["Paste in a favorite. This page was saved for it.","Pega tu favorito. Esta p\u00e1gina lo estaba esperando."]];
+/* n open pages for these pieces. A book of one piece shows it four times at most. */
+function open(n,pcs){const out=[],most=Math.min(ABOUT.length,4*pcs.length);let a=0,b=0;
+  while(out.length<n){const pic=b>=OPEN.length||out.length%2===0&&a<most;out.push(pic?{t:"room",ask:L(...ABOUT[a%ABOUT.length]),of:pcs[a++%pcs.length]}:{t:"room",ask:L(...OPEN[b++])});}
+  return out;}
 
 /* covers: the plain one, and the looks that need their own */
 const COVERS={
@@ -75,8 +86,8 @@ const pages={
   cover(p,o,ctx){const t=fill(ctx.book.title,o);return `<div class="hb-cover ab-cover${t.length>26?" long":""}" style="${vars(p,ctx)}">${p.url||p.art?(COVERS[ctx.style]||COVERS.plain)(p,o,ctx,t,T(p,"by",o)):""}</div>`;},
   piece,
   duo(p,o,ctx){const st=ctx.style==="press"?mast(Object.assign({own:true},p.a),o):"";return `<div class="ab-duo">${st}${[p.a,p.b].map(x=>piece(Object.assign({small:true},x),o,ctx)).join("")}</div>`;},
-  room(){return `<div class="ab-room"><p>${L("Room for one more. Paste in a favorite, or draw one here.","Espacio para uno más. Pega tu favorito o dibuja uno aquí.")}</p></div>`;},
-  first(p,o,ctx){return `<div class="hb-center imprint"><h3 class="hb-booktitle">${fill(ctx.book.title,o)}</h3>${p.lines.map(l=>`<p class="hb-sub">${fill(l,o)}</p>`).join("")}</div>`;},
+  room(p,o,ctx){return `<div class="ab-room"><div class="ab-ask">${p.of?`<img src="${src(p.of,ctx)}" alt="" style="--ar:${(p.of.ar||1).toFixed(4)}" decoding="async">`:""}<p>${fill(p.ask,o)}</p></div><div class="ab-blank"></div></div>`;},
+  first(p,o,ctx){return `<div class="hb-center imprint"><h3 class="hb-booktitle">${fill(p.title||ctx.book.title,o)}</h3>${p.lines.map(l=>`<p class="hb-sub">${fill(l,o)}</p>`).join("")}</div>`;},
   inside(){return "";},
   colo(p,o){return `<div class="hb-center hb-end"><p>${L("Art by {Kid}.","Dibujos de {Kid}.").replace("{Kid}",esc(o.Kid))}</p><p class="hb-c">${L("Book design","Diseño del libro")} © ${new Date().getFullYear()} Chimney Books</p></div>`;}
 };
@@ -89,8 +100,8 @@ function build(pcs,at){
   const cnt=L(`${n} piece${n===1?"":"s"} of art`,`${n} dibujo${n===1?"":"s"}`),flat=[{t:"first",lines:["{Grade}",cnt]}];
   for(let i=0;i<pl.one;i++)flat.push(next());
   for(let i=0;i<pl.two;i++)flat.push({t:"duo",a:next(),b:next()});
-  for(let i=0;i<pl.room;i++)flat.push({t:"room"});
-  flat.push({t:"first",end:true,lines:[L("{Kid} at the end of {Grade}.","{Kid} al terminar {Grade}."),L(`${cnt}, one year, all in one place.`,`${cnt}, un año, todo en un solo lugar.`)]},{t:"colo"});
+  flat.push(...open(pl.room,pcs));
+  flat.push({t:"first",title:L("That\u2019s all for now, {Kid}.","Eso es todo por ahora, {Kid}."),lines:[L("Leave the crayons out.","No guardes los crayones.")]},{t:"colo"});
   const c=pcs[at]||pcs[0]||{},said=c.said||(pcs.find(x=>x.said)||{}).said,sp=[[{t:"back",quote:said?`\u201c${said}\u201d`.replace(/[{}]/g,""):L("A year of art, kept for good.","Un año de dibujos, para siempre."),who:said?L("{Kid}, age {Age}","{Kid}, {Age} años"):"{Grade}",own:true},Object.assign({},c,{t:"cover",own:false,title:"",said:"",by:L("{Grade}, by {Kid}, age {Age}","{Grade}, por {Kid}, {Age} años")})],[{t:"inside"},flat[0]]];
   for(let i=1;i<flat.length;i+=2)sp.push([flat[i],flat[i+1]||{t:"inside"}]);
   return {title:L("{Kid}\u2019s Year in Art","El año de {Kid} en dibujos"),styles:STYLES,pages,face:true,count:flat.length,flat,spreads:sp};}

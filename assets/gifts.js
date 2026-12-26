@@ -3761,8 +3761,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 },
 /* jobs: start */
 {
- id:"doctor-now", draft:true,
- set:"jobs",
+ id:"doctor-now", set:"jobs",
  gcopy:true,
  sibIdx:1,
  tags:["kids","parents","grandparents"],
@@ -3771,7 +3770,6 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one story",
  time:{collect:0,make:3,needs:"their name, who looks after them at home, and what's on their favorite bandages"},
  fit:{occ:["birthday","holidays","just","grandparent"],to:["child"],from:["me","family","grandkids"],ages:[3,8]},
- peek:0,
  pick:"For the one who listens to everybody's heart",
  name:"The Doctor Will See You Now",
  short:"Doctor Nora Will See You Now",
@@ -3789,6 +3787,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  inside:["One story, about five minutes read aloud","Your child as the doctor, with the name everybody uses for doctors","A sore knee that children notice long before the nurse does","The person who kisses it better at home, right when it counts","A checkup chart for the whole family","A photo on the first page, and another at the end"],
  faq:[["Does the child look like mine?","You pick a girl or a boy, and the skin. It's a drawn picture, not a portrait."],["Are there shots or anything scary?","No. There's one scraped knee, and it gets a kiss."],["Is it a book about going to the doctor?","No, your child is the doctor. If a shot is coming up, look at The One-Second Ouch."],["Do I have to add photos?","No. A spot you leave empty is left out, and our words stay in its place."],["Who writes the stories?","We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it."]],
  looks:[{Sex:"Girl",Grown:"Dad",GrownIs:"A man"},{Sex:"Boy"},{Sex:"Boy",Grown:"Dad",GrownIs:"A man"}],
+ photo:"The book Doctor Ada Will See You Now on a bedroom table beside a warm lamp, with a copy open to a photo of a girl with a toy stethoscope and the words Ada, whenever it hurts, come and find me",
  sample:{title:"Doctor {Kid} Will See You Now", caption:"Sample book. {Kid} and the family are made up. Change the details above and watch the story change.", night:true, big:true, day:true, bleed:true, spreads:[
   [{img:"cover{KidLook}",lay:"s",whole:true},{html:"<h4>Doctor {Kid} Will See You Now</h4><p class=\"small\">As told by the nurse, who runs on time.</p>"}],
   [{img:"r1{KidLook}",lay:"s",whole:true},{html:"<p>Good morning. I'm the nurse. Sit anywhere, and please don't tap on the fish.</p><p>Doctor {Kid} will be right in. {He} always runs.</p><p>I heard a bump on the front steps just now. I expect it was the mail.</p>"}],
@@ -4349,6 +4348,7 @@ Object.entries({
  "socks":{ask:"Dog You When"},
  "starts-with-u":{ask:"Kid G1 G2 Place",who:{G1:P}},
  "applause":{ask:"Grad Full G1 G2 Sib",who:{G1:P,G2:["Grandpa","Grandma","Uncle","Auntie"]}},
+ "doctor-now":{ask:"Kid Sex Skin Grown Band",who:{Grown:P}},
  "needs-something":{ask:"Kid Skin Cook Secret",who:{Cook:["Grandma","Grandpa","Mom","Dad"]}},
  "nothing-to-see":{ask:"To New From How Due"}
 }).forEach(([id,q])=>{const g=window.HHGifts.find(x=>x.id===id);if(g)g.quick={ask:q.ask.split(" "),who:q.who||{},bare:q.bare||{}};});}

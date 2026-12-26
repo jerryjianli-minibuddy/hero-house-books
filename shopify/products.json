@@ -5163,5 +5163,61 @@
     }
    ]
   }
+ },
+ {
+  "handle": "one-of-each-what",
+  "input": {
+   "title": "One of Each What?",
+   "handle": "one-of-each-what",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "mothers day gift",
+    "fathers day gift",
+    "one girl one boy",
+    "brother and sister",
+    "book"
+   ],
+   "descriptionHtml": "<p>Everybody tells their parent the same thing about them. “Oh! One of each!” So the two of them make a list to find out: one of each what?</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for ages 3 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tell us who they are.</strong> The kids' names, and what they call the parent.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>Two lines that are true only in your family</li><li>A bakery</li><li>A page for what only each of them does</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $6.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Does it say what girls do and what boys do?</strong><br>No. They make a list of what makes each of them different, and by lunch they've switched on nearly all of it.</p><p><strong>Can it be for Grandma or Grandpa?</strong><br>Yes. Type what the kids call them, and pick mom for a woman or dad for a man.</p><p><strong>Is it our real life?</strong><br>No, it's a story with your family's names in it. Your own photos and words go on the first page and at the end.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "One of Each What? | Chimney Books",
+    "description": "A personalized picture book for the mom or dad of one girl and one boy, starring both kids by name. For Mother's Day, Father's Day or a birthday. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/one-of-each.webp",
+     "alt": "The book One of Each What? on a nightstand under a lamp, a girl drawn in raspberry ink and a boy in blue-green standing back to back on its cover with a grown-up's hand on each head, and a copy open to a page inside",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

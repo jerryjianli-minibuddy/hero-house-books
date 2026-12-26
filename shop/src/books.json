@@ -400,5 +400,9 @@
  "bear-smaller": {
   "name": "Bear Is Getting Smaller",
   "price": 3999
+ },
+ "one-of-each": {
+  "name": "One of Each What?",
+  "price": 3999
  }
 }

@@ -2230,7 +2230,10 @@ html.motion-full .hs-ctas{animation:fadeUp .8s .5s var(--ease-out) both}
 .sz-book .ph-chip{display:none}
 .s-card .price small{font-weight:500;color:var(--muted);margin-left:5px}
 /* nine tabs in the header: a little closer together, so they stay on one line */
-@media (min-width:901px){.site-head .nav{gap:4px 16px}}
+/* nine links stay in one row at every size: a wider header, a shorter button on small laptops, and a row of their own on tablets */
+@media (min-width:901px){.site-head .wrap{max-width:1400px}.site-head .nav{gap:16px;flex-wrap:nowrap}.site-head .nav a{white-space:nowrap}}
+@media (min-width:901px) and (max-width:1365px){.site-head .cta-more{display:none}.site-head .nav{gap:14px}}
+@media (min-width:901px) and (max-width:1199px){.site-head .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding-bottom:10px}.site-head .nav{grid-column:1/-1;order:3;margin:0;justify-content:space-between}}
 /* Two Butterscotches: the cream paper of its drawings; the shopping list is written on the drawn sheet */
 .bk-two-mints .spread,.bk-two-mints .spread .page,.book.bk-two-mints .spread .page.os-name{background:#fdf6e4}
 .bk-two-mints .page.wide-l .wt.at-tl{right:6%}

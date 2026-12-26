@@ -2320,7 +2320,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"r18",lay:"s"},{html:`<p>"Does it still count?" asked {Parent}. "Now that I'm big?"</p><p>"It's in writing," said {Kid}.</p>`}],
   [{img:"r19",wide:"l",lay:"s"},{img:"r19",wide:"r",lay:"s"}],
   [{img:"r20",lay:"s"},{html:`<p class="rule">7. Everybody goes home on Sunday, <span class="pcl">except</span> <span class="kidpen">{Kid} and {PName}.</span></p><p>So they stayed. It took all three of them to write that one.</p>`}],
-  [{img:"r21",lay:"s"},{html:`<p>On Monday, the house was very tidy.</p><p>{Elder} stood in the pantry and read the list out loud. Nobody did the ends.</p><p>There was a little bit of pencil left.</p>`}],
+  [{img:"r21",lay:"s"},{html:`<p>On Monday, the house was very tidy.</p><p>{Elder} put the crackers back in the pantry, and read the list out loud. Nobody did the ends.</p><p>There was a little bit of pencil left.</p>`}],
   [{img:"r22",lay:"s"},{html:`<p class="rule">1. No jumping on the beds, <span class="pcl">except {Kid}</span> <span class="kidpen">and {PName}</span> <span class="pcl">and {Elder}.</span></p>`}],
   [{cls:"doing",html:`<h4>The rules at our house</h4><table><tr><th>The rule</th><th>Except</th></tr>${"<tr><td><i></i></td><td><i></i></td></tr>".repeat(7)}</table><p class="small">Pen for the rules. Pencil for the ends.</p>`},{cls:"doing",html:`<h4>Things to ask {Parent}</h4><ol><li>Which rule was the worst one?</li><li>Which one did you break, and did {Elder} ever find out?</li><li>What time was bed, really?</li><li>Is there anything you still want? {Elder} has a pencil.</li></ol>`}]
  ]}

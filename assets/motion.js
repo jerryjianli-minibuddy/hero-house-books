@@ -336,7 +336,7 @@ ready(()=>{
     const CAST=[["bedtime","#1b2540","goat-reason"],["parents","#ffd447","in-my-words"],["couples","#aebdbd","our-bed"],["family","#d9ab22","our-words"],["siblings","#cdbf9d","very-old"],["baby","#f04e23","clang"],["hard-things","#c9c6bb","best-loser"],["thanks","#1c4793","how-we-got-coach"],["pets","#d9b425","socks"],["memory","#c9bb97","two-mints"],["grandparents","#1f2a52","grandpas-stories"],["birthday","#ff6b3d","youre-welcome"],["art","#f2c230","fridge-gallery"]];
     /* the printed cover itself, edge to edge. ink = title color, at = where the title stands (t top, l top left, b bottom left), w = its width, fs = its size, bg = color behind the art, down = how far the art is moved down, tags = names written on the art. t = a cover that is only type. */
     const RED="#b3261e",FACE={"has-feet":{ink:"#1f6b3a",at:"t",fs:.1},"goat-reason":{ink:"#fff8ea",at:"l",w:36,fs:.068},"except":{ink:RED,at:"t",fs:.082},"stay-there":{ink:"#c23a17",at:"t",fs:.1},"except":{ink:RED,at:"t",fs:.082},"stay-there":{ink:"#c23a17",at:"t",fs:.1},"same-age":{ink:RED,at:"t",fs:.092},"our-bed":{ink:"#23262b",at:"t",w:72,fs:.088},"very-old":{ink:RED,at:"t",w:84,fs:.08},"best-loser":{ink:RED,at:"t",w:72,fs:.094,tags:[["Otis",31.8,82.7,-4],["Grandpa",72.5,82.7,3]]},"how-we-got-coach":{ink:"#1f2023",at:"l",w:70,fs:.1,bg:"#f5eee1",down:34},"two-mints":{ink:RED,at:"t",fs:.092},
-      "our-words":{t:"The Dictionary of the Riveras",ink:"#5a3500",bg:"#f9cf4a",at:"b",fs:.128,lab:"A to Z"},"socks":{t:"Biscuit Can Explain the Socks",ink:"#1f4fb0",bg:"#ffd640",at:"b",fs:.13,sans:1},"clang":{t:"Clang",ink:"#fff6e6",bg:"#f04e23",at:"b",fs:.22,sans:1},"youre-welcome":{ink:"#fff8ea",at:"t",fs:.105,sans:1,tags:[["Your photo",48.3,51,-3,.066]]}};
+      "our-words":{t:"The Dictionary of the Riveras",w:82,ink:"#5a3500",bg:"#f9cf4a",at:"b",fs:.128,lab:"A to Z"},"socks":{t:"Biscuit Can Explain the Socks",ink:"#1f4fb0",bg:"#ffd640",at:"b",fs:.13,sans:1},"clang":{t:"Clang",ink:"#fff6e6",bg:"#f04e23",at:"b",fs:.22,sans:1},"youre-welcome":{ink:"#fff8ea",at:"t",fs:.105,sans:1,tags:[["Your photo",48.3,51,-3,.066]]}};
     /* what the big book is for, in plain words: one line per book. A book without a line shows its forLine from gifts.js. */
     const USES={"has-feet":"Before or after a visit from far away","stay-there":"For Mother's Day, Father's Day or a birthday, with breakfast","except":"For grandparents who used to have rules, ages 4 to 8","stay-there":"For Mother's Day, Father's Day or a birthday, with breakfast","except":"For grandparents who used to have rules, ages 4 to 8","same-age":"A kid explains Dad, who has only been a dad for six years","our-bed":"For two people who share a blanket, in theory","our-words":"What everybody in your family really means","how-we-got-coach":"For the parent who said yes to coaching, with every kid's name in it","best-loser":"For kids who hate losing, and whoever has to play with them, ages 4 to 8","clang":"The baby is asleep, and the whole house is loud","socks":"Told by your own dog, about where your socks go","two-mints":"A gentle story for a child who lost a grandparent","youre-welcome":"Your photos of their year, and five monsters who say they did it all","needs-something":"Your child is the chef, and the soup is almost right","doctor-now":"Your child is the doctor, and the whole town is in the waiting room","still-up":"Jack and the Beanstalk, for a pocket full of treasure","mitten-fits":"Cinderella, for whoever comes home with one mitten","fairest":"Snow White, for whoever says it isn't fair","sit-down":"Goldilocks, for whoever never sits down at supper","uh-oh":"Sleeping Beauty, for a child who is up before everybody","terribly":"The Princess and the Pea, for a child who feels every crumb in the bed","in-the-hair":"Rapunzel, for a child who screams when the brush comes out","put-him-back":"Beauty and the Beast, for a child who liked him better before","goat-reason":"A bedtime story for ages 6 to 8, starring your child and a goat with a ladder","in-my-words":"Your child explains Mom or Dad, and we print every word","two-sides":"You both answer the same questions, and the answers never match","family-epic":"A comic about a family trip, with your names and an alligator in it","fridge-gallery":"A year of your child's drawings in one book, macaroni and all","very-old":"All your kids in one story, very old and still arguing","thank-you-coach":"A thank-you from every kid on the team","loudest-no":"A funny story for big, loud feelings, ages 3 to 7","welcome-baby":"Tells your baby what happened before they came","our-pet":"All about your dog or cat","in-loving-memory":"Everybody's memories of somebody you miss","grandpas-stories":"A grandparent's own stories, before somebody else tells them wrong","the-year-you-were":"The year your child just had, for their birthday"};
     /* before a holiday some categories come first: FIRST in season.js */
@@ -358,16 +358,16 @@ ready(()=>{
     const txt=info.querySelector(".hs-text"),[tK,tB,tS]=txt.children;
     /* pos = which book is in the middle, as a number that glides. A spring moves it, so a new target in mid-move bends the path instead of restarting it. */
     let pos=0,vel=0,target=0,soft=70,drag=null,moved=0,raf=0,last=0,cur=-1,u=300,W=1200,intro=reduce?1:0,grow=0,lit=false,over=false,inView=true,auto=!reduce,tx=0,ty=0,rx=0,ry=0;
-    /* gap = extra room around the middle book while it lies open; own = another script moves the books on (assets/inside.js) */
-    let gap=0,gapT=0,own=false;const tell=t=>stage.dispatchEvent(new CustomEvent(t));
+    /* held = the books stay where they are while somebody types a name (assets/inside.js) */
+    let held=false;const tell=t=>stage.dispatchEvent(new CustomEvent(t));
     const wrap=d=>((d+n/2)%n+n)%n-n/2,at=p=>((Math.round(p)%n)+n)%n;
-    const size=()=>{W=stage.clientWidth;const phone=W<700;u=Math.round(phone?Math.min(W*.6,290):Math.max(230,Math.min(W*.27,innerHeight*(own?.345:.385),380)));stage.style.setProperty("--u",u+"px");};
+    const size=()=>{W=stage.clientWidth;const phone=W<700;u=Math.round(phone?Math.min(W*.6,290):Math.max(230,Math.min(W*.27,innerHeight*(document.body.dataset.look?.355:.385),380)));stage.style.setProperty("--u",u+"px");};
     const say=i=>{if(i===cur)return;cur=i;const it=items[i];txt.classList.remove("in");void txt.offsetWidth;tK.textContent=it.kind;tB.textContent=it.use;tS.textContent=`See ${it.name}`;txt.href=it.href;txt.classList.add("in");books.forEach((b,k)=>b.classList.toggle("mid",k===i));tell("hs-mid");};
     /* where a book stands, d places from the middle: 1 = right next to it */
     const mix=(a,b,t)=>a+(b-a)*t,LANES=[[0,1],[.93,.6],[1.53,.46],[2.02,.38]],lane=a=>{const i=Math.min(2,Math.floor(a)),t=Math.min(1,a-i);return[mix(LANES[i][0],LANES[i+1][0],t),mix(LANES[i][1],LANES[i+1][1],t)];};
     /* a wide or enlarged book in the middle pushes the others out, so they never touch */
     const wide=items.map(it=>(SHAPE[it.id]||[1])[0]);
-    const paint=()=>{const push=items.reduce((p,_,i)=>p+Math.max(0,1-Math.abs(wrap(i-pos)))*(Math.max(0,wide[i]*(1+grow)-1)/2+gap),0);books.forEach((b,i)=>{const d=wrap(i-pos),a=Math.abs(d),side=Math.sign(d),[lx,ls]=lane(a),mid=Math.max(0,1-a),op=Math.max(0,Math.min(1,2.9-a))*(a<.5?1:Math.min(1,intro*1.4));
+    const paint=()=>{const push=items.reduce((p,_,i)=>p+Math.max(0,1-Math.abs(wrap(i-pos)))*(Math.max(0,wide[i]*(1+grow)-1)/2),0);books.forEach((b,i)=>{const d=wrap(i-pos),a=Math.abs(d),side=Math.sign(d),[lx,ls]=lane(a),mid=Math.max(0,1-a),op=Math.max(0,Math.min(1,2.9-a))*(a<.5?1:Math.min(1,intro*1.4));
         if(op<=0){b.style.visibility="hidden";return;}
         if(a<3.2)dress(b);
         const s=ls*(1+mid*grow)*(.94+.06*intro),x=side*(lx+push*Math.min(1,a))*u*intro,turn=-side*Math.min(1,a)*24+mid*ry;
@@ -379,19 +379,19 @@ ready(()=>{
       say(at(pos));};
     const loop=now=>{const dt=Math.min(.034,(now-(last||now))/1000);last=now;
       for(let k=0;k<2;k++){const h=dt/2;if(!drag){vel+=(soft*(target-pos)-2*Math.sqrt(soft)*vel)*h;pos+=vel*h;}}
-      const ease=1-Math.exp(-dt*9);intro+=(1-intro)*(1-Math.exp(-dt*3.6));grow+=((lit?.12:0)-grow)*ease;gap+=(gapT-gap)*ease;rx+=(tx-rx)*ease;ry+=(ty-ry)*ease;
-      const still=!drag&&Math.abs(target-pos)<.0006&&Math.abs(vel)<.002&&1-intro<.001&&Math.abs((lit?.12:0)-grow)<.0006&&Math.abs(gapT-gap)<.002&&Math.abs(tx-rx)+Math.abs(ty-ry)<.02;
-      if(still){pos=target;intro=1;gap=gapT;}paint();if(still){raf=0;last=0;tell("hs-still");}else raf=requestAnimationFrame(loop);};
-    const kick=()=>{if(reduce){pos=target;vel=0;grow=lit?.12:0;gap=gapT;paint();tell("hs-still");return;}if(!raf&&inView){last=0;raf=requestAnimationFrame(loop);}};
-    const go=(d,k=70)=>{soft=k;target=Math.round(target)+d;tell("hs-move");kick();},show=i=>go(Math.round(wrap(i-target)),46);
+      const ease=1-Math.exp(-dt*9);intro+=(1-intro)*(1-Math.exp(-dt*3.6));grow+=((lit?.12:0)-grow)*ease;rx+=(tx-rx)*ease;ry+=(ty-ry)*ease;
+      const still=!drag&&Math.abs(target-pos)<.0006&&Math.abs(vel)<.002&&1-intro<.001&&Math.abs((lit?.12:0)-grow)<.0006&&Math.abs(tx-rx)+Math.abs(ty-ry)<.02;
+      if(still){pos=target;intro=1;}paint();if(still){raf=0;last=0;tell("hs-still");}else raf=requestAnimationFrame(loop);};
+    const kick=()=>{if(reduce){pos=target;vel=0;grow=lit?.12:0;paint();tell("hs-still");return;}if(!raf&&inView){last=0;raf=requestAnimationFrame(loop);}};
+    const go=(d,k=70)=>{soft=k;target=Math.round(target)+d;kick();},show=i=>go(Math.round(wrap(i-target)),46);
     /* moves on by itself, slowly, until someone uses it */
-    setInterval(()=>{if(auto&&!own&&!over&&!lit&&!drag&&!document.hidden&&inView)go(1,16);},5200);
+    setInterval(()=>{if(auto&&!held&&!over&&!lit&&!drag&&!document.hidden&&inView)go(1,16);},5200);
     new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;if(inView)kick();else{cancelAnimationFrame(raf);raf=0;}})).observe(stage);
     info.querySelectorAll(".hs-arrow").forEach(b=>b.addEventListener("click",()=>{auto=false;go(+b.dataset.d);}));
     /* the book in the middle leans toward the mouse and opens its cover a little (style.css) */
     const front=e=>{const b=e.target.closest(".hs-book");return b&&books.indexOf(b)===cur;};
     stage.addEventListener("pointermove",e=>{
-      if(drag){const dx=e.clientX-drag.x,now=performance.now(),dt=Math.max(8,now-drag.t)/1000,k=dx/(u*.93);if(!moved)tell("hs-move");moved+=Math.abs(dx);pos-=k;vel=vel*.6-k/dt*.4;drag.x=e.clientX;drag.t=now;kick();return;}
+      if(drag){const dx=e.clientX-drag.x,now=performance.now(),dt=Math.max(8,now-drag.t)/1000,k=dx/(u*.93);moved+=Math.abs(dx);pos-=k;vel=vel*.6-k/dt*.4;drag.x=e.clientX;drag.t=now;kick();return;}
       if(e.pointerType!=="mouse"||reduce)return;const r=stage.getBoundingClientRect();ty=((e.clientX-r.left)/r.width-.5)*22;tx=-((e.clientY-r.top)/r.height-.5)*9;stage.classList.toggle("peek",!!front(e));kick();});
     stage.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")over=true;});
     stage.addEventListener("pointerleave",()=>{over=false;tx=ty=0;stage.classList.remove("peek");kick();});
@@ -409,7 +409,7 @@ ready(()=>{
       if(a.tagName==="BUTTON")a.addEventListener("click",()=>{light(id);off(6000);});});
     [stage,info].forEach(el=>{el.addEventListener("pointerenter",()=>clearTimeout(offT));el.addEventListener("pointerleave",()=>off(700));});
     size();paint();kick();
-    stage.hs={items,books,info,txt,go,mid:()=>cur,size:()=>({u,W}),gap:v=>{gapT=v;kick();},own:()=>{own=true;size();paint();},moving:()=>!!drag||Math.abs(target-pos)>.01,idle:()=>auto&&!over&&!lit&&!drag&&!document.hidden&&inView};tell("hs-ready");
+    stage.hs={items,books,info,go,mid:()=>cur,hold:v=>{held=v;}};tell("hs-ready");
     let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{size();paint();kick();},120);});
   }
 });

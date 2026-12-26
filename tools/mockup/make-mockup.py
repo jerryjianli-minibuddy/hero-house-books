@@ -1,5 +1,6 @@
 """Product photo for a ready-made story: puts its real cover and one real spread into the nightstand photo.
 Run: python3 tools/mockup/make-mockup.py <nightstand photo> <cover.pdf> <interior.pdf> <left page number> <out.jpg>
+To change only the open page of a photo already made: <that photo, 1152 px wide> keep <spread.png> 0 <out.jpg>, spread.png from flat-spread.mjs. The closed cover stays as it is.
 The PDFs come from tools/print/make-story-book.mjs. Needs opencv, scipy, numpy and pdftoppm.
 Points below were traced on shopify/images/goodnight-little-hero.jpg as first made (tools/mockup/nightstand.jpg)."""
 import subprocess, sys, tempfile, os
@@ -32,8 +33,11 @@ def paste(tex, top, bottom, shade):
     warp = cv2.resize(warp * a[..., None], size, interpolation=cv2.INTER_AREA); a = cv2.resize(a, size, interpolation=cv2.INTER_AREA)[..., None]
     im[y0:y1, x0:x1] = im[y0:y1, x0:x1] * (1 - a) + warp
 orig = im.copy()
-tl, tr = page(inside, left)[0], page(inside, left + 1)[0]
-b = int(.125 * 140); tl, tr = tl[b:-b, b:-b], tr[b:-b, b:-b]
+if inside.endswith('.png'):
+    flat = cv2.imread(inside); tl, tr = np.hsplit(flat, 2)
+else:
+    tl, tr = page(inside, left)[0], page(inside, left + 1)[0]
+    b = int(.125 * 140); tl, tr = tl[b:-b, b:-b], tr[b:-b, b:-b]
 gut = lambda d: 1 - .42 * np.exp(-d / .07)
 paste(tl, [(607, 384), (740, 390), (880, 408), (950, 435), (1000, 477)], [(470, 690), (600, 700), (745, 742), (820, 768), (865, 796)], lambda u, v: gut(1 - u) * .93)
 paste(tr, [(1002, 477), (1060, 448), (1140, 452), (1270, 490), (1424, 542)], [(866, 796), (935, 787), (1060, 805), (1200, 860), (1357, 921)], lambda u, v: gut(u) * (.97 - .1 * v))
@@ -41,7 +45,8 @@ paste(tr, [(1002, 477), (1060, 448), (1140, 452), (1270, 490), (1424, 542)], [(8
 quad = P((134, 572), (658, 480), (800, 905), (800, 942), (222, 1054), (205, 1030)).astype(np.int32)
 m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [quad], 255); m = cv2.GaussianBlur(m, (3, 3), 0)[..., None] / 255.
 im[:] = im * (1 - m) + orig * m
-cv, dpi = page(cover, 1, 100); h, w = cv.shape[:2]
-front = cv[int(.75 * dpi):int(-.75 * dpi), int(w / 2 + .125 * dpi):int(-.75 * dpi)]
-paste(front, [(137, 573), (311, 543), (485, 513), (659, 483)], [(209, 1030), (404, 988), (600, 947), (795, 905)], lambda u, v: (.84 + .1 * u) * (1 - .30 * np.exp(-((u - .055) / .012) ** 2)))
+if cover != 'keep':
+    cv, dpi = page(cover, 1, 100); h, w = cv.shape[:2]
+    front = cv[int(.75 * dpi):int(-.75 * dpi), int(w / 2 + .125 * dpi):int(-.75 * dpi)]
+    paste(front, [(137, 573), (311, 543), (485, 513), (659, 483)], [(209, 1030), (404, 988), (600, 947), (795, 905)], lambda u, v: (.84 + .1 * u) * (1 - .30 * np.exp(-((u - .055) / .012) ** 2)))
 cv2.imwrite(out, np.clip(im, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])

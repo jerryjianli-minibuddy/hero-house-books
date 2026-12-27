@@ -59,6 +59,23 @@ const BODIES={
  hk4:{head:[.3154,.0144,.6954,.2706],px:1393,shirt:[.4946,.4171],r:.5327},
  hk5:{head:[.1932,.0147,.6441,.277],px:1361,shirt:[.4251,.4306],r:.456},
  hk6:{head:[.289,.0147,.7935,.2763],px:1361,shirt:[.5476,.424],r:.4093},
+ tk1:{head:[.4054,.0152,.8051,.286],px:1318,shirt:[.5946,.4135],r:.5333},
+ tk2:{head:[.2974,.0149,.7011,.2798],px:1344,shirt:[.4986,.4137],r:.518,up:3},
+ tk3:{head:[.3228,.0152,.7277,.286],px:1318,shirt:[.5245,.4127],r:.5267},
+ tk4:{head:[.3555,.0152,.7098,.286],px:1318,shirt:[.5302,.4181],r:.604},
+ tk5:{head:[.3095,.0152,.8122,.286],px:1318,shirt:[.5653,.4188],r:.424},
+ tk6:{head:[.2487,.015,.7513,.2837],px:1329,shirt:[.5027,.4063],r:.4207},
+ ch1:{head:[.366,.0158,.6819,.2779],px:1328,shirt:[.5261,.436],r:.6767},
+ ch2:{head:[.3629,.107,.6371,.3421],px:1476,shirt:[.5029,.4743],r:.702,up:3},
+ ch3:{head:[.2848,.0166,.6031,.2779],px:1328,shirt:[.4417,.4383],r:.672},
+ ch5:{head:[.2821,.0173,.6923,.3145],px:1326,shirt:[.4899,.4653],r:.5587},
+ ch6:{head:[.161,.0181,.5744,.3145],px:1326,shirt:[.367,.4472],r:.5527},
+ lx1:{head:[.4132,.0152,.8081,.286],px:1318,shirt:[.6036,.431],r:.542},
+ lx2:{head:[.2968,.0149,.7017,.2796],px:1345,shirt:[.4986,.4283],r:.516,up:3},
+ lx3:{head:[.2946,.015,.6833,.2835],px:1330,shirt:[.4896,.4383],r:.5433},
+ lx4:{head:[.396,.0152,.7313,.2858],px:1319,shirt:[.5612,.439],r:.6373},
+ lx5:{head:[.2842,.0137,.668,.2567],px:1465,shirt:[.4713,.413],r:.4993,k:.9},
+ lx6:{head:[.2551,.015,.6647,.2835],px:1330,shirt:[.4621,.4391],r:.516},
  /* the coach: c = with a net of baseballs, d = for every other sport (their heads are set a little smaller than drawn) */
  dm:{head:[.393,.085,.8,.3753],px:1492,shirt:[.6011,.5302],r:.5833,k:.86},
  dw:{head:[.267,.087,.754,.3766],px:1487,shirt:[.5034,.5259],r:.4913,k:.86},
@@ -71,7 +88,10 @@ const BALL={pose:["bb1","bb2","bb3","bb4","bb5","bb6"],pack:["bb4","bb1","bb2"],
  Soccer:{pose:["sc1","sc2","sc3","sc4","sc6","sc5"],pack:["sc1","sc3","sc5"],place:"soccer-field"},
  Football:{pose:["fb1","fb2","fb3","fb4","fb5","fb6"],pack:["fb4","fb5","fb3"],place:"football-field"},
  Volleyball:{pose:["vb1","vb2","vb3","vb4","vb5","vb6"],pack:["vb5","vb3","vb1"],place:"volleyball-court"},
- Hockey:{pose:["hk1","hk2","hk3","hk4","hk5","hk6"],pack:["hk3","hk1","hk6"],place:"hockey-rink"}};
+ Hockey:{pose:["hk1","hk2","hk3","hk4","hk5","hk6"],pack:["hk3","hk1","hk6"],place:"hockey-rink"},
+ "Tackle football":{pose:["tk1","tk2","tk3","tk4","tk5","tk6"],pack:["tk6","tk1","tk5"],place:"tackle-football-field"},
+ Cheerleading:{pose:["ch1","ch2","ch3","ch5","ch6"],pack:["ch6","ch5","ch1"],place:"cheer-gym"},
+ Lacrosse:{pose:["lx1","lx2","lx3","lx4","lx5","lx6"],pack:["lx6","lx1","lx4"],place:"lacrosse-field"}};
 /* all bodies are drawn at one scale; a ball over the head makes the picture taller, not the player smaller */
 const tall=t=>t.px/1321*(t.k||1);
 /* arms and legs: one middle tone that suits any head, never very light or very dark (Jian, Dec 25). With a photo it moves a little toward the face, see tone in heads.js */

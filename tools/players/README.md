@@ -12,6 +12,8 @@ Heads are bigger than life on purpose (Jian, Dec 26: "small body big head"). `BI
 
 For hockey use `--red 240` when cutting, or the wooden sticks turn into skin.
 
+For lacrosse and cheer the sheets were prepared first (project files, `coach/players/tools/prep-three-sports.py`): wooden sticks and yellow pom-poms are too close to the skin color, shaded skin has to be one flat color, and small figures are scaled up so that everybody is about 1300 px tall. The upper quarter of the place must be empty, because the team name stands there. A pose with both arms straight out is too wide for a page.
+
 1. Two sheets of three players each, front view, flat mint background, royal blue shirts with nothing on them, light peach skin, a blank egg where the head goes; and one wide picture of the place, no people. The prompts that worked are in the project files, `coach/players/prompts.md`.
 2. Cut each sheet: `python3 tools/players/cut.py sheet.png assets/players bk1,bk2,bk3`. It prints one line per player for `BODIES`. Look at every cut player on a dark and a light color: skin, shirt, and no mint left between arm and body.
 3. Save the place as `assets/players/<sport>-<place>.webp`, 2816 px wide.

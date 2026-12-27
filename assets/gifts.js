@@ -4737,11 +4737,11 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  {id:"coach-soccer",sport:"Soccer",name:"Soccer",a:"soccer",team:"Foxes",color:"Green",season:"Fall 2026",pick:"For whoever got them to stop chasing the ball all at once. Almost."},
  {id:"coach-softball",sport:"Softball",name:"Softball",a:"softball",team:"Fireflies",color:"Purple",season:"Spring 2026",pick:"For whoever said “good eye” four hundred times and meant every one."},
  {id:"coach-flag-football",sport:"Football",name:"Flag Football",a:"flag football",team:"Geckos",color:"Red",season:"Fall 2026",pick:"For whoever drew up the play, explained the play, and watched them do a different one."},
- {id:"coach-football",sport:"Tackle football",name:"Football",a:"football",team:"Bulldozers",color:"Navy",season:"Fall 2026",pick:"For whoever checked every chin strap, every time.",draft:true},
- {id:"coach-cheer",sport:"Cheerleading",name:"Cheer",a:"cheer",team:"Sparklers",color:"Maroon",season:"Fall 2026",pick:"For whoever counts to eight and starts over.",draft:true},
+ {id:"coach-football",sport:"Tackle football",name:"Football",a:"football",team:"Bulldozers",color:"Navy",season:"Fall 2026",pick:"For whoever checked every chin strap, every time."},
+ {id:"coach-cheer",sport:"Cheerleading",name:"Cheer",a:"cheer",team:"Sparklers",color:"Maroon",season:"Fall 2026",pick:"For whoever counts to eight and starts over."},
  {id:"coach-volleyball",sport:"Volleyball",name:"Volleyball",a:"volleyball",team:"Owls",color:"Gold",season:"Fall 2026",pick:"For whoever got them to yell “mine,” one at a time."},
  {id:"coach-hockey",sport:"Hockey",name:"Hockey",a:"hockey",team:"Polar Bears",color:"Black",season:"Winter 2026",pick:"For whoever tied all those skates before the sun was up."},
- {id:"coach-lacrosse",sport:"Lacrosse",name:"Lacrosse",a:"lacrosse",team:"Otters",color:"Royal blue",season:"Spring 2026",pick:"For whoever explained the rules to every grandparent on the sideline.",draft:true}];
+ {id:"coach-lacrosse",sport:"Lacrosse",name:"Lacrosse",a:"lacrosse",team:"Otters",color:"Royal blue",season:"Spring 2026",pick:"For whoever explained the rules to every grandparent on the sideline."}];
  L.splice(L.indexOf(B)+1,0,...SP.map(x=>{const g=JSON.parse(JSON.stringify(B).replace(/a baseball coach/g,`a ${x.a} coach`)),d={Team:x.team,Season:x.season,Color:x.color};
   Object.assign(g,{id:x.id,like:B.id,name:`Thank You, ${x.name} Coach`,pick:x.pick,photo:`The book Thank You, Coach Dan with a cartoon ${x.a} team on the cover, and a copy open to two players' pages`});if(x.draft)g.draft=true;
   /* the sport is the book, so nobody is asked for it */

@@ -283,6 +283,42 @@
    ]
   ]
  },
+ "coach-football": {
+  "name": "Thank You, Football Coach",
+  "price": 3990,
+  "bulk": [
+   [
+    1,
+    2999
+   ],
+   [
+    5,
+    2799
+   ],
+   [
+    10,
+    2499
+   ]
+  ]
+ },
+ "coach-cheer": {
+  "name": "Thank You, Cheer Coach",
+  "price": 3990,
+  "bulk": [
+   [
+    1,
+    2999
+   ],
+   [
+    5,
+    2799
+   ],
+   [
+    10,
+    2499
+   ]
+  ]
+ },
  "coach-volleyball": {
   "name": "Thank You, Volleyball Coach",
   "price": 3990,
@@ -303,6 +339,24 @@
  },
  "coach-hockey": {
   "name": "Thank You, Hockey Coach",
+  "price": 3990,
+  "bulk": [
+   [
+    1,
+    2999
+   ],
+   [
+    5,
+    2799
+   ],
+   [
+    10,
+    2499
+   ]
+  ]
+ },
+ "coach-lacrosse": {
+  "name": "Thank You, Lacrosse Coach",
   "price": 3990,
   "bulk": [
    [

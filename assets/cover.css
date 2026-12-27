@@ -46,7 +46,7 @@
 .cv.bk-good-dad{background:#9bbf74;color:#1f1c1d}.cv.bk-good-dad .front h1{top:1.1in!important;color:#1f1c1d}
 .cv.bk-carry{background:#cfab83;color:#24170c}.cv.bk-carry .front h1{top:1.08in!important;color:#852f04}
 .cv.bk-disappear{background:#114b5f;color:#fff3dc}.cv.bk-disappear .front h1{top:1.1in!important}.ppg.bk-disappear .wt.at-t,.bk-disappear .ppg .wt.at-t{top:.45in}
-.cv.bk-big-bedtime{background:#1b2b50;color:#fff3dc}.cv.bk-first-big-bedtime{background:#ce543c;color:#fff3dc}
+.cv.bk-big-bedtime{background:#1b2b50 url(books/big-bedtime/field.webp) 0 0/5.125in;color:#fff3dc}.cv.bk-first-big-bedtime{background:#ce543c url(books/first-big-bedtime/field.webp) 0 0/5.125in;color:#fff3dc}
 .cv.type.bk-heard-half{background:#141a35;color:#f3ead6}.cv.type.bk-heard-half .front h1{color:#f3ead6;text-shadow:none;font-size:1.3in}.cv .dim{color:#56639f;white-space:nowrap}.cv .cvtalk{position:absolute;left:.95in;right:1.2in;top:1.35in}.cv .cvtalk p{margin:0 0 .17in;font:400 .33in/1.25 var(--story)}.cv .cvtalk i{font-style:normal;color:#44518c}.cv .cvtalk b{color:#ffd569;font-weight:600}
 .cv .front h1 small{display:block;margin-top:.16in;font:600 .3in/1.2 var(--display);letter-spacing:0}
 .cv .back{left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.3in}

@@ -4703,7 +4703,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   why:"With three kids and two bedrooms, somebody is always lucky. They just don't agree on who. The wall between the rooms is the middle of the book.",
   inside:["One story, about four minutes read aloud, best with knocking","A house cut open down the middle","One picture in a dark hall with no words at all","A last page that belongs to the parent"],
   faq:[["Our kids don't sleep like that.","It's only a story, and any family can have any rooms it likes."]],
-  sample:{coverBy:"{K2} and {K3} don't.", title:"{K1} Gets {His1} Own Room",caption:"Sample book. {Kids} and {Par} are made up. Change the names above and the book changes.",night:true,day:true,bleed:true,paper:true,photoLast:true,spreads:[
+  sample:{coverBy:"{K2} and {K3} don't.", title:"{K1} Gets {His1} Own Room",caption:"Sample book. {K1}, {K2}, {K3} and {Par} are made up. Change the names above and the book changes.",night:true,day:true,bleed:true,paper:true,photoLast:true,spreads:[
    [{img:"cover-{kk}"},{html:`<h4>{K1} Gets {His1} Own Room</h4><p class="small">{K2} and {K3} don't.</p>`}],
    W("r1-{kk}-{pg}",p(`There were two bedrooms.`,`{K1} got one, because {he1} was the only {kk}.`),p(`{K2} and {K3} got the other one.`,`"Lucky," said {K2}. "Lucky," said {K3}.`,`{Par} got the couch.`)),
    W("r2-{kk}",p(`{K1} had a door.`,`{He1} had a whole floor.`,`{He1} had a window that was nobody else's.`),p(`{K2} and {K3} had one lamp, one rug, and a line for the closet.`)),
@@ -4885,6 +4885,7 @@ Object.entries({
  "illustrator":{ask:"Kid"},
  "older-now":{ask:"Elder Giver Own Big",who:{Elder:["Mom","Dad"]}},
  "has-feet":{ask:"Kid Sex Elder Grown Skin",who:{Elder:["Grandma","Grandpa"],Grown:["Mom","Dad"]}},
+ "own-room":{ask:"Are Sib1 Sib2 Sib3 Par",who:{Par:["Mom","Dad"]}},
  "half-of":{ask:"Are Sib1 Sib2 Par",who:{Par:["Mom","Dad"]}},
  "one-of-each":{ask:"Sib1 Sib2 Par",who:{Par:["Mom","Dad"]}},
  "peanut":{ask:"Kid Sex Skin Pet PetSex Fur Dad Mom",who:{}},

@@ -5839,5 +5839,63 @@
     }
    ]
   }
+ },
+ {
+  "handle": "nora-gets-her-own-room",
+  "input": {
+   "title": "Nora Gets Her Own Room",
+   "handle": "nora-gets-her-own-room",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "mothers day gift",
+    "fathers day gift",
+    "three kids",
+    "brothers",
+    "sisters",
+    "siblings",
+    "book"
+   ],
+   "descriptionHtml": "<p>Two of them share a room. The third one gets a door, a whole floor, and nobody to laugh with in the dark. And somebody has been sleeping on the couch all this time.</p><p><strong>Hardcover, 8.5 × 8.5 in, 38 pages, for ages 4 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tell us who they are.</strong> The kids' names, and what they call the parent.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud, best with knocking</li><li>A house cut open down the middle</li><li>One picture in a dark hall with no words at all</li><li>A last page that belongs to the parent</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $6.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Our kids don't sleep like that.</strong><br>It's only a story, and any family can have any rooms it likes.</p><p><strong>Can it be for Grandma or Grandpa?</strong><br>Yes. Type what the kids call them, and pick mom for a woman or dad for a man.</p><p><strong>Is it our real life?</strong><br>No, it's a story with your family's names in it. Your own photos and words go on the first page and at the end.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Nora Gets Her Own Room | Chimney Books",
+    "description": "A personalized picture book for the mom or dad of three: one girl and two brothers, or one boy and two sisters, all by name. For Mother's Day, Father's Day or a birthday. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/own-room.webp",
+     "alt": "The book Nora Gets Her Own Room on a nightstand under a lamp, a house cut open on its cover with a girl alone in a big plum room and two boys listening at the wall, and a copy open to a page inside",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

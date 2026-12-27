@@ -1,0 +1,23 @@
+# Runs tools/site-check/guard.mjs on every pull request, on the result of the merge.
+name: Site guard
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+permissions:
+  contents: read
+concurrency:
+  group: guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  guard:
+    name: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - run: node tools/site-check/guard.mjs --base HEAD^1
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}

@@ -122,8 +122,8 @@ const TUNES={"first-star":[68.57143,"goodnight goodnight-warm big-bedtime hold-y
   "porch-light":[81.70213,"just-a-minute call-back some-left older-now half-of far-youve-come everybodys-here"],
   "kitchen-bossa":[94.42624,"one-question boring-day our-words two-sides"],
   "soft-shoe":[66.20689,"eight-oh-one pretending you-asleep not-that-much nothing-to-see from-all-of-us"],
-  "bouncing-ball":[57.31342,"everybodys-nose used-to-be-quiet one-second-ouch youre-welcome doctor-now"],
-  "tiptoe":[73.84615,"night-shift stay-there bottom-drawer fairest"],
+  "bouncing-ball":[57.31342,"everybodys-nose used-to-be-quiet one-second-ouch youre-welcome doctor-now do-it"],
+  "tiptoe":[73.84615,"night-shift stay-there bottom-drawer fairest coming-this-way"],
   "island-porch":[68.57143,"each-other not-a-hat not-monday in-my-words coach-at-home"],
   "jig-in-boots":[55.38463,"cant-find-shoe never-bremen one-of-each not-yet-hose"],
   "march-of-socks":[65.08474,"carry voted-to-keep same-age applause two-against coach-rules kid-parade"],
@@ -253,7 +253,12 @@ const VOICES={"keys-asleep":{n:19,quiet:[11]},
   "heard-half":{n:26,quiet:[]},
   "nervous-food":{n:21,quiet:[]},
   "oldest-quits":{n:18,quiet:[]},
-  "used-to-be-quiet":{n:18,quiet:[]}};
+  "used-to-be-quiet":{n:18,quiet:[]},
+  "everybodys-nose":{n:13,quiet:[]},
+  "good-dad":{n:16,quiet:[13]},
+  "nothing-to-see":{n:19,quiet:[]},
+  "one-of-each":{n:19,quiet:[]},
+  "two-mints":{n:22,quiet:[17]}};
 let readStop=null; /* only one book reads at a time */
 /* o: base = folder of the recordings, at() = pair of pages now open, total() = how many there are, go(d) = turn, named() = are the names still the sample's */
 function reader(el,id,o){

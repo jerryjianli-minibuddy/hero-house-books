@@ -26,3 +26,13 @@ Look at `shots/` yourself, every page, phone first. Things found only by eye so 
 ## One part only
 
     node tools/site-check/site-qc.mjs --only orders --ids keys-asleep,our-pet --out /tmp/x
+
+## Before every merge: guard.mjs
+
+    git fetch origin main && node tools/site-check/guard.mjs
+
+Half a second to a few seconds. It compares your checkout with main and says `STOP` when a file lost more than half of its content or is empty, a merge mark is left, a page shows code as text, loads a script twice or asks for one that doesn't exist, version numbers are mixed, or a changed script, stylesheet or data file can't be read. Run it after merging main and before pushing.
+
+GitHub runs the same check on every pull request (`.github/workflows/guard.yml`, the check is called `guard`). Merge only when it is green. A file that is smaller on purpose: `--smaller <file>` here, and a line `Smaller on purpose: <file>` in the pull request's description.
+
+Why: on December 26, 2026 the live site broke twice in one afternoon, once from merge marks on 145 pages and once from an emptied stylesheet.

@@ -364,7 +364,8 @@ function vars(g,given){
   if(g.id==="disappear")for(const k of ["A","B"]){o[k+"Img"]=man(String(o[k]).trim(),o[k+"Is"])?"dad":"mom";o.KidLook=o.Sex==="Boy"?"":"-girl";}
   if(["goat-reason","old-house","big-bedtime"].includes(g.id))o.KidLook=o.Sex==="Boy"?"":"-girl";
   /* the child is drawn as a boy; "-girl" is the other one. Whoever tucks in stands in the doorway */
-  if(g.id==="goodnight"){const t=String(o.Tuck).trim(),b=/^(Boy|Short)/.test(o.Sex);Object.assign(o,{KidLook:b?"":"-girl",DoorKey:(/\b(and|y)\b|&/i.test(t)?"both":/^(grand ?(ma|mother|mom)|granny|grammy|nana|oma|abuela|abuelita|nonna)\b/i.test(t)?"grandma":man(t,o.TuckIs||given&&given.TuckIs)?"dad":"mom")+"-"+(o.SkinKey||"light")});}
+  /* on the two darker skins the painted dark brown hair looks gray: they get their own warmer brown, umber */
+  if(g.id==="goodnight"){const t=String(o.Tuck).trim(),b=/^(Boy|Short)/.test(o.Sex);Object.assign(o,{KidLook:b?"":"-girl",HairKey:o.HairKey==="brown"&&/^(brown|deep)$/.test(o.SkinKey)?"umber":o.HairKey,DoorKey:(/\b(and|y)\b|&/i.test(t)?"both":/^(grand ?(ma|mother|mom)|granny|grammy|nana|oma|abuela|abuelita|nonna)\b/i.test(t)?"grandma":man(t,o.TuckIs||given&&given.TuckIs)?"dad":"mom")+"-"+(o.SkinKey||"light")});}
   if(g.id==="goat-reason")o.TuckImg=man(String(o.Tuck).trim(),o.TuckIs)?"dad":"mom";
   if(["has-feet","except","some-left","we-forgot","spell-it","stay-there","not-that-much"].includes(g.id)){
     const w={Girl:["she","her","hers"],Boy:["he","his","his"]}[o.Sex]||[o.Kid,o.Kid+"'s",o.Kid+"'s"];
@@ -398,7 +399,7 @@ function vars(g,given){
   if(g.id==="two-mints")o.GrownImg=/^(my\s+)?(mom|mommy|momma|mum|mummy|mam[aá]|mami|ma|mother|step-?mom|aunt|auntie|aunty|t[ií]a|titi|grandma|grandmother|grammy|grammie|granny|gram|gran|nana|nanny|nonna|abuela|abuelita|oma|sister|big sister|sis)(?![a-zà-ÿ])/i.test(o.Grown)?"m":"";
   if(g.id==="the-year-you-were")o.DryKey=`${o.Sex==="Boy"?"boy":"girl"}-${{Light:"light",Tan:"tan","Deep brown":"deep"}[o.Skin]||"brown"}-${{Black:"black",Blond:"blond",Red:"red"}[o.Hair]||"brown"}`;
   if(o.Skin!==undefined&&o.SkinKey===undefined)o.SkinKey={Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"";
-  if(g.parts&&o.Hair!==undefined&&o.HairKey===undefined)o.HairKey={Black:"black",Blond:"blond",Red:"red"}[o.Hair]||"brown";
+  if(g.parts&&o.Hair!==undefined&&o.HairKey===undefined)o.HairKey={Black:"black",Blond:"blond",Red:"red"}[o.Hair]||(g.id==="big-bedtime"&&/^(Brown|Deep brown)$/.test(o.Skin)?"umber":"brown");
   /* the newer bedtime books (bed:true in gifts.js) */
   if(g.bed){const pet={"A cat":"cat","A teddy bear":"teddy"}[o.Fourth]||"dog",clean=(t,d)=>String(t||"").replace(/["\u201c\u201d]/g,"").replace(/[.,!\s]+$/,"").trim()||d,bed=/^\d+:\d\d$/.test(o.Bed||"")?o.Bed:"8:00",[bh,bm]=bed.split(":"),HR={7:"seven",8:"eight",9:"nine"};
     Object.assign(o,{SkinKey:{Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"",PetImg:pet,TedKey:pet==="teddy"?"teddy":"",PetNose:pet==="teddy"?"Fuzzy.":"Wet.",PetWalk:pet==="teddy"?`And ${o.D} came by one foot.`:`And ${o.D}, who could walk, walked.`,BedOne:`${bh}:${bm==="30"?"31":"01"}`,bedSay:HR[bh]+(bm==="30"?" thirty":" o'clock"),Copy:"Grandma and Grandpa",CopyShort:"Grandma & Grandpa"});

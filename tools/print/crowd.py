@@ -10,7 +10,11 @@ def half(im, x):
 for n in 'booth booth-coats no-voice scoreboard'.split(): save(square(get(n)), n)
 for n in 'stadium wild snacks silent-cheer stadium-dark'.split():
     save(wide(edge(get(n))), n)
-for n, x in (('stadium-empty', .95), ('parking-lot', .9)): save(half(wide(get(n)), x), n)
+def dusk(im, k=.6, a=.17, b=.32):
+    """a darker sky behind the words: k at the top, back to the picture between a and b of the page"""
+    y = np.linspace(0, 1, im.height); t = ((y - a) / (b - a)).clip(0, 1); f = (k + (1 - k) * t * t * (3 - 2 * t))[:, None, None]
+    return Image.fromarray((np.asarray(im.convert('RGB')) * f).round().astype('uint8'))
+save(half(wide(get('stadium-empty')), .95), 'stadium-empty'); save(dusk(half(wide(get('parking-lot')), .9)), 'parking-lot')
 im = wide(get('screen')); im, m = split(im, hole(im), DARK, DARK, True); save(im, 'screen'); frame(im, m, 'screen-fr')
 # the same screen from closer by, for one page: its left edge is the dark strip beside the fold
 a, b = half(im, .985), half(m, .985); save(fill(a, b, (232, 240, 250)), 'close'); frame(a, b, 'close-fr')

@@ -1569,7 +1569,7 @@ div.ph-slot{cursor:default}
 .page.img-page .ph-slot img,.ph-slot img{display:block;width:100%;height:100%;object-fit:cover}
 .ph-slot .ph-fr{position:absolute;inset:0;object-fit:fill!important;pointer-events:none}
 .ph-win.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1em;container-type:size;color:#1d4f7c;font-family:var(--body)}
-.ph-win.empty b{font-weight:400;font-size:40cqh;line-height:.9}.ph-win.empty em{font-style:normal;font-weight:600;font-size:min(13cqw,22cqh);line-height:1.1}
+.ph-win.empty b{font-weight:400;font-size:40cqh;line-height:.9}.ph-win.empty em{font-style:normal;font-weight:600;font-size:max(11px,min(13cqw,22cqh));line-height:1.1}
 /* on a thumbnail the plus alone says it */
 @container (max-width:84px){.ph-win.empty em{display:none}}
 button.ph-slot:hover .ph-win.empty{background:#fff}
@@ -2720,3 +2720,14 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 /* print: tools/print/logo.js puts the real drawing in the same box */
 .cb-drawn{background:none!important;-webkit-mask:none!important;mask:none!important}.imprint.cb-own::after{display:none!important}
 .hb-center.imprint>.cb-foot{bottom:6.5%}.ppg .page.imprint>.cb-foot{bottom:.7in}.ppg .page.rd.imprint>.cb-foot{bottom:.9in}
+/* from the weekly check, Dec 27: boxes grow with the message in them, small photos leave the button to "Add a photo", and a panel doesn't sit on the line under it */
+:is(.ph-cards,.tm-in) textarea{field-sizing:content;min-height:calc(6lh + 24px)}
+:is(.ph-cards,.tm-in) textarea:is([rows="2"],[rows="3"]),#hint-msg,#rx-cap,#ref-msg,#biz-msg{field-sizing:content;min-height:calc(2lh + 24px)}#hint-msg,#rx-cap,#ref-msg,#biz-msg{min-height:calc(4lh + 24px)}
+.ph-cards .ph-win>.ph-chip{display:none}
+.gcopy .voice-ic{flex:none}
+.ask-band{margin-top:28px}
+.hp-shh{top:auto;left:auto;right:12px;bottom:19%}
+.cal-cover .cal-ttl b{text-wrap:balance}
+.tl-demo{margin-bottom:20px}
+#rx-form,.rx-fine,.rx-fine+*{margin-top:24px}
+.cal-nav+.notice,.cal-nav+*{margin-top:14px}

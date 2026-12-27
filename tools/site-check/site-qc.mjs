@@ -60,6 +60,8 @@ const reopen = () => reopening ||= (async () => { if (!browser.isConnected()) br
 /* All the books, hidden ones too, read the same way the site reads them */
 const GIFTS = await (async () => { const p = await browser.newPage(); await p.goto(`${ORIGIN}/index.html?draft=1`); const g = await p.evaluate(() => HHGifts.map(g => ({ id: g.id, name: g.name, price: g.price, draft: !!g.draft, team: !!g.team, fields: g.fields.map(f => ({ k: f.k, type: f.type || 'text', def: f.def === undefined ? '' : String(f.def), max: f.max || 0 })) }))); await p.close(); return g; })();
 const live = GIFTS.filter(g => !g.draft), byId = Object.fromEntries(GIFTS.map(g => [g.id, g]));
+// a hidden book without a page yet: only other hidden books link to it, so no customer gets there
+const toCome = u => { const m = /^\/gifts\/([\w-]+)\.html$/.exec(u.pathname), g = m && byId[m[1]]; return !!(g && g.draft); };
 stats.pages = PAGES.length; stats.booksLive = live.length; stats.booksHidden = GIFTS.length - live.length;
 
 const PHONE = { viewport: { width: 411, height: 780 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, DESK = { viewport: { width: 1280, height: 900 } };
@@ -106,11 +108,15 @@ async function pages() {
       await p.evaluate(() => { document.querySelectorAll('details').forEach(d => { d.open = true; }); scrollTo(0, 0); }); await p.waitForTimeout(250);
       for (const [k, d] of await p.evaluate(w => HHQC.layout(w), o.viewport.width)) add('page', rel, view, k, d);
       const f = await p.evaluate(() => HHQC.facts());
-      f.broken.filter(s => !hiddenPic(s)).forEach(s => add('page', rel, view, 'broken picture', s)); f.anchors.forEach(s => add('page', rel, view, 'link to a part of the page that is not there', s)); f.dup.forEach(s => add('page', rel, view, 'same id used twice', s));
+      // "Shipping is free" beside a price that pays shipping (the farewell and teacher pages said so for a day, Dec 27)
+      const big = await p.evaluate(() => { const e = document.querySelector('.price-big'); return e ? parseFloat(e.textContent.replace(/[^\d.]/g, '')) : 0; }); if (big && big < EXP.freeShippingFrom && /shipping is free\b/i.test(f.text)) add('page', rel, view, 'says shipping is free, but it is not', `$${big}`);
+      // the menu's #age-3 links have no spot of their own: the birthday shelf answers them, so press one of each kind and look
+      if (rel === 'index.html') for (const n of [3, 40]) { const ok = await p.evaluate(async n => { location.hash = '#age-' + n; await new Promise(r => setTimeout(r, 300)); const b = document.querySelector(`[data-turning="${n}"][aria-pressed="true"]`), d = document.querySelector('.age-dial.on .ad-n'); return n > 10 ? !!d && d.textContent == n : !!b; }, n); if (!ok) add('page', rel, view, 'birthday link in the menu does nothing', `#age-${n}`); }
+      f.broken.filter(s => !hiddenPic(s)).forEach(s => add('page', rel, view, 'broken picture', s)); f.anchors.filter(s => !/^#age-/.test(s)).forEach(s => add('page', rel, view, 'link to a part of the page that is not there', s)); f.dup.forEach(s => add('page', rel, view, 'same id used twice', s));
       words('page', rel, view, f.text);
       for (const l of f.links) if (l.seen && !/^(javascript|mailto|sms|tel):/.test(l.raw)) {
         if (l.raw === '#') { if (!l.text) add('page', rel, view, 'link that goes nowhere', '(no text)'); continue; }
-        if (l.href.startsWith(ORIGIN)) { const u = new URL(l.href), fp = path.join(ROOT, decodeURIComponent(u.pathname), u.pathname.endsWith('/') ? 'index.html' : ''); if (!fs.existsSync(fp)) add('page', rel, view, 'broken link', `${l.raw} "${l.text}"`);
+        if (l.href.startsWith(ORIGIN)) { const u = new URL(l.href), fp = path.join(ROOT, decodeURIComponent(u.pathname), u.pathname.endsWith('/') ? 'index.html' : ''); if (!fs.existsSync(fp) && !toCome(u)) add('page', rel, view, 'broken link', `${l.raw} "${l.text}"`);
           else { const m = /\/gifts\/(.+)\.html$/.exec(u.pathname), gid = m ? m[1] : u.searchParams.get('gift'); if (gid && !draftQ(rel) && (!byId[gid] || byId[gid].draft)) add('page', rel, view, 'link to a hidden or missing book', `${l.raw.slice(0, 80)} "${l.text}"`); } }
         else if (/^http/.test(l.href) && !l.href.startsWith(EXP.domain)) (stats.outsideLinks ||= {})[l.href] = rel; }
       if (view === 'computer') texts[rel] = f.text;
@@ -130,7 +136,8 @@ async function pages() {
 /* ---------- 2. every sample book, page by page ---------- */
 const ODD = ["Maximiliana-Jo", "O'Brien", 'Zoë', 'Bartholomew', 'D\'Andre', 'Guadalupe'];
 async function books() {
-  const jobs = GIFTS.filter(g => !IDS || IDS.includes(g.id)).flatMap(g => [[g.id, 'phone', 'sample'], [g.id, 'computer', 'sample'], [g.id, 'computer', 'long names'], [g.id, 'phone', 'tricky names']]); let spreads = 0;
+  // a hidden book still being drawn may have no page yet; the pages part checks that nothing links to it
+  const jobs = GIFTS.filter(g => (!IDS || IDS.includes(g.id)) && !(g.draft && !fs.existsSync(path.join(ROOT, 'gifts', g.id + '.html')))).flatMap(g => [[g.id, 'phone', 'sample'], [g.id, 'computer', 'sample'], [g.id, 'computer', 'long names'], [g.id, 'phone', 'tricky names']]); let spreads = 0;
   await pool(jobs, async ([id, view, who]) => {
     const g = byId[id], q = new URLSearchParams(g.draft ? { draft: '1' } : {}), used = [];
     if (who !== 'sample') { let i = 0; for (const f of g.fields) if (f.type === 'text') { let v = who === 'tricky names' ? ['Al', '<b>Bo</b>', "D'Andre & Zoë"][i % 3] : ODD[i % ODD.length]; i++; if (f.max) v = v.slice(0, f.max); q.set(f.k, v); used.push([f.def, v]); } }
@@ -178,7 +185,9 @@ async function orders() {
     await p.goto(`${ORIGIN}/start.html?gift=${g.id}`); await p.waitForTimeout(200);
     for (const inp of await p.locator('#st-names input:visible').all()) { const t = await inp.getAttribute('type'); if (t === 'number') { await inp.fill('6').catch(() => {}); continue; } if (t && t !== 'text') continue; const v = ['Sofia', 'Mateo', 'Ruby', 'Lincoln', 'Amara', 'Jonas'][i++ % 6]; await inp.fill(v); typed.push(v); }
     /* a row of taps with nothing picked yet, like an age that is in the title */
-    for (const t of await p.locator('#st-names .tapset:not(:has([aria-checked="true"]))').all()) if (await t.isVisible()) await t.locator('button').first().click();
+    for (const t of await p.locator('#st-names .fld:not(.fld-many) .tapset:not(:has([aria-checked="true"]))').all()) if (await t.isVisible()) await t.locator('button').first().click();
+    /* "four things from this year": tap until it has enough */
+    for (const m of await p.locator('#st-names .fld-many').all()) for (let k = 0; k < 24 && await m.isVisible() && !/^That's/.test(await m.locator('.many-say').innerText()); k++) { const t = m.locator('.tapset button[aria-pressed="false"]').first(); if (!await t.count()) break; await t.click(); }
     let ok = false;
     for (let k = 0; k < 9; k++) { const c = await cur(); if (!/Names/.test(c)) await lay(c.replace(/\s+/g, ' ')); if (/Checkout/.test(c)) { ok = true; break; }
       if (/Your book/.test(c)) { const t = await p.evaluate(() => document.getElementById('st-body').innerText + (document.querySelector('#st-title') || {}).textContent); if (typed[0] && !t.includes(typed[0])) say('typed name not on the "Your book" step', typed[0]);
@@ -270,8 +279,9 @@ async function files() {
     if (gid && !byId[gid]) a('page for a book that no longer exists'); if (/github\.io/.test(h)) a('old web address in the page');
     for (const m of h.matchAll(/(?:src|href)="([^"]+\.(?:js|css))(?:\?v=(\d+))?"/g)) { if (/^http/.test(m[1])) continue; const f = path.join(ROOT, path.dirname(rel), m[1]); if (!fs.existsSync(f)) a('missing file', m[1]); const n = path.relative(ROOT, f); ((vers[n] ||= {})[m[2] || 'none'] ||= []).push(rel); } }
   for (const [f, v] of Object.entries(vers)) if (Object.keys(v).length > 1) add('files', f, 'file', 'pages ask for different versions of the same file', Object.entries(v).map(([k, l]) => `${k}: ${l.length} page(s), e.g. ${l[0]}`).join('; '));
-  for (const g of GIFTS) if (!PAGES.includes(`gifts/${g.id}.html`)) add('files', g.id, 'file', 'book has no page');
-  const shop = path.join(ROOT, 'shopify/products.json'); if (fs.existsSync(shop)) { const list = JSON.parse(fs.readFileSync(shop)), by = Object.fromEntries(list.map(x => [x.input.title.trim().toLowerCase(), x])); for (const g of live) { const s = by[g.name.trim().toLowerCase()]; if (!s) add('files', g.id, 'file', 'live book is not in the shop list', g.name); else { const pr = s.input.variants.map(v => +v.price); if (!pr.includes(g.price)) add('files', g.id, 'file', 'price differs between site and shop list', `site $${g.price}, shop $${pr.join(', $')}`); } } }
+  for (const g of live) if (!PAGES.includes(`gifts/${g.id}.html`)) add('files', g.id, 'file', 'book has no page');
+  // Our own shop charges what this list says, so every live book is in it at the price on the page (the old Shopify list isn't kept up any more)
+  const shop = path.join(ROOT, 'shop/src/books.json'); if (fs.existsSync(shop)) { const list = JSON.parse(fs.readFileSync(shop)); for (const g of live) { const s = list[g.id]; if (!s) add('files', g.id, 'file', 'live book is not in the shop list', g.name); else if (s.price !== Math.round(g.price * 100)) add('files', g.id, 'file', 'price differs between site and shop list', `site $${g.price}, shop $${s.price / 100}`); } }
   const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, maxBuffer: 1 << 26 }).toString().split('\0').filter(Boolean); let total = 0;
   for (const f of tracked) { const fp = path.join(ROOT, f); if (!fs.existsSync(fp)) continue; const z = fs.statSync(fp).size; total += z; if (/^assets\/.*\.(webp|jpe?g|png)$/.test(f) && z > 9e5) add('files', f, 'file', 'picture file is very heavy', `${(z / 1e6).toFixed(1)} MB`);
     if (z < 2e6 && /\.(html|js|mjs|cjs|json|py|md|css|sh|csv|txt)$/.test(f)) { const s = fs.readFileSync(fp, 'utf8'), m = /(sk-ant-[\w-]{20,}|sk_live_\w{16,}|shpat_\w{20,}|AIza[\w-]{35}|gh[pousr]_\w{36}|AKIA[A-Z0-9]{16}|-----BEGIN [A-Z ]*PRIVATE KEY)/.exec(s); if (m) add('files', f, 'file', 'SECRET KEY IN THE PUBLIC FILES', m[1].slice(0, 8) + '…'); if (/^<{7} |^>{7} /m.test(s)) add('files', f, 'file', 'half-finished merge in a file'); } }

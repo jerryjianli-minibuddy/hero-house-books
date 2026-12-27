@@ -9,10 +9,11 @@ About twenty minutes. It reads this checkout, so run it on fresh `main`. Reports
 ## What it checks
 
 - **Every page** on a phone and a computer, plus 320, 768, 1024 and 1600 pixels wide: loads, no script errors, no missing pictures or broken links, nothing slides sideways, no lone word on a line, buttons that touch or overlap, text cut off, stretched or blurry pictures, boxes that make an iPhone zoom, readable colors, leftover code, the old shop name, delivery promises, ratings we don't have.
+- **Added December 27, 2026**: a message cut off inside its box, a page that says shipping is free when it isn't, leftover `{Kid}` in the order steps, shop prices against our own shop (`shop/src/books.json`), and the age buttons on the home page are really pressed. A hidden book with no page yet is left out.
 - **The book helper** (choose.html): Go pressed and Enter hit with an empty box, words it can't read and plain sentences. It must always answer, in sight.
 - **Every sample book**, hidden ones too, spread by spread, four times: our names on phone and computer, long names, tricky names. Back, Next and Full screen work, pictures load, words stay on the page, arrows stay off the words, the typed name is there and ours is gone.
 - **Words over words** (`words.log`): every live book's sample and print pages, on three widths, with long and short names, sibling books with 2 to 5 children. This is `tools/qc/qc.mjs words`, the same test a book has to pass before it goes live. A `STOP` line is a stop: fix it the same day.
-- **Ordering every live book** to the payment button: no names means no payment, the lines add up, and the total matches the approved prices in `expected.json`. Then the thank-you page.
+- **Ordering every live book** to the payment button, picking as many things as the book asks for: no names means no payment, the lines add up, and the total matches the approved prices in `expected.json`. Then the thank-you page.
 - **The number of players** in every coach and class book, every number on phone and computer: the list, the message, the pages and the checkout follow it, and names past a smaller number are kept and mentioned.
 - **Speed** on a slow phone connection, and whether pages jump while loading.
 - **Files**: titles, descriptions, share pictures, shop prices against site prices, mixed file versions, secret keys, the web address file, the search-engine setting.

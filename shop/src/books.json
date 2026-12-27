@@ -416,5 +416,9 @@
  "one-of-each": {
   "name": "One of Each What?",
   "price": 3999
+ },
+ "half-of": {
+  "name": "Half of Mom",
+  "price": 3999
  }
 }

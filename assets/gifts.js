@@ -3509,7 +3509,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   {k:"Can", must:true, max:36, label:"Something they can do now", tap:["ride a bike","swim","tie shoes","write the whole name","whistle","pump a swing"], def:"ride a bike", note:"It ends a line that starts with their name: \u201cwho can ...\u201d"},
   {k:"Food", must:true, max:28, label:"A food they tried", tap:["soup","broccoli","an olive","sushi","a mushroom","spinach"], def:"soup"},
   {k:"Liked", must:true, label:"Did they like it?", type:"select", opts:["No","Yes, one bite of it"], def:"No"},
-  {k:"Friend", max:20, label:"A friend they made", may:"none", def:"Nora", note:"A first name. Leave it empty, and {Kid} got taller instead."},
+  {k:"Friend", max:20, label:"A friend they made", may:"none", def:"Nora", note:"A first name. Leave it empty, and the book says they got taller instead."},
   {k:"Joke", max:120, label:"Their own knock-knock joke", may:true, def:"Knock knock. Who's there? Cow. Cow who? Cow on a potato.", note:"Exactly the way they tell it. The less sense it makes, the better. Left empty, we print the cow."}],
  spots:[{k:"front", ratio:.4865, air:true, inch:3.4, frame:"cover-fr", win:[55.11,29.81,25.11,51.62], must:true, eg:"eg-now", name:"The cover", note:"{Kid} in the open door. Standing up fits best, from head to shoes."},
   {k:"ded", ratio:1, inch:4.7, name:"A photo on the first page", note:"The two of you, any day this year."},

@@ -2734,3 +2734,10 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .tl-demo{margin-bottom:20px}
 #rx-form,.rx-fine,.rx-fine+*{margin-top:24px}
 .cal-nav+.notice,.cal-nav+*{margin-top:14px}
+/* What Cat?: cool paper by day, the dark blue of the pictures by night (wc-n) */
+.bk-what-cat .spread,.bk-what-cat .spread .page,.book.bk-what-cat .spread .page.os-name{background:#fbf7ed;color:#28313f}
+.bk-what-cat .page h4,.bk-what-cat .page .gn-last{color:#4d6b1c}.bk-what-cat .page .small{color:#55606f}
+.bk-what-cat .spread .page.wc-n{background:#22324f;color:#fdf3da}
+.bk-what-cat .page:has(img[src*="/w8b"]) .wt.at-b{top:51%;bottom:auto;left:10%;right:7%;text-align:left;text-wrap:wrap;font-size:.93em}
+.bk-what-cat .page.doing td{white-space:normal}.bk-what-cat .page.doing td:first-child{width:46%}
+.bk-what-cat .page:has(img[src*="/w16"]) .wt.at-t{top:16%}.bk-what-cat .page:has(img[src*="/w16"]) .wt p{font-size:.8em}

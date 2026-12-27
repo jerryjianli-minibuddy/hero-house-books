@@ -419,6 +419,7 @@ function vars(g,given){
   if(o.Kid)o.aKid=(/^(eu|ew)/i.test(o.Kid)||!/^[aeiou]/i.test(String(o.Kid).normalize("NFD"))?"a ":"an ")+o.Kid;
   /* color choices: a field with lay:"j:pj" paints letter j with the layers hero/pj-<picture>-<color>; its first choice is the color in the picture itself, unless the field has all:true (then that choice has layers too) */
   o.Lays={};g.fields.forEach(f=>{if(f.lay){const [c,p]=f.lay.split(":"),v=o[f.k];o.Lays[c]=v&&(f.all||v!==f.opts[0])&&f.opts.includes(v)?[p,v.toLowerCase().replace(/ /g,"-"),f.one]:[p,""];}});
+  if(g.id==="what-cat")o.Lays.r=["gr",GRANDS.test(o.Grown)?"gray":""];
   if(g.set==="jobs")o.Lays.g=["gr",o.Gray||"",true];   /* gray hair for a grandparent, over any skin */
   return o;
 }
@@ -643,7 +644,7 @@ function storyLays(g,o,p,base){if(p.part!==undefined&&g.parts)return storyLays(p
 /* printer's quotes: straight " and ' in a story become curly ones, also in names and in the parents' own words */
 function curly(h){let last="";return String(h).split(/(<[^>]*>)/).map((x,i)=>{if(i%2){if(!/^<\/?(i|b|em|strong|span|small|u)\b/i.test(x))last="";return x;}
   return x.replace(/&quot;|&#34;/g,'"').replace(/&#0?39;/g,"'").replace(/["']|[^"']+/g,m=>{const open=!last||/[\s(\[\u2014\u2013\u201c\u2018\u00bf\u00a1]/.test(last);if(m==='"')m=open?"\u201c":"\u201d";else if(m==="'")m=open?"\u2018":"\u2019";last=m.slice(-1);return m;});}).join("");}
-function storyHtml(g,o,h,base){if(g.nb&&!/<h4/.test(h)&&o.Kid&&/-/.test(o.Kid)&&o.Kid.length<19)o=Object.assign({},o,{Kid:o.Kid.replace(/-/g,"\u2060-\u2060")});/* a name with a hyphen stays on one line */return curly(fill(ownBits(g,o,h,base).replace(/\{(SignText|Sign2Text|Own1Text|Own2Text|SparkText|HumText|CreakText|PaneText|LookText|SignLines|Jobs|RemMid|FightText|BackText|BirdsText|SpecsText|MidText|DrawText|Draw2Text|PetText|Job1Text|Job2Text|Job3Text|ComeText|FoodTalk|FriendTalk|JokeLines|Credits|PsText|MargeText)\}/g,(m,k)=>o[k]||""),o)).replace(/\{base\}/g,base);}
+function storyHtml(g,o,h,base){if(g.nb==="all")o=Object.assign({},o,Object.fromEntries(g.fields.filter(f=>!f.opts&&/-/.test(o[f.k])&&o[f.k].length<19).map(f=>[f.k,o[f.k].replace(/-/g,"\u2060-\u2060")])));else if(g.nb&&!/<h4/.test(h)&&o.Kid&&/-/.test(o.Kid)&&o.Kid.length<19)o=Object.assign({},o,{Kid:o.Kid.replace(/-/g,"\u2060-\u2060")});/* a name with a hyphen stays on one line */return curly(fill(ownBits(g,o,h,base).replace(/\{(SignText|Sign2Text|Own1Text|Own2Text|SparkText|HumText|CreakText|PaneText|LookText|SignLines|Jobs|RemMid|FightText|BackText|BirdsText|SpecsText|MidText|DrawText|Draw2Text|PetText|Job1Text|Job2Text|Job3Text|ComeText|FoodTalk|FriendTalk|JokeLines|Credits|PsText|MargeText)\}/g,(m,k)=>o[k]||""),o)).replace(/\{base\}/g,base);}
 /* A picture page can also carry words, and one 2:1 picture can run across both pages:
    left {img:"b16",wide:"l"}, right {img:"b16",wide:"r",html:"<p>...</p>",at:"tr",ink:"dark"}. at: tl t tr bl b br. ink: dark or light. Keep faces and words out of the middle 6%. */
 /* A name set on a blank surface inside a picture (a door sign, a cup): {img:"b3",tags:[{t:"{Kid}",x:62,y:30,w:18,h:6,r:-4,ink:"#3a3340",f:"hand"}]}.

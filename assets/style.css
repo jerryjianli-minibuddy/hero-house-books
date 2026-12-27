@@ -243,6 +243,7 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 /* Crayon photos sit as framed snapshots inside the safe area, so nothing drawn on them is lost to the trim or the binding. */
 .hb-crayon .hb-photo{inset:6.5cqw;background:#fff;padding:2cqw;box-shadow:0 1.4cqw 3cqw rgba(30,30,50,.2);transform:rotate(-1deg)}
 .hb-crayon .r .hb-photo{transform:rotate(.8deg)}
+.hb-crayon .hb-hand img{box-sizing:border-box;width:70%;mix-blend-mode:normal;background:#fff;padding:2cqw;box-shadow:0 1.4cqw 3cqw rgba(30,30,50,.2);transform:rotate(-1.2deg)}
 .hb-crayon .hb-photo figcaption{left:-2.4cqw;bottom:-1.4cqw}
 
 /* Classic: white and navy, answers set in an italic serif */

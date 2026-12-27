@@ -225,21 +225,21 @@ function vars(g,given){
         "Tying their own shoes":["This knot was tied by hand. I couldn't do that.","You don't have hands.","TIES THEIR OWN SHOES","the knots","shoe"],
         "A sleepover":["A bed that nobody slept in. And another one that nobody slept in either.","It was a sleepover.","SLEEPS IN OTHER HOUSES","the sleepover","pillow"],
         "A goal, or a big game":["Grass. Mud. More mud. There was a struggle here.","There was a game here.","PLAYS TO WIN","the game","ball"],
-        "A song or a recital":["Somebody played this again and again until it was right.","I heard. I was on the ceiling.","KNOWS A WHOLE SONG","the song","music"],
+        "A song or a recital":["Somebody played this again and again until it was right.","I heard. I was on the ceiling.","KNOWS A WHOLE SONG","the song","stand"],
         "Being in a show":["Stand back. There was a crowd here, and they all clapped.","What for?","GETS CLAPPED FOR","the show","crown"],
         "A new friend":["Two of them. So there was a helper.","That's a friend.","HAS A GOOD FRIEND","the friend","bracelets"],
         "A new pet":["Hair. It isn't mine.","You don't have any.","SMELLS A LITTLE LIKE A PET","the pet","fur"],
         "A new baby":["Somebody has been up all night, and it wasn't me.","It was the baby.","HAS A BABY IN THE HOUSE","the baby","rattle"],
         "Cooking something":["Flour on the ceiling. How did it get up there?","I was there. I'd rather not say.","COOKS","the cooking","whisk"],
         "A big trip":["They were seen far away from here. That's just what I'd do.","It would take you years.","HAS BEEN A LONG WAY","the trip","suitcase"],
-        "A cast":["Something got hurt here, and somebody was brave about it.","Very.","DOESN'T GIVE UP","the cast","bandage"],
-        "Stitches":["Something got hurt here, and somebody was brave about it.","Very.","DOESN'T GIVE UP","the stitches","bandage"],
-        "Losing a game":["They lost, and they said good game. Why would anybody do that?","It's good manners.","CAN LOSE","losing nicely","piece"],
-        "Building something":["It stands up by itself. Don't lean on it.","I'm leaning on it.","BUILDS THINGS","building things","tower"],
+        "A cast":["Something got hurt here, and somebody was brave about it.","Very.","DOESN'T GIVE UP","the cast","plaster"],
+        "Stitches":["Something got hurt here, and somebody was brave about it.","Very.","DOESN'T GIVE UP","the stitches","plaster"],
+        "Losing a game":["They lost, and they said good game. Why would anybody do that?","It's good manners.","CAN LOSE","losing nicely","pawn"],
+        "Building something":["It stands up by itself. Don't lean on it.","I'm leaning on it.","BUILDS THINGS","building things","blocks"],
         "Growing out of everything":["These pants are too short. So the person we want is getting bigger.","Write that down.","KEEPS GROWING","getting taller","pants"]},
       D=manyOf(g.fields.find(f=>f.k==="Did").def),picks=manyOf(o.Did);while(picks.length<4)picks.push(D.find(x=>!picks.includes(x)));
-    const own=t=>{t=t.trim().replace(/[.!\s]+$/,"");const low=/^[A-Z][a-z]/.test(t)||/^A\s/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t;return [`Look at this. ${cap(t)}. Who does a thing like that?`,"I know who.",t.toUpperCase(),low,"bag"];},q=t=>`<p>"${t}" said Marge.</p>`;
-    picks.slice(0,4).forEach((t,i)=>{const r=T[t]||own(t),n=i+1;Object.assign(o,{["P"+n]:cap(t),["X"+n]:r[0],["N"+n]:r[2],["H"+n]:r[3],["E"+n]:r[4]});if(!i)o.MargeText=q(esc(r[1]).replace(/\.$/,","))+(r[1]==="What for?"?'<p>"That\'s what I\'d like to know," said Detective Dash.</p>':"");});
+    const own=t=>{t=t.trim().replace(/[.!\s]+$/,"");const low=/^[A-Z][a-z]/.test(t)||/^A\s/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t;return [`Look at this. ${cap(t)}. Who does a thing like that?`,"I know who.",t.toUpperCase(),low,"empty"];},q=t=>`<p>"${t}" said Marge.</p>`;
+    picks.slice(0,4).forEach((t,i)=>{const r=T[t]||own(t),n=i+1;Object.assign(o,{["P"+n]:cap(t),["X"+n]:r[0],["N"+n]:r[2],["H"+n]:r[3],["E"+n]:r[4],["F"+n]:r[4]==="empty"?"Too big|for the|bag.":" "});if(!i)o.MargeText=q(esc(r[1]).replace(/\.$/,","))+(r[1]==="What for?"?'<p>"That\'s what I\'d like to know," said Detective Dash.</p>':"");});
     const w=Math.max(...o.Kid.split(/[\s-]+/).map(x=>x.length));Object.assign(o,{KID:o.Kid.toUpperCase(),HeadEm:Math.min(1.9,31/(o.Kid.length+7)).toFixed(2),ListWrap:[1,2,3,4].some(n=>o["N"+n].length>29)?"normal":"nowrap",ListEm:Math.min(2.5,Math.max(1.45,32.5/Math.max(...[1,2,3,4].map(n=>o["N"+n].length+1)))).toFixed(2),HallFit:o.Kid.length>8?"long":"",ShoutFit:w>9?"s3":w>7?"s2":w>5?"s1":""});}
   /* But Why, {Kid}?: what happened, two reasons, and the last one, which wasn't in the book; the thing drawn beside it, its ground, and what to imagine in an empty frame */
   if(g.id==="but-why"){const T={"Putting on a jacket":["putting on a jacket. All by yourself.","Because it was cold.","Because the sun went home early.","It was tired.","sun-slippers","sky","Imagine one jacket.|Two sleeves."],

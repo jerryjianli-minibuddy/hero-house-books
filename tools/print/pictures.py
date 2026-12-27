@@ -78,6 +78,18 @@ def stickers(names, width, prefix='t-', small='stickers'):
     for n, f in names.items():
         im = Image.open(f'{d}/{f}.png').convert('RGBA'); im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 20 else 0).getbbox()); k = PX * width / 100 / max(im.size)
         save(im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS), prefix + n, 88)
+def heal(im, spots):
+    """paint out small things on a plain light ground: spots = ovals (middle x, middle y, half width, half height) in hundredths of a page; each is filled smoothly from the light part of its rim, never from a drawn line"""
+    a = np.asarray(im.convert('RGB')).astype(np.float32); u = PX / 100
+    for x, y, rx, ry in spots:
+        x0, y0, x1, y1 = (round(v * u) for v in (x - rx - 1, y - ry - 1, x + rx + 1, y + ry + 1)); c = a[y0:y1, x0:x1]; Y, X = np.mgrid[y0:y1, x0:x1] / u; m = ((X - x) / rx) ** 2 + ((Y - y) / ry) ** 2 < 1; r = max(1, PX // 700)
+        dark = N.binary_dilation((c.min(2) < 200) & ~m, iterations=r); w = (~m & ~dark).astype(np.float32); f = np.zeros_like(c); got = np.zeros(m.shape, bool)
+        for s in (2 * r, 5 * r, 12 * r, 30 * r, 90 * r):  # near the rim its own color, further in a wider mean
+            d = N.gaussian_filter(w, s); new = (d > .02) & ~got; f[new] = (N.gaussian_filter(c * w[..., None], (s, s, 0)) / np.maximum(d, 1e-6)[..., None])[new]; got |= new
+        f = np.where((w > 0)[..., None], c, f)
+        for _ in range(60): f = np.where((w > 0)[..., None], c, N.gaussian_filter(f, (2 * r, 2 * r, 0)))
+        a[y0:y1, x0:x1] = np.where(m[..., None], f, c)
+    return Image.fromarray(a.clip(0, 255).astype('uint8'))
 def quiet(im, boxes, keep=.25, lift=0):
     """behind words: small drawn things paler and, with lift, the ground lighter; boxes in hundredths of a page, with soft edges"""
     a = np.asarray(im).astype(np.float32)

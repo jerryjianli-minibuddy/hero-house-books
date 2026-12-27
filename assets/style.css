@@ -2459,7 +2459,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .pl-face{position:relative;display:block}.pl-face>*{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tm-al{position:absolute;inset:-2cqw;background:linear-gradient(color-mix(in srgb,var(--tc) 15%,#fff) 84%,color-mix(in srgb,var(--tc) 40%,#fff) 84%)}
 .tm-alp{position:absolute;bottom:7cqw}.a>.tm-alp{left:calc(var(--x) + 2cqw)}.b>.tm-alp{right:calc(var(--x) + 2cqw)}.tm-alp .ph-own{height:auto}.tm-alp .ph-chip{top:auto;bottom:-1cqw;right:auto;left:50%;transform:translateX(-50%)}
-.tm-alt{position:absolute;top:11cqw;bottom:8cqw;width:46cqw;overflow:hidden;padding:0 4cqw;box-sizing:content-box;display:flex;flex-direction:column}.a>.tm-alt{right:4.5cqw}.b>.tm-alt{left:4.5cqw}
+.tm-alt{position:absolute;top:11cqw;bottom:8cqw;width:44.5cqw;overflow:hidden;padding:0 4cqw;box-sizing:content-box;display:flex;flex-direction:column}.a>.tm-alt{right:4.5cqw}.b>.tm-alt{left:4.5cqw}
 .tm .tm-alt h4{font-size:calc(8.8cqw*var(--k,1));color:var(--td);margin:.6cqw 0 calc(2cqw*var(--k,1))}.tm-alt .tm-why{font-size:calc(4.1cqw*var(--k,1))}
 .tm-bub{position:relative;background:#fff;border:.75cqw solid #1c1c26;border-radius:6cqw;padding:calc(3.4cqw*var(--k,1)) 4.4cqw;color:#1c1c26}.tm-alt .tm-bub{margin-top:calc(4.5cqw*var(--k,1))}
 .tm .tm-bub p{font-family:var(--hand);font-weight:700;font-size:calc(6.1cqw*var(--k,1));line-height:1.08;text-wrap:pretty;overflow-wrap:break-word}
@@ -2473,7 +2473,10 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .tm-says li{display:flex;align-items:center;gap:5.4cqw}.tm-says li.b{flex-direction:row-reverse}.tm-sayh{flex:none;width:calc(13cqw*var(--k,1))}.tm-says .tm-bub{flex:0 1 auto;border-width:.6cqw;border-radius:4.6cqw;padding:calc(2cqw*var(--k,1)) 3.6cqw}.tm .tm-says .tm-bub p{font-size:calc(5.2cqw*var(--k,1))}.tm-says b{font-family:var(--story);font-weight:600;font-size:calc(3.3cqw*var(--k,1));display:block;margin-top:.5cqw}
 .pl-pick{margin:0 0 6px}.pl-pick summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:#1d4f7c}.pl-pick summary::before{content:"+";font-size:18px}.pl-pick[open] summary::before{content:"−"}.pl-heads{display:flex;flex-wrap:wrap;gap:6px}
 .pl-heads button{width:52px;height:56px;padding:4px;border:2px solid transparent;border-radius:12px;background:#eef3ea;display:grid;place-items:center;cursor:pointer}.pl-heads .pl-face{height:44px}.pl-heads button[aria-pressed=true]{border-color:var(--ink)}
-.ph-own:has(.pl-open) .ph-chip{display:none}.pl-face.wait{opacity:.5;overflow:hidden;border-radius:50%}
+.ph-own:has(.pl-open) .ph-chip{display:none}
+.pl .pl-re{background:none;border:0;padding:0;margin:0;display:block;cursor:pointer;z-index:2}.pl-re svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}.pl-re circle{fill:#fffdf7;stroke:#1d4f7c;stroke-width:2.5}.pl-re path{fill:#1d4f7c}.pl-re:hover circle{fill:#e6f0f8}.pl-re:focus-visible{outline:3px solid #1d4f7c;outline-offset:2px;border-radius:45%}
+.tm-num{white-space:nowrap;color:var(--td)}.tm-num .hb-tap{font-weight:700}.ph-drop{display:block;margin:2px auto 0;min-height:40px}
+.tm-count{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--cream)}.tm-count label{display:flex;align-items:center;gap:10px;font-weight:600}.tm-count select{min-height:44px;min-width:76px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:600 16px/1.2 var(--body);color:var(--ink)}.tm-count small{color:var(--muted)}.hb-fs .tm-count{display:none}.pl-face.wait{opacity:.5;overflow:hidden;border-radius:50%}
 .tm-coach{margin:0 0 14px}.tm-coach[hidden],[data-plpick][hidden]{display:none}.tm-coach .tm-in{align-content:start}.tm-coach p{margin:0}
 @media(forced-colors:active){.pl i,.pl-face i{forced-color-adjust:none}}
 .tm-alp .ph-chip{white-space:nowrap}.s>.tm-alp .ph-chip{font-size:max(9px,2.5cqw);padding:1cqw 2cqw;bottom:-2cqw}.ph-own:has(.pl-squad.one)>.ph-chip{top:1.5cqw;right:1.5cqw}

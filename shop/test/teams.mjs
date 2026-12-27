@@ -30,7 +30,7 @@ ok((await call('PUT',P+'/photo',ben.key,jpg())).s===404,'nor the photo');
 ok((await call('PUT',P+'/photo',ana.key,new Uint8Array(500))).s===415,'not a picture');ok((await call('PUT',P+'/photo',ana.key,jpg(9*1048576))).s===413,'too big');
 ok((await call('PUT',P+'/photo',ana.key,jpg(3000))).s===200,'photo in');ok((await call('GET',P+'/photo',ana.key)).b.length===3000,'and back');ok((await call('GET',P+'/photo',t.join)).s===404&&(await call('GET',P+'/photo',ben.key)).s===404&&(await call('GET',P+'/photo')).s===404,'only for her family');
 ok((await call('GET',P+'/photo',t.owner)).b.length===3000,'and the team parent');ok(await stored()===1,'one file');await call('PUT',P+'/photo',ana.key,jpg(3100));ok(await stored()===1,'a new photo takes the old one\'s place');
-ok((await call('PUT',P,ana.key,{name:'Anna',words:{q:'Hi'},look:'g1a'})).s===200&&(await call('GET',P,ana.key)).j.photo>0,'words change, the photo stays');
+ok((await call('PUT',P,ana.key,{name:'Anna',words:{q:'Hi',j:'#4a21'},look:'g1a'})).s===200&&(await call('GET',P,ana.key)).j.photo>0,'words change, the photo stays');
 /* the team parent */
 let all=(await call('GET',A+'/all',t.owner)).j;ok(all.players.length===4&&all.players.filter(p=>p.in).length===3&&all.players[0].key===ana.key&&all.players[2].key===null&&all.join===t.join,'the team parent sees everything');
 await call('PUT',A+'/players/3',t.owner,{name:'Cyrus'});all=(await call('GET',A+'/all',t.owner)).j;ok(all.players[2].name==='Cyrus'&&!all.players[2].in,'fixing a name does not fill in the page');

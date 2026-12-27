@@ -74,7 +74,7 @@ function pick(slot,done){const i=document.createElement("input");i.type="file";i
 let dlg=null;
 /* the outline of the egg, 100 wide */
 const eggLine=(()=>{const l=[];for(const m of [1,-1])for(let i=0;i<=40;i++){const v=.02+.96*(m>0?i/40:1-i/40);l.push(`${(50+m*100*egg(v)).toFixed(1)} ${(100*v).toFixed(1)}`);}return `M${l.join("L")}Z`;})();
-async function open(slot,file,crop,done){
+async function open(slot,file,crop,done,drop){
   if(dlg)return;const d=dlg=document.createElement("dialog");const HEAD=slot.aim==="head";d.className="ph-dlg"+(slot.oval?" oval":"")+(HEAD?" hd":"");d.setAttribute("aria-label",L("Fit your photo","Acomoda tu foto"));
   d.innerHTML=`<form method="dialog" class="ph-in"><header><b>${L("Fit your photo","Acomoda tu foto")}</b><button type="button" class="ph-x" data-a="close" aria-label="${L("Cancel","Cancelar")}">×</button></header>
    <div class="ph-stage" tabindex="0" role="application" aria-label="${L("Drag to move the photo. Arrow keys move it, plus and minus zoom.","Arrastra para mover la foto. Las flechas la mueven, más y menos la acercan.")}"><img alt="" draggable="false"><i></i>${HEAD?`<svg viewBox="0 0 100 100" aria-hidden="true"><path class="o" d="M0 0H100V100H0Z${eggLine}"/><path class="l" d="${eggLine}"/></svg>`:""}</div>
@@ -83,12 +83,13 @@ async function open(slot,file,crop,done){
    <div class="ph-tools"><span aria-hidden="true">−</span><input type="range" min="0" max="100" value="0" aria-label="Zoom"><span aria-hidden="true">+</span><button type="button" class="btn ghost" data-a="turn">${L("Turn","Girar")}</button></div>
    ${HEAD?`<label class="ph-tools ph-tilt"><small>Tilt</small><input type="range" min="-60" max="60" value="0" step="1" aria-label="Tilt the face"></label>`:""}
    <p class="ph-say" aria-live="polite"></p>
+   ${drop?`<button type="button" class="linkish ph-drop" data-a="drop">${L("Take this photo out","Quitar esta foto")}</button>`:""}
    <footer><button type="button" class="btn ghost" data-a="other">${L("Pick another","Escoger otra")}</button><button type="button" class="btn" data-a="ok">${L("Use this photo","Usar esta foto")}</button></footer></form>`;
   document.body.append(d);d.showModal();
   const st=d.querySelector(".ph-stage"),pic=st.querySelector("img"),zr=d.querySelector("input[type=range]"),say=d.querySelector(".ph-say"),okb=d.querySelector('[data-a="ok"]'),R=slot.ratio;
   const P=new Map();let im=null,rot=0,z=1,cx=.5,cy=.5,most=slot.aim?14:5,tm=null,busy=false,mine=file,round=false,tilt=0,less=1,made=null,turn=0;
   const tr=d.querySelector(".ph-tilt input"),help=d.querySelector(".ph-help"),now=d.querySelector(".ph-now img");
-  const fit=()=>{const m=getComputedStyle(d.querySelector(".ph-in")),w=d.clientWidth-parseFloat(m.paddingLeft)-parseFloat(m.paddingRight),h=Math.max(150,innerHeight-((innerWidth<560?330:380)+(HEAD?125:0)));const bw=Math.floor(Math.min(w,h*R));st.style.width=bw+"px";st.style.height=Math.round(bw/R)+"px";};
+  const fit=()=>{const m=getComputedStyle(d.querySelector(".ph-in")),w=d.clientWidth-parseFloat(m.paddingLeft)-parseFloat(m.paddingRight),h=Math.max(150,innerHeight-((innerWidth<560?330:380)+(HEAD?125:0)+(drop?44:0)));const bw=Math.floor(Math.min(w,h*R));st.style.width=bw+"px";st.style.height=Math.round(bw/R)+"px";};
   /* the crop: cx, cy is its middle and z how far in; z 1 is the largest crop that fits the photo */
   const rect=()=>{const [W,H]=turned(im,rot),bw=Math.min(W,H*R)/z,w=bw/W,h=bw/R/H;if(round){cx=Math.max(0,Math.min(1,cx));cy=Math.max(0,Math.min(1,cy));return {x:cx-w/2,y:cy-h/2,w,h,rot,oval:true,tilt};}cx=Math.max(w/2,Math.min(1-w/2,cx));cy=Math.max(h/2,Math.min(1-h/2,cy));return {x:cx-w/2,y:cy-h/2,w,h,rot};};
   const lay=()=>{if(!im)return;const c=rect(),[W,H]=turned(im,rot),bw=st.clientWidth,k=bw/(c.w*W);
@@ -127,6 +128,7 @@ async function open(slot,file,crop,done){
   addEventListener("resize",size);d.addEventListener("close",shut);d.addEventListener("submit",e=>e.preventDefault());
   d.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
     if(a==="close")shut();
+    else if(a==="drop"){shut();drop();}
     else if(a==="turn"&&im){rot=(rot+90)%360;[cx,cy]=[1-cy,cx];lay();}
     else if((a==="cut"||a==="egg")&&im){if((a==="egg")===round)return;const c=rect(),h=made&&made.im===im&&made.key===JSON.stringify(c)&&made.head;
       if(a==="egg"){if(h&&h.fit)fitTo(h.fit,c);set(true);}else{const k=await aimHead(im).catch(()=>null);if(dlg!==d||!round)return;tilt=0;set(false);if(k&&!rot){const [W,H]=turned(im,rot);cx=k.x+k.w/2;cy=k.y+k.h/2;z=Math.max(1,Math.min(most,Math.min(W,H)/W/k.w));}else z=Math.max(1,z*.62);}lay();}
@@ -156,7 +158,7 @@ window.HHPhotos={faces:see,egg,peek,bring,use,swap,stash,unstash,pick,cropCanvas
   /* now: the words the page shows when the parent hasn't written any */
   write(slot,now){write(slot,now,t=>this.setWords(slot,t));},
   /* tap on a spot: a new photo, or the same one opened again to move it */
-  tap(slot){const p=S.pics[slot.k];p?open(slot,p.file,p.crop,put(slot.k)):pick(slot,put(slot.k));},
+  tap(slot){const p=S.pics[slot.k];p?open(slot,p.file,p.crop,put(slot.k),()=>this.remove(slot.k)):pick(slot,put(slot.k));},
   change(slot){pick(slot,put(slot.k));},
   /* several photos picked at once (assets/quick.js): no cropper opens, the largest crop goes in and a tap on the photo moves it */
   async place(slot,file){const im=await load(file),R=slot.ratio,W=im.naturalWidth,H=im.naturalHeight,bw=Math.min(W,H*R),w=bw/W,h=bw/R/H,cy=H*R>W*1.15?.38:.5,crop={x:(1-w)/2,y:Math.max(0,Math.min(1-h,cy-h/2)),w,h,rot:0},v=check(im,crop,slot);

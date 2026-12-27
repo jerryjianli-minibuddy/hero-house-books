@@ -2756,13 +2756,14 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .ppg.big-words.bk-peanut .spread .page.pr-w{font-size:calc(.805in*var(--fit,1))}
 .bk-peanut .page.pr-w p{margin:0;line-height:1.22;text-wrap:pretty}
 .bk-peanut.big-words .spread .page p.pr-k.pr-k{font:700 1.8em/.95 var(--display);letter-spacing:-.03em;color:#ffe08a;white-space:nowrap}
-.bk-peanut.big-words .spread .page p.pr-k.pr-k.k2{font-size:2.25em}.bk-peanut.big-words .spread .page p.pr-k.pr-k.k3{font-size:2.4em}
-.bk-peanut.big-words .spread .page p.pr-k.pr-k.k3a{font-size:1.6em}.bk-peanut.big-words .spread .page p.pr-k.pr-k.k3a span{font-size:1.32em;padding-left:.12em}.bk-peanut.big-words .spread .page p.pr-k.pr-k.k4{font-size:2.5em}
+.bk-peanut.big-words .spread .page p.pr-k.pr-k.k2{font-size:2.1em}.bk-peanut.big-words .spread .page p.pr-k.pr-k.k3{font-size:2.25em}
+.bk-peanut.big-words .spread .page p.pr-k.pr-k.k3a{font-size:1.6em}.bk-peanut.big-words .spread .page p.pr-k.pr-k.k3a span{font-size:1.32em;padding-left:.12em}.bk-peanut.big-words .spread .page p.pr-k.pr-k.k4{font-size:2.35em}
 .bk-peanut.big-words .page.img-page .wt{font-size:calc(4.75cqi*var(--fit,1))}
 .ppg.big-words.bk-peanut .spread .page.img-page .wt{font-size:calc(.805in*var(--fit,1))}
+.bk-peanut .pr-one{white-space:nowrap}
 .bk-peanut .page .wt:has(.k1){top:auto;bottom:9%;left:7%;right:45%;text-align:left}.bk-peanut.big-words .spread .page p.pr-k.pr-k.k1{font-size:1.75em}
-.bk-peanut .page .wt:has(.k3a){top:2.6%;left:5%;right:3%;text-align:left}
-.bk-peanut .page .wt:has(.k5){top:3.4%;left:36%;right:3.2%;text-align:right}.bk-peanut.big-words .spread .page p.pr-k.pr-k.k5{font-size:2.5em}
-.bk-peanut .page .wt:has(.kl){top:1.7%;left:4%;right:1.2%;text-align:right}.bk-peanut .page .wt:has(.kr){top:1.7%;left:1.2%;right:4%;text-align:left}
-.bk-peanut.big-words .spread .page p.pr-k.pr-k:is(.kl,.kr){font-size:3.35em;line-height:.9;letter-spacing:.01em}
+.bk-peanut .page .wt:has(.k3a){top:4.3%;left:5%;right:3%;text-align:left}
+.bk-peanut .page .wt:has(.k5){top:3.4%;left:36%;right:3.2%;text-align:right}.bk-peanut.big-words .spread .page p.pr-k.pr-k.k5{font-size:1.75em}
+.bk-peanut .page .wt:has(.kl){top:3.6%;left:4%;right:1.2%;text-align:right}.bk-peanut .page .wt:has(.kr){top:3.6%;left:1.2%;right:4%;text-align:left}
+.bk-peanut.big-words .spread .page p.pr-k.pr-k:is(.kl,.kr){font-size:2.62em;line-height:.9;letter-spacing:.025em}
 .bk-peanut .page.imprint:not(.os-name) h4{font-size:1.9em}.bk-peanut .page.imprint:not(.os-name) .small{font-size:1.02em}

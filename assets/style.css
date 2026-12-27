@@ -2769,3 +2769,11 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-what-cat .wc-one{white-space:nowrap}
 .bk-what-cat .page:not(.wide-l,.wide-r)>.lay-box:has(.ph-slot){position:absolute;left:0;top:50%;height:auto;aspect-ratio:1;transform:translateY(-50%)}
 .bk-what-cat .page.wc-w p.wc-hush{font-size:.66em;text-align:center}
+/* Nora Gets Her Own Room: cream paper, plum and olive; the bare wall in the middle stays free */
+.bk-own-room .spread,.bk-own-room .spread .page,.book.bk-own-room .spread .page.os-name{background:#fbf3df;color:#3a2a22}
+.bk-own-room .page h4,.bk-own-room .page .gn-last{color:#6b2f5b}.bk-own-room .page .small{color:#5c4a3e}
+.bk-own-room .page.wide-l .wt.at-t{left:7%;right:12%}.bk-own-room .page.wide-r .wt.at-t{left:12%;right:7%}
+.bk-own-room .page.wide-l:has(img[src*="/r3-"]) .wt.at-t,.bk-own-room .page.wide-l:has(img[src*="/r13-"]) .wt.at-t,.bk-own-room .page.wide-l:has(img[src*="/r2-"]) .wt.at-t{left:6%;right:52%;text-align:left}
+.bk-own-room .page.wide-l:has(img[src*="/r2-"]) .wt.at-t{right:44%}
+.bk-own-room .page:has(img[src*="/r1-"]) .wt.at-t{top:5%}
+.bk-own-room .page.doing{justify-content:flex-start;padding-top:9%}.bk-own-room .page.doing .small{color:#3a2a22}

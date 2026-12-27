@@ -4612,6 +4612,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  /* skin layer (hero/sk-<picture>-tan.webp) on every picture page but the ones without people */
  const withSkin=(none,spreads)=>spreads.map(sp=>sp.map(p=>p.img&&!none.includes(p.img)?{...p,lay:"s"}:p)),
   W=(img,l,r,at,ink)=>[{img,wide:"l",html:l,at:at||"t",ink:ink||"dark"},{img,wide:"r",html:r,at:at||"t",ink:ink||"dark"}],
+  lightL=([l,r])=>[{...l,ink:"light"},r],
   lightR=([l,r])=>[l,{...r,ink:"light"}],   /* the right page is dark */
   p=(...a)=>a.map(x=>`<p>${x}</p>`).join(""),
   lines=n=>`<table>${`<tr><td style="width:100%"><i></i></td></tr>`.repeat(n)}</table>`,
@@ -4694,18 +4695,18 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   back:"Two bedrooms. Three kids. One wall, and a lot of knocking.",
   forLine:"From three kids, one of them the only girl or the only boy",
   tagline:"Two of them share a room. The third one gets a door, a whole floor, and nobody to laugh with in the dark. And somebody has been sleeping on the couch all this time.",
-  priceNote:"Hardcover, 8.5 × 8.5 in, one story with all three names",
+  priceNote:"Hardcover, 8.5 × 8.5 in, 38 pages, one story with all three names",
   fields:[{k:"Are",label:"The kids are",type:"select",opts:["Two brothers and a sister","Two sisters and a brother"],def:"Two brothers and a sister"},{k:"Sib1",label:"The only girl, or the only boy",def:"Nora"},{k:"Sib2",label:"One of the other two",def:"Sam"},{k:"Sib3",label:"And the other one",def:"Theo"},...PAR],
   spots:spots("All three of them in one place, preferably a small one.","For {Par}, who has never had {phis} own room.","Knock any time."),
   end:{k:"end",title:"Everybody in one room"},
   why:"With three kids and two bedrooms, somebody is always lucky. They just don't agree on who. The wall between the rooms is the middle of the book.",
   inside:["One story, about four minutes read aloud, best with knocking","A house cut open down the middle","One picture in a dark hall with no words at all","A last page that belongs to the parent"],
   faq:[["Our kids don't sleep like that.","It's only a story, and any family can have any rooms it likes."]],
-  sample:{title:"{K1} Gets {His1} Own Room",caption:"Sample book. {Kids} and {Par} are made up. Change the names above and the book changes.",night:true,day:true,bleed:true,spreads:[
+  sample:{coverBy:"{K2} and {K3} don't.", title:"{K1} Gets {His1} Own Room",caption:"Sample book. {Kids} and {Par} are made up. Change the names above and the book changes.",night:true,day:true,bleed:true,paper:true,photoLast:true,spreads:[
    [{img:"cover-{kk}"},{html:`<h4>{K1} Gets {His1} Own Room</h4><p class="small">{K2} and {K3} don't.</p>`}],
-   W("r1-{kk}-{pp}",p(`There were two bedrooms.`,`{K1} got one, because {he1} was the only {kk}.`),p(`{K2} and {K3} got the other one.`,`"Lucky," said {K2}. "Lucky," said {K3}.`,`{Par} got the couch.`)),
+   W("r1-{kk}-{pg}",p(`There were two bedrooms.`,`{K1} got one, because {he1} was the only {kk}.`),p(`{K2} and {K3} got the other one.`,`"Lucky," said {K2}. "Lucky," said {K3}.`,`{Par} got the couch.`)),
    W("r2-{kk}",p(`{K1} had a door.`,`{He1} had a whole floor.`,`{He1} had a window that was nobody else's.`),p(`{K2} and {K3} had one lamp, one rug, and a line for the closet.`)),
-   W("r3-{kk}",p(`{K1} shut the door.`,`<i>Click.</i>`,`It was such a good click that {he1} did it again.`),p(`"Move your foot," said {K2}.`,`"That's your foot," said {K3}.`)),
+   lightL(W("r3-{kk}",p(`{K1} shut the door.`,`<i>Click.</i>`,`It was such a good click that {he1} did it again.`),p(`"Move your foot," said {K2}.`,`"That's your foot," said {K3}.`))),
    [{img:"r4-{kk}",wide:"l",html:p(`Then it was dark.`,`Through the wall came a thump. Then {K2}, laughing. Then {K3}.`),at:"t",ink:"light"},{img:"r4-{kk}",wide:"r"}],
    W("r5-{kk}",p(`{K1} knocked on the wall.`,`"What's so funny?"`),p(`"Nothing!" said {K2}.`,`"You had to be here," said {K3}.`),"t","light"),
    W("r6-{kk}",p(`{K1} laughed, to see what it was like.`,`It was like one person laughing in a room.`),p(`"I wish I had a door," said {K2}.`,`"I wish I had a floor," said {K3}.`),"t","light"),
@@ -4716,9 +4717,9 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
    W("r11-{kk}",p(`"Yours has a floor," said {K2}.`,`"Yours has a door," said {K3}.`),p(`"Yours has you two in it," said {K1}.`,`So they went to that one.`),"t","light"),
    W("r12-{kk}",p(`There were three of them in one bed.`,`There was a thump.`),p(`Then {K2}, laughing. Then {K3}. Then {K1}.`),"t","light"),
    [{html:`<p>What was so funny?</p>`},{html:`<p>You had to be there.</p>`}],
-   W("r13-{kk}",p(`In the morning {K1} went back for {his1} slippers.`,`The door was closed.`),p(`There was a sign on it.`)),
-   [{img:"r14"},{html:`<p class="shout">{PP}'S ROOM</p>`}],
-   W("r15-{kk}-{pp}",p(`They knocked.`,`"{Par}?" said {K1}. "Are you in there?" said {K2}. "What are you doing?" said {K3}.`),p(`"I can't hear you," said {Par}.`,`"I have a door."`)),
+   W("r13-{kk}",p(`In the morning {K1} went back for {his1} slippers.`,`The door was closed.`),"").map(({html,at,...x})=>html?{...x,html,at,ink:"dark"}:x),
+   [{html:`<p>There was a sign on it.</p>`},{img:"r14",tags:[{t:"{PP}'S|ROOM",x:62,y:47.5,w:48,h:34,f:"hand",fit:true,ink:"#4a1f3f"}]}],
+   W("r15-{kk}-{pg}",p(`They knocked.`,`"{Par}?" said {K1}. "Are you in there?" said {K2}. "What are you doing?" said {K3}.`),p(`"I can't hear you," said {Par}.`,`"I have a door."`)),
    [{cls:"doing",html:`<h4>{Par}'s room</h4><p class="small">Please knock.</p>`},{cls:"doing",html:`<h4>What {Par} did in there</h4><p class="small">{Par} fills this in. It can say "nothing" on every line.</p>${lines(6)}`}]
   ]}}),
  book({id:"two-against",mix:[["b","b","b"],["g","g","g"]],ages:"4 to 8",pick:"For a mom or dad of three boys or three girls",name:"Two Against One",short:"Two Against One",

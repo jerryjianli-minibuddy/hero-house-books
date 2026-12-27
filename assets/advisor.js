@@ -6,8 +6,8 @@
 /* ---------- what each book is like ---------- */
 const list=s=>s.split(" ");
 const TONE={
-  funny:list("half-of one-of-each has-feet kid-parade coming-this-way do-it knock-knock but-why who-took-six museum crowd true-kid stay-there except our-bed stork bear-smaller found-a-hand same-age goat-reason big-bedtime not-a-hat nervous-food best-loser loudest-no illustrator voted-to-keep oldest-quits all-did-it cant-find-shoe used-to-be-quiet never-bremen three-houses put-him-back in-the-hair terribly uh-oh sit-down fairest still-up mitten-fits needs-something doctor-now eight-oh-one heard-half boring-day our-words call-back you-asleep nothing-to-see clang a-pear socks shh family-epic in-my-words coach-rules you-were-right applause starts-with-u thank-you-coach each-other keys-asleep one-question wave disappear very-old just-a-minute"),
-  warm:list("half-of one-of-each found-a-hand coming-this-way do-it knock-knock but-why who-took-six museum crowd true-kid has-feet stay-there except stork bear-smaller goat-reason old-house very-old call-back step-over two-mints applause starts-with-u just-a-minute voted-to-keep slowpoke cant-find-shoe tell-you-something everybodys-here grandpas-stories two-sides our-bed youre-welcome kid-parade far-youve-come our-pet socks goodnight-goes welcome-baby thank-you-coach again in-my-words used-to-be-quiet"),
+  funny:list("what-cat half-of one-of-each has-feet kid-parade coming-this-way do-it knock-knock but-why who-took-six museum crowd true-kid stay-there except our-bed stork bear-smaller found-a-hand same-age goat-reason big-bedtime not-a-hat nervous-food best-loser loudest-no illustrator voted-to-keep oldest-quits all-did-it cant-find-shoe used-to-be-quiet never-bremen three-houses put-him-back in-the-hair terribly uh-oh sit-down fairest still-up mitten-fits needs-something doctor-now eight-oh-one heard-half boring-day our-words call-back you-asleep nothing-to-see clang a-pear socks shh family-epic in-my-words coach-rules you-were-right applause starts-with-u thank-you-coach each-other keys-asleep one-question wave disappear very-old just-a-minute"),
+  warm:list("what-cat half-of one-of-each found-a-hand coming-this-way do-it knock-knock but-why who-took-six museum crowd true-kid has-feet stay-there except stork bear-smaller goat-reason old-house very-old call-back step-over two-mints applause starts-with-u just-a-minute voted-to-keep slowpoke cant-find-shoe tell-you-something everybodys-here grandpas-stories two-sides our-bed youre-welcome kid-parade far-youve-come our-pet socks goodnight-goes welcome-baby thank-you-coach again in-my-words used-to-be-quiet"),
   calm:list("goodnight goodnight-goes goes-first other-sock keys-asleep big-bedtime first-big-bedtime night-shift old-house disappear wave")};
 /* books that only make sense for one situation: never shown unless an answer asked for them */
 const ONLY=list("half-of one-of-each in-loving-memory welcome-baby big-sibling far-youve-come from-all-of-us our-pet socks shh clang nothing-to-see call-back step-over applause two-mints");
@@ -27,14 +27,15 @@ const NEED=[
   ["hard","Something they're stuck on","",{"boring-day":3,"loudest-no":3,"night-shift":3,"nervous-food":3,"one-second-ouch":3,"best-loser":3,"not-a-hat":3,illustrator:3}],
   ["birthday","A birthday","It works as a birthday present",{"found-a-hand":9,"bear-smaller":8,"youre-welcome":14,"kid-parade":14,"coming-this-way":14,"do-it":14,"knock-knock":14,"but-why":14,"who-took-six":14,"museum":14,"crowd":14,"true-kid":14,"goat-reason":3,"best-loser":2,goodnight:2,"family-epic":2}],
   ["newsib","A new baby is on the way","It's for a child who is about to be a big brother or sister",{"big-sibling":12,clang:6}],
-  ["laugh","Just to laugh together","It's a funny one",{illustrator:6,"put-him-back":5,"in-the-hair":5,terribly:4,"uh-oh":4,"sit-down":4,fairest:4,"still-up":4,"mitten-fits":4,"needs-something":5,"doctor-now":4,"nervous-food":3,"a-pear":5,"goat-reason":5,"not-a-hat":2,"best-loser":3,"family-epic":5,"keys-asleep":4,disappear:4,"eight-oh-one":4,"boring-day":2,wave:4}],
+  ["laugh","Just to laugh together","It's a funny one",{illustrator:6,"put-him-back":5,"in-the-hair":5,terribly:4,"uh-oh":4,"sit-down":4,fairest:4,"still-up":4,"mitten-fits":4,"needs-something":5,"doctor-now":4,"nervous-food":3,"a-pear":5,"goat-reason":5,"not-a-hat":2,"best-loser":3,"family-epic":5,"keys-asleep":4,disappear:4,"eight-oh-one":4,"boring-day":2,wave:4,"what-cat":5}],
   ["cook","They love to cook","It gives them the kitchen for a night",{"needs-something":14}],
   ["job","They want to be a doctor","It gives them the job right away",{"doctor-now":14}],
   ["school","The end of a school year","It fits the end of a school year",{"far-youve-come":10,"fridge-gallery":9,applause:8}],
   ["art","A pile of their drawings","It's made from their drawings",{"fridge-gallery":14,illustrator:7,"in-my-words":2}],
+  ["cat","Their cat","It's about a child and a cat who hides",{"what-cat":14}],
   ["trip","A family trip","It's about a family trip",{"family-epic":14,"starts-with-u":11}],
   ["grandhouse","Nights at the grandparents' house","It's about sleeping over at their house",{"old-house":14,"a-pear":7}],
-  ["just","No reason. I just want a good one","",{"goat-reason":5,goodnight:3,"keys-asleep":4,disappear:3,"other-sock":3,"one-question":3,illustrator:3,"eight-oh-one":3}]];
+  ["just","No reason. I just want a good one","",{"goat-reason":5,goodnight:3,"keys-asleep":4,disappear:3,"other-sock":3,"one-question":3,illustrator:3,"eight-oh-one":3,"what-cat":3}]];
 const BED=[
   ["never","They say they aren't tired",{goodnight:8,"goes-first":6,"big-bedtime":3,"first-big-bedtime":3}],
   ["question","One more question, every night",{"one-question":10}],
@@ -56,7 +57,7 @@ const FROM=[["kids","The kids"],["grownkid","Me. I'm their grown-up child"],["me
 const WANT={
   parent:[["news","The news that a baby is coming","It tells them that a baby is coming",{"nothing-to-see":14}],["words","What the kids say about them","It's in the kids' own words",{"in-my-words":12,"each-other":4}],["laugh","Something that makes them laugh","It's a funny one",{"voted-to-keep":9,"call-back":8,"our-words":7,"keys-asleep":3,"eight-oh-one":3}],["stories","Their own stories, written down","It saves their own stories",{"grandpas-stories":12}],["couple","The two of them together","It's about the two of them",{"two-sides":12,"our-words":6}],["read","A story to read with the kids","It's a story to read together",{"just-a-minute":8,"one-question":8,"keys-asleep":7,"a-pear":9,"old-house":9,"used-to-be-quiet":6}],["dog","The dog is their favorite child","It's about the dog",{socks:12,"our-pet":9}]],
   partner:[["both","Both sides of our story","You each answer the same questions",{"two-sides":12}],["laugh","Something funny about us","It's a funny one",{"you-were-right":12,"our-bed":12,"you-asleep":11,"two-sides":3}],["dog","The dog, mostly","It's about the dog",{socks:12,"our-pet":9}]],
-  family:[["talk","How we talk to each other","It's about the words only your family uses",{"our-words":12}],["trip","The trips we take","It's about a family trip",{"family-epic":12,"starts-with-u":10}],["baby","The new baby","It's for the first year with a baby",{"welcome-baby":12,"found-a-hand":11,stork:11,"bear-smaller":10,clang:8}],["dog","The dog or cat","It's about your pet",{"our-pet":12,socks:4}],["loud","How loud it got","It's about a loud house",{"used-to-be-quiet":12,"our-words":4}]]};
+  family:[["talk","How we talk to each other","It's about the words only your family uses",{"our-words":12}],["trip","The trips we take","It's about a family trip",{"family-epic":12,"starts-with-u":10}],["baby","The new baby","It's for the first year with a baby",{"welcome-baby":12,"found-a-hand":11,stork:11,"bear-smaller":10,clang:8}],["dog","The dog or cat","It's about your pet",{"our-pet":12,"what-cat":9,socks:4}],["loud","How loud it got","It's about a loud house",{"used-to-be-quiet":12,"our-words":4}]]};
 const wantSet=a=>grown(a)?"parent":a.who==="partner"?"partner":a.who==="family"?"family":null;
 const LOOK={skin:["Light","Tan","Brown","Deep brown"],hair:["Black","Dark brown","Blond","Red"],cut:["Short","Long","Curly","Two puffs"],color:["Red","Orange","Yellow","Green","Blue","Purple","Pink"]};
 const SW={Light:"#f3d3b8",Tan:"#dcaa7c",Brown:"#a56b43","Deep brown":"#5f3a26",Black:"#25211f","Dark brown":"#553a2a",Blond:"#e2bd6b",RedHair:"#b9552b",Red:"#c8403a",Orange:"#e9803e",Yellow:"#efbd42",Green:"#5f9a62",Blue:"#5f9bd0",Purple:"#8d73b8",Pink:"#ec92a8"};
@@ -105,7 +106,7 @@ function brain(G){
   const picked=a=>[["need",NEED,3],["bed",BED,2],["hard",HARD,2],["want",WANT[wantSet(a)]||[],3]].map(([k,l,i])=>{const o=l.find(x=>x[0]===a[k]);return o&&o[0]!=="hard"&&{k,o,b:o[i],say:i===3?o[2]:o[1]};}).filter(Boolean);
   function score(g,a){
     let s=0;const why=[],warn=[],P=picked(a),hit=P.filter(p=>p.b[g.id]),n=a.who==="sibs"?a.count||3:0,sb=SIBS[g.id];
-    const only=a.who==="pet"?{"our-pet":12,socks:a.kindOf==="Cat"||a.gone?0:9,"step-over":!a.gone?0:a.kindOf==="Cat"?14:11}:a.who==="memory"?{"in-loving-memory":12,"two-mints":a.from==="kids"?0:9}:null;
+    const only=a.who==="pet"?{"our-pet":12,"what-cat":a.kindOf==="Cat"&&!a.gone?14:0,socks:a.kindOf==="Cat"||a.gone?0:9,"step-over":!a.gone?0:a.kindOf==="Cat"?14:11}:a.who==="memory"?{"in-loving-memory":12,"two-mints":a.from==="kids"?0:9}:null;
     if(only){if(!only[g.id])return null;s+=only[g.id];}
     else if(a.who&&!g.fit.to.some(t=>TO[a.who].includes(t)))return null;
     if(a.who&&!only)s+=4;
@@ -145,7 +146,7 @@ function brain(G){
     if(a.who==="sibs"){const N=a.names||[];put("SibCount",String(a.count||3));const f=F("SibCount");if(f&&a.count)v.SibCount=String(a.count);[1,2,3,4,5].forEach(i=>{if(N[i-1]&&i<=(a.count||3))put("Sib"+i,N[i-1]);});}
     if(grown(a)&&a.from==="kids"){put("Sib1",a.kid);const w={mom:"Mom",dad:"Dad",grandma:"Grandma",grandpa:"Grandpa"}[a.who];["Grown","Tuck","VoteFor"].forEach(k=>put(k,w));}
     if(a.who==="baby")put("Baby",a.name);
-    if(a.who==="pet"){put("Pet",a.pet);put("Dog",a.pet);put("Kind",a.kindOf);const e=F("Ed");if(a.gone&&e&&e.opts){const o=e.opts.find(x=>/^Forever/.test(x));put("Ed",o);}}
+    if(a.who==="pet"){put("Pet",a.pet);put("Dog",a.pet);if(a.kindOf==="Cat")put("Cat",a.pet);put("Kind",a.kindOf);const e=F("Ed");if(a.gone&&e&&e.opts){const o=e.opts.find(x=>/^Forever/.test(x));put("Ed",o);}}
     if(a.who==="memory")put("Loved",a.name);if(grown(a)&&a.name){put("Call",a.name);put("Elder",a.name);}
     return v;}
 

@@ -2678,11 +2678,12 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"what-cat", draft:true, drawn:true, set:"pets", pick:"For a child whose cat hides from every visitor", back:"{Kid} has a cat. {CShe}'s right there. Nobody has ever seen {chim}.", gcopy:true, nb:"all", name:"What Cat?", short:"What Cat?",
+ id:"what-cat", drawn:true, set:"pets", pick:"For a child whose cat hides from every visitor", back:"{Kid} has a cat. {CShe}'s right there. Nobody has ever seen {chim}.", gcopy:true, nb:"all", name:"What Cat?", short:"What Cat?",
  tags:["kids","parents"],
  forLine:"For a child and their shy cat, ages 4 to 8",
  card:"pet",
  tagline:"Your child has a cat. Visitors have only heard about it. On every page the cat is hiding in plain sight, and only the one listening to the story sees it. Then a friend sleeps over, the light goes off, and somebody comes out.",
+ photo:"The book What Cat, Eli? on a nightstand under a lamp: on its cover a boy holds an empty bowl and a leaf-green cat looks over the back of a leaf-green couch behind him. A copy lies open next to it.",
  price:39.99,
  priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one cat, hidden all over",
  pair:[["A copy for {Copy}","They've never seen the cat, either."],["All About Our Pet","The book of who {cshe} is, with proof."]],

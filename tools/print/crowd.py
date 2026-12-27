@@ -10,7 +10,7 @@ def half(im, x):
 for n in 'booth booth-coats no-voice scoreboard'.split(): save(square(get(n)), n)
 for n in 'stadium wild snacks silent-cheer stadium-dark'.split():
     if has(n): save(wide(get(n)), n)
-for n, x in (('stadium-empty', .86), ('parking-lot', .9)): save(half(wide(get(n)), x), n)
+for n, x in (('stadium-empty', .95), ('parking-lot', .9)): save(half(wide(get(n)), x), n)
 im = wide(get('screen')); im, m = split(im, hole(im), DARK, DARK, True); save(im, 'screen'); frame(im, m, 'screen-fr')
 # the same screen from closer by, for one page: its left edge is the dark strip beside the fold
 a, b = half(im, .985), half(m, .985); save(fill(a, b, (232, 240, 250)), 'close'); frame(a, b, 'close-fr')

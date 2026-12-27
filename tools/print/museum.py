@@ -9,10 +9,13 @@ for n, at in {'cheeks': 1, 'dome': 1, 'dome-one-shoe': 1, 'entrance': 1, 'row-of
     if has(n): save(square(get(n), at), n)
 for n in 'building house curtain'.split():
     if has(n): save(wide(get(n)), n)
-for n in 'room room-round room-leaf upside-down'.split():
+for n in 'room room-leaf room-three upside-down'.split():
     if has(n): 
         im = wide(get(n)); save(im, n); m = hole(im); frame(im, m, n + '-fr')
         save(fill(im, m, (222, 229, 236)), {'upside-down': 'up'}.get(n, n) + '-bare')  # a room whose photo wasn't sent: the thing itself lies here
+
+# room two is the other way around, photo on the left page
+im = wide(get('room-round' if has('room-round') else 'room').transpose(Image.FLIP_LEFT_RIGHT)); m = hole(im); save(im, 'room-two'); frame(im, m, 'room-two-fr'); save(fill(im, m, (222, 229, 236)), 'room-two-bare')
 
 # until the cover is drawn: the right half of the first room
 if not has('cover'):

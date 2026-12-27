@@ -4,8 +4,10 @@
 from pictures import *
 DARK = (24, 38, 46)
 
-for n, at in {'desk': .6, 'mirror': 1, 'make-up-chair': .5, 'wig-off': 1, 'one-card': .5, 'popcorn': .5}.items(): save(square(get(n), at), n)
-for n in 'studio lunch rocket theater screen-dark'.split(): save(wide(get(n)), n)
+for n, at in {'desk': .6, 'mirror': 1, 'make-up-chair': .5, 'wig-off': 1, 'one-card': .5}.items(): save(square(get(n), at), n)
+save(unstar(square(get('popcorn'), .5), 0, 0, 100, 34), 'popcorn')
+save(quiet(wide(get('rocket')), [(102, 0, 162, 13)], .1), 'rocket')  # the strings of the sharks, behind the words
+for n in 'studio lunch theater screen-dark'.split(): save(wide(get(n)), n)
 # the movies: black above and below, like on a real screen
 for i in (1, 2, 3):
     p = Image.new('RGB', (PX, PX), DARK); p.paste(wide(edge(get(f'movie-{i}'), .02)).resize((PX, PX // 2), Image.LANCZOS), (0, round(PX * .15))); save(p, f'movie-{i}')

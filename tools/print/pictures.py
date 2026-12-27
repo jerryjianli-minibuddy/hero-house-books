@@ -85,3 +85,17 @@ def quiet(im, boxes, keep=.25, lift=0):
         x0, y0, x1, y1 = [round(v * PX / 100) for v in b]; e = round(PX * .03); c = a[y0:y1, x0:x1]; S = 8 if PX > 2000 else 3; s = Image.fromarray(c.astype('uint8')).resize((c.shape[1] // S, c.shape[0] // S), Image.BOX); base = np.dstack([N.gaussian_filter(N.percentile_filter(np.asarray(s)[..., i], 65, size=max(5, round(PX * .05 / S))).astype(np.float32), PX / 90 / S) for i in range(3)]); base = np.asarray(Image.fromarray(base.astype('uint8')).resize(c.shape[1::-1], Image.BICUBIC)).astype(np.float32); base += (255 - base) * lift
         Y, X = np.mgrid[0:c.shape[0], 0:c.shape[1]]; f = np.minimum(np.minimum(X, c.shape[1] - X), np.minimum(Y if y0 > 0 else e, c.shape[0] - Y)) / e; f = np.clip(f, 0, 1); f = (f * f * (3 - 2 * f) * (1 - keep))[..., None]; a[y0:y1, x0:x1] = c * (1 - f) + base * f
     return Image.fromarray(a.clip(0, 255).astype('uint8'))
+def grow(im, m, reach=.035):
+    """the hole of a gold frame also takes in the pale painted shadow along the frame's edge, or a light strip stands between the photo and the gold"""
+    a = np.asarray(im).astype(int); m = np.asarray(m) > 128; lo = a.min(2); pale = (lo > 150) & (a.max(2) - lo < 45); near = N.distance_transform_edt(~m) < PX * reach
+    l, k = N.label(m | (pale & near)); g = l == np.bincount(l[m]).argmax(); r = max(1, PX // 900); g = N.binary_fill_holes(N.binary_opening(g, iterations=r) | m); g = N.binary_dilation(g, iterations=r)
+    return Image.fromarray((g * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(r * .7))
+def doorway(m):
+    """an opening whose edges have no drawn line: four smooth edges through the ragged ones"""
+    m = np.asarray(m) > 128; h, w = m.shape; ys, xs = np.where(m); x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max(); d = (x1 - x0) // 12
+    def fit(t, v, deg):
+        t, v = t.astype(float), v.astype(float); ok = np.ones(len(t), bool)
+        for _ in range(6): c = np.polyfit(t[ok], v[ok], deg); e = np.abs(np.polyval(c, t) - v); ok = e <= max(1, np.median(e[ok]) * 2.5)
+        return c
+    X = np.arange(x0 + d, x1 - d // 2); top = fit(X, m[:, X].argmax(0), 2); bot = fit(X, h - 1 - m[::-1, X].argmax(0), 1); Y = np.arange(y0 + 3 * d, y1 - d); left = fit(Y, m[Y].argmax(1), 1); right = fit(Y, w - 1 - m[Y, ::-1].argmax(1), 1)
+    yy, xx = np.mgrid[0:h, 0:w]; g = (yy >= np.polyval(top, xx)) & (yy <= np.polyval(bot, xx)) & (xx >= np.polyval(left, yy)) & (xx <= np.polyval(right, yy)); return Image.fromarray((g * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(max(.6, PX / 1600)))

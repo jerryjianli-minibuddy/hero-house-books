@@ -200,9 +200,7 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .hb-sub{font-size:3.6cqw;line-height:1.4;opacity:.8}
 .hb-note p{font-size:4.1cqw;line-height:1.45;max-width:30em}
 .hb-note p:first-child{font-weight:600}
-.hb-mark{font-family:var(--display);font-weight:700;font-size:2.8cqw;letter-spacing:.06em;text-transform:uppercase;opacity:.55}
 .hb-end p{font-size:3.6cqw;line-height:1.5}
-.hb-end .hb-mark{margin-top:6cqw}
 .hb-qa{position:absolute;inset:0;padding:12cqw 11cqw;display:flex;flex-direction:column;justify-content:center;gap:3cqw}
 .hb-qa .hb-q + .hb-a + .hb-q{margin-top:7cqw}
 .hb-q{font-family:var(--display);font-weight:600;font-size:3.9cqw;line-height:1.25}
@@ -437,7 +435,6 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .rv-peek{display:flex;align-items:center;gap:.8em;font-size:.9em}
 .rv-peek svg{width:4.4em;height:4.4em;flex:none}
 .rv-from{font-family:var(--hand);font-size:1.5em;min-height:1.1em}
-.rv-mark{margin-top:auto!important;font-family:var(--display);font-size:.75em;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
 .rv-day{padding-bottom:20px}
 @media (max-width:760px){.rv-grid{grid-template-columns:1fr}.rv-stage{order:-1}}
 @media print{
@@ -599,7 +596,6 @@ dialog::backdrop{background:rgba(10,14,35,.55)}
 .tcs-row b{flex:0 1 auto;font-weight:600}
 .tcs-row i{flex:1 1 30cqw;border-bottom:.25cqw solid #1c2340}
 .tcs-how{border-top:.25cqw solid #c9ccd8;padding-top:1.6cqw}
-.tcs-mark{margin-top:auto!important;text-align:center;font-family:var(--display);font-size:1.7cqw;color:#6b6f86}
 #tc-print-out{display:none}
 @media (max-width:760px){.tc-paper{grid-template-columns:minmax(0,1fr)}}
 @media print{
@@ -2375,7 +2371,6 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .md-book .hb-spread::after{display:none} /* a cover on its own has no fold down the middle */
 .fld input[type=checkbox],.fld input[type=radio]{width:auto;flex:none}
 .chk input[type=checkbox]{width:auto;flex:none}
-.hb-mark{opacity:1}.rv-mark{opacity:.8}
 .ws-q summary{padding:5px 0}
 #rx-where{font-size:16px!important}
 @media (min-width:861px) and (max-width:1100px){.hb-stage .look-nav.prev{left:-14px}.hb-stage .look-nav.next{right:-14px}} /* small laptops have no margin for the arrow to hang into */
@@ -2443,10 +2438,9 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .hb-panels.headed{grid-template-rows:auto 1fr 1fr;grid-auto-rows:auto}.hb-head{grid-column:1/-1;margin:0;font-family:"Bricolage Grotesque",sans-serif;font-size:6cqw;line-height:1.1;color:#1c2340}.hb-head span{font-size:3.6cqw;font-weight:500;margin-left:.4em}
 /* the publisher's name at the foot of the title page; the words above it keep clear */
 .page.imprint{position:relative}.spread .page.imprint{padding-bottom:12%}
-.imprint::after{content:"Chimney Books"!important;margin:0!important;position:absolute;left:8%;right:8%;bottom:6.5%;font:500 clamp(7.5px,1.35cqi,12px)/1 var(--story);letter-spacing:.05em;opacity:.7;pointer-events:none}
-.hb-center.imprint::after{font-size:2.5cqw}
-.night-book .page.rd.imprint::after{left:11%;bottom:10%}
-.ppg .spread .page.imprint{padding-bottom:1.2in}.ppg .page.imprint::after{font-size:.19in;left:.72in;right:.72in;bottom:.7in}.ppg .page.rd.imprint::after{left:.95in;bottom:.9in}
+.imprint::after{position:absolute;bottom:6.5%;pointer-events:none}
+.night-book .page.rd.imprint::after{bottom:10%}
+.ppg .spread .page.imprint{padding-bottom:1.2in}.ppg .page.imprint::after{bottom:.7in}.ppg .page.rd.imprint::after{bottom:.9in}
 
 /* ---- cartoon players in the coach books (assets/players.js) ---- */
 .pl{position:relative;width:100%}.pl.flip{transform:scaleX(-1)}.pl.flip .pl-nm{transform:translate(-50%,-50%) scaleX(-1)}
@@ -2711,3 +2705,17 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-half-of .page.doing{justify-content:flex-start;padding-top:9%}.bk-half-of .page.doing .small{color:#3a2a20}
 /* the note when a sentence has reached its limit */
 .fld .fld-full{display:block;margin-top:4px;font-size:13px;line-height:1.4;font-weight:600;color:#8a2f1f}.fld .fld-full:empty{display:none}
+
+/* Our logo inside the books (Jian, Dec 27): last page, back cover and the foot of the title page. The logo file is a stencil, so it takes the page's own ink; the one yellow patch lies exactly on the book in the chimney. The words stay in the page (size 0) for screen readers. */
+.cb-logo,.hb-mark,.tc-mark,.tcs-mark,.rv-mark,.imprint::after,.imprint>.cb-foot{--ck:var(--gold,#f6c344);display:block;box-sizing:border-box;padding:0!important;font-size:0!important;line-height:0!important;letter-spacing:0;color:inherit;opacity:1!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cb-logo,.hb-mark,.tc-mark,.tcs-mark,.rv-mark{aspect-ratio:290/170;width:27cqw;flex:none;-webkit-mask:url(logo/logo-stacked-white.svg) center/100% 100% no-repeat;mask:url(logo/logo-stacked-white.svg) center/100% 100% no-repeat;background:linear-gradient(var(--ck),var(--ck)) 55.65% 40.7%/14.48% 9.94% no-repeat,linear-gradient(currentColor,currentColor)}
+.imprint::after,.imprint>.cb-foot{position:absolute;aspect-ratio:580/113;width:27%;left:0!important;right:0!important;margin:0 auto!important}
+.imprint::after{content:""!important;-webkit-mask:url(logo/logo-white.svg) center/100% 100% no-repeat;mask:url(logo/logo-white.svg) center/100% 100% no-repeat;background:linear-gradient(var(--ck),var(--ck)) 5.66% 61.7%/7.155% 14.96% no-repeat,linear-gradient(currentColor,currentColor)}
+.hb-end .hb-mark,.tm .hb-end .hb-mark{--ck:#f6c344;color:#1d5550;width:34cqw;margin:7cqw auto 0}
+.hb-back .hb-mark{width:24cqw;bottom:7cqw}.tc-page .tc-mark{width:23cqw;margin:0 auto!important;bottom:4.5cqw}.tcs-mark{width:15cqw;color:#1d5550;margin:auto auto 0!important}.rv-mark{width:26%;margin:auto auto 0!important}
+.hb-crayon .t-back .hb-mark,.cv:is(.bk-do-it,.bk-socks,.bk-our-words,.bk-illustrator,.bk-you-asleep) .cb-logo,.b-socks .cv .cb-logo,.b-our-words .cv .cb-logo,.b-illustrator .cv .cb-logo,.page.dm.front.imprint::after,.page.dic.front.imprint::after,.page.sn.front.imprint::after,.page.nt.front.imprint::after{--ck:#fff}
+/* a cover made of big words keeps its last line off the logo */
+.spread .page.front.imprint{padding-bottom:17%}.spread .page.front.imprint:has(>.cv-stick){padding-bottom:13.5%}.spread .page.front.imprint:has(>.cv-stick)::after{bottom:5%}
+/* print: tools/print/logo.js puts the real drawing in the same box */
+.cb-drawn{background:none!important;-webkit-mask:none!important;mask:none!important}.imprint.cb-own::after{display:none!important}
+.hb-center.imprint>.cb-foot{bottom:6.5%}.ppg .page.imprint>.cb-foot{bottom:.7in}.ppg .page.rd.imprint>.cb-foot{bottom:.9in}

@@ -17,7 +17,7 @@ def fit(im, w):
     W = min(round(w * U), im.width); return im.resize((W, round(im.height * W / im.width)), Image.LANCZOS) if W < im.width else im
 INK = (58, 24, 16, 255)
 
-for n, c in {'pink': (250, 200, 212), 'mint': (183, 230, 212), 'butter': (252, 238, 165), 'lilac': (215, 203, 240), 'sky': (161, 215, 243), 'cream': (255, 246, 224)}.items(): Image.new('RGB', (400, 200), c).save(f'{OUT}/g-{n}.webp', lossless=True)
+for n, c in {'pink': (250, 200, 212), 'mint': (183, 230, 212), 'butter': (252, 238, 165), 'lilac': (215, 203, 240), 'sky': (161, 215, 243), 'cream': (255, 246, 224)}.items(): Image.new('RGB', (PX * 2, PX) if PX > 2000 else (400, 200), c).save(f'{OUT}/g-{n}.webp', lossless=True)
 
 # name -> the widest it ever stands on a page
 PIECES = {'hello': 164, 'nothing': 48, 'noodles': 96, 'ball': 96, 'hats': 98, 'button': 98, 'clap': 90, 'close-book': 84, 'help-cut': 40, 'all-cut': 140, 'spoon': 90, 'shoe-1-sneaker': 34, 'shoe-2-rainboot': 34, 'shoe-3-sandal': 34, 'shoe-4-slipper': 34, 'shoe-5-ballet': 34, 'shoe-6-snowboot': 34, 'shoe-7-clog': 34, 'shoe-8-baby': 24}
@@ -34,4 +34,5 @@ print('frame win', [round(100 * v, 2) for v in (4.2 / 78, 4.2 / 78, 1 - 8.4 / 78
 
 # the cover: Octopus behind an empty frame, drawn in one piece. The outer 7.5 units fold around the board.
 SHIFT = 3.6  # the board isn't in the middle of the sheet: moved left, so that Octopus stands under the title
-c = get('cover-fr').resize((PX, PX), Image.LANCZOS); m = Image.new('RGBA', c.size, c.getpixel((PX - 3, PX // 2))); d = round(SHIFT * U); m.paste(c.crop((d, 0, PX, PX)), (0, 0)); c = m; save(c, 'cover-fr'); g = Image.new('RGBA', c.size, (255, 246, 224, 255)); g.alpha_composite(c); save(g.convert('RGB'), 'cover')
+c = get('cover-fr').resize((PX, PX), Image.LANCZOS); m = Image.new('RGBA', c.size, c.getpixel((PX - 3, PX // 2))); d = round(SHIFT * U); m.paste(c.crop((d, 0, PX, PX)), (0, 0)); z = .93; ground = m.getpixel((PX - 3, PX // 2)); c = Image.new('RGBA', m.size, ground); s = m.resize((round(PX * z), round(PX * z)), Image.LANCZOS); x, y = round(46.4 * U * (1 - z)), round(22.3 * U * (1 - z)); c.paste(s, (x, y))  # a little smaller, so that the lowest arms stay clear of the board's edge
+save(c, 'cover-fr'); g = Image.new('RGBA', c.size, (255, 246, 224, 255)); g.alpha_composite(c); save(g.convert('RGB'), 'cover')

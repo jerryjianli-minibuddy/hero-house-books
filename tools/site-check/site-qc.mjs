@@ -179,6 +179,8 @@ async function orders() {
     for (const inp of await p.locator('#st-names input:visible').all()) { const t = await inp.getAttribute('type'); if (t === 'number') { await inp.fill('6').catch(() => {}); continue; } if (t && t !== 'text') continue; const v = ['Sofia', 'Mateo', 'Ruby', 'Lincoln', 'Amara', 'Jonas'][i++ % 6]; await inp.fill(v); typed.push(v); }
     /* a row of taps with nothing picked yet, like an age that is in the title */
     for (const t of await p.locator('#st-names .tapset:not(:has([aria-checked="true"]))').all()) if (await t.isVisible()) await t.locator('button').first().click();
+    /* pick seven (or as many as the book asks for): the count is in the line under the list */
+    for (const f of await p.locator('#st-names .fld-many:visible').all()) for (let k = 0; k < 12 && await f.locator('[aria-pressed=false]').count() && !/^That's/.test(await f.locator('.many-say').innerText()); k++) await f.locator('[aria-pressed=false]').first().click();
     let ok = false;
     for (let k = 0; k < 9; k++) { const c = await cur(); if (!/Names/.test(c)) await lay(c.replace(/\s+/g, ' ')); if (/Checkout/.test(c)) { ok = true; break; }
       if (/Your book/.test(c)) { const t = await p.evaluate(() => document.getElementById('st-body').innerText + (document.querySelector('#st-title') || {}).textContent); if (typed[0] && !t.includes(typed[0])) say('typed name not on the "Your book" step', typed[0]);

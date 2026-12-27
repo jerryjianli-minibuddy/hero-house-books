@@ -35,6 +35,11 @@
    "kind": "hard to use for some people: Elements must meet minimum color contrast ratio thresholds",
    "match": "gifts/how-we-got-coach.html",
    "why": "False alarm: dark title on a pale painted cover, the tool can't read the paint (Dec 25, 2026)."
+  },
+  {
+   "kind": "link to a part of the page that is not there",
+   "match": "#age-",
+   "why": "False alarm: the birthday shelf answers these addresses itself, tried with #age-2 (Dec 26, 2026)."
   }
  ]
 }

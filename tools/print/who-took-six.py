@@ -42,10 +42,19 @@ save(sky(wide(get('garden-noon')), 1, .1), 'garden-noon'); save(sky(wide(get('ga
 
 def holes(im, k):
     """the k largest pale fields, in reading order: each cut a hair under its drawn outline"""
-    a = np.asarray(im); lo = a.min(2); m = (lo > 214) & (a.max(2) - lo < 26); m = N.binary_opening(m, iterations=max(1, PX // 500)); l, n = N.label(m); size = N.sum(m, l, range(1, n + 1)); pick = sorted(1 + np.argsort(size)[::-1][:k], key=lambda i: (round(N.center_of_mass(l == i)[0] / PX * 5), N.center_of_mass(l == i)[1])); r = max(1, PX // 550)
-    return [Image.fromarray((N.binary_dilation(N.binary_fill_holes(l == i), iterations=2 * r) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(r * .6)) for i in pick]
+    a = np.asarray(im); lo = a.min(2); m = (lo > 214) & (a.max(2) - lo < 26); m = N.binary_opening(m, iterations=max(1, PX // 500)); l, n = N.label(m); size = N.sum(m, l, range(1, n + 1)); pick = sorted(1 + np.argsort(size)[::-1][:k], key=lambda i: (round(N.center_of_mass(l == i)[0] / PX * 5), N.center_of_mass(l == i)[1]))
+    return [Image.fromarray((N.binary_dilation(N.binary_fill_holes(l == i), iterations=max(1, PX // 1300)) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(PX / 2600)) for i in pick]
+def bare(im, m, low=192, tint=34):
+    """the drawn shadow of a pin, and slivers of card beside it, go away with the card, or they'd stand as pale dots on the photo"""
+    q = np.asarray(im).astype(int); y, x = np.where(np.asarray(m) > 128); d = PX // 400; f = np.zeros(m.size[::-1], bool); f[y.min() + d:y.max() - d, x.min() + d:x.max() - d] = True
+    w = f & (q.min(2) > low) & (q.max(2) - q.min(2) < tint); l, k = N.label(w | (np.asarray(m) > 128)); w &= l == np.bincount(l[np.asarray(m) > 128]).argmax(); w = N.binary_dilation(N.binary_fill_holes(w | (np.asarray(m) > 128)), iterations=max(1, PX // 1300)); return Image.fromarray(np.maximum(np.asarray(m), np.asarray(Image.fromarray((w * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(PX / 2600)))))
 def clue(n, im):
-    m = hole(im); save(im, n + '-empty'); frame(im, m, n)
+    m = hole(im); save(im, n + '-empty')
+    if n == 'clue-pin': m = bare(im, m)
+    if n == 'clue-fly':  # around Marge the card is cut close to her ink, so that wings, feelers and eyes stay whole; the bits of card between her legs are photo too
+        q = np.asarray(im).astype(int); w = (q.min(2) > 238) & (q.max(2) - q.min(2) < 12); l, k = N.label(w); c = N.center_of_mass(w, l, range(1, k + 1)); size = N.sum(w, l, range(1, k + 1)); big = 1 + int(np.argmax(size)); keep = [big] + [i + 1 for i in range(k) if size[i] > PX * PX * 2e-5 and .705 < c[i][0] / PX < .78 and .66 < c[i][1] / PX < .8]
+        w = N.binary_dilation(np.isin(l, keep), iterations=max(1, PX // 1300)); w = np.asarray(Image.fromarray((w * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(PX / 2600))); M = np.asarray(m).copy(); at = lambda v: round(v * PX); box = np.s_[at(.60):at(.722), at(.62):at(.83)]; M[box] = w[box]; low = np.s_[at(.722):at(.752), at(.62):at(.80)]; M[low] = w[low]; m = Image.fromarray(M)
+    frame(im, m, n)
 for n in 'clue-pin clue-lens clue-rug clue-fly'.split(): clue(n, square(get(n), 1))
 # the evidence bags, for a clue without a photo: as wide as they ever stand on a page
 import os
@@ -57,7 +66,7 @@ if has('wall'): im = square(get('wall'), 1)
 else: w = wide(get('morning')); im = w.crop((round(PX * .33), 0, round(PX * 1.33), PX))
 every = Image.new('L', im.size, 0); save(im, 'wall-empty')
 for i, m in enumerate(holes(im, 4), 1):
-    y, x = np.where(np.asarray(m) > 128); print('wall %d win:[%.2f,%.2f,%.2f,%.2f] ratio:%.4f' % (i, x.min() / PX * 100, y.min() / PX * 100, (x.max() + 1 - x.min()) / PX * 100, (y.max() + 1 - y.min()) / PX * 100, (x.max() + 1 - x.min()) / (y.max() + 1 - y.min()))); every = Image.fromarray(np.maximum(np.asarray(every), np.asarray(m)))
+    y, x = np.where(np.asarray(m) > 128); print('wall %d win:[%.2f,%.2f,%.2f,%.2f] ratio:%.4f' % (i, x.min() / PX * 100, y.min() / PX * 100, (x.max() + 1 - x.min()) / PX * 100, (y.max() + 1 - y.min()) / PX * 100, (x.max() + 1 - x.min()) / (y.max() + 1 - y.min()))); every = Image.fromarray(np.maximum(np.asarray(every), np.asarray(bare(im, m))))
 r = im.convert('RGBA'); r.putalpha(every.point(lambda v: 255 - v)); save(r, 'wall', 90)
 
 # the cover: the drawing, moved a little to the left and up because the board isn't in the middle of the sheet, and the pinned card on its wall
@@ -66,8 +75,8 @@ x, y = round((.5 * PX + d) * z - .476 * PX), round((.93 * PX + d) * z - .905 * P
 def card(c, w, x, y):
     """the pinned card of clue one on the cover's wall, w hundredths wide, its left upper corner at x, y"""
     a = square(get('clue-pin'), 1); m = np.asarray(hole(a)) > 128; q = np.asarray(a).astype(int); m = N.binary_dilation(m, iterations=round(PX * .0032)); Y, X = np.mgrid[0:PX, 0:PX] / PX
-    pin = (X > .485) & (X < .555) & (Y > .08) & (Y < .16) & ~m; pin &= (q.max(2) - q.min(2) < 34) & (q.max(2) < 225) | (q.max(2) < 110); l, n = N.label(N.binary_closing(pin, iterations=PX // 500)); pin = l == 1 + int(np.argmax(N.sum(pin, l, range(1, n + 1)))); pin = N.binary_fill_holes(pin); m |= pin
+    pin = (X > .485) & (X < .555) & (Y > .08) & (Y < .16) & ~m; pin &= (q.max(2) - q.min(2) < 34) & (q.max(2) < 225) | (q.max(2) < 110); l, n = N.label(N.binary_closing(pin, iterations=PX // 500)); pin = l == 1 + int(np.argmax(N.sum(pin, l, range(1, n + 1)))); pin = N.binary_fill_holes(pin); m = N.binary_fill_holes(N.binary_closing(np.pad(m | pin, 40), iterations=round(PX * .005)))[40:-40, 40:-40]
     yy, xx = np.where(m); b = (xx.min(), yy.min(), xx.max() + 1, yy.max() + 1); k = w / 100 * PX / (b[2] - b[0]); s = (round((b[2] - b[0]) * k), round((b[3] - b[1]) * k)); M = Image.fromarray((m * 255).astype('uint8')).crop(b).resize(s, Image.LANCZOS); at = (round(x * PX / 100), round(y * PX / 100))
     sh = Image.new('L', c.size, 0); o = round(PX * .006); sh.paste(M.point(lambda v: v * .28), (at[0] + o, at[1] + o)); c.paste((110, 72, 20), (0, 0), sh.filter(ImageFilter.GaussianBlur(PX / 500))); c.paste(a.crop(b).resize(s, Image.LANCZOS), at, M); return c
-c = card(calm(c, (25,)), 36, 10.7, 27); save(c, 'cover'); frame(c, hole(c), 'cover-fr')
+c = card(calm(c, (25,)), 36, 10.7, 27); save(c, 'cover'); frame(c, bare(c, hole(c)), 'cover-fr')
 plain({'wall': (248, 218, 132), 'night': (31, 37, 56), 'cream': (247, 236, 211), 'red': (178, 58, 46)})

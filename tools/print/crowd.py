@@ -2,6 +2,7 @@
 
     python3 crowd.py <pictures dir> <out dir> [page width in px, 1100 for the site, 2625 for print]"""
 from pictures import *
+from crowd_cover import wider
 DARK = (15, 32, 62)
 def half(im, x):
     """one page out of a picture two pages wide, x = its left edge, 0 to 1 of a page"""
@@ -19,7 +20,7 @@ save(unstar(half(wide(get('stadium-empty')), .95), 4, 3, 48, 28), 'stadium-empty
 im = wide(get('screen')); im, m = split(im, hole(im), DARK, DARK, True); save(im, 'screen'); frame(im, m, 'screen-fr')
 # the same screen from closer by, for one page: its left edge is the dark strip beside the fold
 a, b = half(im, .985), half(m, .985); save(fill(a, b, (232, 240, 250)), 'close'); frame(a, b, 'close-fr')
-im = cover(edge(get('cover')), .82, .069, .16, .06, .07, True); im = unstar(unstar(unstar(im, 0, 0, 100, 23), 0, 22, 12.4, 40), 83.6, 22, 100, 40); save(im, 'cover'); frame(im, box(hole(im, 238), im), 'cover-fr')
+im = cover(wider(get('cover'), 188, 327), 1, 0, .16, 0, .057, True); im = unstar(unstar(unstar(im, 0, 0, 100, 23), 0, 22, 12.4, 44), 83.6, 22, 100, 44); save(im, 'cover'); frame(im, box(hole(im, 238), im), 'cover-fr')
 plain({'night': (20, 41, 76), 'dark': DARK})
 stickers({'ball': 'ball', 'book': 'thick-book', 'goggles': 'goggles', 'recorder': 'recorder', 'crown': 'crown', 'whisk': 'whisk', 'bracelets': 'bracelets', 'wheel': 'wheel', 'glue': 'glue', 'leash': 'leash', 'suitcase': 'suitcase', 'tent': 'tent', 'bag': 'school-bag', 'magnet': 'magnet', 'can': 'watering-can', 'star': 'star'}, 52)
 stickers({'cake': 'flat-cake', 'flat-ball': 'flat-ball', 'fallen-bike': 'bike-down', 'test': 'frown-paper', 'broken-recorder': 'broken-recorder', 'tower': 'fallen-blocks', 'rope': 'tangled-rope'}, 68, 'm-')

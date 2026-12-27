@@ -2709,3 +2709,5 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .night-book.bk-half-of .page p.shout,.bk-half-of .page p.shout{color:#a8321f;font-size:6em;line-height:1;white-space:nowrap;letter-spacing:.01em}
 .bk-half-of .ho-roll{display:block;width:4.2em;aspect-ratio:559/596;margin:1.1em 0 0;background:url(books/half-of/roll.webp) center/contain no-repeat}
 .bk-half-of .page.doing{justify-content:flex-start;padding-top:9%}.bk-half-of .page.doing .small{color:#3a2a20}
+/* the note when a sentence has reached its limit */
+.fld .fld-full{display:block;margin-top:4px;font-size:13px;line-height:1.4;font-weight:600;color:#8a2f1f}.fld .fld-full:empty{display:none}

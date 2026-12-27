@@ -335,7 +335,7 @@ function mixVars(g,o,given){const kids=mixOf(g,o.Are),names=mixNames(kids,kids.m
   if(o.Par===undefined)return;
   const HE=/^(dad(dy|a)?|pap(a|i|\u00e1)|pop(s|pa|py)?|father|baba|abba|grand ?(pa|dad|father)|gramps|opa|abuel(o|ito)|uncle\b.*)$/i,SHE=/^(mom(my|ma)?|mam(a|i|\u00e1)|mum(my)?|mother|ma|eomma|umma|grand ?(ma|mom|mother)|gran(ny)?|nana|oma|abuel(a|ita)|aunt(ie)?\b.*)$/i,
     P=o.Par.trim(),d=HE.test(P)||!SHE.test(P)&&o.ParIs==="A dad";
-  Object.assign(o,{Par:P,PP:P.toUpperCase(),pp:d?"dad":"mom",phe:d?"he":"she",phis:d?"his":"her",phim:d?"him":"her",kk:kids[0]==="g"?"girl":"boy",one:kids[0]==="g"?"sister":"brother",many:kids[1]==="g"?"sister":"brother",Owner:P});}
+  Object.assign(o,{Par:P,PP:P.toUpperCase(),pp:d?"dad":"mom",pg:GRANDS.test(P)?d?"grandpa":"grandma":d?"dad":"mom",phe:d?"he":"she",phis:d?"his":"her",phim:d?"him":"her",kk:kids[0]==="g"?"girl":"boy",one:kids[0]==="g"?"sister":"brother",many:kids[1]==="g"?"sister":"brother",Owner:P});}
 /* The Family Epic trips: one to three children, any mix, oldest first. A, B and C are three jobs in the story; with fewer children one child has more than one. kidPics and a, b, c name their drawings. */
 function trioVars(g,o){const kids=mixOf(g,o.Are),n=kids.length,N=kids.map((_,i)=>o["K"+(i+1)]),P=kids.map((s,i)=>`${i+1}${s}`),at=[[0,0,0],[0,1,1],[0,1,2]][n-1];
   o.SibCount=String(n);o.Kids=N.length<2?N[0]:N.slice(0,-1).join(", ")+" and "+N[n-1];o.kidPics=P;P.forEach((p,i)=>{o["s"+(i+1)]=p[1];});

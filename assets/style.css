@@ -2636,3 +2636,12 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 /* the name that came along from another page can be taken out again */
 .nm-x{align-self:flex-start;min-height:32px;padding:4px 0;border:0;background:none;color:var(--accent);font:600 14px/1.2 var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .nm-x[hidden]{display:none}
+/* Half of Mom: warm paper by day, deep blue by night; words never touch the tape */
+.bk-half-of .spread,.bk-half-of .spread .page,.book.bk-half-of .spread .page.os-name{background:#ecdfc7;color:#3a2a20}
+.bk-half-of .page h4,.bk-half-of .page .gn-last{color:#a8321f}.bk-half-of .page .small{color:#6d5a49}
+.bk-half-of .page.wide-l .wt.at-t{left:7%;right:11%}.bk-half-of .page.wide-r .wt.at-t{left:11%;right:7%}
+.bk-half-of .page.wide-l .wt.at-t:has(.shout){left:0;right:2%;top:3%;text-align:right}.bk-half-of .page.wide-r .wt.at-t:has(.shout){left:2%;right:0;top:3%;text-align:left}
+.bk-half-of .page.wide-l:has(img[src*="/h12"]) .wt.at-t{right:28%}.bk-half-of .page.wide-r:has(img[src*="/h12"]) .wt.at-t{left:17%}
+.night-book.bk-half-of .page p.shout,.bk-half-of .page p.shout{color:#a8321f;font-size:6em;line-height:1;white-space:nowrap;letter-spacing:.01em}
+.bk-half-of .ho-roll{display:block;width:4.2em;aspect-ratio:559/596;margin:1.1em 0 0;background:url(books/half-of/roll.webp) center/contain no-repeat}
+.bk-half-of .page.doing{justify-content:flex-start;padding-top:9%}.bk-half-of .page.doing .small{color:#3a2a20}

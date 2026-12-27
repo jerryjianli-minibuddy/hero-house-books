@@ -19,3 +19,10 @@ For hockey use `--red 240` when cutting, or the wooden sticks turn into skin.
 5. Check a team of 5, 12 and 24 in "Thank You, Coach" and "How We Got Coach", on the page and through `tools/print/print.html`.
 
 A sport that isn't in `SPORTS` keeps the older pages, with photos only. One page a player up to 16, two to a page above that.
+
+## Number, changing a head, team size
+
+- The jersey number is optional: answer spot `j` + player number, one or two digits, `HHPlayers.digits` cleans it. `shirt()` puts it under the team name, which moves up and gets smaller. Families can type it on their own page too (`team-link.js`, `shop/src/teams.js`).
+- On the screen (`c.own.live`) every head can be tapped, also one with a photo: `.pl-re` with a small camera, opens the photo window with "Take this photo out". Nothing of that prints.
+- Very wide hair makes the head a little smaller (`WIDE`), and a head that sits toward the words moves away from them (`off` in `album()`). After a new pose, print a team of all wide heads (`g2`) and look.
+- The number of players stands under the open book (`HHTeam.count`) and on top of the players' cards (`HHTeam.many`). Both change the same answer, `Size`.

@@ -294,7 +294,10 @@ function mount(el,opt){
   const sp2p=k=>k===0?0:2*k-1,p2sp=q=>Math.ceil(q/2);
   /* opt.note: one line under the book when a choice (a cat, a brother) has words but no pictures yet */
   const noteEl=document.createElement("p");noteEl.className="hb-artnote";noteEl.setAttribute("role","status");el.append(noteEl);
-  const setNote=()=>{const t=opt.note?opt.note():"";noteEl.textContent=t;noteEl.hidden=!t;};
+  /* a team's or a class's book: how many players, right under the pages */
+  const many=opt.book.team&&opt.own&&window.HHTeam&&!window.HHPrintRun?document.createElement("div"):null;if(many){many.className="tm-count";noteEl.before(many);el.querySelector(".look-bar").before(many);}
+  const setMany=()=>{if(!many)return;const z=many.querySelector("select");if(z)z.value=String(HHTeam.size(o));else many.innerHTML=HHTeam.count(opt.book,o);};
+  const setNote=()=>{setMany();const t=opt.note?opt.note():"";noteEl.textContent=t;noteEl.hidden=!t;};
   function show(){setNote();pg.className=`hb-book hb-${style}`;
     if(one){const s=book.spreads[i],side=p===0?"r":(p%2?"l":"r");pg.innerHTML=`<div class="hb-spread one${p===0?" is-cover":""}">${pageHtml(p===0?s[1]:s[p%2?0:1],o,ctx,side)}</div>`;
       cnt.textContent=p===0?label(0):(es()?`Página ${p} de ${P-1}`:`Page ${p} of ${P-1}`);}

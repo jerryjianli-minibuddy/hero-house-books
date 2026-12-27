@@ -20,6 +20,8 @@ for n, w in {'frame': 76, 'frame-behind': 68, 'frame-over-head': 76}.items():
     f = fit(piece(n), w); save(f, n); a = np.asarray(f); m = N.binary_fill_holes(a[..., 3] > 128) & (a[..., 3] < 250); g = Image.new('RGBA', f.size, (255, 255, 255, 0)); g.putalpha(Image.fromarray((m * 255).astype('uint8'))); g.alpha_composite(f); save(g, n + '-empty')  # the same frame, empty, for a photo that wasn't sent
 
 # the cover: a little smaller and to the left, because the board isn't in the middle of the sheet. The outer 7.5 hundredths fold around it.
-c = get('cover').resize((PX, PX), Image.LANCZOS); z, mx, by = .84, 46.4, 88; d = PX // 5; a = np.pad(np.asarray(c), ((d, d), (d, d), (0, 0)), 'reflect'); c = Image.fromarray(a); c = c.resize((round(c.width * z), round(c.height * z)), Image.LANCZOS)
-x, y = round((.507 * PX + d) * z - mx * U), round((.919 * PX + d) * z - by * U); c = c.crop((x, y, x + PX, y + PX)); save(c, 'cover'); frame(c, hole(c), 'cover-fr')
+c = get('cover').resize((PX, PX), Image.LANCZOS); z, mx, by = .84, 46.4, 88; d = PX // 5; a = np.pad(np.asarray(c), ((d, d), (d, d), (0, 0)), 'edge'); c = Image.fromarray(a); c = c.resize((round(c.width * z), round(c.height * z)), Image.LANCZOS)
+x, y = round((.507 * PX + d) * z - mx * U), round((.919 * PX + d) * z - by * U); c = c.crop((x, y, x + PX, y + PX))
+# the empty wall gets one even color, or the enlarged paper shows faint stripes
+a = np.asarray(c.convert('RGB')).astype(np.int16); g = np.median(a[:PX // 6].reshape(-1, 3), 0); m = np.abs(a - g).max(2) < 9; l, _ = N.label(m); m = l == l[5, 5]; k = np.asarray(Image.fromarray((N.binary_erosion(m, iterations=PX // 900, border_value=1) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(PX / 1300)))[..., None] / 255; c = Image.fromarray((a * (1 - k) + g * k).round().astype('uint8')); save(c, 'cover'); frame(c, hole(c), 'cover-fr')
 plain({'last': (249, 238, 213), 'cream': (250, 239, 214), 'red': (163, 38, 44), 'dusk': (201, 189, 226), 'rose': (246, 190, 176), 'butter': (250, 217, 128), 'mint': (176, 217, 197), 'sky': (172, 212, 233), 'peach': (248, 205, 165)})

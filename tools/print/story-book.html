@@ -116,6 +116,7 @@ if(part==="interior"){let k=P.storyFit(out);
   out.querySelectorAll(".page.has-wt").forEach(p=>{const w=p.querySelector(".wt");if(w.offsetHeight>p.clientHeight*(w.matches(".at-col")?.86:.52)||w.scrollWidth>w.clientWidth+2)problems.push(`Words don't fit on a picture: "${w.textContent.trim().slice(0,40)}"`);});}
 /* the pictures keep the top of the cover clear for two full-size lines, so a longer title gets smaller letters instead of running over the art */
 if(part==="cover"&&HHSize.fitTitle(out.querySelector(".front h1"),!S[0][0].img,g0))warnings.push("The cover title is very long; look at the cover");
+const raw=out.textContent.match(/\{[A-Za-z]\w*[:|}][^}]*\}?|\bundefined\b/);if(raw)problems.push(`The page still says "${raw[0]}" where a word belongs`);
 let low=1e9;out.querySelectorAll("img").forEach(i=>{if(!i.naturalWidth)problems.push("Missing picture "+i.src.split("/").slice(-2).join("/"));else if(i.closest(".dots"));/* blown up into dots on purpose */
   else if(i.closest(".ph-win")&&i.style.transform){const z=i.naturalWidth/(i.getBoundingClientRect().width/96);low=Math.min(low,i.naturalWidth/(i.offsetWidth/96));if(z<100)warnings.push(`The closer look at a photo prints at ${Math.round(z)} ppi; look at it`);}
   else if(!i.classList.contains("lay"))low=Math.min(low,i.naturalWidth/(i.getBoundingClientRect().width/96));});

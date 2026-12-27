@@ -32,7 +32,8 @@ def split(im, m, board, line, dark=False):
     """a frame or screen that lies across the fold: a plain field for words in its left half, the photo only in the right half, so that no face lies in the fold"""
     c = round(PX * 1.02); g = max(2, round(PX * .006)); m = np.asarray(m)
     if dark:  # on a dark board the light rim around ears and hair would show
-        near = np.asarray(Image.fromarray(m).filter(ImageFilter.MaxFilter(2 * (PX // 90) + 1))) > 0; low = np.asarray(im).min(2).astype(np.float32); m = np.maximum(m, near * ((low - 110) / 125 * 255).clip(0, 255)).astype('uint8')
+        near = np.asarray(Image.fromarray(m).filter(ImageFilter.MaxFilter(2 * (PX // 90) + 1))) > 0; low = np.asarray(im).min(2).astype(np.float32); near = N.binary_dilation(N.binary_propagation(m > 0, mask=(m > 0) | near & (low > 178)), iterations=max(1, PX // 1300))  # only up to the drawn outline, never the fur inside it
+        m = np.maximum(m, near * ((low - 110) / 125 * 255).clip(0, 255)).astype('uint8')
     l = m.copy(); l[:, c:] = 0; r = m.copy(); r[:, :c] = 0
     b = l.copy(); b[:, :c - g] = 0; return fill(fill(im, Image.fromarray(l), board), Image.fromarray(b), line), Image.fromarray(r)
 def unstar(im, x0, y0, x1, y1, lift=9):
@@ -79,7 +80,7 @@ def stickers(names, width, prefix='t-', small='stickers'):
         im = Image.open(f'{d}/{f}.png').convert('RGBA'); im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 20 else 0).getbbox()); k = PX * width / 100 / max(im.size)
         save(im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS), prefix + n, 88)
 def heal(im, spots):
-    """paint out small things on a plain light ground: spots = ovals (middle x, middle y, half width, half height) in hundredths of a page; each is filled smoothly from the light part of its rim, never from a drawn line"""
+    """paint out small things on a plain light ground: spots = ovals (middle x, middle y, half width, half height) in hundredths of a page; each is filled smoothly from the light part of its rim, never from a drawn line."""
     a = np.asarray(im.convert('RGB')).astype(np.float32); u = PX / 100
     for x, y, rx, ry in spots:
         x0, y0, x1, y1 = (round(v * u) for v in (x - rx - 1, y - ry - 1, x + rx + 1, y + ry + 1)); c = a[y0:y1, x0:x1]; Y, X = np.mgrid[y0:y1, x0:x1] / u; m = ((X - x) / rx) ** 2 + ((Y - y) / ry) ** 2 < 1; r = max(1, PX // 700)

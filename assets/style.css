@@ -1372,6 +1372,7 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .big-words .page.ka-noise .snd:nth-child(3){font-size:3.3em;transform:rotate(-3deg)}
 .big-words .spread .page .wt p.ka-oh{font-size:2.3em;line-height:1}
 .big-words .spread .page .wt p.ka-z{font-size:.77em;line-height:1.36}
+.big-words .spread .page .wt p.ka-said{max-width:48%}
 .day-book .page.ka-last{align-items:center;text-align:center}
 .day-book.big-words .page.ka-last:not(.has-wt) .snd{font-size:1.5em;line-height:1.2;color:#4b8f94}
 .day-book .page .wt:not(.lt) .snd{color:#c8321f}

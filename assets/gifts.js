@@ -4582,7 +4582,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   sample:{coverBy:"By {K1}. Also by {K2}. The same amount.", title:"Half of {Par}",caption:"Sample book. {K1}, {K2} and {Par} are made up. Change the names above and the book changes.",night:true,day:true,bleed:true,paper:true,photoLast:true,spreads:[
    [{img:"cover-{kk}-{pg}"},{html:`<h4>Half of {Par}</h4><p class="small">By {K1}. Also by {K2}. The same amount.</p><i class="ho-roll"></i>`}],
    W("h1-{kk}",p(`{K1} had one {one}.`),p(`{K2} had one {one}, too.`,`It was a different {one}.`)),
-   W("h2-{kk}",p(`They had one couch.`,`They had one TV.`,`They had one window that was any good.`),p(`There was {K1}, and there was {K2}.`,`You can see the problem.`)),
+   W("h2-{kk}",p(`They had one couch.`,`They had one TV.`,`They had one window that was any good.`),p(`There were two of them, {K1} and {K2}.`,`You can see the problem.`)),
    W("h3-{kk}",p(`"Half," said {K1}, and got the tape.`),p(`"Half," said {K2}, and got the ruler, because {K1} had the tape.`)),
    W("h4-{kk}",p(`They did the TV.`,`{K1} got a dog, barking at something.`),p(`{K2} got the something.`,`{He2} wouldn't tell {K1} what it was.`)),
    W("h5-{kk}",p(`They did the stairs.`,`{K1} got to go up.`),p(`{K2} got to go down.`,`After that {K1} was up, {K2} was down, and lunch was a problem.`)),

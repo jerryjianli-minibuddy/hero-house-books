@@ -9,14 +9,18 @@ const {chromium}=createRequire(path.join(process.env.NODE_PATH||'/opt/node22/lib
 const arg=k=>{const i=process.argv.indexOf('--'+k);return i<0?'':process.argv[i+1]||'1';},out=arg('out')||'/tmp/short',ORIGIN=arg('origin')||'http://localhost:8123',W=+(arg('w')||390);
 fs.mkdirSync(out,{recursive:true});
 const NAMES=['Zuri','Imani','Kofi','Priya','Anselm','Yuki','Tobias'],esc=s=>s.replace(/[^\w ]/g,'.');
-const b=await chromium.launch(),ctx=await b.newContext({viewport:{width:W,height:844},isMobile:true,hasTouch:true});
+const b=await chromium.launch();
+/* every book is its own visit: the shop remembers a typed name, so in a shared one the next book would open with it filled in */
+const visit=async()=>{const ctx=await b.newContext({viewport:{width:W,height:844},isMobile:true,hasTouch:true});
 await ctx.route(u=>!u.href.startsWith(ORIGIN),r=>r.abort());
 /* the shop isn't open on the test site: stand in for it, to see the order it would get */
 await ctx.addInitScript(()=>{if(/start\.html/.test(location.pathname)){window.HHShop={extras:[]};window.HHOrder={mount:(el,x)=>{window.makeOrder=x.make;}};}});
-const open=async u=>{const p=await ctx.newPage();p.setDefaultTimeout(5000);p.bad=[];p.on('pageerror',e=>p.bad.push('script error: '+e.message));p.on('response',r=>r.status()>=400&&p.bad.push(r.status()+' '+r.url().split('/').pop()));await p.goto(ORIGIN+u);return p;};
-const p0=await open('/start.html');let ids=await p0.evaluate(()=>HHGifts.filter(g=>g.quick).map(g=>g.id));await p0.close();if(arg('ids'))ids=arg('ids').split(',');
+return ctx;};
+const open=async(ctx,u)=>{const p=await ctx.newPage();p.setDefaultTimeout(5000);p.bad=[];p.on('pageerror',e=>p.bad.push('script error: '+e.message));p.on('response',r=>r.status()>=400&&p.bad.push(r.status()+' '+r.url().split('/').pop()));await p.goto(ORIGIN+u);return p;};
+const c0=await visit(),p0=await open(c0,'/start.html');let ids=await p0.evaluate(()=>HHGifts.filter(g=>g.quick).map(g=>g.id));await c0.close();if(arg('ids'))ids=arg('ids').split(',');
 let failed=0;
-async function one(id){const p=await open('/start.html?gift='+id),say=[];
+async function one(id){const ctx=await visit();try{await order(ctx,id);}finally{await ctx.close();}}
+async function order(ctx,id){const p=await open(ctx,'/start.html?gift='+id),say=[];
   const F=await p.evaluate(id=>{const g=HHGifts.find(x=>x.id===id);return g.fields.map(f=>({k:f.k,def:String(f.def),type:f.type||'',ask:g.quick.ask.includes(f.k),who:!!g.quick.who[f.k]}));},id);
   /* what stands in for a name that was left alone */
   const B=[...new Set(await p.evaluate(id=>[id,...(HHGifts.find(x=>x.id===id).parts||[]).map(x=>x.id)].map(i=>HHGifts.find(x=>x.id===i)).flatMap(g=>Object.values(g.quick.bare).flat().filter(r=>/^\{\w+\}$/.test(r[0])&&/^[a-z]/.test(r[1])&&r[1].includes(' ')).map(r=>r[1].replace(/@\w+/,'(dog|cat|teddy bear)').replace(/\{\w+\}/,'\\w+'))),id))];
@@ -45,11 +49,15 @@ async function one(id){const p=await open('/start.html?gift='+id),say=[];
     let picked=0;for(let i=0;i<14;i++){const l=await p.$('#st-pick:not([hidden]) [data-ws]');if(!l)break;picked++;const name=await l.textContent();await p.click('#st-pick [data-ws]');const a=await p.$('dialog[open] .ws-alts button, dialog[open] [data-alt]');if(!a){say.push('nothing to tap for '+name);break;}await a.click().catch(()=>{});await p.waitForTimeout(60);const ok=await p.$('dialog[open] .btn:not(.ghost)');if(ok)await ok.click({timeout:800}).catch(()=>{}); /* it may have closed by itself */await p.waitForTimeout(80);}
     if(picked){await p.waitForTimeout(300);await read();}
     await p.check('#st-ok');await p.click('#st-go');await p.waitForTimeout(150);if(await p.$('#st-go'))say.push('does not reach the payment step: '+await p.textContent('#st-miss'));
-    else{const it=await p.evaluate(()=>window.makeOrder&&makeOrder().item);if(!it)say.push('no order was made');else await print(id,it,pages.map(x=>x.t),say);}}
-  say.push(...p.bad);await p.close();if(say.length)failed++;console.log((say.length?'LOOK  ':'ok    ')+id+(say.length?'\n      '+[...new Set(say)].join('\n      '):''));}
+    else{const it=await p.evaluate(()=>window.makeOrder&&makeOrder().item);if(!it)say.push('no order was made');else await print(ctx,id,it,pages.map(x=>x.t),say);}}
+  say.push(...p.bad);await p.close();
+  /* the same visit, a second time: the name may be filled in by now, but once it is wiped the form must ask again */
+  const q=await open(ctx,'/start.html?gift='+id);for(const i of await q.$$('#st-names input[type=text]'))if(await i.isVisible())await i.fill('');
+  await q.click('[data-st=next]');if(!await q.textContent('#st-miss'))say.push('goes on after the remembered name is wiped');
+  if(say.length)failed++;console.log((say.length?'LOOK  ':'ok    ')+id+(say.length?'\n      '+[...new Set(say)].join('\n      '):''));}
 /* the pages the printer gets, from the same order */
 const flat=t=>t.replace(/\s+/g,' ').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").trim();
-async function print(id,it,pages,say){const p=await ctx.newPage();p.setDefaultTimeout(40000);await p.addInitScript(o=>{window.ORDER=o;},{book:id,lang:it.lang,answers:it.answers,photos:{},words:it.words});
+async function print(ctx,id,it,pages,say){const p=await ctx.newPage();p.setDefaultTimeout(40000);await p.addInitScript(o=>{window.ORDER=o;},{book:id,lang:it.lang,answers:it.answers,photos:{},words:it.words});
   await p.goto(ORIGIN+'/tools/print/story-book.html?part=interior');await p.waitForFunction('window.__report');const r=await p.evaluate(()=>({...window.__report,text:[...document.querySelectorAll('.ppg')].map(x=>x.innerText)})),all=flat(r.text.join('\n'));await p.close();
   fs.writeFileSync(`${out}/${id}.json`,JSON.stringify(it,null,1));
   /* web pictures and a stand-in font here: sharpness and fit are make-story-book.mjs's job */

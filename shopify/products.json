@@ -5443,5 +5443,63 @@
     }
    ]
   }
+ },
+ {
+  "handle": "half-of-mom",
+  "input": {
+   "title": "Half of Mom",
+   "handle": "half-of-mom",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "mothers day gift",
+    "fathers day gift",
+    "two boys",
+    "two girls",
+    "brothers",
+    "sisters",
+    "book"
+   ],
+   "descriptionHtml": "<p>Two kids run a line of tape through the whole house, so everything is fair. Then they get to their parent, who is making noodles.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 4 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tell us who they are.</strong> The kids' names, and what they call the parent.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud, best with one child on each side</li><li>A line of tape down the middle of the book</li><li>One long ripping noise</li><li>A last page for the two of them to fill in, both sides</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $6.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Is it a good book for a family with two homes?</strong><br>We'd pick another one. This one jokes about a parent cut in half, and that joke is only funny when it isn't close to something real.</p><p><strong>Can they be twins?</strong><br>Yes. Nothing in it says who's older.</p><p><strong>Can it be for Grandma or Grandpa?</strong><br>Yes. Type what the kids call them, and pick mom for a woman or dad for a man.</p><p><strong>Is it our real life?</strong><br>No, it's a story with your family's names in it. Your own photos and words go on the first page and at the end.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Half of Mom | Chimney Books",
+    "description": "A personalized picture book for the mom or dad of two boys or two girls, starring both kids by name. For Mother's Day, Father's Day or a birthday. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/half-of.webp",
+     "alt": "The book Half of Mom on a nightstand under a lamp, a mom in an apron with a line of yellow tape down the middle and a boy on each side of her on its cover, and a copy open to the page where the tape goes on",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

@@ -425,7 +425,7 @@ function mixVars(g,o,given){const kids=mixOf(g,o.Are),names=mixNames(kids,kids.m
   if(o.Par===undefined)return;
   const HE=/^(dad(dy|a)?|pap(a|i|\u00e1)|pop(s|pa|py)?|father|baba|abba|grand ?(pa|dad|father)|gramps|opa|abuel(o|ito)|uncle\b.*)$/i,SHE=/^(mom(my|ma)?|mam(a|i|\u00e1)|mum(my)?|mother|ma|eomma|umma|grand ?(ma|mom|mother)|gran(ny)?|nana|oma|abuel(a|ita)|aunt(ie)?\b.*)$/i,
     P=o.Par.trim(),d=HE.test(P)||!SHE.test(P)&&o.ParIs==="A dad";
-  Object.assign(o,{Par:P,PP:P.toUpperCase(),pp:d?"dad":"mom",phe:d?"he":"she",phis:d?"his":"her",phim:d?"him":"her",kk:kids[0]==="g"?"girl":"boy",one:kids[0]==="g"?"sister":"brother",many:kids[1]==="g"?"sister":"brother",Owner:P});}
+  Object.assign(o,{Par:P,PP:P.toUpperCase(),pp:d?"dad":"mom",pg:GRANDS.test(P)?d?"grandpa":"grandma":d?"dad":"mom",phe:d?"he":"she",phis:d?"his":"her",phim:d?"him":"her",kk:kids[0]==="g"?"girl":"boy",one:kids[0]==="g"?"sister":"brother",many:kids[1]==="g"?"sister":"brother",Owner:P});}
 /* The Family Epic trips: one to three children, any mix, oldest first. A, B and C are three jobs in the story; with fewer children one child has more than one. kidPics and a, b, c name their drawings. */
 function trioVars(g,o){const kids=mixOf(g,o.Are),n=kids.length,N=kids.map((_,i)=>o["K"+(i+1)]),P=kids.map((s,i)=>`${i+1}${s}`),at=[[0,0,0],[0,1,1],[0,1,2]][n-1];
   o.SibCount=String(n);o.Kids=N.length<2?N[0]:N.slice(0,-1).join(", ")+" and "+N[n-1];o.kidPics=P;P.forEach((p,i)=>{o["s"+(i+1)]=p[1];});
@@ -527,6 +527,8 @@ const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Dat
    Nothing has sold yet, so the order comes from what sells at the big personalized-book shops. Change it here once we have our own orders.
    A book lands on the shelf of its `set`; `has` catches the ones without one. `lead` go first, and may also borrow a book from another shelf.
    extra = something on the shelf that isn't a book in gifts.js. nav = its name in the header. after = our own pages for the days it is bought for. */
+/* a book made from another one (like, in gifts.js) goes by the same entry in every list by id */
+const likes=m=>{G.forEach(g=>{if(g.like&&m[g.like]&&!m[g.id])m[g.id]=m[g.like];});return m;};
 const SHELVES=[
  {id:"bedtime",name:"Bedtime stories",nav:"Bedtime",line:"Finished stories for kids up to 10 who say they're not tired. Their name is in it all the way through. How old is yours?",pic:"goat-reason",show:7,ages:[[0,2],[3,4],[5,6],[7,10]],lead:["goat-reason","keys-asleep","old-house","eight-oh-one","goodnight","big-bedtime","heard-half"],has:g=>!g.set&&/bedtime/i.test(g.forLine)},
  {id:"birthday",name:"Birthdays",nav:"Birthdays",line:"The year they just had, in your photos, with somebody in them who takes all the credit. How old will they be?",pic:"youre-welcome",lead:["youre-welcome","kid-parade","coming-this-way","do-it","knock-knock","crowd","found-a-hand","fridge-gallery"],show:3,sets:["birthday"],turning:true},
@@ -542,7 +544,8 @@ const SHELVES=[
  {id:"siblings",name:"Siblings",nav:"Siblings",line:"Two to five kids in one book. Everybody's name is in it, so nobody can say you forgot them.",pic:"very-old",lead:["very-old","each-other","oldest-quits"],sets:["siblings"]},
  {id:"grandparents",name:"Grandparents",line:"Their stories written down, even the ones you've heard, or a book to read to the grandkids.",pic:"grandpas-stories",lead:["grandpas-stories","old-house","a-pear","in-my-words"],sets:["grandparents"]},
  {id:"family",name:"The whole family",line:"One book for everybody who lives there. Who gets to keep it is up to you.",pic:"family-epic",lead:["family-epic","our-words"],sets:["trip","group"],has:g=>!g.set},
- {id:"thanks",name:"Coaches, teachers & graduates",nav:"Coaches & teachers",line:"For the end of a season, a school year or a job. They have enough mugs.",pic:"thank-you-coach",show:7,lead:["thank-you-coach","everybodys-here","how-we-got-coach","tell-you-something","coach-rules","again","far-youve-come","from-all-of-us"],sets:["coach","teacher","graduation"],after:[["teacher","Teacher thank-you"],["farewell","Farewells"]]},
+ {id:"coach",name:"Coaches",nav:"Coaches",line:"One book for each sport: a page for each kid on the team, from the whole team. The coach has enough mugs.",pic:"thank-you-coach",show:10,lead:["coach-basketball","coach-soccer","thank-you-coach","coach-football","coach-flag-football","coach-softball","coach-cheer","coach-volleyball","coach-hockey","coach-lacrosse"],sets:["coach"],sport:true},
+ {id:"thanks",name:"Teachers & graduates",nav:"Teachers & graduates",line:"For the end of a school year or a job. They have enough mugs, too.",pic:"everybodys-here",show:6,lead:["everybodys-here","tell-you-something","again","far-youve-come","from-all-of-us"],sets:["teacher","graduation"],after:[["teacher","Teacher thank-you"],["farewell","Farewells"]]},
  {id:"memory",name:"In memory",line:"For a family missing somebody, on two legs or four.",pic:"in-loving-memory",lead:["in-loving-memory","our-pet"],sets:["memory"]}
 ];
 /* Birthdays by age (Jian, Dec 25: a dropdown with 0, 1 ... 10, and then 11...120, typed like that). age -> the books made for it, best first; a draft doesn't count.
@@ -556,14 +559,14 @@ const GROUPS=[
  {id:"birthday",name:"Birthdays",pic:"youre-welcome",in:["birthday"],ages:true},
  {id:"for-kids",name:"Kids",pic:"goat-reason",in:["bedtime","art","siblings","hard-things","jobs","fairy-tales"]},
  {id:"for-family",name:"Family",pic:"grandpas-stories",in:["parents","couples","grandparents","baby","family","pets","memory"]},
- {id:"thanks",name:"Coaches & teachers",pic:"thank-you-coach",in:["thanks"],parts:[["Coaches","coach"],["Teachers","teacher"],["Graduates","graduation"]]}
+ {id:"thanks",name:"Coaches & teachers",pic:"thank-you-coach",in:["coach","thanks"],parts:[["Coaches","coach"],["Teachers","teacher"],["Graduates","graduation"]]}
 ];
 /* from-all-of-us shares a set with a family book, but it is for a coworker or a coach */
 const homeShelf=g=>g.id==="from-all-of-us"?"thanks":(SHELVES.find(s=>s.sets&&s.sets.includes(g.set))||SHELVES.find(s=>s.has&&s.has(g))||SHELVES.find(s=>s.id==="family")).id;
 const onShelf=s=>{const l=s.lead.map(id=>G.find(g=>g.id===id)).filter(Boolean);return l.concat(G.filter(g=>homeShelf(g)===s.id&&!l.includes(g)));};
 /* the collections of a big category: {name, shelf, href}. On the home page the links stay on the page. */
 const homeUrl=h=>`${document.getElementById("shelves-a")?"":root+"index.html"}${h}`;
-const collections=c=>c.ages?[...Object.keys(AGE_BOOKS).map(n=>({name:n,label:n==="0"?"Birthday books for a new baby":`Birthday books for age ${n}`,shelf:"birthday",href:homeUrl(`#age-${n}`)})),{name:`11...${OLDEST}`,label:`Birthdays from 11 to ${OLDEST}`,shelf:"birthday",href:homeUrl("#age-11")}]:c.parts?c.parts.map(([name,set])=>({name,shelf:c.in[0],href:homeUrl(`?for=${set}#gifts`)})):c.in.map(id=>SHELVES.find(s=>s.id===id)).filter(s=>s&&onShelf(s).length).map(s=>({name:s.nav||s.name,shelf:s.id,href:homeUrl("#"+s.id)}));
+const collections=c=>c.ages?[...Object.keys(AGE_BOOKS).map(n=>({name:n,label:n==="0"?"Birthday books for a new baby":`Birthday books for age ${n}`,shelf:"birthday",href:homeUrl(`#age-${n}`)})),{name:`11...${OLDEST}`,label:`Birthdays from 11 to ${OLDEST}`,shelf:"birthday",href:homeUrl("#age-11")}]:c.parts?c.parts.map(([name,set])=>({name,shelf:c.in.includes(set)?set:c.in[c.in.length-1],href:homeUrl(`?for=${set}#gifts`)})):c.in.map(id=>SHELVES.find(s=>s.id===id)).filter(s=>s&&onShelf(s).length).map(s=>({name:s.nav||s.name,shelf:s.id,href:homeUrl("#"+s.id)}));
 const menu=()=>GROUPS.map(c=>{const l=collections(c);return l.length<2?`<a href="${l[0].href}" data-shelf="${l[0].shelf}">${esc(c.name)}</a>`:
   `<div class="nav-g"><button type="button" aria-expanded="false" aria-controls="nav-${c.id}" data-shelf="${l[0].shelf}">${esc(c.name)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="nav-p" id="nav-${c.id}" hidden><div class="nav-l${c.ages?" ages":""}">${c.ages?"<span>How old are they turning?</span>":""}${l.map(x=>`<a href="${x.href}" data-shelf="${x.shelf}"${x.label?` aria-label="${x.label}"`:""}>${esc(x.name)}</a>`).join("")}<a class="nav-all" href="${homeUrl("#gifts")}">All books</a></div></div></div>`;}).join("")+`<a class="nav-all" href="${homeUrl("#gifts")}">All books</a>`;
 /* the row of collections under a big category: opens with a tap, a click, Enter, or by resting the mouse on it. Escape, a tap elsewhere or leaving it closes it. */
@@ -721,7 +724,7 @@ function storyFit(rootEl){let least=1;rootEl.querySelectorAll(".page:not(.img-pa
   rootEl.querySelectorAll(".page.has-wt").forEach(x=>{const w=x.querySelector(".wt");x.style.removeProperty("--fit");for(let k=1;k>.6&&x.clientHeight&&(w.offsetHeight>x.clientHeight*(w.matches(".at-col")?.84:.5)||w.scrollWidth>w.clientWidth+1);){x.style.setProperty("--fit",k-=.04);least=Math.min(least,k);}});return least;}
 /* Choices the words can follow but the pictures can't yet (Dec 21). Take a line out when its pictures are made. */
 function artNote(g,o){
-  if(g.team&&o.Sport&&!/^(Baseball|Softball|T-ball)$/.test(o.Sport))return `The photos and stories in this example are from a baseball team. Your ${o.Sport==="Another sport"?"":o.Sport.toLowerCase()+" "}book has your own.`;
+  if(g.team&&!g.like&&o.Sport&&!/^(Baseball|Softball|T-ball)$/.test(o.Sport))return `The photos and stories in this example are from a baseball team. Your ${o.Sport==="Another sport"?"":o.Sport.toLowerCase()+" "}book has your own.`;
   if(g.id==="in-my-words"&&(o.RelIs||o.Rel)!=="Dad"&&document.body.dataset.page!=="start")return L("The photos and drawings in this example are of a dad. Yours will be your own.","Las fotos y los dibujos de este ejemplo son de un papá. Los tuyos serán los de ustedes.");
   if(g.id==="our-pet"&&o.Kind==="Cat")return "You picked a cat. The words are right, but these pictures still show a dog. The cat pictures aren't ready, so we can't print this one yet.";
   if(g.id==="big-sibling"&&document.body.dataset.page!=="start"&&(o.Sib==="Brother"||o.Stage!=="3 to 4"||o.SkinKey!=="brown"))return "The playground photo is only our example. Your own photo of your child goes there.";
@@ -777,6 +780,7 @@ function card(g){return `<a class="card" href="${root}gifts/${g.id}.html" data-t
    each with its cover photo and its pick line, which says how it differs. The names already typed go along. Add the heading here. */
 const SETS={coach:"books for a coach",teacher:"books for a teacher",parents:"books for a parent",grandparents:"books for a grandparent",couples:"books for two people",baby:"books for a new baby",pets:"books about a pet",memory:"books to remember somebody by",graduation:"books for a graduation",birthday:"birthday books",group:"books from a whole group",trip:"books about a family trip",siblings:"books with every sibling's name",jobs:"books where your child has the job"},COUNTS=["","","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"];
 function setHtml(g,given){const l=g.set&&SETS[g.set]?G.filter(x=>x.set===g.set):[];if(l.length<2)return "";
+  if(g.set==="coach")return `<nav class="g-set g-sports" aria-label="Pick your sport"><h2>What does the team play?</h2><ul>${onShelf(SHELVES.find(s=>s.id==="coach")).map(x=>`<li><a href="${giftUrl(x,Object.fromEntries(Object.entries(given||{}).filter(([k])=>k!=="Sport")))}"${x===g?' aria-current="page"':""}>${esc(x.name.replace(/^Thank You, | Coach$/g,""))}</a></li>`).join("")}<li><a href="${root}index.html#coach">Something else?</a></li></ul></nav>`;
   return `<nav class="g-set" aria-label="${COUNTS[l.length]||l.length} ${SETS[g.set]}"><h2>${COUNTS[l.length]||l.length} ${SETS[g.set]}</h2><ul>${l.map(x=>`<li${x===g?' class="on"':""}><a href="${giftUrl(x,given)}"${x===g?' aria-current="page"':""}><img src="${root}assets/img/${x.id}-sm.webp" alt="" width="640" height="480" loading="lazy"><span><b>${esc(x.name)}</b><small>${esc(x.pick||x.tagline)}</small><em>$${x.price}</em></span></a></li>`).join("")}</ul></nav>`;}
 const giftUrl=(g,given,need)=>{const q=new URLSearchParams();g.fields.forEach(f=>{if(given&&given[f.k]!==undefined&&String(given[f.k]).trim()!=="")q.set(f.k,given[f.k]);});if(need)q.set("need",iso(need));const s=q.toString();return `${root}gifts/${g.id}.html${s?"?"+s:""}`;};
 
@@ -794,7 +798,7 @@ function home(){
   if(!box)return;
   /* the big categories; tap one and its collections show in a second row */
   const shelved=Object.fromEntries(SHELVES.map(s=>[s.id,onShelf(s).map(g=>g.id)])),OLD={partner:"couples",coworkers:"thanks",kids:"for-kids"},cardId=k=>k.getAttribute("href").match(/([\w-]+)\.html/)[1],SUB={};
-  GROUPS.forEach(c=>{SUB[c.id]=c.parts?c.parts.map(([n,t])=>[t,n]):c.in.filter(id=>shelved[id].length).map(id=>[id,SHELVES.find(s=>s.id===id).name]);if(!shelved[c.id])shelved[c.id]=c.in.flatMap(id=>shelved[id]);(c.parts||[]).forEach(([,t])=>{shelved[t]=G.filter(g=>g.set===t).map(g=>g.id);});});
+  GROUPS.forEach(c=>{SUB[c.id]=c.parts?c.parts.map(([n,t])=>[t,n]):c.in.filter(id=>shelved[id].length).map(id=>[id,SHELVES.find(s=>s.id===id).name]);if(!shelved[c.id]||c.in.length>1)shelved[c.id]=c.in.flatMap(id=>shelved[id]);(c.parts||[]).forEach(([,t])=>{shelved[t]=G.filter(g=>g.set===t).map(g=>g.id);});});
   const chip=([t,n])=>`<button type="button" data-tag="${t}" aria-pressed="false">${esc(n)}</button>`;
   box.innerHTML=[["all","Everyone"],...GROUPS.map(c=>[c.id,c.name]),["ready","Ready-made"],["made","Made for you"]].map(chip).join("");
   GROUPS.forEach(c=>{if(SUB[c.id].length>1)box.insertAdjacentHTML("beforeend",`<div class="chips sub" data-of="${c.id}" role="group" aria-label="${esc(c.name)}" hidden>${SUB[c.id].map(chip).join("")}</div>`);});
@@ -834,32 +838,37 @@ const standIn=(g,n)=>n<=10&&g.fit.near&&n!==g.fit.ages[0]?`Made for 6. Works for
 const soonCard=n=>{const kid=n===undefined||n<=10,own=booksAt(n).filter(g=>!standIn(g,n)).length;if(n&&kid&&own)return soonCard();
   if(n===0)return `<div class="s-soon"><h3>No birthday yet</h3><p>But plenty of books for somebody who just got here.</p><a class="h-link" href="#baby">See all books for a new baby</a></div>`;
   return `<div class="s-soon"><h3>${n===undefined||kid&&own?"More ages are coming":kid?`The book for ${n} is coming`:`No book for ${n} yet`}</h3><p>${kid?"We're making a different story for every birthday from 1 to 10.":own?"Want one that's only about this birthday? Tell us.":"Tell us you want one, and what they're like."}</p>${n===undefined?`<a class="h-link" href="${root}contact.html?about=${encodeURIComponent("A birthday book for another age")}">Ask for another age</a>`:`<button type="button" class="h-link" data-ask-age>Request a book</button>`}</div>`;};
-/* no birthday book for this age: say so right under the joke, and take the request there (Jian, Dec 26). It says "sent" only after the shop took it. */
+/* no book for this: say so and take the request right there (Jian, Dec 26). It says "sent" only after the shop took it. about() = {subject, got} of the message. Used for a birthday and for a sport. */
 const noBook=n=>n!==null&&n>0&&!(n<=10&&booksAt(n).some(g=>!standIn(g,n)));
-function ageAsk(el){const box=el.querySelector(".age-ask"),line=box.querySelector(".aa-line"),open=box.querySelector(".aa-open"),f=box.querySelector("form"),done=box.querySelector(".aa-done"),top=f.querySelector(".aa-top"),sayEl=f.querySelector(".msg-say"),btn=f.querySelector("[type=submit]");let age=null,ready=null,check={token:()=>null,again(){}};
+function bookAsk(el,about){const box=el.querySelector(".age-ask"),line=box.querySelector(".aa-line"),open=box.querySelector(".aa-open"),f=box.querySelector("form"),done=box.querySelector(".aa-done"),top=f.querySelector(".aa-top"),sayEl=f.querySelector(".msg-say"),btn=f.querySelector("[type=submit]");let ready=null,check={token:()=>null,again(){}};
   const say=(t,bad)=>{sayEl.textContent=t;sayEl.classList.toggle("bad",!!bad);};
   const M=()=>ready=ready||new Promise((ok,no)=>{const v=(/[?&](v=\w+)/.exec((document.querySelector('script[src*="assets/site.js"]')||{}).src||"")||[])[1],s=document.createElement("script");s.src=`${root}assets/contact.js${v?"?"+v:""}`;s.onload=()=>ok(window.HHMessage);s.onerror=()=>{ready=null;s.remove();no(new Error("The connection dropped, so nothing was sent. Please try again."));};document.head.append(s);})
     .then(m=>{top.textContent=m.TOP;top.hidden=!m.TOP;if(m.MAIL&&!window.HHShop)btn.textContent="Open it in my email";m.guard(f.querySelector(".aa-check")).then(c=>{check=c;});return m;});
-  const show=()=>{open.hidden=true;open.setAttribute("aria-expanded","true");done.hidden=true;f.hidden=false;f.elements.message.focus();M().catch(()=>{});};
+  const show=()=>{open.hidden=true;open.setAttribute("aria-expanded","true");done.hidden=true;f.hidden=false;f.querySelector("input,textarea").focus();M().catch(()=>{});};
   open.addEventListener("click",show);f.querySelector(".aa-close").addEventListener("click",()=>{f.hidden=true;open.hidden=false;open.setAttribute("aria-expanded","false");open.focus();});
   el.addEventListener("click",e=>{if(e.target.closest("[data-ask-age]")){show();box.scrollIntoView({block:"center"});}});
-  f.addEventListener("submit",async e=>{e.preventDefault();if(btn.disabled)return;btn.disabled=true;const v=n=>f.elements[n].value.trim(),email=v("email"),n=age;
-    try{const m=await M(),how=await m.send({email,subject:`A birthday book for age ${n}`,message:v("message"),website:f.elements.website.value},null,check.token(),say);
-      if(how==="mail")say(m.after(how));else{say("");f.reset();f.hidden=true;done.hidden=false;done.querySelector("b").textContent=`We got your request for a book for ${n}.`;done.querySelector("span").textContent=m.after(how,email);done.focus();}}
+  f.addEventListener("submit",async e=>{e.preventDefault();if(btn.disabled)return;btn.disabled=true;const v=n=>f.elements[n].value.trim(),email=v("email");
+    try{const t=about(f);if(t.miss)throw Object.assign(new Error(t.miss[1]),{field:t.miss[0]});const m=await M(),how=await m.send({email,subject:t.subject,message:v("message"),website:f.elements.website.value},null,check.token(),say);
+      if(how==="mail")say(m.after(how));else{say("");f.reset();f.hidden=true;done.hidden=false;done.querySelector("b").textContent=t.got;done.querySelector("span").textContent=m.after(how,email);done.focus();}}
     catch(x){say(x.message,true);if(x.field)f.elements[x.field].focus();else check.again();}
     btn.disabled=false;});
-  return n=>{age=n;box.hidden=!noBook(n);if(box.hidden)return;line.textContent=`We don't have a birthday book for ${n} yet.${n<=10?" It's on our list.":""}`;f.querySelector(".aa-age").textContent=`A birthday book for age ${n}`;if(!done.hidden){done.hidden=true;open.hidden=false;open.setAttribute("aria-expanded","false");}};}
-const agePicker=()=>`<div class="age-pick"><div class="chips s-ages ten" role="group" aria-label="How old are they turning?">${Array.from({length:11},(_,n)=>`<button type="button" data-turning="${n}" aria-pressed="false">${n}</button>`).join("")}</div>
-  <div class="age-dial"><p class="ad-t">Older than ten? Turn the dial.</p><div class="ad-face"><svg viewBox="0 0 200 112" aria-hidden="true"><path class="ad-arc" d="M18 100A82 82 0 0 1 182 100"/><g class="ad-ticks">${Array.from({length:12},(_,i)=>`<path d="M100 ${i%3?24:22}V${i%3?29:32}" transform="rotate(${-90+i*180/11} 100 100)"/>`).join("")}</g><g class="ad-hand"><path d="M100 46V30"/><circle cx="100" cy="18" r="11"/></g></svg><output class="ad-n" for="age-range">47</output></div>
-  <input type="range" id="age-range" min="${DIAL[0]}" max="${DIAL[1]}" value="47" aria-label="Their age, 11 to ${OLDEST}"></div><p class="ad-line" aria-live="polite"></p>
-  <div class="age-ask" hidden><p class="aa-line"></p><button type="button" class="btn aa-open" aria-expanded="false">Request a book</button>
-  <form class="aa-form" novalidate hidden><b class="aa-age"></b><p class="notice aa-top" role="note" hidden></p>
-  <label class="fld"><span>Your message</span><textarea name="message" rows="4" maxlength="4000" placeholder="Who is it for, and what are they like?" required></textarea></label>
+  return {box,line,again(){if(!done.hidden){done.hidden=true;open.hidden=false;open.setAttribute("aria-expanded","false");}}};}
+function ageAsk(el){let age=null;const a=bookAsk(el,()=>({subject:`A birthday book for age ${age}`,got:`We got your request for a book for ${age}.`}));
+  return n=>{age=n;a.box.hidden=!noBook(n);if(a.box.hidden)return;a.line.textContent=`We don't have a birthday book for ${n} yet.${n<=10?" It's on our list.":""}`;a.box.querySelector(".aa-age").textContent=`A birthday book for age ${n}`;a.again();};}
+/* the coach shelf: a team that plays something else (Jian, Dec 26) */
+const sportAsk=el=>bookAsk(el,f=>{const w=f.elements.sport.value.trim();return {miss:w?null:["sport","Please tell us which sport."],subject:`A coach book for ${w}`,got:`We got your request for a coach book for ${w}.`};});
+const requestBox=o=>`<div class="age-ask"${o.line?"":" hidden"}><p class="aa-line">${o.line||""}</p><button type="button" class="btn aa-open" aria-expanded="false">${o.button}</button>
+  <form class="aa-form" novalidate hidden><b class="aa-age">${o.title||""}</b><p class="notice aa-top" role="note" hidden></p>
+  ${o.first||""}<label class="fld"><span>Your message</span><textarea name="message" rows="4" maxlength="4000" placeholder="${o.hint}" required></textarea></label>
   <label class="fld"><span>Your email, so we can answer</span><input type="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required></label>
   <div class="msg-web" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div><div class="aa-check"></div>
   <div class="aa-acts"><button type="submit" class="btn">Send request</button><button type="button" class="linkish aa-close">Close</button></div>
   <p class="msg-say" role="status" aria-live="polite"></p><p class="aa-small">We use this only to answer you, and delete it after 90 days.</p></form>
-  <p class="aa-done" tabindex="-1" hidden><b></b> <span></span></p></div></div>`;
+  <p class="aa-done" tabindex="-1" hidden><b></b> <span></span></p></div>`;
+const agePicker=()=>`<div class="age-pick"><div class="chips s-ages ten" role="group" aria-label="How old are they turning?">${Array.from({length:11},(_,n)=>`<button type="button" data-turning="${n}" aria-pressed="false">${n}</button>`).join("")}</div>
+  <div class="age-dial"><p class="ad-t">Older than ten? Turn the dial.</p><div class="ad-face"><svg viewBox="0 0 200 112" aria-hidden="true"><path class="ad-arc" d="M18 100A82 82 0 0 1 182 100"/><g class="ad-ticks">${Array.from({length:12},(_,i)=>`<path d="M100 ${i%3?24:22}V${i%3?29:32}" transform="rotate(${-90+i*180/11} 100 100)"/>`).join("")}</g><g class="ad-hand"><path d="M100 46V30"/><circle cx="100" cy="18" r="11"/></g></svg><output class="ad-n" for="age-range">47</output></div>
+  <input type="range" id="age-range" min="${DIAL[0]}" max="${DIAL[1]}" value="47" aria-label="Their age, 11 to ${OLDEST}"></div><p class="ad-line" aria-live="polite"></p>
+  ${requestBox({button:"Request a book",hint:"Who is it for, and what are they like?"})}</div>`;
 /* one place decides what an age shows; the dial can be dragged on its face, slid below it, or moved with the arrow keys */
 function agePick(el,row,mix){const bs=[...el.querySelectorAll("[data-turning]")],dial=el.querySelector(".age-dial"),range=el.querySelector("#age-range"),face=el.querySelector(".ad-face"),out=el.querySelector(".ad-n"),line=el.querySelector(".ad-line"),ask=ageAsk(el);let now=null;
   const turn=n=>{out.textContent=n;dial.style.setProperty("--turn",`${-90+(n-DIAL[0])/(DIAL[1]-DIAL[0])*180}deg`);};
@@ -881,7 +890,7 @@ function shelves(){
   const row=({s,l})=>{const top=l.slice(0,s.show||3);
     return `<section class="h-shelf h-wide${s.ages?" big":""}" id="${s.id}" aria-labelledby="${s.id}-h"><div class="s-head"><h2 id="${s.id}-h">${esc(s.name)}</h2><p>${esc(s.line)}</p>
      ${s.ages?`<div class="chips s-ages" role="group" aria-label="Age">${s.ages.map(([a,b],i)=>`<button type="button" data-band="${i}" aria-pressed="false">${a} to ${b}</button>`).join("")}</div>`:""}
-     ${s.turning?agePicker():""}
+     ${s.turning?agePicker():""}${s.sport?requestBox({line:"Playing something else? Tell us which sport, and we’ll see what we can do.",button:"Request a sport",title:"A coach book for another sport",hint:"How many kids are on the team, and when is the season over?",first:`<label class="fld"><span>Which sport?</span><input type="text" name="sport" maxlength="40" autocomplete="off" placeholder="Water polo" required></label>`}):""}
      <div class="s-links">${l.length>top.length?`<a class="h-link" href="?for=${s.id}#gifts">See all ${l.length}</a>`:""}${(s.after||[]).map(([u,n])=>`<a class="h-link" href="${root}${u}.html">${n}</a>`).join("")}</div></div>
      ${top.length?`<div class="s-row n${Math.min(top.length,3)}">${top.map(g=>shelfCard(g,!!s.ages)).join("")}${s.turning?soonCard():""}${(s.extra||[]).map(x=>`<a class="s-card" href="${root}${x.href}"><div class="art">${img(x.pic,"","",true)}</div><h3>${esc(x.name)}</h3><p>${esc(x.line)}</p><span class="price">${x.price} <small>${esc(x.small)}</small></span></a>`).join("")}</div>`:""}</section>`;};
   A.innerHTML=all.slice(0,4).map(row).join("");B.innerHTML=all.slice(4).map(row).join("");
@@ -889,6 +898,7 @@ function shelves(){
   all.filter(x=>x.s.ages).forEach(({s,l})=>{const el=document.getElementById(s.id),r=el.querySelector(".s-row"),bs=[...el.querySelectorAll("[data-band]")];
     bs.forEach(b=>b.addEventListener("click",()=>{const on=b.getAttribute("aria-pressed")!=="true",[lo,hi]=s.ages[+b.dataset.band];bs.forEach(x=>x.setAttribute("aria-pressed",x===b&&on));
       r.innerHTML=(on?l.filter(g=>agesOf(g)&&agesOf(g)[0]<=hi&&agesOf(g)[1]>=lo):l.slice(0,s.show)).map(g=>shelfCard(g,true)).join("");r.scrollLeft=0;}));});
+  all.filter(x=>x.s.sport).forEach(({s})=>sportAsk(document.getElementById(s.id)));
   all.filter(x=>x.s.turning).forEach(({s,l})=>{const el=document.getElementById(s.id);agePick(el,el.querySelector(".s-row"),()=>l.slice(0,s.show||3).map(x=>shelfCard(x)).join("")+soonCard());});
   /* the shelves are written by script, so a link to one from another page has to scroll again */
   const h=location.hash.slice(1);if(SHELVES.some(s=>s.id===h))requestAnimationFrame(()=>document.getElementById(h)&&document.getElementById(h).scrollIntoView());
@@ -936,7 +946,7 @@ const sibFields=()=>document.querySelectorAll(".fields").forEach(b=>{const h=b.q
   /* sisters get girls' names as examples, brothers boys' */
   const a=b.querySelector('[data-k="Are"]'),g=a&&G.find(x=>x.mix&&x.fields.some(f=>f.k==="Are"&&f.opts.includes(a.value)));if(g){const l=[1,2,3,4,5].map(i=>b.querySelector(`[data-k="Sib${i}"]`)).filter(Boolean);mixNames(mixOf(g,a.value),l.map(x=>x.value.trim())).forEach((n,i)=>{if(!l[i].value.trim())l[i].placeholder=n;});}});
 document.addEventListener("input",e=>{if(e.target.dataset&&/^(SibCount|Are|Sib\d)$/.test(e.target.dataset.k))sibFields();});
-function fieldHtml(f,val,id){const h=fieldHtml0(f,val,id);return f.sibling&&f.min?h.replace('class="fld"',`class="fld" data-min="${f.min}"${f.min>3?" hidden":""}`):h;}
+function fieldHtml(f,val,id){if(f.fixed)return "";const h=fieldHtml0(f,val,id);return f.sibling&&f.min?h.replace('class="fld"',`class="fld" data-min="${f.min}"${f.min>3?" hidden":""}`):h;}
 /* must:true on a choice: it says something about real people, so nobody gets our example by accident. warn:[value,text] shows a line under the field when that value is picked. */
 /* on a text field: tap = ready answers, note = a line under it, stop = words that bring the note back before going on, echo = their word in the first letter */
 /* count = a list of names says how many it holds, so nobody is forgotten */
@@ -1476,7 +1486,7 @@ function hearTry(g){
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }
 function gift(){
-  const id=document.body.dataset.gift;if(!id)return;const g=G.find(x=>x.id===id);if(!g){location.replace(root+"index.html");return;}
+  const id=document.body.dataset.gift;if(!id)return;const g=G.find(x=>x.id===id);if(!g){location.replace(root+"index.html"+(/coach/.test(id)?"#coach":""));return;}
   document.title=`${g.name} | Chimney Books`;
   const qs=new URLSearchParams(location.search),given={};g.fields.forEach(f=>{if(qs.has(f.k))given[f.k]=qs.get(f.k);});NM.fill(g,given,qs);
   const need=null;
@@ -1660,7 +1670,7 @@ function mapTo(g,ans){
     case"grandpas-stories":Object.assign(v,{Elder:ans.name||r,Role:(ans.to==="grandma"||ans.to==="mom")?"Grandma":"Grandpa",Grandkid:ans.kid});break;
     case"far-youve-come":{const n=+kidAge;Object.assign(v,{Kid:kidName,Stage:kidAge===undefined||kidAge===""?undefined:n<=5?"Preschool":n<=7?"Kindergarten":n<=15?"8th grade":"High school"});break;}
     case"everybodys-here":case"tell-you-something":case"again":Object.assign(v,{Coach:ans.name,Team:ans.org});break;
-    case"thank-you-coach":case"coach-rules":case"coach-at-home":case"how-we-got-coach":Object.assign(v,{Coach:/coach/i.test(ans.name||"")?ans.name:ans.name&&"Coach "+ans.name,Team:ans.org});break;
+    case"thank-you-coach":case g.like&&g.id:case"coach-rules":case"coach-at-home":case"how-we-got-coach":Object.assign(v,{Coach:/coach/i.test(ans.name||"")?ans.name:ans.name&&"Coach "+ans.name,Team:ans.org});break;
     case"from-all-of-us":Object.assign(v,{Honoree:ans.name,Years:ans.years,Org:ans.org});break;
     case"not-lost-new-york":Object.assign(v,{Family:ans.to==="family"?String(ans.name||"").replace(/^the\s+/i,""):undefined,Sib1:kidName});break;
     case"family-epic":Object.assign(v,{Family:ans.to==="family"?String(ans.name||"").replace(/^the\s+/i,""):undefined,Kid:kidName,Age:kidAge,Place:ans.place});break;

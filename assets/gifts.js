@@ -1296,25 +1296,25 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"thank-you-coach", team:true, set:"coach", pick:"A funny title for every kid. The last one is for the coach.", own:true, book:true, bulk:[[1,29.99],[5,27.99],[10,24.99]], photo:"The book Thank You, Coach Dan standing on a wooden bleacher by a ball field, with a copy open to two players' pages and a glove holding a ball", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"Thank You, Coach", short:"Thank You, Coach Dan",
- tags:["coworkers","coach"], forLine:"For a coach, from the whole team", card:"office",
+ id:"thank-you-coach", team:true, set:"coach", pick:"For whoever kept the outfield awake.", own:true, book:true, bulk:[[1,29.99],[5,27.99],[10,24.99]], photo:"The book Thank You, Coach Dan standing on a wooden bleacher by a ball field, with a copy open to two players' pages and a glove holding a ball", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"Thank You, Baseball Coach", short:"Thank You, Coach Dan",
+ tags:["coworkers","coach"], forLine:"For a baseball coach, from the whole team", card:"office",
  tagline:"Every player gets a page: their face on a cartoon player in the team's shirt, a title they earned, and their own words to the coach.",
  price:69.99, priceNote:"Hardcover, 8.5 × 8.5 in, a page for every player. Copies for the families from $24.99",
  pair:[["Copies for the families","The same book, so every kid keeps the season too."]],
- facts:[["Who buys it","The team parent, for everybody"],["The moment","The end-of-season party"],["Team size","5 to 24 players, any sport"],["You see it first","Every page, with one free round of changes"]],
+ facts:[["Who buys it","The team parent, for everybody"],["The moment","The end-of-season party"],["Team size","5 to 24 players"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["teacher","just"],to:["teacher"],from:["group","family"]},
  time:{collect:7,make:3,needs:"the team photo, a photo of the coach, and from each family one photo, one line from their kid and an idea for a title"},
- fields:[{k:"Coach",label:"What the team calls the coach",def:"Coach Dan",max:24},{k:"Team",label:"Team name",def:"Comets",max:24},{k:"Sport",label:"Sport",type:"select",opts:["Baseball","Softball","T-ball","Basketball","Soccer","Football","Hockey","Volleyball","Swimming","Another sport"],def:"Baseball"},{k:"Season",label:"Season",def:"Spring 2026",max:24},{k:"Size",label:"Players on the team",type:"select",opts:["5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24"],def:"12"},{k:"Color",label:"Team color",type:"select",opts:["Royal blue","Navy","Red","Maroon","Orange","Gold","Green","Purple","Black"],sw:{"Royal blue":"#1f4fa3",Navy:"#1d2a52",Red:"#b3232b",Maroon:"#6e1f2e",Orange:"#c9500f",Gold:"#f0b429",Green:"#1e6b3f",Purple:"#55308d",Black:"#23242a"},def:"Royal blue"}],
+ fields:[{k:"Coach",label:"What the team calls the coach",def:"Coach Dan",max:24},{k:"Team",label:"Team name",def:"Comets",max:24},{k:"Sport",label:"Sport",type:"select",opts:["Baseball","T-ball"],def:"Baseball"},{k:"Season",label:"Season",def:"Spring 2026",max:24},{k:"Size",label:"Players on the team",type:"select",opts:["5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24"],def:"12"},{k:"Color",label:"Team color",type:"select",opts:["Royal blue","Navy","Red","Maroon","Orange","Gold","Green","Purple","Black"],sw:{"Royal blue":"#1f4fa3",Navy:"#1d2a52",Red:"#b3232b",Maroon:"#6e1f2e",Orange:"#c9500f",Gold:"#f0b429",Green:"#1e6b3f",Purple:"#55308d",Black:"#23242a"},def:"Royal blue"}],
  why:"Most coaches are somebody's mom or dad who said yes. They left work early, tied the shoelaces and learned every name, and at the end of the season they usually get a gift card. This gives them the season back, one kid at a time.",
  how:[["Ask the team","Send one link to the team chat. Each family adds a photo, a line from their kid and an idea for a title, and it lands in your book."],["Check what comes in","See who's still missing, fix a title, or fill in a page yourself. Stuck on a title? Tap for ideas."],["Add the season","The team photo, the game everybody still talks about, and what the coach always said."],["See every page","Check it with one free round of changes. Then order the coach's copy and one for each family who wants it."]],
  inside:["A page for every player: their real face on a cartoon player with the team's name on the shirt, their title, how they earned it, and what they want to tell the coach","The whole team across two pages, real heads on cartoon players, with the coach in the back row","The real team photo at the end, next to the cartoon team. No photo yet? We print a frame for one","What the coach always said, on a page of its own and on the back cover","The season in numbers, from shoelaces tied to orange slices eaten","The game everybody still talks about, and the one you lost","Up to nine more photos from the season","A line from the coach's own kid, if one is on the team","A letter from the parents","The last title in the book, for the coach","A page for the whole team to sign at the party"],
- faq:[["How does the team discount work?","The coach's copy is $69.99. Copies for families are $29.99 each for one to four, $27.99 each for five to nine, and $24.99 each for ten or more. They all ship free in one box to you."],["What if one family doesn't want their kid's photo in it?","Leave the photo out and pick a cartoon head for them instead. Their page still has their title and their words."],["Who comes up with the titles?","You, the other parents or the coach's helpers. We have ideas for every sport. They're always about something good the kid does."],["What if a family never answers?","A name and a title are enough for a page. A cartoon head and a short thank-you take the place of what's missing."],["Can it be for two coaches?","Yes. Write both names where it asks for the coach, like Coach Dan and Coach Maria. Each one can have a copy."],["Does it work for other sports or a school team?","Yes. Pick your sport and your team color. There are players for baseball, softball, T-ball, basketball, soccer, flag football, volleyball and hockey. For any other sport the book uses your photos."]],
+ faq:[["How does the team discount work?","The coach's copy is $69.99. Copies for families are $29.99 each for one to four, $27.99 each for five to nine, and $24.99 each for ten or more. They all ship free in one box to you."],["What if one family doesn't want their kid's photo in it?","Leave the photo out and pick a cartoon head for them instead. Their page still has their title and their words."],["Who comes up with the titles?","You, the other parents or the coach's helpers. We have ideas if you get stuck. They're always about something good the kid does."],["What if a family never answers?","A name and a title are enough for a page. A cartoon head and a short thank-you take the place of what's missing."],["Can it be for two coaches?","Yes. Write both names where it asks for the coach, like Coach Dan and Coach Maria. Each one can have a copy."],["What if we play something else?","Each sport has its own book, with its own players and its own jokes. If yours is missing, ask for it under the coach books on the home page."]],
  sample:{title:"Thank You, {Coach}", caption:"Sample book. {Coach}, the {Team} and everything they say are made up.", spreads:[
   [{html:`<h4>Thank You, {Coach}</h4><p class="small">From the {Season} {Team}</p>`},{html:`<p>Every player on this team has a title. There was one left.</p>`}]
  ]}
 },
 {
- id:"coach-rules", team:true, set:"coach", pick:"One rule from every kid. Works without a single photo of the players.", own:true, book:true, bulk:[[1,29.99],[5,27.99],[10,24.99]], photo:"The book Coach Dan's Rules on a picnic table with a whistle and a plate of orange slices, with a copy open to two of the rules", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"Coach's Rules", short:"Coach Dan's Rules",
+ id:"coach-rules", draft:true, team:true, set:"coach", pick:"One rule from every kid. Works without a single photo of the players.", own:true, book:true, bulk:[[1,29.99],[5,27.99],[10,24.99]], photo:"The book Coach Dan's Rules on a picnic table with a whistle and a plate of orange slices, with a copy open to two of the rules", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"Coach's Rules", short:"Coach Dan's Rules",
  tags:["coworkers","coach"], forLine:"For a coach, in the kids' own words", card:"office",
  tagline:"Every player writes down one rule they learned from the coach. Hardly any of them are about the sport.",
  price:69.99, priceNote:"Hardcover, 8.5 × 8.5 in, a rule from every player. Copies for the families from $24.99",
@@ -1332,7 +1332,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"coach-at-home", team:true, set:"coach", pick:"What each kid does at home because of the coach. The quiet one. Have tissues ready.", own:true, book:true, bulk:[[1,29.99],[5,27.99],[10,24.99]], photo:"The book Coach Dan, You Should See Them at Home on a living room table in lamp light, with a baseball cap and a copy open to Theo and Zoe", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"Coach, You Should See Them at Home", short:"Coach Dan, You Should See Them at Home",
+ id:"coach-at-home", draft:true, team:true, set:"coach", pick:"What each kid does at home because of the coach. The quiet one. Have tissues ready.", own:true, book:true, bulk:[[1,29.99],[5,27.99],[10,24.99]], photo:"The book Coach Dan, You Should See Them at Home on a living room table in lamp light, with a baseball cap and a copy open to Theo and Zoe", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"Coach, You Should See Them at Home", short:"Coach Dan, You Should See Them at Home",
  tags:["coworkers","coach"], forLine:"For a coach, from the families", card:"office",
  tagline:"The coach gets them for a few hours a week. Every family tells one thing that happens at home because of it.",
  price:69.99, priceNote:"Hardcover, 8.5 × 8.5 in, a story from every family. Copies for the families from $24.99",
@@ -1350,7 +1350,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"how-we-got-coach", team:true, set:"coach", pick:"A picture story about the night one hand went up. Type in the names and it's done.", own:true, book:true, bulk:[[1,29.5],[5,27],[10,25]], photo:"The book How We Got Coach Dan, one blue sleeve raised over rows of bowed heads on its cover, next to an open copy with children crowding around their coach", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"How We Got Coach", short:"How We Got Coach Dan",
+ id:"how-we-got-coach", draft:true, team:true, set:"coach", pick:"A picture story about the night one hand went up. Type in the names and it's done.", own:true, book:true, bulk:[[1,29.5],[5,27],[10,25]], photo:"The book How We Got Coach Dan, one blue sleeve raised over rows of bowed heads on its cover, next to an open copy with children crowding around their coach", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"How We Got Coach", short:"How We Got Coach Dan",
  tags:["coworkers","coach"], forLine:"For a coach, a story with the whole team in it", card:"office",
  tagline:"A drawn storybook about the night nobody wanted to coach, and one hand went up. All you need is the kids' names.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, a picture story with every player's name. Copies for the families from $25",
@@ -4568,38 +4568,38 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
    W("e15-{pp}",p(`"Well," said the woman. "And what would you like today?"`),p(`{Par} looked at the buns, the braids, the twists, the tarts, and the one with the cherry.`,`"One of each," said {Par}.`)),
    [{cls:"doing",html:`<h4>Only {K1}</h4><p class="small">Things nobody else in this house does. {K2} writes them down.</p>${lines(6)}`},{cls:"doing",html:`<h4>Only {K2}</h4><p class="small">Things nobody else in this house does. {K1} writes them down.</p>${lines(6)}`}]
   ]}}),
- book({id:"half-of",mix:[["b","b"],["g","g"]],ages:"4 to 8",pick:"For a mom or dad of two boys or two girls",name:"Half of Mom",short:"Half of Mom",
+ book({id:"half-of",draft:false,photo:"The book Half of Mom on a nightstand under a lamp, a mom in an apron with a line of yellow tape down the middle and a boy on each side of her on its cover, and a copy open to the page where the tape goes on",mix:[["b","b"],["g","g"]],ages:"4 to 8",pick:"For a mom or dad of two boys or two girls",name:"Half of Mom",short:"Half of Mom",
   back:"They measured the couch. They measured the TV. Then there was only one thing left that they had one of.",
   forLine:"From two brothers or two sisters, for Mother's Day or Father's Day",
   tagline:"Two kids run a line of tape through the whole house, so everything is fair. Then they get to their parent, who is making noodles.",
-  priceNote:"Hardcover, 8.5 × 8.5 in, one story with both names",
+  priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one story with both names",
   fields:[{k:"Are",label:"The kids are",type:"select",opts:["Two brothers","Two sisters"],def:"Two brothers"},{k:"Sib1",label:"The one with the tape",def:"Sam"},{k:"Sib2",label:"The one with the ruler",def:"Theo"},...PAR],
   spots:spots("The two of them on one couch.","For {Par}, all of {phim}.","You never needed a ruler."),
   end:{k:"end",title:"The whole {Par}"},
   why:"Two kids of the same kind want the same things at the same time, and there's one of you. The tape runs down the middle of the real book, so each child gets a side, until the tape comes off.",
   inside:["One story, about four minutes read aloud, best with one child on each side","A line of tape down the middle of the book","One long ripping noise","A last page for the two of them to fill in, both sides"],
   faq:[["Is it a good book for a family with two homes?","We'd pick another one. This one jokes about a parent cut in half, and that joke is only funny when it isn't close to something real."],["Can they be twins?","Yes. Nothing in it says who's older."]],
-  sample:{title:"Half of {Par}",caption:"Sample book. {K1}, {K2} and {Par} are made up. Change the names above and the book changes.",night:true,day:true,bleed:true,spreads:[
-   [{img:"cover-{kk}-{pp}"},{html:`<h4>Half of {Par}</h4><p class="small">By {K1}. Also by {K2}. The same amount.</p>`}],
+  sample:{coverBy:"By {K1}. Also by {K2}. The same amount.", title:"Half of {Par}",caption:"Sample book. {K1}, {K2} and {Par} are made up. Change the names above and the book changes.",night:true,day:true,bleed:true,paper:true,photoLast:true,spreads:[
+   [{img:"cover-{kk}-{pg}"},{html:`<h4>Half of {Par}</h4><p class="small">By {K1}. Also by {K2}. The same amount.</p><i class="ho-roll"></i>`}],
    W("h1-{kk}",p(`{K1} had one {one}.`),p(`{K2} had one {one}, too.`,`It was a different {one}.`)),
-   W("h2-{kk}",p(`They had one couch.`,`They had one TV.`,`They had one window that was any good.`),p(`There were two of them.`,`You can see the problem.`)),
+   W("h2-{kk}",p(`They had one couch.`,`They had one TV.`,`They had one window that was any good.`),p(`There were two of them, {K1} and {K2}.`,`You can see the problem.`)),
    W("h3-{kk}",p(`"Half," said {K1}, and got the tape.`),p(`"Half," said {K2}, and got the ruler, because {K1} had the tape.`)),
    W("h4-{kk}",p(`They did the TV.`,`{K1} got a dog, barking at something.`),p(`{K2} got the something.`,`{He2} wouldn't tell {K1} what it was.`)),
    W("h5-{kk}",p(`They did the stairs.`,`{K1} got to go up.`),p(`{K2} got to go down.`,`After that {K1} was up, {K2} was down, and lunch was a problem.`)),
    W("h6-{pp}",p(`By four o'clock there was only one thing left that they had one of.`),p(`It was in the kitchen, making noodles.`)),
-   W("h7-{kk}-{pp}",p(`{K1} did the tape.`),p(`{K2} did the talking.`,`"Hold still, {Par}. This won't hurt."`)),
+   W("h7-{kk}-{pg}",p(`{K1} did the tape.`),p(`{K2} did the talking.`,`"Hold still, {Par}. This won't hurt."`)),
    W("h8-{kk}-{pp}",p(`"Which half do you want?" said {K1}.`),p(`They both wanted the lap.`,`So they measured the lap.`)),
-   W("h9-{kk}-{pp}",p(`"Which half of me does the dishes?" said {Par}.`),p(`Nobody wanted that half.`)),
+   W("h9-{kk}-{pg}",p(`"Which half of me does the dishes?" said {Par}.`),p(`Nobody wanted that half.`)),
    W("h10-{kk}-{pp}",p(`{K1} got a hug with one arm.`,`It was a good arm.`),p(`{K2} got the other one.`,`It was still holding a noodle.`)),
-   W("h11-{kk}-{pp}",p(`At bedtime {K1} got half a story.`,`"Once there was a dragon who ate nothing but soup," read {Par}.`),p(`{K2} got the other half.`,`"And that's why you should never sit on a dragon."`)),
-   W("h12-{kk}-{pp}",p(`Then {Par} stood right on the tape.`,`"Good," said {Par} to {K1}.`),p(`"Night," said {Par} to {K2}.`,`And the light went out.`),"t","light"),
+   W("h11-{kk}-{pg}",p(`At bedtime {K1} got half a story.`,`"Once there was a dragon who ate nothing but soup," read {Par}.`),p(`{K2} got the other half.`,`"And that's why you should never sit on a dragon."`)),
+   W("h12-{kk}-{pg}",p(`Then {Par} stood right on the tape.`,`"Good," said {Par} to {K1}.`),p(`"Night," said {Par} to {K2}.`,`And the light went out.`),"t","light"),
    W("h13-{kk}",p(`{K1} lay there with a <i>good</i>.`,`It wasn't enough to sleep on.`),p(`{K2} lay there with a <i>night</i>.`,`{He2} had tried it on both sides.`),"t","light"),
    W("h13b-{kk}",p(`"What did you get?" said {K1}.`),p(`"Night," said {K2}. "What did you get?"`,`"Good."`),"t","light"),
    W("h14-{kk}",p(`It was {K1}'s half, and it was all {he1} had.`,`"You can have mine," said {K1}. "Good."`),p(`"You can have mine, too," said {K2}. "Night."`),"t","light"),
-   W("h15-{kk}",p(`And there it was, in the middle of the room.`),p(`The whole thing.`,`They both had it.`),"t","light"),
+   W("h15-{kk}",p(`And there it was, in the middle of the room.`),p(`The whole thing.`,`{K1} and {K2} both had it.`),"t","light"),
    [{img:"h16-{kk}",wide:"l",html:`<p class="shout">Rrrrrrr</p>`,at:"t",ink:"dark"},{img:"h16-{kk}",wide:"r",html:`<p class="shout">rrrrrip.</p>`,at:"t",ink:"dark"}],
-   W("h17-{kk}-{pp}",p(`In the morning {Par} found two {one}s in one bed, and a ball of tape the size of a melon.`),p(`"Is there any room?" said {Par}.`,`{K1} moved over a little. {K2} moved over a little.`)),
-   [{img:"h18-{kk}-{pp}",wide:"l",html:p(`{Par} got the middle.`),at:"t",ink:"dark"},{img:"h18-{kk}-{pp}",wide:"r",html:p(`Nobody measured.`),at:"t",ink:"dark"}],
+   W("h17-{kk}-{pg}",p(`In the morning {Par} found two {one}s in one bed, and a ball of tape the size of a melon.`),p(`"Is there any room?" said {Par}.`,`{K1} moved over a little. {K2} moved over a little.`)),
+   [{img:"h18-{kk}-{pg}",wide:"l",html:p(`{Par} got the middle.`),at:"t",ink:"dark"},{img:"h18-{kk}-{pg}",wide:"r",html:p(`Nobody measured.`),at:"t",ink:"dark"}],
    [{cls:"doing",html:`<h4>For {Par},</h4><p class="small">from {K1} and {K2}. Draw on this page together.</p>`},{cls:"doing",html:`<p class="small">Nobody measures it.</p>`}]
   ]}}),
  book({id:"own-room",mix:[["g","b","b"],["b","g","g"]],ages:"4 to 8",pick:"For a mom or dad of two boys and a girl, or two girls and a boy",name:"Nora Gets Her Own Room",short:"Nora Gets Her Own Room",
@@ -4729,6 +4729,23 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 (()=>{const K=["Nora","Sam","June","Leo","Mae"],LD=["playing the recorder","jumping off the couch","singing to the dog","asking why","banging two pots"],W=["oldest","second","third","fourth","fifth"];
   const f=loud=>[{k:"SibCount",label:"How many kids?",type:"select",opts:["2","3","4","5"],def:"3"}].concat(...K.map((n,i)=>{const min=i>1?i+1:undefined;return [{k:"Sib"+(i+1),label:i?`The ${W[i]}`:"The oldest",def:n,min,sibling:true}].concat(loud?[{k:"Loud"+(i+1),label:`The loudest thing the ${W[i]} does`,def:LD[i],max:60,min,sibling:true}]:[]);}));
   window.HHGifts.forEach(g=>{if(g.siblings)g.fields=[].concat(...g.fields.map(x=>x==="SIB"?f(false):x==="SIBL"?f(true):x==="SKIN"?[{k:"Skin",label:"Their skin",type:"select",opts:["Light","Tan","Brown","Deep brown"],def:"Light"}]:[x]));});})();
+/* One coach book for each of the sports most kids play on a team in the US (Jian, Dec 26, 2026). They are all Thank You, Coach, with that sport's players, words and colors: prices, pages and texts come from that entry, so change them there.
+   The ten: National Youth Sports Parent Survey 2024 (Aspen Institute, 1,848 parents), without the sports kids mostly do alone or in a studio. The example's words: assets/books/coach-<sport>/book.js. `like` = the book it is made from.
+   Every other book for a coach waits as a draft. */
+{const L=window.HHGifts,B=L.find(g=>g.id==="thank-you-coach"),SP=[
+ {id:"coach-basketball",sport:"Basketball",name:"Basketball",a:"basketball",team:"Kangaroos",color:"Orange",season:"Winter 2026",pick:"For whoever explained that dribbling is for the gym, not the kitchen."},
+ {id:"coach-soccer",sport:"Soccer",name:"Soccer",a:"soccer",team:"Foxes",color:"Green",season:"Fall 2026",pick:"For whoever got them to stop chasing the ball all at once. Almost."},
+ {id:"coach-softball",sport:"Softball",name:"Softball",a:"softball",team:"Fireflies",color:"Purple",season:"Spring 2026",pick:"For whoever said “good eye” four hundred times and meant every one."},
+ {id:"coach-flag-football",sport:"Football",name:"Flag Football",a:"flag football",team:"Geckos",color:"Red",season:"Fall 2026",pick:"For whoever drew up the play, explained the play, and watched them do a different one."},
+ {id:"coach-football",sport:"Tackle football",name:"Football",a:"football",team:"Bulldozers",color:"Navy",season:"Fall 2026",pick:"For whoever checked every chin strap, every time.",draft:true},
+ {id:"coach-cheer",sport:"Cheerleading",name:"Cheer",a:"cheer",team:"Sparklers",color:"Maroon",season:"Fall 2026",pick:"For whoever counts to eight and starts over.",draft:true},
+ {id:"coach-volleyball",sport:"Volleyball",name:"Volleyball",a:"volleyball",team:"Owls",color:"Gold",season:"Fall 2026",pick:"For whoever got them to yell “mine,” one at a time."},
+ {id:"coach-hockey",sport:"Hockey",name:"Hockey",a:"hockey",team:"Polar Bears",color:"Black",season:"Winter 2026",pick:"For whoever tied all those skates before the sun was up."},
+ {id:"coach-lacrosse",sport:"Lacrosse",name:"Lacrosse",a:"lacrosse",team:"Otters",color:"Royal blue",season:"Spring 2026",pick:"For whoever explained the rules to every grandparent on the sideline.",draft:true}];
+ L.splice(L.indexOf(B)+1,0,...SP.map(x=>{const g=JSON.parse(JSON.stringify(B).replace(/a baseball coach/g,`a ${x.a} coach`)),d={Team:x.team,Season:x.season,Color:x.color};
+  Object.assign(g,{id:x.id,like:B.id,name:`Thank You, ${x.name} Coach`,pick:x.pick,photo:`The book Thank You, Coach Dan with a cartoon ${x.a} team on the cover, and a copy open to two players' pages`});if(x.draft)g.draft=true;
+  /* the sport is the book, so nobody is asked for it */
+  g.fields=g.fields.map(f=>f.k==="Sport"?{k:"Sport",label:"Sport",type:"select",opts:[x.sport],def:x.sport,opt:true,fixed:true}:d[f.k]?Object.assign(f,{def:d[f.k]}):f);return g;}));}
 /* a book marked draft:true is still missing pictures: it stays off the site. Add ?draft=1 to look at it. The print tool always sees it. */
 if(!window.ORDER&&!(window.location&&/[?&]draft=1/.test(window.location.search)))window.HHGifts=window.HHGifts.filter(g=>!g.draft);
 
@@ -4778,6 +4795,7 @@ Object.entries({
  "illustrator":{ask:"Kid"},
  "older-now":{ask:"Elder Giver Own Big",who:{Elder:["Mom","Dad"]}},
  "has-feet":{ask:"Kid Sex Elder Grown Skin",who:{Elder:["Grandma","Grandpa"],Grown:["Mom","Dad"]}},
+ "half-of":{ask:"Are Sib1 Sib2 Par",who:{Par:["Mom","Dad"]}},
  "one-of-each":{ask:"Sib1 Sib2 Par",who:{Par:["Mom","Dad"]}},
  "stay-there":{ask:"Elder Kid Sex Skin Help",who:{Elder:["Mom","Dad"],Help:["Dad","Mom","Grandma","Grandpa"]}},
  except:{ask:"Kid Sex Skin Elder Parent PName",who:{Elder:["Grandma","Grandpa"],Parent:["Mom","Dad"]}},

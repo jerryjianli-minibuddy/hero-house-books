@@ -194,7 +194,7 @@
   ]
  },
  "thank-you-coach": {
-  "name": "Thank You, Coach",
+  "name": "Thank You, Baseball Coach",
   "price": 6999,
   "bulk": [
    [
@@ -211,8 +211,8 @@
    ]
   ]
  },
- "coach-rules": {
-  "name": "Coach's Rules",
+ "coach-basketball": {
+  "name": "Thank You, Basketball Coach",
   "price": 6999,
   "bulk": [
    [
@@ -229,8 +229,8 @@
    ]
   ]
  },
- "coach-at-home": {
-  "name": "Coach, You Should See Them at Home",
+ "coach-soccer": {
+  "name": "Thank You, Soccer Coach",
   "price": 6999,
   "bulk": [
    [
@@ -247,21 +247,75 @@
    ]
   ]
  },
- "how-we-got-coach": {
-  "name": "How We Got Coach",
-  "price": 3999,
+ "coach-softball": {
+  "name": "Thank You, Softball Coach",
+  "price": 6999,
   "bulk": [
    [
     1,
-    2950
+    2999
    ],
    [
     5,
-    2700
+    2799
    ],
    [
     10,
-    2500
+    2499
+   ]
+  ]
+ },
+ "coach-flag-football": {
+  "name": "Thank You, Flag Football Coach",
+  "price": 6999,
+  "bulk": [
+   [
+    1,
+    2999
+   ],
+   [
+    5,
+    2799
+   ],
+   [
+    10,
+    2499
+   ]
+  ]
+ },
+ "coach-volleyball": {
+  "name": "Thank You, Volleyball Coach",
+  "price": 6999,
+  "bulk": [
+   [
+    1,
+    2999
+   ],
+   [
+    5,
+    2799
+   ],
+   [
+    10,
+    2499
+   ]
+  ]
+ },
+ "coach-hockey": {
+  "name": "Thank You, Hockey Coach",
+  "price": 6999,
+  "bulk": [
+   [
+    1,
+    2999
+   ],
+   [
+    5,
+    2799
+   ],
+   [
+    10,
+    2499
    ]
   ]
  },
@@ -419,6 +473,10 @@
  },
  "one-of-each": {
   "name": "One of Each What?",
+  "price": 3999
+ },
+ "half-of": {
+  "name": "Half of Mom",
   "price": 3999
  }
 }

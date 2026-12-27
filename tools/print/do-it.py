@@ -34,4 +34,5 @@ print('frame win', [round(100 * v, 2) for v in (4.2 / 78, 4.2 / 78, 1 - 8.4 / 78
 
 # the cover: Octopus behind an empty frame, drawn in one piece. The outer 7.5 units fold around the board.
 SHIFT = 3.6  # the board isn't in the middle of the sheet: moved left, so that Octopus stands under the title
-c = get('cover-fr').resize((PX, PX), Image.LANCZOS); m = Image.new('RGBA', c.size, c.getpixel((PX - 3, PX // 2))); d = round(SHIFT * U); m.paste(c.crop((d, 0, PX, PX)), (0, 0)); c = m; save(c, 'cover-fr'); g = Image.new('RGBA', c.size, (255, 246, 224, 255)); g.alpha_composite(c); save(g.convert('RGB'), 'cover')
+c = get('cover-fr').resize((PX, PX), Image.LANCZOS); m = Image.new('RGBA', c.size, c.getpixel((PX - 3, PX // 2))); d = round(SHIFT * U); m.paste(c.crop((d, 0, PX, PX)), (0, 0)); z = .93; ground = m.getpixel((PX - 3, PX // 2)); c = Image.new('RGBA', m.size, ground); s = m.resize((round(PX * z), round(PX * z)), Image.LANCZOS); x, y = round(46.4 * U * (1 - z)), round(22.3 * U * (1 - z)); c.paste(s, (x, y))  # a little smaller, so that the lowest arms stay clear of the board's edge
+save(c, 'cover-fr'); g = Image.new('RGBA', c.size, (255, 246, 224, 255)); g.alpha_composite(c); save(g.convert('RGB'), 'cover')

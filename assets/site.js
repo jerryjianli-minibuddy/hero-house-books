@@ -209,7 +209,8 @@ function vars(g,given){
       how:{"On hands and knees":"On hands and knees. Fast.","On the tummy":"On the tummy, like a seal.","On the bottom":"On the bottom, one bump at a time.","Holding on to things":"Holding on to everything.","On two feet, mostly":"On two feet, mostly.","In somebody's arms":"In somebody's arms, waving."}[o.How]||o.How});}
   /* {Kid} Do It!: without words of their own, the child shouts their own name */
   if(g.id==="do-it"){let t=String(o.Say||"").replace(/["\u201c\u201d]/g,"").trim();if(!t||t===g.fields.find(f=>f.k==="Say").def)t=`${o.Kid} do it!`;if(!/[.!?]$/.test(t))t+="!";
-    Object.assign(o,gp(),{Say:cap(t),SAY:t.toUpperCase(),Push:{"The doorbell":"I'll ring the doorbell,","The light":"I'll get the light,"}[o.Button]||"I'll push the button,",Ding:{"The doorbell":"Ding-dong.","The light":"Click."}[o.Button]||"Ding."});}
+    const w=Math.max(...t.replace(/-/g,"- ").split(/\s+/).map(x=>x.length));/* a long name shouts in smaller letters, so it stays whole */
+    Object.assign(o,gp(),{Say:cap(t),SAY:t.toUpperCase(),ShoutFit:w>11?"s3":w>8?"s2":w>6?"s1":"",BdayFit:o.Kid.length>16?"s2":o.Kid.length>12?"s1":"",Push:{"The doorbell":"I'll ring the doorbell,","The light":"I'll get the light,"}[o.Button]||"I'll push the button,",Ding:{"The doorbell":"Ding-dong.","The light":"Click."}[o.Button]||"Ding."});}
   /* Knock Knock. It's {Kid}.: the news at the door, and the child's own joke, one line for each sentence */
   if(g.id==="knock-knock"){const K=esc(o.Kid),low=t=>{t=String(t||"").trim().replace(/[.!\s]+$/,"");return /^[A-Z][a-z]/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t;},F=String(o.Friend||"").trim(),J=String(o.Joke||"").trim()||g.fields.find(f=>f.k==="Joke").def;
     Object.assign(o,gp(),{can:low(o.Can).replace(/^can /,""),food:low(o.Food),third:F?`${o.Kid} and ${F}`:`${o.Kid}, taller than last year`,
@@ -438,7 +439,7 @@ const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Dat
    extra = something on the shelf that isn't a book in gifts.js. nav = its name in the header. after = our own pages for the days it is bought for. */
 const SHELVES=[
  {id:"bedtime",name:"Bedtime stories",nav:"Bedtime",line:"Finished stories for kids up to 10 who say they're not tired. Their name is in it all the way through. How old is yours?",pic:"goat-reason",show:7,ages:[[0,2],[3,4],[5,6],[7,10]],lead:["goat-reason","keys-asleep","old-house","eight-oh-one","goodnight","big-bedtime","heard-half"],has:g=>!g.set&&/bedtime/i.test(g.forLine)},
- {id:"birthday",name:"Birthdays",nav:"Birthdays",line:"The year they just had, in your photos, with somebody in them who takes all the credit. How old will they be?",pic:"youre-welcome",lead:["youre-welcome","kid-parade","coming-this-way","found-a-hand","fridge-gallery"],show:3,sets:["birthday"],turning:true},
+ {id:"birthday",name:"Birthdays",nav:"Birthdays",line:"The year they just had, in your photos, with somebody in them who takes all the credit. How old will they be?",pic:"youre-welcome",lead:["youre-welcome","kid-parade","coming-this-way","do-it","found-a-hand","fridge-gallery"],show:3,sets:["birthday"],turning:true},
  {id:"parents",name:"Mom & Dad",nav:"Mom & Dad",line:"From the kids who live there, or the ones who moved out and don't call back.",pic:"in-my-words",lead:["in-my-words","same-age","call-back"],sets:["parents"],after:[["mothers-day","Mother's Day"],["fathers-day","Father's Day"]]},
  {id:"couples",name:"Couples",nav:"Couples",line:"For a husband, a wife, a partner, or the parents who still can't agree on how they met.",pic:"two-sides",lead:["two-sides","you-asleep","our-words"],sets:["couples"],after:[["valentines","Valentine's Day"],["paper-anniversary","1st anniversary"]]},
  {id:"art",name:"Art gallery",nav:"Art gallery",line:"The refrigerator is full. Put their drawings in a hardcover book, in an online gallery for the grandparents, or on the wall all year.",pic:"fridge-gallery",lead:["fridge-gallery"],has:g=>g.id==="fridge-gallery",
@@ -456,7 +457,7 @@ const SHELVES=[
 ];
 /* Birthdays by age (Jian, Dec 25: a dropdown with 0, 1 ... 10, and then 11...120, typed like that). age -> the books made for it, best first; a draft doesn't count.
    Every age has an address: index.html#age-0 to #age-10, and #age-11 for everybody older. The birthday shelf answers it. */
-const AGE_BOOKS={0:["clang","other-sock"],1:["coming-this-way","found-a-hand"],2:[],3:["kid-parade"],4:["kid-parade"],5:["youre-welcome"],6:["youre-welcome"],7:["youre-welcome"],8:["youre-welcome"],9:[],10:[]},
+const AGE_BOOKS={0:["clang","other-sock"],1:["coming-this-way","found-a-hand"],2:["do-it"],3:["kid-parade"],4:["kid-parade"],5:["youre-welcome"],6:["youre-welcome"],7:["youre-welcome"],8:["youre-welcome"],9:[],10:[]},
  OLDEST=120; /* where the dial ends (Jian). The oldest age ever verified is 122: Jeanne Calment (Guinness World Records) */
 /* The four big categories (Jian, Dec 25: "there should be only 4 big categories, under which we can see more collections"). They make the menu, the four tiles on the home page and the filter buttons.
    in = the shelves inside, in the order shown; a shelf without books stays out by itself. parts = collections that are only a part of one shelf: [name, `set` in gifts.js].

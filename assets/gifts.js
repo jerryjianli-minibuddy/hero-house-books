@@ -3550,7 +3550,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 }
 ,{
- id:"do-it", mustPics:true, set:"birthday", pick:"An octopus with eight helping hands, and somebody who needs none of them", back:"Octopus has eight arms and would love to help. {Kid} has two, and no time for that.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s cousin or best friend","The same octopus, and another person who does it alone."], name:"Do It!", short:"Mia Do It!", draft:true,
+ id:"do-it", mustPics:true, set:"birthday", pick:"An octopus with eight helping hands, and somebody who needs none of them", back:"Octopus has eight arms and would love to help. {Kid} has two, and no time for that.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s cousin or best friend","The same octopus, and another person who does it alone."], name:"Do It!", short:"Mia Do It!",
  tags:["kids"], forLine:"For a child's 2nd birthday", card:"cake", photo:"The book Mia Do It! on a birthday table, an orange octopus with its arms around a photo of a proud two-year-old on the cover, with a copy open to a photo of the same child",
  tagline:"An octopus would like to hold the spoon, kick the ball, get the hat and push the button. Your two-year-old has other plans, and your photos prove it. Then the octopus tries to put on eight shoes.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, one story",
@@ -3561,7 +3561,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  fields:[{k:"Kid", label:"Child's name", def:"Mia"},
   {k:"Say", max:22, label:"What do they shout when you help?", may:true, tap:["Me do it!","I do it!","Self!","By myself!"], def:"Mia do it!", note:"Leave it empty and they'll shout their own name: {Kid} do it!"},
   {k:"Button", must:true, label:"The button nobody else may push", type:"select", opts:["The elevator","The doorbell","The light"], def:"The elevator"}],
- spots:[{k:"front", ratio:.841, air:true, inch:3.7, frame:"cover-fr", win:[28.7,42.9,35.4,42.1], must:true, eg:"eg-cover", name:"The cover", note:"A clear photo of their face. Octopus holds on to it from behind."},
+ spots:[{k:"front", ratio:.841, air:true, inch:3.7, frame:"cover-fr", win:[29.94,41.46,32.92,39.15], must:true, eg:"eg-cover", name:"The cover", note:"A clear photo of their face. Octopus holds on to it from behind."},
   {k:"ded", ratio:1, inch:4.7, name:"A photo on the first page", note:"The two of you, any day this year."},
   {k:"ded", max:120, name:"Your words on the first page", note:"They go under the photo.", def:"For {Kid}, who did not need help with this either."},
   {k:"spoon", ratio:1, inch:6.1, frame:"frame", win:[5.38,5.38,89.24,89.24], eg:"eg-spoon", name:"With a spoon or fork", note:"Eating alone, any meal. No such photo? Leave it empty, and Octopus gets bigger."},
@@ -3590,7 +3590,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   sail:{img:"g-sky",on:["shoe-1-sneaker 5 95 20","shoe-2-rainboot 28 93 18","shoe-3-sandal 50 91 20","shoe-4-slipper 73 90 20","shoe-5-ballet 107 90 21","shoe-6-snowboot 134 91 18","shoe-7-clog 160 93 22","shoe-8-baby 186 38 28-"]},
   all:{img:"g-mint",on:["all-cut 58 86.5 136"]},
   clap:{img:"g-lilac",on:["clap 106 96 84"]},
-  today:{img:"g-mint",on:["close-book 122 98 58"],ph:[{k:"today",x:19,y:4,w:62,h:62}]}},
+  today:{img:"g-mint",on:["close-book 126 98 49"],ph:[{k:"today",x:22,y:4,w:56,h:56}]}},
  sample:{title:"{Kid} Do It!", caption:"Sample book. {Kid} and the photos are made up. Change a name above, or tap a photo to try your own.", coverSize:1.6, coverMax:1.35, night:true, big:true, day:true, bleed:true, paper:true, spreads:[
   [{img:"cover", ph:[{k:"front",x:0,y:0,w:100,h:100}], at:"t", html:"<h4>{Kid} Do It!</h4>"}, {cls:"di-pink", html:"<h4>{Kid} Do It!</h4>"}],
   [{scene:"arms",wide:"l",at:"t",html:"<p>Octopus had eight arms.</p><p>Octopus wanted to help somebody.</p>"}, {scene:"arms",wide:"r"}],
@@ -3603,11 +3603,11 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{scene:"shoes",wide:"l",at:"t",html:"<p>\"I'll put on my shoes,\" said Octopus.</p>"}, {scene:"shoes",wide:"r",at:"t",html:"<p class=\"say\">Uh-oh.</p>"}],
   [{scene:"knot",wide:"l"}, {scene:"knot",wide:"r"}],
   [{scene:"help",wide:"l",at:"t",html:"<p>\"Help,\" said Octopus.</p>"}, {scene:"help",wide:"r",at:"t",html:"<p>Only a little one.</p>"}],
-  [{scene:"busy",wide:"l",at:"t",html:"<p class=\"huge\">\"{SAY}\"</p>"}, {scene:"busy",wide:"r"}],
+  [{scene:"busy",wide:"l",at:"t",html:"<p class=\"huge {ShoutFit}\">\"{SAY}\"</p>"}, {scene:"busy",wide:"r"}],
   [{scene:"sail",wide:"l",at:"t",html:"<p>And {Kid} did it.</p><p>One\u00a0shoe. Two\u00a0shoes. Three\u00a0shoes. Four.</p>"}, {scene:"sail",wide:"r",at:"t",html:"<p>Five\u00a0shoes. Six\u00a0shoes. Seven\u00a0shoes.</p><p class=\"say\">MORE!</p>"}],
   [{scene:"all",wide:"l",at:"t",html:"<p>Eight shoes!</p>"}, {scene:"all",wide:"r",at:"t",html:"<p class=\"did mid\">And one spoon.</p>"}],
   [{scene:"clap",wide:"l",at:"t",html:"<p>\"Perfect,\" said Octopus. \"Thank you, {Kid}.\"</p><p>And Octopus clapped.</p><p class=\"say\">That was loud.</p>"}, {scene:"clap",wide:"r"}],
-  [{scene:"today",wide:"l",at:"t",html:"<p class=\"did bday\">Happy birthday, {Kid}.</p><p class=\"bday\">You're two.</p><p class=\"hand\">{w:last}</p>"}, {scene:"today",wide:"r",at:"t",html:"<p>\"I'll close the book,\" said Octopus.</p><p class=\"say\">\"{Say}\"</p>"}]
+  [{scene:"today",wide:"l",at:"t",html:"<p class=\"did bday {BdayFit}\">Happy birthday, {Kid}.</p><p class=\"bday\">You're two.</p><p class=\"hand\">{w:last}</p>"}, {scene:"today",wide:"r",at:"t",html:"<p>\"I'll close the book,\" said Octopus.</p><p class=\"say\">\"{Say}\"</p>"}]
  ]}
 }
 ,{

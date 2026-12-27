@@ -8,7 +8,7 @@ from pictures import *
 for n, at in {'doormat': 1, 'basket': 1, 'list-eyes': 1, 'big-box': 1}.items():
     if has(n): save(square(get(n), at), n)
 # the night: the snail (and the fly) close up in the lamplight, the dark wall above them runs out into plain night, where the words stand
-for n, o, s, l, t in (('night-1', 'night-alone', 1.2, .167, .51), ('night-2', 'night-both', 1.9, .34, .485)):
+for n, o, s, l, t in (('night-1', 'night-alone', 1.2, .167, .51),):
     im = square(get(o), 1); b = im.resize((round(PX * s),) * 2, Image.LANCZOS); x, y = round(PX * s * l), round(PX * s * t); b = b.crop((x, y, x + PX, y + round(PX * .52))); m = Image.linear_gradient('L').resize((PX, round(PX * .14))); f = Image.new('L', b.size, 255); f.paste(m, (0, 0)); p = Image.new('RGB', (PX, PX), (31, 37, 56)); p.paste(b, (0, PX - b.height), f); save(p, n)
 def calm(im, end):
     """the flowers of the wallpaper paler where words stand on them; end = how far down on the left and on the right page, in hundredths"""

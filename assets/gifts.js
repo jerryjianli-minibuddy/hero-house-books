@@ -3546,7 +3546,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{scene:"leap",wide:"l",at:"t",html:"<p class=\"five {KidFit}\">\"{Kid} who's</p><p class=\"five big\">FIVE.\"</p>"}, {scene:"fly",wide:"r"}],
   [{cls:"kn-mint", html:"<p class=\"news\">\"ME TOO!\" said Rhino.</p><p>They sat on the two chairs. They drank out of the two cups.</p><p>\"Now tell me a really funny one,\" said Rhino.</p>"}, {img:"free-chair"}],
   [{cls:"kn-sign", html:"<p>{Kid} did.</p><div class=\"joke\">{JokeLines}</div>"}, {img:"laughing",at:"t",html:"<p>Rhino laughed so hard that he fell off both chairs.</p><p>\"I don't get it!\" he said.</p>"}],
-  [{cls:"kn-sky", html:"<p>\"Happy birthday, {Kid},\" said Rhino. \"Tell it again.\"</p><p class=\"hand\">{w:last}</p>"}, {img:"house",tags:[{t:"Rhino",fit:true,one:true,x:77.6,y:57.4,w:10.6,h:4.4},{t:"{Kid}",fit:true,one:true,x:77.6,y:62.3,w:10.6,h:4.4}]}]
+  [{cls:"kn-sky", html:"<p>\"Happy birthday, {Kid},\" said Rhino. \"Tell it again.\"</p><p class=\"hand\">{w:last}</p>"}, {img:"house",tags:[{t:"Rhino",fit:true,one:true,x:22.7,y:57.7,w:8.8,h:4},{t:"{Kid}",fit:true,one:true,x:22.7,y:62.4,w:8.8,h:4}]}]
  ]}
 }
 ,{

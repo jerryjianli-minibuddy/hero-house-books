@@ -11,7 +11,7 @@
      Sample names below are made up. Real orders pass their own names as URL fields. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12262337">
+<link rel="stylesheet" href="../../assets/style.css?v=12270222">
 <style>
 @page{margin:0}
 @media print{body *{visibility:visible!important}}
@@ -29,7 +29,7 @@ html,body{margin:0;background:#fff}
 .ppg .hb-art img,.ppg .hb-window,.ppg:not(.hb-classic) .hb-photo figcaption{box-shadow:0 .08in .16in rgba(30,30,50,.18)}
 .hb-front .hb-for{font-family:var(--hand);font-size:9cqw;line-height:1.1;color:#1e2a5a}
 .hb-front .hb-star{width:16cqw;height:16cqw}
-.hb-colo p{font-size:2.9cqw;line-height:1.6;opacity:.75}
+.hb-colo .cb-logo{width:29cqw;margin:0 auto 3cqw;color:#1d5550}.hb-colo p{font-size:2.9cqw;line-height:1.6;opacity:.75}
 /* Check mode: trim line (red) and 0.5 in safety line (blue) drawn over each page. */
 .check .ppg::after{content:"";position:absolute;inset:.125in;outline:1px solid red;box-shadow:inset 0 0 0 .5in rgba(47,111,214,.10);pointer-events:none}
 /* Cover: one sheet, back board on the left, spine, front board on the right. */
@@ -67,12 +67,12 @@ body>:not(#out){display:none!important}
 </head>
 <body>
 <div id="out"></div>
-<script src="../../assets/book.js?v=12262337"></script><script src="../../assets/players.js?v=12262337"></script><script src="../../assets/team.js?v=12262337"></script>
-<script src="../../assets/art.js?v=12262337"></script>
-<script src="../../assets/gifts.js?v=12262337"></script>
-<script src="../../assets/es.js?v=12262337"></script>
-<script src="../../assets/photos.js?v=12262337"></script><script src="order.js"></script><script src="../../assets/qr.js?v=12262337"></script><script src="listen.js"></script>
-<script src="../../assets/site.js?v=12262337"></script>
+<script src="../../assets/book.js?v=12270222"></script><script src="../../assets/players.js?v=12270222"></script><script src="../../assets/team.js?v=12270222"></script>
+<script src="../../assets/art.js?v=12270222"></script>
+<script src="../../assets/gifts.js?v=12270222"></script>
+<script src="../../assets/es.js?v=12270222"></script>
+<script src="../../assets/photos.js?v=12270222"></script><script src="order.js"></script><script src="../../assets/qr.js?v=12270222"></script><script src="listen.js"></script><script src="logo.js"></script>
+<script src="../../assets/site.js?v=12270222"></script>
 <script>
 /* window.ORDER (set by make-story-book.mjs) is one customer's order: names, own answers and photos. Without it this page prints the finished example. */
 const O=window.ORDER,q=new URLSearchParams(location.search),id=O?O.book:q.get("book")||"in-my-words",style=O&&O.style||q.get("style")||({"two-sides":"sketch","grandpas-stories":"classic","in-loving-memory":"classic","thank-you-coach":"team","coach-basketball":"team","coach-soccer":"team","coach-softball":"team","coach-flag-football":"team","coach-football":"team","coach-cheer":"team","coach-volleyball":"team","coach-hockey":"team","coach-lacrosse":"team","coach-rules":"team","everybodys-here":"team","tell-you-something":"team","again":"team","coach-at-home":"team","how-we-got-coach":"team"}[id]||"crayon"),part=q.get("part")||"interior";
@@ -116,7 +116,7 @@ async function go(){
   const s0=book.spreads[0],lny=q.get("lny")==="1";
   document.head.insertAdjacentHTML("beforeend",`<style>@page{size:${W}in ${H}in}</style>`);
   /* Lunar New Year: the red and gold cover from the site, kept 0.3 in inside the board so its gold frame clears the trim. */
-  const cvr=s0.find(p=>p.t==="cover")||{},lnyBack=`<svg viewBox="0 0 400 400" style="width:7.9in;height:7.9in;margin:.3in" aria-hidden="true"><rect width="400" height="400" fill="#b3141c"/><rect x="14" y="14" width="372" height="372" fill="none" stroke="#e2b23c" stroke-width="3"/><rect x="22" y="22" width="356" height="356" fill="none" stroke="#e2b23c" stroke-width="1.2"/><g transform="translate(200 170)"><circle r="40" fill="#e2b23c"/><circle r="34" fill="none" stroke="#b3141c" stroke-width="2"/><text y="15" text-anchor="middle" font-size="42" font-weight="700" fill="#b3141c" font-family="'Noto Serif SC','Songti SC','PingFang SC',serif">福</text></g><text x="200" y="262" text-anchor="middle" font-family="Caveat,cursive" font-size="26" fill="#fff6e0">${P.L("Lucky wishes for the Year of the Goat","Buenos deseos para el Año de la Cabra")}</text><text x="200" y="352" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="15" letter-spacing="1" fill="#e2b23c">Chimney Books</text></svg>`;
+  const cvr=s0.find(p=>p.t==="cover")||{},lnyBack=`<svg viewBox="0 0 400 400" style="width:7.9in;height:7.9in;margin:.3in" aria-hidden="true"><rect width="400" height="400" fill="#b3141c"/><rect x="14" y="14" width="372" height="372" fill="none" stroke="#e2b23c" stroke-width="3"/><rect x="22" y="22" width="356" height="356" fill="none" stroke="#e2b23c" stroke-width="1.2"/><g transform="translate(200 170)"><circle r="40" fill="#e2b23c"/><circle r="34" fill="none" stroke="#b3141c" stroke-width="2"/><text y="15" text-anchor="middle" font-size="42" font-weight="700" fill="#b3141c" font-family="'Noto Serif SC','Songti SC','PingFang SC',serif">福</text></g><text x="200" y="262" text-anchor="middle" font-family="Caveat,cursive" font-size="26" fill="#fff6e0">${P.L("Lucky wishes for the Year of the Goat","Buenos deseos para el Año de la Cabra")}</text><svg class="cb-lny" x="165" y="331" width="70" height="41" color="#e2b23c"></svg></svg>`;
   const face=(p,side)=>lny?(side==="l"?lnyBack:`<div style="width:7.9in;height:7.9in;margin:.3in">${P.lnyAnyCover(fill(book.title,o),fill(cvr.by||"",o)).replace('class="md-cover lny-any"','style="width:100%;height:100%;display:block"')}</div>`):page(p,side);
   out.innerHTML=png(`<div class="cv hb-${style}" style="width:${W}in;height:${H}in;background:${lny?"#b3141c":bg}">
    <div class="cvp" style="left:${backX}in;top:${y}in">${face(s0[0],"l")}</div>
@@ -130,7 +130,7 @@ async function go(){
   /* Page 1 is a right-hand page on its own, so a short "For" page goes first to keep each designed spread facing.
      A colophon closes the book on the last left-hand page. */
   const front={t:"x",html:`<div class="hb-center hb-front">${book.memory?"":book.doodles==="ink"?`<svg class="hb-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 84C14 60 10 36 26 24c12-9 22-2 24 8 2-10 12-17 24-8 16 12 12 36-24 60z" fill="none" stroke="#c95c45" stroke-width="3" stroke-linejoin="round"/></svg>`:`<svg class="hb-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8l11 30h32l-26 19 10 31-27-19-27 19 10-31-26-19h32z" fill="#f4b400" fill-opacity=".35" stroke="#f4b400" stroke-width="3" stroke-linejoin="round"/></svg>`}<p class="hb-for">${fill(book.forLine||"For {Rel}, from {Kid}",o)}</p></div>${HHListen.tile(P.L)}`};window.__title=fill(book.title,o);
-  const colo={t:"x",html:`<div class="hb-center hb-colo"><p>${P.L("Made by","Hecho por")} ${fill(book.madeBy||"{Kid}",o)}.</p><p>© ${new Date().getFullYear()} Chimney Books<br>${P.L("Personal words, photos and drawings belong to the people who made them.","Las palabras, fotos y dibujos personales son de quienes los hicieron.")}</p></div>`};
+  const colo={t:"x",html:`<div class="hb-center hb-colo"><i class="cb-logo" role="img" aria-label="Chimney Books"></i><p>${P.L("Made by","Hecho por")} ${fill(book.madeBy||"{Kid}",o)}.</p><p>© ${new Date().getFullYear()} Chimney Books<br>${P.L("Personal words, photos and drawings belong to the people who made them.","Las palabras, fotos y dibujos personales son de quienes los hicieron.")}</p></div>`};
   if(part==="extras"){extras(book,g,o,ov,img,out,png,colo);return finish();}
   const pages=[front,...book.spreads.slice(1).flat(),colo];
   if(pages.length%2)pages.push({t:"x",html:""});
@@ -149,7 +149,7 @@ function bake(){return Promise.all([...document.querySelectorAll("#out .tm-art")
  catch(e){problems.push(`The team's color can't be put on ${i.src.split("/").slice(-1)[0].slice(0,40)}`);}}));}
 function finish(){
  document.querySelectorAll("img").forEach(i=>{i.loading="eager";i.decoding="sync";});
- Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;}))]).then(()=>window.HHPlayers&&document.querySelector("#out .pl,#out .pl-face")?HHPlayers.ready().then(n=>{if(n)problems.push(`${n} heads could not be cut out of their photos`);}):0).then(bake).then(()=>{const k=HHBook.fit(document.getElementById("out"));if(k<=.47)problems.push("An answer is too long for its page");else if(k<.75)warnings.push(`An answer was shrunk to ${Math.round(k*100)}% to fit; look at it`);if(O)report();window.__ready=document.querySelectorAll(".ppg").length||1;});
+ Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;}))]).then(()=>window.HHPlayers&&document.querySelector("#out .pl,#out .pl-face")?HHPlayers.ready().then(n=>{if(n)problems.push(`${n} heads could not be cut out of their photos`);}):0).then(bake).then(HHLogo).then(()=>{const k=HHBook.fit(document.getElementById("out"));if(k<=.47)problems.push("An answer is too long for its page");else if(k<.75)warnings.push(`An answer was shrunk to ${Math.round(k*100)}% to fit; look at it`);if(O)report();window.__ready=document.querySelectorAll(".ppg").length||1;});
 }
 /* The free pages a buyer picked, rendered on their own. merge.mjs puts them into the finished interior:
    first replaces page 1 (the old page 1 moves into the front block), front goes after page 1, back goes before the colophon, last ends the book. */

@@ -141,7 +141,7 @@
  },
  "everybodys-here": {
   "name": "Everybody's Here",
-  "price": 6999,
+  "price": 3990,
   "bulk": [
    [
     1,
@@ -159,7 +159,7 @@
  },
  "tell-you-something": {
   "name": "Can I Tell You Something?",
-  "price": 6999,
+  "price": 3990,
   "bulk": [
    [
     1,
@@ -177,7 +177,7 @@
  },
  "again": {
   "name": "Again, Miss Kate",
-  "price": 6999,
+  "price": 3990,
   "bulk": [
    [
     1,
@@ -195,7 +195,7 @@
  },
  "thank-you-coach": {
   "name": "Thank You, Baseball Coach",
-  "price": 6999,
+  "price": 3990,
   "bulk": [
    [
     1,
@@ -213,7 +213,7 @@
  },
  "coach-basketball": {
   "name": "Thank You, Basketball Coach",
-  "price": 6999,
+  "price": 3990,
   "bulk": [
    [
     1,
@@ -231,7 +231,7 @@
  },
  "coach-soccer": {
   "name": "Thank You, Soccer Coach",
-  "price": 6999,
+  "price": 3990,
   "bulk": [
    [
     1,
@@ -249,7 +249,7 @@
  },
  "coach-softball": {
   "name": "Thank You, Softball Coach",
-  "price": 6999,
+  "price": 3990,
   "bulk": [
    [
     1,
@@ -267,7 +267,43 @@
  },
  "coach-flag-football": {
   "name": "Thank You, Flag Football Coach",
-  "price": 6999,
+  "price": 3990,
+  "bulk": [
+   [
+    1,
+    2999
+   ],
+   [
+    5,
+    2799
+   ],
+   [
+    10,
+    2499
+   ]
+  ]
+ },
+ "coach-football": {
+  "name": "Thank You, Football Coach",
+  "price": 3990,
+  "bulk": [
+   [
+    1,
+    2999
+   ],
+   [
+    5,
+    2799
+   ],
+   [
+    10,
+    2499
+   ]
+  ]
+ },
+ "coach-cheer": {
+  "name": "Thank You, Cheer Coach",
+  "price": 3990,
   "bulk": [
    [
     1,
@@ -285,7 +321,7 @@
  },
  "coach-volleyball": {
   "name": "Thank You, Volleyball Coach",
-  "price": 6999,
+  "price": 3990,
   "bulk": [
    [
     1,
@@ -303,7 +339,25 @@
  },
  "coach-hockey": {
   "name": "Thank You, Hockey Coach",
-  "price": 6999,
+  "price": 3990,
+  "bulk": [
+   [
+    1,
+    2999
+   ],
+   [
+    5,
+    2799
+   ],
+   [
+    10,
+    2499
+   ]
+  ]
+ },
+ "coach-lacrosse": {
+  "name": "Thank You, Lacrosse Coach",
+  "price": 3990,
   "bulk": [
    [
     1,
@@ -321,7 +375,7 @@
  },
  "from-all-of-us": {
   "name": "From All of Us",
-  "price": 6999
+  "price": 3990
  },
  "family-epic": {
   "name": "The Family Epic",
@@ -419,6 +473,14 @@
   "name": "Biscuit Can Explain the Socks",
   "price": 3999
  },
+ "but-why": {
+  "name": "But Why?",
+  "price": 3999
+ },
+ "crowd": {
+  "name": "And the Crowd Goes Wild",
+  "price": 3999
+ },
  "knock-knock": {
   "name": "Knock Knock",
   "price": 3999
@@ -469,6 +531,10 @@
  },
  "one-of-each": {
   "name": "One of Each What?",
+  "price": 3999
+ },
+ "half-of": {
+  "name": "Half of Mom",
   "price": 3999
  }
 }

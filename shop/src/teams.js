@@ -5,7 +5,7 @@
 import {DAY,MB,now,json,stop,hmac,same,bearer,kind,file,wipe} from './lib.js';
 
 /* the books made by a whole group, and the most pages each holds */
-const BOOKS={'thank-you-coach':24,'coach-rules':24,'coach-at-home':24,'how-we-got-coach':24,'everybodys-here':30,'tell-you-something':30,'again':30};
+const BOOKS={'thank-you-coach':24,'coach-basketball':24,'coach-soccer':24,'coach-softball':24,'coach-flag-football':24,'coach-football':24,'coach-cheer':24,'coach-volleyball':24,'coach-hockey':24,'coach-lacrosse':24,'coach-rules':24,'coach-at-home':24,'how-we-got-coach':24,'everybodys-here':30,'tell-you-something':30,'again':30};
 const LIMIT={json:20000,photo:8*MB,perVisitor:6,perDay:200,held:3000*MB};
 const INFO=['Coach','Team','Sport','Lesson','Color','Season'];
 export const KEEP=60;

@@ -26,3 +26,11 @@ A sport that isn't in `SPORTS` keeps the older pages, with photos only. One page
 - On the screen (`c.own.live`) every head can be tapped, also one with a photo: `.pl-re` with a small camera, opens the photo window with "Take this photo out". Nothing of that prints.
 - Very wide hair makes the head a little smaller (`WIDE`), and a head that sits toward the words moves away from them (`off` in `album()`). After a new pose, print a team of all wide heads (`g2`) and look.
 - The number of players stands under the open book (`HHTeam.count`) and on top of the players' cards (`HHTeam.many`). Both change the same answer, `Size`.
+
+## One book for each sport
+
+Every sport is its own book with its own page in the shop (Jian, Dec 26, 2026: "we should just have one book for each sport"). They all are "Thank You, Coach": `assets/gifts.js` makes them from `thank-you-coach` (look for `like:"thank-you-coach"`), and `assets/books/coach-<sport>/book.js` holds only the words of that sport and calls `HHTeam.sportBook()`. `thank-you-coach` itself is the baseball one. The sport is never asked (`fixed:true`).
+
+A new sport: draw and cut it as above, add its line in `gifts.js`, its `book.js`, its `gifts/<id>.html`, the script tag in `start.html`, `join.html` and `team.html`, the style in `tools/print/print.html`, the id in `shop/src/teams.js` (`BOOKS`), its place on the `coach` shelf and in `assets/advisor.js`. Then `node tools/mockup/sport-cards.mjs <id>` makes its shop picture. Take `draft:true` away when all of that is looked at.
+
+Sports we don't have: the "Request a sport" form on the coach shelf, sent like every other message.

@@ -441,6 +441,10 @@
   "name": "Grandma Has Feet",
   "price": 3999
  },
+ "what-cat": {
+  "name": "What Cat?",
+  "price": 3999
+ },
  "our-bed": {
   "name": "A Short History of Our Bed",
   "price": 3999

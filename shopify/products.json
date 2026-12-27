@@ -5392,6 +5392,63 @@
   }
  },
  {
+  "handle": "what-cat",
+  "input": {
+   "title": "What Cat?",
+   "handle": "what-cat",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "cat",
+    "pet gift",
+    "birthday",
+    "kids",
+    "children",
+    "book"
+   ],
+   "descriptionHtml": "<p>Your child has a cat. Visitors have only heard about it. On every page the cat is hiding in plain sight, and only the one listening to the story sees it. Then a friend sleeps over, the light goes off, and somebody comes out.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 4 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tell us who's in it.</strong> Your child, the cat, a friend and a visitor.</li><li><strong>Add one photo.</strong> Your child with the cat. It's the proof, and it hangs in the story.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud, longer with the looking</li><li>The cat, hidden in the couch, the curtain, the lamp and more</li><li>Your own photo, hanging on the wall in the story</li><li>One page with no words, and somebody holding their breath</li><li>The answers, in case a grown-up needs them</li><li>A page to write down where your cat really hides</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $6.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Does the cat look like ours?</strong><br>You pick orange, gray striped or black, and your real cat is in the photo on the wall. While the cat hides, it looks like whatever it's hiding in.</p><p><strong>Our cat isn't shy at all.</strong><br>Then the photo will be easy. The story is about a shy one, though.</p><p><strong>What if we have no photo of the two together?</strong><br>One is needed, because the friend looks at it in the story. Blurry is fine. It even helps.</p><p><strong>Does the child look like mine?</strong><br>You pick girl or boy and the family's skin. The girl has two dark puffs, the boy has short dark curls, and the photo is really your child.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "What Cat? A book for a child and a shy cat | Chimney Books",
+    "description": "A funny personalized book for a child whose cat hides from every visitor. The cat is in every picture, and your own photo hangs in the story. See it all free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/what-cat.webp",
+     "alt": "The book What Cat, Eli? on a nightstand under a lamp: on its cover a boy holds an empty bowl and a leaf-green cat looks over the back of a leaf-green couch behind him. A copy lies open next to it.",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "there-is-nothing-to-see-here",
   "input": {
    "title": "There Is Nothing to See Here",

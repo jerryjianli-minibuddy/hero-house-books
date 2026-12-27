@@ -3507,7 +3507,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  time:{collect:0, make:3, needs:"2 to 7 photos from the past year, and one question you couldn't answer"},
  fields:[{k:"Kid", label:"Child's name", def:"Nina"},
   {k:"Did", must:true, many:2, max:60, label:"Two things from this year", opts:["Putting on a jacket", "In a puddle", "Petting a dog", "In the snow", "Full of sand", "Asleep in the car", "With a lot of spaghetti"], def:"Putting on a jacket; In a puddle", own:"Something else", ownEg:"Up a tree", note:"Hedgehog explains both of them. He runs out of real reasons after two."},
-  {k:"Friend", must:true, max:22, label:"Somebody they like a lot", def:"Ben", note:"A first name. Grandma counts, and so does the cat."},
+  {k:"Friend", must:true, max:24, label:"Somebody they like a lot", def:"Ben", note:"A first name. Grandma counts, and so does the cat."},
   {k:"Ask", must:true, max:80, label:"A question they really asked", tap:["Why does the moon come with us?","Why is it nighttime?","Why don't fish have legs?","Why is that man so tall?","Why do I have a belly button?"], def:"Why does the moon come with us?", note:"The harder, the better. It gets two pages to itself."},
   {k:"Answer", max:80, label:"The real answer, if you know it", may:true, def:"", note:"It goes under Hedgehog's answer in small handwriting. Leave it empty if you don't know either."}],
  spots:[{k:"front", chip:"Photo", chipEs:"Foto", ratio:1.0635, air:true, inch:3.1, frame:"cover-fr", win:[32.18,59.27,28.91,27.18], must:true, eg:"eg-today", name:"The cover", note:"A clear photo of {Kid}'s face. Hedgehog stands on the frame."},

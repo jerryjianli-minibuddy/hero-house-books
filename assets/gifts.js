@@ -3532,7 +3532,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   a2:{img:"g-{G2}",on:["{A2} 106 95 88 88"]},
   p3:{img:"g-dusk",on:["frame-over-head-empty 115 122.8 70!p3"],ph:[{k:"p3",x:115,y:4.3,w:70,h:118.5}],tags:[{t:"Imagine|two people|giggling.",no:["p3"],x:149,y:39,w:52,h:22,ink:"#2f559b",r:-3}]},
   rest:{img:"g-dusk",on:["asleep-on-book 104 90 92"]},
-  loose:{img:"loose-pages",tags:[{t:"{L1}",x:13.6,y:52.4,w:90,h:3.6,r:-6,ink:"#2f559b"},{t:"No.",x:18,y:64.1,w:90,h:3.6,r:-3,ink:"#2f559b"},{t:"{L2}",x:84,y:53.4,w:90,h:3.7,r:3,ink:"#2f559b"},{t:"Because.",x:89.5,y:41.4,w:90,h:4.2,r:-3,ink:"#2f559b"},{t:"{L3}",x:73.5,y:87.6,w:90,h:3.8,r:4,ink:"#2f559b"},{t:"{L4}",x:13,y:89.1,w:90,h:3.6,r:-4,ink:"#2f559b"},{t:"Because!",x:46,y:79.5,w:90,h:4.6,r:-2,ink:"#2f559b"},{t:"Because.",x:187,y:51,w:90,h:4,r:4,ink:"#2f559b"},{t:"Yes.",x:191.2,y:62,w:90,h:3.8,r:6,ink:"#2f559b"},{t:"{L6}",x:185.5,y:89,w:90,h:3.6,r:-3,ink:"#2f559b"}]},
+  loose:{img:"loose-pages",tags:[{t:"{L1}",x:14.4,y:52.4,w:90,h:3.6,r:-6,ink:"#2f559b"},{t:"No.",x:18,y:64.1,w:90,h:3.6,r:-3,ink:"#2f559b"},{t:"{L2}",x:84,y:53.4,w:90,h:3.7,r:3,ink:"#2f559b"},{t:"Because.",x:89.5,y:41.4,w:90,h:4.2,r:-3,ink:"#2f559b"},{t:"{L3}",x:73.5,y:87.6,w:90,h:3.8,r:4,ink:"#2f559b"},{t:"{L4}",x:14.3,y:89.1,w:90,h:3.6,r:-4,ink:"#2f559b"},{t:"Because!",x:46,y:79.5,w:90,h:4.6,r:-2,ink:"#2f559b"},{t:"Because.",x:187,y:51,w:90,h:4,r:4,ink:"#2f559b"},{t:"Yes.",x:190.5,y:62,w:90,h:3.8,r:6,ink:"#2f559b"},{t:"{L6}",x:185.5,y:89,w:90,h:3.6,r:-3,ink:"#2f559b"}]},
   easy:{img:"g-butter",on:["proud 112 96 76"]},
   ask:{img:"g-red",on:["puzzled 134 96 46"]},
   look:{img:"three-places"},

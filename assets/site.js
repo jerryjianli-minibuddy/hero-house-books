@@ -254,8 +254,8 @@ function vars(g,given){
       R=picks.slice(0,2).map(t=>T[t]||own(t));if(R[0][5]===R[1][5])R[1]=Object.assign([],R[1],{5:R[0][5]==="mint"?"butter":"mint"});
     const ask=String(o.Ask||"").trim()||g.fields.find(f=>f.k==="Ask").def,A=String(o.Answer||"").trim(),cm=t=>t.replace(/\.$/,",");
     R.forEach((r,i)=>{const n=i+1;Object.assign(o,{["P"+n]:cap(picks[i]),["p"+n]:r[0],["B"+n]:cm(r[1]),["C"+n]:r[2],["D"+n]:cm(r[3]),["A"+n]:r[4],["G"+n]:r[5],["I"+n]:r[6]});});
-    const two=t=>t.split(" ").reduce((l,w)=>{const e=l[l.length-1];if(e&&(e+" "+w).length<=11)l[l.length-1]=e+" "+w;else l.push(w);return l;},[]).join("|");/* short lines, so all of it is written in one size */
-    Object.assign(o,{FrFit:(o.Kid+o.Friend).length>24?"fr":"",L1:two(R[0][1]),L2:two(R[0][3]),L3:two(R[1][2]),L4:two(R[1][1]),L6:two(R[1][3]),Ask:cap(ask.replace(/[\s.!?]+$/,""))+"?",PsText:A?`<p class="hand ps">P.S. ${esc(A)}</p>`:""});o.AskFit=o.Ask.length>56?"s2":o.Ask.length>34?"s1":"";}
+    const two=(t,m=11)=>t.split(" ").reduce((l,w)=>{const e=l[l.length-1];if(e&&(e+" "+w).length<=m)l[l.length-1]=e+" "+w;else l.push(w);return l;},[]).join("|");/* short lines, so all of it is written in one size */
+    Object.assign(o,{FrFit:(o.Kid+o.Friend).length>24?"fr":"",L1:two(R[0][1]),L2:two(R[0][3],13),L3:two(R[1][2]),L4:two(R[1][1]),L6:two(R[1][3]),Ask:cap(ask.replace(/[\s.!?]+$/,""))+"?",PsText:A?`<p class="hand ps${A.length>40?" long":""}">P.S. ${esc(A)}</p>`:""});o.AskFit=o.Ask.length>56?"s2":o.Ask.length>34?"s1":"";}
   /* And the Crowd Goes Wild for {Kid}: a line for Buck and one for Linda for each highlight, the thing that went wrong, and the quiet one */
   if(g.id==="crowd"){const T={"A goal, or a big game":["THE BALL! THE LEGS! THE NOISE! OH, MY FEATHERS!","That was a game, Buck. People were playing.","ball"],
         "Reading a very long book":["HOW DID {KID} KNOW WHAT EVERYBODY LOOKED LIKE?","It says so in the words, Buck. Hundreds of pages of them.","book"],
@@ -532,7 +532,7 @@ const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Dat
 const likes=m=>{G.forEach(g=>{if(g.like&&m[g.like]&&!m[g.id])m[g.id]=m[g.like];});return m;};
 const SHELVES=[
  {id:"bedtime",name:"Bedtime stories",nav:"Bedtime",line:"Finished stories for kids up to 10 who say they're not tired. Their name is in it all the way through. How old is yours?",pic:"goat-reason",show:7,ages:[[0,2],[3,4],[5,6],[7,10]],lead:["goat-reason","keys-asleep","old-house","eight-oh-one","goodnight","big-bedtime","heard-half"],has:g=>!g.set&&/bedtime/i.test(g.forLine)},
- {id:"birthday",name:"Birthdays",nav:"Birthdays",line:"The year they just had, in your photos, with somebody in them who takes all the credit. How old will they be?",pic:"youre-welcome",lead:["youre-welcome","kid-parade","coming-this-way","do-it","knock-knock","crowd","found-a-hand","fridge-gallery"],show:3,sets:["birthday"],turning:true},
+ {id:"birthday",name:"Birthdays",nav:"Birthdays",line:"The year they just had, in your photos, with somebody in them who takes all the credit. How old will they be?",pic:"youre-welcome",lead:["youre-welcome","kid-parade","coming-this-way","do-it","knock-knock","but-why","crowd","found-a-hand","fridge-gallery"],show:3,sets:["birthday"],turning:true},
  {id:"parents",name:"Mom & Dad",nav:"Mom & Dad",line:"From the kids who live there, or the ones who moved out and don't call back.",pic:"in-my-words",lead:["in-my-words","same-age","call-back"],sets:["parents"],after:[["mothers-day","Mother's Day"],["fathers-day","Father's Day"]]},
  {id:"couples",name:"Couples",nav:"Couples",line:"For a husband, a wife, a partner, or the parents who still can't agree on how they met.",pic:"two-sides",lead:["two-sides","you-asleep","our-words"],sets:["couples"],after:[["valentines","Valentine's Day"],["paper-anniversary","1st anniversary"]]},
  {id:"art",name:"Art gallery",nav:"Art gallery",line:"The refrigerator is full. Put their drawings in a hardcover book, in an online gallery for the grandparents, or on the wall all year.",pic:"fridge-gallery",lead:["fridge-gallery"],has:g=>g.id==="fridge-gallery",
@@ -551,7 +551,7 @@ const SHELVES=[
 ];
 /* Birthdays by age (Jian, Dec 25: a dropdown with 0, 1 ... 10, and then 11...120, typed like that). age -> the books made for it, best first; a draft doesn't count.
    Every age has an address: index.html#age-0 to #age-10, and #age-11 for everybody older. The birthday shelf answers it. */
-const AGE_BOOKS={0:["clang","other-sock"],1:["coming-this-way","found-a-hand"],2:["do-it"],3:["kid-parade"],4:["kid-parade"],5:["knock-knock"],6:["youre-welcome"],7:["youre-welcome"],8:["youre-welcome"],9:["crowd"],10:[]},
+const AGE_BOOKS={0:["clang","other-sock"],1:["coming-this-way","found-a-hand"],2:["do-it"],3:["but-why"],4:["kid-parade"],5:["knock-knock"],6:["youre-welcome"],7:["youre-welcome"],8:["youre-welcome"],9:["crowd"],10:[]},
  OLDEST=120; /* where the dial ends (Jian). The oldest age ever verified is 122: Jeanne Calment (Guinness World Records) */
 /* The four big categories (Jian, Dec 25: "there should be only 4 big categories, under which we can see more collections"). They make the menu, the four tiles on the home page and the filter buttons.
    in = the shelves inside, in the order shown; a shelf without books stays out by itself. parts = collections that are only a part of one shelf: [name, `set` in gifts.js].
@@ -961,6 +961,9 @@ document.addEventListener("click",e=>{const f=e.target.closest("[data-fill]");if
   const n=e.target.closest('[data-st="next"]')&&document.querySelector("#st-names .fld-note.on");if(n&&!n.dataset.seen){n.dataset.seen="1";e.preventDefault();e.stopPropagation();n.scrollIntoView({block:"center"});}},true);
 const fldWarn=(f,v)=>f.warn?`<small class="fld-warn" data-when="${esc(f.warn[0])}"${v===f.warn[0]?"":" hidden"}>${esc(f.warn[1])}</small>`:"",mustLeft=(g,given)=>g.fields.filter((f,i)=>{const v=String(given[f.k]||"").trim();return f.must&&(!v||f.many&&manyOf(v).length<f.many||g.fields.some((x,j)=>j<i&&x.must&&x.opts&&f.opts&&x.opts.length===f.opts.length&&x.opts.every((o,k)=>o===f.opts[k])&&given[x.k]===v));});
 document.addEventListener("input",e=>{const w=e.target.dataset&&e.target.dataset.k&&e.target.closest(".fld")&&e.target.closest(".fld").querySelector(".fld-warn");if(w)w.hidden=e.target.value!==w.dataset.when;});
+/* a sentence that reaches its limit stops there without a sound, so say it, or half a word goes to the printer */
+document.addEventListener("input",e=>{const t=e.target,d=t.maxLength>20&&t.dataset&&(t.dataset.k||t.dataset.wk)&&t.closest(".fld");if(!d)return;let n=d.querySelector(".fld-full");const full=t.value.length>=t.maxLength;
+  if(full&&!n){n=document.createElement("span");n.className="fld-full";n.setAttribute("role","status");t.after(n);}if(n)n.textContent=full?(ES?"Hasta aquí cabe. Mira que termine donde tú quieres.":"That’s all that fits. Check that it ends where you want it to."):"";});
 /* many:7 = pick seven from a list (or type some of your own). One answer, joined with "; ". */
 const manyOf=v=>String(v||"").split(";").map(x=>x.trim().replace(/[.!\s]+$/,"")).filter((x,i,l)=>x&&l.indexOf(x)===i);
 const manyBtns=(f,l)=>[...f.opts,...l.filter(x=>!f.opts.includes(x))].map(o=>`<button type="button" data-many-v="${esc(o)}" aria-pressed="${l.includes(o)}">${esc(o)}</button>`).join(""),manySay=(f,n)=>n>=f.many?`That's ${f.many}. To change one, tap it again.`:n?`${n} of ${f.many}. ${f.many-n} more.`:`Pick ${f.many}, in the order they should come.`;

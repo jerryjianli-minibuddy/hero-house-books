@@ -119,7 +119,7 @@ async function look(g){
       const t=q.text;(t.match(/\{\w+[^}]*\}|\bundefined\b|\bNaN\b/g)||[]).forEach(x=>(own?notes:stops).add(`${mark}page ${q.n}: "${x}" is left in the words${own?' of the sample; check it with a real order':''}`));
       const dd=/\b(\p{L}+) \1\b/iu.exec(t);if(dd&&!/^(no|very|so|ha|wait|knock|tap|more|never|that|had|night|bye|yes|please|now)$/i.test(dd[1]))notes.add(`page ${q.n}: "${dd[0]}" twice in a row, on purpose?`);
       if(q.fit<.8)fixes.add(`${mark}page ${q.n}: the words had to shrink to ${Math.round(q.fit*100)}%`);
-      if(q.wt&&n!=='short'){ // can the words on a picture be read?
+      if(q.wt&&q.wt.height>=1&&n!=='short'){ // can the words on a picture be read?
         const png=await(async()=>{const hide=await p.addStyleTag({content:'.wt,.wt *{color:transparent!important}'});const z=await p.screenshot({fullPage:true,clip:{x:q.wt.x,y:q.wt.y,width:q.wt.width,height:q.wt.height}});await hide.evaluate(e=>e.remove());return z.toString('base64');})();
         const c=await p.evaluate(async([src,ink])=>{const i=new Image();i.src='data:image/png;base64,'+src;await i.decode();const v=document.createElement('canvas');v.width=64;v.height=64;const x=v.getContext('2d');x.drawImage(i,0,0,64,64);const d=x.getImageData(0,0,64,64).data,l=(r,g,b)=>{const f=u=>(u/=255)<=.03928?u/12.92:((u+.055)/1.055)**2.4;return .2126*f(r)+.7152*f(g)+.0722*f(b);},k=ink.match(/[\d.]+/g).map(Number),t=l(...k),a=[];for(let j=0;j<d.length;j+=4){const m=l(d[j],d[j+1],d[j+2]);a.push((Math.max(m,t)+.05)/(Math.min(m,t)+.05));}a.sort((p,q)=>p-q);return a[Math.floor(a.length*.05)];},[png,q.wt.ink]);
         if(c<3)fixes.add(`${mark}page ${q.n}: words on the picture are hard to read in places (contrast ${c.toFixed(1)}, want 3 or more)`);}

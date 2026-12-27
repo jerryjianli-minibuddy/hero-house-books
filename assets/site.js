@@ -254,8 +254,8 @@ function vars(g,given){
       R=picks.slice(0,2).map(t=>T[t]||own(t));if(R[0][5]===R[1][5])R[1]=Object.assign([],R[1],{5:R[0][5]==="mint"?"butter":"mint"});
     const ask=String(o.Ask||"").trim()||g.fields.find(f=>f.k==="Ask").def,A=String(o.Answer||"").trim(),cm=t=>t.replace(/\.$/,",");
     R.forEach((r,i)=>{const n=i+1;Object.assign(o,{["P"+n]:cap(picks[i]),["p"+n]:r[0],["B"+n]:cm(r[1]),["C"+n]:r[2],["D"+n]:cm(r[3]),["A"+n]:r[4],["G"+n]:r[5],["I"+n]:r[6]});});
-    const two=t=>t.split(" ").reduce((l,w)=>{const e=l[l.length-1];if(e&&(e+" "+w).length<=11)l[l.length-1]=e+" "+w;else l.push(w);return l;},[]).join("|");/* short lines, so all of it is written in one size */
-    Object.assign(o,{FrFit:(o.Kid+o.Friend).length>24?"fr":"",L1:two(R[0][1]),L2:two(R[0][3]),L3:two(R[1][2]),L4:two(R[1][1]),L6:two(R[1][3]),Ask:cap(ask.replace(/[\s.!?]+$/,""))+"?",PsText:A?`<p class="hand ps">P.S. ${esc(A)}</p>`:""});o.AskFit=o.Ask.length>56?"s2":o.Ask.length>34?"s1":"";}
+    const two=(t,m=11)=>t.split(" ").reduce((l,w)=>{const e=l[l.length-1];if(e&&(e+" "+w).length<=m)l[l.length-1]=e+" "+w;else l.push(w);return l;},[]).join("|");/* short lines, so all of it is written in one size */
+    Object.assign(o,{FrFit:(o.Kid+o.Friend).length>24?"fr":"",L1:two(R[0][1]),L2:two(R[0][3],13),L3:two(R[1][2]),L4:two(R[1][1]),L6:two(R[1][3]),Ask:cap(ask.replace(/[\s.!?]+$/,""))+"?",PsText:A?`<p class="hand ps${A.length>40?" long":""}">P.S. ${esc(A)}</p>`:""});o.AskFit=o.Ask.length>56?"s2":o.Ask.length>34?"s1":"";}
   /* And the Crowd Goes Wild for {Kid}: a line for Buck and one for Linda for each highlight, the thing that went wrong, and the quiet one */
   if(g.id==="crowd"){const T={"A goal, or a big game":["THE BALL! THE LEGS! THE NOISE! OH, MY FEATHERS!","That was a game, Buck. People were playing.","ball"],
         "Reading a very long book":["HOW DID {KID} KNOW WHAT EVERYBODY LOOKED LIKE?","It says so in the words, Buck. Hundreds of pages of them.","book"],

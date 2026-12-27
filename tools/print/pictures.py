@@ -59,11 +59,13 @@ def box(m, im):
             if line(i, b[i] + (d if d < 0 else 0)) < 190: break
             b[i] += d
     r = np.zeros(a.shape, 'uint8'); r[b[1]:b[3], b[0]:b[2]] = 255; return Image.fromarray(r).filter(ImageFilter.GaussianBlur(max(1, PX // 700) * .6))
-def cover(im, size, left, top, side=.05, over=.06, calm=False):
-    """a square cover drawing made smaller, because the board of the printed cover shows only 7.5 to 88.4 percent of the picture's width and 7.5 to 92.5 of its height. The wall or sky around it goes on: the outermost strips (side, over: their width) are laid out again and again, mirrored. calm: without the stars, which would stand there in rows."""
+def cover(im, size, left, top, side=.05, over=.06, calm=False, pull=0):
+    """a square cover drawing made smaller, because the board of the printed cover shows only 7.5 to 88.4 percent of the picture's width and 7.5 to 92.5 of its height. The wall or sky around it goes on: the outermost strips (side, over: their width) are laid out again and again, mirrored. calm: without the stars, which would stand there in rows. pull: above and below, only a strip this high is pulled longer instead, where a mirror would double the feet or bend a pillar."""
     w = round(PX * size); im = np.asarray(im.resize((w, round(w * im.height / im.width)), Image.LANCZOS)); h = im.shape[0]; l, t = round(PX * left), round(PX * top); r, b = PX - l - w, PX - t - h; a, c = round(w * side), round(w * over)
     if r > 0: im = np.concatenate([im[:, :-a], np.pad(im[:, -a:], ((0, 0), (0, r), (0, 0)), 'symmetric')], 1)
     if l > 0: im = np.concatenate([np.pad(im[:, :a], ((0, 0), (l, 0), (0, 0)), 'symmetric'), im[:, a:]], 1)
+    if pull:
+        k = round(h * pull); draw = lambda c, n: np.asarray(Image.fromarray(c).resize((c.shape[1], n), Image.BICUBIC)); im = np.concatenate([draw(im[:k], k + max(t, 0)), im[k:-k], draw(im[-k:], k + max(b, 0))], 0); return Image.fromarray(im[:PX, :PX])
     if t > 0:
         up = np.pad(im[:c], ((t, 0), (0, 0), (0, 0)), 'symmetric')[:t]
         if calm: up = np.asarray(Image.fromarray(up).resize((PX // 4, t // 4), Image.BOX).filter(ImageFilter.MedianFilter(2 * (PX // 200) + 1)).resize((PX, t), Image.BICUBIC))
@@ -76,3 +78,10 @@ def stickers(names, width, prefix='t-', small='stickers'):
     for n, f in names.items():
         im = Image.open(f'{d}/{f}.png').convert('RGBA'); im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 20 else 0).getbbox()); k = PX * width / 100 / max(im.size)
         save(im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS), prefix + n, 88)
+def quiet(im, boxes, keep=.25, lift=0):
+    """behind words: small drawn things paler and, with lift, the ground lighter; boxes in hundredths of a page, with soft edges"""
+    a = np.asarray(im).astype(np.float32)
+    for b in boxes:
+        x0, y0, x1, y1 = [round(v * PX / 100) for v in b]; e = round(PX * .03); c = a[y0:y1, x0:x1]; S = 8 if PX > 2000 else 3; s = Image.fromarray(c.astype('uint8')).resize((c.shape[1] // S, c.shape[0] // S), Image.BOX); base = np.dstack([N.gaussian_filter(N.percentile_filter(np.asarray(s)[..., i], 65, size=max(5, round(PX * .05 / S))).astype(np.float32), PX / 90 / S) for i in range(3)]); base = np.asarray(Image.fromarray(base.astype('uint8')).resize(c.shape[1::-1], Image.BICUBIC)).astype(np.float32); base += (255 - base) * lift
+        Y, X = np.mgrid[0:c.shape[0], 0:c.shape[1]]; f = np.minimum(np.minimum(X, c.shape[1] - X), np.minimum(Y if y0 > 0 else e, c.shape[0] - Y)) / e; f = np.clip(f, 0, 1); f = (f * f * (3 - 2 * f) * (1 - keep))[..., None]; a[y0:y1, x0:x1] = c * (1 - f) + base * f
+    return Image.fromarray(a.clip(0, 255).astype('uint8'))

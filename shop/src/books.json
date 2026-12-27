@@ -485,6 +485,14 @@
   "name": "And the Crowd Goes Wild",
   "price": 3999
  },
+ "true-kid": {
+  "name": "Based on a True Kid",
+  "price": 3999
+ },
+ "museum": {
+  "name": "The Museum of One Kid",
+  "price": 3999
+ },
  "knock-knock": {
   "name": "Knock Knock",
   "price": 3999

@@ -5,8 +5,9 @@
 The pictures dir holds the drawings as they were delivered (or enlarged with pictures-daily/tools/enlarge.py for print). The script prints the place of every hole in percent of its picture: that is `win` in assets/gifts.js."""
 from pictures import *
 
+QUIET = {'dome-one-shoe': [(23, 1, 83, 15)], 'heap': [(4, 15, 92, 29)]}  # the moldings behind the words
 for n, at in {'cheeks': 1, 'dome': 1, 'dome-one-shoe': 1, 'entrance': 1, 'row-of-cheeks': 1, 'stare': 1, 'honk': .5, 'heap': 1, 'sign': .5, 'curtain': 1}.items():
-    if has(n): save(square(get(n), at), n)
+    if has(n): im = square(get(n), at); save(quiet(im, QUIET[n], .22) if n in QUIET else im, n)
 save(wide(get('building')), 'building')
 im = np.asarray(wide(get('evening-house'))); t = PX // 10; save(Image.fromarray(np.concatenate([np.pad(im[:PX // 8], ((t, 0), (0, 0), (0, 0)), 'symmetric')[:t], im[:-t]])), 'evening-house')  # more sky, for the words
 for n in 'room-leaf room-three upside-down'.split():
@@ -17,13 +18,7 @@ for n in 'room-leaf room-three upside-down'.split():
 # room two is the other way around, photo on the left page
 im = wide(edge(get('room-round'), .006).transpose(Image.FLIP_LEFT_RIGHT)); m = hole(im); save(im, 'room-two'); frame(im, m, 'room-two-fr'); save(fill(im, m, (222, 229, 236)), 'room-two-bare')
 
-def pink(im):
-    """on the cover drawing the pig came out gray: the same pink as on the pages"""
-    w, h = im.size; x, y, x1, y1 = round(.345 * w), round(.835 * h), round(.465 * w), round(.955 * h); a = np.asarray(im).copy(); c = a[y:y1, x:x1].astype(np.float32)
-    m = (c[..., 0] - c[..., 1] > 10) & (c[..., 0] - c[..., 2] < 60) & (c[..., 0] > 70); r = max(1, w // 1000); l, k = N.label(N.binary_opening(m, iterations=r)); n = N.sum(m, l, range(1, k + 1)); m = N.binary_closing(np.isin(l, 1 + np.where(n > n.max() * .004)[0]), iterations=3 * r)
-    m[round((.94 - .835) / .12 * m.shape[0]):] = False  # the pale mirror image on the floor stays
-    m = N.gaussian_filter(m.astype(np.float32), r)[..., None]; a[y:y1, x:x1] = (c * (1 - m) + (c * (1.25, 1.07, 1.07)).clip(0, 255) * m).astype('uint8'); return Image.fromarray(a)
-im = cover(pink(get('cover')), .88, .039, .059, .04, .05); save(im, 'cover'); frame(im, box(hole(im, 238), im), 'cover-fr')
+im = cover(get('cover'), .88, .039, .059, .04, .05, pull=.011); save(im, 'cover'); frame(im, box(hole(im, 238), im), 'cover-fr')
 
 # the enormous frame of room four: words on a cream board in its left half, the photo in the right half, so that no face lies in the fold
 im = wide(get('big-frame')); im, m = split(im, hole(im), (244, 233, 209), (150, 105, 40)); save(im, 'big-frame'); frame(im, m, 'big-frame-fr')

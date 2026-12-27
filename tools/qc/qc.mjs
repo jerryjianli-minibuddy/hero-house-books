@@ -71,6 +71,8 @@ function overlaps(q){
       /* a name inside a wide picture is drawn on both pages and cut at the fold: each page keeps its own piece */
       const half=e.closest('.name-tags')&&/wide-(l|r)/.exec(pg.className);
       for(const b of r.getClientRects()){let l=b.left,x=b.right;if(half){if(half[1]==='l')x=Math.min(x,P.right);else l=Math.max(l,P.left);}if(x-l>1&&b.height>1)R.push({n,P,block,t:cut(t.data),l,r:x,y:b.top+b.height*.27,b:b.bottom-b.height*.27});}}
+    /* our logo at the foot of the title page counts as a line of words */
+    if(pg.matches('.imprint')){const f=pg.querySelector(':scope>.cb-foot'),b=f&&f.getBoundingClientRect(),c=getComputedStyle(pg,'::after'),h=b?b.height:parseFloat(c.height),y=b?b.top:P.bottom-parseFloat(c.bottom)-h,w=b?b.width:parseFloat(c.width);if(h>1&&w>1)R.push({n,P,block:pg,t:'our logo',l:P.left+(P.width-w)/2,r:P.left+(P.width+w)/2,y,b:y+h});}
     /* half of a wide picture hangs over its page's edge and is cut there; it still has to start at its own page's edge */
     pg.querySelectorAll('img').forEach(m=>{const wide=/wide-(l|r)/.exec(pg.className);if(!wide||m.closest('.ph-slot,.wt')||m.classList.contains('lay-on'))return;const b=m.getBoundingClientRect(),want=wide[1]==='l'?P.left:P.left-P.width;if(Math.abs(b.left-want)>P.width*.03||Math.abs(b.width-2*P.width)>P.width*.06)bad.push('a wide picture isn\u2019t on its two pages');});});
   const tol=Math.max(1.5,innerWidth*.0015);

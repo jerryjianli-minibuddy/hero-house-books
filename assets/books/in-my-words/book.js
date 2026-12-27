@@ -7,7 +7,7 @@
   [{t:"back",quote:"“To the moon and back. And to the moon again. And then to Grandma’s house.”",who:"{Kid}, age {Age}"},
    {t:"cover",art:"draw-cover",by:"Words and drawings by {Kid}, age {Age}"}],
   [{t:"title",sub:"Words and drawings by {Kid}, age {Age}"},
-   {t:"note",lines:["Every word in this book is {Kid}’s.","The grown-ups asked the questions. {Kid} answered, and we wrote it down exactly as {Kid} said it.","The drawings are {Kid}’s too."]}],
+   {t:"note",lines:["Every answer in this book is {Kid}’s.","The grown-ups asked the questions. {Kid} answered, and we wrote it down exactly as {Kid} said it.","The drawings are {Kid}’s too."]}],
   [{t:"photo",src:"photo-steps",word:"MY HERO",slot:0,cap:"This is my {rel}.",alt:"A dad and his son on the back steps, with crayon doodles of a crown, a cape, a sun and a little dinosaur drawn on the photo"},
    {t:"qa",q:"{Kid}, who is your {rel}?",a:"“{He}’s my {rel}. {He}’s really tall and {his} hugs are the squishy kind.”"}],
   [{t:"qa",q:"What does {Rel} do all day?",a:"“{He} goes to work and types on the computer and drinks coffee. Then {he} comes home and {he}’s my {rel} again.”"},
@@ -31,6 +31,6 @@
   [{t:"hand",src:"handprint",cap:"{Kid}’s hand, age {Age}"},
    {t:"qa",big:true,q:"What do you want to tell {Rel}?",a:"“Thank you for the pancakes. You are the best {rel} in the whole world and also America.”"}],
   [{t:"reply",title:"{Rel}’s turn",sub:"Write back to {Kid} here. {Kid} will want to keep it."},
-   {t:"end",lines:["This book was made by {Kid}, age {Age},","with a little help from the grown-ups."],when:"Recorded at the kitchen table, one Sunday morning."}]
+   {t:"end",lines:["This book was made by {Kid}, age {Age}, with a little help from the grown-ups."],when:"Recorded at the kitchen table, one Sunday morning."}]
  ]
 };

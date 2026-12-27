@@ -1189,7 +1189,7 @@ function listen(){
     const V=window.HHMotion&&HHMotion.VOICES||{},all=G.filter(g=>V[g.id]&&isReady(g));if(!all.length)return;
     const grown=g=>g.fit&&g.fit.ages&&g.fit.ages[0]>=16||["our-words","shh","socks","clang"].includes(g.id),shelf=g=>homeShelf(g),pickOf=ids=>ids.map(id=>all.find(g=>g.id===id)).filter(Boolean);
     /* three groups; a newly recorded book lands in one of them by itself */
-    const fam=all.filter(grown),bed=all.filter(g=>!grown(g)&&(shelf(g)==="bedtime"||g.id==="old-house")),kid=all.filter(g=>!fam.includes(g)&&!bed.includes(g)),from=g=>(g.fit&&g.fit.ages||[0])[0];
+    const fam=all.filter(g=>grown(g)||shelf(g)==="memory"),bed=all.filter(g=>!grown(g)&&(shelf(g)==="bedtime"||g.id==="old-house")),kid=all.filter(g=>!fam.includes(g)&&!bed.includes(g)),from=g=>(g.fit&&g.fit.ages||[0])[0];
     [bed,kid].forEach(l=>l.sort((a,b)=>from(a)-from(b)));
     const tile=g=>{const a=agesOf(g);return `<button type="button" class="ls-tile" data-b="${g.id}" aria-pressed="false"><span class="ls-pic">${img(g.id,"","",true)}<i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></i></span><b>${esc(g.name)}</b><small>${a?`Ages ${a[0]} to ${a[1]}`:esc(g.forLine)}</small></button>`;};
     const row=(h,l)=>l.length?`<section class="stack-lg"><h2>${h}</h2><div class="ls-grid">${l.map(tile).join("")}</div></section>`:"";
@@ -1214,9 +1214,9 @@ function listen(){
 function party(){
   if(document.body.dataset.page!=="party")return;
   /* only books that come out right with a first name and choices to tap; most others ask for a street, a friend or a far-away relative */
-  const gs=[["nervous-food","Ages 2 to 6","Broccoli is coming to dinner, and Broccoli is terrified of your friend's child.","A name and four taps"],
-    ["night-shift","Ages 3 to 7","The fridge, the stairs and the Dark stay up all night, so a child doesn't have to.","A name and six taps"],
-    ["needs-something","Ages 3 to 8","The birthday kid is the chef, the soup is nearly ready, and twenty tables are waiting.","A name, one tap, and a cook they love"],
+  const gs=[["nervous-food","Ages 2 to 6","Broccoli is coming to dinner, and Broccoli is terrified of your friend's child.","A name and two taps"],
+    ["night-shift","Ages 3 to 7","The fridge, the stairs and the Dark stay up all night, so a child doesn't have to.","A name and two taps"],
+    ["needs-something","Ages 3 to 8","The birthday kid is the chef, the soup is nearly ready, and twenty tables are waiting.","A name, two taps, and who cooks best at their house"],
     ["illustrator","Ages 4 to 7","The illustrator ran away, so the birthday kid draws every monster in the book.","Only a name"]].map(([id,age,line,ask])=>({g:G.find(x=>x.id===id),age,line,ask})).filter(x=>x.g);
   document.getElementById("app").innerHTML=`<div class="wrap">
   <section class="hero"><div class="stack-lg"><div class="stack"><span class="eyebrow">Going to a birthday party?</span>

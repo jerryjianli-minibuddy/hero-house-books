@@ -51,10 +51,10 @@ def drops(col):
     return im.resize((im.width // s, im.height // s), Image.LANCZOS)
 for n, c in FOOD.items(): save(drops(c), 'drops-' + n)
 
-# the cover: the front of the couch with the title, and the two mice looking out at the photo. The outer 7.5 units fold around the board.
+# the cover: the front of the couch with the title, and the two mice looking out at the photo. At the top and bottom 7.5 units fold around the board, on the right everything past 88.
 def put(page, m, x, y, w):
     h = w * m.height / m.width; m = m.resize((round(w * U), round(h * U)), Image.LANCZOS); t = Image.new('RGBA', page.size); t.paste(m, (round(x * U), round((y - h) * U))); page.alpha_composite(t)
-C = dict(x=34, y=88.5, w=58.75, h=50)
+C = dict(x=33, y=86, w=50.5, h=43)  # the board ends at 88.4, so the frame stays half an inch inside it
 def cover(photo):
     v = get('view'); H = v.height; p = v.crop((H // 2, 0, H // 2 + H, H)).resize((PX, PX), Image.LANCZOS)
     u = get('under'); x = round(H * .2), round(H * .9); part = lambda a, b, y, h: p.paste(u.crop((x[0], round(H * a), x[1], round(H * b))).resize((PX, round(h * U)), Image.LANCZOS), (0, round(y * U)))
@@ -63,6 +63,6 @@ def cover(photo):
     if photo:
         a = Image.new('L', p.size, 255); ImageDraw.Draw(a).rectangle(((C['x'] + .5) * U, (C['y'] - C['h'] + .5) * U, (C['x'] + C['w'] - .5) * U, (C['y'] - .5) * U), fill=0); p.putalpha(a)
     t = Image.new('RGBA', p.size); t.paste(o, (round(C['x'] * U), round((C['y'] - C['h']) * U))); p.alpha_composite(t)
-    put(p, get('backs'), 11.5, 92, 33); return p
+    put(p, get('backs'), 10.5, 89, 33); return p
 save(cover(False).convert('RGB'), 'cover'); save(cover(True), 'cover-fr')
 print('cover win', [C['x'], C['y'] - C['h'], C['w'], C['h']])

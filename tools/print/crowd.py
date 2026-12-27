@@ -8,17 +8,18 @@ def half(im, x):
     return im.crop((round(PX * x), 0, round(PX * x) + PX, PX))
 
 for n in 'booth booth-coats no-voice scoreboard'.split(): save(square(get(n)), n)
+SKY = {'stadium': (4, 3, 97, 37), 'silent-cheer': (4, 3, 196, 13.5)}
 for n in 'stadium wild snacks silent-cheer stadium-dark'.split():
-    save(wide(edge(get(n))), n)
+    im = wide(edge(get(n))); save(unstar(im, *SKY[n]) if n in SKY else im, n)
 def dusk(im, k=.6, a=.17, b=.32):
     """a darker sky behind the words: k at the top, back to the picture between a and b of the page"""
     y = np.linspace(0, 1, im.height); t = ((y - a) / (b - a)).clip(0, 1); f = (k + (1 - k) * t * t * (3 - 2 * t))[:, None, None]
     return Image.fromarray((np.asarray(im.convert('RGB')) * f).round().astype('uint8'))
-save(half(wide(get('stadium-empty')), .95), 'stadium-empty'); save(dusk(half(wide(get('parking-lot')), .9)), 'parking-lot')
+save(unstar(half(wide(get('stadium-empty')), .95), 4, 3, 48, 28), 'stadium-empty'); save(dusk(half(wide(get('parking-lot')), .9)), 'parking-lot')
 im = wide(get('screen')); im, m = split(im, hole(im), DARK, DARK, True); save(im, 'screen'); frame(im, m, 'screen-fr')
 # the same screen from closer by, for one page: its left edge is the dark strip beside the fold
 a, b = half(im, .985), half(m, .985); save(fill(a, b, (232, 240, 250)), 'close'); frame(a, b, 'close-fr')
-im = cover(edge(get('cover')), .82, .069, .16, .06, .07, True); save(im, 'cover'); frame(im, box(hole(im, 238), im), 'cover-fr')
+im = cover(edge(get('cover')), .82, .069, .16, .06, .07, True); im = unstar(unstar(unstar(im, 0, 0, 100, 23), 0, 22, 12.4, 40), 83.6, 22, 100, 40); save(im, 'cover'); frame(im, box(hole(im, 238), im), 'cover-fr')
 plain({'night': (20, 41, 76), 'dark': DARK})
 stickers({'ball': 'ball', 'book': 'thick-book', 'goggles': 'goggles', 'recorder': 'recorder', 'crown': 'crown', 'whisk': 'whisk', 'bracelets': 'bracelets', 'wheel': 'wheel', 'glue': 'glue', 'leash': 'leash', 'suitcase': 'suitcase', 'tent': 'tent', 'bag': 'school-bag', 'magnet': 'magnet', 'can': 'watering-can', 'star': 'star'}, 52)
 stickers({'cake': 'flat-cake', 'flat-ball': 'flat-ball', 'fallen-bike': 'bike-down', 'test': 'frown-paper', 'broken-recorder': 'broken-recorder', 'tower': 'fallen-blocks', 'rope': 'tangled-rope'}, 68, 'm-')

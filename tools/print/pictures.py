@@ -35,6 +35,13 @@ def split(im, m, board, line, dark=False):
         near = np.asarray(Image.fromarray(m).filter(ImageFilter.MaxFilter(2 * (PX // 90) + 1))) > 0; low = np.asarray(im).min(2).astype(np.float32); m = np.maximum(m, near * ((low - 110) / 125 * 255).clip(0, 255)).astype('uint8')
     l = m.copy(); l[:, c:] = 0; r = m.copy(); r[:, :c] = 0
     b = l.copy(); b[:, :c - g] = 0; return fill(fill(im, Image.fromarray(l), board), Image.fromarray(b), line), Image.fromarray(r)
+def unstar(im, x0, y0, x1, y1, lift=9):
+    """take the stars out of a piece of sky (hundredths of a page): behind words they look like periods"""
+    u = PX / 100; b = [round(v * u) for v in (x0, y0, x1, y1)]; b[2] = min(b[2], im.width); c = im.crop(b).convert('RGB'); a = np.asarray(c).astype(int); w = max(5, round(PX * .016)) | 1
+    k = 1 if PX < 1500 else 3; s = np.asarray(c.resize((max(1, c.width // k), max(1, c.height // k)), Image.BOX)); q = max(5, w // k) | 1
+    calm = np.asarray(Image.fromarray(np.dstack([N.median_filter(s[..., i], q) for i in range(3)])).filter(ImageFilter.GaussianBlur(q / 6)).resize(c.size, Image.BICUBIC)).astype(int)
+    star = (a - calm).min(2) > lift; l, n = N.label(star); z = np.bincount(l.ravel()); ok = np.flatnonzero(z >= max(2, (PX / 1100) ** 2 * 2)); star = np.isin(l, ok[ok > 0])
+    m = Image.fromarray((N.binary_dilation(star, iterations=max(2, round(PX * .0028))) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(max(.8, PX * .0008))); im = im.convert('RGB').copy(); im.paste(Image.fromarray(calm.astype('uint8')), b[:2], m); return im
 def plain(colors):
     for n, c in colors.items(): Image.new('RGB', (PX * 2, PX) if PX > 2000 else (400, 200), c).save(f'{OUT}/g-{n}.webp', lossless=True)
 def fold(im, at):

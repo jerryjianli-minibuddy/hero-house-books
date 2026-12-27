@@ -3764,7 +3764,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 }
 ,{
- id:"knock-knock", mustPics:true, set:"birthday", pick:"A small rhino, one red door, and a knock-knock joke that only your kid can finish", back:"Rhino has moved into Number Five. He\u2019s only four. Somebody keeps knocking. Sometimes it\u2019s {Kid}.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s friend who turns five next","The same rhino, and another person at the door."], name:"Knock Knock", short:"Knock Knock. It\u2019s Leo.", draft:true,
+ id:"knock-knock", mustPics:true, set:"birthday", pick:"A small rhino, one red door, and a knock-knock joke that only your kid can finish", back:"Rhino has moved into Number Five. He\u2019s only four. Somebody keeps knocking. Sometimes it\u2019s {Kid}.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s friend who turns five next","The same rhino, and another person at the door."], name:"Knock Knock", short:"Knock Knock. It\u2019s Leo.",
  tags:["kids"], forLine:"For a child's 5th birthday", card:"cake", photo:"The book Knock Knock. It's Leo. on a birthday table, a small purple rhino holding a red door open for a photo of a laughing child on its cover, with a copy open to the same rhino at his door",
  tagline:"Every age has a house, and Rhino moved into Number Five too early. All year your child knocks, with your photos and something new to tell. Then they're both five, and it's time for the really funny one.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, one story",
@@ -3778,12 +3778,12 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   {k:"Liked", must:true, label:"Did they like it?", type:"select", opts:["No","Yes, one bite of it"], def:"No"},
   {k:"Friend", max:20, label:"A friend they made", may:"none", def:"Nora", note:"A first name. Leave it empty, and the news is that your child got taller."},
   {k:"Joke", max:120, label:"Their own knock-knock joke", may:true, def:"Knock knock. Who's there? Cow. Cow who? Cow on a potato.", note:"Exactly the way they tell it. The less sense it makes, the better. Left empty, we print the cow."}],
- spots:[{k:"front", ratio:.4865, air:true, inch:3.4, frame:"cover-fr", win:[55.11,29.81,25.11,51.62], must:true, eg:"eg-now", name:"The cover", note:"{Kid} in the open door. Standing up fits best, from head to shoes."},
+ spots:[{k:"front", ratio:.4865, chip:"Photo", chipEs:"Foto", air:true, inch:3.4, frame:"cover-fr", win:[55.11,29.81,25.11,51.62], must:true, eg:"eg-now", name:"The cover", note:"{Kid} in the open door. Standing up fits best, from head to shoes."},
   {k:"ded", ratio:1, inch:4.7, name:"A photo on the first page", note:"The two of you, any day this year."},
   {k:"ded", max:120, name:"Your words on the first page", note:"They go under the photo.", def:"For {Kid}, who knocks. Sometimes."},
-  {k:"can", ratio:.4865, air:true, inch:4.8, frame:"door-fr", win:[55.8,26.8,27,55.5], must:true, eg:"eg-bike", name:"{Kid} who can {can}", note:"The door is tall and narrow, so a standing photo fits best."},
-  {k:"food", ratio:.4865, air:true, inch:4.8, frame:"door-fr", win:[55.8,26.8,27,55.5], eg:"eg-soup", name:"{Kid} who tried {food}", note:"The face says it all. No such photo? Leave it empty, and Rhino answers through the door."},
-  {k:"friend", ratio:.4865, air:true, inch:4.8, frame:"door-fr", win:[55.8,26.8,27,55.5], eg:"eg-friend", name:"{third}", note:"Close together, so they both fit through the door."},
+  {k:"can", ratio:.4865, chip:"Photo", chipEs:"Foto", air:true, inch:4.8, frame:"door-fr", win:[55.8,26.8,27,55.5], must:true, eg:"eg-bike", name:"{Kid} who can {can}", note:"The door is tall and narrow, so a standing photo fits best."},
+  {k:"food", ratio:.4865, chip:"Photo", chipEs:"Foto", air:true, inch:4.8, frame:"door-fr", win:[55.8,26.8,27,55.5], eg:"eg-soup", name:"{Kid} who tried {food}", note:"The face says it all. No such photo? Leave it empty, and Rhino answers through the door."},
+  {k:"friend", ratio:.4865, chip:"Photo", chipEs:"Foto", air:true, inch:4.8, frame:"door-fr", win:[55.8,26.8,27,55.5], eg:"eg-friend", name:"{third}", note:"Close together, so they both fit through the door."},
   {k:"now", ratio:.7534, air:true, inch:6.3, frame:"fly-fr", win:[61.93,11.51,27.02,71.73], must:true, eg:"eg-now", name:"{Kid} is five", note:"A new photo, from this week. Head to shoes, arms up if you can get them."},
   {k:"last", max:120, name:"Your words on the last page", note:"In your own handwriting style.", def:"We love you, {Kid}. We still don't get it."}],
  story:"The rhino is ours. The news at the door is {Kid}'s, and so is the joke.",

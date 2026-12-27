@@ -19,7 +19,7 @@
   ["Ava","Shoelace Commissioner","You tied them. They came undone. This went on all spring.","I can tie them now. I still like it when you do it.","","ava"]],
  before:[
   [{t:"back",quote:"“Shake it off. The next one’s yours.”",who:"{Coach}, every game"},
-   {t:"cover",art:"cover",by:"From the {Season} {Team}",alt:"A coach on one knee tying a small player’s shoe while she grins at the camera"}],
+   {t:"cover",art:null,by:"From the {Season} {Team}",alt:"A coach on one knee tying a small player’s shoe while she grins at the camera"}],
   [{t:"title",sub:"From the {Season} {Team}"},
    {t:"note",lines:["You gave {Count} kids a season.","This is what they did with it."]}],
   [{t:"photo",src:"first-practice",slot:0,cap:"The first practice",alt:"Young players in their own jackets around their coach, one with a glove on his head and two sword fighting with foam noodles"},

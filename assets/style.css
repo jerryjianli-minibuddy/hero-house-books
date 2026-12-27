@@ -1780,6 +1780,7 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .ph-win.round{border-radius:50%}
 
 /* the other books for the same person, on every book's page (set in gifts.js) */
+.g-sports ul{display:flex!important;flex-wrap:wrap;gap:8px!important}.g-sports a{height:auto!important;padding:8px 14px;border-radius:99px!important;font-weight:600;font-size:15px}.g-sports a[aria-current]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .g-set{margin:8px 0 4px}.g-set h2{font-size:20px;margin:0 0 10px}.g-set ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .g-set a{display:block;height:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;color:var(--ink);text-decoration:none;background:#fff}.g-set a:hover{border-color:var(--ink)}.g-set .on a{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .g-set img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.g-set span{display:block;padding:10px 12px 12px}.g-set b{display:block;font-weight:600;line-height:1.25}.g-set small{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin:4px 0 6px}.g-set em{font-style:normal;font-weight:600}

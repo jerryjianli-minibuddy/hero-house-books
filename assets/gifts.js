@@ -2723,11 +2723,12 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 }
 ,
 {
- id:"peanut", draft:true, drawn:true, set:"pets", pick:"For a child whose guinea pig hears everything", back:"There's a birthday cake in the refrigerator. It's a secret. {Pet} is not good at secrets.", gcopy:true, nb:"all", name:"Peanut Heard the Refrigerator", short:"Peanut",
+ id:"peanut", drawn:true, set:"pets", pick:"For a child whose guinea pig hears everything", back:"There's a birthday cake in the refrigerator. It's a secret. {Pet} is not good at secrets.", gcopy:true, nb:"all", name:"Peanut Heard the Refrigerator", short:"Peanut",
  tags:["kids","parents"],
  forLine:"For a child and their guinea pig, ages 4 to 8",
  card:"pet",
  tagline:"There's a secret birthday cake in the refrigerator, and a guinea pig beside it who screams whenever the door opens. Your child has tried one finger. Your child has tried socks. Then your child has a better idea.",
+ photo:"The book Peanut Heard the Refrigerator on a nightstand under a lamp: on its cover a girl in polka-dot pajamas holds a finger to her lips beside a white refrigerator, and a guinea pig stands up in its pen with its mouth wide open. A copy lies open next to it.",
  price:39.99,
  priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one of them very loud",
  pair:[["A copy for {Copy}","They have a refrigerator, too."],["All About Our Pet","The book of who {pshe} is, with proof."]],

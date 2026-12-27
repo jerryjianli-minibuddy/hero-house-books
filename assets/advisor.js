@@ -33,9 +33,10 @@ const NEED=[
   ["school","The end of a school year","It fits the end of a school year",{"far-youve-come":10,"fridge-gallery":9,applause:8}],
   ["art","A pile of their drawings","It's made from their drawings",{"fridge-gallery":14,illustrator:7,"in-my-words":2}],
   ["cat","Their cat","It's about a child and a cat who hides",{"what-cat":14}],
+  ["pig","Their guinea pig","It's about a child and a guinea pig who hears everything",{peanut:14}],
   ["trip","A family trip","It's about a family trip",{"family-epic":14,"starts-with-u":11}],
   ["grandhouse","Nights at the grandparents' house","It's about sleeping over at their house",{"old-house":14,"a-pear":7}],
-  ["just","No reason. I just want a good one","",{"goat-reason":5,goodnight:3,"keys-asleep":4,disappear:3,"other-sock":3,"one-question":3,illustrator:3,"eight-oh-one":3,"what-cat":3}]];
+  ["just","No reason. I just want a good one","",{"goat-reason":5,goodnight:3,"keys-asleep":4,disappear:3,"other-sock":3,"one-question":3,illustrator:3,"eight-oh-one":3,"what-cat":3,peanut:3}]];
 const BED=[
   ["never","They say they aren't tired",{goodnight:8,"goes-first":6,"big-bedtime":3,"first-big-bedtime":3}],
   ["question","One more question, every night",{"one-question":10}],

@@ -445,6 +445,10 @@
   "name": "What Cat?",
   "price": 3999
  },
+ "peanut": {
+  "name": "Peanut Heard the Refrigerator",
+  "price": 3999
+ },
  "our-bed": {
   "name": "A Short History of Our Bed",
   "price": 3999

@@ -5,8 +5,11 @@
 The place of every hole is printed in percent of its picture: that is `win` in assets/gifts.js."""
 from pictures import *
 
-for n, at in {'doormat': 1, 'basket': 1, 'night-alone': 1, 'night-both': 1, 'list-eyes': 1, 'big-box': 1}.items():
+for n, at in {'doormat': 1, 'basket': 1, 'list-eyes': 1, 'big-box': 1}.items():
     if has(n): save(square(get(n), at), n)
+# the night: the snail (and the fly) close up in the lamplight, the dark wall above them runs out into plain night, where the words stand
+for n, o in (('night-1', 'night-alone'), ('night-2', 'night-both')):
+    im = square(get(o), 1); s = 1.2; b = im.resize((round(PX * s),) * 2, Image.LANCZOS); x = round(PX * .2); b = b.crop((x, round(PX * (s - .59)), x + PX, round(PX * (s - .07)))); m = Image.linear_gradient('L').resize((PX, round(PX * .14))); f = Image.new('L', b.size, 255); f.paste(m, (0, 0)); p = Image.new('RGB', (PX, PX), (31, 37, 56)); p.paste(b, (0, PX - b.height), f); save(p, n)
 for n in 'hall garden-noon garden-evening from-above eye-to-eye'.split(): save(wide(get(n)), n)
 
 def holes(im, k):
@@ -26,6 +29,6 @@ for i, m in enumerate(holes(im, 4), 1):
 r = im.convert('RGBA'); r.putalpha(every.point(lambda v: 255 - v)); save(r, 'wall', 90)
 
 # the cover: the drawing, moved a little to the left and up because the board isn't in the middle of the sheet, and the pinned card on its wall
-c = get('cover').resize((PX, PX), Image.LANCZOS); z, dx, dy = .93, round(-.0 * PX), round(.02 * PX); d = PX // 5; a = np.pad(np.asarray(c), ((d, d), (d, d), (0, 0)), 'reflect'); c = Image.fromarray(a); c = c.resize((round(c.width * z), round(c.height * z)), Image.LANCZOS)
+c = get('cover').resize((PX, PX), Image.LANCZOS); z, dx, dy = .93, round(-.0 * PX), round(.02 * PX); d = PX // 5; a = np.pad(np.asarray(c), ((d, d), (d, d), (0, 0)), 'edge'); c = Image.fromarray(a); c = c.resize((round(c.width * z), round(c.height * z)), Image.LANCZOS)
 x, y = round((.5 * PX + d) * z - .464 * PX), round((.93 * PX + d) * z - .905 * PX); c = c.crop((x, y, x + PX, y + PX)); save(c, 'cover')
 plain({'wall': (248, 218, 132), 'night': (31, 37, 56), 'cream': (247, 236, 211), 'red': (178, 58, 46)})

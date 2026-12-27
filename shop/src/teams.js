@@ -22,7 +22,7 @@ const touch=(env,id)=>env.DB.prepare('UPDATE teams SET updated=? WHERE id=?').bi
 async function read(req){if(+req.headers.get('content-length')>LIMIT.json)stop(413,'That is too long.');const s=await req.text();if(s.length>LIMIT.json)stop(413,'That is too long.');let b;try{b=JSON.parse(s);}catch{}if(!b||typeof b!=='object'||Array.isArray(b))stop(400,"We couldn't read that.");return b;}
 const tidy=(v,n)=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f]+/g,' ').replace(/\s+/g,' ').trim().slice(0,n):'';
 const firstName=v=>tidy(v,24)||stop(400,'Please type a first name.');
-const words=o=>{const w={};if(o&&typeof o==='object')for(const k of 'tyq'){const v=tidy(o[k],200);if(v)w[k]=v;}return JSON.stringify(w);};
+const words=o=>{const w={};if(o&&typeof o==='object'){for(const k of 'tyq'){const v=tidy(o[k],200);if(v)w[k]=v;}const j=tidy(o.j,9).replace(/\D/g,'').slice(0,2);if(j)w.j=j;}return JSON.stringify(w);};
 const look=v=>/^[gb][1-6][a-e]$/.test(v)?v:'';
 const due=v=>/^\d{4}-\d\d-\d\d$/.test(v)?v:'';
 const info=(b,old={})=>{const o={};for(const k of INFO){const v=b[k]===undefined?old[k]||'':tidy(b[k],40);if(v)o[k]=v;}if(!o.Coach||!o.Team)stop(400,'Please fill in the names first.');return o;};

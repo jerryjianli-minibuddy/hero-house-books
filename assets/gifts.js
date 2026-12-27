@@ -3592,7 +3592,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   clap:{img:"g-lilac",on:["clap 106 96 84"]},
   today:{img:"g-mint",on:["close-book 126 98 49"],ph:[{k:"today",x:23,y:4,w:54,h:54}]}},
  sample:{title:"{Kid} Do It!", caption:"Sample book. {Kid} and the photos are made up. Change a name above, or tap a photo to try your own.", coverSize:1.6, coverMax:1.35, night:true, big:true, day:true, bleed:true, paper:true, spreads:[
-  [{img:"cover", ph:[{k:"front",x:0,y:0,w:100,h:100}], at:"t", html:"<h4>{Kid} Do It!</h4>"}, {cls:"di-pink", html:"<h4 class=\"{DidFit}\">{Kid} Do It!</h4>"}],
+  [{img:"cover", ph:[{k:"front",x:0,y:0,w:100,h:100}], at:"t", html:"<h4>{Kid} Do It!</h4>"}, {cls:"di-pink", html:"<h4 class=\"{DidFit}\">{Kid} Do\u00a0It!</h4>"}],
   [{scene:"arms",wide:"l",at:"t",html:"<p>Octopus had eight arms.</p><p>Octopus wanted to help somebody.</p>"}, {scene:"arms",wide:"r"}],
   [{scene:"hello",wide:"l",at:"t",html:"<p>\"Hello, {Kid}!\" said Octopus.</p>"}, {scene:"hello",wide:"r",at:"t",html:"<p class=\"mid\">\"Do you need a hand?</p><p class=\"mid\">I have eight.\"</p>"}],
   [{scene:"spoon",wide:"l",at:"t",html:"<p>\"I'll hold the spoon,\" said Octopus.</p><p class=\"say {SayFit}\">\"{Say}\"</p>"}, {scene:"spoon",wide:"r",at:"t",html:"<p class=\"did {DidFit}\">And {Kid} did it.</p>"}],

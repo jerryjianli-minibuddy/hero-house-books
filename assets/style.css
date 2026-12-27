@@ -2735,24 +2735,6 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .tl-demo{margin-bottom:20px}
 #rx-form,.rx-fine,.rx-fine+*{margin-top:24px}
 .cal-nav+.notice,.cal-nav+*{margin-top:14px}
-/* Peanut Heard the Refrigerator: the dark blue of the pictures on every page; pr-k is the voice, louder each time */
-.bk-peanut .spread,.bk-peanut .spread .page,.book.bk-peanut .spread .page.os-name{background:#1c3350;color:#fdf3da}
-.bk-peanut .page :is(h4,.gn-last){color:#ffe08a}.bk-peanut .page .small{color:#c9d5e4}
-.bk-peanut.big-words .page.pr-w{font-size:calc(4.75cqi*var(--fit,1));gap:.42em}
-.ppg.big-words.bk-peanut .spread .page.pr-w{font-size:calc(.805in*var(--fit,1))}
-.bk-peanut .page.pr-w p{margin:0;line-height:1.22;text-wrap:pretty}
-.bk-peanut.big-words .spread .page p.pr-k.pr-k{font:700 1.8em/.95 var(--display);letter-spacing:-.03em;color:#ffe08a;white-space:nowrap}
-.bk-peanut.big-words .spread .page p.pr-k.pr-k.k2{font-size:2.1em}.bk-peanut.big-words .spread .page p.pr-k.pr-k.k3{font-size:2.25em}
-.bk-peanut.big-words .spread .page p.pr-k.pr-k.k3a{font-size:1.6em}.bk-peanut.big-words .spread .page p.pr-k.pr-k.k3a span{font-size:1.32em;padding-left:.12em}.bk-peanut.big-words .spread .page p.pr-k.pr-k.k4{font-size:2.35em}
-.bk-peanut.big-words .page.img-page .wt{font-size:calc(4.75cqi*var(--fit,1))}
-.ppg.big-words.bk-peanut .spread .page.img-page .wt{font-size:calc(.805in*var(--fit,1))}
-.bk-peanut .pr-one{white-space:nowrap}
-.bk-peanut .page .wt:has(.k1){top:auto;bottom:9%;left:7%;right:45%;text-align:left}.bk-peanut.big-words .spread .page p.pr-k.pr-k.k1{font-size:1.75em}
-.bk-peanut .page .wt:has(.k3a){top:4.3%;left:5%;right:3%;text-align:left}
-.bk-peanut .page .wt:has(.k5){top:3.4%;left:36%;right:3.2%;text-align:right}.bk-peanut.big-words .spread .page p.pr-k.pr-k.k5{font-size:1.75em}
-.bk-peanut .page .wt:has(.kl){top:3.6%;left:4%;right:1.2%;text-align:right}.bk-peanut .page .wt:has(.kr){top:3.6%;left:1.2%;right:4%;text-align:left}
-.bk-peanut.big-words .spread .page p.pr-k.pr-k:is(.kl,.kr){font-size:2.62em;line-height:.9;letter-spacing:.025em}
-.bk-peanut .page.imprint:not(.os-name) h4{font-size:1.9em}.bk-peanut .page.imprint:not(.os-name) .small{font-size:1.02em}
 /* What Cat?: cool paper by day, the dark blue of the pictures by night (wc-n) */
 .bk-what-cat .spread,.bk-what-cat .spread .page,.book.bk-what-cat .spread .page.os-name{background:#fbf7ed;color:#28313f}
 .bk-what-cat .page h4,.bk-what-cat .page .gn-last{color:#4d6b1c}.bk-what-cat .page .small{color:#55606f}
@@ -2769,11 +2751,22 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-what-cat .wc-one{white-space:nowrap}
 .bk-what-cat .page:not(.wide-l,.wide-r)>.lay-box:has(.ph-slot){position:absolute;left:0;top:50%;height:auto;aspect-ratio:1;transform:translateY(-50%)}
 .bk-what-cat .page.wc-w p.wc-hush{font-size:.66em;text-align:center}
-/* Nora Gets Her Own Room: cream paper, plum and olive; the bare wall in the middle stays free */
-.bk-own-room .spread,.bk-own-room .spread .page,.book.bk-own-room .spread .page.os-name{background:#fbf3df;color:#3a2a22}
-.bk-own-room .page h4,.bk-own-room .page .gn-last{color:#6b2f5b}.bk-own-room .page .small{color:#5c4a3e}
-.bk-own-room .page.wide-l .wt.at-t{left:7%;right:12%}.bk-own-room .page.wide-r .wt.at-t{left:12%;right:7%}
-.bk-own-room .page.wide-l:has(img[src*="/r3-"]) .wt.at-t,.bk-own-room .page.wide-l:has(img[src*="/r13-"]) .wt.at-t,.bk-own-room .page.wide-l:has(img[src*="/r2-"]) .wt.at-t{left:6%;right:52%;text-align:left}
-.bk-own-room .page.wide-l:has(img[src*="/r2-"]) .wt.at-t{right:44%}
-.bk-own-room .page:has(img[src*="/r1-"]) .wt.at-t{top:5%}
-.bk-own-room .page.doing{justify-content:flex-start;padding-top:9%}.bk-own-room .page.doing .small{color:#3a2a22}
+/* Peanut Heard the Refrigerator: the dark blue of the pictures on every page; pr-k is the voice, louder each time */
+.bk-peanut .spread,.bk-peanut .spread .page,.book.bk-peanut .spread .page.os-name{background:#1c3350;color:#fdf3da}
+.bk-peanut .page :is(h4,.gn-last){color:#ffe08a}.bk-peanut .page .small{color:#c9d5e4}
+.bk-peanut.big-words .page.pr-w{font-size:calc(4.75cqi*var(--fit,1));gap:.42em}
+.ppg.big-words.bk-peanut .spread .page.pr-w{font-size:calc(.805in*var(--fit,1))}
+.bk-peanut .page.pr-w p{margin:0;line-height:1.22;text-wrap:pretty}
+.bk-peanut.big-words .spread .page p.pr-k.pr-k{font:700 1.8em/.95 var(--display);letter-spacing:-.03em;color:#ffe08a;white-space:nowrap}
+.bk-peanut.big-words .spread .page p.pr-k.pr-k.k2{font-size:2.1em}.bk-peanut.big-words .spread .page p.pr-k.pr-k.k3{font-size:2.25em}
+.bk-peanut.big-words .spread .page p.pr-k.pr-k.k3a{font-size:1.6em}.bk-peanut.big-words .spread .page p.pr-k.pr-k.k3a span{font-size:1.32em;padding-left:.12em}.bk-peanut.big-words .spread .page p.pr-k.pr-k.k4{font-size:2.35em}
+.bk-peanut.big-words .page.img-page .wt{font-size:calc(4.75cqi*var(--fit,1))}
+.ppg.big-words.bk-peanut .spread .page.img-page .wt{font-size:calc(.805in*var(--fit,1))}
+.bk-peanut .pr-one{white-space:nowrap}
+.bk-peanut .page:not(.wide-l,.wide-r)>.lay-box:has(.ph-slot){position:absolute;left:0;top:50%;height:auto;aspect-ratio:1;transform:translateY(-50%)}
+.bk-peanut .page .wt:has(.k1){top:auto;bottom:9%;left:7%;right:45%;text-align:left}.bk-peanut.big-words .spread .page p.pr-k.pr-k.k1{font-size:1.75em}
+.bk-peanut .page .wt:has(.k3a){top:4.3%;left:5%;right:3%;text-align:left}
+.bk-peanut .page .wt:has(.k5){top:3.4%;left:36%;right:3.2%;text-align:right}.bk-peanut.big-words .spread .page p.pr-k.pr-k.k5{font-size:1.75em}
+.bk-peanut .page .wt:has(.kl){top:3.6%;left:4%;right:1.2%;text-align:right}.bk-peanut .page .wt:has(.kr){top:3.6%;left:1.2%;right:4%;text-align:left}
+.bk-peanut.big-words .spread .page p.pr-k.pr-k:is(.kl,.kr){font-size:2.62em;line-height:.9;letter-spacing:.025em}
+.bk-peanut .page.imprint:not(.os-name) h4{font-size:1.9em}.bk-peanut .page.imprint:not(.os-name) .small{font-size:1.02em}

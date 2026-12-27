@@ -5392,6 +5392,63 @@
   }
  },
  {
+  "handle": "peanut",
+  "input": {
+   "title": "Peanut Heard the Refrigerator",
+   "handle": "peanut",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "guinea pig",
+    "pet gift",
+    "birthday",
+    "kids",
+    "children",
+    "book"
+   ],
+   "descriptionHtml": "<p>There's a secret birthday cake in the refrigerator, and a guinea pig beside it who screams whenever the door opens. Your child has tried one finger. Your child has tried socks. Then your child has a better idea.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 4 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tell us who's in it.</strong> Your child, the guinea pig, and what you call Mom and Dad.</li><li><strong>Add one photo.</strong> Your child with the guinea pig. It hangs on the refrigerator in the story.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud, longer with the screaming</li><li>One word that gets bigger every time</li><li>A spread where that word needs both pages</li><li>Your own photo, under a magnet on the refrigerator</li><li>A second guinea pig, who sleeps through the whole thing</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $6.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Does the guinea pig look like ours?</strong><br>You pick brown, black or cream, each with white, and the real one is in the photo on the refrigerator.</p><p><strong>Why are there two guinea pigs?</strong><br>They like company. The silver one belongs to the kitchen. It sleeps from the first page to the last.</p><p><strong>Can Mom help and Dad sleep?</strong><br>Not yet. For now the pictures show Dad helping and Mom asleep, so the book also doesn't fit two moms, two dads or one grown-up. We're working on it.</p><p><strong>Does the child look like mine?</strong><br>You pick girl or boy and the family's skin. The girl has two brown pigtails, the boy has short brown hair, and the photo is really your child.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Peanut Heard the Refrigerator, a guinea pig book | Chimney Books",
+    "description": "A funny personalized book for a child with a guinea pig who screams when the refrigerator opens. Your own photo hangs on its door. See it all free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/peanut.webp",
+     "alt": "The book Peanut Heard the Refrigerator on a nightstand under a lamp: on its cover a girl in polka-dot pajamas holds a finger to her lips beside a white refrigerator, and a guinea pig stands up in its pen with its mouth wide open. A copy lies open next to it.",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "what-cat",
   "input": {
    "title": "What Cat?",

@@ -232,9 +232,9 @@ function vars(g,given){
         "A new baby":["Somebody has been up all night, and it wasn't me.","It was the baby.","HAS A BABY IN THE HOUSE","the baby","rattle"],
         "Cooking something":["Flour on the ceiling. How did it get up there?","I was there. I'd rather not say.","COOKS","the cooking","whisk"],
         "A big trip":["They were seen far away from here. That's just what I'd do.","It would take you years.","HAS BEEN A LONG WAY","the trip","suitcase"],
-        "A cast":["Something got hurt here, and somebody was brave about it.","Very.","DOESN'T GIVE UP","the cast","plaster"],
+        "A cast":["Something broke here. Then everybody signed it.","That's a cast.","IS BRAVE","the cast","plaster"],
         "Stitches":["Something got hurt here, and somebody was brave about it.","Very.","DOESN'T GIVE UP","the stitches","plaster"],
-        "Losing a game":["They lost, and they said good game. Why would anybody do that?","It's good manners.","CAN LOSE","losing nicely","pawn"],
+        "Losing a game":["They lost, and they said, \u2018Good game.\u2019 Why would anybody do that?","It's good manners.","CAN LOSE","losing nicely","pawn"],
         "Building something":["It stands up by itself. Don't lean on it.","I'm leaning on it.","BUILDS THINGS","building things","blocks"],
         "Growing out of everything":["These pants are too short. So the person we want is getting bigger.","Write that down.","KEEPS GROWING","getting taller","pants"]},
       D=manyOf(g.fields.find(f=>f.k==="Did").def),picks=manyOf(o.Did);while(picks.length<4)picks.push(D.find(x=>!picks.includes(x)));

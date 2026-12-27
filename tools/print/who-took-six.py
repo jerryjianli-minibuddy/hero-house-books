@@ -44,11 +44,21 @@ def six(w):
     M = cv2.resize(m, None, fx=1.5, fy=1.5, interpolation=cv2.INTER_CUBIC); X, Y = round((900 + 398) * S), round(75 * S); a[Y:Y + M.shape[0], X:X + M.shape[1]] += np.clip(M, 0, 1)[..., None] * k
     nx, ny = X + round(215 * S), Y + round(22 * S); q = cv2.GaussianBlur(d.astype('float32'), (0, 0), max(.5, S * .5))[..., None]; h, v = d.shape; z = a[ny:ny + h, nx:nx + v]; a[ny:ny + h, nx:nx + v] = z * (1 - q) + g * q
     return Image.fromarray(np.clip(a, 0, 255).astype('uint8'))
-save(six(wide(get('hall'))), 'hall')
-def sky(im, z, top):
-    """the picture a little smaller, with more sky over it for the words; door frame and wall run on upward"""
-    w, h = round(im.width * z), round(im.height * z); b = np.asarray(im.resize((w, h), Image.LANCZOS)); d = (2 * PX - w + 1) // 2; t = round(PX * top); a = np.pad(np.pad(b, ((0, 0), (d, d), (0, 0)), 'reflect'), ((t, 0), (0, 0), (0, 0)), 'edge'); return Image.fromarray(a[:PX, :2 * PX])
-save(sky(wide(get('garden-noon')), 1, .1), 'garden-noon'); save(sky(wide(get('garden-evening')), .95, .05), 'garden-evening'); save(wide(get('from-above')), 'from-above'); save(calm(wide(get('eye-to-eye')), (40, 50)), 'eye-to-eye')
+def sky(im, top, at=(.026, .034), shade=False):
+    """more room over the garden for the words: door, frame and wall run on upward from a row where their lines are whole, the sky runs on evenly; shade = the slanting shadow on the green door runs on, too"""
+    a = np.asarray(im).astype(np.float32); r0, r1 = [round(PX * v) for v in at]; row = np.median(a[r0:r1], 0); t = round(PX * top) + r0; up = np.repeat(row[None], t, 0); Y, X = np.mgrid[0:t, 0:2 * PX].astype(np.float32); wall = round(PX * .6)
+    if shade:
+        edge = .3784 * PX + 1.18 * (t - Y); u = round(PX * .372); v = round(PX * .386); k = np.median(row[u - PX // 90:u], 0) / np.median(row[v:v + PX // 90], 0); m = np.clip(edge - X, 0, 1) * (X > .3784 * PX) * (X < .4305 * PX); up *= 1 - m[..., None] * (1 - k)
+    s = N.gaussian_filter1d(row[wall:], PX / 30, axis=0, mode='nearest'); far = np.median(row[wall:], 0); f = np.clip(Y[:, :1] / t, 0, 1); f = (f * f * (3 - 2 * f))[..., None]; up[:, wall:] = far * (1 - f) + s[None] * f + (np.random.default_rng(1).random((t, 2 * PX - wall, 1), np.float32) - .5) * 2
+    j = PX // 60; g = np.linspace(1, 0, j)[:, None, None]; low = a[r0:].copy(); low[:j, wall:] = s * g + low[:j, wall:] * (1 - g); return Image.fromarray(np.concatenate([up, low])[:PX].clip(0, 255).astype('uint8'))
+def quiet(im, boxes, keep=.25, lift=0):
+    """behind words: small drawn things paler and, with lift, the ground lighter; boxes in hundredths of a page, with soft edges"""
+    a = np.asarray(im).astype(np.float32)
+    for b in boxes:
+        x0, y0, x1, y1 = [round(v * PX / 100) for v in b]; e = round(PX * .03); c = a[y0:y1, x0:x1]; S = 8 if PX > 2000 else 3; s = Image.fromarray(c.astype('uint8')).resize((c.shape[1] // S, c.shape[0] // S), Image.BOX); base = np.dstack([N.gaussian_filter(N.percentile_filter(np.asarray(s)[..., i], 65, size=max(5, round(PX * .05 / S))).astype(np.float32), PX / 90 / S) for i in range(3)]); base = np.asarray(Image.fromarray(base.astype('uint8')).resize(c.shape[1::-1], Image.BICUBIC)).astype(np.float32); base += (255 - base) * lift
+        Y, X = np.mgrid[0:c.shape[0], 0:c.shape[1]]; f = np.minimum(np.minimum(X, c.shape[1] - X), np.minimum(Y if y0 > 0 else e, c.shape[0] - Y)) / e; f = np.clip(f, 0, 1); f = (f * f * (3 - 2 * f) * (1 - keep))[..., None]; a[y0:y1, x0:x1] = c * (1 - f) + base * f
+    return Image.fromarray(a.clip(0, 255).astype('uint8'))
+save(quiet(six(wide(get('hall'))), [(105, 2, 150, 68)], .25), 'hall'); save(sky(wide(get('garden-noon')), .1, shade=True), 'garden-noon'); save(sky(wide(get('garden-evening')), .05, (.005, .012)), 'garden-evening'); save(quiet(wide(get('from-above')).point(lambda v: min(255, round(v * 1.2))), [(102, 0, 166, 42), (100, 78, 142, 96)], .5), 'from-above'); save(calm(wide(get('eye-to-eye')), (40, 50)), 'eye-to-eye')
 
 def holes(im, k):
     """the k largest pale fields, in reading order: each cut a hair under its drawn outline"""

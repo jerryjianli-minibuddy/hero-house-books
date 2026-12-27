@@ -3561,7 +3561,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 }
 ,{
- id:"who-took-six", nb:true, mustPics:true, set:"birthday", pick:"A detective who is a snail, four photos as evidence, and a fly who knows who did it", back:"{Kid}\u2019s Six is gone. Detective Dash is on his way. He\u2019ll be there after lunch.", gcopy:true, sibIdx:1, sib:["A case for {Kid}\u2019s best friend","The same slow detective, and a whole other list of clues."], name:"Who Took Kid's Six?", short:"Who Took Theo's Six?",
+ id:"who-took-six", nb:true, mustPics:true, set:"birthday", pick:"A detective who is a snail, four photos as evidence, and a fly who knows who did it", back:"{Kid}\u2019s Six is gone. Detective Dash is on his way. He\u2019ll be there after lunch.", gcopy:true, sibIdx:1, sib:["A case for {Kid}\u2019s best friend","The same slow detective, and a whole other list of clues."], name:"Who Took the Six?", short:"Who Took Theo's Six?",
  tags:["kids"], forLine:"For a child's 7th birthday", card:"cake", photo:"The book Who Took Theo's Six? on a birthday table, a snail in a detective's hat with a fly on his shell under a photo of a grinning child on its cover, with a copy open to a photo of the same child on a red bike, clue number one",
  tagline:"You get one Six, and it has to last a year. Now it's gone, and the detective is a snail. He finds your photos, writes down every clue and gets it wrong for a whole day. Your child will know at the first clue.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, one story",
@@ -3608,7 +3608,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{cls:"ts-list", html:"<p class=\"head\" style=\"font-size:{HeadEm}em\">WHO TOOK<br>{KID}'S SIX?</p><p style=\"font-size:{ListEm}em;white-space:{ListWrap}\">{N1}.</p><p style=\"font-size:{ListEm}em;white-space:{ListWrap}\">{N2}.</p><p style=\"font-size:{ListEm}em;white-space:{ListWrap}\">{N3}.</p><p style=\"font-size:{ListEm}em;white-space:{ListWrap}\">{N4}.</p>"}, {img:"list-eyes",at:"sheet",html:"<p>\"Wait,\" said Detective Dash.</p><p>\"I know somebody like that.\"</p>"}],
   [{scene:"now",wide:"l",at:"col",html:"<p class=\"shout {ShoutFit}\">\"{KID}!\"</p>"}, {scene:"now",wide:"r"}],
   [{cls:"ts-wall", html:"<p class=\"stamp\">CASE CLOSED</p><p>\"{Kid} took it?\" said the hen.</p><p>\"Nobody took it,\" said Detective Dash. \"{Kid} used it up. Some went on {H1}, and some went on {H2}. Look. There isn't a crumb left.\"</p><p>\"Is that allowed?\" said the hen.</p><p>\"That's what it's for,\" said Detective Dash.</p>"}, {scene:"wall"}],
-  [{cls:"ts-box", html:"<p>There was a box by the door. It was a Seven, and nobody had touched it.</p><p>\"Don't save it,\" said Detective Dash.</p><p class=\"tag\">{w:last}</p><p class=\"line\">The best bit of my Six was</p><p class=\"line two\">&nbsp;</p><p class=\"signed\">Signed, {Kid}</p>"}, {img:"big-box"}],
+  [{cls:"ts-box", html:"<p>By the time they got to the door, it was morning. There was a box. It was a Seven, and nobody had touched it.</p><p>\"Don't save it,\" said Detective Dash.</p><p class=\"tag\">{w:last}</p><p class=\"line\">The best bit of my Six was</p><p class=\"line two\">&nbsp;</p><p class=\"signed\">Signed, {Kid}</p>"}, {img:"big-box"}],
   [{scene:"evening",wide:"l",at:"t",html:"<p class=\"eve l\">\"I'll come back when it's all gone,\" said Detective Dash.</p>"}, {scene:"evening",wide:"r",at:"t",html:"<p class=\"eve\">\"That's in a year,\" said Marge.</p><p class=\"eve\">\"Then I'd better leave now.\"</p>"}]
  ]}
 }

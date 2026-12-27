@@ -37,6 +37,7 @@ window.HHQC = (() => {
       if (own && !inBook(el) && !el.closest('.p-bar')) {
         if (/hidden|clip/.test(c.overflowX + c.overflowY) && c.position !== 'absolute' && c.webkitLineClamp === 'none' && (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 4) && el.clientWidth > 2) add(c.textOverflow === 'ellipsis' ? 'text shortened with dots' : 'text cut off', name(el));
         if (parseFloat(c.fontSize) < 11 && !el.closest('svg')) add('text smaller than 11px', `${parseFloat(c.fontSize).toFixed(1)}px ${name(el)}`); }
+      if (el.matches('textarea') && (el.value || el.placeholder) && el.clientHeight > 20 && el.scrollHeight > el.clientHeight + 6) add('message cut off in its box', `${name(el)}${el.id || ''} needs ${el.scrollHeight}px, has ${el.clientHeight}px`);
       if (el.matches('textarea,select,input[type=text],input:not([type])') && /^(monospace|arial)$/i.test(c.fontFamily)) add('form box without our style', name(el) + (el.id || ''));
       if (vw < 700 && el.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]),select,textarea') && parseFloat(c.fontSize) < 16) add('iPhone zooms in when this box is tapped', `${parseFloat(c.fontSize)}px ${name(el)}${el.id || ''}`);
       if (el.tagName === 'IMG' && el.complete && el.naturalWidth && !/svg/.test(el.currentSrc) && !inBook(el)) { const w = el.clientWidth, h = el.clientHeight; if (w > 40 && h > 40) {
@@ -63,12 +64,12 @@ window.HHQC = (() => {
     const arrows = [...full.querySelectorAll('.look-nav')].filter(vis).map(a => a.getBoundingClientRect());
     // the words of both pages are compared together: when a layout breaks, the left page's words can land on the right page's (Dec 25)
     const boxes = [];
-    for (const pg of pages) { const p0 = pg.getBoundingClientRect(), r = pg.querySelector('.tag,[class*=tag]') ? { left: sb.left, right: sb.right, top: p0.top, bottom: p0.bottom, width: p0.width } : p0, w = document.createTreeWalker(pg, NodeFilter.SHOW_TEXT); let n, least = 99;
+    for (const pg of pages) { const p0 = pg.getBoundingClientRect(), r = pg.querySelector('.tag,[class*=tag]') ? { left: sb.left, right: sb.right, top: p0.top, bottom: p0.bottom, width: p0.width } : p0, w = document.createTreeWalker(pg, NodeFilter.SHOW_TEXT); let n, least = 99; // size 0 = the logo's name, there for screen readers only
       while ((n = w.nextNode())) { if (!n.data.trim() || !n.parentElement || !vis(n.parentElement) || n.parentElement.closest('style,script,title,svg.big,svg.pile,.huge,.ph-slot,.ph-add,[data-ph]') || /^(\+|(Your|Add a|Their) photo)$/i.test(n.data.trim())) continue; text.push(n.data.trim());
-        const rg = document.createRange(); rg.selectNodeContents(n); const fs = parseFloat(getComputedStyle(n.parentElement).fontSize); if (!n.parentElement.closest('svg')) least = Math.min(least, fs);
+        const rg = document.createRange(); rg.selectNodeContents(n); const fs = parseFloat(getComputedStyle(n.parentElement).fontSize); if (fs && !n.parentElement.closest('svg')) least = Math.min(least, fs);
         // a name inside a picture across two pages (a door sign, a team shirt) is drawn on both and cut at the fold: each page keeps its own piece
         const half = /wide-/.test(pg.className) && n.parentElement.closest('.name-tags') || n.parentElement.closest('.pl-squad .pl-nm'), cut = b => { const x = Math.max(b.left, p0.left), y = Math.min(b.right, p0.right); return { left: x, right: y, top: b.top, bottom: b.bottom, width: y - x, height: b.height }; };
-        for (const c of rg.getClientRects()) { const b = half ? cut(c) : c; if (b.width < 2) continue; const sl = Math.min(4, b.height * .2);
+        for (const c of rg.getClientRects()) { const b = half ? cut(c) : c; if (b.width < 2 || b.height > p0.height * .5) continue; /* one word as tall as the page, on purpose (BECAUSE!) */ const sl = Math.min(4, b.height * .2);
           if (b.left < r.left - 1 || b.right > r.right + 1 || b.top < r.top - sl || b.bottom > r.bottom + sl) out.push(['words run off the page in a book', `"${n.data.trim().slice(0, 60)}"`]);
           for (const a of arrows) if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 3) out.push(['arrow covers words in a book', `"${n.data.trim().slice(0, 60)}"`]);
           boxes.push([n.parentElement.closest('p,h1,h2,h3,h4,li,.tag,figcaption,div') || n.parentElement, b, n.data.trim()]); } }

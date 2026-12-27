@@ -2776,5 +2776,6 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-own-room .page.wide-l .wt.at-t{left:7%;right:12%}.bk-own-room .page.wide-r .wt.at-t{left:12%;right:7%}
 .bk-own-room .page.wide-l:has(img[src*="/r3-"]) .wt.at-t,.bk-own-room .page.wide-l:has(img[src*="/r13-"]) .wt.at-t,.bk-own-room .page.wide-l:has(img[src*="/r2-"]) .wt.at-t{left:6%;right:52%;text-align:left}
 .bk-own-room .page.wide-l:has(img[src*="/r2-"]) .wt.at-t{right:44%}
+.bk-own-room .spread .page.or-night{background:#33251d;color:#f6ecd2;text-align:center}.bk-own-room .spread .page.or-plum{background:#905f70}
 .bk-own-room .page:has(img[src*="/r1-"]) .wt.at-t{top:5%}
 .bk-own-room .page.doing{justify-content:flex-start;padding-top:9%}.bk-own-room .page.doing .small{color:#3a2a22}

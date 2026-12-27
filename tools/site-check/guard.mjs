@@ -101,6 +101,12 @@ if (tags.size > 1) {
   for (const [v, on] of rest) stop([...new Set(on)].slice(0, 3).join(', '), `version number ?v=${v}, the other pages have ?v=${most[0]}`);
 }
 
+// A book the order pages don't load can't be filled in: no photos, no words. Lost in a merge twice on Dec 26 and 27.
+for (const b of files.filter(f => /^assets\/books\/[^/]+\/book\.js$/.test(f))) {
+  const team = /HHTeam\.sportBook\(/.test(text(b) ?? '');
+  for (const p of ['start.html', ...(team ? ['join.html', 'team.html'] : [])]) if (known.has(p) && !(text(p) ?? '').includes(`src="${b}`)) stop(p, `doesn't load ${b}, so that book can't be filled in`);
+}
+
 // 4. Changed scripts, data and styles can be read at all
 for (const f of changed) {
   const s = text(f);

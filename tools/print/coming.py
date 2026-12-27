@@ -17,7 +17,11 @@ def fit(im, w):
     W = min(round(w * U), im.width); return im.resize((W, round(im.height * W / im.width)), Image.LANCZOS) if W < im.width else im
 INK = (52, 26, 22, 255)
 
-for n in ('under', 'view', 'room-day', 'room-night', 'dim', 'stay', 'full'): save(get(n).convert('RGB').resize((PX * 2, PX), Image.LANCZOS), n, 86)
+for n in ('under', 'view', 'room-day', 'room-night', 'dim', 'stay', 'full'):
+    im = get(n).convert('RGB').resize((PX * 2, PX), Image.LANCZOS)
+    if n == 'dim':  # the couch front a little darker, so that the light words are easy to read
+        m = Image.new('L', (1, 100)); m.putdata([round(255 * .3 * min(1, max(0, (36 - y) / 6))) for y in range(100)]); im = Image.composite(Image.new('RGB', im.size, (40, 18, 20)), im, m.resize(im.size, Image.BICUBIC))
+    save(im, n, 86)
 save(get('gap-fr').resize((PX * 2, PX), Image.LANCZOS), 'gap-fr', 90)
 
 # name -> the widest it ever stands on a page

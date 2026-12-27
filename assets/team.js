@@ -214,7 +214,7 @@ P.says=(p,o,c)=>{const L=[];for(let n=p.from;n<=p.to;n++){const d=c.own.real?[]:
   return `<div class="tm-says tm-fit"><ul>${L.join("")}</ul></div>`;};
 const noOwn={has:()=>"",url:()=>"",tap:(k,h)=>h,photo:(k,h)=>h,real:false};
 function pageHtml(p,o,ctx,side){const c=Object.assign({},ctx,{own:Object.assign({},ctx.own||noOwn,{print:!!ctx.own&&!!window.HHPrintRun,live:!!ctx.own&&!window.HHPrintRun})}),k=color(o,ctx.book,p);
-  return `<div class="hb-pg tm k-${ctx.book.kind||"titles"} ${side} t-${p.t}" style="--tc:${k[0]};--td:${k[1]};--ti:${k[2]}">${P[p.t](p,o,c,side)}</div>`;}
+  return `<div class="hb-pg tm k-${ctx.book.kind||"titles"} ${side} t-${p.t}" style="--tc:${k[0]};--td:${k[1]};--ti:${k[2]}${k[2]==="#ffffff"?"":";--gold:#fff"}">${P[p.t](p,o,c,side)}</div>`;}
 /* the paper of the printed cover sheet, behind both boards */
 const coverInk=(b,o)=>b.kind==="rules"||b.kind==="story"||b.kind==="here"?"#f6f0e2":b.kind==="home"?color(o)[1]:color(o)[0];
 /* long words shrink until they fit their part of the page; returns the smallest size used */

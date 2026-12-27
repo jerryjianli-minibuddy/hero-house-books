@@ -4776,6 +4776,62 @@
   }
  },
  {
+  "handle": "crowd",
+  "input": {
+   "title": "And the Crowd Goes Wild for Max",
+   "handle": "crowd",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "birthday",
+    "birthday gift",
+    "kids",
+    "photo book",
+    "book"
+   ],
+   "descriptionHtml": "<p>It's the last night of being eight, and two sports announcers call the highlights of your child's year. The best one is small, and nobody cheered at the time. Then the rooster loses his voice.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for a 9th birthday</strong></p><h3>How it works</h3><ol><li><strong>Pick three highlights.</strong> Tap them from a list, or type your own. Add one thing that went wrong.</li><li><strong>Tell us the quiet one.</strong> One kind or brave thing almost nobody saw.</li><li><strong>Add your photos.</strong> Three are enough: the cover, one highlight and one from this week.</li><li><strong>We print it.</strong> A hardcover, made to order. You see every page first, free.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud</li><li>Up to five of your own photos, four of them on a giant screen</li><li>Two announcers, one of them calm</li><li>One flat cake, or whatever it was, with a standing ovation</li><li>The quiet thing almost nobody saw</li><li>A scoreboard with your own words</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>My child isn't into sports.</strong><br>The game is the year. Reading a long book gets the same noise as a goal.</p><p><strong>What do I write for the quiet one?</strong><br>Something small. They let somebody else go first, or told the truth. If nothing comes to mind, leave it empty, and we print a line that's true of every nine-year-old.</p><p><strong>What if we have only a few photos?</strong><br>Three are enough. A highlight without a photo shows the thing itself on the screen.</p><p><strong>Is there a birthday party in it?</strong><br>No. There's a countdown at midnight, more or less. You can give it that morning.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. The year in it is yours.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "And the Crowd Goes Wild: A Ninth Birthday Book With Your Photos | Chimney Books",
+    "description": "A rooster and a goat call your child's year like a championship game, with your photos on the giant screen. A hardcover for a ninth birthday."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/crowd.webp",
+     "alt": "The book And the Crowd Goes Wild for Max on a birthday table, a packed stadium at night with a photo of a cheering child on its giant screen and a rooster and a goat at microphones on the cover, with a copy open to the same screen",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "knock-knock",
   "input": {
    "title": "Knock Knock. It’s Leo.",

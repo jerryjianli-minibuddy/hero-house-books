@@ -57,6 +57,7 @@ def put(page, m, x, y, w):
 C = dict(x=33, y=86, w=50.5, h=43)  # the board ends at 88.4, so the frame stays half an inch inside it
 def cover(photo):
     v = get('view'); H = v.height; p = v.crop((H // 2, 0, H // 2 + H, H)).resize((PX, PX), Image.LANCZOS)
+    d = round(2.8 * U); q = p.copy(); p.paste(q, (0, -d)); p.paste(q.crop((0, PX - d, PX, PX)).transpose(Image.FLIP_TOP_BOTTOM), (0, PX - d))  # the floor a little higher, so that the mice stand on it
     u = get('under'); x = round(H * .2), round(H * .9); part = lambda a, b, y, h: p.paste(u.crop((x[0], round(H * a), x[1], round(H * b))).resize((PX, round(h * U)), Image.LANCZOS), (0, round(y * U)))
     part(.16, .262, 0, 34.6); part(.295, .312, 34.5, 1.5)  # plain cloth behind the title, then the edge of the couch
     o = opening(C['w'], C['h'], .9)

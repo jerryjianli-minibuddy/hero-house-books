@@ -3,7 +3,7 @@
     python3 kid.py <drawing without the child.png> <the same drawing with the child.png> <out.png> <x,y in the egg, in parts of the picture>
 
 Both drawings must be the same apart from the child. Prints where the egg was, as kid:[left, top, right, bottom] in hundredths of the page, for gifts.js."""
-import sys
+import json, sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage as N
@@ -45,6 +45,49 @@ def hands(im, o, k, b):
         path.append('M' + 'L'.join(f'{x / H * 100:.2f} {y / H * 100:.2f}' for x, y in q) + 'Z')
     if not path: return None
     top = im.copy(); top[..., 3] = (top[..., 3] * N.gaussian_filter(keep.astype(np.float32), .6 * u)).astype(np.uint8); return top, ''.join(path)
+
+def lay(page, pose, x, y, h, rim=0, flip=False, big=1.18):
+    """a cut-out pose on a finished page (RGBA image): x = the middle of the egg, y = the soles, h = how tall, all in pixels. rim = a white sticker edge around the body only: the cut-out head brings its own paper edge.
+    Returns the page with the holes, {kid, kidTop} for gifts.js and the layer with the raised hands, or None. big = how much larger than the egg the head is"""
+    c = Image.open(pose).convert('RGBA'); c = c.crop(c.getbbox()); PW, PH = page.size
+    if flip: c = c.transpose(Image.FLIP_LEFT_RIGHT)
+    H = round(h); c = c.resize((round(c.width * H / c.height), H), Image.LANCZOS); a = np.asarray(c).astype(int)
+    lab, n = N.label((a[..., :3].min(2) > 236) & (np.ptp(a[..., :3], 2) < 14) & (a[..., 3] > 250)); egg = N.binary_fill_holes(lab == 1 + int(np.argmax(N.sum(lab > 0, lab, range(1, n + 1))))); ys, xs = np.where(egg)
+    cx, cy = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2; left, top = round(x - cx), round(y) - H; put = lambda im, v: im.alpha_composite(v, (max(0, left), max(0, top)), (max(0, -left), max(0, -top)))
+    plain = page.convert('RGBA')
+    if rim:
+        full = Image.new('RGBA', page.size); put(full, c); shape = np.asarray(full)[..., 3] > 128; r = max(1, round(rim * 1.9)); e = Image.new('L', page.size); e.paste(Image.fromarray((N.binary_dilation(np.pad(egg, r), iterations=r) * 255).astype(np.uint8)), (left - r, top - r))
+        d = N.distance_transform_edt(~(shape & ~(np.asarray(e) > 0))); plain.paste(Image.new('RGBA', page.size, '#ffffff'), (0, 0), Image.fromarray((np.clip(rim + .5 - d, 0, 1) * 255).astype(np.uint8)))
+    withit = plain.copy(); put(withit, c); o, k = (np.asarray(v.convert('RGB')) for v in (plain, withit))
+    im, b, t = kid(o, k, ((left + cx) / PW, (top + cy) / PH)); w = PW / PH; up = hands(im, o, k, b); meta = dict(kid=[round(v * 100 * (w if i % 2 == 0 else 1), 2) for i, v in enumerate(b)] + [big])
+    if up: meta['kidTop'] = up[1]
+    return Image.fromarray(im), meta, up and Image.fromarray(up[0])
+
+def piece(pose, H, big=1.18, flip=False, recolor=None):
+    """a pose as a loose layer, H pixels tall, for books whose pages are put together from layers: `on:["kid-wave 45 65 30"]` = the middle of the egg, the soles, how tall. Returns the picture, its numbers for gifts.js ({asp, kid, clip, kidTop}) and the layer with the raised hands, or None.
+    clip = where the skin is, as a CSS polygon: the color lies only there, the rest of the box stays see-through"""
+    import cv2
+    c = Image.open(pose).convert('RGBA'); c = c.crop(c.getbbox())
+    if recolor: c = recolor(c)
+    if flip: c = c.transpose(Image.FLIP_LEFT_RIGHT)
+    c = c.resize((round(c.width * H / c.height), round(H)), Image.LANCZOS); m = round(H * .04); page = Image.new('RGBA', (c.width + 2 * m, c.height + 2 * m), (150, 205, 175, 255)); w, h = page.size; full = Image.new('RGBA', page.size); full.alpha_composite(c, (m, m))
+    a = np.asarray(c).astype(int); lab, n = N.label((a[..., :3].min(2) > 236) & (np.ptp(a[..., :3], 2) < 14) & (a[..., 3] > 250)); egg = lab == 1 + int(np.argmax(N.sum(lab > 0, lab, range(1, n + 1)))); ys, xs = np.where(egg); seed = ((xs.min() + xs.max()) / 2 + m, (ys.min() + ys.max()) / 2 + m)
+    withit = page.copy(); withit.alpha_composite(full); o, k = (np.asarray(v.convert('RGB')) for v in (page, withit)); im, b, _ = kid(o, k, (seed[0] / w, seed[1] / h)); f = np.asarray(full).astype(np.float32)
+    gone = (np.abs(im[..., :3].astype(int) - o).max(2) < 3) & (im[..., 3] == 255); same = (np.abs(im[..., :3].astype(int) - k).max(2) < 2) & (im[..., 3] == 255); q = im.astype(np.float32).copy(); q[same, :3] = f[same, :3]; neck = ~same & ~gone & (f[..., 3] < 250) & (np.arange(h)[:, None] < b[3] * h + .05 * H); q[..., 3] *= np.where(gone, 0, np.where(neck, 1, f[..., 3] / 255)); q = q.astype(np.uint8)
+    skin = N.binary_opening((im[..., 3] < 235) & ~gone, iterations=1); skin = N.binary_dilation(skin, iterations=max(1, round(H / 900))); poly = []
+    for t in cv2.findContours(skin.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0]:
+        if cv2.contourArea(t) > H * H / 20000: poly.append(cv2.approxPolyDP(t, H / 900, True)[:, 0] + .5)
+    a0 = poly[0][0]; pts = []
+    for t in poly: pts += [*t, t[0], a0]  # there and back on the same line: no area in between
+    asp = w / h; meta = dict(asp=round(asp, 4), kid=[round(100 * b[0] * asp, 2), round(100 * b[1], 2), round(100 * b[2] * asp, 2), round(100 * b[3], 2), big], foot=round(100 * m / h, 2), clip=','.join(f'{100 * x / w:.1f}% {100 * y / h:.1f}%' for x, y in pts))
+    up = hands(q, o, k, b)
+    if up: meta['kidTop'] = up[1]
+    return Image.fromarray(q), meta, up and Image.fromarray(up[0])
+
+def lines(kids, name='kids'):
+    """for gifts.js: kids:{picture: {kid, kidTop}}, and the back cover apart"""
+    one = lambda v: '{' + ', '.join(f'{k}:' + (json.dumps(x) if k in ('kidTop', 'clip') else f'{x:g}' if isinstance(x, (int, float)) else '[' + ','.join(f'{y:g}' for y in x) + ']') for k, x in v.items()) + '}'
+    return name + ':{' + ', '.join(f'"{k}":{one(v)}' for k, v in kids.items() if k != 'back') + '},' + (f'\nback {{img:"back", {one(kids["back"])[1:]}' if 'back' in kids else '')
 
 if __name__ == '__main__':
     A, B, O, S = sys.argv[1:5]; k = Image.open(B).convert('RGB'); o = Image.open(A).convert('RGB').resize(k.size, Image.LANCZOS)

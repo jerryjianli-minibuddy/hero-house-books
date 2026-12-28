@@ -23,3 +23,14 @@ A drawn child without a head stops the print file. Look at every page in print a
 - A hand that is up beside the head must lie in front of big hair. `hands()` in kid.py cuts those arms out as `<picture>-top.webp` and prints their shape; put that in gifts.js as `kidTop:"M..."` next to `kid`. The example script (kid-pages.py of Knock Knock) does both.
 - A head in a window: open the glass in the picture and give the page `kidUnder:"#dbedff"` (the color of the sky). The head then lies behind the picture.
 - Look at every page with a short-haired and a big-haired head, and a light and a dark one, before showing it.
+
+## Books made of loose pieces (You're Welcome, Do It!)
+- `lay()` in kid.py puts a cut-out pose on a finished page and does everything at once: page with holes, `kid`, `kidTop`. `rim=` gives the body a white sticker edge; the head brings its own. `lines()` prints what goes into gifts.js.
+- `kids:{"p3":{kid:[...], kidTop:"..."}}` on the book: by picture name, so a page with a changing picture (`{img:"{NewPic}"}`) finds its own numbers. `p17` also serves `p17-6`.
+- `bare:"hat g-lilac"` on a scene: the picture without the drawn child, used once the family's own photo `hat` stands there.
+- Rebuild: `python3 tools/print/youre-welcome.py <stickers> <nap and row> <out> <px> <font> <poses>`, `python3 tools/print/do-it.py <pieces> <out> <px> <poses>`; everything is in gifts/birthday-new (stickers/, source/youre-welcome/, source/do-it/pc/, pictures/<book>/child/).
+
+## Books whose pages are layers (The Parade)
+- `piece()` in kid.py makes one see-through figure per pose. On a scene: `"kid-wave 63 67 55!f1"` = the middle of the head, the soles, how tall, only without the photo `f1`. The numbers of every pose are `kidp` on the book (`lines(KP, 'kidp')` prints them), the files `kid-<pose>.webp` and, for raised hands, `kid-<pose>-top.webp`.
+- `kid-{Q1}` takes the pose from the answer (site.js, K and Q of the parade).
+- Another shirt color: `recolor=` in piece() (`red()` in parade.py).

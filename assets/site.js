@@ -200,7 +200,7 @@ function vars(g,given){
         "talked in front of the class":["“All by yourself!” everybody said.","Who do you think was holding up the floor?","Who was doing the talking in front of the class?","I was holding the floor.","I was yelling, but outside.","I forgot the words."],
         "stood on a stage":["“All by yourself!” everybody said, and they clapped.","Who do you think was holding up the stage?",`Who was up there with ${o.Kid} on the stage?`,"I was holding the stage.","I was yelling.","I was in the piano."],
         "walked into a new school":["“All by yourself!” everybody said.","Who do you think was holding the door?",`Who was walking next to ${o.Kid} at the new school?`,"I was holding the door.","I was yelling.","I was in the backpack."]}[did(o.Big)]||Y;
-    Object.assign(o,gp(),{new:did(o.New),newLine:N[0],newCheck:N[1]?`We checked ${N[1]}.`:`We checked who ${did(o.New)}.`,big:did(o.Big),bigSaid:B[0],bigWho:B[1],bigAsk:B[2],noMo:B[3],noDot:B[4],noPip:B[5],BigKey:did(o.Big)==="jumped into the deep end"?"-pool":"",
+    Object.assign(o,gp(),{NewPic:did(o.New)==="rode a bike"?"p3-bike":"p3",FoodPic:/soup/i.test(food)?"p6-soup":"p6",new:did(o.New),newLine:N[0],newCheck:N[1]?`We checked ${N[1]}.`:`We checked who ${did(o.New)}.`,big:did(o.Big),bigSaid:B[0],bigWho:B[1],bigAsk:B[2],noMo:B[3],noDot:B[4],noPip:B[5],BigKey:did(o.Big)==="jumped into the deep end"?"-pool":"",
       food,smile:o.Smile==="On picture day"?"On picture day, you smiled.":"Somebody said “cheese,” and you smiled.",danced:o.Smile==="On picture day"?"on picture day":"for the smile"});}
   /* {Kid} Is Coming This Way: the family picks what the baby did, and the mice only say what they saw. "None of these" gets lines that are true of every baby. */
   if(g.id==="coming-this-way"){const K=o.Kid,f=o.Food.trim().replace(/[.!\s]+$/,"")||"carrots",
@@ -337,7 +337,7 @@ function vars(g,given){
         "Being on a stage":["stage","Here comes the curtain!","Sit down in front, please!","Sit down in front, please!","It’s the curtain!"],
         "The big slide":["slide","Here comes the big slide!","The giraffe says it’s high.","That is a big slide!","The giraffe says it’s very high."]};
     const picks=manyOf(o.Floats),D=manyOf(g.fields.find(f=>f.k==="Floats").def);while(picks.length<7)picks.push(D.find(x=>!picks.includes(x)));
-    [1,2,3,4,5,6,7].forEach(i=>{const p=picks[i-1],f=T[p]||["star","Look at this one!",`${cap(p).replace(/[.!\s]+$/,"")}!`,"Everybody look!",`${cap(p).replace(/[.!\s]+$/,"")}!`],b=i%2?1:3,seen=i===1&&{shoes:"On feet! Nobody helped! A pig fainted.",school:"The hippo needs a tissue."}[f[0]]; /* the pig and the hippo stand on the first float's page only */Object.assign(o,{["K"+i]:f[0],["P"+i]:f[0]==="shoes"?"pig-faint":"",["S"+i]:f[0]==="shoes"?"shade":"",["T"+i]:f[b],["L"+i]:seen||f[b+1],["N"+i]:p.charAt(0).toLowerCase()+p.slice(1)});});}
+    [1,2,3,4,5,6,7].forEach(i=>{const p=picks[i-1],f=T[p]||["star","Look at this one!",`${cap(p).replace(/[.!\s]+$/,"")}!`,"Everybody look!",`${cap(p).replace(/[.!\s]+$/,"")}!`],b=i%2?1:3,seen=i===1&&{shoes:"On feet! Nobody helped! A pig fainted.",school:"The hippo needs a tissue."}[f[0]]; /* the pig and the hippo stand on the first float's page only */Object.assign(o,{["K"+i]:f[0],["Q"+i]:{shoes:"shoes",food:"fork",school:"backpack",paper:"pencil",slide:"slide",wave:"pool",net:"jump",music:"arms",stage:"arms",hands:"wave",tooth:"proud",bike:"jump",cast:"proud",bandage:"proud",house:"arms",suitcase:"wave"}[f[0]]||["wave","arms","proud","jump"][i%4],["P"+i]:f[0]==="shoes"?"pig-faint":"",["S"+i]:f[0]==="shoes"?"shade":"",["T"+i]:f[b],["L"+i]:seen||f[b+1],["N"+i]:p.charAt(0).toLowerCase()+p.slice(1)});});}
   if(g.id==="spell-it")o.KID=[...o.Kid.toUpperCase().replace(/[^\p{L} ]/gu,"")].join("-").replace(/-? -?/g," ");
   if(g.id==="im-fine"){const f=o.Food.trim().replace(/[.!\s]+$/,"")||"Toast";Object.assign(o,{Kid:o.B,dish:o.Dish.toLowerCase(),alt:o.Dish==="Pizza"?"tacos":"pizza",food:f.charAt(0).toLowerCase()+f.slice(1),Copy:"your oldest friends",CopyShort:"your oldest friends"});}
   if(g.id==="heard-half")o.KidLen=Math.max(...String(o.Kid).split(/[\s-]+/).map(w=>w.length))>8?"long":"";
@@ -724,6 +724,9 @@ const scroll=(n,st)=>{const l=[...n].length,up=l>5,f=Math.min(up?230:250,(up?160
 const oneIn=g=>!!(g&&g.mustPics&&window.HHPhotos&&!window.HHPrintRun&&HHPhotos.get("front"));
 const spotFull=(g,k,o)=>{const s=(g&&g.spots||[]).find(x=>x.k===k)||{};return !!(window.HHPhotos&&HHPhotos.get(k))||!window.HHPrintRun&&!oneIn(g)&&(!s.over||!!o&&egOn(g,s,o));};
 const layOn=(l,p,base,o,g)=>!l?"":l.map(t=>{const m=/^(\S+) (-?[\d.]+) ([\d.]+) ([\d.]+)(?: ([\d.]+))?(-)?(?:([?!])(\w+))?$/.exec(fill(t,o)),W=p.wide?2:1;if(!m)return "";const x=+m[2],w=+m[4];if(m[7]&&spotFull(g,m[8],o)!==(m[7]==="?"))return "";
+  /* a loose child: "kid-wave 45 65 30" = the middle of the head, the soles, how tall. g.kidp = the numbers of each pose (piece() in tools/print/kid.py) */
+  if(/^kid-/.test(m[1])&&g&&g.kidp){const n=m[1].slice(4),k=g.kidp[n];if(!k)return "";const h=w/(1-2*k.foot/100),left=x-h*(k.kid[0]+k.kid[2])/200,wd=h*k.asp;if(p.wide&&(p.wide==="l"?left>=100:left+wd<=100))return "";const q=kidLay(g,{img:`kid-${n}`,kid:k.kid,kidTop:k.kidTop,asp:k.asp},base,o);
+    return `<div class="lay kd-pc" style="left:${(left/W).toFixed(2)}%;bottom:${(100-m[3]-h*k.foot/100).toFixed(2)}%;width:${(wd/W).toFixed(2)}%;height:${h.toFixed(2)}%"><div class="kd-clip" style="clip-path:polygon(${k.clip})">${q[0]}</div><img class="kd-body" src="${base}kid-${n}.webp" alt="">${q[1]}${q[2]||""}</div>`;}
   if(p.wide&&(p.wide==="l"?x>=100:x+w<=100))return "";return `<img class="lay lay-on" src="${base}${m[1]}.webp" alt="" decoding="async" style="left:${x/W}%;bottom:${+(100-m[3]).toFixed(2)}%;width:${w/W}%${m[5]?`;height:${m[5]}%;object-fit:contain;object-position:bottom`:""}${m[6]?";transform:scaleX(-1)":""}">${m[1]==="t-paper"&&o.Kid?scroll(o.Kid,`left:${x/W}%;bottom:${+(100-m[3]).toFixed(2)}%;width:${w/W}%;height:${m[5]}%`):""}`;}).join("");
 /* the color of a food somebody typed */
 const foodCol=(f,red)=>red&&/strawberr|raspberr|cherr|beet|watermelon|tomato|ketchup|spaghetti sauce/i.test(f)?"red":/carrot|sweet ?potato|yam|pumpkin|squash|mango|apricot|peach|papaya|orange|tomato|salmon|cantaloupe|lentil/i.test(f)?"orange":/pea(s|\b)|avocado|guacamole|bean|broccoli|spinach|kale|zucchini|courgette|asparagus|green|kiwi|cucumber|lettuce|edamame|celery|artichoke/i.test(f)&&!/chickpea|peanut|baked bean|white bean|green apple/i.test(f)?"green":"pale";
@@ -746,7 +749,7 @@ const endPage=(g,o,p,base)=>p.end==="photo"?`<div class="page ph-full">${photoFr
 /* a type-only cover with the family's photo stuck on it (stick:true, spot "front"). In print without a photo there is no frame, and the cover is only its title. */
 const stick=(g,o,base)=>{const f=g.sample.stick?photoFrame(g,"front",base,"",o):"";return f&&`<div class="cv-stick">${f}</div>`;};
 /* the round badge on a birthday cover, so everybody sees what the book is for (Jian, Dec 28): bday = [x, y, radius in hundredths of the cover, color, words, number] */
-function bdayBadge(g,p){if(!p.bday)return "";const [x,y,r,bg,ink,num]=p.bday,n=g.fit.ages[0],th=n===1?"st":n===2?"nd":n===3?"rd":"th",wide=n>9,t=(w,ty,z,c,tx=0,at="middle")=>`<text x="${tx}" y="${ty}" font-size="${z}" text-anchor="${at}" fill="${c}">${w}</text>`;
+function bdayBadge(g,p,o){if(!p.bday)return "";const [x,y,r,bg,ink,num]=p.bday,n=+(o||{}).Age||g.fit.ages[0],th=n===1?"st":n===2?"nd":n===3?"rd":"th",wide=n>9,t=(w,ty,z,c,tx=0,at="middle")=>`<text x="${tx}" y="${ty}" font-size="${z}" text-anchor="${at}" fill="${c}">${w}</text>`;
   return `<svg class="lay bday" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Happy ${n}${th} birthday"><g transform="translate(${x} ${y}) rotate(-7) scale(${r/100})"><circle r="100" fill="${bg}"/>${t("Happy",-51,28,ink)}${t(n,40,wide?106:122,num,-9)}${t(th,-14,33,num,wide?41:n===1?12:25,"start")}${t("birthday",71,28,ink)}</g></svg>`;}
 /* kidUnder:"#dbedff" = the head is behind the picture, in a window; that is the color of the sky behind it. */
 /* the child in the drawing, with their own head cut out of the one photo (Jian, Dec 28: "There should be a holder for the kids head, using head crop"). A page has kid:[left, top, right, bottom, bigger]: where the blank head was, in hundredths of the page.
@@ -758,7 +761,7 @@ const kidSkin=(d,b,W)=>{const t=d&&d.tone||"#e9bb95";if(!d||!d.neck)return `back
 const kidSpot=(d,b,W)=>{const e=b[3]-b[1],mid=(b[0]+b[2])/2,k=b[4]||1.42;if(!d||!d.src){const h=e*k*1.02,w=h/1.26;return `left:${((mid-w/2)/W).toFixed(2)}%;top:${(b[3]+e*.05-h).toFixed(2)}%;width:${(w/W).toFixed(2)}%;height:${h.toFixed(2)}%`;}
   let h=e*k*Math.min(1.75,.88*d.tall);h*=Math.min(1,e*k*1.24/(h*d.r));const w=h*d.r;return `left:${((mid-w*d.mid)/W).toFixed(2)}%;top:${(b[3]+e*.07-h*d.chin).toFixed(2)}%;width:${(w/W).toFixed(2)}%;height:${h.toFixed(2)}%`;};
 const KDEGG=`<svg viewBox="0 0 100 126" aria-hidden="true"><path class="e" d="M50 3C76 3 97 36 97 70c0 32-21 53-47 53S3 102 3 70C3 36 24 3 50 3Z"/><g class="c"><path d="M30 52h9l5-8h12l5 8h9a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V58a6 6 0 0 1 6-6Z"/><path class="p" d="M50 59v20M40 69h20"/></g></svg>`;
-function kidLay(g,p,base,o){if(!p.kid||p.kidFor&&(o||{})[p.kidFor[0]]!==p.kidFor[1])return ["",""];const d=kidFace(g,base),W=p.wide?2:1,b=p.kid,at=`data-kd="${b.join()}|${W}"`,pr=!!window.HHPrintRun;if(d&&d.wait)kidLater();
+function kidLay(g,p,base,o){if(!p.kid||p.kidFor&&(o||{})[p.kidFor[0]]!==p.kidFor[1])return ["",""];const d=kidFace(g,base),W=p.asp||(p.wide?2:1),b=p.kid,at=`data-kd="${b.join()}|${W}"`,pr=!!window.HHPrintRun;if(d&&d.wait)kidLater();
   const inn=d&&d.src?`<img src="${d.src}" alt="">`:KDEGG,cls=`kd-hd${p.kidUnder?" kd-under":""}${d&&d.src?"":" kd-open"}${d&&d.wait?" wait":""}`,st=`style="${kidSpot(d,b,W)}"`;
   /* the other half of a wide picture: only the skin, the head is across the fold */
   if(p.wide&&(p.wide==="l"?b[0]>=100:b[2]<=100))return [`<i class="kd-skin" ${d&&d.wait?at:""} style="${kidSkin(d,b,W)}"></i>`,""];
@@ -772,12 +775,14 @@ async function kidsIn(){if(!window.HHHeads)await new Promise((y,n)=>{const s=doc
   const p=HHPhotos.get("front");if(!p)return;const d=kidTone(await HHHeads.get(p.url));if((HHPhotos.get("front")||{}).url!==p.url)return kidsIn();
   document.querySelectorAll(".kd-tone[data-kd]").forEach(e=>{e.setAttribute("fill",d.tone);e.removeAttribute("data-kd");});document.querySelectorAll(".kd-skin[data-kd],.kd-hd.wait").forEach(e=>{const [b,W]=e.dataset.kd.split("|"),B=b.split(",").map(Number);if(e.matches(".kd-skin")){e.setAttribute("style",kidSkin(d,B,+W));e.removeAttribute("data-kd");}else{e.setAttribute("style",kidSpot(d,B,+W));e.classList.remove("wait","kd-open");e.innerHTML=`<img src="${d.src}" alt="">`;}});}
 const kidsDone=async()=>{while(kdDue)await kdDue;return document.querySelectorAll(".kd-hd.kd-open").length;};
-function storyPage(g,o,p,base){if(p.part!==undefined&&g.parts)return storyPage(partsOf(g)[p.part].g,o.PV[p.part],Object.assign({},p,{part:undefined}),partBase(g,p,base));if(p.ded)return dedPage(g,o,base);if(p.end)return endPage(g,o,p,base);
+function storyPage(g,o,p,base){/* bare:"hat g-lilac" = the picture without the drawn child, once the family's own photo stands there */if(p.bare){const [k,b]=p.bare.split(" ");if(spotFull(g,k,o))p=Object.assign({},p,{img:b});}if(p.part!==undefined&&g.parts)return storyPage(partsOf(g)[p.part].g,o.PV[p.part],Object.assign({},p,{part:undefined}),partBase(g,p,base));if(p.ded)return dedPage(g,o,base);if(p.end)return endPage(g,o,p,base);
   const im=p.img?`<img src="${base}${fill(p.img,o)}.webp" alt="" decoding="async">`:"",
   words=p.img&&p.html?`<div class="wt at-${p.at||"t"}${p.ink==="light"?" lt":""}">${storyHtml(g,o,p.html,base)}</div>`:"",
   cls=`page art-page img-page${p.wide?" wide-"+p.wide:""}${words?" has-wt":""}`;
   if(g.draft&&!g.drawn&&p.img&&!window.ORDER)return `<div class="page pic-todo">${words?storyHtml(g,o,p.html,base):`<p>Picture to come</p>`}</div>`;
-  const kd=kidLay(g,p,base,o);if(p.lay||p.tags||p.ph||p.on||p.kid)return `<div class="${cls}${p.kid?" has-kid":""}"><div class="lay-box">${kd[0]}${p.kidUnder?kd[1]:""}${im}${layOn(p.on,p,base,o,g)}${p.kidUnder?"":kd[1]}${kd[2]||""}${p.lay?storyLays(g,o,p,base).map(u=>`<img class="lay" src="${u}" alt="">`).join(""):""}${storyTags(o,p,g)}${photoLay(g,p,base,o)}${layOn(p.over,p,base,o,g)}${bdayBadge(g,p)}</div>${words}</div>`;
+  /* g.kids = where the child stands in each picture of this book, by the picture's name (without its last part, if that doesn't matter: "p17" for p17-6) */
+  if(g.kids&&p.img){const f=fill(p.img,o),k=g.kids[f]||g.kids[f.replace(/-\w+$/,"")];if(k)p=Object.assign({},p,k);}
+  const kd=kidLay(g,p,base,o);if(p.lay||p.tags||p.ph||p.on||p.kid)return `<div class="${cls}${p.kid?" has-kid":""}"><div class="lay-box">${kd[0]}${p.kidUnder?kd[1]:""}${im}${layOn(p.on,p,base,o,g)}${p.kidUnder?"":kd[1]}${kd[2]||""}${p.lay?storyLays(g,o,p,base).map(u=>`<img class="lay" src="${u}" alt="">`).join(""):""}${storyTags(o,p,g)}${photoLay(g,p,base,o)}${layOn(p.over,p,base,o,g)}${bdayBadge(g,p,o)}</div>${words}</div>`;
   if(p.img)return `<div class="${cls}">${im}${words}</div>`;
   if(p.art)return `<div class="page art-page">${art(fill(p.art,o),p.arg?p.arg.replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m):undefined)}</div>`;
   /* the title page carries the publisher's name at its foot (Jian, Dec 25: books are credited to Chimney Books only). The style sheet writes it, so the voice doesn't read it. */
@@ -1563,7 +1568,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12280716",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12280805",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1574,7 +1579,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12280716`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12280805`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

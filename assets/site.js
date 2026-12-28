@@ -221,7 +221,7 @@ function vars(g,given){
       FriendTalk:F||two?`<p class="news">"${K} who made a friend."</p><p>"Me?" said Rhino.</p><p>"${F?esc(F):"Somebody else"}," said ${K}. "But you, too."</p><p>"Are you five?"</p><p>"Almost."</p><p>"ME TOO," said Rhino.</p>`:`<p class="news">"${K} who got taller."</p><p>"Come in," said Rhino. "Oh. Wait."</p><p>"Are you five?"</p><p>"Almost."</p><p>"Me too," said Rhino.</p>`,
       JokeLines:J.split(/\n+|(?<=[.!?])\s+/).filter(Boolean).map(l=>`<p>${esc(l)}</p>`).join("")});}
   /* Who Took {Kid}'s Six?: for every clue what the detective says, what Marge says (on the first one), his note, what it's called at the end, the thing in the evidence bag, and, where his line needs the photo, what he (and Marge) says about the bag */
-  if(g.id==="who-took-six"){const T={"Riding a bike":["Tracks. Two wheels, and somebody was going very fast.","Everybody's fast to you.","RIDES A BIKE","the bike","bell","A bell. Somebody was going very fast."],
+  if(g.id==="who-took-six"){const T={"Riding a bike":["Tracks. Two wheels, and somebody was going very fast.","Everybody's fast to you.","RIDES A BIKE","the bike","bell","A helmet. Somebody was going very fast."],
         "A lost tooth":["There's a tooth missing. First a Six, now a tooth. This is big.","It's very small.","HAS A TOOTH MISSING","the tooth","tooth","First a Six goes missing, and now somebody has lost a tooth. This is big."],
         "Reading a whole book":["This book has been read. Right to the end. Who would do that?","I know who.","READS WHOLE BOOKS","the book","book"],
         "Swimming":["Wet footprints. They go all the way to the deep end.","You can't swim, can you?","CAN SWIM","the pool","goggles","These goggles are wet. Somebody went all the way to the deep end."],
@@ -233,16 +233,20 @@ function vars(g,given){
         "A new friend":["Two of them. So there was a helper.","That's a friend.","HAS A GOOD FRIEND","the friend","bracelets"],
         "A new pet":["Hair. It isn't mine.","You don't have any.","SMELLS A LITTLE LIKE A PET","the pet","fur"],
         "A new baby":["Somebody has been up all night, and it wasn't me.","It was the baby.","HAS A BABY IN THE HOUSE","the baby","rattle"],
-        "Cooking something":["Flour on the ceiling. How did it get up there?","I was there. I'd rather not say.","COOKS","the cooking","whisk"],
+        "Cooking something":["Flour on the ceiling. How did it get up there?","I was there. I'd rather not say.","COOKS","the cooking","whisk","An apron. A pot. Something went on in a kitchen."],
         "A big trip":["They were seen far away from here. That's just what I'd do.","It would take you years.","HAS BEEN A LONG WAY","the trip","suitcase"],
-        "A cast":["Something broke here. Then everybody signed it.","That's a cast.","IS BRAVE","the cast","plaster"],
+        "A cast":["Something broke here. Then everybody signed it.","That's a cast.","IS BRAVE","the cast","plaster","Something broke here. And look at that thumb."],
         "Stitches":["Something got hurt here, and somebody was brave about it.","Very.","DOESN'T GIVE UP","the stitches","plaster"],
         "Losing a game":["They lost, and they said, \u2018Good game.\u2019 Why would anybody do that?","It's good manners.","CAN LOSE","losing nicely","pawn"],
-        "Building something":["It stands up by itself. Don't lean on it.","I'm leaning on it.","BUILDS THINGS","building things","blocks","These were a tower. Somebody built it by hand.","Somebody else leaned on it."],
+        "Building something":["It stands up by itself. Don't lean on it.","I'm leaning on it.","BUILDS THINGS","building things","blocks"],
         "Growing out of everything":["These pants are too short. So the person we want is getting bigger.","Write that down.","KEEPS GROWING","getting taller","pants"]},
       D=manyOf(g.fields.find(f=>f.k==="Did").def),picks=manyOf(o.Did);while(picks.length<4)picks.push(D.find(x=>!picks.includes(x)));
     const own=t=>{t=t.trim().replace(/[.!\s]+$/,"");const low=/^[A-Z][a-z]/.test(t)||/^A\s/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t;return [`Look at this. ${cap(t)}. Who does a thing like that?`,"I know who.",t.toUpperCase(),low,"empty"];},q=t=>`<p>"${t}" said Marge.</p>`;
     picks.slice(0,4).forEach((t,i)=>{const r=T[t]||own(t),n=i+1;o["P"+n]=cap(t);const bag=!spotFull(g,"c"+n,o);Object.assign(o,{["X"+n]:bag&&r[5]||r[0],["N"+n]:r[2],["H"+n]:r[3],["E"+n]:r[4],["F"+n]:r[4]!=="empty"||spotFull(g,"c"+n)?" ":["Too big|for the|bag.","Also|too big.","This one,|too.","You see|the problem."][own.n=(own.n??-1)+1]});if(!i)o.MargeText=q(esc(bag&&r[6]||r[1]).replace(/\.$/,","))+(r[1]==="What for?"?'<p>"That\'s what I\'d like to know," said Detective Dash.</p>':"");});
+    /* a clue without a photo: the drawn child in it, and the thing in its bag beside it where the child can't hold it */
+    const CQ={"Riding a bike":["helmet","park"],"Reading a whole book":["read","room"],"Swimming":["towel","pool"],"A goal, or a big game":["ball","park"],"Being in a show":["stage","stage"],"Cooking something":["cook","kitchen"],"A big trip":["suitcase","road"],"A cast":["cast","room"],"Building something":["build","room"]},WN=[[12,12.18,77.36,61],[19.91,16.45,60,58.91],[12,21.36,60.27,45.36],[16.82,25.64,66.09,49.27]],WL=[[11,10.09],[51.91,10.09],[11,43],[51.91,43]].map(a=>[...a,35.55,27.91]),BG=["67 87 26","72 97 25","74 69 25","5 97 26"],
+      rm=(k,a,e)=>{const w=Math.max(a[2]+3,(a[3]+3)*84/68);return `in-${k} ${(a[0]+a[2]/2-w/2).toFixed(1)} ${(a[1]+a[3]+1.5).toFixed(1)} ${w.toFixed(1)}!${e}`;};
+    if(g.kidAt)picks.slice(0,4).forEach((t,i)=>{const n=i+1,c=CQ[t],k=c||[["hips","wave","sit","cheer"][i],"room"],e="c"+n;Object.assign(o,{["R"+n]:rm(k[1],WN[i],e),["K"+n]:g.kidAt[e][k[0]]+"!"+e,["B"+n]:c?"":`e-${o["E"+n]} ${BG[i]}!${e}`,["r"+n]:rm(k[1],WL[i],e),["k"+n]:g.kidAt["w"+n][k[0]]+"!"+e});});
     const wn=["one","two","three","four"],use=picks.slice(0,4).map((t,i)=>T[t]?T[t][3]:"");const say=[...use.filter(Boolean),...use.map((u,i)=>u?"":"clue number "+wn[i]).filter(Boolean)];o.H1=say[0]||"";o.H2=say[1]||"";
     Object.assign(o,{KID:o.Kid.toUpperCase(),HeadEm:Math.min(1.9,31/(o.Kid.length+7)).toFixed(2),ListWrap:[1,2,3,4].some(n=>o["N"+n].length>29)?"normal":"nowrap",ListEm:Math.min(2.5,Math.max(1.45,32.5/Math.max(...[1,2,3,4].map(n=>o["N"+n].length+1)))).toFixed(2),HallFit:o.Kid.length>8?"long":"",ShoutFit:shoutFit(o.Kid+"!",[3.05,3.9,5.1,6.5])});}
   /* But Why, {Kid}?: what happened, two reasons, and the last one, which wasn't in the book; the thing drawn beside it, its ground, and what to imagine in an empty frame */
@@ -730,7 +734,7 @@ const spotFull=(g,k,o)=>{const s=(g&&g.spots||[]).find(x=>x.k===k)||{};return !!
 const layOn=(l,p,base,o,g)=>!l?"":l.map(t=>{const m=/^(\S+) (-?[\d.]+) ([\d.]+) ([\d.]+)(?: ([\d.]+))?(-)?(?:([?!])(\w+))?$/.exec(fill(t,o)),W=p.wide?2:1;if(!m)return "";const x=+m[2],w=+m[4];if(m[7]&&spotFull(g,m[8],o)!==(m[7]==="?"))return "";
   /* a loose child: "kid-wave 45 65 30" = the middle of the head, the soles, how tall. g.kidp = the numbers of each pose (piece() in tools/print/kid.py) */
   if(/^kid-/.test(m[1])&&g&&g.kidp){const n=m[1].slice(4),k=g.kidp[n];if(!k)return "";const h=w/(1-2*k.foot/100),left=x-h*(k.kid[0]+k.kid[2])/200,wd=h*k.asp;if(p.wide&&(p.wide==="l"?left>=100:left+wd<=100))return "";const q=kidLay(g,{img:`kid-${n}`,kid:k.kid,kidTop:k.kidTop,asp:k.asp},base,o);
-    return `<div class="lay kd-pc" style="left:${(left/W).toFixed(2)}%;bottom:${(100-m[3]-h*k.foot/100).toFixed(2)}%;width:${(wd/W).toFixed(2)}%;height:${h.toFixed(2)}%"><div class="kd-clip" style="clip-path:polygon(${k.clip})">${q[0]}</div><img class="kd-body" src="${base}kid-${n}.webp" alt="">${q[1]}${q[2]||""}</div>`;}
+    return `<div class="lay kd-pc" style="left:${(left/W).toFixed(2)}%;bottom:${(100-m[3]-h*k.foot/100).toFixed(2)}%;width:${(wd/W).toFixed(2)}%;height:${h.toFixed(2)}%">${k.clip.split(";").map(c=>`<div class="kd-clip" style="clip-path:polygon(${c})">${q[0]}</div>`).join("")}<img class="kd-body" src="${base}kid-${n}.webp" alt="">${q[1]}${q[2]||""}</div>`;}
   if(p.wide&&(p.wide==="l"?x>=100:x+w<=100))return "";return `<img class="lay lay-on" src="${base}${m[1]}.webp" alt="" decoding="async" style="left:${x/W}%;bottom:${+(100-m[3]).toFixed(2)}%;width:${w/W}%${m[5]?`;height:${m[5]}%;object-fit:contain;object-position:bottom`:""}${m[6]?";transform:scaleX(-1)":""}">${m[1]==="t-paper"&&o.Kid?scroll(o.Kid,`left:${x/W}%;bottom:${+(100-m[3]).toFixed(2)}%;width:${w/W}%;height:${m[5]}%`):""}`;}).join("");
 /* the color of a food somebody typed */
 const foodCol=(f,red)=>red&&/strawberr|raspberr|cherr|beet|watermelon|tomato|ketchup|spaghetti sauce/i.test(f)?"red":/carrot|sweet ?potato|yam|pumpkin|squash|mango|apricot|peach|papaya|orange|tomato|salmon|cantaloupe|lentil/i.test(f)?"orange":/pea(s|\b)|avocado|guacamole|bean|broccoli|spinach|kale|zucchini|courgette|asparagus|green|kiwi|cucumber|lettuce|edamame|celery|artichoke/i.test(f)&&!/chickpea|peanut|baked bean|white bean|green apple/i.test(f)?"green":"pale";
@@ -1572,7 +1576,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12281011",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12281047",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1583,7 +1587,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12281011`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12281047`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

@@ -75,6 +75,6 @@ def grains(d, u):
 room('jacket', (250, 226, 190), (222, 184, 140)); room('puddle', (214, 226, 232), (188, 200, 176), more=water); room('snow', (176, 208, 230), (246, 250, 253), more=flakes); room('sand', (190, 224, 240), (240, 212, 150), more=grains); room('spoon', (247, 222, 208), (230, 200, 168))
 def at(n, mid, y, h):
     k = KP[n]; H = h / (1 - 2 * k['foot'] / 100); return f"kid-{n} {mid - H * k['asp'] / 2 + H * (k['kid'][0] + k['kid'][2]) / 200:.1f} {y} {h}"
-AT = {q: {n: at(n, m, y - z * d, h * z) for n, h, d in (('jacket', 56, 0), ('puddle', 53, 6), ('snow', 55, 0), ('more', 43, 0), ('spoon', 46, 0))} for q, m, y, z in (('p1', 159, 80.5, 1), ('p2', 149.8, 86.7, .857))}  # in the two picture frames
+AT = {q: {n: at(n, m, y - z * d, h * z) for n, h, d in (('jacket', 54, 0), ('puddle', 53, 6), ('snow', 55, 0), ('more', 43, 0), ('spoon', 46, 0))} for q, m, y, z in (('p1', 159, 80.5, 1), ('p2', 149.8, 86.7, .857))}  # in the two picture frames
 print('at ' + json.dumps(AT)); print(lines(KP, 'kidp')); print(lines(KIDS))
 plain({'last': (249, 238, 213), 'cream': (250, 239, 214), 'red': (163, 38, 44), 'dusk': (201, 189, 226), 'rose': (246, 190, 176), 'butter': (250, 217, 128), 'mint': (176, 217, 197), 'sky': (172, 212, 233), 'peach': (248, 205, 165)})

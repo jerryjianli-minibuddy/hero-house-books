@@ -2991,3 +2991,12 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-but-why .page.img-page .lay-box .lay-on[src*="asleep-on-book"]{z-index:7}.bk-but-why .page .kd-cam{display:none}
 .bk-but-why .page:not(.os-ded) .ph-over[data-ph="p2"] .ph-chip{inset:-2cqw -16cqw auto auto!important}
 .bk-but-why .page .kd-chip{font-size:0;width:26px;height:26px;padding:0;display:grid;place-items:center}.bk-but-why .page .kd-chip::before{content:"+";font-size:18px;line-height:1}
+/* Who Took the Six: the frames and the evidence bags lie on the drawn child's photo; the photo button is a plus beside the child */
+.bk-who-took-six .page.img-page .lay-box .lay-on:is([src*="/clue-"],[src*="/e-"],[src$="/wall.webp"]){z-index:7}.bk-who-took-six .page .kd-cam{display:none}
+.bk-who-took-six .page:not(.os-ded) :is(.ph-over,.ph-win) .ph-chip{inset:7px 7px auto auto!important;transform:none;font-size:0!important;width:26px;height:26px;min-width:0!important;padding:0!important;display:grid;place-items:center;text-indent:0;z-index:9}.bk-who-took-six .page:not(.os-ded) :is(.ph-over,.ph-win) .ph-chip::before{content:"+";font-size:18px;line-height:1}
+.bk-who-took-six .page .kd-chip{font-size:0;width:26px;height:26px;padding:0;display:grid;place-items:center}.bk-who-took-six .page .kd-chip::before{content:"+";font-size:18px;line-height:1}
+@media(max-width:640px){.bk-who-took-six .page:not(.os-ded) :is(.ph-over,.ph-win) .ph-chip{width:20px;height:20px;overflow:visible}.bk-who-took-six .page:not(.os-ded) :is(.ph-over,.ph-win) .ph-chip::before{font-size:15px}.bk-who-took-six .page:not(.os-ded) :is(.ph-over,.ph-win) .ph-chip::after{content:"";position:absolute;inset:-6px}}
+.bk-who-took-six .page svg.name-tags{z-index:8}
+/* no little camera on the drawn child: it would lie on the face */
+.page .kd-cam{display:none}
+.bk-who-took-six .page:not(.os-ded) :is(.ph-over[data-ph="c4"],.ph-win:has(img[src*="eg-c4"])) .ph-chip{inset:auto auto 5px 5px!important}

@@ -65,8 +65,9 @@ function nameSets(g){const def={};(g.fields||[]).forEach(f=>{if(f.def!=null)def[
 function overlaps(q){
   const bad=[],R=[],shown=e=>{for(let x=e;x&&x!==document.body;x=x.parentElement){const c=getComputedStyle(x);if(c.display==='none'||c.visibility==='hidden'||+c.opacity<.05)return false;}return true;},cut=t=>t.trim().replace(/\s+/g,' ').slice(0,45);
   document.querySelectorAll(q).forEach((x,n)=>{const pg=x.matches('.ppg')&&x.querySelector('.page,.hb-pg')||x,P=pg.getBoundingClientRect();if(!P.width)return;
-    const w=document.createTreeWalker(pg,4);for(let t;t=w.nextNode();){const e=t.parentElement;if(!t.data.trim()||e.closest('svg.big,svg.pile,.huge,.ph-slot,.ph-chip,.ph-own,button:not(.ws),style,script,[aria-hidden="true"]:not(.name-tags)')||!shown(e))continue;
-      const block=e.closest('p,h1,h2,h3,h4,h5,li,td,th,blockquote,figcaption,text,div')||e,r=document.createRange();r.selectNodeContents(t);
+    const w=document.createTreeWalker(pg,4);for(let t;t=w.nextNode();){const e=t.parentElement;if(!t.data.trim()||e.closest('svg.bday,svg.big,svg.pile,.huge,.ph-slot,.ph-chip,.ph-own,button:not(.ws),style,script,[aria-hidden="true"]:not(.name-tags)')||!shown(e))continue;
+      /* the small th beside the number in a birthday badge is set tight on purpose */
+      const block=e.closest('svg.bday')||e.closest('p,h1,h2,h3,h4,h5,li,td,th,blockquote,figcaption,text,div')||e,r=document.createRange();r.selectNodeContents(t);
       /* letters as tall as the page (.big, .huge) and a heap of names (.pile) are drawn that way on purpose */
       /* a name inside a wide picture is drawn on both pages and cut at the fold: each page keeps its own piece */
       const half=e.closest('.name-tags')&&/wide-(l|r)/.exec(pg.className);

@@ -1502,6 +1502,8 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .bedtime .spread .page.img-page.wide-l,.bedtime .spread .page.img-page.wide-r,.bedtime .spread .page.img-page.has-wt{position:relative;overflow:hidden;padding:0}
 .page.wide-l>img,.page.wide-r>img,.page.wide-l>.lay-box,.page.wide-r>.lay-box{position:absolute;top:0;left:0;width:200%;max-width:none;height:100%}
 .page.wide-r>img,.page.wide-r>.lay-box{left:-100%}
+/* a frame over both pages with a photo in it: the left half is drawn like the right half, or it breaks at the fold */
+.spread:has(.wide-r .ph-fr)>.wide-l>img{object-fit:fill}
 .wt{position:absolute;z-index:1;left:8%;right:8%;display:flex;flex-direction:column;gap:.45em;color:#2b2a3a}
 .night-book .spread .page .wt.lt,.night-book .spread .page .wt.lt p{color:#fdf3da}
 .night-book .spread .page .wt.lt p.v-a{color:#a8e0b6}
@@ -1639,7 +1641,7 @@ button.ph-slot:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .ph-full .ph-win.empty b{font-size:12cqh}.ph-full .ph-win.empty em{font-size:4.4cqw}.ph-full .ph-win.empty{background:#e9e2d0}
 .night-book .spread .page.end-note{align-items:center;text-align:center;gap:.7em}
 .night-book .spread .page.end-note p{font:500 1.6em/1.2 var(--hand);overflow-wrap:anywhere;text-wrap:balance;white-space:normal}
-.ws{cursor:pointer;text-decoration:underline dotted 1.5px;text-underline-offset:.22em;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent);border-radius:3px}
+.ws{cursor:pointer;text-decoration:underline dotted min(1.5px,.07em);text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent);border-radius:3px}
 .ws:hover{background:color-mix(in srgb,currentColor 12%,transparent)}.ws:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .ws-n{margin:0;font-size:13px;color:var(--muted,#5c5668);text-align:right}.ws-dlg .ph-help{text-align:left}
 .ph-cards li.ws-card{display:block}.ws-card small{margin-bottom:6px;font-weight:400}
@@ -2631,7 +2633,8 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-but-why .spread .page{font-family:"Fraunces",Georgia,serif;font-weight:600;color:#3b1f12}.bk-but-why .spread .page.bw-red{background:#a3262c;color:#fff1d6;padding:11%}.bk-but-why .spread .page h4{font:600 3.4em/1 "Fraunces",Georgia,serif;letter-spacing:-.025em;color:inherit;text-wrap:balance}
 .bk-but-why .spread .page .wt{left:8%;right:9%;top:8%;text-align:left;text-wrap:pretty;gap:.5em;color:#3b1f12}.bk-but-why .spread .page .wt p{font-size:1.5em;line-height:1.14;font-weight:600;letter-spacing:-.01em}.bk-but-why .spread .page .wt p.lead{font-size:2em;line-height:1.06}
 .bk-but-why .spread .page .wt p.bq{color:#a3262c;font-size:1.75em;line-height:1.05}.bk-but-why .spread .page .wt p.bq.big{font-size:3.4em;line-height:.95}.bk-but-why .spread .page .wt.at-col:has(.after){top:8%;margin:0;bottom:auto}.bk-but-why .spread .page .wt.at-col p.after{width:50%;margin-top:1.3em;font-size:1.75em}.bk-but-why .spread .page .wt p.hand{font:700 1.45em/1.05 var(--hand);color:#2f559b}
-.bk-but-why .spread .page .wt p.ask{color:#fff1d6;font-size:3.7em;line-height:1.09;letter-spacing:-.03em;text-wrap:balance;overflow-wrap:anywhere}.bk-but-why .spread .page .wt p.ask.s1{font-size:2.9em}.bk-but-why .spread .page .wt p.ask.s2{font-size:2.3em}
+/* on the screen a page is a little wider than tall: these pictures fit something else on the same page, so they are fitted, not cropped */.spread .page .lay-box img[src*="who-took-six/wall"],.spread .page .lay-box img[src*="youre-welcome/p2."],.spread .page>img[src*="youre-welcome/p2."]{height:100%!important;object-fit:fill}
+.bk-but-why .spread .page.bw-red h4.long{font-size:2.45em}.bk-but-why .spread .page .wt p.ask+p{color:#fff1d6}.bk-but-why .spread .page .wt p.ask{color:#fff1d6;font-size:3.7em;line-height:1.09;letter-spacing:-.03em;text-wrap:balance;overflow-wrap:anywhere}.bk-but-why .spread .page .wt p.ask.s1{font-size:2.9em}.bk-but-why .spread .page .wt p.ask.s2{font-size:2.3em}
 .bk-but-why .spread .page .wt.at-col{top:0;bottom:0;height:fit-content;margin:auto 0;break-inside:avoid;gap:.62em}.bk-but-why .spread .page .wt.at-col p{font-size:1.75em}.bk-but-why .spread .page .wt.at-col p.lead{font-size:2.3em}.bk-but-why .spread .page .wt.at-col p.bq{font-size:2em}.bk-but-why .spread .page .wt.at-col p.bq.big{font-size:3.4em}.bk-but-why .spread .page .wt.at-col:has(.side){left:7%;right:52.5%;gap:.5em}.bk-but-why .spread .page .wt.at-col:has(.side) p{font-size:1.38em}.bk-but-why .spread .page .wt.at-col:has(.side) p.bq{font-size:1.5em}.bk-but-why .spread .page .wt.at-col p.ask{font-size:3.7em}.bk-but-why .spread .page .wt.at-col p.ask.s1{font-size:3.2em}.bk-but-why .spread .page .wt.at-col p.ask.s2{font-size:2.8em}.bk-but-why .spread .page .wt.at-col:has(.fr) p{font-size:1.4em}.bk-but-why .spread .page .wt.at-col:has(.fr) p.bq{font-size:1.55em}.bk-but-why .spread .page .wt p.cap{font-size:1.3em}.bk-but-why .spread .page .wt:has(.cap){top:5%}.bk-but-why .spread .page .wt p.sm{font-size:1.25em}.bk-but-why .spread .page .wt:has(.low),.bk-but-why .spread .page.wide-r .wt:not(.at-col):has(.ps){top:auto;bottom:6.5%;break-inside:avoid}.bk-but-why .spread .page.wide-r .wt:has(.ps){right:41%;bottom:5.6%}.bk-but-why .spread .page .wt p.low{font-size:1.02em;line-height:1.1}.bk-but-why .spread .page .wt p.ps{font-size:1em;line-height:1}.bk-but-why .spread .page .wt p.ps.long{font-size:.88em}.bk-but-why .spread .page .wt h4{font-size:1.75em;text-align:center}.bk-but-why .spread .page .wt:has(h4){top:7%;left:4%;right:11%}
 .bk-knock-knock .spread .page{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;color:#3d2333}.bk-knock-knock .spread .page:is(.kn-red,.kn-lilac,.kn-mint,.kn-sky,.kn-sign){padding:9%;gap:.5em;justify-content:center;text-align:left}
 .bk-knock-knock .spread .page.kn-red{background:#d3402f;color:#fff3dc}.bk-knock-knock .spread .page.kn-lilac{background:#dccdf0}.bk-knock-knock .spread .page.kn-mint{background:#c9e8d3}.bk-knock-knock .spread .page.kn-sky{background:#cfe9f5}.bk-knock-knock .spread .page.kn-sign{background:#fbdb86}
@@ -2838,7 +2841,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .ppg.big-words.bk-clover-happy .spread .page.img-page .wt{font-size:calc(.73in*var(--fit,1))}
 .bk-clover-happy .page .wt.at-t{top:6.5%;left:8.5%;right:8.5%;text-align:left;--room:.42}.bk-clover-happy .page .wt.at-t p+p{margin-top:.3em}
 .bk-clover-happy .page:has(img[src*="/p4"]) .wt.at-t{--room:.6}.bk-clover-happy .page:has(img[src*="/p14"]) .wt.at-t{--room:.5;right:6%}
-.bk-clover-happy .page .wt.at-b{top:auto;bottom:5.5%;left:8.5%;right:8.5%;text-align:center;--room:.13}.bk-clover-happy .page .wt.at-b p{white-space:nowrap}
+.bk-clover-happy .page .wt.at-b{top:auto;bottom:5.5%;left:4.5%;right:4.5%;text-align:center;--room:.13}.bk-clover-happy .page .wt.at-b p{white-space:nowrap}
 .bk-clover-happy .page:not(.wide-l,.wide-r)>.lay-box:has(.ph-slot){position:absolute;left:0;top:50%;height:auto;aspect-ratio:1;transform:translateY(-50%)}
 .bk-clover-happy .page.imprint:not(.os-name) h4{font-size:1.75em;text-align:center;text-wrap:balance}
 /* Pepper Is Not a Rex: warm yellow school paper; rx-k = a wrong name, shouted; rx-name = the right one, in pencil */
@@ -2863,3 +2866,42 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-not-a-rex .page.imprint:not(.os-name) h4{font-size:1.9em}.bk-not-a-rex .page.imprint:not(.os-name) .small{font-size:1.02em;color:#3a2417}
 /* the badge on birthday covers */
 .page.img-page .lay-box svg.bday{z-index:2;margin:0;filter:none;pointer-events:none}svg.bday text{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.02em}
+/* a long name shrinks the title on a birthday cover until it ends above the photo and the badge */
+.bk-youre-welcome .page:has(svg.bday) .wt{--room:.25}.bk-kid-parade .page:has(svg.bday) .wt{--room:.25}.bk-do-it .spread .page:has(svg.bday) .wt.wt{--room:.155;top:5%}.bk-knock-knock .page:has(svg.bday) .wt{--room:.2}.bk-who-took-six .page:has(svg.bday) .wt{--room:.22}.bk-crowd .page:has(svg.bday) .wt{--room:.17}.bk-museum .spread .page:has(svg.bday) .wt.wt{--room:.125;top:14%}
+
+/* Words covering the pictures (Jian, Dec 28, 2026). Words on a picture have the size they have in the printed book:
+   on the website they were up to a third larger and ran over faces and doors. Never for the print pages (.ppg). */
+:is(.bk-knock-knock,.bk-kid-parade,.bk-youre-welcome):not(.ppg,.ppg *) .page.page .wt.wt{font-size:.765em}
+.bk-youre-welcome:not(.ppg,.ppg *) .page:is(.wide-l,.wide-r) .wt.wt.wt{font-size:.69em}
+.bk-knock-knock:not(.ppg,.ppg *) .spread .page .wt p.knock.side{font-size:1.5em}
+.bk-kid-parade:not(.ppg,.ppg *) .spread .page .wt.wt p:not(.yell,.rush,.big,.hand,.tight,.sm){font-size:.86em}
+.bk-coming-this-way:not(.ppg,.ppg *) .page.page .wt:not(:has(.cc,h4,.sill)){top:13.5%}
+.bk-coming-this-way .spread .page .wt.wt p.cc:only-child{font-size:.93em;line-height:1.1}
+.bk-coming-this-way .spread .page .wt.wt:has(.cc.big){top:14.3%;gap:0}.bk-coming-this-way .spread .page .wt.wt:has(.cc.big) p.cc:not(.big){font-size:.8em;line-height:1.05}
+.bk-do-it:not(.ppg,.ppg *) .page.page .wt:not(:has(.did,h4)){top:5%}
+.bk-do-it .spread .page.wide-l:has(img[src*="/arms"]) .wt.wt{right:36%;text-wrap:wrap}
+.bk-do-it:not(.ppg,.ppg *) .page:has(img[src*="/hello"]) .wt.wt p:not(.mid){font-size:1.3em}
+.bk-who-took-six .spread .page .wt p.shout:not(.s1,.s2,.s3){font-size:4.5em}.bk-who-took-six .spread .page .wt p.his.his{margin-top:10.8em}
+.bk-who-took-six:not(.ppg,.ppg *) .page.page .wt.wt:has(.eye){top:4.5%;gap:.3em}.bk-who-took-six .spread .page .wt.wt:has(.eye) p{font-size:1.2em}
+.bk-who-took-six .spread .page.art-page:has(img[src*="/night-1"]) .wt.wt{top:4.5%;font-size:.7em}.ppg.bk-who-took-six .spread .page.art-page:has(img[src*="/night-1"]) .wt.wt.wt,.ppg .bk-who-took-six .spread .page.art-page:has(img[src*="/night-1"]) .wt.wt.wt{top:4.8%;font-size:.93em}
+.bk-crowd .spread .page .wt.wt:has(.sky):not(:has(.board)){top:4%}.bk-crowd:not(.ppg,.ppg *) .page.page.wide-l .wt.wt:has(.sky){font-size:.7em}
+.bk-crowd:not(.ppg,.ppg *) .page.page .wt.wt:has(h4){top:5%}.bk-crowd:not(.ppg,.ppg *) .page .wt.wt h4{font-size:1.4em}
+.bk-true-kid:not(.ppg,.ppg *) .page.page.wide-l:has(img[src*="/lunch"]) .wt.wt{top:4.5%;right:12%;gap:.35em}
+.bk-true-kid:not(.ppg,.ppg *) .page.page:has(img[src*="/popcorn"]) .wt.wt{top:3.2%;gap:.16em;font-size:.7em}
+.bk-crowd:not(.ppg,.ppg *) .page.page .wt.wt:has(.snk){top:3.6%;gap:.1em;font-size:.7em}
+.bk-museum:not(.ppg,.ppg *) .page.page .wt.wt:has(.bay){top:4%;font-size:.68em}
+/* how much of the page the words may take before they get smaller, so a long name stays off the drawing too */
+.bk-coming-this-way .page .wt:has(.cc):not(:has(.wall)){--room:.13}.bk-coming-this-way:not(.ppg,.ppg *) .page .wt:not(:has(.cc,h4,.sill,.hand)){--room:.265}
+.bk-kid-parade:not(.ppg,.ppg *) .page.wide-r .wt:has(.yell){--room:.33}
+.bk-do-it:not(.ppg,.ppg *) .spread .page .wt h4{font-size:2.7em;white-space:nowrap}
+/* a turning page keeps its own layer, or the words of the old page show on top of the new one */
+.flip-stay{isolation:isolate}
+/* Coach books: a small round camera instead of "+ Your photo", which lay over the players and over captions. The words stay for screen readers. The cover keeps its button. */
+.hb-pg.tm:not(:has(.hb-cover,.tm-hcover)) .ph-chip{box-sizing:border-box;width:max(24px,8cqw);height:max(24px,8cqw);padding:0;overflow:hidden;text-indent:-99em;white-space:nowrap;border:max(1.5px,.5cqw) solid #fff;background:#1d4f7c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath fill-rule='evenodd' d='M9 5l-1.4 2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2.600L15 5zm3 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 1.800a2.200 2.200 0 1 0 0 4.400 2.200 2.200 0 0 0 0-4.400z'/%3E%3C/svg%3E") center/62% no-repeat}
+/* on a player's page it stands on the floor beside the feet, clear of face, shirt and speech */
+.hb-pg.tm.tm .s>.tm-alp .ph-chip,.hb-pg.tm.tm .tm-alp .ph-chip{padding:0;width:max(18px,7.5cqw);height:max(18px,7.5cqw);top:auto;bottom:-1.5cqw;transform:none}
+.hb-pg.tm.tm .a>.tm-alp .ph-chip{left:auto;right:-2cqw}.hb-pg.tm.tm .b>.tm-alp .ph-chip{right:auto;left:-2cqw}
+/* four small photos on one page */
+.hb-pg.tm.tm .tm-grid .ph-chip{width:max(17px,6.5cqw);height:max(17px,6.5cqw);top:1.5cqw;right:1.5cqw}
+/* room for the rounding, or the foot of a full speech bubble was cut off */
+.tm-alt{padding-bottom:1cqw}

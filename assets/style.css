@@ -2998,5 +2998,10 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 @media(max-width:640px){.bk-who-took-six .page:not(.os-ded) :is(.ph-over,.ph-win) .ph-chip{width:20px;height:20px;overflow:visible}.bk-who-took-six .page:not(.os-ded) :is(.ph-over,.ph-win) .ph-chip::before{font-size:15px}.bk-who-took-six .page:not(.os-ded) :is(.ph-over,.ph-win) .ph-chip::after{content:"";position:absolute;inset:-6px}}
 .bk-who-took-six .page svg.name-tags{z-index:8}
 /* no little camera on the drawn child: it would lie on the face */
-.page .kd-cam{display:none}
+.page .kd-cam.kd-cam{display:none!important}
 .bk-who-took-six .page:not(.os-ded) :is(.ph-over[data-ph="c4"],.ph-win:has(img[src*="eg-c4"])) .ph-chip{inset:auto auto 5px 5px!important}
+/* And the Crowd Goes Wild: the screen's frame and the crowd stand in front of the drawn child; the photo button is a plus beside the child */
+.bk-crowd .page.img-page .lay-box .lay-on:is([src$="/close-fr.webp"],[src$="/again-fr.webp"],[src$="/screen-fr.webp"]){z-index:7}.bk-crowd .page .wt{z-index:8}
+.bk-crowd .page:not(.os-ded) :is(.ph-over,.ph-win) .ph-chip{inset:7px 7px auto auto!important;transform:none;font-size:0!important;width:26px;height:26px;min-width:0!important;padding:0!important;display:grid;place-items:center;text-indent:0;z-index:9}.bk-crowd .page:not(.os-ded) :is(.ph-over,.ph-win) .ph-chip::before{content:"+";font-size:18px;line-height:1}
+.bk-crowd .page .kd-chip{font-size:0;width:26px;height:26px;padding:0;display:grid;place-items:center}.bk-crowd .page .kd-chip::before{content:"+";font-size:18px;line-height:1}
+@media(max-width:640px){.bk-crowd .page:not(.os-ded) :is(.ph-over,.ph-win) .ph-chip{width:20px;height:20px;overflow:visible}.bk-crowd .page:not(.os-ded) :is(.ph-over,.ph-win) .ph-chip::before{font-size:15px}.bk-crowd .page:not(.os-ded) :is(.ph-over,.ph-win) .ph-chip::after{content:"";position:absolute;inset:-6px}}

@@ -2944,7 +2944,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .night-book .page:has(img[src*="best-loser/p11"]) .wt{--room:.18}.night-book .page.wide-l:has(img[src*="goodnight/p2"]) .wt{--room:.42}.bk-disappear .page.wide-r:has(img[src*="/d8"]) .wt{--room:.16}
 .bk-doctor-now .page.wide-l:has(img[src*="/r12"]) .wt{--room:.23}.bk-half-of .page.wide-r:has(img[src*="/h2"]) .wt{--room:.235}.bk-own-room .page.wide-r:has(img[src*="/r3"]) .wt{--room:.18}
 .bk-our-bed .page:has(img[src*="/y1."]) .wt{--room:.21}.bk-our-bed .page.page.wide-r:has(img[src*="/y11."]) .wt.wt{--room:.15;left:50%;top:4%}
-.bk-museum .page:has(img[src*="/heap"]) .wt{--room:.235}
+.bk-museum .page:has(img[src*="/heap"]) .wt.wt{--room:.29;top:19.5%}
 .bk-museum:not(.ppg,.ppg *) .page.page:has(img[src*="/room-two."]) .wt.wt{top:22.5%;--room:.465}
 .bk-peanut.big-words .spread .page.page:has(img[src*="/p14."]) .wt.wt{top:2.5%}.bk-peanut.big-words .spread .page.page:has(img[src*="/p14."]) p.pr-k.pr-k.pr-k{font-size:1.95em}
 .night-book .page.wide-l:has(img[src*="slowpoke/a17-"]) .wt{--room:.33}.night-book .page.page.wide-l:has(img[src*="slowpoke/a17-"]) .wt.wt{left:54%;right:2%;top:5%}.night-book .page.wide-r:has(img[src*="slowpoke/a8-"]) .wt{--room:.3}
@@ -3013,5 +3013,12 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .book .spread.shut.shut{background:none;border-color:transparent;box-shadow:none;overflow:visible}.spread.shut::after{display:none}
 .shut-bk{grid-column:1/-1;justify-self:center;position:relative;width:50%;aspect-ratio:1/1;border-radius:5px 2px 2px 5px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.14),0 16px 28px -14px rgba(20,25,60,.6)}.shut-bk>.page{width:100%;height:100%}
 .shut-bk::after{content:"";position:absolute;inset:0 0 0 auto;width:5%;z-index:9;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(0,0,0,.05) 40%,rgba(0,0,0,.22) 48%,rgba(255,255,255,.12) 60%,rgba(0,0,0,.16))}
-.shut-bk .cb-logo{position:absolute;right:8%;bottom:5.5%;width:15.5%;z-index:8;color:#2b1a12}:is(.bk-coming-this-way,.bk-crowd) .shut-bk .cb-logo{color:#fdf0d3}.bk-youre-welcome .shut-bk .cb-logo{right:20%}.bk-do-it .shut-bk .cb-logo{--ck:#fff}
+.shut-bk .cb-logo{position:absolute;right:8%;bottom:5.5%;width:15.5%;z-index:8;color:#2b1a12}:is(.bk-coming-this-way,.bk-crowd) .shut-bk .cb-logo{color:#fdf0d3}.bk-youre-welcome .shut-bk .cb-logo{right:20%}.bk-do-it .shut-bk .cb-logo{--ck:#fff}.bk-museum .shut-bk .cb-logo{color:#26334d}
 .bk-true-kid .page:has(.lay-on[src*="/in-"]) :is(.ph-over,.ph-win) .ph-chip{inset:7px 7px auto auto!important;transform:none;font-size:0!important;width:26px;height:26px;min-width:0!important;padding:0!important;display:grid;place-items:center;z-index:9}.bk-true-kid .page:has(.lay-on[src*="/in-"]) :is(.ph-over,.ph-win) .ph-chip::before{content:"+";font-size:18px;line-height:1}
+/* The Museum: the gold frames lie on the drawn child */
+.bk-museum .page.img-page .lay-box .lay-on:is([src$="/room-leaf-fr.webp"],[src$="/room-two-fr.webp"],[src$="/room-three-fr.webp"],[src$="/upside-down-fr.webp"]){z-index:7}.bk-museum .page .wt{z-index:9}
+.bk-museum .page:has(.lay-on[src*="/in-"]) :is(.ph-over,.ph-win) .ph-chip{inset:7px 7px auto auto!important;transform:none;font-size:0!important;width:26px;height:26px;min-width:0!important;padding:0!important;display:grid;place-items:center;z-index:9}.bk-museum .page:has(.lay-on[src*="/in-"]) :is(.ph-over,.ph-win) .ph-chip::before{content:"+";font-size:18px;line-height:1}
+.bk-museum .page .kd-chip{font-size:0;width:26px;height:26px;padding:0;display:grid;place-items:center}.bk-museum .page .kd-chip::before{content:"+";font-size:18px;line-height:1}
+/* a picture with a hole in it covers its whole page, also where the page isn't exactly square (print has a little more height than width) */
+.page.img-page .lay-box .lay.lay-on:is([src$="/room-leaf-fr.webp"],[src$="/room-two-fr.webp"],[src$="/room-three-fr.webp"],[src$="/upside-down-fr.webp"],[src$="/close-fr.webp"],[src$="/again-fr.webp"],[src$="/screen-fr.webp"],[src$="/photo-fr.webp"],[src$="/strike.webp"]){height:100%;top:0}.bk-museum:not(.ppg,.ppg *) .page.page .wt p.rd.rd{font-size:.86em}.bk-museum .page.page .wt p.bk-say{font-size:.72em!important}
+@media (max-width:640px){.bk-museum:not(.ppg,.ppg *) .spread .page.page.page .wt p.plaque.plaque{top:86.8%}}/* on a phone the page is wider than tall, so the plaque sits lower */

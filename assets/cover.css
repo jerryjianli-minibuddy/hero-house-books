@@ -94,3 +94,4 @@
 .kd-top{position:absolute;inset:0;pointer-events:none;z-index:1}.kd-top>svg,.page.img-page .lay-box .kd-top>img,.cv .kd-top>img{position:absolute;inset:0;width:100%;height:100%!important;max-width:none;object-fit:fill;display:block;border:0;border-radius:0;box-shadow:none}
 .cv.bk-youre-welcome .back.drawn p.m{right:1.18in!important}/* in front of the drawn wall, not across its edge */
 .cv.bk-true-kid .back.drawn .cb-logo{color:#17262e}/* on the light studio floor */
+.cv.bk-museum .back.drawn{color:#26334d}.cv.bk-museum .back.drawn .say p{font-family:"Source Serif 4",serif;font-size:.23in}/* dark words and logo on the cream wall */

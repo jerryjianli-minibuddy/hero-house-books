@@ -1174,6 +1174,8 @@ a{color:var(--brand)}
 .p-cta-row .btn{justify-content:center}
 .p-sub-ctas{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px}
 .p-sub-ctas a{color:var(--ink);font-weight:600;text-underline-offset:4px}
+.p-sub-ctas button{border:0;padding:0;background:none;font:inherit;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.sz+.tb{margin-top:-28px}.tb{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.tb .notice{margin:0}
 .p-extras-h{font:600 13px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:6px 0 -8px}
 .why{border-left-color:var(--sun);font-family:var(--display);font-size:20px;line-height:1.45}
 .how li{border:0;background:var(--cream)}

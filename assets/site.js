@@ -324,6 +324,12 @@ function vars(g,given){
     const comma=t=>/[.]$/.test(t)?t.slice(0,-1)+",":t;
     [1,2,3].forEach(i=>{const p=picks[i-1].trim().replace(/[.!\s]+$/,""),low=p.charAt(0).toLowerCase()+p.slice(1),t=T[p]||["{KID}: "+p.toUpperCase(),"This one is very rare. It has only happened once.","Who did it?","Read the sign on the building.","empty"],s=k(t[0]);
       Object.assign(o,{["N"+i]:low,["S"+i]:s,["S"+i+"Fit"]:s.length>40?"s2":s.length>24?"s1":"",["T"+i]:k(t[1]),["Q"+i]:k(t[2]),["A"+i]:k(comma(t[3])),/* with a photo there is no cushion, so nobody asks about the thing on it */["P"+i]:k(t[5]||t[2]),["B"+i]:k(comma(t[6]||t[3])),["C"+i]:t[4]});});
+    /* a room without a photo: the drawn child in the frame, and the thing beside them where they can't hold it */
+    const MR={"A sport, a goal, a big game":["ball","park"],"Baking or cooking":["cook","kitchen"],"A friend":["wave","park"],"Riding a bike or a scooter":["helmet","park"],"Swimming":["towel","pool"],"Reading a long book":["read","room"],"Music":["cheer","stage",1],"Being in a show":["stage","stage"],"Drawing or making things":["paint","room"],"A pet":["hips","park",1],"A new baby":["sit","room",1],"A big trip":["suitcase","road"],"Lost teeth":["hips","room",1],"Camping":["hike","road"],"Building with bricks or blocks":["sit","room",1],"A new school or class":["wave","road",1],"Something hard":["cheer","road"]};
+    if(g.kidAt){const used={},put=(i,n,sp,c,x,y,w,wy,ww)=>{const e="!r"+i,k=c[0];return {["R"+n]:`in-${c[1]} ${x} ${y} ${w}${e}`,["K"+n]:g.kidAt[sp+(c[2]?"l":"")][k]+e,["O"+n]:c[2]?`t-${o["C"+i]} ${wy} ${ww}${e}`:""};};
+      [1,2,3].forEach(i=>{let c=MR[picks[i-1].trim().replace(/[.!\s]+$/,"")]||["cheer","burst"];if(used[c[0]]&&!c[2])c=[["hips","cheer","wave"].find(n=>!used[n]),c[1]];used[c[0]]=1;
+        Object.assign(o,i===1?put(1,1,"r1",c,104,72,84,"147.5 64",'13 14'):i===2?put(2,2,"r2",c,17,72,84,"59 62","13 13"):{...put(3,3,"r3",c,101,69,84,"147 63.5","19 20"),...put(3,"u","up",c,99,70,84,"145 64.5","19 20")});});
+      o.Kd=g.kidAt.door.wave+"!now";o.Kt=g.kidAt.tour.run;}
     Object.assign(o,gp(),{KID:o.Kid.toUpperCase(),TitleFit:Math.max(...o.Kid.split(" ").map(w=>w.length))>9?"s1":"",KidFit:o.Kid.length>12?"s2":o.Kid.length>8?"s1":"",...ruleSign(String(o.Rule||"").trim()),WhenText:!o.When||o.When==="This year"?'"This year," said Mr. Plunk. "Before lunch."':`"${o.When}," said Mr. Plunk.`});}
   /* The {Kid} Parade: what the goose shouts for each float. Two versions, so no two floats in a row start with "Here comes". Everything in them is true because the family picked the float. */
   if(g.id==="kid-parade"){const T={"A lost tooth":["tooth","Here comes the tooth!","Please don’t touch the tooth!","Is that a tooth? It’s a tooth!","Nobody touch it!"],
@@ -1584,7 +1590,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12281130",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12281214",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1595,7 +1601,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12281130`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12281214`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

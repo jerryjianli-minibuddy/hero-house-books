@@ -26,8 +26,8 @@ A sport that isn't in `SPORTS` keeps the older pages, with photos only. One page
 
 - The jersey number is optional: answer spot `j` + player number, one or two digits, `HHPlayers.digits` cleans it. `shirt()` puts it under the team name, which moves up and gets smaller. Families can type it on their own page too (`team-link.js`, `shop/src/teams.js`).
 - On the screen (`c.own.live`) every head can be tapped, also one with a photo: `.pl-re` with a small camera, opens the photo window with "Take this photo out". Nothing of that prints.
-- Player n has the same body in the team picture and on their own page: number n in `pose` (more than 15 players stand in three rows and use `pack`). The sixth is the catcher or goalie, because Zoe in our example talks about it.
-- Arms and legs take their color from the face photo (`tan` in `heads.js`); without a photo they keep one middle tone.
+- Player n has the same body in the team picture and on their own page: number n in `pose`, in every team size. The sixth is the catcher or goalie, because Zoe in our example talks about it.
+- Arms and legs take their color from the face photo (`skin` in `heads.js`; the numbers for our made-up faces in `FACES` come from the same function); without a photo they keep one middle tone.
 - Very wide hair makes the head a little smaller (`WIDE`), and the head stands in the middle of its place, off the words and off the trimmed edge (`off` in `album()`). After a new pose, print a team of all wide heads (`g2`) and look.
 - The number of players stands under the open book (`HHTeam.count`) and on top of the players' cards (`HHTeam.many`). Both change the same answer, `Size`.
 
@@ -38,3 +38,5 @@ Every sport is its own book with its own page in the shop (Jian, Dec 26, 2026: "
 A new sport: draw and cut it as above, add its line in `gifts.js`, its `book.js`, its `gifts/<id>.html`, the script tag in `start.html`, `join.html` and `team.html`, the style in `tools/print/print.html`, the id in `shop/src/teams.js` (`BOOKS`), its place on the `coach` shelf and in `assets/advisor.js`. Then `node tools/mockup/sport-cards.mjs <id>` makes its shop picture. Take `draft:true` away when all of that is looked at.
 
 Sports we don't have: the "Request a sport" form on the coach shelf, sent like every other message.
+
+Softball uses the baseball bodies; only the one that holds a ball has its own file (`bb7` = `bb6` with a yellow ball).

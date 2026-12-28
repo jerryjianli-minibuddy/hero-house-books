@@ -52,7 +52,7 @@ const sportBook=x=>{const G=x.guest,sky={outside:["Practices in the rain","Three
   const ph=(slot,cap,alt)=>({t:"photo",src:null,slot,cap,alt});
   const b={title:"Thank You, {Coach}",team:true,coach:"m1",coachFace:"dan",styles:[["team","Team colors"]],forLine:"For {Coach}",madeBy:"the {Season} {Team}",players:x.players,
    before:[
-    [{t:"back",quote:x.said,who:"{Coach}, every game"},{t:"cover",art:null,by:"From the {Season} {Team}",alt:"{Coach} with two players"}],
+    [{t:"back",quote:x.said,who:"{Coach}, every game"},{t:"cover",art:null,by:"From the {Season} {Team}",alt:"{Coach}"}],
     [{t:"title",sub:"From the {Season} {Team}"},{t:"note",lines:["You gave {Count} kids a season.","This is what they did with it."]}],
     [ph(0,"Paying attention","Two players"),{t:"qa",k:"first",q:"The first practice",a:"{Gag} You looked at all of it and said, good, we’re all here."}],
     [{t:"qa",k:"said",big:true,said:true,q:"What {Coach} always said",a:x.said},ph(1,"Every game","{Coach}")],
@@ -73,13 +73,13 @@ const sportBook=x=>{const G=x.guest,sky={outside:["Practices in the rain","Three
 /* ---------- the spots ---------- */
 const PH={chip:"Your photo"};
 function spots(book){const S={cover:[],team:[],season:[],last:[]};let ph=0;const W={opt:true,open:true};
-  const K=kind(book),U=uOf(K);if(K.toon)S.team.push({k:"h0",n:0,max:3,opt:true,hide:true,name:"The cartoon coach",note:"",def:book.coach||""},{k:"f0",n:0,ratio:1,inch:3.5,aim:"head",art:true,...PH,src:null,name:"{Coach}’s face",note:"Facing the camera, with all the hair in the picture. It goes on the cartoon coach."});
+  const K=kind(book),U=uOf(K);if(K.toon)S.team.push({k:"h0",n:0,max:3,opt:true,hide:true,name:"The cartoon coach",note:"",def:book.coach||""},{k:"f0",n:0,ratio:1,inch:3.5,aim:"head",art:true,...PH,chip:"Coach’s photo",src:null,name:"{Coach}’s face",note:"Facing the camera, with all the hair in the picture. It goes on the cartoon coach."});
   for(let n=1;n<=maxOf(K);n++){const d=book.players[n-1]||[];
     if(K.toon)S.team.push({k:"h"+n,n,max:3,opt:true,hide:true,name:"Cartoon head",note:"",def:d[4]||""},{k:"j"+n,n,max:2,...W,name:NUM[3],note:NUM[4],def:WORN[(n-1)%WORN.length]});
     if(K.photo)S.team.push({k:"f"+n,n,...K.photo,art:true,...PH,src:d[0]&&book.pics!=null?book.pics+"p"+n:null,name:`${U.cap} ${n}’s photo`,note:K.aim?"One kid, facing the camera, with all the hair in the picture. No photo? Pick a cartoon head instead.":"Leave it out and the page has a big first letter instead."});
     K.keys.forEach((f,i)=>S.team.push({k:f[0]+n,n,max:f[1],...W,name:f[3],note:f[4],def:d[i]||(f[0]==="t"&&book.kind==="story"?ROLL[n-1]:"")}));}
   book.spreads.flat().forEach(p=>{const A=(g,x)=>{S[g].push(x);return x.k;};
-    if(p.t==="cover"&&p.art!==undefined)p.pk=A("cover",{k:"cover",src:p.art,ratio:book.kind==="home"?1.6:1,inch:book.kind==="home"?8.75:6,must:!K.toon,art:!!K.toon,...PH,...(book.kind==="home"?{box:"8/5"}:{}),name:p.name||"{Coach} on the cover",note:p.note||"With the kids is better than alone. A little messy is fine."});
+    if(p.t==="cover"&&p.art!==undefined)p.pk=A("cover",{k:"cover",src:p.art,ratio:book.kind==="home"?1.6:1,inch:book.kind==="home"?8.75:6,must:!K.toon,art:!!K.toon,...PH,...(book.kind==="home"?{box:"8/5"}:{}),name:p.name||"{Coach} on the cover",note:p.note||(K.toon?"Only if you’d rather have a real photo there than the cartoon coach.":"With the kids is better than alone. A little messy is fine.")});
     if(p.t==="photo"){ph++;p.pk=A("season",{k:"p"+ph,ratio:1,inch:8.75,art:!p.must,must:!!p.must,...PH,src:p.src,name:p.name||(ph===5?"The photo next to {Coach}’s title":`Photo page ${ph}`),note:p.note||(ph===5?"{Coach} when nobody was posing. It fills the whole page.":"It fills the whole page.")});p.wk=A("season",{k:"c"+ph,max:36,...W,name:"The words under it",note:"",def:p.cap});}
     if(p.t==="qa"){p.wk=A("season",{k:p.k,qk:"q"+p.k,max:p.big?90:260,...W,wrap:!!p.said,name:p.qr||p.q,note:p.said?"It goes on the back cover too.":"",def:unq(p.a)});p.qk=A("season",{k:"q"+p.k,max:60,opt:true,hide:true,name:"The question",note:"",def:p.qr||p.q});}
     if(p.t==="stats")p.ks=p.rows.map((r,i)=>A("season",{k:"r"+(i+1),qk:"qr"+(i+1),max:44,...W,name:r[0],note:"",def:r[1]})),p.qs=p.rows.map((r,i)=>A("season",{k:"qr"+(i+1),max:34,opt:true,hide:true,name:"What to count",note:"",def:r[0]}));
@@ -122,8 +122,9 @@ const head=(p,o,c)=>c.own.tap(p.qk,c.own.has(p.qk)?esc(c.own.has(p.qk)):fill(c.o
 /* spots that show the cartoon team until there is a photo: which scene. The team photo is not one of them: it has a frame, so a photo can still be taped in */
 /* who stands in which empty picture: the list turned by so many players, so that the same two don't come twice. In our example of twelve the big game is about Ava, the last one, and she is in p3 */
 const SHIFT={p3:3,p4:6,g1:10,g3:10,g4:1};
+/* odd = the coach alone. On the cover too (Jian, Dec 27: "It should just be coach"); there a tap adds the coach's face, not a picture over the whole cover */
 const EMPTY={cover:1,p1:0,p2:2,p3:4,p4:6,p5:3};
-const shot=(k,src,alt,o,c)=>{const u=c.own.url(k),i=EMPTY[k]===undefined&&!c.own.real&&!src&&/^g\d$/.test(k)?6+2*k.slice(1):EMPTY[k];if(!u&&(c.own.real||!src)&&i!==undefined&&toon(c.book,o)){const l=crew(o,c),co=l.find(x=>x.coach),K0=l.filter(x=>!x.coach),r=K0.length&&(SHIFT[k]||0)%K0.length,K=[...K0.slice(r),...K0.slice(0,r)],s=PL().scene(k==="cover"?[K[0],co,K[2]]:i%2?[co]:K,o.Sport,i);return c.own.photo(k,s,o);}if(u||(src&&!c.own.real))return c.own.photo(k,`<img src="${u?esc(u):c.base+src+".webp"}" alt="${u?"Your photo":esc(fill(alt,o))}">`,o);return c.own.print?"":c.own.photo(k,`<span class="tm-empty"></span>`,o);};
+const shot=(k,src,alt,o,c)=>{const u=c.own.url(k),i=EMPTY[k]===undefined&&!c.own.real&&!src&&/^g\d$/.test(k)?6+2*k.slice(1):EMPTY[k];if(!u&&(c.own.real||!src)&&i!==undefined&&toon(c.book,o)){const l=crew(o,c),co=l.find(x=>x.coach),K0=l.filter(x=>!x.coach),r=K0.length&&(SHIFT[k]||0)%K0.length,K=[...K0.slice(r),...K0.slice(0,r)],s=PL().scene(i%2?[co]:K,o.Sport,i);return c.own.photo(k==="cover"?"f0":k,s,o);}if(u||(src&&!c.own.real))return c.own.photo(k,`<img src="${u?esc(u):c.base+src+".webp"}" alt="${u?"Your photo":esc(fill(alt,o))}">`,o);return c.own.print?"":c.own.photo(k,`<span class="tm-empty"></span>`,o);};
 /* the title, with a short "Coach Dan" kept on one line */
 const named=(b,o)=>{const C=fill("{Coach}",o),F=fill(b.title,o);return b.kind&&C.length<13?F.replace(C,C.replace(/ /g,"\u00a0")):F;};
 const left=c=>c.own.real&&!c.own.print;

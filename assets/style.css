@@ -2905,3 +2905,11 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .hb-pg.tm.tm .tm-grid .ph-chip{width:max(17px,6.5cqw);height:max(17px,6.5cqw);top:1.5cqw;right:1.5cqw}
 /* room for the rounding, or the foot of a full speech bubble was cut off */
 .tm-alt{padding-bottom:1cqw}
+
+/* a birthday book for somebody else's child (assets/gift-link.js) */
+.gl-fill .site-head .nav,.gl-fill .site-head .nav-cta,.gl-fill .offerbar{display:none}.gl-fill .site-head .brand,.tl-body .site-head .brand{margin-block:12px}
+.ga-gift{margin:0;padding-top:10px;border-top:1px solid var(--line);width:100%}.ga-gift .linkish{padding:0;min-height:44px}
+.gl-after{margin-top:18px}
+.gl-two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center}.gl-two>img{width:100%;height:auto;border-radius:16px}
+.gl-steps{margin:0;padding-left:22px;display:grid;gap:10px}.gl-say{min-height:1.5em;font-weight:600;margin:0}.gl-say.bad{color:#a3261c}
+@media(max-width:760px){.gl-two{grid-template-columns:minmax(0,1fr);gap:22px}.gl-two>img{order:-1}}

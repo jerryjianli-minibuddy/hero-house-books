@@ -19,9 +19,10 @@ const dir=path.join(cmd==='shipped'||!arg?PF+'/orders':arg,id||''),status=async 
 const pictures=b=>['bedtime','siblings','gifts','coach'].map(x=>`${PF}/${x}/print-size/${b}`).find(d=>fs.existsSync(d));
 const save=(f,o)=>fs.writeFileSync(f,JSON.stringify(o,null,1));
 
-if(cmd==='list')for(const o of await (await call('')).json())console.log(o.id,o.status.padEnd(9),new Date(o.created).toISOString().slice(0,10),(o.paid/100).toFixed(2),o.items.map(i=>`${i.book} x${i.copies+i.fam}`).join(', '),o.note?`| asks: ${o.note}`:'');
+if(cmd==='list')for(const o of await (await call('')).json())console.log(o.id,o.status.padEnd(9),new Date(o.created).toISOString().slice(0,10),(o.paid/100).toFixed(2),o.items.map(i=>`${i.book} x${i.copies+i.fam}`).join(', '),o.note?`| asks: ${o.note}`:'',o.waiting?'| waiting for the parents\' photo':'');
 if(cmd==='pull'){
   const o=await (await call('/'+id)).json();if(o.cleaned)throw new Error('This family\'s photos and words were already deleted.');
+  if(o.waiting)throw new Error('The parents have not sent the photo yet. Nothing to lay out.');
   fs.mkdirSync(dir,{recursive:true});save(path.join(dir,'shop.json'),o);
   for(const [n,it] of o.items.entries()){
     const d=path.join(dir,'book-'+(n+1)),old=fs.existsSync(path.join(d,'order.json'))?JSON.parse(fs.readFileSync(path.join(d,'order.json'))):{};fs.mkdirSync(path.join(d,'photos'),{recursive:true});

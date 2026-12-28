@@ -106,7 +106,10 @@ function brain(G){
     if(id==="who"){const f=a.photo;Object.keys(a).forEach(k=>{if(k!=="done")delete a[k];});a.done={};if(f)a.photo=f;a.kind0=v;if(!KIND[v])a.who=v;}
     else if(id==="kind"){a.who=v;["from","want","occ","tone","kids"].forEach(k=>{delete a[k];delete a.done[k];});a.kind=v;}
     else a[id]=v;
-    a.done[id]=true;return clean(a);}
+    a.done[id]=true;onDay(a,id);return clean(a);}
+  /* the holidays, when a link named them: the day stays while they go through their list, one person after another */
+  let day="";
+  function onDay(a,id){if(day&&(id==="who"||id==="kind")&&a.who&&a.who!=="memory"&&a.occ===undefined&&occFor(a).some(o=>o[0]===day)){a.occ=day;const q=Q.find(x=>x.id==="occ");if(q.when(a))a.done.occ=true;}}
   const picked=a=>[["need",NEED,3],["bed",BED,2],["hard",HARD,2],["want",WANT[wantSet(a)]||[],3]].map(([k,l,i])=>{const o=l.find(x=>x[0]===a[k]);return o&&o[0]!=="hard"&&{k,o,b:o[i],say:i===3?o[2]:o[1]};}).filter(Boolean);
   function score(g,a){
     let s=0;const why=[],warn=[],P=picked(a),hit=P.filter(p=>p.b[g.id]),n=a.who==="sibs"?a.count||3:0,sb=SIBS[g.id];
@@ -216,7 +219,7 @@ function brain(G){
     if(a.done.look)r.push(["look",[a.skin&&`${a.skin} skin`,a.hair&&`${a.hair.toLowerCase()} hair`,a.color&&a.color.toLowerCase()].filter(Boolean).join(", ")||"Look skipped"]);
     ["need","bed","hard","from","kids","want","occ","sport","tone"].forEach(k=>{if(!a.done[k])return;const q=Q.find(x=>x.id===k);if(k==="kids"){r.push([k,[a.kid,a.kidAge].filter(x=>x!==undefined&&x!=="").join(", ")||"No name yet"]);return;}r.push([k,lab(q.opts(a),a[k])||"Doesn't matter"]);});
     return r;}
-  return {Q,asked,next,set,clean,rank,pick,given,read,take,said,LOOK,SW,MON,ageOf,yearOf,monthsTo,fresh:()=>({done:{}})};
+  return {Q,asked,next,set,clean,rank,pick,given,read,take,said,LOOK,SW,MON,ageOf,yearOf,monthsTo,fresh:()=>({done:{}}),get day(){return day;},set day(d){day=OCC.some(o=>o[0]===d)?d:"";}};
 }
 window.HHBrain=brain;
 
@@ -225,7 +228,7 @@ const host=typeof document!=="undefined"&&document.getElementById&&document.getE
 const P=window.HHPrint,S=P.site,G=S.G,PH=window.HHPhotos,B=brain(G),esc=S.esc,root=S.root,STASH="_helper",KEY="hh-helper";
 let a=B.fresh(),back=null,heard="",shown=false,face=null,job=0;
 const quiet=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const keep=()=>{try{sessionStorage.setItem(KEY,JSON.stringify({a,shown}));}catch(e){}};
+const keep=()=>{try{sessionStorage.setItem(KEY,JSON.stringify({a,shown,day:B.day}));}catch(e){}};
 const given=g=>B.given(g,a,S.mapTo);
 const v=(/\?v=\d+/.exec((document.querySelector('script[src*="advisor.js"]')||{}).src||"")||[""])[0];
 /* a finished layout is a file of its own: fetched only when its book is opened here */
@@ -321,7 +324,8 @@ async function results(scroll=true){
     <div class="ad-open" id="ad-open"></div>
     ${r.length>1?`<div class="ad-rest"><h3>All ${n}, best fit first</h3><div class="ad-cards" id="ad-cards"></div>${r.length>all?`<button type="button" class="btn ghost" data-do="more">Show ${r.length-all} more</button>`:""}</div>`:""}
     <div id="ad-pack"></div><div id="ad-coupon"></div>
-    <p class="ad-end"><button type="button" class="linkish" data-do="restart">Start over</button> or <a href="${root}index.html#gifts">see every book</a></p></section>`;
+    ${B.day?`<div class="ad-row"><button type="button" class="btn ghost" data-do="restart">Next person on my list</button></div>`:""}
+    <p class="ad-end">${B.day?"":`<button type="button" class="linkish" data-do="restart">Start over</button> or `}<a href="${root}index.html#gifts">${B.day?"See":"see"} every book</a></p></section>`;
   if(scroll){host.scrollIntoView({behavior:quiet?"auto":"smooth",block:"start"});document.getElementById("ad-h").focus({preventScroll:true});}
   await PH.swap(STASH,[FACE]);if(me!==job)return;face=PH.get("ded")||face;await spread(r.map(x=>x.g));if(me!==job)return;
   cards();pack();if(window.HHCoupons&&a.who!=="memory"){const [y,m]=a.who==="child"?[a.bY,a.bM]:[a.kidY,a.kidM];HHCoupons.mount(document.getElementById("ad-coupon"),y&&m?`${y}-${String(m).padStart(2,"0")}`:"");}await open(r[0],false);}
@@ -384,6 +388,9 @@ host.addEventListener("input",e=>{const f=e.target.closest("[data-say]"),p=f&&f.
   if(occ){const F={birthday:["child","need","birthday"],baby:["baby"],graduation:["child","need","school"],schoolyear:["child","need","school"],anniversary:["partner","occ","anniversary"],valentines:["partner","occ","valentines"],mothers:["parent","","","mom"],fathers:["parent","","","dad"],grandparent:["grand"],retirement:["work","occ","retirement","coworker"],teacher:["teach"],pet:["pet"],memorial:["memory"]}[occ];
     if(F){B.set(a,"who",F[0]);if(F[3])B.set(a,"kind",F[3]);if(F[1]){a[F[1]]=F[2];a.done[F[1]]=true;}else if(occ==="mothers"||occ==="fathers"){a.occ=occ;a.done.occ=true;}}}
   else if(old&&old.a&&old.a.done){a=old.a;}
+  if(occ==="holidays"||!occ&&old&&old.day){B.day=occ||old.day;const T=document.querySelector(".ad-intro");if(T){T.querySelector(".eyebrow").textContent="Christmas and Hanukkah gifts";T.querySelector("h1").textContent="Who's on your list?";T.querySelector(".lede").textContent="Take them one person at a time. A few quick questions, most of them one tap, and you'll see the books that fit, with their name in them. When one is done, go on to the next.";}}
+  /* back from a book's page, their answers are still there instead of a fresh start */
+  if(occ)history.replaceState(history.state,"",location.pathname+location.hash);
   if(!face)delete a.photo;else if(a.who)a.photo=true;
   if(old&&old.shown&&!occ)results(false);else render();})();
 })();

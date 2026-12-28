@@ -122,8 +122,16 @@ def wood(im):
     for box, seed in (((330, 1100, 560, 1290), (430, 1190)), ((760, 1100, 990, 1290), (860, 1190))):
         q = light[box[1]:box[3], box[0]:box[2]].copy(); cv2.floodFill(q, None, (seed[0] - box[0], seed[1] - box[1]), 128); m[box[1]:box[3], box[0]:box[2]] &= cv2.dilate((q == 128).astype(np.uint8), np.ones((5, 5), np.uint8)) == 0
     a[m, :3] *= (.86, .84, .82); return Image.fromarray(a.astype(np.uint8))
+def back_of_chair(im):
+    """the back of the chair goes on behind the head, for a narrow chin"""
+    c = Image.open(f'{KID}/highchair.png').convert('RGBA'); b = c.getbbox(); H = round(74 * U); z = H / (b[3] - b[1]); m = round(H * .04); s = 3; q = lambda x, y: ((x - b[0]) * z + m, (y - b[1]) * z + m)
+    top = [(330 + 13 * i, 575 + 34 * (abs(330 + 13 * i - 655) / 325) ** 2) for i in range(51)]; t = Image.new('RGBA', (im.width * s, im.height * s)); d = ImageDraw.Draw(t); v = lambda l: [(x * s, y * s) for x, y in (q(*k) for k in l)]
+    x, y = map(round, q(384, 690)); wood_ = im.convert('RGB').getpixel((x, y)); d.polygon(v(top + [(990, 768), (320, 768)]), fill=wood_ + (255,)); d.line(v(top), fill=INK, width=round(7 * z * s)); t = t.resize(im.size, Image.LANCZOS)
+    a = np.asarray(t).copy(); x0, y0 = map(round, q(655 - 70, 700)); x1, _ = map(round, q(655 + 70, 700)); a[y0:, x0:x1, 3] = 0  # the neck stays open for the color of the skin
+    e = Image.new('L', im.size, 0); ImageDraw.Draw(e).ellipse((*q(330, 5), *q(985, 806)), fill=255); a[..., 3] = np.minimum(a[..., 3], np.asarray(e)); t = Image.fromarray(a); t.alpha_composite(im); return t
 for n in ('swaddle', 'tummy', 'sit', 'wave', 'clap', 'highchair', 'crawl', 'stand', 'carried'):
-    im, KP[n], up = piece(f'{KID}/{n}.png', 74 * U, big=BIG, recolor=wood if n == 'highchair' else None); save(im, 'kid-' + n)
+    im, KP[n], up = piece(f'{KID}/{n}.png', 74 * U, big=BIG, recolor=wood if n == 'highchair' else None); save(back_of_chair(im) if n == 'highchair' else im, 'kid-' + n)
+    if n == 'highchair': KP[n].pop('kidTop', None); up = None  # the whole chair is behind the head
     if up: save(up, f'kid-{n}-top')
 def chair(col):
     """the same high chair for any other food: a plain bib, and a few round bits on the tray"""
@@ -140,15 +148,15 @@ def chair(col):
         im.alpha_composite(l.resize((340, 130), Image.LANCZOS), (480, 1160)); return wood(im)
     return go
 for n, c in FOOD.items():
-    k = 'highchair-' + n; im, KP[k], up = piece(f'{KID}/highchair.png', 74 * U, big=BIG, recolor=chair(c)); save(im, 'kid-' + k)
-    if up: save(up, f'kid-{k}-top')
+    k = 'highchair-' + n; im, KP[k], up = piece(f'{KID}/highchair.png', 74 * U, big=BIG, recolor=chair(c)); save(back_of_chair(im), 'kid-' + k)
+    KP[k].pop('kidTop', None)
 def at(n, mid, y, h):
     """the line for `on`: the whole figure in the middle at `mid`, not only its head"""
     k = KP[n]; H = h / (1 - 2 * k['foot'] / 100); return f"kid-{n} {mid - H * k['asp'] / 2 + H * (k['kid'][0] + k['kid'][2]) / 200:.1f} {y} {h}"
-AT = {'first': at('swaddle', 49.6, 74, 30), 'lie': at('swaddle', 45, 81, 42), 'eat': at('highchair', 49, 85.4, 58), 'now': at('stand', 60.5, 85.4, 58),
-  'a': {'tummy': at('tummy', 64, 82, 32), 'sit': at('sit', 64, 83, 45)},
+AT = {'first': at('swaddle', 49.6, 79.3, 30), 'lie': at('swaddle', 45, 81, 42), 'eat': at('highchair', 49, 85.4, 58), 'now': at('stand', 60.5, 85.4, 58),
+  'a': {'tummy': at('tummy', 65, 83, 43), 'sit': at('sit', 64, 83, 45)},
   'b': {n: at(n, 45, 84, 51) for n in ('sit', 'wave', 'clap')},
-  'move': {'crawl': at('crawl', 48.5, 83, 55), 'tummy': at('tummy', 48.5, 82, 39), 'sit': at('sit', 48.5, 83, 56), 'stand': at('stand', 58, 85.6, 60), 'carried': f"kid-carried {83.4 - (lambda H, k: H * (k['asp'] - k['foot'] / 100 - (k['kid'][0] + k['kid'][2]) / 200))(62 / (1 - 2 * KP['carried']['foot'] / 100), KP['carried']):.1f} 82.5 62"}}
+  'move': {'crawl': at('crawl', 48.5, 83, 55), 'tummy': at('tummy', 48.5, 83.5, 52), 'sit': at('sit', 48.5, 83, 56), 'stand': at('stand', 58, 85.6, 60), 'carried': f"kid-carried {83.4 - (lambda H, k: H * (k['asp'] - k['foot'] / 100 - (k['kid'][0] + k['kid'][2]) / 200))(62 / (1 - 2 * KP['carried']['foot'] / 100), KP['carried']):.1f} 82.5 62"}}
 
 def child(page, name, pose, x, y, h, over=None, flip=False):
     im, KIDS[name], up = lay(page, f'{KID}/{pose}.png', x * U, y * U, h * U, flip=flip, big=BIG)
@@ -161,7 +169,7 @@ fr = cover(True); r = room('room-low'); q = r.height; b = r.crop((round((r.width
 p = Image.new('RGBA', (PX, PX), (60, 30, 30, 255)); p.paste(b, (round(C['x'] * U), round(C['y'] * U) - b.height)); child(p, 'cover', 'crawl', 52, 83, 33, over=fr)
 # the face under the couch: the largest baby in the book, on the right page, with the two mice in front
 g = get('gap-fr').resize((PX * 2, PX), Image.LANCZOS); r = room('room-low'); r = r.crop((0, round(r.height * .09), round(r.width * .91), r.height)).resize((PX * 2, PX), Image.LANCZOS).convert('RGBA')
-e = Image.new('L', (PX * 2, PX), 0); ImageDraw.Draw(e).ellipse([v * U for v in (126.6, 38.3, 159.4, 80)], fill=255); e.paste(0, (0, round(67.5 * U), PX * 2, PX)); r.paste((178, 203, 165), (0, 0), e)  # the back goes on behind a small head
+e = Image.new('L', (PX * 2, PX), 0); ImageDraw.Draw(e).ellipse([v * U for v in (125, 36.5, 161, 84)], fill=255); e.paste(0, (0, round(70 * U), PX * 2, PX)); r.paste((178, 203, 165), (0, 0), e)  # the back goes on behind a small head
 child(r, 'k-gap', 'look-under', 143, 84, 60, over=g)
 # the back cover: the same couch from the other side. The outer 7.5 fold around the board, and the logo stands at 75 to 88, 81 to 89
 b = room('couch-front').resize((PX, PX), Image.LANCZOS).convert('RGBA'); e = Image.new('L', (100, 100), 0); ImageDraw.Draw(e).ellipse((66, 73, 110, 100), fill=165)

@@ -2983,3 +2983,11 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 @media(max-width:640px){.page.has-kid .lay-box .kd-cam{display:none}}
 /* Coming This Way on a phone: a smaller plus, so it stays off the baby in the small openings; the finger still has the whole old size */
 @media(max-width:640px){:is(.bk-coming-this-way .page .ph-over,.bk-coming-this-way .page .ph-win) .ph-chip{width:20px;height:20px;overflow:visible}:is(.bk-coming-this-way .page .ph-over,.bk-coming-this-way .page .ph-win) .ph-chip::before{font-size:15px}:is(.bk-coming-this-way .page .ph-over,.bk-coming-this-way .page .ph-win) .ph-chip::after{content:"";position:absolute;inset:-6px}}
+/* But Why: the photo button is only a plus in the upper right corner, never on the child or Hedgehog */
+.bk-but-why .page:not(.os-ded) :is(.ph-over,.ph-win) .ph-chip{inset:7px 7px auto auto!important;transform:none;font-size:0!important;width:26px;height:26px;min-width:0!important;padding:0!important;display:grid;place-items:center;text-indent:0}
+.bk-but-why .page:not(.os-ded) :is(.ph-over,.ph-win) .ph-chip::before{content:"+";font-size:18px;line-height:1}
+@media(max-width:640px){.bk-but-why .page:not(.os-ded) :is(.ph-over,.ph-win) .ph-chip{width:20px;height:20px;overflow:visible}.bk-but-why .page:not(.os-ded) :is(.ph-over,.ph-win) .ph-chip::before{font-size:15px}.bk-but-why .page:not(.os-ded) :is(.ph-over,.ph-win) .ph-chip::after{content:"";position:absolute;inset:-6px}}
+/* the child stands behind the sleeping Hedgehog, also with the raised arm; and no little camera half behind an arm */
+.bk-but-why .page.img-page .lay-box .lay-on[src*="asleep-on-book"]{z-index:7}.bk-but-why .page .kd-cam{display:none}
+.bk-but-why .page:not(.os-ded) .ph-over[data-ph="p2"] .ph-chip{inset:-2cqw -16cqw auto auto!important}
+.bk-but-why .page .kd-chip{font-size:0;width:26px;height:26px;padding:0;display:grid;place-items:center}.bk-but-why .page .kd-chip::before{content:"+";font-size:18px;line-height:1}

@@ -258,6 +258,9 @@ function vars(g,given){
       R=picks.slice(0,2).map(t=>T[t]||own(t));if(R[0][5]===R[1][5])R[1]=Object.assign([],R[1],{5:R[0][5]==="mint"?"butter":"mint"});
     const ask=String(o.Ask||"").trim()||g.fields.find(f=>f.k==="Ask").def,A=String(o.Answer||"").trim(),cm=t=>t.replace(/\.$/,",");
     R.forEach((r,i)=>{const n=i+1;Object.assign(o,{["P"+n]:cap(picks[i]),["p"+n]:r[0],["B"+n]:cm(r[1]),["C"+n]:r[2],["D"+n]:cm(r[3]),["A"+n]:r[4],["G"+n]:r[5],["I"+n]:r[6]});});
+    /* the drawn child in the two picture frames; where a dog or a car is needed, the frame keeps Hedgehog's note */
+    const KD={"Putting on a jacket":["jacket","jacket"],"In a puddle":["puddle","puddle"],"In the snow":["snow","snow"],"Full of sand":["more","sand"],"With a lot of spaghetti":["spoon","spoon"]};
+    [["p1","in-# 131 82.1 56","frame"," 122 91 74!p1"],["p2","in-# 125.7 88.2 48.2","frame-behind"," 118 95.7 63.6!p2"]].forEach((f,i)=>{const n=i+1,k=g.kidAt&&KD[picks[i]];Object.assign(o,{["W"+n]:k?f[1].replace("#",k[1])+"!"+f[0]:"",["V"+n]:f[2]+(k?"":"-empty")+f[3],["H"+n]:k?g.kidAt[f[0]][k[0]]+"!"+f[0]:""});if(k)o["I"+n]="\u00a0";});
     const two=(t,m=11)=>t.split(" ").reduce((l,w)=>{const e=l[l.length-1];if(e&&(e+" "+w).length<=m)l[l.length-1]=e+" "+w;else l.push(w);return l;},[]).join("|");/* short lines, so all of it is written in one size */
     Object.assign(o,{FrFit:(o.Kid+o.Friend).length>24?"fr":"",L1:two(R[0][1]),L2:two(R[0][3],13),L3:two(R[1][2]),L4:two(R[1][1]),L6:two(R[1][3]),Ask:cap(ask.replace(/[\s.!?]+$/,""))+"?",PsText:A?`<p class="hand ps${A.length>40?" long":""}">P.S. ${esc(A)}</p>`:""});o.TtlFit=Math.max(...o.Kid.split(/[\s-]+/).map(x=>x.length))>9?"long":"";o.AskFit=o.Ask.length>56?"s2":o.Ask.length>34?"s1":"";}
   /* And the Crowd Goes Wild for {Kid}: a line for Buck and one for Linda for each highlight, the thing that went wrong, and the quiet one */
@@ -1569,7 +1572,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12280938",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12281011",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1580,7 +1583,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12280938`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12281011`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

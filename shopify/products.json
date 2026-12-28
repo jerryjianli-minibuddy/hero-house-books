@@ -5449,6 +5449,65 @@
   }
  },
  {
+  "handle": "not-a-rex",
+  "input": {
+   "title": "Pepper Is Not a Rex",
+   "handle": "not-a-rex",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "dog",
+    "puppy",
+    "pet gift",
+    "new puppy",
+    "birthday",
+    "kids",
+    "children",
+    "book"
+   ],
+   "descriptionHtml": "<p>There's a new puppy, and everybody has a name for him. They call it across a whole field, very loudly. The only one who knows the right name is your child, and it takes a whisper.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 3 to 6</strong></p><h3>How it works</h3><ol><li><strong>Tell us who's in it.</strong> Your child, the dog, and what you call everybody who was wrong about the name.</li><li><strong>Add one photo.</strong> Your child with the dog. It hangs on the refrigerator in the story.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud</li><li>Three wrong names to shout and one right one to whisper</li><li>One ear that goes up</li><li>Your own photo, in a frame on the refrigerator</li><li>A field so big that nobody says anything for two pages</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $6.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Does the dog look like ours?</strong><br>For now the puppy is golden, and the real one is in the photo on the refrigerator. Other coats are being drawn.</p><p><strong>What if our dog really is called Rex?</strong><br>Then the others shout something else. We thought of that.</p><p><strong>Is the puppy ever in danger?</strong><br>For one page there's an open gate, and your child is the one standing next to it. Nobody gets out, and Grandpa shuts it.</p><p><strong>Does the child look like mine?</strong><br>You pick girl or boy and the family's skin. The girl has a brown ponytail, the boy has short brown hair, and the photo is really your child.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Pepper Is Not a Rex, a new puppy book | Chimney Books",
+    "description": "A funny personalized book for a child with a dog. Everybody shouts a name for the puppy, and nobody asks the child who has the right one. See it all free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/not-a-rex.webp",
+     "alt": "The book Pepper Is Not a Rex: on its yellow cover a girl in a red sweater holds a golden puppy, between three speech balloons with crossed-out names.",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "clover-happy",
   "input": {
    "title": "How to Tell If Clover Is Happy",

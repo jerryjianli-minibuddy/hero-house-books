@@ -3,11 +3,13 @@
 // order.json: {"book":"goat-reason","lang":"en","answers":{"Kid":"Nora","Tuck":"Mom",...},"img":"print-pictures/goat-reason"}
 // "photos" (optional): {"wall":{"src":"photos/1.jpg","crop":{"x":0,"y":0.1,"w":1,"h":0.6,"rot":0}}} and "words": {"ded":"For Nora..."}. HHPhotos.order() on the site gives both.
 // "img" (optional) is a folder of print-size pictures with the same names as the web ones. Exit code 0 = ready, 2 = needs a person.
-// Needs puppeteer-core and @sparticuz/chromium; set CHROME=/path/to/chrome to use another headless Chrome.
+// The last step shrinks both files to the printer's size (size.mjs).
+// Needs puppeteer-core, pdf-lib and @sparticuz/chromium; set CHROME=/path/to/chrome to use another headless Chrome.
 import puppeteer from 'puppeteer-core';
 import fs from 'fs'; import path from 'path'; import {pathToFileURL,fileURLToPath} from 'url';
 import {spawnSync} from 'child_process'; import vm from 'vm';
 import {addCode,saveWords,codeNotes} from './listen.mjs';
+import {laid,toPrinter} from './size.mjs';
 const [orderPath,out,fonts]=process.argv.slice(2);
 if(!orderPath||!out){console.error('usage: node make-story-book.mjs <order.json> <out dir> [fonts.css]');process.exit(1);}
 const order=JSON.parse(fs.readFileSync(orderPath,'utf8'));addCode(order,orderPath);
@@ -43,13 +45,14 @@ for(const part of ['interior','cover']){
   const p=await b.newPage(),errs=[];let die;const broke=new Promise((_,no)=>{die=no;});broke.catch(()=>{});p.on('pageerror',e=>{errs.push('Page error: '+e.message);die(new Error('The page broke: '+e.message));});
   await p.evaluateOnNewDocument(o=>{window.ORDER=o;},order);
   if(fonts){await p.setRequestInterception(true);p.on('request',r=>/fonts\.(googleapis|gstatic)\.com/.test(r.url())?r.abort():r.continue());}
-  await p.goto(`${tool}?part=${part}${order.lang==='es'?'&lang=es':''}`,{waitUntil:'load',timeout:240000});
+  await p.goto(`${tool}?part=${part}${order.lang==='es'?'&lang=es':''}${part==='cover'&&reports.interior.pages?'&'+new URLSearchParams(laid(reports.interior.pages)):''}`,{waitUntil:'load',timeout:240000});
   if(fonts)await p.addStyleTag({content:fs.readFileSync(fonts,'utf8').replace(/url\((?!data:)([^)]+)\)/g,(m,u)=>`url(${pathToFileURL(path.resolve(path.dirname(fonts),u.replace(/["']/g,''))).href})`)});
   await Promise.race([p.waitForFunction('window.__report',{timeout:240000}),broke]); /* a broken page never reports, so don't wait for it */await p.evaluate(()=>document.fonts.ready);
   const file=`${name} - ${order.book} - ${part}.pdf`;
   await p.pdf({path:path.join(out,file),preferCSSPageSize:true,printBackground:true,timeout:300000});
   const r=await p.evaluate(()=>window.__report);if(errs.length){r.status='needs_you';r.problems.push(...errs);}
   if(shrunk(path.join(out,file))){r.status='needs_you';r.problems.push(`The ${part} was printed a little too small: every page has a white strip on the right and at the bottom`);}
+  if(r.pages)r.inches=await toPrinter(path.join(out,file),part,reports.interior?.pages||r.pages);
   if(part==='interior')await saveWords(p,order,out,order.book,await p.evaluate(()=>window.__title||''));
   reports[part]={file,...r};console.log(part,r.status,r.pages,'pages');await p.close();
 }

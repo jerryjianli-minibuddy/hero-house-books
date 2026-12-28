@@ -1243,7 +1243,7 @@ function refHtml(code){return `<div class="ref-code"><span>Your code</span><b>${
 function editionHtml(g,ed){
   const row=(v,title,sub,add,pic)=>`<label class="pair-opt${ed===v?" on":""}"><input type="radio" name="ed" value="${v}"${ed===v?" checked":""}>${pic||""}<span><b>${title}</b><small>${sub}</small></span><em>${add}</em></label>`;
   return `<legend>Choose the edition</legend>
-   ${row("classic","Classic hardcover","8.5 × 8.5 in with a printed cover.",money(g.price))}
+   ${row("classic","Classic hardcover","8¼ × 8¼ in with a printed cover.",money(g.price))}
    ${row("heirloom","Heirloom edition","Navy linen cover with the title and their name in gold foil on the spine, and a dust jacket with their name on the front. Larger 8.5 × 11 in pages.",money(HEIR),`<span class="linen" aria-hidden="true"><i></i></span>`)}`;
 }
 /* Family Pack: any three books, the first at full price and the other two $10 off each. Three $39.99 books = $99.97, ships free. */
@@ -1603,7 +1603,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12281431",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12281547",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1614,7 +1614,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12281431`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12281547`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }
@@ -1652,7 +1652,7 @@ function gift(){
   ${quiet(g)?"":"</div></details>"}
   ${g.series?`<section class="stack-lg series" id="series"></section>`:""}
   ${full?fullBookHtml(g,given):""}
-  ${g.look&&!full?`<section class="stack-lg look" id="look"><div class="stack"><h2>Look inside</h2><p class="notice">Real page spreads from a sample book. Printed as an 8.5 × 8.5 in hardcover. The family and drawings here are made up.</p></div>
+  ${g.look&&!full?`<section class="stack-lg look" id="look"><div class="stack"><h2>Look inside</h2><p class="notice">Real page spreads from a sample book. Printed as an 8¼ × 8¼ in hardcover. The family and drawings here are made up.</p></div>
    <figure class="look-stage"><img id="look-img" src="${root}assets/look/${g.id}-1.webp" alt="" width="1600" height="800" decoding="async">
     <button type="button" class="look-nav prev" id="look-prev" aria-label="Previous pages">&#8249;</button><button type="button" class="look-nav next" id="look-next" aria-label="Next pages">&#8250;</button></figure>
    <div class="look-bar"><span id="look-count" aria-live="polite"></span><div class="look-thumbs" role="group" aria-label="Choose pages">${Array.from({length:g.look},(_,i)=>`<button type="button" data-i="${i}" aria-label="Pages ${i*2+1} and ${i*2+2}"><img src="${root}assets/look/${g.id}-${i+1}-sm.webp" alt="" loading="lazy"></button>`).join("")}</div></div></section>`:""}
@@ -1719,7 +1719,7 @@ function gift(){
 const UPLOAD={coverWhat:"one drawing",coverBtn:"Add a drawing",coverDone:"Your drawing is on the cover. In a real book we clean it up but never redraw it.",doneAlt:"The same photo with crayon doodles drawn on it",doneSub:"Doodles drawn to fit your picture.",pageSub:"Right next to your child's own words."};
 function fullBookHtml(g,given){
   const base=`${root}assets/books/${g.id}/`,u=Object.assign({},UPLOAD,g.upload);
-  return `<section class="stack-lg look" id="look"><div class="stack"><h2>${HHBooks[g.id].sampleSpreads?"Look inside":"Look inside the whole book"}</h2><p class="notice">${HHBooks[g.id].sampleSpreads?"The first pages of a finished example":"Every page of a finished example"}, printed as an 8.5 × 8.5 in hardcover. ${esc(g.bookNote||"The family, the answers and the drawings are made up.")}</p></div>
+  return `<section class="stack-lg look" id="look"><div class="stack"><h2>${HHBooks[g.id].sampleSpreads?"Look inside":"Look inside the whole book"}</h2><p class="notice">${HHBooks[g.id].sampleSpreads?"The first pages of a finished example":"Every page of a finished example"}, printed as an 8¼ × 8¼ in hardcover. ${esc(g.bookNote||"The family, the answers and the drawings are made up.")}</p></div>
    <div id="hbook"></div>
    <div class="hb-tools">
     ${(HHBooks[g.id].styles||HHBook.STYLES).length<2?"":`<div class="panel stack"><h3>Pick a style</h3><div class="seg" role="group" aria-label="Book style">${(HHBooks[g.id].styles||HHBook.STYLES).map((x,i)=>`<button type="button" data-style="${x[0]}" aria-pressed="${i===0}">${x[1]}</button>`).join("")}</div><p class="notice">Same words and pictures, two looks. You choose when you order.</p></div>`}
@@ -2806,7 +2806,7 @@ function start(){
   if(GROUP(g))SPL.ctx={g,o,now:spNow,set:spSet};
   function checkout(){if(GL&&GL.fill){GL.send(body,orderItem);return;}const sub=p1()+ext()+xt(),f=from?0:shipFee(sub),nm=npOk(g)?NAME_KEYS[g.id].map(k=>firstName(o()[k])).filter(Boolean).join(L(" and "," y ")):"";
     body.innerHTML=`<div class="panel stack st-card"><h1>${L("Make it yours","Hazlo tuyo")}</h1>
-     ${heirOk(g)?`<fieldset class="pair"><legend>${L("Pick the edition","Escoge la edición")}</legend>${row("ed","classic",L("Classic hardcover","Pasta dura clásica"),L("8.5 × 8.5 in, the book in your preview","8.5 × 8.5 in, el libro que viste"),from?L("Included","Incluido"):money(g.price),ed)}${row("ed","heirloom",L("Heirloom","De colección"),L("Navy linen cover, the name in gold foil on the spine, larger 8.5 × 11 in pages","Pasta de lino azul marino, el nombre en dorado en el lomo, páginas más grandes de 8.5 × 11 in"),from?"+"+money(HEIR-g.price):money(HEIR),ed)}</fieldset>`:""}
+     ${heirOk(g)?`<fieldset class="pair"><legend>${L("Pick the edition","Escoge la edición")}</legend>${row("ed","classic",L("Classic hardcover","Pasta dura clásica"),L("8¼ × 8¼ in, the book in your preview","8¼ × 8¼ in, el libro que viste"),from?L("Included","Incluido"):money(g.price),ed)}${row("ed","heirloom",L("Heirloom","De colección"),L("Navy linen cover, the name in gold foil on the spine, larger 8.5 × 11 in pages","Pasta de lino azul marino, el nombre en dorado en el lomo, páginas más grandes de 8.5 × 11 in"),from?"+"+money(HEIR-g.price):money(HEIR),ed)}</fieldset>`:""}
      ${SHOP&&!g.bulk?"":g.bulk?`<fieldset class="pair" id="st-fam">${HHTeam.copies(g,o(),fam,money,"st-fam-n",p1())}</fieldset>`:`<fieldset class="pair"><legend>${L(OFFER,"$10 menos en cada libro extra")}</legend>
       ${row("two","none",L("Just this book","Solo este libro"),"",from&&!p1()?L("Included","Incluido"):money(p1()),two)}
       ${hero?row("two","hero",L("Same story, new hero","La misma historia, otro protagonista"),ES?"El mismo libro con otro protagonista, $10 menos.":`${heroLine(hero)} ${hero[1]}`,"+"+money(addOn(g)),two):""}

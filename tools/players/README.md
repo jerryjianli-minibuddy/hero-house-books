@@ -39,6 +39,6 @@ A new sport: draw and cut it as above, add its line in `gifts.js`, its `book.js`
 
 Sports we don't have: the "Request a sport" form on the coach shelf, sent like every other message.
 
-Softball uses the baseball bodies; only the one that holds a ball has its own file (`bb7` = `bb6` with a yellow ball).
+Softball uses the baseball bodies; only the one that holds a ball has its own file (`bb7` = `bb6`, `sw` = the coach `cw`, both with yellow balls).
 
 The cover shows only the coach, no players. A tap there adds the coach's face ("Coach’s photo").

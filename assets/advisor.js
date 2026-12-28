@@ -6,8 +6,8 @@
 /* ---------- what each book is like ---------- */
 const list=s=>s.split(" ");
 const TONE={
-  funny:list("own-room what-cat half-of one-of-each has-feet kid-parade coming-this-way do-it knock-knock but-why who-took-six museum crowd true-kid stay-there except our-bed stork bear-smaller found-a-hand same-age goat-reason big-bedtime not-a-hat nervous-food best-loser loudest-no illustrator voted-to-keep oldest-quits all-did-it cant-find-shoe used-to-be-quiet never-bremen three-houses put-him-back in-the-hair terribly uh-oh sit-down fairest still-up mitten-fits needs-something doctor-now eight-oh-one heard-half boring-day our-words call-back you-asleep nothing-to-see clang a-pear socks shh family-epic in-my-words coach-rules you-were-right applause starts-with-u thank-you-coach each-other keys-asleep one-question wave disappear very-old just-a-minute"),
-  warm:list("own-room what-cat half-of one-of-each found-a-hand coming-this-way do-it knock-knock but-why who-took-six museum crowd true-kid has-feet stay-there except stork bear-smaller goat-reason old-house very-old call-back step-over two-mints applause starts-with-u just-a-minute voted-to-keep slowpoke cant-find-shoe tell-you-something everybodys-here grandpas-stories two-sides our-bed youre-welcome kid-parade far-youve-come our-pet socks goodnight-goes welcome-baby thank-you-coach again in-my-words used-to-be-quiet"),
+  funny:list("has-a-dragon own-room what-cat half-of one-of-each has-feet kid-parade coming-this-way do-it knock-knock but-why who-took-six museum crowd true-kid stay-there except our-bed stork bear-smaller found-a-hand same-age goat-reason big-bedtime not-a-hat nervous-food best-loser loudest-no illustrator voted-to-keep oldest-quits all-did-it cant-find-shoe used-to-be-quiet never-bremen three-houses put-him-back in-the-hair terribly uh-oh sit-down fairest still-up mitten-fits needs-something doctor-now eight-oh-one heard-half boring-day our-words call-back you-asleep nothing-to-see clang a-pear socks shh family-epic in-my-words coach-rules you-were-right applause starts-with-u thank-you-coach each-other keys-asleep one-question wave disappear very-old just-a-minute"),
+  warm:list("has-a-dragon own-room what-cat half-of one-of-each found-a-hand coming-this-way do-it knock-knock but-why who-took-six museum crowd true-kid has-feet stay-there except stork bear-smaller goat-reason old-house very-old call-back step-over two-mints applause starts-with-u just-a-minute voted-to-keep slowpoke cant-find-shoe tell-you-something everybodys-here grandpas-stories two-sides our-bed youre-welcome kid-parade far-youve-come our-pet socks goodnight-goes welcome-baby thank-you-coach again in-my-words used-to-be-quiet"),
   calm:list("goodnight goodnight-goes goes-first other-sock keys-asleep big-bedtime first-big-bedtime night-shift old-house disappear wave")};
 /* books that only make sense for one situation: never shown unless an answer asked for them */
 const ONLY=list("own-room half-of one-of-each in-loving-memory welcome-baby big-sibling far-youve-come from-all-of-us our-pet socks shh clang nothing-to-see call-back step-over applause two-mints");
@@ -27,16 +27,17 @@ const NEED=[
   ["hard","Something they're stuck on","",{"boring-day":3,"loudest-no":3,"night-shift":3,"nervous-food":3,"one-second-ouch":3,"best-loser":3,"not-a-hat":3,illustrator:3}],
   ["birthday","A birthday","It works as a birthday present",{"found-a-hand":9,"bear-smaller":8,"youre-welcome":14,"kid-parade":14,"coming-this-way":14,"do-it":14,"knock-knock":14,"but-why":14,"who-took-six":14,"museum":14,"crowd":14,"true-kid":14,"goat-reason":3,"best-loser":2,goodnight:2,"family-epic":2}],
   ["newsib","A new baby is on the way","It's for a child who is about to be a big brother or sister",{"big-sibling":12,clang:6}],
-  ["laugh","Just to laugh together","It's a funny one",{illustrator:6,"put-him-back":5,"in-the-hair":5,terribly:4,"uh-oh":4,"sit-down":4,fairest:4,"still-up":4,"mitten-fits":4,"needs-something":5,"doctor-now":4,"nervous-food":3,"a-pear":5,"goat-reason":5,"not-a-hat":2,"best-loser":3,"family-epic":5,"keys-asleep":4,disappear:4,"eight-oh-one":4,"boring-day":2,wave:4,"what-cat":5}],
+  ["laugh","Just to laugh together","It's a funny one",{illustrator:6,"put-him-back":5,"in-the-hair":5,terribly:4,"uh-oh":4,"sit-down":4,fairest:4,"still-up":4,"mitten-fits":4,"needs-something":5,"doctor-now":4,"nervous-food":3,"a-pear":5,"goat-reason":5,"not-a-hat":2,"best-loser":3,"family-epic":5,"keys-asleep":4,disappear:4,"eight-oh-one":4,"boring-day":2,wave:4,"what-cat":5,"has-a-dragon":5}],
   ["cook","They love to cook","It gives them the kitchen for a night",{"needs-something":14}],
   ["job","They want to be a doctor","It gives them the job right away",{"doctor-now":14}],
   ["school","The end of a school year","It fits the end of a school year",{"far-youve-come":10,"fridge-gallery":9,applause:8}],
   ["art","A pile of their drawings","It's made from their drawings",{"fridge-gallery":14,illustrator:7,"in-my-words":2}],
   ["cat","Their cat","It's about a child and a cat who hides",{"what-cat":14}],
   ["pig","Their guinea pig","It's about a child and a guinea pig who hears everything",{peanut:14}],
+  ["lizard","Their bearded dragon","It's about a child and a bearded dragon who gets bigger every time somebody tells it",{"has-a-dragon":14}],
   ["trip","A family trip","It's about a family trip",{"family-epic":14,"starts-with-u":11}],
   ["grandhouse","Nights at the grandparents' house","It's about sleeping over at their house",{"old-house":14,"a-pear":7}],
-  ["just","No reason. I just want a good one","",{"goat-reason":5,goodnight:3,"keys-asleep":4,disappear:3,"other-sock":3,"one-question":3,illustrator:3,"eight-oh-one":3,"what-cat":3,peanut:3}]];
+  ["just","No reason. I just want a good one","",{"goat-reason":5,goodnight:3,"keys-asleep":4,disappear:3,"other-sock":3,"one-question":3,illustrator:3,"eight-oh-one":3,"what-cat":3,peanut:3,"has-a-dragon":3}]];
 const BED=[
   ["never","They say they aren't tired",{goodnight:8,"goes-first":6,"big-bedtime":3,"first-big-bedtime":3}],
   ["question","One more question, every night",{"one-question":10}],

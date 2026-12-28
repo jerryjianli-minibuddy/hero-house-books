@@ -219,13 +219,13 @@ function vars(g,given){
       FoodTalk:/^Yes/.test(o.Liked)?'<p>"Was it good?" said Rhino.</p><p>"Yes."</p><p>"Did you finish it?"</p><p>"No."</p>':'<p>"Was it good?" said Rhino.</p><p>"No."</p>',
       FriendTalk:F||two?`<p class="news">"${K} who made a friend."</p><p>"Me?" said Rhino.</p><p>"${F?esc(F):"Somebody else"}," said ${K}. "But you, too."</p><p>"Are you five?"</p><p>"Almost."</p><p>"ME TOO," said Rhino.</p>`:`<p class="news">"${K} who got taller."</p><p>"Come in," said Rhino. "Oh. Wait."</p><p>"Are you five?"</p><p>"Almost."</p><p>"Me too," said Rhino.</p>`,
       JokeLines:J.split(/\n+|(?<=[.!?])\s+/).filter(Boolean).map(l=>`<p>${esc(l)}</p>`).join("")});}
-  /* Who Took {Kid}'s Six?: for every clue what the detective says, what Marge says (on the first one), his note, what it's called at the end, and the thing in the evidence bag */
-  if(g.id==="who-took-six"){const T={"Riding a bike":["Tracks. Two wheels, and somebody was going very fast.","Everybody's fast to you.","RIDES A BIKE","the bike","bell"],
-        "A lost tooth":["There's a tooth missing. First a Six, now a tooth. This is big.","It's very small.","HAS A TOOTH MISSING","the tooth","tooth"],
+  /* Who Took {Kid}'s Six?: for every clue what the detective says, what Marge says (on the first one), his note, what it's called at the end, the thing in the evidence bag, and, where his line needs the photo, what he (and Marge) says about the bag */
+  if(g.id==="who-took-six"){const T={"Riding a bike":["Tracks. Two wheels, and somebody was going very fast.","Everybody's fast to you.","RIDES A BIKE","the bike","bell","A bell. Somebody was going very fast."],
+        "A lost tooth":["There's a tooth missing. First a Six, now a tooth. This is big.","It's very small.","HAS A TOOTH MISSING","the tooth","tooth","First a Six goes missing, and now somebody has lost a tooth. This is big."],
         "Reading a whole book":["This book has been read. Right to the end. Who would do that?","I know who.","READS WHOLE BOOKS","the book","book"],
-        "Swimming":["Wet footprints. They go all the way to the deep end.","You can't swim, can you?","CAN SWIM","the pool","goggles"],
+        "Swimming":["Wet footprints. They go all the way to the deep end.","You can't swim, can you?","CAN SWIM","the pool","goggles","These goggles are wet. Somebody went all the way to the deep end."],
         "Tying their own shoes":["This knot was tied by hand. I couldn't do that.","You don't have hands.","TIES THEIR OWN SHOES","the knots","shoe"],
-        "A sleepover":["A bed that nobody slept in. And another one that nobody slept in either.","It was a sleepover.","SLEEPS IN OTHER HOUSES","the sleepover","pillow"],
+        "A sleepover":["A bed that nobody slept in. And another one that nobody slept in either.","It was a sleepover.","SLEEPS IN OTHER HOUSES","the sleepover","pillow","A pillow. It's a long way from its bed."],
         "A goal, or a big game":["Grass. Mud. More mud. There was a struggle here.","There was a game here.","PLAYS TO WIN","the game","ball"],
         "A song or a recital":["Somebody played this again and again until it was right.","I heard. I was on the ceiling.","KNOWS A WHOLE SONG","the song","stand"],
         "Being in a show":["Stand back. There was a crowd here, and they all clapped.","What for?","GETS CLAPPED FOR","the show","crown"],
@@ -237,11 +237,11 @@ function vars(g,given){
         "A cast":["Something broke here. Then everybody signed it.","That's a cast.","IS BRAVE","the cast","plaster"],
         "Stitches":["Something got hurt here, and somebody was brave about it.","Very.","DOESN'T GIVE UP","the stitches","plaster"],
         "Losing a game":["They lost, and they said, \u2018Good game.\u2019 Why would anybody do that?","It's good manners.","CAN LOSE","losing nicely","pawn"],
-        "Building something":["It stands up by itself. Don't lean on it.","I'm leaning on it.","BUILDS THINGS","building things","blocks"],
+        "Building something":["It stands up by itself. Don't lean on it.","I'm leaning on it.","BUILDS THINGS","building things","blocks","These were a tower. Somebody built it by hand.","Somebody else leaned on it."],
         "Growing out of everything":["These pants are too short. So the person we want is getting bigger.","Write that down.","KEEPS GROWING","getting taller","pants"]},
       D=manyOf(g.fields.find(f=>f.k==="Did").def),picks=manyOf(o.Did);while(picks.length<4)picks.push(D.find(x=>!picks.includes(x)));
     const own=t=>{t=t.trim().replace(/[.!\s]+$/,"");const low=/^[A-Z][a-z]/.test(t)||/^A\s/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t;return [`Look at this. ${cap(t)}. Who does a thing like that?`,"I know who.",t.toUpperCase(),low,"empty"];},q=t=>`<p>"${t}" said Marge.</p>`;
-    picks.slice(0,4).forEach((t,i)=>{const r=T[t]||own(t),n=i+1;Object.assign(o,{["P"+n]:cap(t),["X"+n]:r[0],["N"+n]:r[2],["H"+n]:r[3],["E"+n]:r[4],["F"+n]:r[4]!=="empty"||spotFull(g,"c"+n)?" ":["Too big|for the|bag.","Also|too big.","This one,|too.","You see|the problem."][own.n=(own.n??-1)+1]});if(!i)o.MargeText=q(esc(r[1]).replace(/\.$/,","))+(r[1]==="What for?"?'<p>"That\'s what I\'d like to know," said Detective Dash.</p>':"");});
+    picks.slice(0,4).forEach((t,i)=>{const r=T[t]||own(t),n=i+1;o["P"+n]=cap(t);const bag=!spotFull(g,"c"+n,o);Object.assign(o,{["X"+n]:bag&&r[5]||r[0],["N"+n]:r[2],["H"+n]:r[3],["E"+n]:r[4],["F"+n]:r[4]!=="empty"||spotFull(g,"c"+n)?" ":["Too big|for the|bag.","Also|too big.","This one,|too.","You see|the problem."][own.n=(own.n??-1)+1]});if(!i)o.MargeText=q(esc(bag&&r[6]||r[1]).replace(/\.$/,","))+(r[1]==="What for?"?'<p>"That\'s what I\'d like to know," said Detective Dash.</p>':"");});
     const wn=["one","two","three","four"],use=picks.slice(0,4).map((t,i)=>T[t]?T[t][3]:"");const say=[...use.filter(Boolean),...use.map((u,i)=>u?"":"clue number "+wn[i]).filter(Boolean)];o.H1=say[0]||"";o.H2=say[1]||"";
     const w=Math.max(...o.Kid.split(/[\s-]+/).map(x=>x.length));Object.assign(o,{KID:o.Kid.toUpperCase(),HeadEm:Math.min(1.9,31/(o.Kid.length+7)).toFixed(2),ListWrap:[1,2,3,4].some(n=>o["N"+n].length>29)?"normal":"nowrap",ListEm:Math.min(2.5,Math.max(1.45,32.5/Math.max(...[1,2,3,4].map(n=>o["N"+n].length+1)))).toFixed(2),HallFit:o.Kid.length>8?"long":"",ShoutFit:w>9?"s3":w>7?"s2":w>5?"s1":""});}
   /* But Why, {Kid}?: what happened, two reasons, and the last one, which wasn't in the book; the thing drawn beside it, its ground, and what to imagine in an empty frame */
@@ -258,7 +258,7 @@ function vars(g,given){
     const ask=String(o.Ask||"").trim()||g.fields.find(f=>f.k==="Ask").def,A=String(o.Answer||"").trim(),cm=t=>t.replace(/\.$/,",");
     R.forEach((r,i)=>{const n=i+1;Object.assign(o,{["P"+n]:cap(picks[i]),["p"+n]:r[0],["B"+n]:cm(r[1]),["C"+n]:r[2],["D"+n]:cm(r[3]),["A"+n]:r[4],["G"+n]:r[5],["I"+n]:r[6]});});
     const two=(t,m=11)=>t.split(" ").reduce((l,w)=>{const e=l[l.length-1];if(e&&(e+" "+w).length<=m)l[l.length-1]=e+" "+w;else l.push(w);return l;},[]).join("|");/* short lines, so all of it is written in one size */
-    Object.assign(o,{FrFit:(o.Kid+o.Friend).length>24?"fr":"",L1:two(R[0][1]),L2:two(R[0][3],13),L3:two(R[1][2]),L4:two(R[1][1]),L6:two(R[1][3]),Ask:cap(ask.replace(/[\s.!?]+$/,""))+"?",PsText:A?`<p class="hand ps${A.length>40?" long":""}">P.S. ${esc(A)}</p>`:""});o.AskFit=o.Ask.length>56?"s2":o.Ask.length>34?"s1":"";}
+    Object.assign(o,{FrFit:(o.Kid+o.Friend).length>24?"fr":"",L1:two(R[0][1]),L2:two(R[0][3],13),L3:two(R[1][2]),L4:two(R[1][1]),L6:two(R[1][3]),Ask:cap(ask.replace(/[\s.!?]+$/,""))+"?",PsText:A?`<p class="hand ps${A.length>40?" long":""}">P.S. ${esc(A)}</p>`:""});o.TtlFit=Math.max(...o.Kid.split(/[\s-]+/).map(x=>x.length))>9?"long":"";o.AskFit=o.Ask.length>56?"s2":o.Ask.length>34?"s1":"";}
   /* And the Crowd Goes Wild for {Kid}: a line for Buck and one for Linda for each highlight, the thing that went wrong, and the quiet one */
   if(g.id==="crowd"){const T={"A goal, or a big game":["THE BALL! THE LEGS! THE NOISE! OH, MY FEATHERS!","That was a game, Buck. People were playing.","ball"],
         "Reading a very long book":["HOW DID {KID} KNOW WHAT EVERYBODY LOOKED LIKE?","It says so in the words, Buck. Hundreds of pages of them.","book"],
@@ -1537,7 +1537,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12280828",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12280912",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1548,7 +1548,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12280828`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12280912`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

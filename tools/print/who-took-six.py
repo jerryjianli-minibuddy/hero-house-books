@@ -1,9 +1,11 @@
 """The pictures of Who Took {Kid}'s Six?: finished scenes, one page or two pages wide. Where a photo goes (a card, the lens, the four cards on the wall), the picture gets a hole with the photo behind it.
 
-    python3 who-took-six.py <pictures dir> <out dir> [page width in px, 1100 for the site, 2625 for print]
+    python3 who-took-six.py <pictures dir> <out dir> <page width in px, 1100 for the site, 2625 for print> <folder with the big child's poses>
 
 The place of every hole is printed in percent of its picture: that is `win` in assets/gifts.js."""
 from pictures import *
+KEEP = {}; write = save
+def save(im, n, q=88): KEEP[n] = im; write(im, n, q)
 
 for n, at in {'doormat': 1, 'basket': 1, 'list-eyes': 1, 'big-box': 1}.items():
     if has(n): save(square(get(n), at), n)
@@ -125,10 +127,58 @@ Y, X = (np.mgrid[0:PX + 2 * d, 0:PX + 2 * d].astype(np.float32) - d) / PX; vx, v
 t = np.minimum(1, np.where(Y > floor, np.minimum((1 - vy) / np.maximum(Y - vy, e), np.where(X > .5, (1 - vx) / np.maximum(X - vx, e), vx / np.maximum(vx - X, e))), 1)); sx = np.where(Y > floor, vx + (X - vx) * t, X); sy = np.where(Y > floor, np.maximum(vy + (Y - vy) * t, floor), Y)
 c = Image.fromarray(cv2.remap(np.asarray(c), (sx * (PX - 1)).astype(np.float32), (sy * (PX - 1)).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)); c = c.resize((round(c.width * z), round(c.height * z)), Image.LANCZOS)
 x, y = round((.5 * PX + d) * z - .476 * PX), round((.93 * PX + d) * z - .905 * PX); c = c.crop((x, y, x + PX, y + PX))
-def card(c, w, x, y):
-    """the taped card of clue one on the cover's wall, w hundredths wide, its left upper corner at x, y"""
-    a = unpin(square(get('clue-pin'), 1), (.480, .058, .590, .185, 1)); m = np.asarray(hole(a)) > 128; m = N.binary_dilation(m, iterations=round(PX * .0032))
-    yy, xx = np.where(m); b = (xx.min(), yy.min(), xx.max() + 1, yy.max() + 1); k = w / 100 * PX / (b[2] - b[0]); s = (round((b[2] - b[0]) * k), round((b[3] - b[1]) * k)); M = Image.fromarray((m * 255).astype('uint8')).crop(b).resize(s, Image.LANCZOS); at = (round(x * PX / 100), round(y * PX / 100))
-    sh = Image.new('L', c.size, 0); o = round(PX * .006); sh.paste(M.point(lambda v: v * .28), (at[0] + o, at[1] + o)); c.paste((110, 72, 20), (0, 0), sh.filter(ImageFilter.GaussianBlur(PX / 500))); c.paste(a.crop(b).resize(s, Image.LANCZOS), at, M); return c
-c = card(calm(c, (25,)), 36, 10.7, 27); m = hole(c); c = outline(c, m); sticky = corners(m, .2); save(tape(c, sticky, 6), 'cover'); frame(c, m, 'cover-fr', sticky, 6, True)
+# the child (Jian, Dec 28: "One cropped head can appear on so many pages"): the family's own cut-out head on a drawn body, see KID.md
+import json, os, tempfile
+from PIL import ImageDraw
+from kid import lay, lines, piece as pose, shirt
+KID = sys.argv[4]; KIDS = {}; KP = {}; BIG = 1.2; INK = (52, 34, 20); U = PX / 100; BLUE = (58, 128, 200); TMP = tempfile.mkdtemp()
+POSES = 'hips wave sit cheer helmet read towel ball stage cook suitcase cast build'.split()
+for n in POSES: q = Image.open(f'{KID}/{n}.png'); shirt(q, BLUE).save(f'{TMP}/{n}.png', compress_level=1)
+def child(page, name, p, x, y, h, flip=False):
+    """x = the middle of the egg, y = the soles, h = head to foot, in hundredths of a page"""
+    im, KIDS[name], up = lay(page.convert('RGBA'), f'{TMP}/{p}.png', x * U, y * U, h * U, flip=flip, big=BIG); save(im, name)
+    if up: save(up, name + '-top')
+def shadow(page, x, y, w):
+    e = Image.new('L', page.size, 0); ImageDraw.Draw(e).ellipse([v * U for v in (x - w / 2, y - 1.3, x + w / 2, y + 1.7)], fill=90); page.paste((60, 34, 20), (0, 0), e.filter(ImageFilter.GaussianBlur(U * .5)))
+# the cover: the child beside the pale six, with the detective
+c = calm(c, (25,)); shadow(c, 83, 89, 19); child(c, 'cover', 'hips', 83, 90, 57)
+# the back: he'll be there after lunch. The child waits in front of the house. The logo stands at 75 to 88, 81 to 89
+b = KEEP['garden-noon']; b = b.crop((round(73.1 * U), 0, round(73.1 * U) + PX, PX)); shadow(b, 28, 92.3, 40); child(b, 'back', 'sit', 28, 93, 47)
+# two pages wide: at the pale six in the morning, and at the door in the evening; and at the box with the Seven
+for name, p, x, y, h, w, f in (('hall', 'hips', 31, 89, 70, 22, 0), ('garden-evening', 'wave', 27, 85.5, 62, 20, 0), ('big-box', 'wave', 13.5, 63.5, 50, 15, 1)): b = KEEP[name].convert('RGB'); shadow(b, x, y - .8, w); child(b, name, p, x, y, h, f)
+# caught: a round light on the red wall
+s = 2; b = Image.new('RGB', (PX * s, PX * s), (178, 58, 46)); d = ImageDraw.Draw(b); d.ellipse([v * U * s for v in (7, 4, 93, 90)], fill=(250, 214, 120)); d.ellipse([v * U * s for v in (12, 84, 88, 97)], fill=(250, 214, 120)); b = b.resize((PX, PX), Image.LANCZOS); shadow(b, 50, 91.5, 28); save(b, 'caught')
+for n in POSES:
+    im, KP[n], up = pose(f'{TMP}/{n}.png', 80 * U, big=BIG); save(im, 'kid-' + n)
+    if up: save(up, f'kid-{n}-top')
+# what stands behind the child in the clue photos
+def room(name, wall, floor, more=None, line=68):
+    s = 2; w, h = round(84 * U), round(68 * U); im = Image.new('RGB', (w * s, h * s), wall); d = ImageDraw.Draw(im); u = h * s / 100; d.rectangle((0, line * u, w * s, h * s), fill=floor); d.line((0, line * u, w * s, line * u), fill=INK, width=round(.7 * u))
+    if more: more(d, u, w * s / u)
+    save(im.resize((w, h), Image.LANCZOS), 'in-' + name)
+def park(d, u, W):
+    for x, r in ((8, 13), (24, 16), (42, 11), (W - 12, 15), (W - 30, 12)): d.ellipse([v * u for v in (x - r, 66 - r * 1.1, x + r, 66 + r)], fill=(126, 172, 98), outline=INK, width=round(.7 * u))
+    d.rectangle((0, 66 * u, W * u, 100 * u), fill=(160, 204, 116)); d.line((0, 66 * u, W * u, 66 * u), fill=INK, width=round(.7 * u))
+def pool(d, u, W):
+    d.rectangle((0, 58 * u, W * u, 74 * u), fill=(120, 196, 224)); d.line((0, 58 * u, W * u, 58 * u), fill=INK, width=round(.7 * u)); d.line((0, 74 * u, W * u, 74 * u), fill=INK, width=round(.7 * u))
+    for x in range(4, int(W), 15): d.arc([v * u for v in (x, 63, x + 8, 68)], 200, 340, fill=(222, 242, 250), width=round(.8 * u))
+def curtain(d, u, W):
+    for x in range(0, int(W) + 9, 9): d.line((x * u, 0, x * u, 70 * u), fill=(130, 36, 44), width=round(.7 * u))
+    d.rectangle((0, 70 * u, W * u, 100 * u), fill=(214, 164, 104)); d.line((0, 70 * u, W * u, 70 * u), fill=INK, width=round(.7 * u))
+def tiles(d, u, W):
+    for y in range(8, 68, 12): d.line((0, y * u, W * u, y * u), fill=(196, 222, 212), width=round(.6 * u))
+    for x in range(6, int(W), 12): d.line((x * u, 0, x * u, 67.5 * u), fill=(196, 222, 212), width=round(.6 * u))
+def road(d, u, W):
+    d.polygon([v * u for v in (0, 66, 18, 44, 38, 60, 60, 36, 84, 58, 104, 46, W, 60, W, 68, 0, 68)], fill=(158, 178, 210)); d.line([v * u for v in (0, 66, 18, 44, 38, 60, 60, 36, 84, 58, 104, 46, W, 60)], fill=INK, width=round(.7 * u)); d.rectangle((0, 68 * u, W * u, 100 * u), fill=(226, 204, 160)); d.line((0, 68 * u, W * u, 68 * u), fill=INK, width=round(.7 * u))
+room('room', (190, 220, 206), (216, 178, 134)); room('park', (196, 226, 242), (160, 204, 116), park); room('pool', (232, 242, 244), (226, 214, 190), pool); room('stage', (176, 56, 62), (214, 164, 104), curtain); room('kitchen', (222, 238, 230), (216, 178, 134), tiles); room('road', (204, 230, 244), (226, 204, 160), road)
+def at(n, mid, y, h):
+    k = KP[n]; H = h / (1 - 2 * k['foot'] / 100); return f"kid-{n} {mid - H * k['asp'] / 2 + H * (k['kid'][0] + k['kid'][2]) / 200:.1f} {y:.1f} {h:.1f}"
+# how large in the photo: the standing child is cut off by its edge at the knees, whoever sits is all there
+TALL = {'sit': .82, 'read': .82, 'build': .84, 'stage': 1.08, 'suitcase': .92, 'cheer': 1.08, 'wave': 1.12, 'cook': 1.12}
+def spot(l, t, w, h, head):
+    out = {}
+    for n in POSES: z = h * TALL.get(n, 1.15); z = z * (.93 if head > 2.5 and n in TALL else 1); out[n] = at(n, l + w / 2, t + head + .075 * z + z if n not in ('sit', 'read', 'build', 'suitcase') else t + h - (2 if head < 3 else 5), z)
+    return out
+WINS = {'c1': (12, 12.18, 77.36, 61, 2), 'c2': (19.91, 16.45, 60, 58.91, 4), 'c3': (12, 21.36, 60.27, 45.36, 1.6), 'c4': (16.82, 25.64, 66.09, 49.27, 1.6), 'w1': (11, 10.09, 35.55, 27.91, .8), 'w2': (51.91, 10.09, 35.55, 27.91, .8), 'w3': (11, 43, 35.55, 27.91, .8), 'w4': (51.91, 43, 35.55, 27.91, .8)}
+print('at ' + json.dumps({k: spot(*v) for k, v in WINS.items()})); print(lines(KP, 'kidp')); print(lines(KIDS))
 plain({'wall': (248, 218, 132), 'night': (31, 37, 56), 'cream': (247, 236, 211), 'red': (178, 58, 46)})

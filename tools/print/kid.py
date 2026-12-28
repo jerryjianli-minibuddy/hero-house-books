@@ -16,13 +16,19 @@ def kid(o, k, seed, skin=None):
     egg = N.binary_opening(egg, iterations=r(3)); ys, xs = np.where(egg); box = [xs.min(), ys.min(), xs.max() + 1, ys.max() + 1]
     # skin: flat light peach, only where the child is
     new = N.binary_dilation(np.abs(f - o).max(2) > 14, iterations=r(2)); lab, _ = N.label(new); new = lab == lab[(ys.min() + ys.max()) // 2, (xs.min() + xs.max()) // 2]
-    peach = new & ~egg & (f[..., 0] > 215) & (f[..., 0] - f[..., 2] > 32) & (f[..., 0] - f[..., 2] < 125) & (f[..., 0] - f[..., 1] > 18) & (f[..., 0] - f[..., 1] < 75)
+    peach = new & ~egg & (f[..., 0] > 215) & (f[..., 0] - f[..., 2] > 32) & (f[..., 0] - f[..., 2] < 125) & (f[..., 0] - f[..., 1] > 18) & (f[..., 0] - f[..., 1] < 75) & (f[..., 1] - f[..., 2] < 41)
     lab, n = N.label(N.binary_opening(peach, iterations=r(1))); size = N.sum(peach, lab, range(n + 1)); keep = np.isin(lab, [i for i in range(1, n + 1) if size[i] > 20 * u * u])
     tone = np.median(f[keep], 0) if keep.any() else np.array([250, 205, 175], np.float32)  # a baby in a blanket shows no skin
     keep &= np.abs(f - tone).max(2) < 60
+    gb = f[..., 1] - f[..., 2]; keep &= (gb < tone[1] - tone[2] + 7) & (f[..., 0] - f[..., 1] > .62 * (tone[0] - tone[1]))  # wood, noodles and straw are yellower than skin: a spoon in the hand keeps its color
+    # the shadow on the skin (at a cuff, under the chin) is redder and darker than the skin itself: it becomes a shadow on whatever color comes behind
+    rg = f[..., 0] - f[..., 1]; shade = new & ~egg & ~keep & (f[..., 0] > 175) & (rg > 38) & (rg < 104) & (gb > 0) & (gb < tone[1] - tone[2] + 7) & (f.sum(2) < tone.sum() - 8); shade = N.binary_opening(shade, iterations=1); near_ = N.binary_dilation(keep, iterations=r(4)); m_ = (box[0] + box[2]) // 2; near_[box[3]:box[3] + r(70), m_ - r(70):m_ + r(70)] = True; shade = N.binary_propagation(near_ & shade, mask=shade) if keep.any() else shade & False; shade |= N.binary_closing(keep | shade, iterations=r(2)) & new & ~egg & ~keep & (f[..., 0] > 200) & (rg > 14) & (gb > 0) & (gb < tone[1] - tone[2] + 7)
     # everything between the skin and the ink lines around it is a mix of the two; the darkest it gets there is the ink
     ink = np.array([58, 30, 48], np.float32); d = ink - tone; near = N.binary_dilation(keep, iterations=r(4)); a = ((f - tone) @ d / (d @ d)).clip(0, 1)
     off = np.abs(f - (tone + a[..., None] * d)).max(2); mix = near & (off < 34) | keep; a = np.where(a < .05, 0, a)
+    dark = ((tone.sum() - f.sum(2)) / (tone.sum() - ink.sum())).clip(0, 1); a = np.where(shade, dark, a); mix |= shade
+    # light specks left over between skin and line would shine on a dark hand
+    lab, n = N.label(new & ~egg & ~mix & (f.sum(2) > 330)); size = N.sum(lab > 0, lab, range(n + 1)); by = N.binary_dilation(mix, iterations=r(2)); part = N.sum(by, lab, range(n + 1)) / np.maximum(1, size); speck = np.isin(lab, [i for i in range(1, n + 1) if size[i] < 90 * u * u and part[i] > .8]); a = np.where(speck, dark, a); mix |= speck
     out = np.dstack([f, np.full((H, W), 255, np.float32)]); out[mix, :3] = ink; out[mix, 3] = a[mix] * 255
     # the egg goes, with its line: what was behind it comes back
     ring = N.binary_dilation(egg, iterations=max(r(9), round(.045 * (box[3] - box[1])))); low = box[3] + r(10); ring[low:] = False; soft = N.gaussian_filter(ring.astype(np.float32), .7 * u)[..., None]
@@ -82,7 +88,7 @@ def lay(page, pose, x, y, h, rim=0, flip=False, big=1.18):
 
 def piece(pose, H, big=1.18, flip=False, recolor=None):
     """a pose as a loose layer, H pixels tall, for books whose pages are put together from layers: `on:["kid-wave 45 65 30"]` = the middle of the egg, the soles, how tall. Returns the picture, its numbers for gifts.js ({asp, kid, clip, kidTop}) and the layer with the raised hands, or None.
-    clip = where the skin is, as a CSS polygon: the color lies only there, the rest of the box stays see-through"""
+    clip = where the skin is, as CSS polygons with ; in between: the color lies only there, the rest of the box stays see-through"""
     import cv2
     c = Image.open(pose).convert('RGBA'); c = c.crop(c.getbbox())
     if recolor: c = recolor(c)
@@ -94,12 +100,17 @@ def piece(pose, H, big=1.18, flip=False, recolor=None):
     skin = N.binary_opening((im[..., 3] < 235) & ~gone, iterations=1); skin = N.binary_dilation(skin, iterations=max(1, round(H / 900))); poly = []
     for t in cv2.findContours(skin.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0]:
         if cv2.contourArea(t) > H * H / 20000: poly.append(cv2.approxPolyDP(t, H / 900, True)[:, 0] + .5)
-    poly = poly or [np.zeros((3, 2))]; a0 = poly[0][0]; pts = []
-    for t in poly: pts += [*t, t[0], a0]  # there and back on the same line: no area in between
-    asp = w / h; meta = dict(asp=round(asp, 4), kid=[round(100 * b[0] * asp, 2), round(100 * b[1], 2), round(100 * b[2] * asp, 2), round(100 * b[3], 2), big], foot=round(100 * m / h, 2), clip=','.join(f'{100 * x / w:.1f}% {100 * y / h:.1f}%' for x, y in pts))
+    poly = poly or [np.zeros((3, 2))]
+    asp = w / h; meta = dict(asp=round(asp, 4), kid=[round(100 * b[0] * asp, 2), round(100 * b[1], 2), round(100 * b[2] * asp, 2), round(100 * b[3], 2), big], foot=round(100 * m / h, 2), clip=';'.join(','.join(f'{100 * x / w:.1f}% {100 * y / h:.1f}%' for x, y in t) for t in poly))
     up = hands(q, o, k, b)
     if up: meta['kidTop'] = up[1]
     return Image.fromarray(q), meta, up and Image.fromarray(up[0])
+
+def shirt(im, color):
+    """the big child's green T-shirt in another color: every step of its shading stays"""
+    a = np.asarray(im.convert('RGBA')).astype(np.float32); r, g, b = a[..., 0], a[..., 1], a[..., 2]; k = np.clip((g - np.maximum(r, b) - 6) / 30, 0, 1); base = np.median(a[(g - np.maximum(r, b) > 45) & (a[..., 3] > 250)][:, :3], 0)
+    v = a[..., :3].sum(-1) / base.sum(); c = np.array(color, np.float32); t = np.where(v[..., None] <= 1, c * v[..., None], c + (255 - c) * np.clip(v[..., None] - 1, 0, 1)); a[..., :3] = a[..., :3] * (1 - k[..., None]) + t * k[..., None]
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
 def lines(kids, name='kids'):
     """for gifts.js: kids:{picture: {kid, kidTop}}, and the back cover apart"""

@@ -2854,3 +2854,5 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-not-a-rex .page:not(.wide-l,.wide-r)>.lay-box:has(.ph-slot){position:absolute;left:0;top:50%;height:auto;aspect-ratio:1;transform:translateY(-50%)}
 .bk-not-a-rex .spread .page.art-page svg.name-tags{filter:none}
 .bk-not-a-rex .page.imprint:not(.os-name) h4{font-size:1.9em}.bk-not-a-rex .page.imprint:not(.os-name) .small{font-size:1.02em;color:#3a2417}
+/* the badge on birthday covers */
+svg.bday{pointer-events:none}svg.bday text{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.02em}

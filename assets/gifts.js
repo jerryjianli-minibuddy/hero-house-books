@@ -2749,7 +2749,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"p2", whole:true},{cls:"td-w td-out", html:"<p>{Rosa} told {Omar}.</p><p>“{Kid} has a dragon!</p><p class=\"td-k ta\">{PSHE}'S THIS LONG!”</p>"}],
   [{cls:"td-w td-out", html:"<p>{Omar} told the twins.</p><p>“{Kid} has a dragon!</p><p class=\"td-k tb\">{PSHE}'S AS LONG AS A BUS!”</p>"},{img:"p3", whole:true}],
   [{img:"p4{KG}", whole:true, lay:"s", skin:"p4{KG}"},{cls:"td-w td-out", html:"<p>The twins told everybody.</p><p class=\"td-k tc\">“{KIDS} DRAGON ATE A BUS!”</p>"}],
-  [{cls:"td-w td-out", html:"<p>“Is it true that {pshe} sleeps on gold?” they asked {Kid}.</p><p>“On a rock,” said {Kid}. “A warm one.”</p><p class=\"td-k ta\">“A BURNING ROCK!”</p><p>they said, and ran off to tell.</p>"},{img:"p5{KG}", whole:true, lay:"s", skin:"p5{KG}"}],
+  [{cls:"td-w td-out td-long", html:"<p>“Is it true that {pshe} sleeps on gold?” they asked {Kid}.</p><p>“On a rock,” said {Kid}. “A warm one.”</p><p class=\"td-k ta\">“A BURNING ROCK!”</p><p>they said, and ran off to tell.</p>"},{img:"p5{KG}", whole:true, lay:"s", skin:"p5{KG}"}],
   [{img:"p6{KG}", whole:true, lay:"s", skin:"p6{KG}"},{cls:"td-w td-out", html:"<p>“What does {pshe} eat?”</p><p>“Greens, mostly,” said {Kid}.</p><p>“Queens!” they said.</p><p class=\"td-k tb\">“{PSHE} EATS QUEENS!”</p>"}],
   [{img:"p7", whole:true, wide:"l", html:"<p>On Friday, they all came to see {phim}.</p>", at:"t"},{img:"p7", whole:true, wide:"r"}],
   [{cls:"td-w td-in", html:"<p>The twins had come as one horse.</p><p>“Where is {pshe}?” whispered {Omar}, from under a pot.</p><p>“In my room,” said {Kid}.</p>"},{img:"p8", whole:true, lay:"s", skin:"p8"}],

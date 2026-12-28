@@ -2978,6 +2978,8 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 :is(.bk-coming-this-way .page .ph-over,.bk-coming-this-way .page .ph-win) .ph-chip::before{content:"+";font-size:19px;line-height:1}
 .bk-coming-this-way .page.has-kid .ph-over .ph-chip{inset:14cqw 7.5cqw auto auto!important}
 .bk-coming-this-way .page.cover .ph-over .ph-chip{inset:auto 3cqw 3cqw auto!important}
-.bk-coming-this-way .spread .page .bk-say{color:#33190f!important}
+.bk-coming-this-way .spread .page .bk-say{color:#fdf0d3!important}
 /* on a phone the little camera would lie on the face: the whole head is the button there */
-@container (max-width:220px){.has-kid .kd-cam{display:none}}
+@media(max-width:640px){.page.has-kid .lay-box .kd-cam{display:none}}
+/* Coming This Way on a phone: a smaller plus, so it stays off the baby in the small openings; the finger still has the whole old size */
+@media(max-width:640px){:is(.bk-coming-this-way .page .ph-over,.bk-coming-this-way .page .ph-win) .ph-chip{width:20px;height:20px;overflow:visible}:is(.bk-coming-this-way .page .ph-over,.bk-coming-this-way .page .ph-win) .ph-chip::before{font-size:15px}:is(.bk-coming-this-way .page .ph-over,.bk-coming-this-way .page .ph-win) .ph-chip::after{content:"";position:absolute;inset:-6px}}

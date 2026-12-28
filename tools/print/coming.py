@@ -99,12 +99,22 @@ def cover(photo):
 # the baby (Jian, Dec 28: "One cropped head can appear on so many pages"): without a photo, the mice see the drawn baby in the same opening, a little nearer every month
 KIDS = {}; KP = {}; AT = {}
 room = lambda n: Image.open(f'{KID}/{n}.png').convert('RGB')
+def rounded(im):
+    """nothing of the room outside the round corners of the dark line"""
+    s = 3; t = round(1.1 * U * s); m = Image.new('L', (im.width * s, im.height * s), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, m.width - 1, m.height - 1), radius=t * 1.4, fill=255); im = im.convert('RGBA'); im.putalpha(m.resize(im.size, Image.LANCZOS)); return im
 def window(name, w, h, bg, cx=.5, cy=1., zoom=1.):
     """what is seen through an opening of w x h units: a piece of the room, with the dark line around it"""
     r = room(bg); H = r.height / zoom; W = H * w / h
     if W > r.width: W = r.width; H = W * h / w
-    x, y = (r.width - W) * cx, (r.height - H) * cy; im = r.crop((round(x), round(y), round(x + W), round(y + H))).resize((round(w * U), round(h * U)), Image.LANCZOS).convert('RGBA'); im.alpha_composite(opening(w, h).resize(im.size)); save(im.convert('RGB'), name)
-window('win-first', 47, 47, 'bassinet'); window('win-lie', 56, 56, 'blanket'); window('win-a', 56, 56, 'room-low', .1); window('win-b', 62, 62, 'room-low', .9); window('win-eat', 66, 66, 'room-low', .35); window('win-move', 71, 71, 'room-low', .6); window('win-now', 84, 71.5, 'room-low', .85)
+    x, y = (r.width - W) * cx, (r.height - H) * cy; im = r.crop((round(x), round(y), round(x + W), round(y + H))).resize((round(w * U), round(h * U)), Image.LANCZOS).convert('RGBA'); im.alpha_composite(opening(w, h).resize(im.size)); save(rounded(im), name)
+# the first weeks: the baby looks over the edge of the bassinet. The front of the basket is a layer of its own, before the baby
+def basket():
+    r = room('bassinet'); N = r.width / 900; box = [round(v * N) for v in (985, 125, 1740, 880)]; box = [box[0] - round(906 * N), box[1], box[2] - round(906 * N), box[3]]; n = round(47 * U)
+    im = r.crop(box).resize((n, n), Image.LANCZOS); f = im.convert('RGBA'); k = 755; s = 4; m = Image.new('L', (n * s, n * s), 0); g = n * s / k
+    rim = [(42, 328), (60, 352), (100, 376), (160, 396), (240, 408), (330, 413), (375, 414), (430, 412), (520, 404), (600, 390), (660, 370), (696, 346), (712, 326)]
+    ImageDraw.Draw(m).polygon([(x * g, y * g) for x, y in rim + [(755, 326), (755, 755), (0, 755), (0, 328)]], fill=255); f.putalpha(m.resize((n, n), Image.LANCZOS)); e = opening(47, 47).resize((n, n)); im = im.convert('RGBA'); im.alpha_composite(e); f.alpha_composite(e); save(rounded(im), 'win-first'); save(f, 'win-first-fr')
+basket()
+window('win-lie', 56, 56, 'blanket'); window('win-a', 56, 56, 'room-low', .1); window('win-b', 62, 62, 'room-low', .8); window('win-eat', 66, 66, 'room-low', .33); window('win-move', 71, 71, 'room-low', .55); window('win-hold', 71, 71, 'room-low', 1); window('win-now', 84, 71.5, 'room-low', 1)  # whoever stands holds on to the armchair
 def wood(im):
     """the chair a little darker: its light wood is almost the color of the hands, and skin is found by its color"""
     a = np.asarray(im).astype(np.float32); r, g, b = a[..., 0], a[..., 1], a[..., 2]; m = (r > 150) & (r - g > 14) & (r - g < 52) & (r - b > 45) & (r - b < 105) & (b > 80)
@@ -135,21 +145,25 @@ for n, c in FOOD.items():
 def at(n, mid, y, h):
     """the line for `on`: the whole figure in the middle at `mid`, not only its head"""
     k = KP[n]; H = h / (1 - 2 * k['foot'] / 100); return f"kid-{n} {mid - H * k['asp'] / 2 + H * (k['kid'][0] + k['kid'][2]) / 200:.1f} {y} {h}"
-AT = {'first': at('swaddle', 49.5, 82, 33), 'lie': at('swaddle', 45, 81, 42), 'eat': at('highchair', 49, 85.4, 58), 'now': at('stand', 52, 83.5, 58),
+AT = {'first': at('swaddle', 49.6, 74, 30), 'lie': at('swaddle', 45, 81, 42), 'eat': at('highchair', 49, 85.4, 58), 'now': at('stand', 60.5, 85.4, 58),
   'a': {'tummy': at('tummy', 64, 82, 32), 'sit': at('sit', 64, 83, 45)},
   'b': {n: at(n, 45, 84, 51) for n in ('sit', 'wave', 'clap')},
-  'move': {'crawl': at('crawl', 48.5, 83, 55), 'tummy': at('tummy', 48.5, 82, 39), 'sit': at('sit', 48.5, 83, 56), 'stand': at('stand', 48.5, 84, 60), 'carried': at('carried', 48.5, 84, 60)}}
+  'move': {'crawl': at('crawl', 48.5, 83, 55), 'tummy': at('tummy', 48.5, 82, 39), 'sit': at('sit', 48.5, 83, 56), 'stand': at('stand', 58, 85.6, 60), 'carried': f"kid-carried {83.4 - (lambda H, k: H * (k['asp'] - k['foot'] / 100 - (k['kid'][0] + k['kid'][2]) / 200))(62 / (1 - 2 * KP['carried']['foot'] / 100), KP['carried']):.1f} 82.5 62"}}
 
 def child(page, name, pose, x, y, h, over=None, flip=False):
     im, KIDS[name], up = lay(page, f'{KID}/{pose}.png', x * U, y * U, h * U, flip=flip, big=BIG)
     if over: im.alpha_composite(over)
     save(im, name)
+    if name == 'k-gap': KIDS[name].pop('kidTop', None); up = None  # here the whole baby is behind the head
     if up: save(up, name + '-top')
 # the cover: the baby comes toward the two mice
-fr = cover(True); r = room('room-low'); q = r.height; b = r.crop((round((r.width - q) * .5), 0, round((r.width - q) * .5) + q, q)).resize((round(C['w'] * U), round(C['w'] * U)), Image.LANCZOS)
+fr = cover(True); r = room('room-low'); q = r.height; b = r.crop((round((r.width - q) * .52), 0, round((r.width - q) * .52) + q, q)).resize((round(C['w'] * U), round(C['w'] * U)), Image.LANCZOS)
 p = Image.new('RGBA', (PX, PX), (60, 30, 30, 255)); p.paste(b, (round(C['x'] * U), round(C['y'] * U) - b.height)); child(p, 'cover', 'crawl', 52, 83, 33, over=fr)
 # the face under the couch: the largest baby in the book, on the right page, with the two mice in front
-g = get('gap-fr').resize((PX * 2, PX), Image.LANCZOS); child(room('room-low').resize((PX * 2, PX), Image.LANCZOS).convert('RGBA'), 'k-gap', 'look-under', 143, 84, 60, over=g)
+g = get('gap-fr').resize((PX * 2, PX), Image.LANCZOS); r = room('room-low'); r = r.crop((0, round(r.height * .09), round(r.width * .91), r.height)).resize((PX * 2, PX), Image.LANCZOS).convert('RGBA')
+e = Image.new('L', (PX * 2, PX), 0); ImageDraw.Draw(e).ellipse([v * U for v in (126.6, 38.3, 159.4, 80)], fill=255); e.paste(0, (0, round(67.5 * U), PX * 2, PX)); r.paste((178, 203, 165), (0, 0), e)  # the back goes on behind a small head
+child(r, 'k-gap', 'look-under', 143, 84, 60, over=g)
 # the back cover: the same couch from the other side. The outer 7.5 fold around the board, and the logo stands at 75 to 88, 81 to 89
-child(room('couch-front').resize((PX, PX), Image.LANCZOS).convert('RGBA'), 'back', 'crawl', 55, 78, 34)
+b = room('couch-front').resize((PX, PX), Image.LANCZOS).convert('RGBA'); e = Image.new('L', (100, 100), 0); ImageDraw.Draw(e).ellipse((66, 73, 110, 100), fill=165)
+b.paste((66, 36, 34), (0, 0), e.filter(ImageFilter.GaussianBlur(7)).resize((PX, PX), Image.BICUBIC)); child(b, 'back', 'crawl', 49.5, 90, 31)  # the floor a little darker under the logo
 print(lines(KP, 'kidp')); print(lines(KIDS)); print('at ' + json.dumps(AT))

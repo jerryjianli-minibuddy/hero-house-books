@@ -54,6 +54,15 @@ def hands(im, o, k, b):
     if not path: return None
     top = im.copy(); top[..., 3] = (top[..., 3] * N.gaussian_filter(keep.astype(np.float32), .6 * u)).astype(np.uint8); return top, ''.join(path)
 
+def close(im, k):
+    """tiny holes far from every hand and foot aren't skin: a light wall behind an outline can look like it. They get the picture back"""
+    lab, n = N.label(im[..., 3] < 250)
+    if n < 2: return
+    size = N.sum(lab > 0, lab, range(1, n + 1)); near = N.distance_transform_edt(~np.isin(lab, 1 + np.where(size > size.max() * .05)[0])) < im.shape[0] * .03
+    for i, q in enumerate(N.find_objects(lab)):
+        m = lab[q] == i + 1
+        if size[i] <= size.max() * .05 and not (near[q] & m).any(): im[q][m] = np.concatenate([k[q][m], np.full((m.sum(), 1), 255)], 1)
+
 def lay(page, pose, x, y, h, rim=0, flip=False, big=1.18):
     """a cut-out pose on a finished page (RGBA image): x = the middle of the egg, y = the soles, h = how tall, all in pixels. rim = a white sticker edge around the body only: the cut-out head brings its own paper edge.
     Returns the page with the holes, {kid, kidTop} for gifts.js and the layer with the raised hands, or None. big = how much larger than the egg the head is"""
@@ -67,7 +76,7 @@ def lay(page, pose, x, y, h, rim=0, flip=False, big=1.18):
         full = Image.new('RGBA', page.size); put(full, c); shape = np.asarray(full)[..., 3] > 128; r = max(1, round(rim * 1.9)); e = Image.new('L', page.size); e.paste(Image.fromarray((N.binary_dilation(np.pad(egg, r), iterations=r) * 255).astype(np.uint8)), (left - r, top - r))
         d = N.distance_transform_edt(~(shape & ~(np.asarray(e) > 0))); plain.paste(Image.new('RGBA', page.size, '#ffffff'), (0, 0), Image.fromarray((np.clip(rim + .5 - d, 0, 1) * 255).astype(np.uint8)))
     withit = plain.copy(); put(withit, c); o, k = (np.asarray(v.convert('RGB')) for v in (plain, withit))
-    im, b, t = kid(o, k, ((left + cx) / PW, (top + cy) / PH)); w = PW / PH; up = hands(im, o, k, b); meta = dict(kid=[round(v * 100 * (w if i % 2 == 0 else 1), 2) for i, v in enumerate(b)] + [big])
+    im, b, t = kid(o, k, ((left + cx) / PW, (top + cy) / PH)); w = PW / PH; close(im, k); up = hands(im, o, k, b); meta = dict(kid=[round(v * 100 * (w if i % 2 == 0 else 1), 2) for i, v in enumerate(b)] + [big])
     if up: meta['kidTop'] = up[1]
     return Image.fromarray(im), meta, up and Image.fromarray(up[0])
 

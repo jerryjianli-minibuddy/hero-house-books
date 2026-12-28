@@ -441,6 +441,14 @@
   "name": "Grandma Has Feet",
   "price": 3999
  },
+ "what-cat": {
+  "name": "What Cat?",
+  "price": 3999
+ },
+ "peanut": {
+  "name": "Peanut Heard the Refrigerator",
+  "price": 3999
+ },
  "our-bed": {
   "name": "A Short History of Our Bed",
   "price": 3999
@@ -477,8 +485,20 @@
   "name": "But Why?",
   "price": 3999
  },
+ "who-took-six": {
+  "name": "Who Took the Six?",
+  "price": 3999
+ },
  "crowd": {
   "name": "And the Crowd Goes Wild",
+  "price": 3999
+ },
+ "true-kid": {
+  "name": "Based on a True Kid",
+  "price": 3999
+ },
+ "museum": {
+  "name": "The Museum of One Kid",
   "price": 3999
  },
  "knock-knock": {
@@ -535,6 +555,10 @@
  },
  "half-of": {
   "name": "Half of Mom",
+  "price": 3999
+ },
+ "own-room": {
+  "name": "Nora Gets Her Own Room",
   "price": 3999
  }
 }

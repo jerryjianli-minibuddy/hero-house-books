@@ -8,7 +8,7 @@
 //     and neither the pictures nor the words changed since. Exit code 0 = ready, 2 = not ready.
 //   node tools/qc/qc.mjs words <book id ...|--live> [--shots dir]
 //     opens the sample on the website (phone, narrow, desktop) and the print pages with normal, long and short names, sibling books with 2 to 5 children,
-//     and stops when words print over other words, leave their page, or a picture isn't on its own page. "look" runs it, too.
+//     and stops when words print over other words, are cut off, leave their page, or a picture isn't on its own page. "look" runs it, too.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url'; import {createRequire} from 'node:module';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
@@ -70,7 +70,13 @@ function overlaps(q){
       /* letters as tall as the page (.big, .huge) and a heap of names (.pile) are drawn that way on purpose */
       /* a name inside a wide picture is drawn on both pages and cut at the fold: each page keeps its own piece */
       const half=e.closest('.name-tags')&&/wide-(l|r)/.exec(pg.className);
-      for(const b of r.getClientRects()){let l=b.left,x=b.right;if(half){if(half[1]==='l')x=Math.min(x,P.right);else l=Math.max(l,P.left);}if(x-l>1&&b.height>1)R.push({n,P,block,t:cut(t.data),l,r:x,y:b.top+b.height*.27,b:b.bottom-b.height*.27});}}
+      for(const b of r.getClientRects()){let l=b.left,x=b.right;if(half){if(half[1]==='l')x=Math.min(x,P.right);else l=Math.max(l,P.left);}if(x-l>1&&b.height>1)R.push({n,P,block,t:cut(t.data),l,r:x,y:b.top+b.height*.27,b:b.bottom-b.height*.27});}
+      /* a box that hides what doesn't fit cuts words off without a trace, and the frame of a speech bubble with them (coach books, Dec 27) */
+      if(!half){const bs=[...r.getClientRects()].filter(b=>b.width>1&&b.height>1).map(b=>[b.left,b.right,b.top+b.height*.27,b.bottom-b.height*.27]);
+        for(let x=e;x&&x!==pg;x=x.parentElement){const c=getComputedStyle(x),B=x.getBoundingClientRect(),up=x.parentElement;if(/hidden|clip/.test(c.overflowX+c.overflowY)&&bs.some(b=>b[0]<B.left-2||b[1]>B.right+2||b[2]<B.top-2||b[3]>B.bottom+2))bad.push(`"${cut(t.data)}" is cut off`);
+          if(parseFloat(c.borderBottomWidth)>0&&c.borderBottomStyle!=='none')for(let y=up;y&&y!==pg;y=y.parentElement){const Y=y.getBoundingClientRect();if(/hidden|clip/.test(getComputedStyle(y).overflowY)&&B.bottom>Y.bottom+2){bad.push(`the frame around "${cut(t.data)}" is cut off`);break;}}}}}
+    /* our logo at the foot of the title page counts as a line of words */
+    if(pg.matches('.imprint')){const f=pg.querySelector(':scope>.cb-foot'),b=f&&f.getBoundingClientRect(),c=getComputedStyle(pg,'::after'),h=b?b.height:parseFloat(c.height),y=b?b.top:P.bottom-parseFloat(c.bottom)-h,w=b?b.width:parseFloat(c.width);if(h>1&&w>1)R.push({n,P,block:pg,t:'our logo',l:P.left+(P.width-w)/2,r:P.left+(P.width+w)/2,y,b:y+h});}
     /* half of a wide picture hangs over its page's edge and is cut there; it still has to start at its own page's edge */
     pg.querySelectorAll('img').forEach(m=>{const wide=/wide-(l|r)/.exec(pg.className);if(!wide||m.closest('.ph-slot,.wt')||m.classList.contains('lay-on'))return;const b=m.getBoundingClientRect(),want=wide[1]==='l'?P.left:P.left-P.width;if(Math.abs(b.left-want)>P.width*.03||Math.abs(b.width-2*P.width)>P.width*.06)bad.push('a wide picture isn\u2019t on its two pages');});});
   const tol=Math.max(1.5,innerWidth*.0015);
@@ -88,7 +94,7 @@ async function words(g,b,U,shots){
         for(let i=0;i<80;i++){const r=await p.evaluate(overlaps,q);seen.site++;await add(p,`website ${w} wide, ${at}`,r.bad,sel);const s=await step(1);if(!s.moved)break;at=s.at;}}
       await p.close();}
     const p=await b.newPage({viewport:{width:1700,height:1000}});if(!own)await p.addInitScript(o=>{window.ORDER=o;},{book:id,qc:true,lang:'en',answers:a});
-    await p.goto(`${U}tools/print/${own?'print':'story-book'}.html?part=interior&book=${id}${own?'&'+new URLSearchParams({...a,...(g.draft?{draft:1}:{})}):''}`);await p.waitForFunction(own?`document.querySelector('.ppg')&&[...document.images].every(i=>i.complete)`:'window.__report',null,{timeout:60000}).catch(()=>{});await p.evaluate(()=>document.fonts.ready);if(own)await p.waitForFunction('window.__report',null,{timeout:15000}).catch(()=>{});/* the page fits its words after the letters are in */
+    await p.goto(`${U}tools/print/${own?'print':'story-book'}.html?part=interior&book=${id}${own?'&'+new URLSearchParams({...a,...(g.draft?{draft:1}:{})}):''}`);await p.waitForFunction(own?`document.querySelector('.ppg')&&[...document.images].every(i=>i.complete)`:'window.__report',null,{timeout:60000}).catch(()=>{});await p.evaluate(()=>document.fonts.ready);if(own)await p.waitForFunction('window.__ready||window.__report',null,{timeout:30000}).catch(()=>{});/* the page fits its words after the letters are in */
     /* some pages shrink their words a moment after the letters are in: wait until nothing moves any more */
     for(let was='',i=0;i<20;i++){const now=await p.evaluate(()=>[...document.querySelectorAll('.ppg *')].map(e=>e.getBoundingClientRect().height|0).join());if(i>1&&now===was)break;was=now;await p.waitForTimeout(400);}
     const N=await p.evaluate(()=>{const x=[...document.querySelectorAll('.ppg')];x.forEach((e,i)=>e.dataset.qc=i);return x.length;});if(!N)stops.add('the print pages never opened');for(let i=0;i<N;i++){const r=await p.evaluate(overlaps,`.ppg[data-qc="${i}"]`);seen.print++;await add(p,`print page ${i+1}`,r.bad,`.ppg[data-qc="${i}"]`);}
@@ -104,7 +110,10 @@ async function look(g){
   const open=async(part,answers,dpr=1)=>{const p=await b.newPage({viewport:{width:1700,height:1000},deviceScaleFactor:dpr});p.on('pageerror',e=>stops.add('The page breaks: '+e.message));
     if(!own)await p.addInitScript(o=>{window.ORDER=o;},{book:id,qc:true,lang:'en',answers,...(opt.img?{img:'/__img/'}:{})});
     await p.goto(`${U}tools/print/${own?'print':'story-book'}.html?part=${part}&book=${id}${own?'&'+new URLSearchParams({...answers,...(g.draft?{draft:1}:{})}):''}`);await p.waitForFunction(own?`document.querySelector('.ppg,.cv')&&[...document.images].every(i=>i.complete)`:'window.__report',null,{timeout:60000}).catch(()=>stops.add(`The ${part} never finished loading`));
-    await p.evaluate(()=>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]));return p;};
+    await p.evaluate(()=>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]));
+    /* a team page cuts out the heads first and shrinks its words after that: a picture taken before shows bubbles that aren't cut off in the book */
+    if(own){await p.waitForFunction("window.__ready||window.__report||document.querySelector('.cv')&&!document.querySelector('.ppg')",null,{timeout:30000}).catch(()=>{});for(let was='',i=0;i<20;i++){const now=await p.evaluate(()=>[...document.querySelectorAll('.ppg *,.cv *')].map(e=>e.getBoundingClientRect().height|0).join());if(i>1&&now===was)break;was=now;await p.waitForTimeout(400);}}
+    return p;};
   let pics=[],spreads=[];
   for(const [n,a] of Object.entries(own?{default:def}:sets)){
     const p=await open('interior',a,n==='default'?1.3:.6);

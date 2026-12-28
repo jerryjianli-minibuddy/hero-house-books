@@ -8,9 +8,28 @@ from pictures import *
 for n, at in {'doormat': 1, 'basket': 1, 'list-eyes': 1, 'big-box': 1}.items():
     if has(n): save(square(get(n), at), n)
 # the night: the snail (and the fly) close up in the lamplight, the dark wall above them runs out into plain night, where the words stand
-for n, o, s, l, t in (('night-1', 'night-alone', 1.2, .167, .51), ('night-2', 'night-both', 1.9, .34, .485)):
+for n, o, s, l, t in (('night-1', 'night-alone', 1.2, .167, .51),):
     im = square(get(o), 1); b = im.resize((round(PX * s),) * 2, Image.LANCZOS); x, y = round(PX * s * l), round(PX * s * t); b = b.crop((x, y, x + PX, y + round(PX * .52))); m = Image.linear_gradient('L').resize((PX, round(PX * .14))); f = Image.new('L', b.size, 255); f.paste(m, (0, 0)); p = Image.new('RGB', (PX, PX), (31, 37, 56)); p.paste(b, (0, PX - b.height), f); save(p, n)
-if has('night-close'): save(square(get('night-close'), 1), 'night-2')
+def calm(im, end):
+    """the flowers of the wallpaper paler where words stand on them; end = how far down on the left and on the right page, in hundredths"""
+    a = np.asarray(im).astype(np.float32); k = 2 * (PX // 24) + 1; s = im.resize((PX // 2, PX // 4)); base = np.asarray(s.filter(ImageFilter.ModeFilter(9)).filter(ImageFilter.MedianFilter(41)).filter(ImageFilter.GaussianBlur(PX / 90)).resize(im.size, Image.BICUBIC)).astype(np.float32)
+    f = np.zeros(a.shape[:2], np.float32); Y = np.mgrid[0:PX, 0:1][0] * 100 / PX
+    for i, e in enumerate(end): f[:, i * PX:(i + 1) * PX] = np.clip((e - Y) / 5, 0, 1)
+    f = np.asarray(Image.fromarray((f * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(PX / 30))).astype(np.float32)[..., None] / 255 * .72; return Image.fromarray((a * (1 - f) + base * f).clip(0, 255).astype('uint8'))
+if has('night-close'):  # a little smaller and lower, so that no word stands on his eyes; the wall runs out into the same plain night
+    z, ground = .77, (31, 37, 56); b = square(get('night-close'), 1).resize((round(PX * z),) * 2, Image.LANCZOS); h = b.width; Y, X = np.mgrid[0:h, 0:h] / h
+    # beside Marge the wall goes on: its light and the skirting board as they are at the edge, its flowers from one pattern step further left
+    a = np.asarray(b).astype(np.float32); soft = np.asarray(b.filter(ImageFilter.GaussianBlur(h / 22))).astype(np.float32); D = a - soft; join, end = round(h * .957), round(h * .985); top = np.s_[round(h * .12):round(h * .44)]
+    miss = lambda m, n: float(((m - n) ** 2).mean()); g = D[top].mean(2); right = round(h * .93)
+    step = min(range(round(h * .13), round(h * .19)), key=lambda k: miss(g[:, k:right], g[:, :right - k])); drop = min(range(round(h * .15), round(h * .2)), key=lambda k: miss(D[round(h * .3):round(h * .44), :right].mean(2), D[round(h * .3) - k:round(h * .44) - k, :right].mean(2)))
+    W = PX - join; e = np.concatenate([a, np.repeat(a[:, -1:], PX - h, 1)], 1); edge = np.median(a[:, round(h * .966):end], 1); light = np.median(soft[:, round(h * .966):end], 1); wall = round(h * .685); y = np.arange(wall); y2 = np.maximum(y - 2 * drop, 0); up = np.clip((y / h - .35) / .09, 0, 1)[:, None]; low = round(h * .735); edge[low:] = N.gaussian_filter1d(edge[low:], h / 14, axis=0)
+    rng = np.random.default_rng(7); n = np.asarray(Image.fromarray((rng.random((h // 5, W // 5)) * 255).astype('uint8')).resize((W, h), Image.BICUBIC)).astype(np.float32)
+    for x in range(join, PX):
+        sx = x
+        while sx >= right: sx -= step
+        new = edge + (n[:, x - join, None] - 128) / 45; new[:wall] = light[:wall] + D[y, sx] * (1 - up) + D[y2, sx] * up; k = min(1, (x - join) / (end - join)); e[:, x] = a[:, x] * (1 - k) + new * k if x < h else new
+    b = Image.fromarray(e.clip(0, 255).astype('uint8')); Y, X = np.mgrid[0:h, 0:PX] / h
+    f = np.clip(Y / .3, 0, 1); f = f * f * (3 - 2 * f); p = Image.new('RGB', (PX, PX), ground); p.paste(b, (0, PX - h), Image.fromarray((f * 255).astype('uint8'))); save(p, 'night-2')
 def six(w):
     """the pale six on the wall, half as large again: its lightening is taken off the wallpaper and put back larger, with the nail on top"""
     import cv2
@@ -25,26 +44,57 @@ def six(w):
     M = cv2.resize(m, None, fx=1.5, fy=1.5, interpolation=cv2.INTER_CUBIC); X, Y = round((900 + 398) * S), round(75 * S); a[Y:Y + M.shape[0], X:X + M.shape[1]] += np.clip(M, 0, 1)[..., None] * k
     nx, ny = X + round(215 * S), Y + round(22 * S); q = cv2.GaussianBlur(d.astype('float32'), (0, 0), max(.5, S * .5))[..., None]; h, v = d.shape; z = a[ny:ny + h, nx:nx + v]; a[ny:ny + h, nx:nx + v] = z * (1 - q) + g * q
     return Image.fromarray(np.clip(a, 0, 255).astype('uint8'))
-save(six(wide(get('hall'))), 'hall')
-for n in 'garden-noon garden-evening from-above eye-to-eye'.split(): save(wide(get(n)), n)
+def sky(im, top, at=(.026, .034), shade=False):
+    """more room over the garden for the words: door, frame and wall run on upward from a row where their lines are whole, the sky runs on evenly; shade = the slanting shadow on the green door runs on, too"""
+    a = np.asarray(im).astype(np.float32); r0, r1 = [round(PX * v) for v in at]; row = np.median(a[r0:r1], 0); t = round(PX * top) + r0; up = np.repeat(row[None], t, 0); Y, X = np.mgrid[0:t, 0:2 * PX].astype(np.float32); wall = round(PX * .6)
+    if shade:
+        edge = .3784 * PX + 1.18 * (t - Y); u = round(PX * .372); v = round(PX * .386); k = np.median(row[u - PX // 90:u], 0) / np.median(row[v:v + PX // 90], 0); m = np.clip(edge - X, 0, 1) * (X > .3784 * PX) * (X < .4305 * PX); up *= 1 - m[..., None] * (1 - k)
+    s = N.gaussian_filter1d(row[wall:], PX / 30, axis=0, mode='nearest'); far = np.median(row[wall:], 0); f = np.clip(Y[:, :1] / t, 0, 1); f = (f * f * (3 - 2 * f))[..., None]; up[:, wall:] = far * (1 - f) + s[None] * f + (np.random.default_rng(1).random((t, 2 * PX - wall, 1), np.float32) - .5) * 2
+    j = PX // 60; g = np.linspace(1, 0, j)[:, None, None]; low = a[r0:].copy(); low[:j, wall:] = s * g + low[:j, wall:] * (1 - g); return Image.fromarray(np.concatenate([up, low])[:PX].clip(0, 255).astype('uint8'))
+save(quiet(six(wide(get('hall'))), [(105, 2, 150, 68)], .25), 'hall'); save(sky(wide(get('garden-noon')), .1, shade=True), 'garden-noon'); save(sky(wide(get('garden-evening')), .05, (.005, .012)), 'garden-evening'); save(quiet(wide(get('from-above')).point(lambda v: min(255, round(v * 1.2))), [(102, 0, 166, 42), (100, 78, 142, 96)], .5), 'from-above'); save(calm(wide(get('eye-to-eye')), (40, 50)), 'eye-to-eye')
 
 def holes(im, k):
     """the k largest pale fields, in reading order: each cut a hair under its drawn outline"""
-    a = np.asarray(im); lo = a.min(2); m = (lo > 214) & (a.max(2) - lo < 26); m = N.binary_opening(m, iterations=max(1, PX // 500)); l, n = N.label(m); size = N.sum(m, l, range(1, n + 1)); pick = sorted(1 + np.argsort(size)[::-1][:k], key=lambda i: (round(N.center_of_mass(l == i)[0] / PX * 5), N.center_of_mass(l == i)[1])); r = max(1, PX // 550)
-    return [Image.fromarray((N.binary_dilation(N.binary_fill_holes(l == i), iterations=2 * r) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(r * .6)) for i in pick]
+    a = np.asarray(im); lo = a.min(2); m = (lo > 214) & (a.max(2) - lo < 26); m = N.binary_opening(m, iterations=max(1, PX // 500)); l, n = N.label(m); size = N.sum(m, l, range(1, n + 1)); pick = sorted(1 + np.argsort(size)[::-1][:k], key=lambda i: (round(N.center_of_mass(l == i)[0] / PX * 5), N.center_of_mass(l == i)[1]))
+    return [Image.fromarray((N.binary_dilation(N.binary_fill_holes(l == i), iterations=max(1, PX // 1300)) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(PX / 2600)) for i in pick]
+def bare(im, m, low=192, tint=34):
+    """the drawn shadow of a pin, and slivers of card beside it, go away with the card, or they'd stand as pale dots on the photo"""
+    q = np.asarray(im).astype(int); y, x = np.where(np.asarray(m) > 128); d = PX // 400; f = np.zeros(m.size[::-1], bool); f[y.min() + d:y.max() - d, x.min() + d:x.max() - d] = True
+    w = f & (q.min(2) > low) & (q.max(2) - q.min(2) < tint); l, k = N.label(w | (np.asarray(m) > 128)); w &= l == np.bincount(l[np.asarray(m) > 128]).argmax(); w = N.binary_dilation(N.binary_fill_holes(w | (np.asarray(m) > 128)), iterations=max(1, PX // 1300)); return Image.fromarray(np.maximum(np.asarray(m), np.asarray(Image.fromarray((w * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(PX / 2600)))))
 def clue(n, im):
-    m = hole(im); save(im, n + '-empty'); frame(im, m, n)
-for n in 'clue-card clue-lens clue-rug clue-fly'.split(): clue(n, square(get(n if has(n) else 'clue-lens'), 1))
+    m = hole(im); save(im, n + '-empty')
+    if n == 'clue-pin': m = bare(im, m)
+    if n == 'clue-fly':  # around Marge the card is cut close to her ink, so that wings, feelers and eyes stay whole; the bits of card between her legs are photo too
+        q = np.asarray(im).astype(int); w = (q.min(2) > 238) & (q.max(2) - q.min(2) < 12); l, k = N.label(w); c = N.center_of_mass(w, l, range(1, k + 1)); size = N.sum(w, l, range(1, k + 1)); big = 1 + int(np.argmax(size)); keep = [big] + [i + 1 for i in range(k) if size[i] > PX * PX * 2e-5 and .705 < c[i][0] / PX < .78 and .66 < c[i][1] / PX < .8]
+        w = N.binary_dilation(np.isin(l, keep), iterations=max(1, PX // 1300)); w = np.asarray(Image.fromarray((w * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(PX / 2600))); M = np.asarray(m).copy(); at = lambda v: round(v * PX); box = np.s_[at(.60):at(.722), at(.62):at(.83)]; M[box] = w[box]; low = np.s_[at(.722):at(.752), at(.62):at(.80)]; M[low] = w[low]; m = Image.fromarray(M)
+    frame(im, m, n)
+for n in 'clue-pin clue-lens clue-rug clue-fly'.split(): clue(n, square(get(n), 1))
+# the evidence bags, for a clue without a photo: as wide as they ever stand on a page
+import os
+for f in sorted(os.listdir(f'{P}/stickers')):
+    if f.startswith('bag-'): b = Image.open(f'{P}/stickers/{f}').convert('RGBA'); w = min(b.width, round(PX * .56)); save(b.resize((w, round(b.height * w / b.width)), Image.LANCZOS), 'e-' + f[4:-4])
 
 # the wall with everybody's four photos
 if has('wall'): im = square(get('wall'), 1)
 else: w = wide(get('morning')); im = w.crop((round(PX * .33), 0, round(PX * 1.33), PX))
 every = Image.new('L', im.size, 0); save(im, 'wall-empty')
 for i, m in enumerate(holes(im, 4), 1):
-    y, x = np.where(np.asarray(m) > 128); print('wall %d win:[%.2f,%.2f,%.2f,%.2f] ratio:%.4f' % (i, x.min() / PX * 100, y.min() / PX * 100, (x.max() + 1 - x.min()) / PX * 100, (y.max() + 1 - y.min()) / PX * 100, (x.max() + 1 - x.min()) / (y.max() + 1 - y.min()))); every = Image.fromarray(np.maximum(np.asarray(every), np.asarray(m)))
+    y, x = np.where(np.asarray(m) > 128); print('wall %d win:[%.2f,%.2f,%.2f,%.2f] ratio:%.4f' % (i, x.min() / PX * 100, y.min() / PX * 100, (x.max() + 1 - x.min()) / PX * 100, (y.max() + 1 - y.min()) / PX * 100, (x.max() + 1 - x.min()) / (y.max() + 1 - y.min()))); every = Image.fromarray(np.maximum(np.asarray(every), np.asarray(bare(im, m))))
 r = im.convert('RGBA'); r.putalpha(every.point(lambda v: 255 - v)); save(r, 'wall', 90)
 
 # the cover: the drawing, moved a little to the left and up because the board isn't in the middle of the sheet, and the pinned card on its wall
-c = get('cover').resize((PX, PX), Image.LANCZOS); z, dx, dy = .93, round(-.0 * PX), round(.02 * PX); d = PX // 5; a = np.pad(np.asarray(c), ((d, d), (d, d), (0, 0)), 'edge'); c = Image.fromarray(a); c = c.resize((round(c.width * z), round(c.height * z)), Image.LANCZOS)
-x, y = round((.5 * PX + d) * z - .464 * PX), round((.93 * PX + d) * z - .905 * PX); c = c.crop((x, y, x + PX, y + PX)); save(c, 'cover')
+c = get('cover'); c = c.crop((8, 8, c.width - 8, c.height - 8)).resize((PX, PX), Image.LANCZOS); z = .93; d = PX // 5
+# more room around it: the wall runs on sideways and up, the floorboards run on along their own lines, away from the point where they'd meet
+import cv2
+Y, X = (np.mgrid[0:PX + 2 * d, 0:PX + 2 * d].astype(np.float32) - d) / PX; vx, vy, floor = .479, .587, .853; e = 1e-6
+t = np.minimum(1, np.where(Y > floor, np.minimum((1 - vy) / np.maximum(Y - vy, e), np.where(X > .5, (1 - vx) / np.maximum(X - vx, e), vx / np.maximum(vx - X, e))), 1)); sx = np.where(Y > floor, vx + (X - vx) * t, X); sy = np.where(Y > floor, np.maximum(vy + (Y - vy) * t, floor), Y)
+c = Image.fromarray(cv2.remap(np.asarray(c), (sx * (PX - 1)).astype(np.float32), (sy * (PX - 1)).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)); c = c.resize((round(c.width * z), round(c.height * z)), Image.LANCZOS)
+x, y = round((.5 * PX + d) * z - .476 * PX), round((.93 * PX + d) * z - .905 * PX); c = c.crop((x, y, x + PX, y + PX))
+def card(c, w, x, y):
+    """the pinned card of clue one on the cover's wall, w hundredths wide, its left upper corner at x, y"""
+    a = square(get('clue-pin'), 1); m = np.asarray(hole(a)) > 128; q = np.asarray(a).astype(int); m = N.binary_dilation(m, iterations=round(PX * .0032)); Y, X = np.mgrid[0:PX, 0:PX] / PX
+    pin = (X > .485) & (X < .555) & (Y > .08) & (Y < .16) & ~m; pin &= (q.max(2) - q.min(2) < 34) & (q.max(2) < 225) | (q.max(2) < 110); l, n = N.label(N.binary_closing(pin, iterations=PX // 500)); pin = l == 1 + int(np.argmax(N.sum(pin, l, range(1, n + 1)))); pin = N.binary_fill_holes(pin); m = N.binary_fill_holes(N.binary_closing(np.pad(m | pin, 40), iterations=round(PX * .005)))[40:-40, 40:-40]
+    yy, xx = np.where(m); b = (xx.min(), yy.min(), xx.max() + 1, yy.max() + 1); k = w / 100 * PX / (b[2] - b[0]); s = (round((b[2] - b[0]) * k), round((b[3] - b[1]) * k)); M = Image.fromarray((m * 255).astype('uint8')).crop(b).resize(s, Image.LANCZOS); at = (round(x * PX / 100), round(y * PX / 100))
+    sh = Image.new('L', c.size, 0); o = round(PX * .006); sh.paste(M.point(lambda v: v * .28), (at[0] + o, at[1] + o)); c.paste((110, 72, 20), (0, 0), sh.filter(ImageFilter.GaussianBlur(PX / 500))); c.paste(a.crop(b).resize(s, Image.LANCZOS), at, M); return c
+c = card(calm(c, (25,)), 36, 10.7, 27); save(c, 'cover'); frame(c, bare(c, hole(c)), 'cover-fr')
 plain({'wall': (248, 218, 132), 'night': (31, 37, 56), 'cream': (247, 236, 211), 'red': (178, 58, 46)})

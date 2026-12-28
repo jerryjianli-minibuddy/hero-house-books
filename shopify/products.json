@@ -4776,6 +4776,174 @@
   }
  },
  {
+  "handle": "true-kid",
+  "input": {
+   "title": "Zoe: Based on a True Kid",
+   "handle": "true-kid",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "birthday",
+    "birthday gift",
+    "kids",
+    "photo book",
+    "book"
+   ],
+   "descriptionHtml": "<p>Animals make a movie about your child's year. The director adds a volcano, sharks and a dragon named Keith. Then the seal who plays your child looks at the real photos and stops the movie.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for a 10th birthday</strong></p><h3>How it works</h3><ol><li><strong>Pick three things.</strong> Tap them from a list, or finish the sentence yourself.</li><li><strong>Add your photos.</strong> Three are enough: the poster, the first thing and one from this week.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud</li><li>Up to five of your own photos, and one of them on a movie screen</li><li>One volcano, made of boxes</li><li>One dragon named Keith. He is very nice</li><li>Credits with your family's names</li><li>An empty line for the director of part two</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Is ten too old for a picture book?</strong><br>For most of them, yes. This one is about how movies make things up, and it's mostly jokes. They'll read it alone and then show you page nine.</p><p><strong>What if we have only a few photos?</strong><br>Three are enough. A thing without a photo is written on a storyboard card.</p><p><strong>Does the movie make fun of my child?</strong><br>No. The seal does everything {Kid} did, very seriously and quite well. The trouble always comes from the volcano.</p><p><strong>Is there a birthday party in it?</strong><br>The director plans one with a rocket. It's called off.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. The year in it is yours.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Based on a True Kid: A 10th Birthday Book With Your Photos | Chimney Books",
+    "description": "Animals make a movie of your child's year and add a volcano. Your real photos win. A personalized hardcover for turning 10."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/true-kid.webp",
+     "alt": "The book Zoe: Based on a True Kid on a birthday table, a movie poster with a large photo of a proud ten-year-old and a seal in a red wig on its cover, with a copy open to a photo of a jump into a pool beside the movie version, with a volcano",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "museum",
+  "input": {
+   "title": "The Museum of Ivy",
+   "handle": "museum",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "birthday",
+    "birthday gift",
+    "kids",
+    "photo book",
+    "book"
+   ],
+   "descriptionHtml": "<p>A penguin leads a tour through your child's year as if it were ancient history. Nobody is allowed to laugh. Then comes the photo with the face, and somebody breaks the rule. It isn't who you think.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for a 8th birthday</strong></p><h3>How it works</h3><ol><li><strong>Pick three things.</strong> Tap them from a list, or type your own.</li><li><strong>Add your photos.</strong> Three are enough: the cover, a silly face and one from this week.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud</li><li>Up to six of your own photos, in gold frames</li><li>One enormous silly face, across from its own sign</li><li>A guide with three rules, and none of them last</li><li>One rule by your child, on the sign at the end</li><li>A gold plaque with your own words</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>What makes a good silly face?</strong><br>Close, from the front, and the child was in on it. The sign beside it says ON PURPOSE.</p><p><strong>What if we have only a few photos?</strong><br>Three are enough. In a room without a photo, the thing itself lies on a velvet cushion, with its own lamp.</p><p><strong>Does the book laugh at my child?</strong><br>No. Everybody laughs because the face is a good one. {Kid} comes in and crosses out the rule.</p><p><strong>Is there a birthday party in it?</strong><br>No. It's about the year before the birthday, so you can give it that morning.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. The year in it is yours.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "The Museum of One Kid: An 8th Birthday Book With Your Photos | Chimney Books",
+    "description": "A strict penguin gives a tour of your child's year, in your own photos. No laughing allowed. A personalized hardcover for turning 8."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/museum.webp",
+     "alt": "The book The Museum of Ivy on a birthday table, a small proud penguin beside an enormous gold frame with a photo of a waving child on its cover, with a copy open to the same penguin in front of a photo",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "who-took-six",
+  "input": {
+   "title": "Who Took Theo's Six?",
+   "handle": "who-took-six",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "birthday",
+    "birthday gift",
+    "kids",
+    "photo book",
+    "book"
+   ],
+   "descriptionHtml": "<p>You get one Six, and it has to last a year. Now it's gone, and the detective is a snail. He finds your photos, writes down every clue and gets it wrong for a whole day. Your child will know at the first clue.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for a 7th birthday</strong></p><h3>How it works</h3><ol><li><strong>Pick four clues.</strong> Tap them from a list, or type your own.</li><li><strong>Add your photos.</strong> Two are enough, six fit.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One case, about six minutes read aloud</li><li>Up to six of your own photos, as evidence</li><li>A detective who arrives after lunch</li><li>A fly with six legs, which looks bad for her</li><li>One line for your child to fill in with a pencil</li><li>A gift tag with your own words</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Does my child work it out before the detective does?</strong><br>Yes, at the first photo. That's the fun of the other thirty pages.</p><p><strong>What if we have only a few photos?</strong><br>Two are enough: one for the cover and one from this week. A clue without a photo is shown in an evidence bag.</p><p><strong>Is it scary?</strong><br>No. The suspects are a hen and a fly, and nobody took anything.</p><p><strong>Is there a birthday party in it?</strong><br>No. It's about the year before the birthday, so you can give it that morning.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. The year in it is yours.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Who Took the Six?: A 7th Birthday Book With Your Photos | Chimney Books",
+    "description": "A funny, cozy detective story for a 7th birthday. A snail, a fly and your photos of the year find out who used up the whole Six."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/who-took-six.webp",
+     "alt": "The book Who Took Theo's Six? on a birthday table, a snail in a detective's hat with a fly on his shell under a photo of a grinning child on its cover, with a copy open to a photo of the same child on a red bike, clue number one",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "but-why",
   "input": {
    "title": "But Why, Nina?",
@@ -5224,6 +5392,120 @@
   }
  },
  {
+  "handle": "peanut",
+  "input": {
+   "title": "Peanut Heard the Refrigerator",
+   "handle": "peanut",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "guinea pig",
+    "pet gift",
+    "birthday",
+    "kids",
+    "children",
+    "book"
+   ],
+   "descriptionHtml": "<p>There's a secret birthday cake in the refrigerator, and a guinea pig beside it who screams whenever the door opens. Your child has tried one finger. Your child has tried socks. Then your child has a better idea.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 4 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tell us who's in it.</strong> Your child, the guinea pig, and what you call Mom and Dad.</li><li><strong>Add one photo.</strong> Your child with the guinea pig. It hangs on the refrigerator in the story.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud, longer with the screaming</li><li>One word that gets bigger every time</li><li>A spread where that word needs both pages</li><li>Your own photo, under a magnet on the refrigerator</li><li>A second guinea pig, who sleeps through the whole thing</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $6.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Does the guinea pig look like ours?</strong><br>You pick brown, black or cream, each with white, and the real one is in the photo on the refrigerator.</p><p><strong>Why are there two guinea pigs?</strong><br>They like company. The silver one belongs to the kitchen. It sleeps from the first page to the last.</p><p><strong>Can Mom help and Dad sleep?</strong><br>Yes. Tap who helps, and the other one gets the birthday, in the words and in the pictures. Two moms, two dads or one grown-up isn't drawn yet. We're working on it.</p><p><strong>Does the child look like mine?</strong><br>You pick girl or boy and the family's skin. The girl has two brown pigtails, the boy has short brown hair, and the photo is really your child.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Peanut Heard the Refrigerator, a guinea pig book | Chimney Books",
+    "description": "A funny personalized book for a child with a guinea pig who screams when the refrigerator opens. Your own photo hangs on its door. See it all free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/peanut.webp",
+     "alt": "The book Peanut Heard the Refrigerator on a nightstand under a lamp: on its cover a girl in polka-dot pajamas holds a finger to her lips beside a white refrigerator, and a guinea pig stands up in its pen with its mouth wide open. A copy lies open next to it.",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "what-cat",
+  "input": {
+   "title": "What Cat?",
+   "handle": "what-cat",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "cat",
+    "pet gift",
+    "birthday",
+    "kids",
+    "children",
+    "book"
+   ],
+   "descriptionHtml": "<p>Your child has a cat. Visitors have only heard about it. On every page the cat is hiding in plain sight, and only the one listening to the story sees it. Then a friend sleeps over, the light goes off, and somebody comes out.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 4 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tell us who's in it.</strong> Your child, the cat, a friend and a visitor.</li><li><strong>Add one photo.</strong> Your child with the cat. It's the proof, and it hangs in the story.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud, longer with the looking</li><li>The cat, hidden in the couch, the curtain, the lamp and more</li><li>Your own photo, hanging on the wall in the story</li><li>One page with no words, and somebody holding their breath</li><li>The answers, in case a grown-up needs them</li><li>A page to write down where your cat really hides</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $6.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Does the cat look like ours?</strong><br>You pick orange, gray striped or black, and your real cat is in the photo on the wall. While the cat hides, it looks like whatever it's hiding in.</p><p><strong>Our cat isn't shy at all.</strong><br>Then the photo will be easy. The story is about a shy one, though.</p><p><strong>What if we have no photo of the two together?</strong><br>One is needed, because the friend looks at it in the story. Blurry is fine. It even helps.</p><p><strong>Does the child look like mine?</strong><br>You pick girl or boy and the family's skin. The girl has two dark puffs, the boy has short dark curls, and the photo is really your child.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "What Cat? A book for a child and a shy cat | Chimney Books",
+    "description": "A funny personalized book for a child whose cat hides from every visitor. The cat is in every picture, and your own photo hangs in the story. See it all free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/what-cat.webp",
+     "alt": "The book What Cat, Eli? on a nightstand under a lamp: on its cover a boy holds an empty bowl and a leaf-green cat looks over the back of a leaf-green couch behind him. A copy lies open next to it.",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "there-is-nothing-to-see-here",
   "input": {
    "title": "There Is Nothing to See Here",
@@ -5526,6 +5808,64 @@
     {
      "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/half-of.webp",
      "alt": "The book Half of Mom on a nightstand under a lamp, a mom in an apron with a line of yellow tape down the middle and a boy on each side of her on its cover, and a copy open to the page where the tape goes on",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "handle": "nora-gets-her-own-room",
+  "input": {
+   "title": "Nora Gets Her Own Room",
+   "handle": "nora-gets-her-own-room",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "mothers day gift",
+    "fathers day gift",
+    "three kids",
+    "brothers",
+    "sisters",
+    "siblings",
+    "book"
+   ],
+   "descriptionHtml": "<p>Two of them share a room. The third one gets a door, a whole floor, and nobody to laugh with in the dark. And somebody has been sleeping on the couch all this time.</p><p><strong>Hardcover, 8.5 × 8.5 in, 36 pages, for ages 4 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tell us who they are.</strong> The kids' names, and what they call the parent.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about four minutes read aloud, best with knocking</li><li>A house cut open down the middle</li><li>One picture in a dark hall with no words at all</li><li>A last page that belongs to the parent</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $6.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Our kids don't sleep like that.</strong><br>It's only a story, and any family can have any rooms it likes.</p><p><strong>Can it be for Grandma or Grandpa?</strong><br>Yes. Type what the kids call them, and pick mom for a woman or dad for a man.</p><p><strong>Is it our real life?</strong><br>No, it's a story with your family's names in it. Your own photos and words go on the first page and at the end.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Nora Gets Her Own Room | Chimney Books",
+    "description": "A personalized picture book for the mom or dad of three: one girl and two brothers, or one boy and two sisters, all by name. For Mother's Day, Father's Day or a birthday. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/own-room.webp",
+     "alt": "The book Nora Gets Her Own Room on a nightstand under a lamp, a house cut open on its cover with a girl alone in a big plum room and two boys listening at the wall, and a copy open to a page inside",
      "contentType": "IMAGE"
     }
    ],

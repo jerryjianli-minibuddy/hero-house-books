@@ -4922,3 +4922,28 @@ window.HHChoose={
  have:[["kids","Kids who can answer a few questions"],["drawings","Their drawings"],["photos","Family photos"],["stories","Someone with stories to tell"],["voices","A voice to keep, on video or a voice memo"],["group","Notes from a group: class, team or family"]],
  EXTRA_OFF:10
 };
+
+/* Birthday books: the photos to find before the order begins, shown as the first step in start.html (gatherStep in site.js), in the order of the book. Written without the answers the family hasn't given yet.
+   must = the book can't be printed without them, more = nice to have. A number at the end says how many photos one line stands for. tools/qc/gather.mjs checks the counts against the photo spots. */
+window.HHGather={
+ "coming-this-way":{must:[["A clear photo of their face","For the cover."],["The first days","Very small, very new."],["Coming to you","The biggest picture in the book, wide and from the front. Put the phone on the floor and let them come. You can take it today."],["Today","A new photo, from this week."]],
+  more:[["You and the baby","Any day this year. It goes on the first page."],["Just lying there","On a blanket, in a crib, on somebody."],["Two firsts","The first tooth, the first wave, the first laugh.",2],["Lunch","The messier, the better."],["Getting around","Crawling, rolling, or being carried everywhere."]]},
+ "do-it":{must:[["A clear photo of their face","For the cover."],["Very busy","Close, with the tongue out if you have one. It fills a whole page."],["Today","A new photo, from this week."]],
+  more:[["The two of you","Any day this year. It goes on the first page."],["With a spoon or a fork","Eating alone, any meal."],["With a ball","Any ball."],["In a hat or a helmet","Backwards counts."],["Pushing a button","One finger, any button."]]},
+ "but-why":{must:[["A clear photo of their face","For the cover."],["Today","A new photo, from this week. Close, looking at you. It fills a whole page."]],
+  more:[["The two of you","Any day this year. It goes on the first page."],["Two things from this year","In a puddle, petting a dog, asleep in the car, with a lot of spaghetti.",2],["With somebody they like a lot","Close together, so both faces fit."],["Thinking","A serious face, or one that's looking at something."]]},
+ "kid-parade":{must:[["A clear photo of their face","For the cover."],["Something that happened this year","A lost tooth, the bike, the first day of preschool."],["Today","A new photo, from this week. A wide one fits best."]],
+  more:[["The two of you","Any day this year. It goes on the first page."],["Six more things from this year","A haircut, a new friend, a cast, one bite of a new food. As many as you find.",6]]},
+ "knock-knock":{must:[["Standing up, from head to shoes","For the cover. Your child stands in an open door."],["Something they can do now","Riding a bike, swimming, tying shoes."],["Today","A new photo, from this week. Head to shoes, arms up if you can get them."]],
+  more:[["The two of you","Any day this year. It goes on the first page."],["Trying a new food","The face says it all."],["With a friend they made","Close together, so both fit through the door."]]},
+ "youre-welcome":{must:[["A clear photo of their face","For the cover."],["Something new this year","Riding a bike, starting school, a lost tooth. A tall photo fits best."],["The big one of the year","The deep end, the tall slide, a stage. It comes twice, so pick the one you love most."]],
+  more:[["The two of you","Any day this year. It goes on the first page."],["A big smile","The school picture counts."],["Trying a new food","The face is better than the food."],["With a new friend","The two of them together."],["A quiet day","On the couch, with a bandage, in a hug."],["Today","A new photo, from this week."]]},
+ "who-took-six":{must:[["A clear photo of your child","For the cover."],["Today","A new photo, from this week. Close, looking at you, as if you caught them. It fills a whole page."]],
+  more:[["The two of you","Any day this year. It goes on the first page."],["Four things from this year","A lost tooth, a sleepover, a goal, a cast. They're the detective's clues.",4]]},
+ "museum":{must:[["A clear, wide photo of your child","For the cover."],["The silliest face you have","Close, from the front. The most important photo in the book."],["Today","A new photo, from this week. Standing up, from head to shoes."]],
+  more:[["The two of you","Any day this year. It goes on the first page."],["Three things from this year","A game, a cake, a trip, a very long book. Blurry is fine.",3]]},
+ "crowd":{must:[["A loud face, in a wide photo","For the cover. It goes on the giant screen."],["The best thing this year","A goal, a show, a big trip, a very long book."],["Today","A new photo, from this week. Arms up if you can get them."]],
+  more:[["The two of you","Any day this year. It goes on the first page."],["Two more good moments","From any day this year. You see one of them much too close.",2]]},
+ "true-kid":{must:[["A wide photo of your child, looking at you","For the cover. Leave some room around them."],["Something that really happened this year","The high board, the tent, the dinner they made."],["Today","A new photo, from this week. It fills a movie screen."]],
+  more:[["The two of you","Any day this year. It goes on the first page."],["Two more things that really happened","Hard things count, too.",2]]}
+};

@@ -25,3 +25,7 @@ Parents are asked for a name and a few taps, then see the finished book (`g.quic
     node tools/qc/short-start.mjs --ids <book id>
 
 It orders the book with only that first screen filled in, and checks that none of our example names is printed, that no page is empty, and that the print file says the same as the preview. Then read `/tmp/short/<book id>.txt` yourself: a sentence without a name has to sound as if it was written that way.
+
+## The photo list of a birthday book
+
+`node tools/qc/gather.mjs` compares the "First, find your photos" list (`HHGather` at the end of assets/gifts.js) with the photo spots of each live birthday book. Run it after changing a spot, or for a new birthday book, which needs its own list there.

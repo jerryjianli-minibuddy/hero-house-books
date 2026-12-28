@@ -2790,3 +2790,15 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 /* Very, Very Old: long names get smaller type, so the words stay above the roofs, the branches and the hats on the couch */
 .page.wide-l:has(img[src*="/y1-"]) .wt.at-t{--room:.27}.page.wide-r:has(img[src*="/y1-"]) .wt.at-t{--room:.27}
 .page:is(.wide-l,.wide-r):has(img[src*="/y11-"]) .wt.at-t{--room:.35}
+
+/* start.html, the first step of a birthday book: the photos to find */
+.gather h2{font:600 17px/1.35 var(--body);margin:6px 0 0}
+.ga-list,.ga-tips ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ga-list label{height:100%;box-sizing:border-box;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.ga-list label:hover{border-color:var(--accent)}
+.ga-list input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--brand)}
+.ga-list b,.ga-list small{display:block}.ga-list b{font-weight:600;line-height:1.35}.ga-list small{color:var(--muted);font-size:14.5px;line-height:1.45;margin-top:2px}
+.ga-said{margin:0;font-weight:600}.ga-said:empty{display:none}
+.ga-tips{background:var(--bg);border-radius:12px;padding:16px 18px;display:grid;gap:10px}.ga-tips h2{margin:0}.ga-tips li{line-height:1.5}
+.ga-send{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px}.ga-send p{margin:0}
+@media (min-width:720px){.ga-list{grid-template-columns:1fr 1fr}}

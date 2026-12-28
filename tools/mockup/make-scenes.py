@@ -2,6 +2,7 @@
 Run: python3 tools/mockup/make-scenes.py <book> <photo> <cover.pdf> <interior.pdf> <out>   (add --outline to see the traced lines)
 To change only the open pages of a photo already made (the books in O): python3 tools/mockup/make-scenes.py <book> <that photo> keep <spread.png from flat-spread.mjs> <out>
 The PDFs come from tools/print/print.html (the finished example). Needs opencv, scipy, numpy and pdftoppm.
+To change only the closed book's cover on a photo already made: python3 tools/mockup/make-scenes.py <book> <the empty photo> <cover.pdf> none <out> --onto=<that photo>
 Every line below was traced once on that book's photo at 1152 x 864. (ox, X, oy, Y, s) turns a point measured on an enlarged part back into the photo."""
 import subprocess, sys, tempfile
 import cv2, numpy as np
@@ -136,7 +137,7 @@ def pages():
     lt = white(mask(np.r_[p['RT'], p['RB'][::-1]]) if d.get('paper') == 'R' else ml); gut = lambda x: 1 - .24 * np.exp(-x / .07)
     curved(L, p['LT'], p['LB'], lambda u, v: gut(1 - u) * (.95 + .05 * u), lt)
     curved(R, p['RT'], p['RB'], lambda u, v: gut(u) * (1 - .03 * v), lt)
-if (keep or 'page' in d) and not d.get('under'): pages()
+if (keep or 'page' in d) and not d.get('under') and inside != 'none': pages()
 for q in d.get('tint', []): tint(mask(q)); lines.append(np.array(q + q[:1], float))
 for c in d.get('covers', []):
     ct = c.get('T', T); q = pt(c['q'], ct); lt = white(mask(q)); lines.append(np.r_[q, q[:1]])
@@ -145,8 +146,11 @@ for c in d.get('covers', []):
     if 'area' in c: q[[0, 3]] -= (2.5, 0)  # over the pale rim of the hinge
     C = page(cover, 1, 200); h, w = C.shape[:2]; F = C[150:-150, w // 2 + 25:-150]
     flat(F, q, lambda u, v: (1 - .04 * v) * (1 - .2 * np.exp(-((u - .06) / .009) ** 2)) * (1 + .10 * np.exp(-((u - .042) / .008) ** 2)), np.minimum(lt * 1.03, 1))
-if d.get('under'): pages()  # here the open book lies in front of the closed one
+if d.get('under') and inside != 'none': pages()  # here the open book lies in front of the closed one
 if 'hold' in d: m = cv2.GaussianBlur(mask(d['hold']), (3, 3), 0)[..., None]; im[:] = im * (1 - m) + orig * m
+onto = [a[7:] for a in sys.argv if a.startswith('--onto=')]
+if onto:
+    m = sum(mask(pt(c['area'], c.get('T', T))) for c in d['covers']); m = cv2.GaussianBlur(np.clip(m, 0, 1), (3, 3), 0)[..., None]; im = cv2.imread(onto[0]).astype(np.float32) * (1 - m) + im * m
 if '--outline' in sys.argv:
     im = orig.copy()
     for l in lines: cv2.polylines(im, [np.round(l * 8).astype(np.int32)], False, (0, 0, 255), 1, cv2.LINE_AA, 3)

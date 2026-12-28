@@ -3,7 +3,7 @@
    (Jian, Dec 25: the drawn heads looked finished, so nobody saw that the real one belongs there). A family without a photo picks one of twelve drawn heads. A blank head stops the print file.
    Bodies are drawn per sport, heads fit every sport. tools/players/README.md says how a sport is added. Loaded before team.js.
    A drawing has three layers: name-c.webp takes the team's color, name-s.webp the skin, name.webp is everything else.
-   r = width / height, px = height on the drawing sheet, head = where the head goes (left top right bottom), shirt = middle of the chest, chin and mid = where a head's chin is; all as shares. */
+   r = width / height, px = height on the drawing sheet, head = where the head goes (left top right bottom), shirt = middle of the chest, w = how wide the team name may be on a narrow shirt, chin and mid = where a head's chin is; all as shares. */
 (function(){
 const HERE=document.currentScript.src.replace(/[^/]*$/,"")+"players/",esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const HEADS={
@@ -30,12 +30,12 @@ const BODIES={
  bb5:{head:[.3075,.0151,.7244,.3096],px:1321,shirt:[.5125,.4633],r:.5467},
  bb6:{head:[.3304,.0144,.7798,.3074],px:1324,shirt:[.5327,.4592],r:.5073},
  bb7:{head:[.3304,.0144,.7798,.3074],px:1324,shirt:[.5327,.4592],r:.5073},
- bk1:{head:[.4054,.0152,.8051,.2855],px:1317,shirt:[.5946,.4708],r:.534},
- bk2:{head:[.2983,.0149,.7017,.2798],px:1344,shirt:[.5014,.4665],r:.5167,up:3},
- bk3:{head:[.3232,.0152,.7287,.2863],px:1317,shirt:[.4993,.4632],r:.526},
- bk4:{head:[.3962,.1182,.8381,.3601],px:1472,shirt:[.6148,.5455],r:.432},
- bk5:{head:[.3171,.0152,.8066,.286],px:1318,shirt:[.561,.4772],r:.4353},
- bk6:{head:[.2925,.0152,.6878,.286],px:1318,shirt:[.4895,.4772],r:.5393},
+ bk1:{head:[.4054,.0152,.8051,.2855],px:1317,shirt:[.5946,.4708],r:.534,w:.92},
+ bk2:{head:[.2983,.0149,.7017,.2798],px:1344,shirt:[.5014,.4665],r:.5167,up:3,w:.92},
+ bk3:{head:[.3232,.0152,.7287,.2863],px:1317,shirt:[.519,.4632],r:.526,w:.92},
+ bk4:{head:[.3962,.1182,.8381,.3601],px:1472,shirt:[.6148,.5455],r:.432,w:.92},
+ bk5:{head:[.3171,.0152,.8066,.286],px:1318,shirt:[.561,.4772],r:.4353,w:.92},
+ bk6:{head:[.2925,.0152,.6878,.286],px:1318,shirt:[.4895,.4772],r:.5393,w:.92},
  sc1:{head:[.2641,.0148,.7588,.2795],px:1349,shirt:[.5106,.4203],r:.4213},
  sc2:{head:[.2968,.0149,.7017,.2798],px:1344,shirt:[.5029,.4323],r:.5167,up:3},
  sc3:{head:[.3242,.0152,.7291,.286],px:1318,shirt:[.5101,.4272],r:.5267},
@@ -77,6 +77,35 @@ const BODIES={
  lx4:{head:[.396,.0152,.7313,.2858],px:1319,shirt:[.5612,.439],r:.6373},
  lx5:{head:[.2842,.0137,.668,.2567],px:1465,shirt:[.4713,.413],r:.4993,k:.9},
  lx6:{head:[.2551,.015,.6647,.2835],px:1330,shirt:[.4621,.4391],r:.516},
+ /* third sheet (Dec 28): px and head are matched to the older bodies, whose heads were drawn bigger */
+ bb8:{head:[.2555,-.0657,.8834,.2529],px:1221,shirt:[.5667,.4059],r:.3927},
+ bb9:{head:[.2168,-.0657,.8797,.2529],px:1221,shirt:[.5463,.4052],r:.372},
+ bb10:{head:[.1789,-.0672,.8211,.2625],px:1180,shirt:[.5,.4141],r:.3973},
+ bb11:{head:[.2168,-.0657,.8797,.2529],px:1221,shirt:[.5463,.4052],r:.372},
+ bk7:{head:[.3566,-.0296,.8667,.2529],px:1260,shirt:[.6125,.4486],r:.4373,w:.85},
+ bk8:{head:[.3355,-.0296,.8658,.2529],px:1260,shirt:[.6075,.4429],r:.4207,w:.85},
+ bk9:{head:[.2726,-.0309,.7259,.2619],px:1216,shirt:[.4993,.4575],r:.51,w:.85},
+ ch7:{head:[.2094,-.0714,.7906,.2527],px:1216,shirt:[.4992,.4006],r:.43},
+ ch8:{head:[.2475,-.0714,.7343,.2527],px:1216,shirt:[.4895,.4056],r:.5133},
+ ch9:{head:[.2813,-.0731,.7187,.2623],px:1175,shirt:[.5,.4138],r:.5913},
+ fb7:{head:[.3002,-.0308,.8551,.2527],px:1259,shirt:[.5786,.3905],r:.402},
+ fb8:{head:[.2561,-.0308,.7408,.2529],px:1258,shirt:[.4977,.3872],r:.4607},
+ fb9:{head:[.1764,-.031,.6672,.2625],px:1216,shirt:[.425,.4037],r:.4707},
+ hk7:{head:[.3494,-.0221,.8516,.2493],px:1312,shirt:[.613,.4108],r:.4267},
+ hk8:{head:[.2794,-.0219,.7191,.2472],px:1323,shirt:[.4985,.3961],r:.4833},
+ hk9:{head:[.3192,-.0222,.8389,.2586],px:1268,shirt:[.5756,.4242],r:.4267},
+ lx7:{head:[.331,-.0308,.7721,.2527],px:1259,shirt:[.5523,.4034],r:.508},
+ lx8:{head:[.3494,-.0301,.8574,.2532],px:1260,shirt:[.6042,.4067],r:.4407},
+ lx9:{head:[.3559,-.0309,.7987,.2619],px:1219,shirt:[.5801,.4125],r:.5227},
+ sc7:{head:[.2958,-.0216,.7056,.2529],px:1301,shirt:[.5,.4052],r:.5273},
+ sc8:{head:[.152,-.0214,.6989,.2504],px:1314,shirt:[.4236,.4026],r:.3913},
+ sc9:{head:[.2781,-.0215,.7622,.2621],px:1259,shirt:[.5201,.4113],r:.4613},
+ tk7:{head:[.3596,-.0308,.8676,.2527],px:1259,shirt:[.6127,.3925],r:.4393},
+ tk8:{head:[.2372,-.0308,.7595,.2527],px:1259,shirt:[.4992,.3925],r:.4273},
+ tk9:{head:[.2395,-.0309,.7605,.2621],px:1218,shirt:[.5034,.399],r:.4427},
+ vb7:{head:[.1412,-.0294,.8588,.2529],px:1261,shirt:[.4977,.3901],r:.3107},
+ vb8:{head:[.3103,-.0294,.8001,.2529],px:1261,shirt:[.5505,.393],r:.4553},
+ vb9:{head:[.2737,-.0299,.7278,.2626],px:1217,shirt:[.5,.4152],r:.5087},
  /* the coach: c = with a net of baseballs, d = for every other sport (their heads are set a little smaller than drawn) */
  dm:{head:[.393,.085,.8,.3753],px:1492,shirt:[.6011,.5302],r:.5833,k:.86},
  dw:{head:[.267,.087,.754,.3766],px:1487,shirt:[.5034,.5259],r:.4913,k:.86},
@@ -86,15 +115,15 @@ const BODIES={
 /* what is drawn for each sport */
 /* pose = player 1, 2, 3 and so on, the same body in the team picture and on their own page. The sixth is the catcher or goalie, because Zoe in our example talks about it; there is one for every twelve players */
 /* volleyball: vb4, both hands straight up, is left out because the hands cover the sides of a real face */
-const BALL={pose:["bb1","bb2","bb3","bb6","bb5","bb4","bb1","bb2","bb3","bb6","bb5","bb2"],coach:"c",place:"baseball-field"},SPORTS={Baseball:BALL,Softball:{...BALL,coachw:"sw",pose:BALL.pose.map(b=>b==="bb6"?"bb7":b)}/* a yellow ball */,"T-ball":BALL,
- Basketball:{pose:["bk1","bk2","bk3","bk4","bk5","bk6"],place:"basketball-court"},
- Soccer:{pose:["sc1","sc2","sc3","sc6","sc5","sc4","sc1","sc2","sc3","sc6","sc5","sc3"],place:"soccer-field"},
- Football:{pose:["fb1","fb2","fb3","fb4","fb5","fb6"],place:"football-field"},
- Volleyball:{pose:["vb1","vb2","vb3","vb6","vb5"],place:"volleyball-court"},
- Hockey:{pose:["hk1","hk2","hk3","hk6","hk5","hk4","hk1","hk2","hk3","hk6","hk5","hk1"],place:"hockey-rink"},
- "Tackle football":{pose:["tk1","tk2","tk3","tk4","tk5","tk6"],place:"tackle-football-field"},
- Cheerleading:{pose:["ch1","ch2","ch3","ch5","ch6"],place:"cheer-gym"},
- Lacrosse:{pose:["lx1","lx2","lx3","lx4","lx6","lx5","lx1","lx2","lx3","lx4","lx6","lx1"],place:"lacrosse-field"}};
+const BALL={pose:["bb1","bb2","bb3","bb6","bb5","bb4","bb8","bb9","bb10","bb3","bb5","bb6"],coach:"c",place:"baseball-field"},SPORTS={Baseball:BALL,Softball:{...BALL,coachw:"sw",pose:BALL.pose.map(b=>({bb6:"bb7",bb9:"bb11"})[b]||b)}/* a yellow ball */,"T-ball":BALL,
+ Basketball:{pose:["bk1","bk2","bk3","bk4","bk5","bk6","bk7","bk8","bk9"],place:"basketball-court"},
+ Soccer:{pose:["sc1","sc2","sc3","sc6","sc5","sc4","sc7","sc8","sc9","sc3","sc5","sc6"],place:"soccer-field"},
+ Football:{pose:["fb1","fb2","fb3","fb4","fb5","fb6","fb7","fb8","fb9"],place:"football-field"},
+ Volleyball:{pose:["vb1","vb2","vb3","vb6","vb5","vb7","vb8","vb9"],place:"volleyball-court"},
+ Hockey:{pose:["hk1","hk2","hk3","hk6","hk5","hk4","hk7","hk8","hk9","hk3","hk5","hk6"],place:"hockey-rink"},
+ "Tackle football":{pose:["tk1","tk2","tk3","tk4","tk5","tk6","tk7","tk8","tk9"],place:"tackle-football-field"},
+ Cheerleading:{pose:["ch1","ch2","ch3","ch5","ch6","ch7","ch8","ch9"],place:"cheer-gym"},
+ Lacrosse:{pose:["lx1","lx2","lx3","lx4","lx6","lx5","lx7","lx8","lx9","lx3","lx6","lx4"],place:"lacrosse-field"}};
 /* all bodies are drawn at one scale; a ball over the head makes the picture taller, not the player smaller */
 const tall=t=>t.px/1321*(t.k||1);
 /* arms and legs: without a photo one middle tone, never very light or very dark (Jian, Dec 25). With a photo they follow the face, see skin in heads.js */
@@ -120,7 +149,7 @@ const head=v=>`${lay(v,"s",SKIN)}<img src="${HERE}${v.slice(0,2)}.webp" alt="">`
 /* the name fills the chest: one line, or two when it is long and has a space. A number (Jian, Dec 26: optional) stands under it, and the name moves up and gets a little smaller */
 function shirt(team,t,num){const w=String(team).trim().toUpperCase().split(/\s+/),one=w.join(" ");let L=[one];if(one.length>8&&w.length>1){let best=1e9;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(" "),b=w.slice(i).join(" "),m=Math.max(a.length,b.length);if(m<best){best=m;L=[a,b];}}}
   const two=L.length>1,mid=num?(two?21:27):50,fs=Math.min(num?(two?22:31):two?30:36,150/Math.max(...L.map(x=>[...x].reduce((s,c)=>s+(/[MW]/.test(c)?1.25:/[IJ1.' ]/.test(c)?.5:1),0))));
-  return `<svg class="pl-nm" viewBox="0 0 100 100" aria-hidden="true" style="width:${(15.8/t.r/tall(t)).toFixed(1)}%;left:${t.shirt[0]*100}%;top:${t.shirt[1]*100}%">${L.map((x,i)=>`<text x="50" y="${(mid+(i-(L.length-1)/2)*fs*1.02+fs*.35).toFixed(1)}" font-size="${fs.toFixed(1)}">${esc(x)}</text>`).join("")}${num?`<text class="n" x="50" y="${two?92:89}" font-size="${two?58:62}">${esc(num)}</text>`:""}</svg>`;}
+  return `<svg class="pl-nm" viewBox="0 0 100 100" aria-hidden="true" style="width:${(15.8*(t.w||1)/t.r/tall(t)).toFixed(1)}%;left:${t.shirt[0]*100}%;top:${t.shirt[1]*100}%">${L.map((x,i)=>`<text x="50" y="${(mid+(i-(L.length-1)/2)*fs*1.02+fs*.35).toFixed(1)}" font-size="${fs.toFixed(1)}">${esc(x)}</text>`).join("")}${num?`<text class="n" x="50" y="${two?92:89}" font-size="${two?58:62}">${esc(num)}</text>`:""}</svg>`;}
 const WIDE=.6;
 /* a number is one or two digits, 0 and 00 included */
 const digits=v=>String(v==null?"":v).replace(/\D/g,"").slice(0,2);

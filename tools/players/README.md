@@ -39,6 +39,8 @@ A new sport: draw and cut it as above, add its line in `gifts.js`, its `book.js`
 
 Sports we don't have: the "Request a sport" form on the coach shelf, sent like every other message.
 
-Softball uses the baseball bodies; only the one that holds a ball has its own file (`bb7` = `bb6`, `sw` = the coach `cw`, both with yellow balls).
+Softball uses the baseball bodies; only those that hold a ball have their own file (`bb7` = `bb6`, `bb11` = `bb9`, `sw` = the coach `cw`, all with yellow balls).
+
+The third sheet (bodies 7 to 9, baseball 8 to 10) was prepared with `coach/players/tools/prep-third-sheets.py` before `cut.py`. Its heads were drawn smaller and its bodies bigger than on the first two sheets, so `px` and `head` in `BODIES` are computed to match them (`post-third-sheets.py`): a `head` that starts above 0 is right.
 
 The cover shows only the coach, no players. A tap there adds the coach's face ("Coach’s photo").

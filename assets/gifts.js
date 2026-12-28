@@ -34,7 +34,7 @@ window.HHGifts=[
  facts:[["Who buys it","The other parent, or a grandparent"],["The moment","Mother's Day, Father's Day, a birthday"],["Best for kids aged","3 to 12"],["You see it first","Every page, with one free round of changes"]],
  fit:{occ:["mothers","fathers","birthday","holidays","lunar","grandparent","just"],to:["mom","dad","grandma","grandpa"],from:["kids","mekids","family"],ages:[3,12]},
  time:{collect:3,make:3,needs:"15 minutes of your child answering questions, up to 7 of their drawings and 4 family photos"},
- fields:[{k:"Rel",label:"The book is about",type:"select",opts:["Dad","Mom","Grandpa","Grandma"],def:"Dad"},{k:"Call",label:"Another name they go by, like Mama or Nana (optional)",def:"",max:20,opt:true},{k:"Kid",label:"Child's name",def:"Leo"},{k:"Age",label:"Child's age",type:"number",min:2,max:14,def:6},{k:"Ttl",opt:true,label:"The title",type:"select",opts:["According to","All About"],optEn:{"According to":"Mom, According to Leo","All About":"All About Mom"},optEs:{"According to":"Mamá, según Leo","All About":"Todo sobre mamá"},def:"According to"}],
+ fields:[{k:"Rel",label:"The book is about",type:"select",opts:["Dad","Mom","Grandpa","Grandma"],def:"Dad"},{k:"Call",label:"Another name they go by, like Mama or Nana (optional)",def:"",max:20,opt:true},{k:"Kid",label:"Child's name",def:"Leo"},{k:"Age",label:"Child's age",type:"number",min:2,max:14,def:6},{k:"Ttl",opt:true,label:"The title",type:"select",opts:["According to","All About"],say:["in-my-words","BookTitle"],def:"According to"}],
  why:"Nobody else can write this book. A six-year-old's answer to \"What does Dad do when you're scared?\" is the kind of thing a parent forgets in a year and wants back for the rest of their life. Nobody improves the words, and the drawings stay exactly as wonky as they were.",
  how:[["Ask 12 questions","They're already in the book: what is Dad bad at, what makes him laugh, what do you want to tell him. Ask at dinner, in the car or at bedtime, all at once or over a week."],["Type what they say","Word for word, straight onto the page. Don't fix a thing. The mistakes are the best part."],["Add drawings and photos","Take a photo of each drawing and crop it with your finger. Any drawing page you leave out becomes an empty frame for them to draw in."],["See it first","You get every page to check and one free round of changes before we print."]],
  inside:["A cover with their drawing of the person","Twelve answers, word for word","Up to six of their drawings, never redrawn","Four of your own photos, with crayon stars and hearts around them","Their handprint, and a last page: \"What do you want to tell them?\"","A blank page at the back for the grown-up to write back"],
@@ -1296,7 +1296,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"thank-you-coach", team:true, set:"coach", pick:"For whoever kept the outfield awake.", own:true, book:true, bulk:[[1,29.99],[5,27.99],[10,24.99]], photo:"The book Thank You, Coach Dan standing on a wooden bleacher by a ball field, with a copy open to two players' pages and a glove holding a ball", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"Thank You, Baseball Coach", short:"Thank You, Coach Dan",
+ id:"thank-you-coach", team:true, set:"coach", pick:"For whoever kept the outfield awake.", own:true, book:true, bulk:[[1,29.99],[5,27.99],[10,24.99]], photo:"The book Thank You, Coach Dan with a cartoon baseball coach on the cover, and a copy open to two players' pages", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"Thank You, Baseball Coach", short:"Thank You, Coach Dan",
  tags:["coworkers","coach"], forLine:"For a baseball coach, from the whole team", card:"office",
  tagline:"Every player gets a page: their face on a cartoon player in the team's shirt, a title they earned, and their own words to the coach.",
  price:39.90, priceNote:"Hardcover, 8.5 × 8.5 in, a page for every player. Copies for the families from $24.99",
@@ -2719,6 +2719,141 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"w17{KG}{FK}", lay:"s"},{cls:"wc-w wc-n", html:"<p>The sniffing had stopped. There was a purr instead.</p><p>\"You <i>do</i> have a cat,\" whispered {Friend}.</p><p>\"I know,\" said {Kid}.</p>"}],
   [{img:"w18{KG}{FK}", lay:"s"},{cls:"wc-w", html:"<p>On Monday, {Friend} told the whole class.</p><p>\"{Kid} has a cat! {CShe} slept on me!\"</p><p class=\"wc-q\">\"What cat?\"</p><p>said everybody.</p><p>\"{KID}'S cat!\" said {Friend}.</p>"}],
   [{cls:"doing", html:"<h4>{CShe} was right there</h4><p class=\"small\">Did you find {chim} every time? This is where {cshe} was.</p><table><tr><td>{Kid} points</td><td>under the couch</td></tr><tr><td>{Vis} visits</td><td>in the curtain</td></tr><tr><td>The girl next door</td><td>on the lamp</td></tr><tr><td>In the kitchen</td><td>in the cereal</td></tr><tr><td>One long hair</td><td>on the bookshelf</td></tr><tr><td>The photo</td><td>in the glass, behind you</td></tr><tr><td>Everybody looks</td><td>right behind them</td></tr><tr><td>The worst part</td><td>at the window</td></tr><tr><td>Lights out</td><td>under the dresser</td></tr></table>"},{cls:"doing", html:"<h4>Where {Cat} really hides</h4><p class=\"small\">Write down every place you find {chim}. Leave room. {CShe} has more.</p><table><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr><tr><td style=\"width:100%\"><i></i></td></tr></table>"}]
+ ]}
+}
+,
+{
+ id:"clover-happy", drawn:true, set:"pets", pick:"For a child whose rabbit gives nothing away", back:"A dog wags. A cat purrs. {Pet} looks like this. {Kid} is going to find out, even if it takes every pillow in the house.", gcopy:true, nb:"all", name:"How to Tell If Clover Is Happy", short:"Clover's face",
+ tags:["kids","parents"],
+ forLine:"For a child and their rabbit, ages 3 to 6",
+ card:"pet",
+ tagline:"A dog wags and a cat purrs. A rabbit just looks at you. So your child brings a dandelion, sings a song and builds a castle out of every pillow in the house, and it goes wrong. Then the room is empty, and the rabbit answers.",
+ photo:"Two copies of the book on a nightstand. The cover shows a brown rabbit with no expression at all, next to a boy who is thinking hard about it. The open one says: Are you happy, Clover? Clover looked like this. She looks exactly the same.",
+ price:39.99,
+ priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one rabbit, one face",
+ pair:[["A copy for {Copy}","They have a rabbit, too, and they'd like to know."],["All About Our Pet","The book of who {pshe} is, with proof."]],
+ facts:[["Who buys it","Anybody who has looked at a rabbit and wondered"],["The moment","A new rabbit, a birthday, or a day when everything went wrong"],["Best for kids aged","3 to 6"],["You see it first","Every page, with one free round of changes"]],
+ fit:{occ:["pet","birthday","holidays","just"], to:["child","family"], from:["me","family","mekids"], ages:[3,6]},
+ time:{collect:2, make:3, needs:"your rabbit's name and color, and one photo of your child laughing"},
+ fields:[{k:"Kid", label:"Child's name", def:"Finn"},{k:"Sex", label:"Girl or boy", type:"select", opts:["Girl","Boy","Just use the name"], def:"Boy"},{k:"Pet", label:"The rabbit's name", def:"Clover"},{k:"PetSex", label:"The rabbit is a", type:"select", opts:["Girl","Boy"], def:"Girl"},{k:"Coat", label:"The rabbit's color", type:"select", opts:["Tan","Brown","Gray","White","Black"], lay:"r:rb", one:true, sw:{Tan:"#bfae93",Brown:"#a8754a",Gray:"#8d8f97",White:"#f3f0e9",Black:"#3b3a3d"}, def:"Tan"},{k:"Skin", label:"Your family's skin", type:"select", opts:["Light","Tan","Brown","Deep brown"], def:"Light"},{k:"Hair", label:"Your child's hair", type:"select", opts:["Sandy","Brown","Black"], lay:"q:hr", sw:{Sandy:"#dcc08a",Brown:"#7d583c",Black:"#38302e"}, def:"Sandy"},{k:"Mom", label:"What your child calls Mom", note:"She does the dishes, lends her good coat, and tries the jump.", max:14, def:"Mom"}],
+ spots:[{k:"ded", ratio:1, inch:4.7, name:"A photo on the first page", note:"Your rabbit, looking like this."},{k:"ded", max:120, name:"Your words on the first page", note:"They go under the photo.", def:"For {Kid}, who asked."},{k:"how", max:110, name:"How you can tell {Kid} is happy", note:"The last line of the story, next to the photo. What does {Kid} do? For example: {Kid} dances with a fork.", def:"{Kid} does it with {kall}."},{k:"joy", ratio:1, must:true, inch:8.75, name:"{Kid}, happy", note:"The last page. A photo of {Kid} laughing, with {Pet} if you have one. It fills the whole page."}],
+ mustPics:true,
+ story:"The castle is made up. The jump is real: a happy rabbit leaps and twists in the air, head one way and feet the other. It's called a binky.",
+ why:"Children ask their rabbit how it is, and the rabbit looks at them. It isn't rude. It's a rabbit. This book is for the child who keeps asking, and it shows what to watch for: a bit of empty floor, some patience, and then all of the rabbit at once.",
+ how:[["Tell us who's in it","Your child and the rabbit, with the right name and color."],["Add one photo","Your child, laughing. It fills the last page."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order."]],
+ inside:["One story, about four minutes read aloud","The same rabbit face four times, and it never helps","A castle made of every box and pillow in the house","Two pages without a word, where the rabbit answers","Your own photo of your child, happy, on the whole last page"],
+ faq:[["Do rabbits really do that?","Yes. A happy rabbit jumps and twists in the air. Rabbit people call it a binky. The other sign in the book is real, too: a thump with the back foot means something is wrong."],["Does the rabbit look like ours?","You pick tan, brown, gray, white or black. There is a spot for a photo of your own rabbit on the first page, too."],["Does the child look like mine?","You pick girl or boy, the skin and the hair. The girl has pigtails, the boy has short hair, and the photo on the last page is really your child."],["Can I change the last line?","Yes, and you should. Only you know what your child does when they're happy."],["Who writes the stories?","We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
+ sample:{title:"How to Tell If {Pet} Is Happy", caption:"Sample book. {Kid}, {Pet} and the castle are made up. Change a name above and the book changes.", night:true, big:true, bleed:true, spreads:[
+  [{img:"cover{KG}", whole:true, lay:"sqr", skin:"cover{KG}"},{html:"<h4>How to Tell If {Pet} Is Happy</h4>"}],
+  [{cls:"cl-w cl-w", html:"<p>{Kid} wanted to know if {Pet} was happy.</p><p>With a dog, you can see it.</p><p>With a cat, you can hear it.</p>"},{img:"p1", whole:true}],
+  [{cls:"cl-w cl-w", html:"<p>{Pet} was a rabbit.</p><p class=\"cl-look\">{Pet} looked like this.</p>"},{img:"face", whole:true, lay:"r", skin:"face"}],
+  [{img:"p3{KG}", whole:true, lay:"sq", skin:"p3{KG}", html:"<p>“Are you happy, {Pet}?” asked {Kid}.</p><p class=\"cl-look\">{Pet} looked like this.</p>", at:"t"},{img:"face", whole:true, lay:"r", skin:"face"}],
+  [{img:"p4", whole:true, lay:"r", skin:"p4", html:"<p>{Kid} picked {phim} a dandelion.</p><p>{PShe} ate it from one end to the other, like a letter going into a mailbox.</p><p class=\"cl-look\">{Pet} looked like this.</p>", at:"t"},{img:"p4r", whole:true, lay:"r", skin:"p4r"}],
+  [{img:"p5{KG}", whole:true, lay:"sqr", skin:"p5{KG}"},{cls:"cl-w cl-w", html:"<p>{Kid} sang {phim} a song.</p><p>One ear came around to listen.</p><p>Then it went back.</p>"}],
+  [{cls:"cl-w cl-w", html:"<p>“How do you know when you're happy?” {Kid} asked {Mom}.</p><p>“I hum,” said {Mom}.</p><p>“When?”</p><p>“Now, I think,” said {Mom}.</p>"},{img:"p6{KG}", whole:true, lay:"sq", skin:"p6{KG}"}],
+  [{img:"p7", whole:true, lay:"sq", skin:"p7"},{cls:"cl-w cl-long", html:"<p>{kPlan}</p><p>{kBuilt}</p><p>It took all morning.</p>"}],
+  [{img:"p8{KG}", whole:true, lay:"sqr", skin:"p8{KG}", wide:"l", html:"<p>It was a castle.</p>", at:"b"},{img:"p8{KG}", whole:true, lay:"sqr", skin:"p8{KG}", wide:"r", html:"<p>“For you, {Pet}.”</p>", at:"b"}],
+  [{cls:"cl-w cl-w", html:"<p>{Pet} went in one end.</p><p>{PShe} came out the other.</p><p class=\"cl-thump\">THUMP.</p>"},{img:"p9", whole:true, lay:"r", skin:"p9"}],
+  [{cls:"cl-w cl-w", html:"<p>You don't need to know anything about rabbits to know what that means.</p><p>{Pet} went under the couch, and wouldn't come out.</p>"},{img:"p10{KG}", whole:true, lay:"sqr", skin:"p10{KG}"}],
+  [{img:"p11{KG}", whole:true, lay:"sq", skin:"p11{KG}"},{cls:"cl-w cl-long", html:"<p>“But it's a CASTLE,” said {Kid}.</p><p>{kSaw}</p><p>It went all the way to the walls. There wasn't any room left to be a rabbit in.</p>"}],
+  [{cls:"cl-w cl-long", html:"<p>{Kid} took down the flag.</p><p>{kDown}</p><p>{kDid}, until there was nothing left but floor.</p>"},{img:"p12{KG}", whole:true, lay:"sq", skin:"p12{KG}"}],
+  [{cls:"cl-w cl-w", html:"<p>Then {kshe} sat down by the wall, and ate a cracker.</p>"},{img:"p13{KG}", whole:true, lay:"sq", skin:"p13{KG}"}],
+  [{img:"p14", whole:true, lay:"r", skin:"p14", html:"<p>A nose came out. Two ears came out.</p><p>{Pet} went to the middle of the floor.</p><p class=\"cl-look\">{Pet} looked like this.</p>", at:"t"},{img:"p14r", whole:true, lay:"r", skin:"p14r"}],
+  [{img:"p15{KG}", whole:true, lay:"sqr", skin:"p15{KG}", wide:"l"},{img:"p15{KG}", whole:true, lay:"sqr", skin:"p15{KG}", wide:"r"}],
+  [{cls:"cl-w cl-w", html:"<p>{PShe} came down. {PShe} ran around the whole room, and did it again.</p><p class=\"cl-shout\">“{MOM}!”</p><p>shouted {Kid}. “{PShe} does it with ALL of {phim}!”</p>"},{img:"p16{KG}", whole:true, lay:"sqr", skin:"p16{KG}"}],
+  [{img:"p17{KG}", whole:true, lay:"sqr", skin:"p17{KG}"},{cls:"cl-w cl-long", html:"<p>Rabbit people have a word for that. It's called a binky.</p><p>{Kid} tried it, too. Your feet go one way, and your head goes the other.</p><p>{Mom} tried it. It's harder than it looks.</p>"}],
+  [{cls:"cl-w cl-long", html:"<p>So that's how you tell.</p><p>The dog next door wags. The cat across the street purrs. {Mom} hums.</p><p>{Pet} goes up in the air sideways.</p><p>And {Kid}?</p>"},{img:"p18", whole:true, lay:"sr", skin:"p18"}],
+  [{cls:"cl-w cl-last", html:"<p>You'll know.</p><p>{w:how}</p>"},{img:"paper", whole:true, ph:[{k:"joy",x:0,y:0,w:100,h:100}]}]
+ ]}
+}
+,
+{
+ id:"has-a-dragon", drawn:true, set:"pets", pick:"For a child whose dragon fits on two hands", back:"{Kid} has a dragon. {PShe}'s as long as a bus. {PShe} eats queens. Some of this is true.", gcopy:true, nb:"all", name:"Theo Has a Dragon", short:"Theo's dragon",
+ tags:["kids","parents"],
+ forLine:"For a child and their bearded dragon, ages 4 to 8",
+ card:"pet",
+ tagline:"Your child tells one friend about the bearded dragon at home. By Friday the dragon is as long as a bus and eats queens, and a small army with pots on its heads is at the door. Then somebody very small puts up one arm.",
+ photo:"The book Theo Has a Dragon on a nightstand under a lamp: on its cover a boy holds a small bearded dragon in both hands, and an enormous stained-glass dragon fills the wall behind him. A copy lies open next to it, showing the dragon with a school bus in its mouth.",
+ price:39.99,
+ priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one dragon, two sizes",
+ pair:[["A copy for {Copy}","They came with a pot on their head."],["All About Our Pet","The book of who {pshe} is, with proof."]],
+ facts:[["Who buys it","Anybody who has ever had to explain a bearded dragon"],["The moment","A new lizard, a birthday, or show and tell gone too far"],["Best for kids aged","4 to 8"],["You see it first","Every page, with one free round of changes"]],
+ fit:{occ:["pet","birthday","holidays","just"], to:["child","family"], from:["me","family","mekids"], ages:[4,8]},
+ time:{collect:2, make:3, needs:"your dragon's name and color, and one photo of your child with the dragon"},
+ fields:[{k:"Kid", label:"Child's name", def:"Theo"},{k:"Sex", label:"Girl or boy", type:"select", opts:["Girl","Boy","Just use the name"], def:"Boy"},{k:"Pet", label:"The dragon's name", note:"The real one, on the warm rock.", def:"Gary"},{k:"PetSex", label:"The dragon is a", type:"select", opts:["Boy","Girl"], def:"Boy"},{k:"Coat", label:"The dragon's color", type:"select", opts:["Sandy","Orange","Gray"], sw:{Sandy:"#dcb566",Orange:"#dd8338",Gray:"#9a9690"}, def:"Sandy"},{k:"Skin", label:"Your child's skin", type:"select", opts:["Light","Tan","Brown","Deep brown"], def:"Light"}],
+ spots:[{k:"ded", ratio:1, inch:4.7, name:"A photo on the first page", note:"Your dragon on the warm rock, if you have it."},{k:"ded", max:120, name:"Your words on the first page", note:"They go under the photo.", def:"For {Kid}, who told the truth on Monday."},{k:"frame", ratio:.695, must:true, inch:1.85, name:"{Kid} and {Pet} together", note:"This photo is in the story. It hangs in the gold frame by the front door. An upright photo fits best."}],
+ mustPics:true,
+ story:"The knights are made up. The wave is real: bearded dragons lift one arm and move it slowly around.",
+ why:"Some pets need explaining. A child says \"I have a dragon\" and is telling the truth, and nobody hears the end of the sentence. This book is for that child, and for the small calm animal at home who has no idea.",
+ how:[["Tell us who's in it","Your child and the dragon, with the right name and color."],["Add one photo","Your child with the dragon. It hangs in a gold frame in the story."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order."]],
+ inside:["One story, about five minutes read aloud","A dragon that gets bigger every time somebody tells it","Knights with pots on their heads and a horse with four legs in jeans","Your own photo, in a gold frame by the front door","Two pages where nobody says anything and everybody waves"],
+ faq:[["Do they really wave?","Yes. Bearded dragons lift one front leg and move it slowly around. It's how a small one says: I'm no trouble."],["Does the dragon look like ours?","You pick sandy, orange or gray, and your real one is in the photo in the gold frame."],["We have a gecko, not a bearded dragon.","Then wait a little. This story only works with a bearded dragon, because of the name and the wave."],["Does the child look like mine?","You pick girl or boy and the skin. The girl has a black bob, the boy has short black hair, and the photo is really your child."],["Who writes the stories?","We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
+ sample:{title:"{Kid} Has a Dragon", caption:"Sample book. {Kid}, {Pet} and the bus are made up. Change a name above and the book changes.", night:true, big:true, bleed:true, spreads:[
+  [{img:"cover{KG}{GC}", whole:true, lay:"s", skin:"cover{KG}"},{html:"<h4>{Kid} Has a Dragon</h4><p class=\"small\">{PShe}'s this long.</p>"}],
+  [{cls:"td-w td-out", html:"<p>{Mon}</p><p>It was true.</p><p>“{PHis} name is {Pet},” said {Kid}. “{PShe}'s this long.”</p>"},{img:"p1{KG}", whole:true, lay:"s", skin:"p1{KG}"}],
+  [{img:"p2", whole:true},{cls:"td-w td-out", html:"<p>{Rosa} told {Omar}.</p><p>“{Kid} has a dragon!</p><p class=\"td-k ta\">{PSHE}'S THIS LONG!”</p>"}],
+  [{cls:"td-w td-out", html:"<p>{Omar} told the twins.</p><p>“{Kid} has a dragon!</p><p class=\"td-k tb\">{PSHE}'S AS LONG AS A BUS!”</p>"},{img:"p3", whole:true}],
+  [{img:"p4{KG}", whole:true, lay:"s", skin:"p4{KG}"},{cls:"td-w td-out", html:"<p>The twins told everybody.</p><p class=\"td-k tc\">“{KIDS} DRAGON ATE A BUS!”</p>"}],
+  [{cls:"td-w td-out td-long", html:"<p>“Is it true that {pshe} sleeps on gold?” they asked {Kid}.</p><p>“On a rock,” said {Kid}. “A warm one.”</p><p class=\"td-k ta\">“A BURNING ROCK!”</p><p>they said, and ran off to tell.</p>"},{img:"p5{KG}", whole:true, lay:"s", skin:"p5{KG}"}],
+  [{img:"p6{KG}", whole:true, lay:"s", skin:"p6{KG}"},{cls:"td-w td-out", html:"<p>“What does {pshe} eat?”</p><p>“Greens, mostly,” said {Kid}.</p><p>“Queens!” they said.</p><p class=\"td-k tb\">“{PSHE} EATS QUEENS!”</p>"}],
+  [{img:"p7", whole:true, wide:"l", html:"<p>On Friday, they all came to see {phim}.</p>", at:"t"},{img:"p7", whole:true, wide:"r"}],
+  [{cls:"td-w td-in", html:"<p>The twins had come as one horse.</p><p>“Where is {pshe}?” whispered {Omar}, from under a pot.</p><p>“In my room,” said {Kid}.</p>"},{img:"p8", whole:true, lay:"s", skin:"p8"}],
+  [{img:"p9{KG}", whole:true, lay:"s", skin:"p9{KG}"},{cls:"td-w td-in", html:"<p>{Kid} stood in front of {khis} bedroom door.</p><p>They were all so excited. The pots were shaking.</p><p>{KShe} could say that {Pet} had flown away. {KShe} could say that {Pet} was only big at night.</p>"}],
+  [{img:"p10{KG}{GC}", whole:true, lay:"s", skin:"p10{KG}", wide:"l"},{img:"p10{KG}{GC}", whole:true, lay:"s", skin:"p10{KG}", wide:"r", html:"<p>{Kid} opened the door.</p><p>“This is {Pet},” said {Kid}. “{PShe}'s this long.”</p>", at:"t"}],
+  [{cls:"td-w td-room", html:"<p>“That's not a dragon,” said somebody under a pot. “That's a lizard.”</p><p class=\"td-small\">“{PShe}'s a bearded dragon,” said {Kid}.</p><p class=\"td-small\">It came out very small.</p>"},{img:"p11{KG}", whole:true, lay:"s", skin:"p11{KG}"}],
+  [{img:"p12{GC}", whole:true},{cls:"td-w td-room", html:"<p>“Doesn't {pshe} DO anything?” asked {Omar}.</p><p>{Pet} looked at the pots, and the spoon, and the horse.</p><p>{PShe} made {phimself} as flat as {pshe} could.</p>"}],
+  [{cls:"td-w td-room", html:"<p class=\"td-loud\">“You're scaring {phim},”</p><p>said {Kid}, and it didn't come out small at all.</p><p>“{PShe}'s never seen knights before.”</p>"},{img:"p13{KG}{GC}", whole:true, lay:"s", skin:"p13{KG}"}],
+  [{img:"p14{GC}", whole:true},{cls:"td-w td-room", html:"<p>Then {Pet} put up one arm.</p><p>{PShe} moved it slowly around, and put it down again.</p>"}],
+  [{cls:"td-w td-room", html:"<p class=\"td-k tg\">“{PSHE} WAVED!”</p><p>said {Rosa}.</p><p>“That's how dragons say it,” said {Kid}. “It means, I'm only little. Please be nice.”</p>"},{img:"p15{KG}", whole:true, lay:"s", skin:"p15{KG}"}],
+  [{img:"p16{KG}{GC}", whole:true, lay:"s", skin:"p16{KG}", wide:"l"},{img:"p16{KG}{GC}", whole:true, lay:"s", skin:"p16{KG}", wide:"r"}],
+  [{cls:"td-w td-room td-long", html:"<p>Then everybody sat down on the floor, and {Kid} showed them how you do it: flat hand, no wiggling.</p><p>{Pet} ate a leaf out of {Omar}'s hand.</p><p>When {Pet} was full, {Kid} put {phim} back on {phis} warm rock, and all the knights washed their hands.</p>"},{img:"p17{KG}{GC}", whole:true, lay:"s", skin:"p17{KG}"}],
+  [{img:"p18", whole:true},{cls:"td-w td-out td-long", html:"<p>On the way home, {Rosa} showed her dad how long the dragon was.</p><p>As long as a loaf of bread.</p><p>“And {pshe} waved at ME,” said {Rosa}.</p><p>By the time the twins got home, {Pet} had waved with both arms. By supper, {pshe} could write {phis} name.</p>"}],
+  [{cls:"td-w td-in", html:"<p>On Saturday, there was a knock at the door.</p><p>“Is this where the dragon lives?”</p><p>“Yes,” said {Kid}. “You can take off your pot.”</p>"},{img:"p19{KG}", whole:true, lay:"s", skin:"p19{KG}", ph:[{k:"frame",x:9.1,y:15.5,w:22.4,h:32.2}], over:["frame-p19 5.5 52 30.5"]}]
+ ]}
+}
+,
+{
+ id:"not-a-rex", draft:true, drawn:true, set:"pets", pick:"For a child who already knows the dog's name", back:"{NA}? {NB}? {NC}? Everybody has a name for {Kid}'s puppy. Nobody has asked {Kid}.", gcopy:true, nb:"all", name:"Pepper Is Not a Rex", short:"Pepper",
+ tags:["kids","parents"],
+ forLine:"For a child and their dog, ages 3 to 7",
+ card:"pet",
+ tagline:"There's a new puppy, and everybody has a name for him. They call it across a whole field, very loudly. The only one who knows the right name is your child, and it takes a whisper.",
+ photo:"The book Pepper Is Not a Rex: on its yellow cover a girl in a red sweater holds a golden puppy, between three speech balloons with crossed-out names.",
+ price:39.99,
+ priceNote:"Hardcover, 8.5 × 8.5 in, 42 pages, one good, strong name",
+ pair:[["A copy for {Copy}","They were sure it was a Rex."],["All About Our Pet","The book of who {pshe} is, with proof."]],
+ facts:[["Who buys it","Anybody with a child, a new dog, and too many opinions"],["The moment","A new puppy, a birthday, or the day you brought {phim} home"],["Best for kids aged","3 to 7"],["You see it first","Every page, with one free round of changes"]],
+ fit:{occ:["pet","birthday","holidays","just"], to:["child","family"], from:["me","family","mekids"], ages:[3,7]},
+ time:{collect:2, make:3, needs:"your dog's name, and one photo of your child with the dog"},
+ fields:[{k:"Kid", label:"Child's name", def:"Nora"},{k:"Sex", label:"Girl or boy", type:"select", opts:["Girl","Boy","Just use the name"], def:"Girl"},{k:"Pet", label:"The dog's name", note:"The one your child would have picked. Nobody in the story asks.", def:"Pepper"},{k:"PetSex", label:"The dog is a", type:"select", opts:["Boy","Girl"], def:"Boy"},{k:"Grandpa", label:"What your child calls Grandpa", note:"Drawn as an older man with a white mustache. He thinks it's a Rex.", tap:["Grandpa","Papa","Abuelo","Grandad"], stop:"grandma|granny|gran|nana|oma|abuela|mom|mommy|mama|dad|daddy|aunt|auntie|mrs|ms|miss", def:"Grandpa"},{k:"Mom", label:"What your child calls Mom", note:"Drawn as a woman in green overalls.", tap:["Mom","Mommy","Mama"], stop:"dad|daddy|papa|grandpa|grandma|granny|gran|nana|uncle|mr", def:"Mom"},{k:"Bloom", label:"The woman next door, or a woman you know", note:"Mrs. Bloom, Aunt Jo, anybody except a man: she is drawn as a woman. She has gray curls and a big blue hat, and she's sure it's a Captain.", stop:"mr|mister|uncle|grandpa|grandad|papa|dad|daddy|opa|abuelo", def:"Mrs. Bloom"},{k:"Skin", label:"The family's skin", type:"select", opts:["Light","Tan","Brown","Deep brown"], def:"Light"}],
+ spots:[{k:"ded", ratio:1, inch:4.7, name:"A photo on the first page", note:"The first day home, if you have it."},{k:"ded", max:120, name:"Your words on the first page", note:"They go under the photo.", def:"For {Kid}, who knew it the whole time."},{k:"fridge", ratio:.85, must:true, inch:1.9, name:"{Kid} and {Pet} together", note:"This photo is in the story. It hangs in a frame on the refrigerator, next to the list. A little taller than wide fits best."}],
+ mustPics:true,
+ story:"The field is made up. The whisper works on most dogs.",
+ why:"A family gets a dog and everybody has a name ready. Quite often the smallest person has the best one, and says it too quietly. This book is for that person.",
+ how:[["Tell us who's in it","Your child, the dog, and what you call everybody who was wrong about the name."],["Add one photo","Your child with the dog. It hangs on the refrigerator in the story."],["See the whole book","Every page, free, right away. Change anything once for free."],["We print it","A hardcover, made to order."]],
+ inside:["One story, about four minutes read aloud","Three wrong names to shout and one right one to whisper","One ear that goes up","Your own photo, in a frame on the refrigerator","A field so big that nobody says anything for two pages"],
+ faq:[["Does the dog look like ours?","For now the puppy is golden, and the real one is in the photo on the refrigerator. Other coats are being drawn."],["What if our dog really is called Rex?","Then the others shout something else. We thought of that."],["Is the puppy ever in danger?","For one page there's an open gate, and your child is the one standing next to it. Nobody gets out, and Grandpa shuts it."],["Does the child look like mine?","You pick girl or boy and the family's skin. The girl has a brown ponytail, the boy has short brown hair, and the photo is really your child."],["Who writes the stories?","We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
+ sample:{title:"{Pet} Is Not a {NA}", caption:"Sample book. {Kid}, {Pet} and the field are made up. Change a name above and the book changes.", night:true, big:true, bleed:true, spreads:[
+  [{img:"cover{KG}{DG}", whole:true, lay:"s", tags:[{t:"{NA}",x:23.11,y:58.22,w:17,h:7,r:-5,f:"bold",ink:"#3a2417"},{t:"{NB}",x:73.96,y:47.53,w:17,h:7,r:4,f:"bold",ink:"#3a2417"},{t:"{NC}",x:75.69,y:77.53,w:18,h:7,r:-3,f:"bold",ink:"#3a2417"}], over:["strikes 0 100 100"]},{html:"<h4>{Pet} Is Not a {NA}</h4><p class=\"small\">{Kid} has a puppy. Everybody else has a name for {phim}.</p>"}],
+  [{img:"p1{KG}{DG}", whole:true, lay:"s"},{cls:"rx-w", html:"<p>On Saturday, there was a puppy in the kitchen.</p><p>{PShe} was small, and {pshe} was warm, and {pshe} was {Kid}'s.</p><p>{PShe} didn't have a name.</p>"}],
+  [{cls:"rx-w", html:"<p>“What ab—” said {Kid}.</p><p>“{NA},” said {Grandpa}. “That's a good, strong name. Here,</p><p class=\"rx-k ra\">{WA}!”</p><p>The puppy sat down on {Grandpa}'s foot, facing the other way.</p>"},{img:"p2{KG}{DG}", whole:true, lay:"s"}],
+  [{img:"p3{KG}{DG}", whole:true, lay:"s"},{cls:"rx-w", html:"<p>“What ab—” said {Kid}.</p><p>“{NB},” said {Mom}. “Look at those ears.</p><p class=\"rx-k rb\">{WB}!”</p><p>The puppy went to see if there was a {nb} behind the stove.</p>"}],
+  [{cls:"rx-w", html:"<p>“What ab—” said {Kid}.</p><p>“{NC}!” called {Bloom}, over the fence.</p><p class=\"rx-k rc\">“{WC}!”</p><p>The puppy sneezed.</p>"},{img:"p4{KG}{DG}", whole:true, lay:"s"}],
+  [{img:"p5{KG}{DG}", whole:true},{cls:"rx-w", html:"<p>They made a list. It started at the top of the refrigerator, and it went down to the floor.</p><p>In the morning, the puppy had eaten everything from {Max} to {Ziggy}.</p>"}],
+  [{cls:"rx-w", html:"<p>{Kid} had a name.</p><p>{Had}</p>"},{img:"p6{KG}{DG}", whole:true, lay:"s"}],
+  [{img:"p7{KG}{DG}", whole:true, lay:"s"},{cls:"rx-w", html:"<p>{Told1}</p><p>{Told2}</p><p>One ear went up.</p>"}],
+  [{cls:"rx-w", html:"<p>When {dog} was big enough, they all went to the big field, to find out which name {pshe} liked.</p><p>There was a fence all the way around it.</p><p>{Grandpa} undid the leash.</p>"},{img:"p8{KG}{DG}", whole:true, lay:"s"}],
+  [{img:"p9{KG}{DG}", whole:true},{cls:"rx-w", html:"<p>{PShe}'d never seen a big field before.</p><p>{PShe} looked at all of it at once.</p><p>Then {pshe} went.</p>"}],
+  [{img:"p10{KG}{DG}", whole:true, lay:"s", wide:"l"},{img:"p10{KG}{DG}", whole:true, lay:"s", wide:"r"}],
+  [{img:"p11{KG}{DG}", whole:true, lay:"s"},{cls:"rx-w", html:"<p class=\"rx-c\">“<b class=ra>{WA}!</b>” called {Grandpa}.</p><p class=\"rx-c\">“<b class=rb>{WB}!</b>” called {Mom}.</p><p class=\"rx-c\">“<b class=rc>{WC}!</b>” called {Bloom}.</p><p>{Dog} ran this way for {NA}. {PShe} ran that way for {NB}. For {NC}, {pshe} ran in a circle.</p>"}],
+  [{cls:"rx-w", html:"<p>Then {Kid} saw the gate, right behind {her}.</p><p>Somebody had left it open.</p><p class=\"rx-c\">“<b class=ra>{WA}!</b> <b class=rb>{WB}!</b> <b class=rc>{WC}!</b> <b class=ra>{WA}!</b>” they called, and they all ran.</p><p>The more they ran, the faster {dog} came.</p>"},{img:"p12{KG}{DG}", whole:true, lay:"s"}],
+  [{img:"p13{KG}{DG}", whole:true, lay:"s"},{cls:"rx-w", html:"<p>{Knelt1}</p><p>{Knelt2}</p><p>{Knelt3}</p>"}],
+  [{cls:"rx-w", html:"<p>{She} said it anyway.</p>"},{img:"p14{KG}{DG}", whole:true, html:"<p class=\"rx-name\">“{Pet}.”</p>", at:"t"}],
+  [{img:"p15{KG}{DG}", whole:true, lay:"s", wide:"l", html:"<p>{PShe} stopped.</p><p>One ear went up.</p>", at:"t"},{img:"p15{KG}{DG}", whole:true, lay:"s", wide:"r"}],
+  [{cls:"rx-w", html:"<p class=\"rx-k rn\" style=\"font-size:{NS}em\">“{Shout}!”</p><p>shouted {Kid}.</p><p>{Dog} came so fast that {pher} back legs got there first.</p>"},{img:"p16{KG}{DG}", whole:true, lay:"s"}],
+  [{img:"p17{KG}{DG}", whole:true, lay:"s"},{cls:"rx-w", html:"<p>{Grandpa} shut the gate. {Mom} had to sit down.</p><p>“Who's {Pet}?” asked {Bloom}.</p><p>“{PShe} is,” said {Kid}.</p>"}],
+  [{cls:"rx-w", html:"<p>{Grandpa} crossed out the whole list, from the top of the refrigerator to where it was eaten.</p><p>{PShe2} wrote one {word} on it.</p><p>“That's a good, strong name,” said {Grandpa}.</p>"},{img:"p18{KG}{DG}", whole:true, lay:"s", ph:[{k:"fridge",x:64,y:25,w:23,h:27}], over:["frame-p18 61.2 54.2 28.6"], tags:[{t:"{Pet}",x:48.8,y:48.6,w:14.6,h:6.6,r:-5,f:"hand",ink:"#cf2f1f"}]}],
+  [{img:"p19{KG}{DG}", whole:true, lay:"s"},{cls:"rx-w", html:"<p>{Again}</p><p>“{Pet},” {she} whispered.</p><p>One ear went up.</p><p>“That's you,” said {Kid}. “And I'm {Kid}.”</p>"}]
  ]}
 }
 ,
@@ -4834,7 +4969,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  {id:"coach-hockey",sport:"Hockey",name:"Hockey",a:"hockey",team:"Polar Bears",color:"Black",season:"Winter 2026",pick:"For whoever tied all those skates before the sun was up."},
  {id:"coach-lacrosse",sport:"Lacrosse",name:"Lacrosse",a:"lacrosse",team:"Otters",color:"Royal blue",season:"Spring 2026",pick:"For whoever explained the rules to every grandparent on the sideline."}];
  L.splice(L.indexOf(B)+1,0,...SP.map(x=>{const g=JSON.parse(JSON.stringify(B).replace(/a baseball coach/g,`a ${x.a} coach`)),d={Team:x.team,Season:x.season,Color:x.color};
-  Object.assign(g,{id:x.id,like:B.id,name:`Thank You, ${x.name} Coach`,pick:x.pick,photo:`The book Thank You, Coach Dan with a cartoon ${x.a} team on the cover, and a copy open to two players' pages`});if(x.draft)g.draft=true;
+  Object.assign(g,{id:x.id,like:B.id,name:`Thank You, ${x.name} Coach`,pick:x.pick,photo:`The book Thank You, Coach Dan with a cartoon ${x.a} coach on the cover, and a copy open to two players' pages`});if(x.draft)g.draft=true;
   /* the sport is the book, so nobody is asked for it */
   g.fields=g.fields.map(f=>f.k==="Sport"?{k:"Sport",label:"Sport",type:"select",opts:[x.sport],def:x.sport,opt:true,fixed:true}:d[f.k]?Object.assign(f,{def:d[f.k]}):f);return g;}));}
 /* a book marked draft:true is still missing pictures: it stays off the site. Add ?draft=1 to look at it. The print tool always sees it. */
@@ -4890,6 +5025,9 @@ Object.entries({
  "half-of":{ask:"Are Sib1 Sib2 Par",who:{Par:["Mom","Dad"]}},
  "one-of-each":{ask:"Sib1 Sib2 Par",who:{Par:["Mom","Dad"]}},
  "peanut":{ask:"Kid Sex Skin Pet PetSex Fur Help Dad Mom",who:{}},
+ "not-a-rex":{ask:"Kid Sex Skin Pet PetSex Grandpa Mom Bloom",who:{}},
+ "has-a-dragon":{ask:"Kid Sex Skin Pet PetSex Coat",who:{}},
+ "clover-happy":{ask:"Kid Sex Skin Hair Pet PetSex Coat Mom",who:{}},
  "what-cat":{ask:"Kid Sex Skin Cat CatSex Fur Friend Vis Grown",who:{Grown:["Mom","Dad","Grandma","Grandpa"]}},
  "stay-there":{ask:"Elder Kid Sex Skin Help",who:{Elder:["Mom","Dad"],Help:["Dad","Mom","Grandma","Grandpa"]}},
  except:{ask:"Kid Sex Skin Elder Parent PName",who:{Elder:["Grandma","Grandpa"],Parent:["Mom","Dad"]}},
@@ -4921,4 +5059,29 @@ window.HHChoose={
  givers:[["me","Just me"],["mekids","Me and the kids"],["kids","The kids"],["family","Our family"],["group","A group: coworkers, a class, a team, friends"]],
  have:[["kids","Kids who can answer a few questions"],["drawings","Their drawings"],["photos","Family photos"],["stories","Someone with stories to tell"],["voices","A voice to keep, on video or a voice memo"],["group","Notes from a group: class, team or family"]],
  EXTRA_OFF:10
+};
+
+/* Birthday books: the photos to find before the order begins, shown as the first step in start.html (gatherStep in site.js), in the order of the book. Written without the answers the family hasn't given yet.
+   must = the book can't be printed without them, more = nice to have. A number at the end says how many photos one line stands for. tools/qc/gather.mjs checks the counts against the photo spots. */
+window.HHGather={
+ "coming-this-way":{must:[["A clear photo of their face","For the cover."],["The first days","Very small, very new."],["Coming to you","The biggest picture in the book, wide and from the front. Put the phone on the floor and let them come. You can take it today."],["Today","A new photo, from this week."]],
+  more:[["You and the baby","Any day this year. It goes on the first page."],["Just lying there","On a blanket, in a crib, on somebody."],["Two firsts","The first tooth, the first wave, the first laugh.",2],["Lunch","The messier, the better."],["Getting around","Crawling, rolling, or being carried everywhere."]]},
+ "do-it":{must:[["A clear photo of their face","For the cover."],["Very busy","Close, with the tongue out if you have one. It fills a whole page."],["Today","A new photo, from this week."]],
+  more:[["The two of you","Any day this year. It goes on the first page."],["With a spoon or a fork","Eating alone, any meal."],["With a ball","Any ball."],["In a hat or a helmet","Backwards counts."],["Pushing a button","One finger, any button."]]},
+ "but-why":{must:[["A clear photo of their face","For the cover."],["Today","A new photo, from this week. Close, looking at you. It fills a whole page."]],
+  more:[["The two of you","Any day this year. It goes on the first page."],["Two things from this year","In a puddle, petting a dog, asleep in the car, with a lot of spaghetti.",2],["With somebody they like a lot","Close together, so both faces fit."],["Thinking","A serious face, or one that's looking at something."]]},
+ "kid-parade":{must:[["A clear photo of their face","For the cover."],["Something that happened this year","A lost tooth, the bike, the first day of preschool."],["Today","A new photo, from this week. A wide one fits best."]],
+  more:[["The two of you","Any day this year. It goes on the first page."],["Six more things from this year","A haircut, a new friend, a cast, one bite of a new food. As many as you find.",6]]},
+ "knock-knock":{must:[["Standing up, from head to shoes","For the cover. Your child stands in an open door."],["Something they can do now","Riding a bike, swimming, tying shoes."],["Today","A new photo, from this week. Head to shoes, arms up if you can get them."]],
+  more:[["The two of you","Any day this year. It goes on the first page."],["Trying a new food","The face says it all."],["With a friend they made","Close together, so both fit through the door."]]},
+ "youre-welcome":{must:[["A clear photo of their face","For the cover."],["Something new this year","Riding a bike, starting school, a lost tooth. A tall photo fits best."],["The big one of the year","The deep end, the tall slide, a stage. It comes twice, so pick the one you love most."]],
+  more:[["The two of you","Any day this year. It goes on the first page."],["A big smile","The school picture counts."],["Trying a new food","The face is better than the food."],["With a new friend","The two of them together."],["A quiet day","On the couch, with a bandage, in a hug."],["Today","A new photo, from this week."]]},
+ "who-took-six":{must:[["A clear photo of your child","For the cover."],["Today","A new photo, from this week. Close, looking at you, as if you caught them. It fills a whole page."]],
+  more:[["The two of you","Any day this year. It goes on the first page."],["Four things from this year","A lost tooth, a sleepover, a goal, a cast. They're the detective's clues.",4]]},
+ "museum":{must:[["A clear, wide photo of your child","For the cover."],["The silliest face you have","Close, from the front. The most important photo in the book."],["Today","A new photo, from this week. Standing up, from head to shoes."]],
+  more:[["The two of you","Any day this year. It goes on the first page."],["Three things from this year","A game, a cake, a trip, a very long book. Blurry is fine.",3]]},
+ "crowd":{must:[["A loud face, in a wide photo","For the cover. It goes on the giant screen."],["The best thing this year","A goal, a show, a big trip, a very long book."],["Today","A new photo, from this week. Arms up if you can get them."]],
+  more:[["The two of you","Any day this year. It goes on the first page."],["Two more good moments","From any day this year. You see one of them much too close.",2]]},
+ "true-kid":{must:[["A wide photo of your child, looking at you","For the cover. Leave some room around them."],["Something that really happened this year","The high board, the tent, the dinner they made."],["Today","A new photo, from this week. It fills a movie screen."]],
+  more:[["The two of you","Any day this year. It goes on the first page."],["Two more things that really happened","Hard things count, too.",2]]}
 };

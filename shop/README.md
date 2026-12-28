@@ -49,10 +49,11 @@ These numbers are also written in `help.html` by `build.mjs`. Change both togeth
     npm test                          # the service, with a pretend Stripe
     node test/browser.mjs /tmp/t      # a whole order on a phone, while dev runs
     node test/address.mjs /tmp/a      # a copy for another address, phone and computer
+    SHOP=https://chimney-books.chimneybooks.workers.dev node test/browser.mjs /tmp/t   # the same on the test shop
 
 ## Opening for real (each line needs Jian's yes)
 
-1. Done Dec 27, 2026, in demo mode: Cloudflare account, database `chimney-orders`, private storage `chimney-order-files`, and the test shop at https://chimney-books.chimneybooks.workers.dev. Cloudflare builds it from this repository (folder `shop`, build `node build.mjs demo`, deploy `npx wrangler deploy`). New files in `migrations/` are not applied by that build: run them on the database first.
+1. Done Dec 27, 2026, in demo mode: Cloudflare account, database `chimney-orders`, private storage `chimney-order-files`, and the test shop at https://chimney-books.chimneybooks.workers.dev. Cloudflare builds it from this repository when something in `shop/` changes; start a build by hand after other changes (folder `shop`, build `node build.mjs demo`, deploy `npx wrangler deploy`). New files in `migrations/` are not applied by that build: run them on the database first.
 2. Secrets with `wrangler secret put`: `ORDER_KEY` and `ADMIN_KEY` (long and random), `STRIPE_KEY`, `STRIPE_HOOK`, `TURNSTILE_KEY`, `OWNER_MAIL`. Never in a file. Changing `ORDER_KEY` breaks every customer's link.
 3. Stripe in test mode first, with `MODE` still pointing at a test address. The webhook goes to `/api/stripe/hook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `charge.refunded` and `charge.dispute.created`.
 4. `TAX` to `on` once there is a seller's permit and the state is registered in Stripe Tax.

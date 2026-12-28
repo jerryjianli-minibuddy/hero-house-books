@@ -445,6 +445,14 @@
   "name": "What Cat?",
   "price": 3999
  },
+ "clover-happy": {
+  "name": "How to Tell If Clover Is Happy",
+  "price": 3999
+ },
+ "has-a-dragon": {
+  "name": "Theo Has a Dragon",
+  "price": 3999
+ },
  "peanut": {
   "name": "Peanut Heard the Refrigerator",
   "price": 3999

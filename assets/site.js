@@ -609,8 +609,9 @@ const SHELVES=[
  {id:"memory",name:"In memory",line:"For a family missing somebody, on two legs or four.",pic:"in-loving-memory",lead:["in-loving-memory","our-pet"],sets:["memory"]}
 ];
 /* Birthdays by age (Jian, Dec 25: a dropdown with 0, 1 ... 10, and then 11...120, typed like that). age -> the books made for it, best first; a draft doesn't count.
-   Every age has an address: index.html#age-0 to #age-10, and #age-11 for everybody older. The birthday shelf answers it. */
-const AGE_BOOKS={0:["clang","other-sock"],1:["coming-this-way","found-a-hand"],2:["do-it"],3:["but-why"],4:["kid-parade"],5:["knock-knock"],6:["youre-welcome"],7:["who-took-six"],8:["museum"],9:["crowd"],10:["true-kid"]},
+   Every age has an address: index.html#age-1 to #age-10, and #age-11 for everybody older. The birthday shelf answers it.
+   0 is the baby shower (Jian, Dec 28: "make this a baby shower book instead of zero"), index.html#baby-shower; the older #age-0 still opens it. Only books that suit a guest at a shower and have a drawing on nearly every spread go there: nobody pays $40 for a lot of words and one picture. */
+const AGE_BOOKS={0:["stork","other-sock","everybodys-nose"],1:["coming-this-way","found-a-hand"],2:["do-it"],3:["but-why"],4:["kid-parade"],5:["knock-knock"],6:["youre-welcome"],7:["who-took-six"],8:["museum"],9:["crowd"],10:["true-kid"]},
  OLDEST=120; /* where the dial ends (Jian). The oldest age ever verified is 122: Jeanne Calment (Guinness World Records) */
 /* The four big categories (Jian, Dec 25: "there should be only 4 big categories, under which we can see more collections"). They make the menu, the four tiles on the home page and the filter buttons.
    in = the shelves inside, in the order shown; a shelf without books stays out by itself. parts = collections that are only a part of one shelf: [name, `set` in gifts.js].
@@ -626,7 +627,7 @@ const homeShelf=g=>g.id==="from-all-of-us"?"thanks":(SHELVES.find(s=>s.sets&&s.s
 const onShelf=s=>{const l=s.lead.map(id=>G.find(g=>g.id===id)).filter(Boolean);return l.concat(G.filter(g=>homeShelf(g)===s.id&&!l.includes(g)));};
 /* the collections of a big category: {name, shelf, href}. On the home page the links stay on the page. */
 const homeUrl=h=>`${document.getElementById("shelves-a")?"":root+"index.html"}${h}`;
-const collections=c=>c.ages?[...Object.keys(AGE_BOOKS).map(n=>({name:n,label:n==="0"?"Birthday books for a new baby":`Birthday books for age ${n}`,shelf:"birthday",href:homeUrl(`#age-${n}`)})),{name:`11...${OLDEST}`,label:`Birthdays from 11 to ${OLDEST}`,shelf:"birthday",href:homeUrl("#age-11")}]:c.parts?c.parts.map(([name,set])=>({name,shelf:c.in.includes(set)?set:c.in[c.in.length-1],href:homeUrl(`?for=${set}#gifts`)})):c.in.map(id=>SHELVES.find(s=>s.id===id)).filter(s=>s&&onShelf(s).length).map(s=>({name:s.nav||s.name,shelf:s.id,href:homeUrl("#"+s.id)}));
+const collections=c=>c.ages?[...Object.keys(AGE_BOOKS).map(n=>n==="0"?{name:"Baby shower",label:"Books for a baby shower",shelf:"birthday",href:homeUrl("#baby-shower")}:{name:n,label:`Birthday books for age ${n}`,shelf:"birthday",href:homeUrl(`#age-${n}`)}),{name:`11...${OLDEST}`,label:`Birthdays from 11 to ${OLDEST}`,shelf:"birthday",href:homeUrl("#age-11")}]:c.parts?c.parts.map(([name,set])=>({name,shelf:c.in.includes(set)?set:c.in[c.in.length-1],href:homeUrl(`?for=${set}#gifts`)})):c.in.map(id=>SHELVES.find(s=>s.id===id)).filter(s=>s&&onShelf(s).length).map(s=>({name:s.nav||s.name,shelf:s.id,href:homeUrl("#"+s.id)}));
 const menu=()=>GROUPS.map(c=>{const l=collections(c);return l.length<2?`<a href="${l[0].href}" data-shelf="${l[0].shelf}">${esc(c.name)}</a>`:
   `<div class="nav-g"><button type="button" aria-expanded="false" aria-controls="nav-${c.id}" data-shelf="${l[0].shelf}">${esc(c.name)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="nav-p" id="nav-${c.id}" hidden><div class="nav-l${c.ages?" ages":""}">${c.ages?"<span>How old are they turning?</span>":""}${l.map(x=>`<a href="${x.href}" data-shelf="${x.shelf}"${x.label?` aria-label="${x.label}"`:""}>${esc(x.name)}</a>`).join("")}<a class="nav-all" href="${homeUrl("#gifts")}">All books</a></div></div></div>`;}).join("")+`<a class="nav-all" href="${homeUrl("#gifts")}">All books</a>`;
 /* the row of collections under a big category: opens with a tap, a click, Enter, or by resting the mouse on it. Escape, a tap elsewhere or leaving it closes it. */
@@ -872,7 +873,7 @@ const img=(n,alt,cls,sm)=>`<img${cls?` class="${cls}"`:""} src="${root}assets/im
 const pic=g=>g.photo?img(g.id,g.photo,"",true):fillSvg(art(g.card));
 /* Ready-made books are our own finished stories with the family's names and choices in them; the rest are made from the family's own words, drawings and photos.
    "Add your photos" shows by itself on any ready-made book that has photo spots, and on a made-for-you book with own:true. */
-const isReady=g=>!!(g.sample&&g.sample.night),takesPhotos=g=>isReady(g)?photoSpots(g).length>0:!!g.own,turning=g=>g.set==="birthday"&&g.fit&&g.fit.ages&&g.fit.ages[0]===g.fit.ages[1]?g.fit.ages[0]:0,turnTag=g=>`<span class="badge turn">${turning(g)?`Turning ${turning(g)}`:"Before one"}</span>`,
+const isReady=g=>!!(g.sample&&g.sample.night),takesPhotos=g=>isReady(g)?photoSpots(g).length>0:!!g.own,turning=g=>g.set==="birthday"&&g.fit&&g.fit.ages&&g.fit.ages[0]===g.fit.ages[1]?g.fit.ages[0]:0,turnTag=g=>`<span class="badge turn">${turning(g)?`Turning ${turning(g)}`:"Baby shower"}</span>`,
  /* `gift` in gifts.js = who gives it to whom, for the books made for Mother's Day and Father's Day (Jian, Dec 28). They sell all year, so the lines next to it name a birthday, too. */
  giftTag=`<span class="badge turn">Mother's & Father's Day</span>`,
  /* a birthday book is made for one age, and that is the first thing to know about it (Jian, Dec 28) */
@@ -926,25 +927,24 @@ function home(){
 const HOME_LINES={"same-age":"They started on the same day, so they're exactly the same age.","carry":"Too tired to walk to bed. So is everybody else.","goat-reason":"Dreams make sense. You just keep missing the beginning.","keys-asleep":"They were tired. Somebody had to put them to bed.","old-house":"For the first sleepover. The noises are looking for somebody else.","everybodys-nose":"Dad got their nose. Now nobody else has one either.","good-dad":"They drop it, somebody fetches it. That's called training.","eight-oh-one":"Something starts downstairs one minute after bedtime.","goodnight":"Somebody has to put Bedtime to bed.","big-bedtime":"Three whole stories in one book, for whoever says “one more.”","first-big-bedtime":"Three whole stories in one book, for whoever says “book” at the end.","heard-half":"A name comes through any wall. The rest is printed in the dark.","one-question":"A question so good that the grown-up can't sleep.","goodnight-goes":"Their goodnight goes around the world and comes back as something else.","just-a-minute":"Everyone who lies down falls asleep, except your child.","goes-first":"The whole town is up. Your child turns off their light first.","disappear":"Two hands, two eyes, and Mom is gone. Then the lights go out.","wave":"They always wave. Just a little too late.","other-sock":"Everyone falls asleep looking for it. The baby knows where it is.",
   "loudest-no":"Their No gets away, and they have to bring it home.","best-loser":"There's room under the table for Grandpa, too.","night-shift":"Somebody has to stay awake all night. It doesn't have to be your child.","fridge-gallery":"A year of their drawings in one hardcover. You get your refrigerator back."};
 const agesOf=g=>g.fit&&g.fit.ages&&g.fit.ages[1]<=18?g.fit.ages:null;
-function shelfCard(g,ages,tag){const a=ages&&agesOf(g);
-  return `<a class="s-card" href="${root}gifts/${g.id}.html"><div class="art">${photoTag(g)}${pic(g)}</div>${a||tag||g.gift?`<span class="for">${tag||g.gift||`Ages ${a[0]} to ${a[1]}`}</span>`:""}<h3>${esc(g.name)}</h3><p>${esc(HOME_LINES[g.id]||g.pick||g.tagline)}</p><span class="price">${money(g.price)}</span></a>`;}
-/* The birthday shelf asks for the age: big buttons for 0 to 10, where our books are, and under them a dial for everybody older (Jian, Dec 25). It ends at OLDEST. The books for 0 to 10 are in AGE_BOOKS above. Lines: [from this age on, a warm line, books of ours that fit]. */
-const AGE_LINES=[[0,"Brand new. Hasn't read anything yet."],[1,"One whole year. Knows about forty places to put a spoon."],[2,"Does it alone. Has two shoes on, and one of them is yours."],[3,"Has one more question."],
+function shelfCard(g,ages,tag,badge){const a=ages&&agesOf(g);
+  return `<a class="s-card" href="${root}gifts/${g.id}.html"><div class="art">${badge||photoTag(g)}${pic(g)}</div>${a||tag||g.gift?`<span class="for">${tag||g.gift||`Ages ${a[0]} to ${a[1]}`}</span>`:""}<h3>${esc(g.name)}</h3><p>${esc(HOME_LINES[g.id]||g.pick||g.tagline)}</p><span class="price">${money(g.price)}</span></a>`;}
+/* The birthday shelf asks for the age: a big button for a baby shower and one for each age from 1 to 10, where our books are, and under them a dial for everybody older (Jian, Dec 25 and 28). It ends at OLDEST. The books are in AGE_BOOKS above. Lines: [from this age on, a warm line, books of ours that fit]. */
+const AGE_LINES=[[0,"For somebody who isn't here yet. Takes up less room than a stroller."],[1,"One whole year. Knows about forty places to put a spoon."],[2,"Does it alone. Has two shoes on, and one of them is yours."],[3,"Has one more question."],
   [4,"Is a tiger until dinner."],[5,"Knows a joke. It isn't finished yet."],[6,"Has lost a tooth, or is working on it."],[7,"Knows the rules, and will explain them."],[8,"Has a collection. Please don't touch the collection."],[9,"Practicing for ten."],[10,"Two numbers. That's a big deal."],
   [11,"Knows everything. Ask before it wears off."],[13,"“Fine” is a whole conversation."],[16,"Can almost drive. Still needs a ride."],[18,"Officially grown up. Please act surprised.",["from-all-of-us"]],[21,"Old enough to know better. No plans to.",["from-all-of-us"]],[30,"Thirty-something. The something is the good part.",["in-my-words","from-all-of-us"]],
   [40,"Has a favorite pan, and an opinion about yours.",["in-my-words","from-all-of-us"]],[50,"Half a century. The second half has better snacks.",["from-all-of-us","call-back"]],[60,"Has stories. They're better the second time.",["grandpas-stories","from-all-of-us"]],[70,"Knows it will rain before the phone does.",["grandpas-stories","from-all-of-us"]],
   [80,"Knows where everything came from. You, too.",["grandpas-stories","from-all-of-us"]],[90,"Has blown out more than four thousand candles.",["grandpas-stories","from-all-of-us"]],[100,"Three numbers. We're going to need a longer cake.",["grandpas-stories","from-all-of-us"]],[110,"Hardly anybody gets here. Please tell us what you eat.",["grandpas-stories","from-all-of-us"]],[120,"We know of one person who got further. One.",["grandpas-stories","from-all-of-us"]]];
-/* the dial goes from 0 to OLDEST. The ages we have a book for get the first third of it, so each is easy to hit. */
-const dialDeg=n=>n<=10?n*6-90:(n-10)/(OLDEST-10)*120-30,dialAge=d=>d<=-30?Math.round((d+90)/6):Math.round(10+(d+30)/120*(OLDEST-10)),ageJoke=n=>AGE_LINES.filter(x=>x[0]<=n).pop(),booksAt=n=>(n===undefined?[]:n<=10?AGE_BOOKS[n]:ageJoke(n)[2]||[]).map(id=>G.find(g=>g.id===id)).filter(Boolean);
+/* the dial goes from 1 to OLDEST. The ages we have a book for get the first third of it, so each is easy to hit. */
+const dialDeg=n=>n<=10?(n-1)*60/9-90:(n-10)/(OLDEST-10)*120-30,dialAge=d=>d<=-30?Math.round(1+(d+90)*9/60):Math.round(10+(d+30)/120*(OLDEST-10)),ageJoke=n=>AGE_LINES.filter(x=>x[0]<=n).pop(),booksAt=n=>(n===undefined?[]:n<=10?AGE_BOOKS[n]:ageJoke(n)[2]||[]).map(id=>G.find(g=>g.id===id)).filter(Boolean);
 let openAge=null;
 /* a book made for one birthday that stands in for its neighbors until theirs is ready (fit.near in gifts.js) */
 const standIn=(g,n)=>n<=10&&g.fit.near&&n!==g.fit.ages[0]?`Made for 6. Works for ${n}, for now`.replace("6",g.fit.ages[0]):"";
-const soonCard=n=>{const kid=n<=10,own=booksAt(n).filter(g=>!standIn(g,n)).length;if(n&&kid&&own)return "";
-  if(n===0)return `<div class="s-soon"><h3>No birthday yet</h3><p>But plenty of books for somebody who just got here.</p><a class="h-link" href="#baby">See all books for a new baby</a></div>`;
+const soonCard=n=>{const kid=n<=10,own=booksAt(n).filter(g=>!standIn(g,n)).length;if(!n||kid&&own)return "";
   return `<div class="s-soon"><h3>${kid?`The book for ${n} is coming`:`No book for ${n} yet`}</h3><p>${kid?"Every birthday from 1 to 10 has its own story. Tell us which age you want next.":own?"Want one that's only about this birthday? Tell us.":"Tell us you want one, and what they're like."}</p><button type="button" class="h-link" data-ask-age>Request a book</button></div>`;};
 /* the book made for this birthday, large, and said in words */
 const turnCard=(g,n)=>`<a class="s-card s-turn" href="${root}gifts/${g.id}.html"><div class="art">${turnTag(g)}<img src="${root}assets/img/${g.id}-sm.webp" srcset="${root}assets/img/${g.id}-sm.webp 640w, ${root}assets/img/${g.id}.webp 1022w" sizes="(max-width:980px) 94vw, 620px" alt="${esc(g.photo||"")}" decoding="async"></div><h4>${esc(g.name)}</h4><p>${esc(g.pick||g.tagline)}</p><span class="s-go"><b class="btn">See the book</b><span class="price">${money(g.price)}</span></span></a>`;
-const turnHead=n=>n===0?"Books for before the first birthday":booksAt(n).some(g=>turning(g)===n)?`The birthday book for turning ${n}`:booksAt(n).length?`Books that fit somebody turning ${n}`:"";
+const turnHead=n=>n===0?"Books to bring to a baby shower":booksAt(n).some(g=>turning(g)===n)?`The birthday book for turning ${n}`:booksAt(n).length?`Books that fit somebody turning ${n}`:"";
 /* no book for this: say so and take the request right there (Jian, Dec 26). It says "sent" only after the shop took it. about() = {subject, got} of the message. Used for a birthday and for a sport. */
 const noBook=n=>n!==null&&n>0&&!(n<=10&&booksAt(n).some(g=>!standIn(g,n)));
 function bookAsk(el,about){const box=el.querySelector(".age-ask"),line=box.querySelector(".aa-line"),open=box.querySelector(".aa-open"),f=box.querySelector("form"),done=box.querySelector(".aa-done"),top=f.querySelector(".aa-top"),sayEl=f.querySelector(".msg-say"),btn=f.querySelector("[type=submit]");let ready=null,check={token:()=>null,again(){}};
@@ -972,30 +972,30 @@ const requestBox=o=>`<div class="age-ask"${o.line?"":" hidden"}><p class="aa-lin
   <div class="aa-acts"><button type="submit" class="btn">Send request</button><button type="button" class="linkish aa-close">Close</button></div>
   <p class="msg-say" role="status" aria-live="polite"></p><p class="aa-small">We use this only to answer you, and delete it after 90 days.</p></form>
   <p class="aa-done" tabindex="-1" hidden><b></b> <span></span></p></div>`;
-const agePicker=()=>`<div class="age-pick"><div class="chips s-ages ten" role="group" aria-label="How old are they turning?">${Array.from({length:11},(_,n)=>`<button type="button" data-turning="${n}"${n?"":' aria-label="0, before one"'} aria-pressed="false">${n}</button>`).join("")}</div>
-  <div class="age-dial"><button type="button" class="ad-step" data-step="-1" aria-label="One year younger">&minus;</button><div class="ad-face"><svg viewBox="0 0 200 125" aria-hidden="true"><path class="ad-arc" d="M18 100A82 82 0 0 1 182 100"/><g class="ad-ticks">${[0,1,2,3,4,5,6,7,8,9,10,20,30,40,50,60,70,80,90,100,110,120].map(n=>`<path d="M100 ${n%10||!n?24:22}V${n%50&&n!==10?28:32}" transform="rotate(${dialDeg(n).toFixed(1)} 100 100)"/>`).join("")}</g><g class="ad-ends"><text x="18" y="123">0</text><text x="49" y="13">10</text><text x="182" y="123">${OLDEST}</text></g><g class="ad-hand"><path d="M100 46V30"/><circle cx="100" cy="18" r="11"/></g></svg><output class="ad-n" for="age-range">?</output>
-   <input type="range" id="age-range" min="0" max="${OLDEST}" value="0" aria-label="Their age, 0 to ${OLDEST}"></div><button type="button" class="ad-step" data-step="1" aria-label="One year older">+</button></div>
+const agePicker=()=>`<div class="age-pick"><div class="chips s-ages ten" role="group" aria-label="A baby shower, or how old they are turning">${Array.from({length:11},(_,n)=>`<button type="button" data-turning="${n}" aria-pressed="false">${n||"Baby shower"}</button>`).join("")}</div>
+  <div class="age-dial"><button type="button" class="ad-step" data-step="-1" aria-label="One year younger">&minus;</button><div class="ad-face"><svg viewBox="0 0 200 125" aria-hidden="true"><path class="ad-arc" d="M18 100A82 82 0 0 1 182 100"/><g class="ad-ticks">${[1,2,3,4,5,6,7,8,9,10,20,30,40,50,60,70,80,90,100,110,120].map(n=>`<path d="M100 ${n%10?24:22}V${n%50&&n!==10?28:32}" transform="rotate(${dialDeg(n).toFixed(1)} 100 100)"/>`).join("")}</g><g class="ad-ends"><text x="18" y="123">1</text><text x="49" y="13">10</text><text x="182" y="123">${OLDEST}</text></g><g class="ad-hand"><path d="M100 46V30"/><circle cx="100" cy="18" r="11"/></g></svg><output class="ad-n" for="age-range">?</output>
+   <input type="range" id="age-range" min="1" max="${OLDEST}" value="1" aria-label="Their age, 1 to ${OLDEST}"></div><button type="button" class="ad-step" data-step="1" aria-label="One year older">+</button></div>
   ${requestBox({button:"Request a book",hint:"Who is it for, and what are they like?"})}</div>`;
 /* one place decides what an age shows; the dial can be dragged on its face, slid below it, or moved with the arrow keys */
 function agePick(el,row,mix){const bs=[...el.querySelectorAll("[data-turning]")],pick=el.querySelector(".age-pick"),dial=el.querySelector(".age-dial"),range=el.querySelector("#age-range"),face=el.querySelector(".ad-face"),out=el.querySelector(".ad-n"),head=el.querySelector(".turn-h"),line=el.querySelector(".ad-line"),ask=ageAsk(el);let now=null;
-  /* buttons, dial and number always say the same age, and the book under them is the one for it */
+  /* buttons, dial and number always say the same age, and the book under them is the one for it. A baby shower (0) has no age, so the dial rests. */
   const show=(n,glide)=>{if(n===now&&n!==null)return;now=n;ask(n);bs.forEach(b=>b.setAttribute("aria-pressed",n!==null&&+b.dataset.turning===n));
-    dial.classList.toggle("on",n!==null);dial.classList.toggle("glide",!!glide);out.textContent=n===null?"?":n;range.value=n||0;dial.style.setProperty("--turn",`${dialDeg(n||0)}deg`);
-    const h=n===null?"":turnHead(n);head.textContent=h;head.hidden=!h;line.innerHTML=n===null?"":`${h?"":`<b>${n}.</b> `}${esc(ageJoke(n)[1])}`;line.hidden=n===null;
-    const one=n!==null&&booksAt(n).some(g=>turning(g)===n);row.classList.toggle("one",one);
-    row.innerHTML=n===null?mix():booksAt(n).slice(0,2).map(g=>turning(g)===n?turnCard(g,n):shelfCard(g,false,standIn(g,n))).join("")+soonCard(n);row.scrollLeft=0;};
+    dial.classList.toggle("on",!!n);dial.classList.toggle("glide",!!glide);out.textContent=n||"?";range.value=n||1;dial.style.setProperty("--turn",`${dialDeg(n||1)}deg`);
+    const h=n===null?"":turnHead(n);head.textContent=h;head.hidden=!h;line.innerHTML=n===null?"":`${h?"":`<b>${n}.</b> `}${esc(ageJoke(n)[1])}`;if(n===0)line.innerHTML+=` <a href="#baby">See every book for a new baby</a>`;line.hidden=n===null;
+    const one=!!n&&booksAt(n).some(g=>turning(g)===n);row.classList.toggle("one",one);
+    row.innerHTML=n===null?mix():booksAt(n).slice(0,n?2:3).map(g=>!n?shelfCard(g,false,"",turnTag(g)):turning(g)===n?turnCard(g,n):shelfCard(g,false,standIn(g,n))).join("")+soonCard(n);row.scrollLeft=0;};
   /* a phone: move just far enough to see the book, never so far that the buttons leave the screen */
   const reveal=()=>{const art=row.querySelector(".s-turn .art");if(!art)return;const bar=document.querySelector(".site-head"),d=Math.min(art.getBoundingClientRect().bottom+14-innerHeight,pick.getBoundingClientRect().top-(bar?bar.getBoundingClientRect().bottom:0)-10);
     if(d>4)scrollBy({top:d,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};
   bs.forEach(b=>b.addEventListener("click",()=>{show(b.getAttribute("aria-pressed")==="true"?null:+b.dataset.turning,true);reveal();}));
-  dial.addEventListener("click",e=>{const b=e.target.closest("[data-step]");if(b)show(now===null?1:Math.max(0,Math.min(OLDEST,now+ +b.dataset.step)),true);});
+  dial.addEventListener("click",e=>{const b=e.target.closest("[data-step]");if(b)show(now?Math.max(1,Math.min(OLDEST,now+ +b.dataset.step)):1,true);});
   range.addEventListener("input",()=>show(+range.value));
   const at=e=>{const r=face.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=r.width*.5-(e.clientY-r.top),d=Math.atan2(x,Math.max(y,0))*180/Math.PI;show(dialAge(Math.max(-90,Math.min(90,d))));};
   face.addEventListener("mousedown",e=>e.preventDefault());face.addEventListener("pointerdown",e=>{face.setPointerCapture(e.pointerId);at(e);range.focus({preventScroll:true});});face.addEventListener("pointermove",e=>{if(face.hasPointerCapture(e.pointerId))at(e);});face.addEventListener("pointerup",reveal);
   show(null);
-  /* #age-0 to #age-120 (the Birthdays menu links here) */
+  /* #baby-shower and #age-1 to #age-120 (the Birthdays menu links here) */
   openAge=n=>{now=null;show(n);el.scrollIntoView();requestAnimationFrame(reveal);};}
-const ageHash=()=>{const m=/^#age-(\d{1,3})$/.exec(location.hash);if(m&&+m[1]<=OLDEST&&openAge)openAge(+m[1]);};
+const ageHash=()=>{const m=location.hash==="#baby-shower"?[0,0]:/^#age-(\d{1,3})$/.exec(location.hash);if(m&&+m[1]<=OLDEST&&openAge)openAge(+m[1]);};
 function shelves(){
   const nav=document.getElementById("kinds-nav"),A=document.getElementById("shelves-a"),B=document.getElementById("shelves-b");if(!nav||!A||!B)return;
   const all=SHELVES.map(s=>({s,l:onShelf(s)})).filter(x=>x.l.length);
@@ -1017,7 +1017,7 @@ function shelves(){
   const h=location.hash.slice(1);if(SHELVES.some(s=>s.id===h))requestAnimationFrame(()=>document.getElementById(h)&&document.getElementById(h).scrollIntoView());
   requestAnimationFrame(ageHash);addEventListener("hashchange",ageHash);
   /* the same age tapped twice: the address doesn't change, but the shelf still has to come into view */
-  document.addEventListener("click",e=>{const x=e.target.closest('a[href*="#age-"]');if(x&&x.hash===location.hash&&x.pathname===location.pathname){e.preventDefault();ageHash();}});
+  document.addEventListener("click",e=>{const x=e.target.closest('a[href*="#age-"],a[href$="#baby-shower"]');if(x&&x.hash===location.hash&&x.pathname===location.pathname){e.preventDefault();ageHash();}});
 }
 /* "Put your photo in the story" on the home page: real pages of a book that takes photos. Tapping a frame opens the same photo box as on the book's own page,
    and the photos, name and choices carry over to the order page. */

@@ -1289,6 +1289,7 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .p-sample-top{display:none}
 @media (max-width:860px){
  .p-sample-top{display:block;margin:6px 0 4px}
+ .p-sample-top + #start-btn{margin:4px 0 8px}
  .p-sample-top .hb-jump{display:none}
 }
 @media (max-width:900px){

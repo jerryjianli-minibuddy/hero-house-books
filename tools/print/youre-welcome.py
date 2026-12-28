@@ -60,16 +60,30 @@ def page(name, color, items, before=None):
 
 # the cover's outer 60 fold around the board, so its monsters stay 80 away from the edge
 photo('cover', ORANGE, (240, 262, 297, 306, 13, 3), [('side', 496, 291, 148, False, 3), ('push', 278, 529, 221), ('boss', 83, 367, 171, True), ('peep', 530, 520, 148), ('jump', 94, 543, 148)])
-page('p1', SKY, [('bow', 40, 100, 280), ('list', 335, 80, 245), ('fshrug', 60, 480, 270), ('wavepip', 375, 505, 170), ('side', 572, 330, 194, True)], lambda d: (d.rectangle((718 * K, 0, PX, PX), fill='#fff8ea'), d.rectangle((714 * K, 0, 719 * K, PX), fill='#2a2320')))
-page('p2', YELLOW, [('ceil', 205, 62, 390)], lambda d: (d.rectangle((0, 0, PX, 74 * K), fill='#fff8ea'), d.rectangle((0, 74 * K, PX, 80 * K), fill='#2a2320')))
+def through(p, box):
+    """a drawn wall or ceiling line runs on behind a hand: the white rim of the sticker doesn't cut it, only the figure itself does"""
+    x0, y0, x1, y1 = [round(v * K) for v in box]; q = p.crop((x0, y0, x1, y1)).convert('RGB'); r, g, b = q.split(); span = ImageChops.subtract(ImageChops.lighter(ImageChops.lighter(r, g), b), ImageChops.darker(ImageChops.darker(r, g), b)); m = span.point(lambda v: max(0, min(255, (58 - v) * 12)))
+    p.paste(Image.new('RGBA', q.size, '#2a2320'), (x0, y0), m)
+p = flat(SKY); d = ImageDraw.Draw(p); d.rectangle((718 * K, 0, PX, PX), fill='#fff8ea'); d.rectangle((714 * K, 0, 719 * K, PX), fill='#2a2320')
+for s in [('bow', 40, 70, 280), ('list', 335, 50, 245), ('fshrug', 60, 440, 262), ('wavepip', 375, 462, 166), ('side', 572, 290, 194, True)]: sticker(p, *s)
+through(p, (714, 270, 719, 690)); save(p, 'p1')
+p = flat(YELLOW); d = ImageDraw.Draw(p); d.rectangle((0, 0, PX, round(74 * K) - 1), fill='#fff8ea'); d.rectangle((0, round(74 * K), PX, round(80 * K) - 1), fill='#2a2320'); sticker(p, 'ceil', 205, 62, 390); through(p, (180, 74, 620, 80)); save(p, 'p2')
 page('t3', GREEN, [('late', 420, 500, 290)])
-photo('p3', GREEN, (120, 60, 560, 620, 16, -1.5), [('whistle', 28, 520, 212), ('jump', 562, 540, 196, False, -6)], [('boss', 60, 300, 400), ('jump', 460, 130, 280)])
+photo('p3', GREEN, (120, 60, 560, 620, 16, -1.5), [('whistle', 28, 520, 212), ('jump', 562, 540, 196, False, -6)], [('boss', 60, 300, 350), ('jump', 470, 150, 225)])
 photo('p4', SKY, (70, 70, 560, 620, 16, 1.5), [('side', 575, 190, 186, False, 1.5), ('boss', 28, 560, 212, True)], [('lookup', 450, 110, 250), ('whistle', 60, 330, 370)])
 page('t4', SKY, [('hat', 60, 480, 240), ('bow', 300, 490, 250), ('hide', 565, 510, 200)])
-page('p5', ORANGE, [('shoes', 120, 130, 570)], lambda d: (d.ellipse((150 * K, 560 * K, 285 * K, 590 * K), fill='#8fd3e8'), d.ellipse((540 * K, 565 * K, 675 * K, 595 * K), fill='#8fd3e8')))
+def puddles(d):
+    """under each dripping shoe, drawn like the stickers: white rim, ink line, a light"""
+    for cx, cy in ((196, 640), (604, 640)):
+        for grow, c in ((13, '#ffffff'), (5, '#1b1a1f'), (0, '#8fd3e8')): d.ellipse(((cx - 62 - grow) * K, (cy - 17 - grow) * K, (cx + 62 + grow) * K, (cy + 17 + grow) * K), fill=c)
+        d.arc(((cx - 44) * K, (cy - 9) * K, (cx + 40) * K, (cy + 12) * K), 185, 265, fill='#ffffff', width=max(1, round(3 * K)))
+def smooth(draw, color):
+    """drawn at four times the size, so round lines have no steps"""
+    global K; k = K; K = k * 4; big = Image.new('RGBA', (PX * 4, PX * 4), color); draw(ImageDraw.Draw(big)); K = k; return big.resize((PX, PX), Image.LANCZOS)
+p = smooth(puddles, ORANGE); sticker(p, 'shoes', 120, 130, 570); save(p, 'p5')
 page('t6', LILAC, [('full', 200, 480, 470)])
-photo('p6', LILAC, (130, 95, 550, 550, 16, 1.5), [('peep', 28, 540, 194), ('me', 596, 520, 175)], [('peep', 270, 130, 420), ('me', 60, 500, 190)])
-photo('p7', PINK, (50, 80, 520, 600, 16, -1.5), [('rope', 548, 290, 224, True)], [('hug', 215, 110, 390)])
+photo('p6', LILAC, (130, 95, 550, 550, 16, 1.5), [('peep', 28, 540, 194), ('me', 596, 520, 175)], [('peep', 330, 150, 340), ('me', 110, 440, 235)])
+photo('p7', PINK, (50, 80, 520, 600, 16, -1.5), [('rope', 548, 290, 224, True)], [('hug-2', 215, 110, 390)])
 page('t7', PINK, [('whistle', 90, 490, 240, True), ('jump', 480, 510, 230)])
 photo('p9', GRAY, (170, 45, 460, 470, 16, 0), [('sit', 128, 478, 545)], [('sit', 60, 260, 680)])
 photo('p10', YELLOW, (100, 40, 545, 665, 16, 1.5), [('jump', 572, 170, 200), ('boss', 28, 330, 196, True), ('push', 330, 575, 233)], [('push', 70, 395, 430), ('jump', 145, 105, 280), ('boss', 520, 210, 235)])
@@ -79,7 +93,7 @@ page('p12', CREAM, [('proud', 90, 470, 240), ('lookup', 530, 454, 145)])
 page('p13', SKY, [('mshrug', 40, 60, 330), ('hide', 450, 70, 290), ('yell', 40, 440, 290), ('lookup', 370, 400, 165), ('innocent', 560, 480, 160)])
 page('p13-pool', SKY, [('mshrug', 40, 60, 330), ('hide', 450, 70, 290), ('yell', 40, 440, 290), ('lookup', 350, 400, 165), ('ring', 525, 500, 235)])
 photo('p14', CREAM, (110, 45, 581, 709, 18, 0), [])
-page('p16', GREEN, [('hatoff', 80, 190, 300), ('hug', 430, 200, 290)])
+page('p16', GREEN, [('hatoff-2', 118, 330, 205), ('hug-2', 390, 180, 304)])
 photo('p17', ORANGE, (110, 60, 560, 640, 16, -1.5), [])
 # without a photo the last picture is their new age, in the same white print
 for n in range(1, 11):

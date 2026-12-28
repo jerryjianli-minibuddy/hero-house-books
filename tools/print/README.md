@@ -2,8 +2,19 @@
 
 `print.html` lays a book out at the printer's size with the same page templates as the site preview, so the preview a buyer approves is the book that prints.
 
+## The printer's size
+
+We print with RPI: hardcover 210 x 210 mm (8.27 in), 100# paper. Every page is still laid out at 8.75 x 8.75 in for an 8.5 in book, and every inch in this file is a layout inch. The last step of `make-story-book.mjs`, `make-art-book.mjs` and `shop/free-pages.mjs` (`size.mjs`) shrinks the finished PDF evenly by 2.3 to 2.7%, so nothing inside a page moves. Something that has to be a true size on paper (the 7 by 5 inch frame in the coach books) is laid out 2.8% larger.
+
+- Interior file: 8.518 x 8.518 in, 0.125 in of it bleed. RPI wants words 0.125 in from the cut and 0.375 in from the fold; ours stay 0.35 layout inches from the cut.
+- Cover file: 18.80 x 10.02 in up to 54 pages, with 0.75 in around the edges to fold over. The spine and the width follow the page count; the table is in `size.mjs`. The page count has to be even, 20 at least.
+- The wall calendar and the 8.5 x 11 in Heirloom edition aren't in RPI's list.
+- `render.mjs` and `print.html` by hand stay at the layout size: run `node size.mjs interior 36 file.pdf` (or `cover`) on the result. A cover has to be laid out with the numbers `laid(pages)` gives.
+
+## Layout
+
 - Interior: 8.75 x 8.75 in pages (8.5 x 8.5 in trim plus 0.125 in bleed), text and art kept 0.5 in inside the trim. Page 1 is a "For" page and the last page a short colophon, so every designed spread faces the right way.
-- Cover: one sheet, back board, spine, front board. Default 19 x 10.25 in with a 0.25 in spine (24 to 84 pages). Take the exact sheet size from the printer's own template at order time and pass `w`, `h` and `spine`.
+- Cover: one sheet, back board, spine, front board. The make-*.mjs scripts pass `w`, `h` and `spine` from `size.mjs`.
 - `&check=1` draws the trim line (red) and the 0.5 in safety area (blue).
 - Credits (Jian, Dec 25, 2026): Chimney Books only, never a writer, illustrator or personal name. Every place that names the shop shows our logo, never plain letters (Jian, Dec 27): the foot of the title page (class `imprint`, drawn by the style sheet so the voice and the word checks don't see it), the back cover and the last page (`cb-logo`, `hb-mark`). On the site it is a stencil in the page's ink with the yellow book; in the PDF `logo.js` puts the real vector drawing in the same box. On a yellow page set `--ck:#fff`, or the book disappears. The last page also says who it was made for or by, and "© 2026 Chimney Books". A credit that is part of the gift ("Words and drawings by Leo, age 6") stays.
 - Pictures need 300 ppi at print size, so pass `img=` a folder of 3x upscaled PNGs named like the web pictures.

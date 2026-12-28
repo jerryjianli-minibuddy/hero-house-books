@@ -26,7 +26,7 @@ if(cmd==='pull'){
   for(const [n,it] of o.items.entries()){
     const d=path.join(dir,'book-'+(n+1)),old=fs.existsSync(path.join(d,'order.json'))?JSON.parse(fs.readFileSync(path.join(d,'order.json'))):{};fs.mkdirSync(path.join(d,'photos'),{recursive:true});
     const have={};for(const f of o.files.filter(f=>f.k.startsWith(n+'-'))){const file=`photos/${f.k.slice(2)}.${{'image/png':'png','image/webp':'webp'}[f.type]||'jpg'}`;fs.writeFileSync(path.join(d,file),Buffer.from(await (await call(`/${id}/photos/${f.k}`)).arrayBuffer()));have[f.k.slice(2)]=file;}
-    const spot=k=>({src:have['p-'+k],crop:it.photos[k]&&it.photos[k].crop}),keep=old.listen?{listen:old.listen}:{};
+    const spot=k=>({src:have['p-'+k],crop:it.photos[k]&&it.photos[k].crop,...(it.photos[k]&&it.photos[k].same?{same:it.photos[k].same}:{})}),keep=old.listen?{listen:old.listen}:{};
     if(it.art)save(path.join(d,'order.json'),{kid:it.answers.Kid,age:+it.answers.Age||undefined,lang:it.lang,...(it.free.style?{style:it.free.style}:{}),...(it.free.big?{big:true}:{}),cover:it.art.cover,...(have['p-face']?{face:spot('face')}:{}),pieces:it.art.pieces.map((p,i)=>({src:have['a-'+i],...p})),...keep});
     else save(path.join(d,'order.json'),{book:it.book,lang:it.lang,answers:it.answers,photos:Object.fromEntries(Object.keys(it.photos).map(k=>[k,spot(k)])),words:it.words,...(pictures(it.book)?{img:pictures(it.book)}:{}),...keep});
     save(path.join(d,'free.json'),{book:it.book,answers:it.answers,...it.free,...(have.rh?{rhimg:have.rh}:{})});

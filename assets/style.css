@@ -2838,6 +2838,24 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-has-a-dragon .page.wide-l .wt.at-t{top:9%;left:9%;right:12%;text-align:left}.bk-has-a-dragon .page.wide-r .wt.at-t{top:6%;left:12%;right:9%;text-align:left}.bk-has-a-dragon .page.wide-r:has(img[src*="/p10"]) .wt.at-t{left:9%;right:6%;--room:.5}.bk-has-a-dragon .page .wt p{line-height:1.19}
 .bk-has-a-dragon .page:not(.wide-l,.wide-r)>.lay-box:has(.ph-slot){position:absolute;left:0;top:50%;height:auto;aspect-ratio:1;transform:translateY(-50%)}
 .bk-has-a-dragon .page.imprint:not(.os-name) h4{font-size:1.9em}.bk-has-a-dragon .page.imprint:not(.os-name) .small{font-size:1.02em;color:#2b2a33}
+/* How to Tell If Clover Is Happy: everything on the drawing paper; cl-look = the line that keeps coming back */
+.bk-clover-happy .spread,.bk-clover-happy .spread .page,.book.bk-clover-happy .spread .page.os-name,.bk-clover-happy.bk-clover-happy .spread .page.os-ded{background:#fbf7eb;color:#37322d}
+.bk-clover-happy .page :is(h4,.gn-last){color:#b8433f}
+.bk-clover-happy.big-words .page.cl-w{font-size:calc(4.9cqi*var(--fit,1));gap:.42em}
+.ppg.big-words.bk-clover-happy .spread .page.cl-w{font-size:calc(.83in*var(--fit,1))}
+.bk-clover-happy .page.cl-w p,.bk-clover-happy .page .wt p{margin:0;line-height:1.14;text-wrap:pretty}
+.bk-clover-happy.big-words .page.cl-w.cl-long{font-size:calc(4.3cqi*var(--fit,1))}.ppg.big-words.bk-clover-happy .spread .page.cl-w.cl-long{font-size:calc(.73in*var(--fit,1))}
+.bk-clover-happy.big-words .spread .page p.cl-look.cl-look{color:#56713a;font-weight:600}
+.bk-clover-happy.big-words .spread .page p.cl-thump.cl-thump{font:800 2.05em/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;color:#b8433f;margin-top:.12em}
+.bk-clover-happy.big-words .spread .page p.cl-shout.cl-shout{font:800 1.9em/1 "Bricolage Grotesque",sans-serif;color:#b8433f}
+.bk-clover-happy.big-words .spread .page.cl-last p{font-size:1.18em}
+.bk-clover-happy.big-words .page.img-page .wt{font-size:calc(4.3cqi*var(--fit,1));color:#37322d;text-shadow:none}
+.ppg.big-words.bk-clover-happy .spread .page.img-page .wt{font-size:calc(.73in*var(--fit,1))}
+.bk-clover-happy .page .wt.at-t{top:6.5%;left:8.5%;right:8.5%;text-align:left;--room:.42}.bk-clover-happy .page .wt.at-t p+p{margin-top:.3em}
+.bk-clover-happy .page:has(img[src*="/p4"]) .wt.at-t{--room:.6}.bk-clover-happy .page:has(img[src*="/p14"]) .wt.at-t{--room:.5;right:6%}
+.bk-clover-happy .page .wt.at-b{top:auto;bottom:5.5%;left:8.5%;right:8.5%;text-align:center;--room:.13}.bk-clover-happy .page .wt.at-b p{white-space:nowrap}
+.bk-clover-happy .page:not(.wide-l,.wide-r)>.lay-box:has(.ph-slot){position:absolute;left:0;top:50%;height:auto;aspect-ratio:1;transform:translateY(-50%)}
+.bk-clover-happy .page.imprint:not(.os-name) h4{font-size:1.75em;text-align:center;text-wrap:balance}
 
 /* listen.html and party-gift.html */
 .ls{display:flex;flex-direction:column;gap:56px;padding-block:44px 72px}

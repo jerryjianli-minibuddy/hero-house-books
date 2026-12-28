@@ -22,14 +22,18 @@ if has('night-close'):  # a little smaller and lower, so that no word stands on 
     a = np.asarray(b).astype(np.float32); soft = np.asarray(b.filter(ImageFilter.GaussianBlur(h / 22))).astype(np.float32); D = a - soft; join, end = round(h * .957), round(h * .985); top = np.s_[round(h * .12):round(h * .44)]
     miss = lambda m, n: float(((m - n) ** 2).mean()); g = D[top].mean(2); right = round(h * .93)
     step = min(range(round(h * .13), round(h * .19)), key=lambda k: miss(g[:, k:right], g[:, :right - k])); drop = min(range(round(h * .15), round(h * .2)), key=lambda k: miss(D[round(h * .3):round(h * .44), :right].mean(2), D[round(h * .3) - k:round(h * .44) - k, :right].mean(2)))
-    W = PX - join; e = np.concatenate([a, np.repeat(a[:, -1:], PX - h, 1)], 1); edge = np.median(a[:, round(h * .966):end], 1); light = np.median(soft[:, round(h * .966):end], 1); wall = round(h * .685); y = np.arange(wall); y2 = np.maximum(y - 2 * drop, 0); up = np.clip((y / h - .35) / .09, 0, 1)[:, None]; low = round(h * .735); edge[low:] = N.gaussian_filter1d(edge[low:], h / 14, axis=0)
+    W = PX - join; e = np.concatenate([a, np.repeat(a[:, -1:], PX - h, 1)], 1); edge = np.median(a[:, round(h * .966):end], 1); light = np.median(soft[:, round(h * .966):end], 1); wall = round(h * .685); y = np.arange(wall); y2 = np.maximum(y - 2 * drop, 0); up = np.clip((y / h - .35) / .09, 0, 1)[:, None]; low = round(h * .735); edge[low:] = N.gaussian_filter1d(edge[low:], h / 14, axis=0); light[round(h * .61):wall] = light[round(h * .61)]  # no brown of the skirting board on the wall
     rng = np.random.default_rng(7); n = np.asarray(Image.fromarray((rng.random((h // 5, W // 5)) * 255).astype('uint8')).resize((W, h), Image.BICUBIC)).astype(np.float32)
     for x in range(join, PX):
         sx = x
         while sx >= right: sx -= step
         new = edge + (n[:, x - join, None] - 128) / 45; new[:wall] = light[:wall] + D[y, sx] * (1 - up) + D[y2, sx] * up; k = min(1, (x - join) / (end - join)); e[:, x] = a[:, x] * (1 - k) + new * k if x < h else new
+    # the floorboards go on too: their gaps all come from one point high above the middle, a fifth of a page apart, with two fine lines of grain on each board
+    Y, X = np.mgrid[0:h, 0:PX] / h; far = (Y - .496) / (1 - .496); u = (X - .5) / np.maximum(far, .1) / .1218; side = np.clip((X * h - join) / (end - join), 0, 1) * (Y > .7365); wob = .012 * np.sin(Y * 31 + X * 9)
+    for shift, thick, dark in ((0, .0021, .62), (.33, .0008, .3), (.71, .0008, .24)):
+        d = np.abs((u + shift + wob * (shift > 0) + .5) % 1 - .5) * .1218 * far; k = np.clip((thick * (.6 + .6 * far) - d) * h / 1.2 + .5, 0, 1) * side * dark; k = k * (np.clip(np.sin(Y * 23 + np.floor(u) * 2.1) * 3 + 1.2, 0, 1) if shift else 1); e = e * (1 - k[..., None]) + np.array((58, 34, 26), np.float32) * k[..., None]
     b = Image.fromarray(e.clip(0, 255).astype('uint8')); Y, X = np.mgrid[0:h, 0:PX] / h
-    f = np.clip(Y / .3, 0, 1); f = f * f * (3 - 2 * f); p = Image.new('RGB', (PX, PX), ground); p.paste(b, (0, PX - h), Image.fromarray((f * 255).astype('uint8'))); save(p, 'night-2')
+    f = np.clip((Y - .1) / .37, 0, 1); f = f * f * (3 - 2 * f); p = Image.new('RGB', (PX, PX), ground); p.paste(b, (0, PX - h), Image.fromarray((f * 255).astype('uint8'))); save(p, 'night-2')
 def six(w):
     """the pale six on the wall, half as large again: its lightening is taken off the wallpaper and put back larger, with the nail on top"""
     import cv2

@@ -1,7 +1,7 @@
 // Builds the shop that takes orders into dist/: the site's own files, with the order pages added and the "test site" lines changed.
 // node build.mjs demo   pretend payments, still hidden from search engines
 // node build.mjs live   real payments. Only after Jian's yes.
-import fs from 'fs';import path from 'path';import vm from 'vm';import {execSync} from 'child_process';
+import fs from 'fs';import path from 'path';import vm from 'vm';import {execSync} from 'child_process';import {seo} from './seo.mjs';
 const mode=process.argv[2]||'demo',here=import.meta.dirname,root=path.join(here,'..'),out=path.join(here,'dist'),live=mode==='live';
 if(!['demo','live'].includes(mode))throw new Error('demo or live');
 const cfg=JSON.parse(fs.readFileSync(path.join(here,'config.json'),'utf8'));
@@ -39,11 +39,11 @@ const page=(f,title,id,scripts)=>{const a=shell.indexOf('<main'),b=shell.indexOf
 page('cart.html','Your order','cart',['checkout']);page('order.html','Your order','order',['checkout','order']);page('orders.html','Orders','orders',['checkout','orders']);
 /* every book page hides what the shop can't make yet */
 for(const f of files.filter(f=>/^gifts\/[^/]+\.html$/.test(f)))edit(f,[['</head>',css.replace('assets/','../assets/')+'</head>']]);
-/* search engines may read the live shop, but never the order pages (their own tag stays) */
-if(live){for(const f of files.filter(f=>/\.html$/.test(f)&&!/^(p|l)\/|^(join|team)\.html$/.test(f))){const p=path.join(out,f);fs.writeFileSync(p,fs.readFileSync(p,'utf8').replace(/<meta name="robots" content="noindex,nofollow">/,''));}fs.writeFileSync(path.join(out,'robots.txt'),'User-agent: *\nDisallow: /api/\n');}
+/* what search engines and AI assistants read; in the live shop, only the books on sale and the pages in `find` can be found */
+const found=seo({out,books:w.HHGifts,cfg,live});
 fs.writeFileSync(path.join(out,'_headers'),'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/order.html\n  Referrer-Policy: no-referrer\n/orders.html\n  Referrer-Policy: no-referrer\n/join*\n  Referrer-Policy: no-referrer\n/team*\n  Referrer-Policy: no-referrer\n');
 /* whatever still talks like a test site */
 const left=[];for(const f of files.filter(f=>/^[^/]+\.html$|^assets\/[^/]+\.js$/.test(f))){const s=fs.readFileSync(path.join(out,f),'utf8');for(const m of s.matchAll(/[^."`>]*\b(test site|A sample\. On the real site)\b[^."`<]*/gi))left.push(`${f}: ${m[0].trim().slice(0,110)}`);}
-console.log(`${mode}: ${files.length} site files, ${cfg.sell.length} books on sale`);
+console.log(`${mode}: ${files.length} site files, ${cfg.sell.length} books on sale${live?`, ${found} pages open to search engines`:''}`);
 if(left.length)console.log(`${left.length} lines still talk about a test site:\n- `+left.join('\n- '));
 if(live&&left.length){console.error('Fix those before opening.');process.exit(1);}

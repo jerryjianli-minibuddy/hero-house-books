@@ -17,6 +17,7 @@ The site stays the plain files in this repository. This folder adds the part tha
 |---|---|
 | `config.json` | the books on sale, which extras, shipping and the extra-book discount. The build stops if they differ from the site's. |
 | `build.mjs demo` / `live` | makes `dist/` and `src/books.json` (prices, from `assets/gifts.js`). `live` refuses to build while any page still talks about a test site. |
+| `seo.mjs` | what search engines and AI assistants read: the words of every book in the page itself, and in the live shop the sitemap, product data and product list. Only books in `sell` and pages in `find` (config.json) can be found; everything else stays hidden. Check: `node test/seo.mjs`. |
 | `src/` | the service. `price.js`, `stripe.js`, `mail.js`, `worker.js` |
 | `pages/` | the cart, the customer's order page and `orders.html` |
 | `orders.mjs` | Claude's side of an order. Needs `SHOP_URL` and `SHOP_KEY` in the environment |
@@ -60,5 +61,6 @@ These numbers are also written in `help.html` by `build.mjs`. Change both togeth
 5. Emails: `EMAIL` binding (`send_email` in `wrangler.jsonc`), `MAIL_FROM` (an address at chimneybooks.com), and the secret `OWNER_MAIL`, verified in Cloudflare as a destination address. `CUSTOMER_MAIL` to `on` needs Cloudflare's $5 plan; without it `orders.html` shows each email to send by hand.
 6. "Message us" (`contact.html`, `src/messages.js`): needs step 5, or the live shop refuses messages. Make a free Turnstile widget for the check that a person is writing, with `TURNSTILE_SITE` in `vars` and `TURNSTILE_KEY` as a secret. Messages also show at the end of `orders.html`; unsent ones are emailed again daily and all are deleted after 90 days (the number is also in `contact.html`).
 7. `MODE` to `live`, `SITE` to `https://chimneybooks.com`, `node build.mjs live`, deploy, then move the address.
+8. Being found: in Cloudflare's AI Crawl Control nothing may be blocked for Search. In Google Search Console and Bing Webmaster Tools, prove the address (a DNS record) and hand in `https://chimneybooks.com/sitemap.xml`. In Google Merchant Center, add `https://chimneybooks.com/products.xml` as a daily product file. OpenAI has a form for shops at chatgpt.com/merchants. The accounts are Jian's to open.
 
 The refund rules customers see are in `help.html#changes` (approved by Jian, Dec 25, 2026). By hand for now: cancel and refund an order whose pages nobody has answered for 30 days, and send store credit as a Stripe code for $5 or $10.

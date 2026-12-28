@@ -2770,6 +2770,10 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-peanut .page .wt:has(.kl){top:3.6%;left:4%;right:1.2%;text-align:right}.bk-peanut .page .wt:has(.kr){top:3.6%;left:1.2%;right:4%;text-align:left}
 .bk-peanut.big-words .spread .page p.pr-k.pr-k:is(.kl,.kr){font-size:2.62em;line-height:.9;letter-spacing:.025em}
 .bk-peanut .page.imprint:not(.os-name) h4{font-size:1.9em}.bk-peanut .page.imprint:not(.os-name) .small{font-size:1.02em}
+
+/* --room: how much of the page height the words may take there before the type gets smaller (only very long names) */
+.bk-own-room .page.wide-l:has(img[src*="/r1-"]) .wt{--room:0.39}.bk-own-room .page.wide-r:has(img[src*="/r1-"]) .wt{--room:0.39}.bk-own-room .page.wide-l:has(img[src*="/r2-"]) .wt{--room:0.4}.bk-own-room .page.wide-r:has(img[src*="/r2-"]) .wt{--room:0.255}.bk-own-room .page.wide-r:has(img[src*="/r3-"]) .wt{--room:0.215}.bk-own-room .page.wide-r:has(img[src*="/r7-"]) .wt{--room:0.31}.bk-own-room .page.wide-r:has(img[src*="/r10-"]) .wt{--room:0.255}.bk-own-room .page.wide-l:has(img[src*="/r11-"]) .wt{--room:0.225}.bk-own-room .page.wide-r:has(img[src*="/r11-"]) .wt{--room:0.24}.bk-own-room .page.wide-l:has(img[src*="/r12-"]) .wt{--room:0.27}.bk-own-room .page.wide-l:has(img[src*="/r15-"]) .wt{--room:0.375}
+.bk-own-room .page.doing{justify-content:flex-start;padding-top:9%}.bk-own-room .page.doing .small{color:#3a2a22}
 /* Nora Gets Her Own Room: cream paper, plum and olive; the bare wall in the middle stays free */
 .bk-own-room .spread,.bk-own-room .spread .page,.book.bk-own-room .spread .page.os-name{background:#fbf3df;color:#3a2a22}
 .bk-own-room .page h4,.bk-own-room .page .gn-last{color:#6b2f5b}.bk-own-room .page .small{color:#5c4a3e}
@@ -2780,4 +2784,6 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-own-room .spread .page.or-night{background:#33251d;color:#f6ecd2;text-align:center}.bk-own-room .page.or-night p{font-size:1.9em;line-height:1.25;text-wrap:balance}.bk-own-room .spread .page.or-plum{background:#8c5c74}
 .bk-own-room .page:has(img[src*="/r1-"]) .wt.at-t{top:4%;gap:.12em}
 .bk-own-room .page.wide-l:has(img[src*="/r3-"]) .wt.at-t{right:55%}
+/* --room: how much of the page height the words may take there before the type gets smaller (only very long names) */
+.bk-own-room .page.wide-l:has(img[src*="/r1-"]) .wt{--room:0.39}.bk-own-room .page.wide-r:has(img[src*="/r1-"]) .wt{--room:0.39}.bk-own-room .page.wide-l:has(img[src*="/r2-"]) .wt{--room:0.4}.bk-own-room .page.wide-r:has(img[src*="/r2-"]) .wt{--room:0.255}.bk-own-room .page.wide-r:has(img[src*="/r3-"]) .wt{--room:0.215}.bk-own-room .page.wide-r:has(img[src*="/r7-"]) .wt{--room:0.31}.bk-own-room .page.wide-r:has(img[src*="/r10-"]) .wt{--room:0.255}.bk-own-room .page.wide-l:has(img[src*="/r11-"]) .wt{--room:0.225}.bk-own-room .page.wide-r:has(img[src*="/r11-"]) .wt{--room:0.24}.bk-own-room .page.wide-l:has(img[src*="/r12-"]) .wt{--room:0.27}.bk-own-room .page.wide-l:has(img[src*="/r15-"]) .wt{--room:0.375}
 .bk-own-room .page.doing{justify-content:flex-start;padding-top:9%}.bk-own-room .page.doing .small{color:#3a2a22}

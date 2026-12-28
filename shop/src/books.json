@@ -453,6 +453,10 @@
   "name": "Theo Has a Dragon",
   "price": 3999
  },
+ "not-a-rex": {
+  "name": "Pepper Is Not a Rex",
+  "price": 3999
+ },
  "peanut": {
   "name": "Peanut Heard the Refrigerator",
   "price": 3999

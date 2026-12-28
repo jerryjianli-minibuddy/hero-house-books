@@ -6,20 +6,20 @@
    The print tool (tools/print/story-book.html) crops the original with the same function, so the book prints what the parent saw. */
 (function(){
 const ES=()=>new URLSearchParams(location.search).get("lang")==="es"||document.documentElement.lang==="es",L=(a,b)=>ES()?b:a;
-const S={book:"",pics:{},words:{},sealed:{}},KEEP=14*864e5,tell=()=>document.dispatchEvent(new CustomEvent("hh-photo"));
+const S={book:"",slots:[],pics:{},words:{},sealed:{}},KEEP=14*864e5,tell=()=>document.dispatchEvent(new CustomEvent("hh-photo"));
 /* ---- kept in this browser ---- */
 const db=()=>new Promise((ok,no)=>{const r=indexedDB.open("hh-photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});
 async function tx(mode,f){try{const d=await db();return await new Promise((ok,no)=>{const t=d.transaction("p",mode),q=f(t.objectStore("p"));t.oncomplete=()=>{d.close();ok(q&&q.result);};t.onerror=t.onabort=()=>{d.close();no(t.error);};});}catch(e){return undefined;}}
 let wait=null;
-const save=()=>{const book=S.book;if(!book)return;clearTimeout(wait);const v={t:Date.now(),words:Object.assign({},S.words),sealed:Object.assign({},S.sealed),pics:Object.fromEntries(Object.entries(S.pics).map(([k,p])=>[k,{file:p.file,name:p.name,crop:p.crop,helper:p.helper}]))};
+const save=()=>{const book=S.book;if(!book)return;clearTimeout(wait);const v={t:Date.now(),words:Object.assign({},S.words),sealed:Object.assign({},S.sealed),pics:Object.fromEntries(Object.entries(S.pics).map(([k,p])=>[k,{file:p.file,name:p.name,crop:p.crop,helper:p.helper,same:p.same}]))};
   wait=setTimeout(()=>{wait=null;tx("readwrite",s=>Object.keys(v.pics).length||Object.keys(v.words).length||Object.keys(v.sealed).length?s.put(v,book):s.delete(book));},50);};
-async function use(book,slots){S.book=book;
+async function use(book,slots){S.book=book;if(slots&&slots.length)S.slots=slots;
   await tx("readwrite",s=>{const c=s.openCursor();c.onsuccess=()=>{const x=c.result;if(!x)return;if(!x.value||Date.now()-x.value.t>KEEP)x.delete();x.continue();};});
   const v=await tx("readonly",s=>s.get(book));if(!v||S.book!==book)return;
   S.words=Object.assign(typeof v.words==="string"?(v.words?{ded:v.words}:{}):v.words||{},S.words);S.sealed=Object.assign({},v.sealed,S.sealed);
-  for(const k in v.pics){if(S.pics[k])continue;try{const p=v.pics[k],im=await load(p.file),url=await cut(im,p.crop);if(S.book!==book)return;if(!S.pics[k])S.pics[k]={file:p.file,name:p.name,crop:p.crop,helper:p.helper,url,src:im.src};
+  for(const k in v.pics){if(S.pics[k])continue;try{const p=v.pics[k],im=await load(p.file),url=await cut(im,p.crop);if(S.book!==book)return;if(!S.pics[k])S.pics[k]={file:p.file,name:p.name,crop:p.crop,helper:p.helper,same:p.same,url,src:im.src};
       const s=(slots||[]).find(x=>x.k===k);if(s){const v=check(im,p.crop,s);Object.assign(S.pics[k],{level:v.level,text:v.text});}}catch(e){}}
-  tell();}
+  tell();for(const k of new Set(S.slots.map(s=>s.same).filter(Boolean)))if(S.pics[k]&&S.slots.some(s=>s.same===k&&!S.pics[s.k]))await share(k);}
 /* ---- the book helper (assets/advisor.js) shows many books on one page ---- */
 /* put this book's photos and words down and pick up another's */
 async function swap(book,slots){if(wait)await new Promise(r=>setTimeout(r,80));S.pics={};S.words={};S.sealed={};await use(book,slots);}
@@ -68,6 +68,22 @@ async function aimFace(im,R){const f=await see();if(!f)return null;const W=im.na
 const heads=()=>window.HHHeads?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement("script");e.src=HERE+"heads.js";e.onload=ok;e.onerror=no;document.head.append(e);});
 async function aimHead(im){await heads();const f=await HHHeads.find(im);if(!f)return null;const W=im.naturalWidth,H=im.naturalHeight,s=Math.min(2.9*f.s,W,H),mid=(m,n)=>Math.max(0,Math.min(n-s,m-s/2));return {x:mid(f.x,W)/W,y:mid(f.y-.12*f.s,H)/H,w:s/W,h:s/H,rot:0};}
 const WHY={"no face":"we can't find a face in it","face not clear":"the face is hard to make out","from the side":"the face looks to the side","two faces":"two heads are very close","hood":"there's something around the face","something in front":"something is in front of the face","not all in the photo":"part of the head is outside the photo"};
+/* ---- one photo is enough ---- */
+/* a spot with same:"front" borrows the cover's photo until the parent picks another for it. The largest crop that fits, with the face where the spot wants it. The borrowed one is kept and ordered like any other photo, marked same. */
+async function borrow(im,slot,c){const R=slot.ratio,rot=c.rot||0,[W,H]=turned(im,rot),mid=(m,s)=>Math.max(0,Math.min(1-s,m-s/2)),f=rot?null:await aimFace(im,1).catch(()=>null);
+  let w=Math.min(W,H*R)/W,h=w*W/R/H,cx=c.x+c.w/2,cy=c.y+c.h/2;
+  /* near: close to the face, as far as the photo stays sharp */
+  if(slot.near&&f){const z=Math.max(1,Math.min(h/Math.min(h,f.h*1.45),w*W/slot.inch/200));w/=z;h/=z;}
+  /* the face, unless the cover was fitted around somebody else in the photo */
+  if(f&&Math.abs(f.x+f.w/2-cx)<c.w/2&&Math.abs(f.y+f.h/2-cy)<c.h/2+f.h/4){cx=f.x+f.w/2;cy=h<f.h*1.2?f.y+f.h/2:f.y-.12*f.h+h/2;
+    if(slot.side){const want=Math.min(w,cx/slot.side,(1-cx)/(1-slot.side)),z=Math.max(1,Math.min(1.35,w/want,w*W/slot.inch/200));w/=z;h/=z;cy=h<f.h*1.2?f.y+f.h/2:f.y-.12*f.h+h/2;cx+=(.5-slot.side)*w;}}
+  return {x:mid(cx,w),y:mid(cy,h),w,h,rot};}
+let lent=0;
+async function share(k){const book=S.book,t=++lent,p=S.pics[k],to=S.slots.filter(s=>s.same===k&&(!S.pics[s.k]||S.pics[s.k].same));if(!to.length)return;
+  const im=p&&await load(p.file).catch(()=>null);
+  for(const s of to){let n=null;if(im)try{const crop=await borrow(im,s,p.crop),v=check(im,crop,s);n={file:p.file,name:p.name,crop,same:k,url:await cut(im,crop),src:im.src,level:v.level,text:v.text};}catch(e){}
+    if(S.book!==book||t!==lent)return;const o=S.pics[s.k];if(o&&!o.same)continue;if(o)URL.revokeObjectURL(o.url);if(n)S.pics[s.k]=n;else delete S.pics[s.k];}
+  save();tell();}
 /* ---- the cropper ---- */
 function pick(slot,done){const i=document.createElement("input");i.type="file";i.accept="image/jpeg,image/png,image/webp";i.className="ph-file";i.setAttribute("aria-hidden","true");document.body.append(i);
   i.onchange=()=>{const f=i.files[0];i.remove();if(f)open(slot,f,null,done);};i.addEventListener("cancel",()=>i.remove());i.click();}
@@ -149,8 +165,8 @@ function write(slot,now,done){if(dlg)return;const d=dlg=document.createElement("
   d.addEventListener("close",shut);d.addEventListener("submit",e=>e.preventDefault());
   d.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;if(b.dataset.a==="ok")ok();else{shut();if(b.dataset.a==="ours")done("");}});}
 /* ---- a book's spots ---- */
-const put=k=>p=>{const o=S.pics[k];if(o)URL.revokeObjectURL(o.url);S.pics[k]=p;save();tell();};
-window.HHPhotos={faces:see,egg,peek,bring,use,swap,stash,unstash,pick,cropCanvas,check,load,
+const put=k=>p=>{const o=S.pics[k];if(o)URL.revokeObjectURL(o.url);S.pics[k]=p;save();tell();share(k);};
+window.HHPhotos={faces:see,borrow,egg,peek,bring,use,swap,stash,unstash,pick,cropCanvas,check,load,
   get:k=>S.pics[k],words:k=>S.words[k]||"",sealed:k=>!!S.sealed[k],
   seal(o){Object.assign(S.sealed,o);save();tell();},
   unseal(keys){keys.forEach(k=>{if(S.sealed[k]){S.words[k]=S.sealed[k];delete S.sealed[k];}});save();tell();},
@@ -163,8 +179,8 @@ window.HHPhotos={faces:see,egg,peek,bring,use,swap,stash,unstash,pick,cropCanvas
   /* several photos picked at once (assets/quick.js): no cropper opens, the largest crop goes in and a tap on the photo moves it */
   async place(slot,file){const im=await load(file),R=slot.ratio,W=im.naturalWidth,H=im.naturalHeight,bw=Math.min(W,H*R),w=bw/W,h=bw/R/H,cy=H*R>W*1.15?.38:.5,crop={x:(1-w)/2,y:Math.max(0,Math.min(1-h,cy-h/2)),w,h,rot:0},v=check(im,crop,slot);
     put(slot.k)({file,name:file.name||"",crop,url:await cut(im,crop),src:im.src,level:v.level,text:v.text});},
-  remove(k){const p=S.pics[k];if(!p)return;URL.revokeObjectURL(p.url);delete S.pics[k];save();tell();},
+  remove(k){const p=S.pics[k];if(!p)return;URL.revokeObjectURL(p.url);delete S.pics[k];save();tell();const s=S.slots.find(x=>x.k===k);share(s&&s.same&&S.pics[s.same]?s.same:k);},
   fit:(slot,file,done)=>open(slot,file,null,done),
   /* what an order needs so the print file matches: the original's file name and its crop */
-  order:()=>({photos:Object.fromEntries(Object.entries(S.pics).map(([k,p])=>[k,{src:p.name,crop:p.crop}])),words:Object.fromEntries(Object.entries(Object.assign({},S.words,S.sealed)).map(([k,t])=>[k,t.trim()]))})};
+  order:()=>({photos:Object.fromEntries(Object.entries(S.pics).map(([k,p])=>[k,Object.assign({src:p.name,crop:p.crop},p.same?{same:p.same}:{})])),words:Object.fromEntries(Object.entries(Object.assign({},S.words,S.sealed)).map(([k,t])=>[k,t.trim()]))})};
 })();

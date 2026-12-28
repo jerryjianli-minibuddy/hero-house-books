@@ -81,11 +81,12 @@ const BODIES={
  dm:{head:[.393,.085,.8,.3753],px:1492,shirt:[.6011,.5302],r:.5833,k:.86},
  dw:{head:[.267,.087,.754,.3766],px:1487,shirt:[.5034,.5259],r:.4913,k:.86},
  cm:{head:[.3276,.0122,.795,.3085],px:1313,shirt:[.5652,.4577],r:.4907},
+ sw:{head:[.2655,.0122,.8,.3085],px:1313,shirt:[.5274,.4524],r:.43},/* cw with yellow balls */
  cw:{head:[.2655,.0122,.8,.3085],px:1313,shirt:[.5274,.4524],r:.43}};
 /* what is drawn for each sport */
 /* pose = player 1, 2, 3 and so on, the same body in the team picture and on their own page. The sixth is the catcher or goalie, because Zoe in our example talks about it; there is one for every twelve players */
 /* volleyball: vb4, both hands straight up, is left out because the hands cover the sides of a real face */
-const BALL={pose:["bb1","bb2","bb3","bb6","bb5","bb4","bb1","bb2","bb3","bb6","bb5","bb2"],coach:"c",place:"baseball-field"},SPORTS={Baseball:BALL,Softball:{...BALL,pose:BALL.pose.map(b=>b==="bb6"?"bb7":b)}/* a yellow ball */,"T-ball":BALL,
+const BALL={pose:["bb1","bb2","bb3","bb6","bb5","bb4","bb1","bb2","bb3","bb6","bb5","bb2"],coach:"c",place:"baseball-field"},SPORTS={Baseball:BALL,Softball:{...BALL,coachw:"sw",pose:BALL.pose.map(b=>b==="bb6"?"bb7":b)}/* a yellow ball */,"T-ball":BALL,
  Basketball:{pose:["bk1","bk2","bk3","bk4","bk5","bk6"],place:"basketball-court"},
  Soccer:{pose:["sc1","sc2","sc3","sc6","sc5","sc4","sc1","sc2","sc3","sc6","sc5","sc3"],place:"soccer-field"},
  Football:{pose:["fb1","fb2","fb3","fb4","fb5","fb6"],place:"football-field"},
@@ -148,17 +149,18 @@ function player(p){const t=BODIES[p.body],v=look(p.look);let back="",front,skin=
   const g=BIG(),body=`${lay(p.body,"s",skin,nk)}${lay(p.body,"c",p.color)}<img src="${HERE}${p.body}.webp" alt="">`,size=g>1?`;scale:${(1.03/(1+(g-1)*1.25*(t.head[3]-t.head[1]))).toFixed(3)};transform-origin:50% 100%`:"";
   return `<div class="pl${p.flip?" flip":""}" style="aspect-ratio:${t.r}${size}">${back}<div class="ly"${wait}>${body}</div>${p.team?shirt(p.team,t,digits(p.number)):""}${front}${g>1&&!t.behind?`<div class="ly" style="${hands(t)};pointer-events:none"${wait}>${body}</div>`:""}${p.tap&&(p.photo||v)?again(t,p):""}</div>`;}
 /* the body of one player, by their place on the list */
+const boss=(p,S)=>{const g=p.build||look(p.look)[0]||"m";return S["coach"+g]||(S.coach||"d")+g;};
 const own=(p,i,S)=>S.pose[((p.n||i+1)-1)%S.pose.length];
 /* everybody together. l = players; a = width / height of the place; fold = the picture runs across two pages, and nobody may stand in the middle */
 function squad(l,sport,a,fold){const S=SPORTS[sport],n=l.length,W=a*100,rows=n>15?3:n>4?2:1,per=n/rows,h=Math.max(24,Math.min(rows>2?35:47,(W-24)/per*(rows>2?2.05:1.8))),feet=rows>2?[65,81,97]:rows>1?[96-Math.min(20,h*.45),96]:[94];
   /* evenly along the row; the coach gets more room, so that nobody stands in front of that face */
   const even=(q,x0,x1)=>{if(q.length<2)return q.map(()=>(x0+x1)/2);const w=q.map(p=>p.coach&&rows>1?2.3:1),g=w.slice(1).map((v,i)=>(v+w[i])/2),t=g.reduce((a,b)=>a+b);let x=x0;return q.map((_,i)=>i?x+=g[i-1]*(x1-x0)/t:x);},k=Math.ceil(n/2),e=fold?17:12,X=fold?[...even(l.slice(0,k),e,W/2-12),...even(l.slice(k),W/2+12,W-e)]:even(l,e,W-e);
   const all=l.map((p,i)=>({p,i,x:X[i],row:(fold&&i>=k?i-k+(k%rows):i)%rows}));all.forEach(q=>{if(q.p.coach)q.row=0;});
-  return `<div class="pl-squad" style="aspect-ratio:${a}"><img class="pl-place" src="${HERE}${S.place}.webp" alt="">${all.sort((p,q)=>p.row-q.row||!!p.p.coach-!!q.p.coach).map(({p,i,x,row})=>{const b=p.coach?(S.coach||"d")+(p.build||look(p.look)[0]||"m"):own(p,i,S),t=BODIES[b],H=h*tall(t)*(rows>1?.94+.06*row:1)*(p.coach?rows>2?1.1:1.24:1),w=H*t.r,f=feet[row]-(t.up||0)*H/47;
+  return `<div class="pl-squad" style="aspect-ratio:${a}"><img class="pl-place" src="${HERE}${S.place}.webp" alt="">${all.sort((p,q)=>p.row-q.row||!!p.p.coach-!!q.p.coach).map(({p,i,x,row})=>{const b=p.coach?boss(p,S):own(p,i,S),t=BODIES[b],H=h*tall(t)*(rows>1?.94+.06*row:1)*(p.coach?rows>2?1.1:1.24:1),w=H*t.r,f=feet[row]-(t.up||0)*H/47;
     return `<s style="left:${(x-H*.16).toFixed(1)}cqh;top:${(feet[row]-H*.055).toFixed(1)}cqh;width:${(H*.32).toFixed(1)}cqh;height:${(H*.08).toFixed(1)}cqh"></s><div class="pl-at" style="left:${(x-w/2).toFixed(1)}cqh;top:${(f-H).toFixed(1)}cqh;width:${w.toFixed(1)}cqh">${player(Object.assign({body:b,flip:!p.coach&&i%2===0},p))}</div>`;}).join("")}</div>`;}
 /* one or two players in front of the place, for a photo spot nobody has filled */
 function scene(l,sport,i){const S=SPORTS[sport],x=l.length<2?[50]:[[28,72],[50],[34,68],[30,70]][i%4],n=x.length;
-  return `<div class="pl-squad one"><img class="pl-place" style="object-position:${[12,88,50,30,70][i%5]}% 50%" src="${HERE}${S.place}.webp" alt="">${x.map((X,j)=>{const p=l[(i*2+j)%l.length],b=p.coach?(S.coach||"d")+(p.build||look(p.look)[0]||"m"):own(p,i+j*2,S),t=BODIES[b],H=(n>1?60:i===1?S.coach?72:82:66)/* 1 = the cover, where the coach stands alone in a small picture (the d bodies are drawn smaller) */*tall(t)*(p.coach?1.2:1),w=H*t.r,g=i===1?97:n<2?95:81/* two players stand a little higher, or the caption hides a shoe */,f=g-(t.up||0);
+  return `<div class="pl-squad one"><img class="pl-place" style="object-position:${[12,88,50,30,70][i%5]}% 50%" src="${HERE}${S.place}.webp" alt="">${x.map((X,j)=>{const p=l[(i*2+j)%l.length],b=p.coach?boss(p,S):own(p,i+j*2,S),t=BODIES[b],H=(n>1?60:i===1?S.coach?72:82:66)/* 1 = the cover, where the coach stands alone in a small picture (the d bodies are drawn smaller) */*tall(t)*(p.coach?1.2:1),w=H*t.r,g=i===1?97:n<2?95:81/* two players stand a little higher, or the caption hides a shoe */,f=g-(t.up||0);
     return `<s style="left:calc(50cqw + ${(X-50-H*.16).toFixed(1)}cqh);top:${g-H*.055}cqh;width:${H*.32}cqh;height:${H*.08}cqh"></s><div class="pl-at" style="left:calc(50cqw + ${(X-50-w/2).toFixed(1)}cqh);top:${(f-H).toFixed(1)}cqh;width:${w.toFixed(1)}cqh">${player(Object.assign({body:b,flip:!p.coach&&j>0},p))}</div>`;}).join("")}</div>`;}
 /* ---- the real heads come a moment later ---- */
 let due=null,busy=0;

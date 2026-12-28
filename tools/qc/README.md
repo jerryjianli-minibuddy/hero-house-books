@@ -28,4 +28,4 @@ It orders the book with only that first screen filled in, and checks that none o
 
 ## The photo list of a birthday book
 
-`node tools/qc/gather.mjs` compares the "First, find your photos" list (`HHGather` at the end of assets/gifts.js) with the photo spots of each live birthday book. Run it after changing a spot, or for a new birthday book, which needs its own list there.
+One photo is enough for every birthday book (Jian, Dec 27, 2026); everything else is an extra. `node tools/qc/gather.mjs` checks that only the front photo is asked for, and that the "Have more photos?" list (`HHGather` at the end of assets/gifts.js) names as many as the book has room for. Run it after changing a spot, or for a new birthday book, which needs its own list there.

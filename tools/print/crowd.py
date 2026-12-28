@@ -1,7 +1,9 @@
 """The pictures of And the Crowd Goes Wild for {Kid}: finished scenes, one page or two pages wide, and the giant screen with a hole for the photo.
 
-    python3 crowd.py <pictures dir> <out dir> [page width in px, 1100 for the site, 2625 for print]"""
+    python3 crowd.py <pictures dir> <out dir> <page width in px, 1100 for the site, 2625 for print> <folder with the big child's poses>"""
 from pictures import *
+KEEP = {}; write = save
+def save(im, n, q=88): KEEP[n] = im; write(im, n, q)
 from crowd_cover import wider
 DARK = (15, 32, 62)
 def half(im, x):
@@ -45,8 +47,46 @@ im = cover(wider(get('cover'), 188, 327), 1, 0, .16, 0, .057, True); im = unstar
 plain({'night': (20, 41, 76), 'dark': DARK})
 stickers({'ball': 'ball', 'book': 'thick-book', 'goggles': 'goggles', 'recorder': 'recorder', 'crown': 'crown', 'whisk': 'whisk', 'bracelets': 'bracelets', 'wheel': 'wheel', 'glue': 'glue', 'leash': 'leash', 'suitcase': 'suitcase', 'tent': 'tent', 'bag': 'school-bag', 'magnet': 'magnet', 'can': 'watering-can', 'star': 'star'}, 52)
 stickers({'cake': 'flat-cake', 'flat-ball': 'flat-ball', 'fallen-bike': 'bike-down', 'test': 'frown-paper', 'broken-recorder': 'broken-recorder', 'tower': 'fallen-blocks', 'rope': 'tangled-rope'}, 68, 'm-')
-# seen from much too close: a corner of the same thing, in dots
-for f in [f[2:-5] for f in os.listdir(OUT) if f.startswith('t-')]:
-    im = Image.open(f'{OUT}/t-{f}.webp').convert('RGBA'); g = Image.new('RGBA', im.size, (20, 41, 76)); g.alpha_composite(im); w, h = im.size; k = min(w, h) * .3; a = np.asarray(im.getchannel('A')) > 200
-    d = N.distance_transform_edt(a); y, x = np.unravel_index(int(np.argmax(d)), d.shape); n = np.asarray(g.convert('RGB').crop((round(x - k * .8), round(y - k * .5), round(x + k * .8), round(y + k * .5))).resize((12, 7), Image.BOX)); s = PX * .88 / 12; W, H = round(PX * .88), round(PX * .55)
-    yy, xx = np.mgrid[:H, :W]; i, j = (xx / s).astype(int).clip(0, 11), (yy / (H / 7)).astype(int).clip(0, 6); r = np.hypot(xx - (i + .5) * s, yy - (j + .5) * H / 7); o = np.dstack([n[j, i], ((s * .46 - r + .5).clip(0, 1) * 255)]).astype('uint8'); save(Image.fromarray(o, 'RGBA'), 'd-' + f, 85)
+# the child (Jian, Dec 28: "One cropped head can appear on so many pages"): the family's own cut-out head on a drawn body, see KID.md
+import json, tempfile
+from PIL import ImageDraw
+from kid import lay, lines, piece as pose, shirt
+from rooms import rooms, room, PLACES
+KID = sys.argv[4]; KIDS = {}; KP = {}; BIG = 1.2; U = PX / 100; TMP = tempfile.mkdtemp()
+POSES = 'hips wave sit cheer jump helmet read towel ball stage cook suitcase paint hike'.split()
+for n in POSES: q = Image.open(f'{KID}/{n}.png'); shirt(q, (238, 106, 58)).save(f'{TMP}/{n}.png', compress_level=1)
+def child(page, name, p, x, y, h, front=None):
+    """x = the middle of the egg, y = the soles, h = head to foot, in hundredths of a page; front = a layer that stands before the child, such as the frame of the screen"""
+    im, KIDS[name], up = lay(page.convert('RGBA'), f'{TMP}/{p}.png', x * U, y * U, h * U, big=BIG)
+    if front: im.alpha_composite(front)
+    save(im, name)
+    if up:
+        if front: a = np.asarray(up).copy(); a[..., 3] = (a[..., 3] * (1 - np.asarray(front)[..., 3] / 255)).astype('uint8'); up = Image.fromarray(a)
+        save(up, name + '-top')
+def light(page, x, y, w, h, k=.5):
+    """a pool of light on the ground"""
+    e = Image.new('L', page.size, 0); ImageDraw.Draw(e).ellipse([v * U for v in (x - w / 2, y - h / 2, x + w / 2, y + h / 2)], fill=round(255 * k)); page.paste((226, 238, 246), (0, 0), e.filter(ImageFilter.GaussianBlur(U * .8)))
+def shadow(page, x, y, w, k=110):
+    e = Image.new('L', page.size, 0); ImageDraw.Draw(e).ellipse([v * U for v in (x - w / 2, y - 1.1, x + w / 2, y + 1.4)], fill=k); page.paste((10, 22, 44), (0, 0), e.filter(ImageFilter.GaussianBlur(U * .5)))
+# the cover: the child on the giant screen, live
+c = KEEP['cover'].convert('RGB'); g = room(PX, *PLACES['burst']); c.paste(g, (round(6 * U), round(14 * U))); child(c, 'cover', 'cheer', 48, 105, 72, Image.open(f'{OUT}/cover-fr.webp').convert('RGBA'))
+# the back: everybody has gone home, and the child still stands on the field. The logo stands at 75 to 88, 81 to 89
+b = lower(half(wide(get('stadium-empty')), .04), .06, .13); b = unstar(unstar(b, 0, 0, 100, 19), 33, 19, 76, 29); light(b, 38, 87, 50, 11, .3); shadow(b, 38, 87.6, 17); child(b, 'back', 'wave', 38, 88.5, 50)
+# the quiet one: one light in the dark stadium
+b = KEEP['stadium-dark'].convert('RGB'); light(b, 139, 80.5, 30, 8, .5); shadow(b, 139, 81.5, 15); child(b, 'stadium-dark', 'sit', 139, 82.5, 24)
+for n in POSES:
+    im, KP[n], up = pose(f'{TMP}/{n}.png', 80 * U, big=BIG); save(im, 'kid-' + n)
+    if up: save(up, f'kid-{n}-top')
+rooms(save, PX, 'room park pool stage kitchen road burst')
+# the same picture again, but closer: a night with a hole in it
+s = 4; m = Image.new('L', (PX, PX), 0); q = Image.new('L', (PX, PX), 0); ImageDraw.Draw(m).rounded_rectangle([v * U for v in (12, 38, 88, 88)], round(1.2 * U), fill=255); ImageDraw.Draw(q).rounded_rectangle([v * U for v in (10.6, 36.6, 89.4, 89.4)], round(2.2 * U), fill=255)
+g = Image.new('RGB', (PX, PX), (20, 41, 76)); g.paste((86, 112, 146), (0, 0), q); g = g.convert('RGBA'); g.putalpha(m.filter(ImageFilter.GaussianBlur(PX / 2600)).point(lambda v: 255 - v)); save(g, 'again-fr', 90)
+def at(n, mid, y, h):
+    k = KP[n]; H = h / (1 - 2 * k['foot'] / 100); return f"kid-{n} {mid - H * k['asp'] / 2 + H * (k['kid'][0] + k['kid'][2]) / 200:.1f} {y:.1f} {h:.1f}"
+# how tall on the screen: whoever stands is cut off by its edge at the knees, whoever sits is all there
+def spot(mid, t, h, close=1):
+    out = {}
+    for n in POSES:
+        egg = (KP[n]['kid'][3] - KP[n]['kid'][1]) / 100; z = min(h * (1.12 if n not in ('sit', 'read') else .82), h * .3 / egg) * close; top = KP[n]['kid'][1] / 100 - KP[n]['foot'] / 100; y = t + h * (.13 if close == 1 else .2) + (1 - top) * z if close > 1 or n not in ('sit', 'read') else t + h - 7; out[n] = at(n, mid, y, z)
+    return out
+print('at ' + json.dumps({'mid': spot(39.5, 8.36, 62.27), 'left': spot(27, 8.36, 62.27), 'near': spot(50, 38, 50, 1.75)})); print(lines(KP, 'kidp')); print(lines(KIDS))

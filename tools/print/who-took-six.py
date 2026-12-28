@@ -152,25 +152,8 @@ for n in POSES:
     im, KP[n], up = pose(f'{TMP}/{n}.png', 80 * U, big=BIG); save(im, 'kid-' + n)
     if up: save(up, f'kid-{n}-top')
 # what stands behind the child in the clue photos
-def room(name, wall, floor, more=None, line=68):
-    s = 2; w, h = round(84 * U), round(68 * U); im = Image.new('RGB', (w * s, h * s), wall); d = ImageDraw.Draw(im); u = h * s / 100; d.rectangle((0, line * u, w * s, h * s), fill=floor); d.line((0, line * u, w * s, line * u), fill=INK, width=round(.7 * u))
-    if more: more(d, u, w * s / u)
-    save(im.resize((w, h), Image.LANCZOS), 'in-' + name)
-def park(d, u, W):
-    for x, r in ((8, 13), (24, 16), (42, 11), (W - 12, 15), (W - 30, 12)): d.ellipse([v * u for v in (x - r, 66 - r * 1.1, x + r, 66 + r)], fill=(126, 172, 98), outline=INK, width=round(.7 * u))
-    d.rectangle((0, 66 * u, W * u, 100 * u), fill=(160, 204, 116)); d.line((0, 66 * u, W * u, 66 * u), fill=INK, width=round(.7 * u))
-def pool(d, u, W):
-    d.rectangle((0, 58 * u, W * u, 74 * u), fill=(120, 196, 224)); d.line((0, 58 * u, W * u, 58 * u), fill=INK, width=round(.7 * u)); d.line((0, 74 * u, W * u, 74 * u), fill=INK, width=round(.7 * u))
-    for x in range(4, int(W), 15): d.arc([v * u for v in (x, 63, x + 8, 68)], 200, 340, fill=(222, 242, 250), width=round(.8 * u))
-def curtain(d, u, W):
-    for x in range(0, int(W) + 9, 9): d.line((x * u, 0, x * u, 70 * u), fill=(130, 36, 44), width=round(.7 * u))
-    d.rectangle((0, 70 * u, W * u, 100 * u), fill=(214, 164, 104)); d.line((0, 70 * u, W * u, 70 * u), fill=INK, width=round(.7 * u))
-def tiles(d, u, W):
-    for y in range(8, 68, 12): d.line((0, y * u, W * u, y * u), fill=(196, 222, 212), width=round(.6 * u))
-    for x in range(6, int(W), 12): d.line((x * u, 0, x * u, 67.5 * u), fill=(196, 222, 212), width=round(.6 * u))
-def road(d, u, W):
-    d.polygon([v * u for v in (0, 66, 18, 44, 38, 60, 60, 36, 84, 58, 104, 46, W, 60, W, 68, 0, 68)], fill=(158, 178, 210)); d.line([v * u for v in (0, 66, 18, 44, 38, 60, 60, 36, 84, 58, 104, 46, W, 60)], fill=INK, width=round(.7 * u)); d.rectangle((0, 68 * u, W * u, 100 * u), fill=(226, 204, 160)); d.line((0, 68 * u, W * u, 68 * u), fill=INK, width=round(.7 * u))
-room('room', (190, 220, 206), (216, 178, 134)); room('park', (196, 226, 242), (160, 204, 116), park); room('pool', (232, 242, 244), (226, 214, 190), pool); room('stage', (176, 56, 62), (214, 164, 104), curtain); room('kitchen', (222, 238, 230), (216, 178, 134), tiles); room('road', (204, 230, 244), (226, 204, 160), road)
+from rooms import rooms
+rooms(save, PX, 'room park pool stage kitchen road')
 def at(n, mid, y, h):
     k = KP[n]; H = h / (1 - 2 * k['foot'] / 100); return f"kid-{n} {mid - H * k['asp'] / 2 + H * (k['kid'][0] + k['kid'][2]) / 200:.1f} {y:.1f} {h:.1f}"
 # how large in the photo: the standing child is cut off by its edge at the knees, whoever sits is all there

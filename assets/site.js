@@ -287,6 +287,9 @@ function vars(g,given){
         Q={"Sat with somebody who was alone":"Somebody was sitting alone, and {Kid} went and sat there, too.","Told the truth when it was hard":"{Kid} told the truth, and it wasn't easy.","Helped somebody in secret":"{Kid} helped somebody, and didn't tell anybody.","Gave away the last one":"{Kid} gave away the last one.","Said sorry first":"{Kid} said sorry first.","Was kind to somebody on a bad day":"{Kid} was kind to somebody who was having a bad day."};
     const F=g.fields.find(f=>f.k==="Best"),D=manyOf(F.def),picks=manyOf(o.Best);while(picks.length<3)picks.push(D.find(x=>!picks.includes(x)));const k=t=>t.replace(/\{KID\}/g,o.Kid.toUpperCase()).replace(/\{Kid\}/g,o.Kid),bare=t=>String(t||"").trim().replace(/[.!\s]+$/,"");
     [1,2,3].forEach(i=>{const p=bare(picks[i-1]),t=T[p]||[`${p.toUpperCase()}! DID YOU SEE THAT? ${p.toUpperCase()}!`,"I saw it, Buck. I'm sitting right here.","star"];Object.assign(o,{["N"+i]:p.charAt(0).toLowerCase()+p.slice(1),["B"+i]:k(t[0]),["L"+i]:k(t[1]),["C"+i]:t[2]});});
+    /* a highlight without a photo: the drawn child on the screen, and the thing beside them where they can't hold it */
+    const CR={"A goal, or a big game":["ball","park"],"Reading a very long book":["read","room"],"Swimming":["towel","pool"],"Being in a show":["stage","stage"],"Cooking or baking":["cook","kitchen"],"Biking or skating":["helmet","park"],"Drawing or making things":["paint","room"],"A big trip":["suitcase","road"],"Camping or a hike":["hike","road"],"Music":["cheer","stage",1],"A friend":["wave","park",1],"A pet":["wave","room",1],"A new school or class":["wave","road",1],"Something in science or math":["hips","room",1],"Growing":["hips","park",1]};
+    if(g.kidAt)[1,2,3].forEach(i=>{const c=CR[bare(picks[i-1])]||["cheer","burst",1],e="!h"+i;Object.assign(o,{["R"+i]:`in-${c[1]} 0 73 82${e}`,["K"+i]:g.kidAt[c[2]?"left":"mid"][c[0]]+e,["O"+i]:c[2]?`t-${o["C"+i]} 48 61 27 27${e}`:""});if(i===2)Object.assign(o,{R4:`in-${c[1]} 8 91 84${e}`,K4:g.kidAt.near[c[0]]+e});});
     const m=bare(o.Miss),ms=M[m]||[`${cap(m)}, Buck.`,/* the paper with the sad mouth goes with anything */"test"],q=String(o.Quiet||"").trim(),known=Q[bare(q)];
     Object.assign(o,gp(),{KID:o.Kid.toUpperCase(),KidFit:o.Kid.length>12?"s2":o.Kid.length>7?"s1":"",MissLine:k(ms[0]),MissPic:ms[1],QuietLine:known?k(known):q?(/[.!?]$/.test(q)?cap(q):cap(q)+"."):`Some days were hard, Buck. And the next morning ${o.Kid} got up and tried again. Every time.`,HowLinda:q?"I was outside, eating the grass.":"I'm a goat. I'm up early."});/* the quiet line fills the scoreboard: the largest letters (in hundredths of a page) with which every line stays inside it */
     const W=o.QuietLine.replace(/&[^;]+;/g,"x").split(/\s+|(?<=\w-)(?=\w)/),fits=f=>{let n=1,x=0;for(const w of W){const l=w.length*f*.6;if(l>41)return false;if(x&&x+f*.25+l>41){n++;x=l;}else x+=(x?f*.25:0)+l;}return n*f*1.12<=(n>3?19:20.5);};let f=5.4;while(f>2.4&&!fits(f))f-=.1;o.QuietEm=(f/4.38).toFixed(2);}
@@ -1576,7 +1579,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12281047",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12281114",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1587,7 +1590,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12281047`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12281114`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

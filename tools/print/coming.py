@@ -162,15 +162,14 @@ def child(page, name, pose, x, y, h, over=None, flip=False):
     im, KIDS[name], up = lay(page, f'{KID}/{pose}.png', x * U, y * U, h * U, flip=flip, big=BIG)
     if over: im.alpha_composite(over)
     save(im, name)
-    if name == 'k-gap': KIDS[name].pop('kidTop', None); up = None  # here the whole baby is behind the head
     if up: save(up, name + '-top')
 # the cover: the baby comes toward the two mice
 fr = cover(True); r = room('room-low'); q = r.height; b = r.crop((round((r.width - q) * .52), 0, round((r.width - q) * .52) + q, q)).resize((round(C['w'] * U), round(C['w'] * U)), Image.LANCZOS)
 p = Image.new('RGBA', (PX, PX), (60, 30, 30, 255)); p.paste(b, (round(C['x'] * U), round(C['y'] * U) - b.height)); child(p, 'cover', 'crawl', 52, 83, 33, over=fr)
 # the face under the couch: the largest baby in the book, on the right page, with the two mice in front
 g = get('gap-fr').resize((PX * 2, PX), Image.LANCZOS); r = room('room-low'); r = r.crop((0, round(r.height * .09), round(r.width * .91), r.height)).resize((PX * 2, PX), Image.LANCZOS).convert('RGBA')
-e = Image.new('L', (PX * 2, PX), 0); ImageDraw.Draw(e).ellipse([v * U for v in (125, 36.5, 161, 84)], fill=255); e.paste(0, (0, round(70 * U), PX * 2, PX)); r.paste((178, 203, 165), (0, 0), e)  # the back goes on behind a small head
-child(r, 'k-gap', 'look-under', 143, 84, 60, over=g)
+# on the tummy, propped on the arms, so the collar is right under the chin and a photo from the front sits straight on the neck
+child(r, 'k-gap', 'tummy', 141, 85.5, 58, over=g)
 # the back cover: the same couch from the other side. The outer 7.5 fold around the board, and the logo stands at 75 to 88, 81 to 89
 b = room('couch-front').resize((PX, PX), Image.LANCZOS).convert('RGBA'); e = Image.new('L', (100, 100), 0); ImageDraw.Draw(e).ellipse((66, 73, 110, 100), fill=165)
 b.paste((66, 36, 34), (0, 0), e.filter(ImageFilter.GaussianBlur(7)).resize((PX, PX), Image.BICUBIC)); child(b, 'back', 'crawl', 49.5, 90, 31)  # the floor a little darker under the logo

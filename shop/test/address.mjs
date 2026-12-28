@@ -1,6 +1,6 @@
 // An extra copy to another address, typed in a real browser on a phone and a computer, against `npm run dev`. node test/address.mjs <pictures dir>
 import {createRequire} from 'module';import fs from 'fs';
-const {chromium,devices}=createRequire(import.meta.url)('playwright'),out=process.argv[2]||'/tmp/shop-address',S='http://localhost:8787';fs.mkdirSync(out,{recursive:true});
+const {chromium,devices}=createRequire(import.meta.url)('playwright'),out=process.argv[2]||'/tmp/shop-address',S=process.env.SHOP||'http://localhost:8787';fs.mkdirSync(out,{recursive:true});
 let bad=0;const ok=(c,t)=>{console.log(c?'ok  ':'FAIL',t);if(!c)bad++;};const b=await chromium.launch();
 for(const [name,o] of [['phone',devices['iPhone 13']],['computer',{viewport:{width:1280,height:900}}]]){
   const c=await b.newContext(o),p=await c.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));p.setDefaultTimeout(12000);await c.route(/fonts\.g/,r=>r.abort());

@@ -24,6 +24,13 @@ for n in ('under', 'view', 'room-day', 'room-night', 'dim', 'stay', 'full'):
     save(im, n, 86)
 save(get('gap-fr').resize((PX * 2, PX), Image.LANCZOS), 'gap-fr', 90)
 
+def right_half(fr, room):
+    """the same opening on the right page only, for a photo with the face in the middle: the wall of the room goes behind the mice, so no face lies in the fold"""
+    W, H = fr.size; x = round(W * .509); t = max(2, round(W * .0027)); y0, y1 = round(H * .118), round(H * .869)
+    im = fr.copy(); back = room.convert('RGBA').crop((0, 0, x, H)); back.alpha_composite(fr.crop((0, 0, x, H))); im.paste(back, (0, 0))
+    ImageDraw.Draw(im).rectangle((x, y0, x + t, y1), fill=INK); return im
+save(right_half(get('gap-fr').resize((PX * 2, PX), Image.LANCZOS), get('view').resize((PX * 2, PX), Image.LANCZOS)), 'gap1-fr', 90)
+
 # name -> the widest it ever stands on a page
 PIECES = {'pearl-reads': 54, 'pearl-drops': 54, 'pearl-statue': 46, 'pearl-umbrella': 42, 'dill-spoon': 52, 'dill-waves': 50, 'dill-bucket': 44, 'newspaper': 24, 'run': 86, 'suitcase': 74, 'wave': 60, 'backs': 40, 'thing-block': 20}
 for n in ('ball', 'sock', 'bib', 'pacifier', 'rattle'):

@@ -183,7 +183,7 @@ async function orders() {
       const n = p.locator('[data-st=next]').first(); if (!await n.count()) return false; await n.click({ timeout: 4000 }).catch(() => {}); await p.waitForTimeout(250); if (await cur() === c) return false; } return false; };
     if (await walk()) say('can pay without typing any name');
     await p.goto(`${ORIGIN}/start.html?gift=${g.id}`); await p.waitForTimeout(200);
-    if (await p.locator('.gather').count()) { await lay('Find photos'); await p.locator('[data-st=next]').first().click(); await p.waitForTimeout(200); } // a birthday book begins with the photos to find
+    if (await p.locator('.gather').count()) { await lay('One photo'); await p.locator('[data-st=next]').first().click(); await p.waitForTimeout(200); } // a birthday book begins with its one photo
     for (const inp of await p.locator('#st-names input:visible').all()) { const t = await inp.getAttribute('type'); if (t === 'number') { await inp.fill('6').catch(() => {}); continue; } if (t && t !== 'text') continue; const v = ['Sofia', 'Mateo', 'Ruby', 'Lincoln', 'Amara', 'Jonas'][i++ % 6]; await inp.fill(v); typed.push(v); }
     /* a row of taps with nothing picked yet, like an age that is in the title */
     for (const t of await p.locator('#st-names .fld:not(.fld-many) .tapset:not(:has([aria-checked="true"]))').all()) if (await t.isVisible()) await t.locator('button').first().click();

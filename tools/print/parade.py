@@ -1,16 +1,18 @@
 """The pictures of The {Kid} Parade: cut-out wagons, animals and things, one file each, which the page puts together (see `scenes` in assets/gifts.js, and `on` in assets/site.js).
 
-    python3 parade.py <pieces dir> <streets dir> <out dir> [page width in px, 1100 for the site, 2625 for print]
+    python3 parade.py <pieces dir> <streets dir> <out dir> [page width in px, 1100 for the site, 2625 for print] <folder with the child's poses>
 
 Only three kinds of pictures are put together here: the rows of animals who watch, the streets, and the cover. A spread is 200 units wide and 100 high."""
 import os, random, sys
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as N
+from kid import lay, lines, piece
 
 P, BIG, OUT = sys.argv[1:4]
 PX = int(sys.argv[4]) if len(sys.argv) > 4 else 1100
 U = PX / 100
+KID = sys.argv[5]
 os.makedirs(OUT, exist_ok=True)
 get = lambda n: Image.open(f'{P}/{n}.png').convert('RGBA')
 def save(im, n, q=88): im.save(f'{OUT}/{n}.webp', quality=q, method=4)
@@ -61,18 +63,28 @@ for n in ('town', 'farm'):
 def put(page, n, x, y, w, flip=False):
     m = get(n); m = m.transpose(Image.FLIP_LEFT_RIGHT) if flip else m; h = w * m.height / m.width
     m = m.resize((round(w * U), round(h * U)), Image.LANCZOS); t = Image.new('RGBA', page.size); t.paste(m, (round(x * U), round((y - h) * U))); page.alpha_composite(t)
-C = dict(x=39, y=78.5, w=45)
-def cover(photo):
+# the child, one loose figure for each kind of float (Jian, Dec 28: "One cropped head can appear on so many pages"). The shirt is red here: blue would get lost in the sky
+def red(im):
+    a = np.asarray(im).astype(np.float32); r, g, b = a[..., 0], a[..., 1], a[..., 2]; m = np.clip((b - r - 40) / 50, 0, 1) * (b > 90); v = b / 196.; q = a.copy()
+    for k, c in enumerate((214, 62, 52)): q[..., k] = a[..., k] * (1 - m) + np.minimum(255, c * v) * m
+    return Image.fromarray(q.astype(np.uint8))
+POSES = 'wave jump arms proud fork pencil shoes backpack slide pool'.split(); KP = {}
+for n in POSES:
+    im, KP[n], up = piece(f'{KID}/{n}.png', 50 * U, recolor=red); save(im, 'kid-' + n)
+    if up: save(up, f'kid-{n}-top')
+def cover():
     k = 1.12; s = Image.open(f'{BIG}/street-town.png').convert('RGBA'); s = s.resize((round(PX * 2 * k), round(PX * k)), Image.LANCZOS); p = s.crop((round(28 * U), round(5 * U), round(28 * U) + PX, round(5 * U) + PX))
     put(p, 'shade', 14, 103, 74); put(p, 'wagon', 13, 100, 76); put(p, 'goose-loud', 12, 78.5, 31)
-    if photo: # everything but the hole in the frame; the photo goes under it
-        hole = Image.new('L', p.size, 0); h = C['w'] * 1456 / 1464; x, y = C['x'] + C['w'] * .07, C['y'] - h + h * .07
-        ImageDraw.Draw(hole).rectangle((x * U, y * U, (x + C['w'] * .85) * U, (y + h * .86) * U), fill=255); p.putalpha(hole.point(lambda v: 255 - v))
-    put(p, 'frame', C['x'], C['y'], C['w'])
+    return p
+def crowd(p):
     for n, x in (('wave-9', 8), ('wave-1', 27), ('wave-15', 42), ('wave-10', 61), ('wave-4', 76)):
         # 6.5 units higher than on the pages, so the faces stay above the fold; the bodies go on below, in the part that folds over
         m = get(n); w = m.width / 28.16 * 1.2; h = w * m.height / m.width; m = m.resize((round(w * U), round(h * U)), Image.LANCZOS); y = round((94 - h) * U)
         t = Image.new('RGBA', p.size); r = m.crop((0, m.height - 3, m.width, m.height - 2)); t.paste(r.resize((m.width, PX - y - m.height + 3)), (round(x * U), y + m.height - 3)); t.paste(m.crop((0, 0, m.width, m.height - 2)), (round(x * U), y)); p.alpha_composite(t)
     return p
-save(cover(False).convert('RGB'), 'cover'); save(cover(True), 'cover-fr')
-h = C['w'] * 1456 / 1464; print('cover win', [round(v, 2) for v in (C['x'] + C['w'] * .0765, C['y'] - h + h * .0762, C['w'] * .8388, h * .8503)])
+red(Image.open(f'{KID}/wave.png').convert('RGBA')).save('/tmp/kid-red.png'); KIDS = {}
+p, KIDS['cover'], up = lay(cover(), '/tmp/kid-red.png', 62 * U, 79.5 * U, 43 * U); save(crowd(p), 'cover'); up and save(crowd(up) if False else up, 'cover-top')
+# the back cover: the last float drives off, the child waves. The outer 7.5 fold around the board
+s = Image.open(f'{BIG}/street-farm.png').convert('RGBA').resize((PX * 2, PX), Image.LANCZOS); p = s.crop((round(20 * U), 0, round(20 * U) + PX, PX)); put(p, 'shade', 9, 93, 62); put(p, 'wagon', 9, 88, 56); put(p, 'shade', 68, 91.5, 22); put(p, 'raccoon-proud', 61, 90, 33, True)
+p, KIDS['back'], up = lay(p, '/tmp/kid-red.png', 37 * U, 73 * U, 41 * U); save(p, 'back'); up and save(up, 'back-top')
+print(lines(KP, 'kidp')); print(lines(KIDS))

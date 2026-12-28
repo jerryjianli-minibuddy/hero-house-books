@@ -157,7 +157,7 @@ rooms(save, PX, 'room park pool stage kitchen road')
 def at(n, mid, y, h):
     k = KP[n]; H = h / (1 - 2 * k['foot'] / 100); return f"kid-{n} {mid - H * k['asp'] / 2 + H * (k['kid'][0] + k['kid'][2]) / 200:.1f} {y:.1f} {h:.1f}"
 # how large in the photo: the standing child is cut off by its edge at the knees, whoever sits is all there
-TALL = {'sit': .82, 'read': .82, 'build': .84, 'stage': 1.08, 'suitcase': .92, 'cheer': 1.08, 'wave': 1.12, 'cook': 1.12}
+TALL = {'sit': .82, 'read': .82, 'build': .84, 'stage': 1.08, 'suitcase': .82, 'cheer': 1.08, 'wave': 1.12, 'cook': 1.12}
 def spot(l, t, w, h, head):
     out = {}
     for n in POSES: z = h * TALL.get(n, 1.15); z = z * (.93 if head > 2.5 and n in TALL else 1); out[n] = at(n, l + w / 2, t + head + .075 * z + z if n not in ('sit', 'read', 'build', 'suitcase') else t + h - (2 if head < 3 else 5), z)

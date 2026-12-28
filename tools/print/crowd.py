@@ -2,6 +2,7 @@
 
     python3 crowd.py <pictures dir> <out dir> <page width in px, 1100 for the site, 2625 for print> <folder with the big child's poses>"""
 from pictures import *
+from PIL import ImageDraw, ImageFilter
 KEEP = {}; write = save
 def save(im, n, q=88): KEEP[n] = im; write(im, n, q)
 from crowd_cover import wider
@@ -40,7 +41,14 @@ def matte(im, m):
             u, v = np.clip(yy + dy, 0, low.shape[0] - 1), np.clip(xx + dx, 0, low.shape[1] - 1); t = low[u, v]; b = t < D; D[b] = t[b]; C[b] = a[u, v][b]
     al = np.zeros(low.shape, np.float32); al[white] = 1; al[yy, xx] = ((low[yy, xx] - D) / np.maximum(252 - D, 12)).clip(0, 1); F[yy, xx] = C; ink = N.distance_transform_edt(white, return_indices=True)[1]; F[white] = F[ink[0][white], ink[1][white]]
     return Image.fromarray(F.clip(0, 255).astype('uint8')), Image.fromarray((al * 255).astype('uint8'))
-im = wide(get('screen')); im, every = matte(im, hole(im)); two, m = split(im, every, DARK, DARK); save(fill(two, m, (255, 255, 255)), 'screen'); frame(two, m, 'screen-fr')
+def no_hand(im):
+    """the pale hand between the elephant and the bear belongs to nobody: the dark seat goes on there"""
+    import cv2
+    u = PX / 100; m = Image.new('L', im.size, 0); ImageDraw.Draw(m).polygon([(x * u, y * u) for x, y in [(173, 90), (177.2, 89.6), (180, 94.5), (180.4, 97), (180.4, 100.5), (173.4, 100.5), (174, 97.5), (173.3, 95)]], fill=255)
+    box = tuple(round(v * u) for v in (166, 84, 188, 100)); k = 550 / PX; c = im.convert('RGB').crop(box); s = (round(c.width * k), round(c.height * k)); f = cv2.inpaint(np.asarray(c.resize(s, Image.LANCZOS)), (np.asarray(m.crop(box).resize(s)) > 40).astype('uint8') * 255, 7, cv2.INPAINT_TELEA); out = im.convert('RGB'); out.paste(Image.fromarray(f).resize(c.size, Image.BICUBIC), box[:2], m.crop(box).filter(ImageFilter.GaussianBlur(u * .15))); return out
+im = no_hand(wide(get('screen'))); im, every = matte(im, hole(im)); two, m = split(im, every, DARK, DARK)
+a = np.asarray(two.convert('RGB')).astype(np.float32); h = np.asarray(every) > 200; rim = N.binary_dilation(h, np.ones((3, 1)), iterations=max(2, round(PX * .0055))); left = np.where(h[round(PX * .12)])[0].min() + round(PX * .003); rim[:, :left] = False; rim[:, PX:] = False; rim[round(PX * .12):] = False; t = (((a.min(2) - 72) / 24).clip(0, 1) * rim)[..., None]; two = Image.fromarray((a * (1 - t) + np.array(DARK) * t).round().astype('uint8'))  # no white scratches along the top of the dark half
+save(fill(two, m, (255, 255, 255)), 'screen'); frame(two, m, 'screen-fr')
 # the same screen from closer by, for one page: it runs on over the left edge
 a, b = half(im, .985), half(every, .985); save(fill(a, b, (232, 240, 250)), 'close'); frame(a, b, 'close-fr')
 im = cover(wider(get('cover'), 188, 327), 1, 0, .16, 0, .057, True); im = unstar(unstar(unstar(im, 0, 0, 100, 23), 0, 22, 12.4, 44), 83.6, 22, 100, 44); save(im, 'cover'); frame(im, box(hole(im, 238), im), 'cover-fr')
@@ -66,6 +74,13 @@ def child(page, name, p, x, y, h, front=None):
 def light(page, x, y, w, h, k=.5):
     """a pool of light on the ground"""
     e = Image.new('L', page.size, 0); ImageDraw.Draw(e).ellipse([v * U for v in (x - w / 2, y - h / 2, x + w / 2, y + h / 2)], fill=round(255 * k)); page.paste((226, 238, 246), (0, 0), e.filter(ImageFilter.GaussianBlur(U * .8)))
+def friend(im):
+    """the small rabbit who sat alone, cut off its mint ground, in the light of a dark stadium, with a little light under it"""
+    a = np.asarray(im.convert('RGB')).astype(np.float32); bg = np.median(a[:40].reshape(-1, 3), 0); d = np.abs(a - bg).max(2); far = d > 26; l, k = N.label(~far); keep = ~np.isin(l, [i for i in range(1, k + 1) if i == l[0, 0] or (l == i).sum() > 3000 and np.abs(a[l == i].mean(0) - bg).max() < 8]); l, k = N.label(keep); keep = l == 1 + int(np.argmax(N.sum(keep, l, range(1, k + 1))))
+    soft = N.gaussian_filter(N.binary_erosion(keep, iterations=2).astype(np.float32), 1.2); i = N.distance_transform_edt(~N.binary_erosion(keep, iterations=5), return_indices=True)[1]; a = np.where(N.binary_erosion(keep, iterations=5)[..., None], a, a[i[0], i[1]]) * np.array([.74, .8, .92], np.float32)
+    o = Image.fromarray(np.dstack([a, soft * 255]).clip(0, 255).astype('uint8')); o = o.crop(o.getchannel('A').point(lambda v: 255 if v > 20 else 0).getbbox()); w = round(15.5 * U); h = round(o.height * w / o.width); W = round(19 * U); H = h + round(2 * U); g = Image.new('L', (W, H), 0)
+    ImageDraw.Draw(g).ellipse([round(1.2 * U), H - round(5.4 * U), W - round(1.2 * U), H - round(.8 * U)], fill=95); r = Image.new('RGBA', (W, H), (226, 238, 246, 0)); r.putalpha(g.filter(ImageFilter.GaussianBlur(U * .5))); e = Image.new('L', (W, H), 0); ImageDraw.Draw(e).ellipse([round(3 * U), H - round(3.6 * U), W - round(2.4 * U), H - round(1.6 * U)], fill=110); q = Image.new('RGBA', (W, H), (10, 22, 44, 0)); q.putalpha(e.filter(ImageFilter.GaussianBlur(U * .4))); r.alpha_composite(q)
+    r.alpha_composite(o.resize((w, h), Image.LANCZOS), ((W - w) // 2, H - round(2.4 * U) - h)) if H - round(2.4 * U) - h >= 0 else r.alpha_composite(o.resize((w, h), Image.LANCZOS), ((W - w) // 2, 0)); return r
 def shadow(page, x, y, w, k=110):
     e = Image.new('L', page.size, 0); ImageDraw.Draw(e).ellipse([v * U for v in (x - w / 2, y - 1.1, x + w / 2, y + 1.4)], fill=k); page.paste((10, 22, 44), (0, 0), e.filter(ImageFilter.GaussianBlur(U * .5)))
 # the cover: the child on the giant screen, live
@@ -77,7 +92,8 @@ b = KEEP['stadium-dark'].convert('RGB'); light(b, 139, 80.5, 30, 8, .5); shadow(
 for n in POSES:
     im, KP[n], up = pose(f'{TMP}/{n}.png', 80 * U, big=BIG); save(im, 'kid-' + n)
     if up: save(up, f'kid-{n}-top')
-rooms(save, PX, 'room park pool stage kitchen road burst')
+save(friend(Image.open(f'{KID}/../crowd/friend.png')), 't-friend', 92)
+rooms(save, PX, 'room park pool stage kitchen road camp burst', f'{KID}/../crowd/stickers/tent.png')
 # the same picture again, but closer: a night with a hole in it
 s = 4; m = Image.new('L', (PX, PX), 0); q = Image.new('L', (PX, PX), 0); ImageDraw.Draw(m).rounded_rectangle([v * U for v in (12, 38, 88, 88)], round(1.2 * U), fill=255); ImageDraw.Draw(q).rounded_rectangle([v * U for v in (10.6, 36.6, 89.4, 89.4)], round(2.2 * U), fill=255)
 g = Image.new('RGB', (PX, PX), (20, 41, 76)); g.paste((86, 112, 146), (0, 0), q); g = g.convert('RGBA'); g.putalpha(m.filter(ImageFilter.GaussianBlur(PX / 2600)).point(lambda v: 255 - v)); save(g, 'again-fr', 90)
@@ -87,6 +103,6 @@ def at(n, mid, y, h):
 def spot(mid, t, h, close=1):
     out = {}
     for n in POSES:
-        egg = (KP[n]['kid'][3] - KP[n]['kid'][1]) / 100; z = min(h * (1.12 if n not in ('sit', 'read') else .82), h * .3 / egg) * close; top = KP[n]['kid'][1] / 100 - KP[n]['foot'] / 100; y = t + h * (.13 if close == 1 else .2) + (1 - top) * z if close > 1 or n not in ('sit', 'read') else t + h - 7; out[n] = at(n, mid, y, z)
+        egg = (KP[n]['kid'][3] - KP[n]['kid'][1]) / 100; z = min(h * (1.12 if n not in ('sit', 'read') else .74), h * .28 / egg) * close; top = KP[n]['kid'][1] / 100 - KP[n]['foot'] / 100; y = t + h * (.18 if close == 1 else .2) + (1 - top) * z if close > 1 or n not in ('sit', 'read') else t + h - 7; out[n] = at(n, mid, y, z)
     return out
 print('at ' + json.dumps({'mid': spot(39.5, 8.36, 62.27), 'left': spot(27, 8.36, 62.27), 'near': spot(50, 38, 50, 1.75)})); print(lines(KP, 'kidp')); print(lines(KIDS))

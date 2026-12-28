@@ -2942,3 +2942,11 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-has-a-dragon.big-words .page.page.wide-l:has(img[src*="/p7."]) .wt.wt{top:4%;--room:.26}
 .bk-peanut.big-words .spread .page.page:has(img[src*="/p19."]) p.pr-k.pr-k.pr-k{font-size:1.45em}.bk-peanut.big-words .spread .page.page:is(:has(img[src*="/p19."]),:has(img[src*="/p11."])) .wt.wt{top:3%}
 .bk-doctor-now .page.wide-r:has(img[src*="/r12"]) .wt{--room:.255}.bk-own-room .page.wide-l:has(img[src*="/r3"]) .wt{--room:.46}.bk-own-room .page.wide-r:has(img[src*="/r5"]) .wt{--room:.2}
+
+/* a birthday book for somebody else's child (assets/gift-link.js) */
+.gl-fill .site-head .nav,.gl-fill .site-head .nav-cta,.gl-fill .offerbar{display:none}.gl-fill .site-head .brand,.tl-body .site-head .brand{margin-block:12px}
+.ga-gift{margin:0;padding-top:10px;border-top:1px solid var(--line);width:100%}.ga-gift .linkish{padding:0;min-height:44px}
+.gl-after{margin-top:18px}
+.gl-two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center}.gl-two>img{width:100%;height:auto;border-radius:16px}
+.gl-steps{margin:0;padding-left:22px;display:grid;gap:10px}.gl-say{min-height:1.5em;font-weight:600;margin:0}.gl-say.bad{color:#a3261c}
+@media(max-width:760px){.gl-two{grid-template-columns:minmax(0,1fr);gap:22px}.gl-two>img{order:-1}}

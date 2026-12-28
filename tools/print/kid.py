@@ -18,7 +18,8 @@ def kid(o, k, seed, skin=None):
     new = N.binary_dilation(np.abs(f - o).max(2) > 14, iterations=r(2)); lab, _ = N.label(new); new = lab == lab[(ys.min() + ys.max()) // 2, (xs.min() + xs.max()) // 2]
     peach = new & ~egg & (f[..., 0] > 215) & (f[..., 0] - f[..., 2] > 32) & (f[..., 0] - f[..., 2] < 125) & (f[..., 0] - f[..., 1] > 18) & (f[..., 0] - f[..., 1] < 75)
     lab, n = N.label(N.binary_opening(peach, iterations=r(1))); size = N.sum(peach, lab, range(n + 1)); keep = np.isin(lab, [i for i in range(1, n + 1) if size[i] > 20 * u * u])
-    tone = np.median(f[keep], 0); keep &= np.abs(f - tone).max(2) < 60
+    tone = np.median(f[keep], 0) if keep.any() else np.array([250, 205, 175], np.float32)  # a baby in a blanket shows no skin
+    keep &= np.abs(f - tone).max(2) < 60
     # everything between the skin and the ink lines around it is a mix of the two; the darkest it gets there is the ink
     ink = np.array([58, 30, 48], np.float32); d = ink - tone; near = N.binary_dilation(keep, iterations=r(4)); a = ((f - tone) @ d / (d @ d)).clip(0, 1)
     off = np.abs(f - (tone + a[..., None] * d)).max(2); mix = near & (off < 34) | keep; a = np.where(a < .05, 0, a)
@@ -36,11 +37,18 @@ def hands(im, o, k, b):
     """Hands that are up beside the head belong in front of big hair. im, b: what kid() gave. Returns the layer (only the arms, RGBA) and their shape as an SVG path in hundredths of the page, for kidTop in gifts.js: the skin color lies in that shape. None when no hand is up"""
     H, W = k.shape[:2]; u = H / 1408; x0, y0, x1, y1 = b[0] * W, b[1] * H, b[2] * W, b[3] * H; e = y1 - y0; r = lambda v: max(1, round(v * u))
     d = N.binary_opening(np.abs(k.astype(int) - o).max(2) > 14, iterations=r(1)); lab, _ = N.label(N.binary_dilation(d, iterations=r(2))); d = N.binary_fill_holes(d & (lab == lab[round((y0 + y1) / 2), round((x0 + x1) / 2)]))
-    Y, X = np.mgrid[:H, :W]; g = .06 * e; m = d & (Y < y1 + .34 * e) & ((X < x0 - g) | (X > x1 + g)) & (Y > y0 - .3 * e); lab, n = N.label(m); keep = np.zeros_like(m); path = []
+    # the arm down to the shoulder, all of it outside the face: hair falls behind it, and ends at its line, never at a straight cut
+    Y, X = np.mgrid[:H, :W]; g = .06 * e; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; w = x1 - x0; face = ((X - cx) / (.56 * w)) ** 2 + ((Y - cy) / (.57 * e)) ** 2 < 1
+    m = d & ~face & (np.abs(X - cx) > .24 * w) & (Y < y1 + .9 * e) & (Y > y0 - .3 * e)
+    up = d & (Y < y1 + .34 * e) & ((X < x0 - g) | (X > x1 + g)) & (Y > y0 - .3 * e); hu, nu = N.label(up); lift = np.zeros_like(up)  # the hands themselves: only the side where one is up
+    for i in range(1, nu + 1):
+        c = hu == i
+        if np.where(c)[0].min() <= y1 - .1 * e and c.sum() >= 200 * u * u: lift |= c
+    lab, n = N.label(m); keep = np.zeros_like(m); path = []
     import cv2
     for i in range(1, n + 1):
         c = lab == i; ys = np.where(c)[0]
-        if ys.min() > y1 - .1 * e or c.sum() < 200 * u * u: continue
+        if not (c & lift).any(): continue
         keep |= c; q = cv2.approxPolyDP(max(cv2.findContours(N.binary_erosion(c, iterations=r(2)).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=len), 1.5 * u, True)[:, 0]
         path.append('M' + 'L'.join(f'{x / H * 100:.2f} {y / H * 100:.2f}' for x, y in q) + 'Z')
     if not path: return None
@@ -77,7 +85,7 @@ def piece(pose, H, big=1.18, flip=False, recolor=None):
     skin = N.binary_opening((im[..., 3] < 235) & ~gone, iterations=1); skin = N.binary_dilation(skin, iterations=max(1, round(H / 900))); poly = []
     for t in cv2.findContours(skin.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0]:
         if cv2.contourArea(t) > H * H / 20000: poly.append(cv2.approxPolyDP(t, H / 900, True)[:, 0] + .5)
-    a0 = poly[0][0]; pts = []
+    poly = poly or [np.zeros((3, 2))]; a0 = poly[0][0]; pts = []
     for t in poly: pts += [*t, t[0], a0]  # there and back on the same line: no area in between
     asp = w / h; meta = dict(asp=round(asp, 4), kid=[round(100 * b[0] * asp, 2), round(100 * b[1], 2), round(100 * b[2] * asp, 2), round(100 * b[3], 2), big], foot=round(100 * m / h, 2), clip=','.join(f'{100 * x / w:.1f}% {100 * y / h:.1f}%' for x, y in pts))
     up = hands(q, o, k, b)

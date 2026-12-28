@@ -8,9 +8,10 @@
 //     and neither the pictures nor the words changed since. Exit code 0 = ready, 2 = not ready.
 //   node tools/qc/qc.mjs words <book id ...|--live> [--shots dir]
 //     opens the sample on the website (phone, narrow, desktop) and the print pages with normal, long and short names, sibling books with 2 to 5 children,
-//     and stops when words print over other words, are cut off, leave their page, or a picture isn't on its own page. "look" runs it, too.
+//     and stops when words lie on something drawn (words-on-art.mjs), print over other words, are cut off, leave their page, or a picture isn't on its own page. "look" runs it, too.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url'; import {createRequire} from 'node:module';
+import {wordLines,gradeLines,covers,HIDE,WIDE} from './words-on-art.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const argv=process.argv.slice(2),cmd=argv.shift(),opt={},ids=[];
 while(argv.length){const a=argv.shift();if(a==='--live')opt.live=true;else if(a.startsWith('--'))opt[a.slice(2)]=argv.shift();else ids.push(a);}
@@ -84,21 +85,29 @@ function overlaps(q){
   R.forEach((a,i)=>{const out=Math.max(a.P.left-a.l,a.r-a.P.right,a.P.top-a.y,a.b-a.P.bottom);if(out>tol)bad.push(`"${a.t}" leaves its page by ${Math.round(out/a.P.width*100)}% of the page`);
     for(let j=i+1;j<R.length;j++){const c=R[j];if(c.block===a.block)continue;const x=Math.min(a.r,c.r)-Math.max(a.l,c.l),y=Math.min(a.b,c.b)-Math.max(a.y,c.y);if(x>tol&&y>tol)bad.push(`"${a.t}" and "${c.t}" are printed over each other`);}});
   return {bad:[...new Set(bad)],lines:R.length};}
+const ACCEPTED=JSON.parse(fs.readFileSync(new URL('./words-on-art.json',import.meta.url),'utf8'));
+/* words on the drawing: take a photo of the open pages without their words and see what was behind them */
+async function onArt(p,q,sel,id,scale){
+  const L=await p.evaluate(wordLines,q);if(!L.length)return [];
+  const e=p.locator(sel).first();await e.scrollIntoViewIfNeeded();/* a picture that isn't drawn yet looks like a dark page */await p.evaluate(async s=>{await Promise.all([...document.querySelectorAll(s+' img')].map(i=>i.decode().catch(()=>{})));await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)));},sel);const M=await p.evaluate(wordLines,q),at=await p.evaluate(s=>{const b=document.querySelector(s).getBoundingClientRect();return {x:b.x,y:b.y};},sel);
+  await p.evaluate(()=>document.documentElement.classList.add('qc-nowords'));const png=await e.screenshot({animations:'disabled'});await p.evaluate(()=>document.documentElement.classList.remove('qc-nowords'));
+  const G=await p.evaluate(gradeLines,['data:image/png;base64,'+png.toString('base64'),M,at.x,at.y,scale]);
+  return [...new Set(G.filter(x=>covers(x,ACCEPTED[id])).map(x=>`"${x.t.slice(0,45)}" lies on the drawing (${x.wide>WIDE?Math.round(x.wide*100)+'% of the line':'too little contrast'})`))];}
 async function words(g,b,U,shots){
   const id=g.id,stops=new Set(),fam=g.siblings&&!g.sibSize?[2,3,4,5]:[0],seen={site:0,print:0},no=noLayout(g);if(no)stops.add(no);
   const own=fs.existsSync(path.join(bookDir(id),'book.js'))&&!(g.sample&&g.sample.spreads.flat().some(p=>p.img)),page=path.join(ROOT,'gifts',id+'.html');let shot=0;
   for(const [n,a0] of Object.entries(nameSets(g)))for(const k of fam){const a=k?{...a0,SibCount:String(k)}:a0,who=`${n} names${k?`, ${k} children`:''}`,add=async(p,where,x,sel)=>{x.forEach(y=>stops.add(`${where} (${who}): ${y}`));if(shots&&x.length&&shot<40){fs.mkdirSync(shots,{recursive:true});await p.locator(sel).first().screenshot({path:path.join(shots,`${id}-${++shot}.png`)}).catch(()=>{});}};
-    if(fs.existsSync(page)){const p=await b.newPage({viewport:{width:1300,height:900}});await p.goto(`${U}gifts/${id}.html?${new URLSearchParams({...a,...(g.draft?{draft:1}:{})})}`);await p.waitForSelector('.spread .page,.hb-spread .hb-pg',{timeout:15000}).catch(()=>{});
+    if(fs.existsSync(page)){const p=await b.newPage({viewport:{width:1300,height:900},deviceScaleFactor:2});await p.goto(`${U}gifts/${id}.html?${new URLSearchParams({...a,...(g.draft?{draft:1}:{})})}`);await p.waitForSelector('.spread .page,.hb-spread .hb-pg',{timeout:15000}).catch(()=>{});
       const kind=await p.evaluate(()=>document.querySelector('.hb-spread .hb-pg')?'hb':document.querySelector('.spread .page')?'st':'');if(!kind){stops.add('the sample on the website never opened');await p.close();continue;}
-      const sel=kind==='hb'?'.hb-spread':'.spread',q=kind==='hb'?'.hb-spread .hb-pg':'.spread .page',step=d=>p.evaluate(async([kind,d])=>{const e=document.querySelector(kind==='hb'?'.hb-stage':'.spread'),read=()=>{const x=document.querySelector(kind==='hb'?'.hb-count':'.pager span');return x?x.textContent:'';},was=read();e.dispatchEvent(new KeyboardEvent('keydown',{key:d>0?'ArrowRight':'ArrowLeft',bubbles:true}));await document.fonts.ready;await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)));return {moved:read()!==was,at:read()};},[kind,d]);
+      await p.addStyleTag({content:HIDE+' *{transition:none!important;animation:none!important}'});const sel=kind==='hb'?'.hb-spread':'.spread',q=kind==='hb'?'.hb-spread .hb-pg':'.spread .page',step=d=>p.evaluate(async([kind,d])=>{const e=document.querySelector(kind==='hb'?'.hb-stage':'.spread'),read=()=>{const x=document.querySelector(kind==='hb'?'.hb-count':'.pager span');return x?x.textContent:'';},was=read();e.dispatchEvent(new KeyboardEvent('keydown',{key:d>0?'ArrowRight':'ArrowLeft',bubbles:true}));await document.fonts.ready;await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)));return {moved:read()!==was,at:read()};},[kind,d]);
       for(const w of [1300,575,390]){await p.setViewportSize({width:w,height:900});for(let i=0;i<80&&(await step(-1)).moved;i++);await p.waitForTimeout(120);let at=await p.evaluate(()=>(document.querySelector('.hb-count,.pager span')||{}).textContent);
-        for(let i=0;i<80;i++){const r=await p.evaluate(overlaps,q);seen.site++;await add(p,`website ${w} wide, ${at}`,r.bad,sel);const s=await step(1);if(!s.moved)break;at=s.at;}}
+        for(let i=0;i<80;i++){const r=await p.evaluate(overlaps,q);seen.site++;if(n!=='short'&&w!==575)r.bad.push(...await onArt(p,q,sel,id,2));await add(p,`website ${w} wide, ${at}`,r.bad,sel);const s=await step(1);if(!s.moved)break;at=s.at;}}
       await p.close();}
     const p=await b.newPage({viewport:{width:1700,height:1000}});if(!own)await p.addInitScript(o=>{window.ORDER=o;},{book:id,qc:true,lang:'en',answers:a});
     await p.goto(`${U}tools/print/${own?'print':'story-book'}.html?part=interior&book=${id}${own?'&'+new URLSearchParams({...a,...(g.draft?{draft:1}:{})}):''}`);await p.waitForFunction(own?`document.querySelector('.ppg')&&[...document.images].every(i=>i.complete)`:'window.__report',null,{timeout:60000}).catch(()=>{});await p.evaluate(()=>document.fonts.ready);if(own)await p.waitForFunction('window.__ready||window.__report',null,{timeout:30000}).catch(()=>{});/* the page fits its words after the letters are in */
     /* some pages shrink their words a moment after the letters are in: wait until nothing moves any more */
     for(let was='',i=0;i<20;i++){const now=await p.evaluate(()=>[...document.querySelectorAll('.ppg *')].map(e=>e.getBoundingClientRect().height|0).join());if(i>1&&now===was)break;was=now;await p.waitForTimeout(400);}
-    const N=await p.evaluate(()=>{const x=[...document.querySelectorAll('.ppg')];x.forEach((e,i)=>e.dataset.qc=i);return x.length;});if(!N)stops.add('the print pages never opened');for(let i=0;i<N;i++){const r=await p.evaluate(overlaps,`.ppg[data-qc="${i}"]`);seen.print++;await add(p,`print page ${i+1}`,r.bad,`.ppg[data-qc="${i}"]`);}
+    await p.addStyleTag({content:HIDE});const N=await p.evaluate(()=>{const x=[...document.querySelectorAll('.ppg')];x.forEach((e,i)=>e.dataset.qc=i);return x.length;});if(!N)stops.add('the print pages never opened');for(let i=0;i<N;i++){const q=`.ppg[data-qc="${i}"]`,r=await p.evaluate(overlaps,q);seen.print++;if(n!=='short')r.bad.push(...await onArt(p,q,q,id,1));await add(p,`print page ${i+1}`,r.bad,`.ppg[data-qc="${i}"]`);}
     await p.close();}
   return {stops,seen};}
 

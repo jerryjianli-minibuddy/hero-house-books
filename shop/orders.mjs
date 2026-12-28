@@ -16,7 +16,7 @@ if(cmd!=='list'&&!/^CB-[A-Z0-9]{8}$/.test(id||'')){console.error('Which order? C
 const call=async(p,o={})=>{const r=await fetch(`${URL_}/api/admin${p}`,{...o,headers:{authorization:'Bearer '+KEY}});if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'HTTP '+r.status);return r;};
 const dir=path.join(cmd==='shipped'||!arg?PF+'/orders':arg,id||''),status=async b=>{const r=await (await call(`/${id}/status`,{method:'POST',body:JSON.stringify(b)})).json();if(r.mail)console.log(r.mail.sent?`Emailed ${r.mail.to}`:`Not emailed. To send by hand:\nTo: ${r.mail.to}\nSubject: ${r.mail.subject}\n\n${r.mail.text}`);};
 /* the print-size pictures, wherever that book's set was made */
-const pictures=b=>['bedtime','siblings'].map(x=>`${PF}/${x}/print-size/${b}`).find(d=>fs.existsSync(d));
+const pictures=b=>['bedtime','siblings','gifts','coach'].map(x=>`${PF}/${x}/print-size/${b}`).find(d=>fs.existsSync(d));
 const save=(f,o)=>fs.writeFileSync(f,JSON.stringify(o,null,1));
 
 if(cmd==='list')for(const o of await (await call('')).json())console.log(o.id,o.status.padEnd(9),new Date(o.created).toISOString().slice(0,10),(o.paid/100).toFixed(2),o.items.map(i=>`${i.book} x${i.copies+i.fam}`).join(', '),o.note?`| asks: ${o.note}`:'');

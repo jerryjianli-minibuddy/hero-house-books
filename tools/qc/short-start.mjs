@@ -34,7 +34,8 @@ async function order(ctx,id){const p=await open(ctx,'/start.html?gift='+id),say=
   await p.click('[data-st=next]');
   if(!await p.$('#st-book .spread'))say.push('stuck on the first screen: '+await p.textContent('#st-miss'));
   else{await p.waitForTimeout(300);
-    const P=+(await p.textContent('#st-book .pager span')).match(/of (\d+)/)[1],pages=[];
+    /* the closed front cover, every open pair, and the back cover where there is one */
+    const P=await p.evaluate(async()=>{const b=document.getElementById('st-book');for(let i=0;i<99;i++)b.onkeydown({key:'ArrowRight'});return +b.dataset.at+1;}),pages=[];
     const read=async()=>{pages.length=0;await p.evaluate(()=>{for(let i=0;i<99;i++)document.getElementById('st-book').onkeydown({key:'ArrowLeft'});});for(let i=0;i<P;i++)pages.push(await p.evaluate(()=>{const s=document.querySelector('#st-book .spread'),q=s.querySelector('.page'),r=q.getBoundingClientRect(),x={t:s.innerText.replace(/\n+/g,'\n').trim(),pic:!!q.querySelector('img,svg,.ph-slot,i'),cut:[...q.querySelectorAll('p,h4,li')].some(c=>{const z=c.getBoundingClientRect();return z.height&&(z.right>r.right+2||z.bottom>r.bottom+2||z.top<r.top-2);})};document.getElementById('st-book').onkeydown({key:'ArrowRight'});return x;}));};await read();
     const text=pages.map((x,i)=>`[${i+1}] ${x.t}${x.pic?' (picture)':''}`).join('\n'),title=await p.textContent('#st-title'),ours=await p.textContent('#qk-ours');
     fs.writeFileSync(`${out}/${id}.txt`,`${title}\n${text}\n\n${ours}`);
@@ -63,6 +64,6 @@ async function print(ctx,id,it,pages,say){const p=await ctx.newPage();p.setDefau
   /* web pictures and a stand-in font here: sharpness and fit are make-story-book.mjs's job */
   r.problems.filter(x=>!/ppi where they print|^Words don't fit/.test(x)).forEach(x=>say.push('print: '+x));if(!it.answers)say.push('the order has no answers');
   /* page 1 is the cover, 2 the name, 3 the first page's photo and words */
-  pages.slice(2).forEach((t,i)=>{const w=flat(t.replace(/^\+( Your photo)?$|^Your photo$/gm,''));if(w&&!all.includes(w))say.push(`page ${i+3} prints differently: ${w.slice(0,90)}`);});}
+  pages.slice(3).forEach((t,i)=>{const w=flat(t.replace(/^\+( Your photo)?$|^Your photo$/gm,''));if(w&&!all.includes(w))say.push(`page ${i+4} prints differently: ${w.slice(0,90)}`);});}
 const q=ids.slice();await Promise.all(Array.from({length:6},async()=>{while(q.length){const id=q.shift();await one(id).catch(e=>{failed++;console.log('LOOK  '+id+'\n      '+e.message.slice(0,300));});}}));
 await b.close();console.log(`${ids.length-failed} of ${ids.length} passed. Words and pictures: ${out}`);process.exit(failed?1:0);

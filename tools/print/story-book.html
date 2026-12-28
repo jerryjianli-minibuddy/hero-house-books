@@ -6,7 +6,7 @@
      ?part=interior|cover [&lang=es] [&w=19&h=10.25&spine=.25] [&check=1 trim and safety lines] -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12280028"><link rel="stylesheet" href="../../assets/cover.css?v=12280028">
+<link rel="stylesheet" href="../../assets/style.css?v=12281343"><link rel="stylesheet" href="../../assets/cover.css?v=12281343">
 <style>
 @page{margin:0}
 /* the site hides everything but its gift card when printing */
@@ -16,7 +16,8 @@
 *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 html,body{margin:0;background:#fff}
 body>:not(#out){display:none!important}
-.ppg{width:8.75in;height:8.75in;position:relative;overflow:hidden}
+/* contain:size keeps a page whole. Without it Chrome cuts anything that reaches over the edge into two pages, and a colored floor stops short of the bleed */
+.ppg{contain:size;width:8.75in;height:8.75in;position:relative;overflow:hidden}
 .ppg+.ppg{break-before:page}
 /* The spread stays 17 in wide so the words are the same size against the page as in the preview; one page of it shows. */
 .ppg .spread{position:absolute;left:0;top:0;width:17in;height:8.75in;aspect-ratio:auto;display:block;border:0!important;border-radius:0;box-shadow:none}
@@ -60,7 +61,7 @@ body>:not(#out){display:none!important}
 .check .ppg::after{content:"";position:absolute;inset:.125in;outline:1px solid red;box-shadow:inset 0 0 0 .5in rgba(47,111,214,.14);pointer-events:none}
 .check .cv .board{position:absolute;outline:1px dashed red}
 </style></head><body><div id="out"></div>
-<script src="../../assets/art.js?v=12280028"></script><script src="../../assets/gifts.js?v=12280028"></script><script src="../../assets/es.js?v=12280028"></script><script src="../../assets/photos.js?v=12280028"></script><script src="order.js"></script><script src="../../assets/qr.js?v=12280028"></script><script src="listen.js"></script><script src="logo.js"></script><script src="../../assets/site.js?v=12280028"></script><script src="../../assets/size.js?v=12280028"></script>
+<script src="../../assets/art.js?v=12281343"></script><script src="../../assets/gifts.js?v=12281343"></script><script src="../../assets/es.js?v=12281343"></script><script src="../../assets/photos.js?v=12281343"></script><script src="order.js"></script><script src="../../assets/qr.js?v=12281343"></script><script src="listen.js"></script><script src="logo.js"></script><script src="../../assets/site.js?v=12281343"></script><script src="../../assets/size.js?v=12281343"></script>
 <script>
 (async()=>{
 const q=new URLSearchParams(location.search),O=window.ORDER||{book:q.get("book")||"goat-reason",answers:{}},P=window.HHPrint,g0=P.gift(O.book),L=P.L;
@@ -101,11 +102,13 @@ if(part==="interior"){
   /* a thick book has a wider spine and a wider cover sheet */
   const sp=+q.get("spine")||g0.sample.spine||.25,W=+q.get("w")||18.75+sp,H=+q.get("h")||10.25,wrap=.75,fw=(W-sp)/2,t=HHSize.title(P,g,o);
   document.head.insertAdjacentHTML("beforeend",`<style>@page{size:${W}in ${H}in}</style>`);
-  out.innerHTML=`<div class="${HHSize.cls(S[0][0],g0)}" style="width:${W}in;height:${H}in"><div class="back" style="width:${fw}in;padding:0 ${wrap+.3}in;box-sizing:border-box"><p>${/* a name with a hyphen stays on one line */(t=>/-/.test(o.Kid||"")&&o.Kid.length<19?t.split(o.Kid).join(`<span style="white-space:nowrap">${o.Kid}</span>`):t)(P.curly(P.fill((P.ES?g0.backEs:g.back)||g.sample.title,o)))}</p><p class="m cb-logo">Chimney Books</p></div>
+  out.innerHTML=`<div class="${HHSize.cls(S[0][0],g0)}" style="width:${W}in;height:${H}in">${HHSize.back(P,g,o,base,{wrap,width:fw})||`<div class="back" style="width:${fw}in;padding:0 ${wrap+.3}in;box-sizing:border-box"><p>${/* a name with a hyphen stays on one line */(t=>/-/.test(o.Kid||"")&&o.Kid.length<19?t.split(o.Kid).join(`<span style="white-space:nowrap">${o.Kid}</span>`):t)(P.curly(P.fill((P.ES?g0.backEs:g.back)||g.sample.title,o)))}</p><p class="m cb-logo">Chimney Books</p></div>`}
    <div class="sp" style="left:${fw}in;width:${sp}in"><span>${t}</span></div>${HHSize.front(P,g,g0,o,base,{wrap,width:fw})}
    ${[0,fw+sp].map((l,i)=>`<div class="board" style="left:${i?l:wrap}in;top:${wrap}in;width:${fw-wrap}in;height:${H-2*wrap}in"></div>`).join("")}</div>`;
 }
 if(q.has("check"))document.body.classList.add("check");document.body.classList.add("b-"+g0.id);
+/* the child's own head is cut out of the photo now */
+const noHead=await P.kids();if(noHead&&!O.qc)problems.push(`${noHead} drawn child${noHead>1?"ren":""} without a head: the photo of the face is missing`);
 await document.fonts.ready;
 await Promise.all([...out.querySelectorAll("img")].map(i=>new Promise(r=>{i.loading="eager";if(i.complete)r();else i.onload=i.onerror=r;})));
 if(part==="interior"){let k=P.storyFit(out);
@@ -123,10 +126,13 @@ if(part==="cover"&&HHSize.fitTitle(out.querySelector(".front h1"),!S[0][0].img,g
 const raw=out.textContent.match(/\{[A-Za-z]\w*[:|}][^}]*\}?|\bundefined\b/);if(raw)problems.push(`The page still says "${raw[0]}" where a word belongs`);
 let low=1e9;out.querySelectorAll("img").forEach(i=>{if(!i.naturalWidth)problems.push("Missing picture "+i.src.split("/").slice(-2).join("/"));else if(i.closest(".dots"));/* blown up into dots on purpose */
   else if(i.closest(".ph-win")&&i.style.transform){const z=i.naturalWidth/(i.getBoundingClientRect().width/96);low=Math.min(low,i.naturalWidth/(i.offsetWidth/96));if(z<100)warnings.push(`The closer look at a photo prints at ${Math.round(z)} ppi; look at it`);}
+  else if(i.closest(".kd-hd")){const z=i.naturalWidth/(i.getBoundingClientRect().width/96);if(z<150)warnings.push(`The child's head prints at ${Math.round(z)} ppi; look at it`);}
   else if(!i.classList.contains("lay"))low=Math.min(low,i.naturalWidth/(i.getBoundingClientRect().width/96));});
 if(low<150)problems.push(`Pictures are ${Math.round(low)} ppi where they print; the printer needs 150 or more (put larger ones in a folder and pass "img")`);else if(low<200)warnings.push(`Pictures are ${Math.round(low)} ppi`);
 window.__title=P.fill(g.sample.title,o);
 await HHLogo();
+// a photo that belongs to the other page of a spread sits outside this page's edge. Chrome then prints the whole book a little smaller, with a white strip on two sides
+document.querySelectorAll(".ppg .ph-win").forEach(e=>{const a=e.getBoundingClientRect(),b=e.closest(".ppg").getBoundingClientRect();if(a.width&&(a.right<=b.left+1||a.left>=b.right-1))e.remove();});
 window.__report={status:problems.length?"needs_you":"ready",pages:out.querySelectorAll(".ppg").length||1,ppi:low<1e9?Math.round(low):0,problems:[...new Set(problems)],warnings};
 })().catch(e=>{window.__report={status:"needs_you",pages:0,problems:["Page error: "+e.message],warnings:[]};});
 </script></body></html>

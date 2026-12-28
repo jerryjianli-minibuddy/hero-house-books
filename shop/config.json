@@ -1,5 +1,8 @@
 {
-  "sell": ["keys-asleep", "goat-reason", "in-my-words", "two-sides", "grandpas-stories", "fridge-gallery"],
+  "sell": ["keys-asleep", "goat-reason", "in-my-words", "two-sides", "grandpas-stories", "fridge-gallery",
+    "coming-this-way", "do-it", "but-why", "kid-parade", "knock-knock", "youre-welcome", "who-took-six", "museum", "crowd", "true-kid",
+    "thank-you-coach", "coach-basketball", "coach-soccer", "coach-flag-football", "coach-football", "coach-softball", "coach-cheer", "coach-volleyball", "coach-hockey", "coach-lacrosse"],
+  "find": ["index.html", "birthday-books.html", "choose.html", "help.html", "contact.html"],
   "extras": [],
   "heirloom": false,
   "ship": 690,

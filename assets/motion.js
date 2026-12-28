@@ -190,7 +190,8 @@ function openFull(el){
   const x=document.createElement("button");x.type="button";x.className="hb-fs-x";x.setAttribute("aria-label","Close full screen");x.innerHTML="&times;";
   document.body.append(back);back.append(el);el.classList.add("hb-fs");back.append(x);
   document.documentElement.classList.add("hb-fs-on");
-  const fit=()=>{const W=innerWidth,H=innerHeight,rot=H>W*1.15;back.classList.toggle("rot",rot);el.classList.toggle("rot",rot);
+  /* the phone may answer "turn sideways" only after the reader has closed the book: then nothing may be sized any more, or the book stayed wider than its page (Dec 28) */
+  const fit=()=>{if(!back.isConnected)return;const W=innerWidth,H=innerHeight,rot=H>W*1.15;back.classList.toggle("rot",rot);el.classList.toggle("rot",rot);
     const lw=rot?H:W,lh=rot?W:H; /* the long and short sides as the reader sees them */
     const w=Math.max(260,Math.min(lw-96,(lh-92)*2,1400));el.style.width=w+"px";};
   fit();addEventListener("resize",fit);
@@ -220,8 +221,8 @@ function turnGestures(el,go){
     if(Math.abs(dx)<6&&Math.abs(dy)<6){const r=el.getBoundingClientRect();go(rot?(e.clientY>r.top+r.height/2?1:-1):(e.clientX>r.left+r.width/2?1:-1));}});
 }
 /* Read to me (Jian, Dec 23): a recorded voice reads the sample and the pages turn by themselves. The reader picks who reads.
-   Recordings: assets/voices/<book>/<voice>/NN.mp3, one file for each open pair of pages, counted from 00. They say the sample's own names.
-   VOICES: n = pairs of pages in the sample, quiet = pairs with a picture and no words. How to record another book: tools/voices/README.md */
+   Recordings: assets/voices/<book>/<voice>/NN.mp3, 00 = the closed cover, then one file for each open pair of pages from the title page on. They say the sample's own names.
+   VOICES: n = number of recordings and quiet pairs, quiet = pairs with a picture and no words. How to record another book: tools/voices/README.md */
 const VOICES={"keys-asleep":{n:19,quiet:[11]},
   "clang":{n:25,quiet:[]},
   "other-sock":{n:12,quiet:[]},
@@ -267,18 +268,26 @@ const VOICES={"keys-asleep":{n:19,quiet:[11]},
   "same-age":{n:22,quiet:[]},
   "stay-there":{n:23,quiet:[14]},
   "you-were-right":{n:17,quiet:[13]},
-  "kid-parade":{n:17,quiet:[10]},
+  "kid-parade":{n:18,quiet:[10]},
   "needs-something":{n:21,quiet:[14]},
   "applause":{n:26,quiet:[]},
   "step-over":{n:20,quiet:[]},
-  "has-feet":{n:22,quiet:[17]}};
+  "has-feet":{n:22,quiet:[17]},
+  "stork":{n:25,quiet:[10]},
+  "cant-find-shoe":{n:19,quiet:[]},
+  "doctor-now":{n:21,quiet:[]},
+  "except":{n:26,quiet:[20]},
+  "found-a-hand":{n:21,quiet:[]},
+  "youre-welcome":{n:19,quiet:[]}};
 let readStop=null; /* only one book reads at a time */
-/* o: base = folder of the recordings, at() = pair of pages now open, total() = how many there are, go(d) = turn, named() = are the names still the sample's */
+/* o: base = folder of the recordings, at() = pair of pages now open, total() = how many there are, go(d) = turn, named() = are the names still the sample's.
+   0 is the closed front cover, read by 00.mp3. 1 is the first opening, the name page, which nobody reads. From 2 on a recording is one number behind */
 function reader(el,id,o){
-  const B=VOICES[id];if(!B||!window.Audio||o.total()!==B.n)return null;
+  const B=VOICES[id];if(!B||!window.Audio||o.total()!==B.n+1)return null;
+  const end=B.n,rec=i=>i&&i-1,quiet=i=>i===1||i>1&&B.quiet.includes(rec(i));
   let on=false,timer=null,mine=false,clip="";
   const a=new Audio(),nxt=new Audio();a.preload=nxt.preload="none";
-  const src=i=>`${o.base}${id}/${String(i).padStart(2,"0")}.mp3`;
+  const src=i=>`${o.base}${id}/${String(rec(i)).padStart(2,"0")}.mp3`;
   const btn=document.createElement("button");btn.type="button";btn.className="hb-read";
   const bar=document.createElement("div");bar.className="hb-readers";
   const say=bar.appendChild(document.createElement("em"));
@@ -286,15 +295,15 @@ function reader(el,id,o){
     btn.innerHTML=`<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="${on?"M6 5h4v14H6zM14 5h4v14h-4z":"M7 4.5v15l12-7.5z"}" fill="currentColor"/></svg><b>${on?"Pause":"Read to me"}</b>`;
     say.textContent=o.named()?"":"It reads the sample's names.";say.hidden=!say.textContent;};
   const stop=()=>{if(on)stopMusic();on=false;clearTimeout(timer);a.pause();if(readStop===stop)readStop=null;draw();};
-  const next=wait=>{clearTimeout(timer);timer=setTimeout(()=>{if(!on)return;if(o.at()>=B.n-1){stop();return;}mine=true;o.go(1);mine=false;page(700);},wait);};
+  const next=wait=>{clearTimeout(timer);timer=setTimeout(()=>{if(!on)return;if(o.at()>=end){stop();return;}mine=true;o.go(1);mine=false;page(700);},wait);};
   /* the voice waits for the paper to settle */
   const page=wait=>{clearTimeout(timer);a.pause();music(id,true);const i=o.at();
-    if(i+1<B.n&&!B.quiet.includes(i+1)){nxt.preload="auto";nxt.src=src(i+1);}
-    if(B.quiet.includes(i)){next(3200);return;}
+    const j=i?i+1:2;if(j<=end&&!quiet(j)){nxt.preload="auto";nxt.src=src(j);}
+    if(quiet(i)){next(i===1?2200:3200);return;}
     a.src=clip=src(i);const play=()=>{if(on)a.play().catch(e=>{if(e.name!=="AbortError")stop();});};
     if(wait)timer=setTimeout(play,wait);else play();};
   a.onended=()=>next(650);a.onerror=()=>{if(on)stop();};
-  const start=()=>{if(readStop)readStop();readStop=stop;on=true;wake();draw();if(o.at()>=B.n-1){mine=true;o.go(1-B.n);mine=false;}page(0);};
+  const start=()=>{if(readStop)readStop();readStop=stop;on=true;wake();draw();if(o.at()>=end){mine=true;o.go(-end);mine=false;}page(0);};
   /* paused in the middle of a page: carry on from the same word */
   btn.onclick=()=>{if(on){stop();return;}if(clip===src(o.at())&&a.currentTime>0&&!a.ended){if(readStop)readStop();readStop=stop;on=true;wake();music(id,true);draw();a.play().catch(stop);}else start();};
   document.addEventListener("visibilitychange",()=>{if(document.hidden&&on)stop();});

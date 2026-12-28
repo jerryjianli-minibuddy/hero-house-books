@@ -1,16 +1,19 @@
 """The pages of You're Welcome, {Kid}: cut-out monsters (stickers with a white edge) on flat colors, and a frame for each family photo.
 
-    python3 youre-welcome.py <stickers dir> <wide pictures dir> <out dir> [page width in px, 1100 for the site, 2625 for print] [Bricolage Grotesque Bold as .ttf]
+    python3 youre-welcome.py <stickers dir> <wide pictures dir> <out dir> [page width in px, 1100 for the site, 2625 for print] [Bricolage Grotesque Bold as .ttf] [folder with the child's poses]
 
+The child (Jian, Dec 28: "There should be a holder for the kids head, using head crop"): a drawn body with a blank egg, laid on a page like a sticker. kid.py takes the egg out and opens the skin; the numbers for gifts.js are printed at the end.
 Places are in 800ths of a page. The printer cuts 12 of them off every side, so a sticker that isn't meant to run off the page stays 28 away from it. A photo page is made twice: `p3.webp`, what prints when there is no photo, and `p3-fr.webp`, the page with a
 hole in it that lies on top of the photo, so a monster can hold on to its edge. The photo's window and tilt for gifts.js are printed at the end."""
-import os, sys
+import json, os, sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ST, WIDE, OUT = sys.argv[1:4]
 PX = int(sys.argv[4]) if len(sys.argv) > 4 else 1100
 FONT = sys.argv[5]
 K = PX / 800
+KID = sys.argv[6]
+from kid import lay, lines
 os.makedirs(OUT, exist_ok=True)
 
 ORANGE, YELLOW, SKY, GREEN, PINK, CREAM, LILAC, GRAY = '#ff6b3d', '#ffd23f', '#8fd3e8', '#a9d96c', '#ffb3c7', '#fff8ea', '#cdb9f2', '#cdd8dd'
@@ -37,7 +40,7 @@ def save(im, name, alpha=False):
     im = im if alpha else im.convert('RGB'); im.save(f'{OUT}/{name}.webp', quality=88, method=4)
 
 WIN = {}
-def photo(name, color, snap, front, bare=()):
+def photo(name, color, snap, front, bare=None):
     """snap = x, y, w, h of the white print, its border, its tilt (counterclockwise)"""
     x, y, w, h, b, r = snap
     p = flat(color)
@@ -46,9 +49,10 @@ def photo(name, color, snap, front, bare=()):
     hole = box(x + b, y + b, w - 2 * b, h - 2 * b, r, None); p.putalpha(hole.point(lambda v: 255 - v))
     for s in front: sticker(p, *s)
     save(p, name + '-fr', True)
-    q = flat(color)
-    for s in bare: sticker(q, *s)
-    save(q, name)
+    if bare is not None:
+        q = flat(color)
+        for s in bare: sticker(q, *s)
+        save(q, name)
     e = 1.5 # the photo runs a little way under the white border, so no gap can show
     WIN[name] = dict(win=[round(v / 8, 2) for v in (x + b - e, y + b - e, w - 2 * b + 2 * e, h - 2 * b + 2 * e)], tilt=-r, ratio=round((w - 2 * b) / (h - 2 * b), 3), inch=round((w - 2 * b) / 800 * 8.75, 1))
 
@@ -58,34 +62,73 @@ def page(name, color, items, before=None):
     for s in items: sticker(p, *s)
     save(p, name)
 
+KIDS = {}
+def child(p, name, pose, x, y, h, after=(), flip=False, big=1.18):
+    """the child on the finished page p: x = the middle of the egg, y = the soles, h = head to shoe, in 800ths. White edge around the body only: the cut-out head brings its own"""
+    im, meta, top_ = lay(p, f'{KID}/{pose}.png', x * K, y * K, h * K, rim=7 * K, flip=flip, big=big)
+    for s_ in after: sticker(im, *s_)
+    im.save(f'{OUT}/{name}.webp', quality=88, method=4); KIDS[name] = meta
+    if top_: top_.save(f'{OUT}/{name}-top.webp', quality=88, method=4)
+def ground(color, items, before=None):
+    p = flat(color)
+    if before: before(ImageDraw.Draw(p))
+    for s in items: sticker(p, *s)
+    return p
+
 # the cover's outer 60 fold around the board, so its monsters stay 80 away from the edge
-photo('cover', ORANGE, (240, 262, 297, 306, 13, 3), [('side', 496, 291, 148, False, 3), ('push', 278, 529, 221), ('boss', 83, 367, 171, True), ('peep', 530, 520, 148), ('jump', 94, 543, 148)])
-page('p1', SKY, [('bow', 40, 100, 280), ('list', 335, 80, 245), ('fshrug', 60, 480, 270), ('wavepip', 375, 505, 170), ('side', 572, 330, 194, True)], lambda d: (d.rectangle((718 * K, 0, PX, PX), fill='#fff8ea'), d.rectangle((714 * K, 0, 719 * K, PX), fill='#2a2320')))
-page('p2', YELLOW, [('ceil', 205, 62, 390)], lambda d: (d.rectangle((0, 0, PX, 74 * K), fill='#fff8ea'), d.rectangle((0, 74 * K, PX, 80 * K), fill='#2a2320')))
+child(ground(ORANGE, [('side', 545, 300, 148, False, 3), ('proud', 76, 552, 160), ('boss', 78, 392, 150, True), ('peep', 560, 548, 145), ('jump', 236, 610, 96)]), 'cover', 'proud', 400, 705, 410, big=1.12)
+def through(p, box):
+    """a drawn wall or ceiling line runs on behind a hand: the white rim of the sticker doesn't cut it, only the figure itself does"""
+    x0, y0, x1, y1 = [round(v * K) for v in box]; q = p.crop((x0, y0, x1, y1)).convert('RGB'); r, g, b = q.split(); span = ImageChops.subtract(ImageChops.lighter(ImageChops.lighter(r, g), b), ImageChops.darker(ImageChops.darker(r, g), b)); m = span.point(lambda v: max(0, min(255, (58 - v) * 12)))
+    p.paste(Image.new('RGBA', q.size, '#2a2320'), (x0, y0), m)
+p = flat(SKY); d = ImageDraw.Draw(p); d.rectangle((718 * K, 0, PX, PX), fill='#fff8ea'); d.rectangle((714 * K, 0, 719 * K, PX), fill='#2a2320')
+for s in [('bow', 40, 70, 280), ('list', 335, 50, 245), ('fshrug', 60, 440, 262), ('wavepip', 375, 462, 166), ('side', 572, 290, 194, True)]: sticker(p, *s)
+through(p, (714, 270, 719, 690)); save(p, 'p1')
+p = flat(YELLOW); d = ImageDraw.Draw(p); d.rectangle((0, 0, PX, round(74 * K) - 1), fill='#fff8ea'); d.rectangle((0, round(74 * K), PX, round(80 * K) - 1), fill='#2a2320'); sticker(p, 'ceil', 70, 62, 390); through(p, (45, 74, 485, 80)); child(p, 'p2', 'tall', 610, 712, 520, flip=True)
+# the back cover: Lou leans in from behind a wall, the others have come along. The logo stands at 508 to 610, 610 to 670, so nobody is there. The outer 60 fold around the board
+p = flat(ORANGE); d = ImageDraw.Draw(p); d.rectangle((664 * K, 0, PX, PX), fill='#fff8ea'); d.rectangle((660 * K, 0, 665 * K, PX), fill='#2a2320')
+for s in [('side', 522, 262, 190, True), ('peep', 98, 186, 128), ('boss', 84, 352, 165, True), ('proud', 84, 548, 165), ('jump', 412, 622, 92)]: sticker(p, *s)
+through(p, (660, 240, 665, 660)); child(p, 'back', 'wave-right', 360, 715, 380)
 page('t3', GREEN, [('late', 420, 500, 290)])
-photo('p3', GREEN, (120, 60, 560, 620, 16, -1.5), [('whistle', 28, 520, 212), ('jump', 562, 540, 196, False, -6)], [('boss', 60, 300, 400), ('jump', 460, 130, 280)])
-photo('p4', SKY, (70, 70, 560, 620, 16, 1.5), [('side', 575, 190, 186, False, 1.5), ('boss', 28, 560, 212, True)], [('lookup', 450, 110, 250), ('whistle', 60, 330, 370)])
+photo('p3', GREEN, (120, 60, 560, 620, 16, -1.5), [('whistle', 28, 520, 212), ('jump', 562, 540, 196, False, -6)])
+for n, pose in (('p3', 'jump'), ('p3-bike', 'bike')): child(ground(GREEN, [('boss', 50, 120, 215, True), ('jump', 590, 90, 160)]), n, pose, 400, 695, 505)
+photo('p4', SKY, (70, 70, 560, 620, 16, 1.5), [('side', 575, 190, 186, False, 1.5), ('boss', 28, 560, 212, True)])
+child(ground(SKY, [('lookup', 590, 330, 150), ('whistle', 45, 460, 215, True)]), 'p4', 'stool', 400, 700, 545)
 page('t4', SKY, [('hat', 60, 480, 240), ('bow', 300, 490, 250), ('hide', 565, 510, 200)])
-page('p5', ORANGE, [('shoes', 120, 130, 570)], lambda d: (d.ellipse((150 * K, 560 * K, 285 * K, 590 * K), fill='#8fd3e8'), d.ellipse((540 * K, 565 * K, 675 * K, 595 * K), fill='#8fd3e8')))
+def puddles(d):
+    """under each dripping shoe, drawn like the stickers: white rim, ink line, a light"""
+    for cx, cy in ((116, 640), (404, 640)):
+        for grow, c in ((13, '#ffffff'), (5, '#1b1a1f'), (0, '#8fd3e8')): d.ellipse(((cx - 44 - grow) * K, (cy - 17 - grow) * K, (cx + 44 + grow) * K, (cy + 17 + grow) * K), fill=c)
+        d.arc(((cx - 31) * K, (cy - 9) * K, (cx + 28) * K, (cy + 12) * K), 185, 265, fill='#ffffff', width=max(1, round(3 * K)))
+def smooth(draw, color):
+    """drawn at four times the size, so round lines have no steps"""
+    global K; k = K; K = k * 4; big = Image.new('RGBA', (PX * 4, PX * 4), color); draw(ImageDraw.Draw(big)); K = k; return big.resize((PX, PX), Image.LANCZOS)
+p = smooth(puddles, ORANGE); sticker(p, 'shoes', 60, 268, 400); child(p, 'p5', 'small-shoe', 608, 690, 450)
 page('t6', LILAC, [('full', 200, 480, 470)])
-photo('p6', LILAC, (130, 95, 550, 550, 16, 1.5), [('peep', 28, 540, 194), ('me', 596, 520, 175)], [('peep', 270, 130, 420), ('me', 60, 500, 190)])
-photo('p7', PINK, (50, 80, 520, 600, 16, -1.5), [('rope', 548, 290, 224, True)], [('hug', 215, 110, 390)])
+photo('p6', LILAC, (130, 95, 550, 550, 16, 1.5), [('peep', 28, 540, 194), ('me', 596, 520, 175)])
+for n, pose in (('p6', 'fork'), ('p6-soup', 'bowl')): child(ground(LILAC, [('peep', 45, 380, 240), ('me', 600, 500, 160)]), n, pose, 440, 695, 510)
+photo('p7', PINK, (50, 80, 520, 600, 16, -1.5), [('rope', 548, 290, 224, True)])
+child(ground(PINK, [('hug-2', 60, 170, 330)]), 'p7', 'arms-open', 575, 712, 480)
 page('t7', PINK, [('whistle', 90, 490, 240, True), ('jump', 480, 510, 230)])
-photo('p9', GRAY, (170, 45, 460, 470, 16, 0), [('sit', 128, 478, 545)], [('sit', 60, 260, 680)])
-photo('p10', YELLOW, (100, 40, 545, 665, 16, 1.5), [('jump', 572, 170, 200), ('boss', 28, 330, 196, True), ('push', 330, 575, 233)], [('push', 70, 395, 430), ('jump', 145, 105, 280), ('boss', 520, 210, 235)])
-photo('p10-pool', YELLOW, (100, 40, 545, 665, 16, 1.5), [('jump', 572, 170, 200), ('boss', 28, 330, 196, True), ('wave', 100, 560, 192)], [('wave', 170, 285, 420), ('jump', 500, 60, 220), ('boss', 60, 60, 230, True)])
+photo('p9', GRAY, (170, 45, 460, 470, 16, 0), [('sit', 128, 478, 545)])
+child(ground(GRAY, [('sit', 45, 350, 500)]), 'p9', 'sit-knees', 640, 598, 380)
+photo('p10', YELLOW, (100, 40, 545, 665, 16, 1.5), [('jump', 572, 170, 200), ('boss', 28, 330, 196, True), ('push', 330, 575, 233)])
+child(ground(YELLOW, [('push', 45, 480, 290), ('jump', 60, 70, 190), ('boss', 585, 330, 185)]), 'p10', 'jump', 440, 700, 520)
+photo('p10-pool', YELLOW, (100, 40, 545, 665, 16, 1.5), [('jump', 572, 170, 200), ('boss', 28, 330, 196, True), ('wave', 100, 560, 192)])
+child(ground(YELLOW, [('wave', 40, 420, 330), ('jump', 60, 60, 170), ('boss', 610, 400, 165)]), 'p10-pool', 'pool', 470, 560, 450)
 page('p11', CREAM, [('list', 90, 486, 255), ('me', 490, 500, 190)])
 page('p12', CREAM, [('proud', 90, 470, 240), ('lookup', 530, 454, 145)])
 page('p13', SKY, [('mshrug', 40, 60, 330), ('hide', 450, 70, 290), ('yell', 40, 440, 290), ('lookup', 370, 400, 165), ('innocent', 560, 480, 160)])
 page('p13-pool', SKY, [('mshrug', 40, 60, 330), ('hide', 450, 70, 290), ('yell', 40, 440, 290), ('lookup', 350, 400, 165), ('ring', 525, 500, 235)])
 photo('p14', CREAM, (110, 45, 581, 709, 18, 0), [])
-page('p16', GREEN, [('hatoff', 80, 190, 300), ('hug', 430, 200, 290)])
+child(flat(CREAM), 'p14', 'proud', 400, 748, 645, big=1.12)
+child(ground(GREEN, [('hatoff-2', 50, 430, 180), ('hug-2', 545, 300, 215)]), 'p16', 'arms-open', 385, 712, 470)
 photo('p17', ORANGE, (110, 60, 560, 640, 16, -1.5), [])
 # without a photo the last picture is their new age, in the same white print
-for n in range(1, 11):
+for n in [int(v) for v in os.environ.get("AGES", "1 2 3 4 5 6 7 8 9 10").split()]:
     p = flat(ORANGE); p.paste(Image.new('RGBA', p.size, '#ffffff'), (0, 0), box(110, 60, 560, 640, -1.5, None)); p.paste(Image.new('RGBA', p.size, YELLOW), (0, 0), box(126, 76, 528, 608, -1.5, None))
     f = ImageFont.truetype(FONT, round((430 if n < 10 else 360) * K)); t = Image.new('L', p.size, 0); ImageDraw.Draw(t).text((390 * K, 380 * K), str(n), 255, f, 'mm'); t = t.rotate(-1.5, Image.BICUBIC, center=(390 * K, 380 * K))
-    p.paste(Image.new('RGBA', p.size, '#1b1a1f'), (0, 0), t); save(p, f'p17-{n}')
+    p.paste(Image.new('RGBA', p.size, '#1b1a1f'), (0, 0), t); child(p, f'p17-{n}', 'wave-left', 610, 750, 400)
 page('t17', ORANGE, [('bye', 206, 458, 372)])
 for n in ('nap', 'row'):
     im = Image.open(f'{WIDE}/{n}.png').convert('RGB'); im = im.resize((PX * 2, PX), Image.LANCZOS)
@@ -95,3 +138,4 @@ for n in ('nap', 'row'):
         ground = Image.new('RGB', (PX * 2, PX), red); ground.paste(im, ((PX * 2 - w) // 2, PX - h), far); im = ground
     im.save(f'{OUT}/{n}.webp', quality=86, method=4)
 for k, v in WIN.items(): print(k, v)
+print(lines({('p17' if k == 'p17-6' else k): v for k, v in KIDS.items() if k == 'p17-6' or not k.startswith('p17')}))

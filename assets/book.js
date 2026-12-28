@@ -268,20 +268,23 @@ function trimmed(book,o,own){const all=book.spreads,only=s=>s.every(p=>p.t==="no
   for(let i=all.length-1;i>0&&have-2>=need;i--)if(only(all[i])){out.add(i);have-=2;}
   let n=0;return Object.assign({},book,{notePages:have,spreads:all.filter((_,i)=>!out.has(i)).map(s=>s.map(p=>p.t==="notes"?Object.assign({},p,{n:n++}):p))});}
 /* plan = which pages each edition has (Look How Far: a page or half a page for each school year). The finished example always shows the longest one. */
-const planned=new Map(),shape=(book,o,own)=>{if(book.team&&window.HHTeam)return HHTeam.shape(book,o,own);if(book.versions)return versioned(book,o);if(book.trim&&own&&own.real)return trimmed(book,o,own);const l=book.plan&&own&&own.real&&book.plan[o.Stage];if(!l)return book;
+const planned=new Map(),planShape=(book,o,own)=>{if(book.team&&window.HHTeam)return HHTeam.shape(book,o,own);if(book.versions)return versioned(book,o);if(book.trim&&own&&own.real)return trimmed(book,o,own);const l=book.plan&&own&&own.real&&book.plan[o.Stage];if(!l)return book;
   const k=book.title+o.Stage;if(!planned.has(k))planned.set(k,Object.assign({},book,{spreads:l.map(i=>book.spreads[i])}));return planned.get(k);};
 function pageHtml(p,o,ctx,side){if(ctx.book.team)return HHTeam.pageHtml(p,o,ctx,side);let f=ctx.book.pages&&ctx.book.pages[p.t]||T[p.t]||T.note;if(ctx.book.memory&&M[p.t]){f=M[p.t];ctx=Object.assign({},ctx,{own:Object.assign({},ctx.own||noOwn,{print:!!ctx.own&&printing()})});}
   return `<div class="hb-pg ${side} t-${p.t}">${f(p,o,ctx)}</div>`;}
-function spreadHtml(book,i,o,ctx){const s=book.spreads[i];return `<div class="hb-spread${i===0?" is-cover":""}">${pageHtml(s[0],o,ctx,"l")}${pageHtml(s[1],o,ctx,"r")}</div>`;}
+function spreadHtml(book,i,o,ctx){const s=book.spreads[i];return `<div class="hb-spread${i===0||s.shut?" is-cover":""}${s.shut?" is-back":""}${book.shut&&(i===0||s.shut)?" alone":""}">${pageHtml(s[0],o,ctx,"l")}${pageHtml(s[1],o,ctx,"r")}</div>`;}
 /* face: page 1 sits alone on the right, as in the printed book (the art book from a family's own pieces) */
-const label=(i,book)=>i===0?(es()?"Portada":"Cover"):book&&book.face?i===1||i===book.spreads.length-1&&book.count%2===0?`${es()?"Página":"Page"} ${i===1?1:book.count}`:es()?`Páginas ${i*2-2} y ${i*2-1}`:`Pages ${i*2-2} and ${i*2-1}`:es()?`Páginas ${i*2-1} y ${i*2}`:`Pages ${i*2-1} and ${i*2}`;
+const label=(i,book)=>book&&book.spreads[i]&&book.spreads[i].shut?(es()?"Contraportada":"Back cover"):i===0?(es()?"Portada":book&&book.shut?"Front cover":"Cover"):book&&book.face?i===1||i===book.spreads.length-1-(book.shut||0)&&book.count%2===0?`${es()?"Página":"Page"} ${i===1?1:book.count}`:es()?`Páginas ${i*2-2} y ${i*2-1}`:`Pages ${i*2-2} and ${i*2-1}`:es()?`Páginas ${i*2-1} y ${i*2}`:`Pages ${i*2-1} and ${i*2}`;
 
 /* ---------- viewer ---------- */
 function mount(el,opt){
+  /* a book with a drawn back cover lies on the table like the printed one (Jian, Dec 28: "what's actually on the left page?"): closed, the front cover alone; the white inside of the
+     cover across from page 1; all pages as they print, two by two; the last page and the white inside of the back; the back cover alone */
+  const shape=(b,v,w)=>{const s=planShape(b,v,w);return window.HHTeam&&HHTeam.shut(s,v)?Object.assign({},s,{shut:1,face:true,count:s.spreads.length*2,spreads:[s.spreads[0],[{t:"inside"},{t:"first"}],...s.spreads.slice(1),[{t:"colo"},{t:"inside"}],Object.assign([...s.spreads[0]],{shut:true})]}):s;};
   let book=shape(opt.book,opt.vars(),opt.own),n=book.spreads.length;
   const ctx={book,base:opt.base,photos:[],drawing:null,ded:null,own:opt.own||null};
   const styles=book.styles||STYLES;let i=0,o=opt.vars(),style=styles.some(s=>s[0]===opt.style)?opt.style:styles[0][0];ctx.style=style;
-  const jumps=()=>book.spreads.map((_,k)=>`<button type="button" data-i="${k}">${k===0?(es()?"Portada":"Cover"):book.face?Math.max(1,k*2-2):k*2-1}</button>`).join("");
+  const jumps=()=>book.spreads.map((_,k)=>`<button type="button" data-i="${k}">${k===0?(es()?"Portada":"Cover"):book.spreads[k].shut?(es()?"Contraportada":"Back"):book.face?Math.max(1,k*2-2):k*2-1}</button>`).join("");
   el.classList.add("hb");
   el.innerHTML=`<div class="hb-stage" tabindex="0" aria-roledescription="book" aria-label="Sample book, use the arrow keys to turn pages"><div class="hb-book hb-${style}" aria-live="polite"></div>
     <button type="button" class="look-nav prev" aria-label="Previous pages">&#8249;</button><button type="button" class="look-nav next" aria-label="Next pages">&#8250;</button></div>
@@ -301,7 +304,7 @@ function mount(el,opt){
   function show(){setNote();pg.className=`hb-book hb-${style}`;
     if(one){const s=book.spreads[i],side=p===0?"r":(p%2?"l":"r");pg.innerHTML=`<div class="hb-spread one${p===0?" is-cover":""}">${pageHtml(p===0?s[1]:s[p%2?0:1],o,ctx,side)}</div>`;
       cnt.textContent=p===0?label(0):(es()?`Página ${p} de ${P-1}`:`Page ${p} of ${P-1}`);}
-    else{pg.innerHTML=spreadHtml(book,i,o,ctx);fit(pg);cnt.textContent=i===0?label(0):`${label(i,book)} ${es()?"de":"of"} ${book.face?book.count:n*2-2}`;}
+    else{pg.innerHTML=spreadHtml(book,i,o,ctx);fit(pg);cnt.textContent=i===0||book.spreads[i].shut?label(i,book):`${label(i,book)} ${es()?"de":"of"} ${book.face?book.count:n*2-2}`;}
     jump.forEach((b,k)=>b.setAttribute("aria-current",k===i?"true":"false"));if(opt.onShow)opt.onShow(i);}
   const pages=()=>{const sp=pg.querySelector(".hb-spread");return sp?[...sp.querySelectorAll(":scope > .hb-pg")]:[];};
   const anim=(old,fwd,instant)=>{if(instant||!window.HHMotion)return;const sp=pg.querySelector(".hb-spread");if(!sp)return;
@@ -334,5 +337,5 @@ function mount(el,opt){
     reset(){ctx.photos.forEach(u=>u&&URL.revokeObjectURL(u));ctx.photos=[];if(ctx.drawing)URL.revokeObjectURL(ctx.drawing);ctx.drawing=null;show();}
   };
 }
-window.HHBook={shape,spots,fit,mount,spreadHtml,pageHtml,STYLES,label};
+window.HHBook={shape:planShape,spots,fit,mount,spreadHtml,pageHtml,STYLES,label};
 })();

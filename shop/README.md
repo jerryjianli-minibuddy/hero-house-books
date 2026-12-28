@@ -17,6 +17,7 @@ The site stays the plain files in this repository. This folder adds the part tha
 |---|---|
 | `config.json` | the books on sale, which extras, shipping and the extra-book discount. The build stops if they differ from the site's. |
 | `build.mjs demo` / `live` | makes `dist/` and `src/books.json` (prices, from `assets/gifts.js`). `live` refuses to build while any page still talks about a test site. |
+| `seo.mjs` | what search engines and AI assistants read: the words of every book in the page itself, and in the live shop the sitemap, product data and product list. Only books in `sell` and pages in `find` (config.json) can be found; everything else stays hidden. Check: `node test/seo.mjs`. |
 | `src/` | the service. `price.js`, `stripe.js`, `mail.js`, `worker.js` |
 | `pages/` | the cart, the customer's order page and `orders.html` |
 | `orders.mjs` | Claude's side of an order. Needs `SHOP_URL` and `SHOP_KEY` in the environment |
@@ -24,6 +25,15 @@ The site stays the plain files in this repository. This folder adds the part tha
 ## A copy for another address
 
 With two or more copies of a book, the customer can send some of them to other addresses (`send` on the book, checked in `src/send.js`). Each address is one more box and one more shipping (`ship` in `config.json`), also when the order ships free; two books for the same address count once. The address is typed in our own cart, because Stripe's page asks for only one. It shows on the customer's order page and on `orders.html`, and `orders.mjs pull` writes `boxes.txt`: which copies go in which box. Order one shipment per box, and give `shipped` one tracking link for each. Extra addresses are deleted with the photos. Stripe Tax works out the tax from the buyer's address only: ask whoever does the taxes before `TAX` goes on.
+
+## A gift for somebody else's child
+
+A birthday book can be ordered without a photo (`start.html?gift=<id>&ask=1`, `assets/gift-link.js`). Such a book carries `ask:{from}`. After paying, the order's page shows a link for the parents (`gift.html`), and `src/gifts.js` takes in what they send.
+
+- The link's key is made from the order number and the place of the book in the order. It opens that one book, and shows no price, address or other book.
+- The parents can change names, words and photos. The book, the copies and the addresses stay as the giver paid for them.
+- They send once. After that, changes go through the giver's look at the pages.
+- Until the photo is in, `orders.mjs pull`, the page pictures and every status change stop, and the order list says it is waiting.
 
 ## One link for the whole team
 
@@ -50,6 +60,8 @@ These numbers are also written in `help.html` by `build.mjs`. Change both togeth
     node test/browser.mjs /tmp/t      # a whole order on a phone, while dev runs
     node test/address.mjs /tmp/a      # a copy for another address, phone and computer
     SHOP=https://chimney-books.chimneybooks.workers.dev node test/browser.mjs /tmp/t   # the same on the test shop
+    node test/browser3.mjs /tmp/g knock-knock   # a gift without a photo, the giver and the parents; add `desktop` for a computer
+    node test/books.mjs /tmp/b knock-knock coach-soccer   # any books, every question and photo filled in, up to paid; then orders.mjs pull and make. PLAYERS=24 for a big team, LINK=1 for the families' shared link
 
 ## Opening for real (each line needs Jian's yes)
 
@@ -60,5 +72,6 @@ These numbers are also written in `help.html` by `build.mjs`. Change both togeth
 5. Emails: `EMAIL` binding (`send_email` in `wrangler.jsonc`), `MAIL_FROM` (an address at chimneybooks.com), and the secret `OWNER_MAIL`, verified in Cloudflare as a destination address. `CUSTOMER_MAIL` to `on` needs Cloudflare's $5 plan; without it `orders.html` shows each email to send by hand.
 6. "Message us" (`contact.html`, `src/messages.js`): needs step 5, or the live shop refuses messages. Make a free Turnstile widget for the check that a person is writing, with `TURNSTILE_SITE` in `vars` and `TURNSTILE_KEY` as a secret. Messages also show at the end of `orders.html`; unsent ones are emailed again daily and all are deleted after 90 days (the number is also in `contact.html`).
 7. `MODE` to `live`, `SITE` to `https://chimneybooks.com`, `node build.mjs live`, deploy, then move the address.
+8. Being found: in Cloudflare's AI Crawl Control nothing may be blocked for Search. In Google Search Console and Bing Webmaster Tools, prove the address (a DNS record) and hand in `https://chimneybooks.com/sitemap.xml`. In Google Merchant Center, add `https://chimneybooks.com/products.xml` as a daily product file. OpenAI has a form for shops at chatgpt.com/merchants. The accounts are Jian's to open.
 
 The refund rules customers see are in `help.html#changes` (approved by Jian, Dec 25, 2026). By hand for now: cancel and refund an order whose pages nobody has answered for 30 days, and send store credit as a Stripe code for $5 or $10.

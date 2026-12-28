@@ -43,4 +43,11 @@ Softball uses the baseball bodies; only those that hold a ball have their own fi
 
 The third sheet (bodies 7 to 9, baseball 8 to 10) was prepared with `coach/players/tools/prep-third-sheets.py` before `cut.py`. Its heads were drawn smaller and its bodies bigger than on the first two sheets, so `px` and `head` in `BODIES` are computed to match them (`post-third-sheets.py`): a `head` that starts above 0 is right.
 
-The cover shows only the coach, no players. A tap there adds the coach's face ("Coach’s photo").
+## Covers, and one face on many pages (Dec 28, 2026)
+
+- Front: the coach alone with a trophy (`em`, `ew`), a cloth banner with the title, confetti. No players (Jian, Dec 27). A tap there adds the coach's face ("Coach’s photo"). Back: the whole team under a second banner with the coach's own words. Both halves stand on one picture of the sport's place (`front`, `squad` with `half`).
+- The title page has the coach with open arms (`fm`, `fw`). Banner and confetti (`banner`, `confetti`, `confetti2` = only the upper pieces, for the back) take the team's color through a mask, like the shirts.
+- In print one place picture runs over the whole sheet. Printing needs it larger: `<place>-cover.webp`, 4200 px wide (enlarger in the project files, `pictures-daily/tools/enlarge.py`). A new sport needs one.
+- Faces from the same photos are on the note, numbers, team, sign, ride, last and thank-you pages (`album0` in `assets/team.js`). Families give one photo per person.
+- The sample shows the book as it is printed: closed front cover, white inside of the cover, every page, white inside of the back, back cover (`mount` in `assets/book.js`).
+- The sheets were cut with `coach/players/tools/covers/` in the project files. Look at 5, 12 and 24 players after a change: `squad` with `top` and `low` makes everybody as big as fits between the banner and the ground.

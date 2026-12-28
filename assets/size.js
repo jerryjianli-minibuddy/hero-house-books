@@ -10,9 +10,14 @@ const LOW=226; /* where the bottom edge of the book is held */
 
 const cls=(first,g0)=>{const s=g0.sample;return `cv${first.img?"":" type"}${s.day&&s.coverInk!=="light"?" day":""}${s.look?" "+s.look:""} bk-${g0.id}`;};
 const title=(P,g,o)=>P.curly(P.fill(g.sample.title,o)).replace(/[\w’']+-[\w’']+/g,'<span style="white-space:nowrap">$&</span>');
+/* all layers of a drawn page: skin, picture, head, photos, badge */
+const boxOf=(P,g,o,f,base)=>{const b=new DOMParser().parseFromString(P.storyPage(g,o,f,base),"text/html").querySelector(".lay-box");return `<div class="cv-art">${b?b.innerHTML:""}</div>`;};
+/* the drawn back of the cover sheet, or nothing for a book without one (sample.back) */
+const back=(P,g,o,base,at)=>!g.sample.back?"":`<div class="back drawn" style="width:${at.width}in">${boxOf(P,g,o,P.backPage(g),base)}<div class="say" style="left:${at.wrap+.45}in;right:.45in;top:${at.wrap+.38}in"><p>${P.curly(P.fill(P.ES&&g.backEs||g.back,o))}</p></div><p class="m cb-logo" style="right:.5in;bottom:${at.wrap+.38}in">Chimney Books</p></div>`;
 /* the front of the cover sheet; at = {wrap, width} in inches: the paper that folds over the board, and the width with it */
-function front(P,g,g0,o,base,at){const f=g.sample.spreads[0][0],s=g0.sample,t=s.coverTitle?title(P,{sample:{title:s.coverTitle}},o):title(P,g,o);/* coverTitle: a name set large, with the rest of the title (coverBy) small below it */
-  const art=`${f.img?`<img src="${base}${P.fill(f.img,o)}.webp" alt="">`:""}${g.sample.coverHtml?P.curly(P.fill(g.sample.coverHtml,o)):""}${f.lay||f.tags||f.ph?[...new DOMParser().parseFromString(P.storyPage(g,o,f,base),"text/html").querySelectorAll(".lay,.ph-slot")].map(i=>i.outerHTML).join(""):""}${P.stick(g,o,base)}`,pd=s.coverPad;/* [width, top] in inches: a cover drawn right up to its edges is set smaller, and its mirror image fills the paper that folds over */
+function front(P,g,g0,o,base,at){const f0=g.sample.spreads[0][0],f=Object.assign({},f0,g.kids&&g.kids[P.fill(f0.img||"",o)]),s=g0.sample,t=s.coverTitle?title(P,{sample:{title:s.coverTitle}},o):title(P,g,o);/* coverTitle: a name set large, with the rest of the title (coverBy) small below it */
+  /* a cover with the child drawn in: everything on the page, in its order */
+  const art=f.kid?boxOf(P,g,o,f,base)+P.stick(g,o,base):`${f.img?`<img src="${base}${P.fill(f.img,o)}.webp" alt="">`:""}${g.sample.coverHtml?P.curly(P.fill(g.sample.coverHtml,o)):""}${f.lay||f.tags||f.ph?[...new DOMParser().parseFromString(P.storyPage(g,o,f,base),"text/html").querySelectorAll(".lay,.ph-slot")].map(i=>i.outerHTML).join(""):""}${P.stick(g,o,base)}`,pd=s.coverPad;/* [width, top] in inches: a cover drawn right up to its edges is set smaller, and its mirror image fills the paper that folds over */
   const tile=(x,y)=>`<div style="position:absolute;left:${x*pd[0]}in;top:${pd[1]+y*pd[0]}in;width:${pd[0]+.01}in;height:${pd[0]+.01}in;transform:scale(${x?-1:1},${y?-1:1})">${art}</div>`;
   return `<div class="front" style="width:${at.width}in">${pd?[[1,-1],[0,-1],[1,1],[0,1],[1,0],[0,0]].map(t=>tile(...t)).join(""):art}<h1 style="left:.5in;right:${at.wrap+.5}in;top:${at.wrap+(s.coverBy?.38:.55)}in">${g.sample.dim?t.replace(g.sample.dim,`<span class="dim">${g.sample.dim}</span>`):t}${s.coverBy?`<small>${P.fill(s.coverBy,o)}</small>`:""}</h1></div>`;}
 /* the pictures keep the top of the cover clear for two full-size lines, so a longer title gets smaller letters instead of running over the art. True when the title is so long that somebody should look. */
@@ -49,5 +54,5 @@ function mount(el,g,given){
   new ResizeObserver(()=>fit()).observe(el);draw();if(document.fonts)document.fonts.ready.then(draw);
   return {update(ng){given=ng;draw();},edition(on){heir=on;draw();}};
 }
-window.HHSize={cls,title,front,fitTitle,mount};
+window.HHSize={cls,title,front,back,fitTitle,mount};
 })();

@@ -2832,6 +2832,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-has-a-dragon.big-words .spread .page p.td-k.td-k.tg{font-size:1.8em;white-space:nowrap}.bk-has-a-dragon.big-words .spread .page p.td-k{font:800 1.9em/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;margin:.08em 0}
 .bk-has-a-dragon .ta{color:#c0281f}.bk-has-a-dragon .tb{color:#1f5d9e}.bk-has-a-dragon .tc{color:#23733a}.bk-has-a-dragon .tg{color:#a8541a}
 .bk-has-a-dragon.big-words .spread .page p.td-small.td-small{font-size:.68em}.bk-has-a-dragon.big-words .spread .page p.td-loud.td-loud{font-size:1.4em;font-weight:600;line-height:1.05}
+.bk-has-a-dragon .page.td-w.td-long.td-long{gap:.26em;padding-left:3.7%;padding-right:2.4%}.bk-has-a-dragon .page.td-w.td-long p{line-height:1.1}
 .bk-has-a-dragon.big-words .page.img-page .wt{font-size:calc(4.75cqi*var(--fit,1));color:#2b2a33;text-shadow:none}
 .ppg.big-words.bk-has-a-dragon .spread .page.img-page .wt{font-size:calc(.805in*var(--fit,1))}
 .bk-has-a-dragon .page.wide-l .wt.at-t{top:9%;left:9%;right:12%;text-align:left}.bk-has-a-dragon .page.wide-r .wt.at-t{top:6%;left:12%;right:9%;text-align:left}.bk-has-a-dragon .page.wide-r:has(img[src*="/p10"]) .wt.at-t{right:21%}.bk-has-a-dragon .page .wt p{line-height:1.19}

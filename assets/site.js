@@ -743,12 +743,15 @@ const endUsed=g=>!!(g.end&&window.HHPhotos&&(HHPhotos.get(g.end.k)||HHPhotos.wor
 const endPage=(g,o,p,base)=>p.end==="photo"?`<div class="page ph-full">${photoFrame(g,g.end.k,base,"")}</div>`:`<div class="page end-note"><h4>${curly(fill(L(g.end.title,g.end.titleEs),o))}</h4><p>${curly(wordsHtml(g,o,g.end.k))}</p></div>`;
 /* a type-only cover with the family's photo stuck on it (stick:true, spot "front"). In print without a photo there is no frame, and the cover is only its title. */
 const stick=(g,o,base)=>{const f=g.sample.stick?photoFrame(g,"front",base,"",o):"";return f&&`<div class="cv-stick">${f}</div>`;};
+/* the round badge on a birthday cover, so everybody sees what the book is for (Jian, Dec 28): bday = [x, y, radius in hundredths of the cover, color, words, number] */
+function bdayBadge(g,p){if(!p.bday)return "";const [x,y,r,bg,ink,num]=p.bday,n=g.fit.ages[0],th=n===1?"st":n===2?"nd":n===3?"rd":"th",wide=n>9,t=(w,ty,z,c,tx=0,at="middle")=>`<text x="${tx}" y="${ty}" font-size="${z}" text-anchor="${at}" fill="${c}">${w}</text>`;
+  return `<svg class="lay bday" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Happy ${n}${th} birthday"><g transform="translate(${x} ${y}) rotate(-7) scale(${r/100})"><circle r="100" fill="${bg}"/>${t("Happy",-51,28,ink)}${t(n,40,wide?106:122,num,-9)}${t(th,-14,33,num,wide?41:n===1?12:25,"start")}${t("birthday",71,28,ink)}</g></svg>`;}
 function storyPage(g,o,p,base){if(p.part!==undefined&&g.parts)return storyPage(partsOf(g)[p.part].g,o.PV[p.part],Object.assign({},p,{part:undefined}),partBase(g,p,base));if(p.ded)return dedPage(g,o,base);if(p.end)return endPage(g,o,p,base);
   const im=p.img?`<img src="${base}${fill(p.img,o)}.webp" alt="" decoding="async">`:"",
   words=p.img&&p.html?`<div class="wt at-${p.at||"t"}${p.ink==="light"?" lt":""}">${storyHtml(g,o,p.html,base)}</div>`:"",
   cls=`page art-page img-page${p.wide?" wide-"+p.wide:""}${words?" has-wt":""}`;
   if(g.draft&&!g.drawn&&p.img&&!window.ORDER)return `<div class="page pic-todo">${words?storyHtml(g,o,p.html,base):`<p>Picture to come</p>`}</div>`;
-  if(p.lay||p.tags||p.ph||p.on)return `<div class="${cls}"><div class="lay-box">${im}${layOn(p.on,p,base,o,g)}${p.lay?storyLays(g,o,p,base).map(u=>`<img class="lay" src="${u}" alt="">`).join(""):""}${storyTags(o,p,g)}${photoLay(g,p,base,o)}${layOn(p.over,p,base,o,g)}</div>${words}</div>`;
+  if(p.lay||p.tags||p.ph||p.on)return `<div class="${cls}"><div class="lay-box">${im}${layOn(p.on,p,base,o,g)}${p.lay?storyLays(g,o,p,base).map(u=>`<img class="lay" src="${u}" alt="">`).join(""):""}${storyTags(o,p,g)}${photoLay(g,p,base,o)}${layOn(p.over,p,base,o,g)}${bdayBadge(g,p)}</div>${words}</div>`;
   if(p.img)return `<div class="${cls}">${im}${words}</div>`;
   if(p.art)return `<div class="page art-page">${art(fill(p.art,o),p.arg?p.arg.replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m):undefined)}</div>`;
   /* the title page carries the publisher's name at its foot (Jian, Dec 25: books are credited to Chimney Books only). The style sheet writes it, so the voice doesn't read it. */
@@ -1534,7 +1537,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12280824",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12280828",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1545,7 +1548,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12280824`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12280828`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

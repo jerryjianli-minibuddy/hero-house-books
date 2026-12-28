@@ -190,7 +190,8 @@ function openFull(el){
   const x=document.createElement("button");x.type="button";x.className="hb-fs-x";x.setAttribute("aria-label","Close full screen");x.innerHTML="&times;";
   document.body.append(back);back.append(el);el.classList.add("hb-fs");back.append(x);
   document.documentElement.classList.add("hb-fs-on");
-  const fit=()=>{const W=innerWidth,H=innerHeight,rot=H>W*1.15;back.classList.toggle("rot",rot);el.classList.toggle("rot",rot);
+  /* the phone may answer "turn sideways" only after the reader has closed the book: then nothing may be sized any more, or the book stayed wider than its page (Dec 28) */
+  const fit=()=>{if(!back.isConnected)return;const W=innerWidth,H=innerHeight,rot=H>W*1.15;back.classList.toggle("rot",rot);el.classList.toggle("rot",rot);
     const lw=rot?H:W,lh=rot?W:H; /* the long and short sides as the reader sees them */
     const w=Math.max(260,Math.min(lw-96,(lh-92)*2,1400));el.style.width=w+"px";};
   fit();addEventListener("resize",fit);

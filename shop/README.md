@@ -51,6 +51,7 @@ These numbers are also written in `help.html` by `build.mjs`. Change both togeth
     node test/browser.mjs /tmp/t      # a whole order on a phone, while dev runs
     node test/address.mjs /tmp/a      # a copy for another address, phone and computer
     SHOP=https://chimney-books.chimneybooks.workers.dev node test/browser.mjs /tmp/t   # the same on the test shop
+    node test/books.mjs /tmp/b knock-knock coach-soccer   # any books, every question and photo filled in, up to paid; then orders.mjs pull and make. PLAYERS=24 for a big team, LINK=1 for the families' shared link
 
 ## Opening for real (each line needs Jian's yes)
 

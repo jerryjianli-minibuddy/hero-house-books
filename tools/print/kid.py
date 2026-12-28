@@ -39,10 +39,11 @@ def kid(o, k, seed, skin=None):
         x0, x1 = span.start + hole[0] - r(5), span.start + hole[-1] + r(6); out[row - r(34):row, x0:x1] = out[row, x0:x1]
     return out.clip(0, 255).astype(np.uint8), [*(float(v) for v in (box[0] / W, box[1] / H, box[2] / W, box[3] / H))], tone
 
-def hands(im, o, k, b):
-    """Hands that are up beside the head belong in front of big hair. im, b: what kid() gave. Returns the layer (only the arms, RGBA) and their shape as an SVG path in hundredths of the page, for kidTop in gifts.js: the skin color lies in that shape. None when no hand is up"""
+def hands(im, o, k, b, air=None):
+    """Hands that are up beside the head belong in front of big hair. im, b: what kid() gave. Returns the layer (only the arms, RGBA) and their shape as an SVG path in hundredths of the page, for kidTop in gifts.js: the skin color lies in that shape. None when no hand is up. air = where nothing is drawn at all: the inside of a strap that hangs from a hand stays open"""
     H, W = k.shape[:2]; u = H / 1408; x0, y0, x1, y1 = b[0] * W, b[1] * H, b[2] * W, b[3] * H; e = y1 - y0; r = lambda v: max(1, round(v * u))
     d = N.binary_opening(np.abs(k.astype(int) - o).max(2) > 14, iterations=r(1)); lab, _ = N.label(N.binary_dilation(d, iterations=r(2))); d = N.binary_fill_holes(d & (lab == lab[round((y0 + y1) / 2), round((x0 + x1) / 2)]))
+    if air is not None: lab, n = N.label(d & air); size = N.sum(lab > 0, lab, range(n + 1)); inner = np.isin(lab, [i for i in range(1, n + 1) if size[i] > 120 * u * u and not (N.binary_dilation(lab == i, iterations=2) & ~d).any()]); d &= ~N.binary_dilation(inner, iterations=r(1))
     # the arm down to the shoulder, all of it outside the face: hair falls behind it, and ends at its line, never at a straight cut
     Y, X = np.mgrid[:H, :W]; g = .06 * e; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; w = x1 - x0; face = ((X - cx) / (.56 * w)) ** 2 + ((Y - cy) / (.57 * e)) ** 2 < 1
     m = d & ~face & (np.abs(X - cx) > .24 * w) & (Y < y1 + .9 * e) & (Y > y0 - .3 * e)
@@ -55,8 +56,10 @@ def hands(im, o, k, b):
     for i in range(1, n + 1):
         c = lab == i; ys = np.where(c)[0]
         if not (c & lift).any(): continue
-        keep |= c; q = cv2.approxPolyDP(max(cv2.findContours(N.binary_erosion(c, iterations=r(2)).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=len), 1.5 * u, True)[:, 0]
-        path.append('M' + 'L'.join(f'{x / H * 100:.2f} {y / H * 100:.2f}' for x, y in q) + 'Z')
+        keep |= c; t = N.binary_erosion(c, iterations=r(2)); l, m2 = N.label(t); t = l == 1 + int(np.argmax(N.sum(t, l, range(1, m2 + 1)))); part, tree = cv2.findContours(t.astype(np.uint8), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)  # a hole runs the other way round, so it stays open
+        for v, w4 in zip(part, tree[0]):
+            if w4[3] >= 0 and cv2.contourArea(v) < 100 * u * u: continue
+            q = cv2.approxPolyDP(v, 1.5 * u, True)[:, 0]; path.append('M' + 'L'.join(f'{x / H * 100:.2f} {y / H * 100:.2f}' for x, y in q) + 'Z')
     if not path: return None
     top = im.copy(); top[..., 3] = (top[..., 3] * N.gaussian_filter(keep.astype(np.float32), .6 * u)).astype(np.uint8); return top, ''.join(path)
 
@@ -102,7 +105,7 @@ def piece(pose, H, big=1.18, flip=False, recolor=None):
         if cv2.contourArea(t) > H * H / 20000: poly.append(cv2.approxPolyDP(t, H / 900, True)[:, 0] + .5)
     poly = poly or [np.zeros((3, 2))]
     asp = w / h; meta = dict(asp=round(asp, 4), kid=[round(100 * b[0] * asp, 2), round(100 * b[1], 2), round(100 * b[2] * asp, 2), round(100 * b[3], 2), big], foot=round(100 * m / h, 2), clip=';'.join(','.join(f'{100 * x / w:.1f}% {100 * y / h:.1f}%' for x, y in t) for t in poly))
-    up = hands(q, o, k, b)
+    up = hands(q, o, k, b, np.asarray(full)[..., 3] < 8)
     if up: meta['kidTop'] = up[1]
     return Image.fromarray(q), meta, up and Image.fromarray(up[0])
 

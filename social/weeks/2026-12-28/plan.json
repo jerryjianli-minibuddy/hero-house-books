@@ -1,0 +1,145 @@
+{
+  "week": "2026-12-28",
+  "made": "2026-12-20T22:07:42.562Z",
+  "timezone": "America/Los_Angeles",
+  "networks": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "posts": [
+    {
+      "id": "hello-hero-house",
+      "pillar": "craft",
+      "hook": "intro",
+      "format": "carousel",
+      "gift": "",
+      "from": "2027-01-01",
+      "until": "2027-01-10",
+      "priority": 3,
+      "caption": "Hero House Books is open.\n\nWe make hardcover books where your kid is the hero: their art, their words, their bedtime. You see every page before we print, and you get one round of changes free.\n\nStart with a few taps. Personalize yours: Link in bio.",
+      "hashtags": [
+        "personalizedbooks",
+        "keepsakebook",
+        "kidsart",
+        "giftsforkids",
+        "momlife"
+      ],
+      "pinTitle": "Personalized hardcover books starring your child",
+      "pinDesc": "Keepsake books made from your kid's art, words and photos. See every page free before it prints. Art books, bedtime stories, big sister books and more.",
+      "slides": [
+        {
+          "kind": "hero",
+          "img": "img:assets/img/home-hero.webp",
+          "pos": "50% 40%",
+          "eyebrow": "Now open",
+          "head": "Books where your kid is the hero",
+          "sub": "Made from their art, their words and your photos."
+        },
+        {
+          "kind": "hero",
+          "img": "img:assets/img/fridge-gallery.webp",
+          "eyebrow": "My First Art Book · $69",
+          "head": "The art pile, made into a hardcover",
+          "sub": "Phone photos are enough. The originals stay home."
+        },
+        {
+          "kind": "hero",
+          "img": "img:assets/img/goodnight.webp",
+          "eyebrow": "Goodnight, Little Hero · $59",
+          "head": "Five bedtime stories starring them",
+          "sub": "Their name, their buddy, the things they love."
+        },
+        {
+          "kind": "hero",
+          "img": "img:assets/img/in-my-words.webp",
+          "eyebrow": "In My Words · $49",
+          "head": "Dad, described by a six-year-old",
+          "sub": "Every answer printed exactly as they said it."
+        },
+        {
+          "kind": "quote",
+          "bg": "green",
+          "eyebrow": "How it works",
+          "head": "Tap a few choices. See every page free. Then we print.",
+          "sub": "One round of changes is on us.",
+          "cta": "Link in bio"
+        }
+      ],
+      "slot": "2027-01-01",
+      "time": "19:30",
+      "why": "explore",
+      "files": [
+        "2027-01-01-hello-hero-house-1.jpg",
+        "2027-01-01-hello-hero-house-2.jpg",
+        "2027-01-01-hello-hero-house-3.jpg",
+        "2027-01-01-hello-hero-house-4.jpg",
+        "2027-01-01-hello-hero-house-5.jpg"
+      ],
+      "pinFile": "2027-01-01-hello-hero-house-pin.jpg"
+    },
+    {
+      "id": "the-art-pile",
+      "pillar": "feel",
+      "hook": "relatable",
+      "format": "carousel",
+      "gift": "fridge-gallery",
+      "from": "2027-01-01",
+      "until": "",
+      "priority": 3,
+      "caption": "Every house has the pile. The counter, the fridge, the bin you feel a little guilty about.\n\nMy First Art Book keeps the piece without keeping the paper. Snap each drawing with your phone as it comes home. We straighten it, crop out the table and your thumb, and give each one a little museum placard with what your kid said about it.\n\n40-page hardcover, up to 60 pieces, private online gallery for the grandparents. $69.\n\nSave this for the next time the fridge door won't close. Link in bio.",
+      "hashtags": [
+        "kidsart",
+        "kidsartwork",
+        "toddlerart",
+        "preschoolart",
+        "keepsake"
+      ],
+      "pinTitle": "What to do with all your kids' artwork",
+      "pinDesc": "Turn the pile of kids' drawings into a hardcover art book. Snap phone photos, we clean them up and add a museum placard to each piece. Up to 60 pieces, $69.",
+      "slides": [
+        {
+          "kind": "quote",
+          "bg": "cream",
+          "eyebrow": "Every parent knows",
+          "head": "The fridge is full. The counter is full. The bin is judging you.",
+          "hand": "There's a better place for it."
+        },
+        {
+          "kind": "image",
+          "img": "spread:fridge-gallery:1",
+          "eyebrow": "My First Art Book",
+          "head": "Every piece gets its own page and placard",
+          "note": "Sample book. Maya and her art are made up."
+        },
+        {
+          "kind": "ba",
+          "src": "img:tools/artfix/samples/messy-02.jpg",
+          "eyebrow": "No scanner needed",
+          "head": "A quick phone photo is enough",
+          "sub": "We find the paper, straighten it and even out the shadows.",
+          "beforeLabel": "Phone photo",
+          "afterLabel": "In the book"
+        },
+        {
+          "kind": "quote",
+          "bg": "green",
+          "eyebrow": "My First Art Book · $69",
+          "head": "Keep the piece, not the paper.",
+          "sub": "Up to 60 pieces, a private online gallery, and a hardcover of the year.",
+          "cta": "Link in bio"
+        }
+      ],
+      "slot": "2027-01-03",
+      "time": "19:30",
+      "why": "best score",
+      "files": [
+        "2027-01-03-the-art-pile-1.jpg",
+        "2027-01-03-the-art-pile-2.jpg",
+        "2027-01-03-the-art-pile-3.jpg",
+        "2027-01-03-the-art-pile-4.jpg"
+      ],
+      "pinFile": "2027-01-03-the-art-pile-pin.jpg"
+    }
+  ]
+}

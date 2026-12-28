@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Social card</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Caveat:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hero House Books social cards. render.mjs calls draw(slide, size) and screenshots #c.
+   All sizes scale from --u (1% of the card width), so one layout serves 4:5, 2:3 and 9:16. */
+:root{--green:#1d5550;--deep:#163f3b;--cream:#fbf4e8;--sand:#f3e9d6;--sun:#f6c344;--ink:#23231e;--muted:#5f5d55;--night:#1c2847;--paper:#fffdf7;--coral:#d8572a}
+*{box-sizing:border-box;margin:0}
+body{background:#888}
+#c{position:relative;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:var(--ink);display:flex;flex-direction:column}
+#c.bg-red{background:#a3192b;color:#fff} .bg-red .eyebrow{color:#f6c344} .bg-red .sub,.bg-red .foot,.bg-red .small{color:#f7dcc9} .bg-red .pill{background:#f6c344;color:#5a0f18} .bg-red .mark{color:#fff}
+.bg-sun{background:#fff4d6} #c.bg-cream{background:var(--cream)} #c.bg-green{background:var(--green);color:#fff} #c.bg-night{background:var(--night);color:#fff} #c.bg-paper{background:var(--paper)}
+.pad{padding:calc(var(--u)*7)}
+.mark{font-family:Fraunces,serif;font-weight:600;font-size:calc(var(--u)*3.2);letter-spacing:.01em;display:flex;align-items:center;gap:calc(var(--u)*1.4)}
+.mark i{display:inline-block;width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);border-radius:50%;background:var(--sun)}
+.bg-green .mark,.bg-night .mark{color:#fff}
+.eyebrow{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:calc(var(--u)*2.4);color:var(--green);margin-bottom:calc(var(--u)*2.4)}
+.bg-green .eyebrow,.bg-night .eyebrow{color:var(--sun)}
+h1{font-family:Fraunces,serif;font-weight:500;font-variation-settings:"opsz" 144;letter-spacing:-.015em;line-height:1.06;font-size:calc(var(--u)*var(--hs,8.4))}
+.sub{font-size:calc(var(--u)*3.5);line-height:1.38;color:var(--muted);margin-top:calc(var(--u)*3)}
+.bg-green .sub,.bg-night .sub{color:#dfe9e6}
+.hand{font-family:Caveat,cursive;font-size:calc(var(--u)*5.4);color:var(--coral);line-height:1.1}
+.grow{flex:1;min-height:0}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--u)*2.7);color:var(--muted)}
+.bg-green .foot,.bg-night .foot{color:#cfe0dc}
+.pill{background:var(--ink);color:#fff;padding:calc(var(--u)*1.6) calc(var(--u)*3);border-radius:calc(var(--u)*.8);font-weight:600;font-size:calc(var(--u)*2.9)}
+.bg-green .pill,.bg-night .pill{background:#fff;color:var(--ink)}
+.imgbox{display:flex;align-items:center;justify-content:center;min-height:0}
+.imgbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:calc(var(--u)*1.2);box-shadow:0 calc(var(--u)*1.2) calc(var(--u)*4) rgba(0,0,0,.18)}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(to top,rgba(10,22,20,.86),rgba(10,22,20,0))}
+.over{position:relative;margin-top:auto;color:#fff}
+.over .sub{color:#eef4f2}
+ol.tips{list-style:none;padding:0;counter-reset:t;display:flex;flex-direction:column;gap:calc(var(--u)*3.2)}
+ol.tips li{counter-increment:t;display:flex;gap:calc(var(--u)*3);font-size:calc(var(--u)*3.6);line-height:1.35}
+ol.tips li:before{content:counter(t);flex:none;width:calc(var(--u)*6.4);height:calc(var(--u)*6.4);border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-size:calc(var(--u)*3.4)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2.4);align-items:center}
+.ba figure{display:flex;flex-direction:column;gap:calc(var(--u)*1.4)}
+.ba img{width:100%;border-radius:calc(var(--u)*1);box-shadow:0 calc(var(--u)*.8) calc(var(--u)*3) rgba(0,0,0,.16)}
+.ba figcaption{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:calc(var(--u)*2.2);color:var(--muted)}
+.scal{position:absolute;left:0;right:0;height:calc(var(--u)*3);background:radial-gradient(circle at 50% 0,transparent calc(var(--u)*1.5),var(--cream) calc(var(--u)*1.55)) 0 0/calc(var(--u)*3) 100%}
+.small{font-size:calc(var(--u)*2.3);color:var(--muted);margin-top:calc(var(--u)*1.6)}
+.bg-green .small,.bg-night .small{color:#bcd2cd}
+</style></head><body>
+<div id="c"></div>
+<script src="../assets/artfix.js"></script>
+<script>
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mark=`<div class="mark"><i></i>Hero House Books</div>`;
+const foot=(s,cta)=>`<div class="foot"><span>${esc(s.footer||"herohousebooks")}</span>${cta?`<span class="pill">${esc(cta)}</span>`:""}</div>`;
+const load=src=>new Promise((ok,bad)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>bad(new Error("missing image "+src));i.src=src;});
+const KINDS={
+  quote:s=>`<div class="pad grow" style="display:flex;flex-direction:column">${mark}<div class="grow" style="display:flex;flex-direction:column;justify-content:center">
+    ${s.eyebrow?`<div class="eyebrow">${esc(s.eyebrow)}</div>`:""}<h1>${esc(s.head)}</h1>${s.hand?`<div class="hand" style="margin-top:calc(var(--u)*3)">${esc(s.hand)}</div>`:""}${s.sub?`<p class="sub">${esc(s.sub)}</p>`:""}</div>${foot(s,s.cta)}</div>`,
+  photo:s=>`<img class="photo" src="${esc(s.img)}"><div class="shade"></div><div class="pad grow" style="display:flex;flex-direction:column;position:relative">
+    ${mark}<div class="over">${s.eyebrow?`<div class="eyebrow" style="color:var(--sun)">${esc(s.eyebrow)}</div>`:""}<h1>${esc(s.head)}</h1>${s.sub?`<p class="sub">${esc(s.sub)}</p>`:""}${s.note?`<p class="small" style="color:#cfe0dc">${esc(s.note)}</p>`:""}</div></div>`,
+  hero:s=>`<div style="position:relative;height:${s.split||52}%;flex:none"><img class="photo" src="${esc(s.img)}" style="object-position:${s.pos||'50% 50%'}"></div>
+    <div class="pad grow" style="display:flex;flex-direction:column;padding-top:calc(var(--u)*5.5)">${s.eyebrow?`<div class="eyebrow">${esc(s.eyebrow)}</div>`:""}<h1 style="--hs:${s.hs||7}">${esc(s.head)}</h1>${s.sub?`<p class="sub">${esc(s.sub)}</p>`:""}<div class="grow"></div>${s.note?`<p class="small">${esc(s.note)}</p>`:""}<div style="margin-top:calc(var(--u)*2.4)">${foot(s,s.cta)}</div></div>`,
+  image:s=>`<div class="pad grow" style="display:flex;flex-direction:column;gap:calc(var(--u)*4)">${mark}<div>${s.eyebrow?`<div class="eyebrow">${esc(s.eyebrow)}</div>`:""}<h1 style="--hs:${s.hs||6.6}">${esc(s.head)}</h1>${s.sub?`<p class="sub">${esc(s.sub)}</p>`:""}</div>
+    <div class="imgbox grow"><img src="${esc(s.img)}"></div>${s.note?`<p class="small" style="margin-top:0">${esc(s.note)}</p>`:""}${foot(s,s.cta)}</div>`,
+  tips:s=>`<div class="pad grow" style="display:flex;flex-direction:column;gap:calc(var(--u)*5)">${mark}<div>${s.eyebrow?`<div class="eyebrow">${esc(s.eyebrow)}</div>`:""}<h1 style="--hs:${s.hs||6.8}">${esc(s.head)}</h1></div>
+    <ol class="tips grow">${(s.items||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ol>${foot(s,s.cta)}</div>`,
+  ba:s=>`<div class="pad grow" style="display:flex;flex-direction:column;gap:calc(var(--u)*4)">${mark}<div>${s.eyebrow?`<div class="eyebrow">${esc(s.eyebrow)}</div>`:""}<h1 style="--hs:${s.hs||6.6}">${esc(s.head)}</h1></div>
+    <div class="ba grow"><figure><img id="before"><figcaption>${esc(s.beforeLabel||"Your phone photo")}</figcaption></figure><figure><img id="after"><figcaption>${esc(s.afterLabel||"In the book")}</figcaption></figure></div>${s.sub?`<p class="sub" style="margin-top:0">${esc(s.sub)}</p>`:""}${foot(s,s.cta)}</div>`
+};
+async function draw(s,size){
+  const c=document.getElementById("c");
+  c.style.width=size.w+"px";c.style.height=size.h+"px";c.style.setProperty("--u",size.w/100+"px");
+  c.className="bg-"+(s.bg||(s.kind==="photo"?"night":"cream"));
+  c.innerHTML=(KINDS[s.kind]||KINDS.quote)(s);
+  if(s.kind==="ba"){
+    const im=await load(s.src),cv=document.createElement("canvas");cv.width=im.naturalWidth;cv.height=im.naturalHeight;cv.getContext("2d").drawImage(im,0,0);
+    document.getElementById("before").src=s.src;
+    const r=HHArtFix.fix(HHArtFix.fromCanvas(cv),{maxSide:1400});document.getElementById("after").src=HHArtFix.toCanvas(r).toDataURL("image/jpeg",.92);
+  }
+  await document.fonts.ready;
+  await Promise.all([...c.querySelectorAll("img")].map(i=>i.complete&&i.naturalWidth?0:new Promise((ok,bad)=>{i.onload=ok;i.onerror=()=>bad(new Error("missing image "+i.src));})));
+  // shrink the headline until nothing overflows the card
+  const h=c.querySelector("h1");let hs=parseFloat(getComputedStyle(h||c).getPropertyValue("--hs"))||8.4;
+  while(h&&hs>4&&(c.scrollHeight>c.clientHeight+1||[...c.querySelectorAll(".grow")].some(g=>g.scrollHeight>g.clientHeight+1))){hs-=.3;h.style.setProperty("--hs",hs);}
+  return {overflow:c.scrollHeight>c.clientHeight+1};
+}
+</script></body></html>

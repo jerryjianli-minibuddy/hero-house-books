@@ -3061,7 +3061,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{img:"y8-{MidImg}"},{html:"<h4>{MidHead}</h4>{MidText}"}],
   [{img:"y9"},{html:"<h4>The Hard Part</h4><p>{w:hard}</p><p>It isn't in most of the history books.</p>"}],
   [{img:"y10"},{html:"<h4>The Empty Week</h4><p>One time, {A} had to go away for a week.</p><p>{B} had everything. {B} had both countries, all of the pillows and the entire blanket.</p>"}],
-  [{img:"y11", wide:"l", tags:[{t:"{A}",f:"caps",x:62,y:61,w:44,h:7,ink:"#8a5a60"},{t:"{B}",f:"caps",x:124,y:61,w:36,h:5.6,ink:"#4d6547"}]},{img:"y11", wide:"r", tags:[{t:"{A}",f:"caps",x:62,y:61,w:44,h:7,ink:"#8a5a60"},{t:"{B}",f:"caps",x:124,y:61,w:36,h:5.6,ink:"#4d6547"}], html:"<p><span class=\"nw\">{B} slept</span> on <span class=\"nw\">{B}'s side.</span></p>", at:"tr", ink:"light"}],
+  [{img:"y11", wide:"l", tags:[{t:"{A}",f:"caps",x:62,y:61,w:44,h:7,ink:"#8a5a60"},{t:"{B}",f:"caps",x:124,y:61,w:36,h:5.6,ink:"#4d6547"}]},{img:"y11", wide:"r", tags:[{t:"{A}",f:"caps",x:62,y:61,w:44,h:7,ink:"#8a5a60"},{t:"{B}",f:"caps",x:124,y:61,w:36,h:5.6,ink:"#4d6547"}], html:"<p class=\"{SideFit}\"><span class=\"nw\">{B} slept</span> on <span class=\"nw\">{B}'s side.</span></p>", at:"tr", ink:"light"}],
   [{img:"y12"},{html:"<p>\"So how was it,\" asked {A}, \"having the whole bed?\"</p><p>\"Great,\" said {B}. \"Very roomy.\"</p>"}],
   [{img:"y13"},{html:"<p>That night, two cold feet came over the border.</p><p>{B} didn't make a sound. {B} moved over a little, to give them room.</p>"}],
   [{cls:"report", html:"<p class=\"said\">\"You're on my side,\" said {B}.</p>"},{cls:"report", html:"<p class=\"said\">\"I know,\" said {A}.</p>"}],

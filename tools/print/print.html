@@ -16,7 +16,8 @@
 @page{margin:0}
 @media print{body *{visibility:visible!important}}
 html,body{margin:0;background:#fff}
-.ppg{width:8.75in;height:8.75in;position:relative;overflow:hidden;filter:none;margin:0!important}
+/* contain:size keeps a page whole. Without it Chrome cuts anything that reaches over the edge into two pages, and a colored floor stops short of the bleed */
+.ppg{contain:size;width:8.75in;height:8.75in;position:relative;overflow:hidden;filter:none;margin:0!important}
 .ppg+.ppg{break-before:page}
 .ppg .hb-pg{width:8.75in;height:8.75in;aspect-ratio:auto;box-shadow:none}
 /* Lay text and art out at the 8.5 in trim size, centered; page color (and full-page photos in other styles) run to the bleed edge. Crayon photos are framed snapshots, so they scale with the rest. */

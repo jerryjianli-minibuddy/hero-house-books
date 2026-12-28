@@ -16,7 +16,8 @@
 *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 html,body{margin:0;background:#fff}
 body>:not(#out){display:none!important}
-.ppg{width:8.75in;height:8.75in;position:relative;overflow:hidden}
+/* contain:size keeps a page whole. Without it Chrome cuts anything that reaches over the edge into two pages, and a colored floor stops short of the bleed */
+.ppg{contain:size;width:8.75in;height:8.75in;position:relative;overflow:hidden}
 .ppg+.ppg{break-before:page}
 /* The spread stays 17 in wide so the words are the same size against the page as in the preview; one page of it shows. */
 .ppg .spread{position:absolute;left:0;top:0;width:17in;height:8.75in;aspect-ratio:auto;display:block;border:0!important;border-radius:0;box-shadow:none}
@@ -127,6 +128,8 @@ let low=1e9;out.querySelectorAll("img").forEach(i=>{if(!i.naturalWidth)problems.
 if(low<150)problems.push(`Pictures are ${Math.round(low)} ppi where they print; the printer needs 150 or more (put larger ones in a folder and pass "img")`);else if(low<200)warnings.push(`Pictures are ${Math.round(low)} ppi`);
 window.__title=P.fill(g.sample.title,o);
 await HHLogo();
+// a photo that belongs to the other page of a spread sits outside this page's edge. Chrome then prints the whole book a little smaller, with a white strip on two sides
+document.querySelectorAll(".ppg .ph-win").forEach(e=>{const a=e.getBoundingClientRect(),b=e.closest(".ppg").getBoundingClientRect();if(a.width&&(a.right<=b.left+1||a.left>=b.right-1))e.remove();});
 window.__report={status:problems.length?"needs_you":"ready",pages:out.querySelectorAll(".ppg").length||1,ppi:low<1e9?Math.round(low):0,problems:[...new Set(problems)],warnings};
 })().catch(e=>{window.__report={status:"needs_you",pages:0,problems:["Page error: "+e.message],warnings:[]};});
 </script></body></html>

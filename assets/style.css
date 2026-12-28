@@ -1502,6 +1502,8 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .bedtime .spread .page.img-page.wide-l,.bedtime .spread .page.img-page.wide-r,.bedtime .spread .page.img-page.has-wt{position:relative;overflow:hidden;padding:0}
 .page.wide-l>img,.page.wide-r>img,.page.wide-l>.lay-box,.page.wide-r>.lay-box{position:absolute;top:0;left:0;width:200%;max-width:none;height:100%}
 .page.wide-r>img,.page.wide-r>.lay-box{left:-100%}
+/* a frame over both pages with a photo in it: the left half is drawn like the right half, or it breaks at the fold */
+.spread:has(.wide-r .ph-fr)>.wide-l>img{object-fit:fill}
 .wt{position:absolute;z-index:1;left:8%;right:8%;display:flex;flex-direction:column;gap:.45em;color:#2b2a3a}
 .night-book .spread .page .wt.lt,.night-book .spread .page .wt.lt p{color:#fdf3da}
 .night-book .spread .page .wt.lt p.v-a{color:#a8e0b6}
@@ -2865,3 +2867,31 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .page.img-page .lay-box svg.bday{z-index:2;margin:0;filter:none;pointer-events:none}svg.bday text{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.02em}
 /* a long name shrinks the title on a birthday cover until it ends above the photo and the badge */
 .bk-youre-welcome .page:has(svg.bday) .wt{--room:.25}.bk-kid-parade .page:has(svg.bday) .wt{--room:.25}.bk-do-it .spread .page:has(svg.bday) .wt.wt{--room:.155;top:5%}.bk-knock-knock .page:has(svg.bday) .wt{--room:.2}.bk-who-took-six .page:has(svg.bday) .wt{--room:.22}.bk-crowd .page:has(svg.bday) .wt{--room:.17}.bk-museum .spread .page:has(svg.bday) .wt.wt{--room:.125;top:14%}
+
+/* Words covering the pictures (Jian, Dec 28, 2026). Words on a picture have the size they have in the printed book:
+   on the website they were up to a third larger and ran over faces and doors. Never for the print pages (.ppg). */
+:is(.bk-knock-knock,.bk-kid-parade,.bk-youre-welcome):not(.ppg,.ppg *) .page.page .wt.wt{font-size:.765em}
+.bk-youre-welcome:not(.ppg,.ppg *) .page:is(.wide-l,.wide-r) .wt.wt.wt{font-size:.69em}
+.bk-knock-knock:not(.ppg,.ppg *) .spread .page .wt p.knock.side{font-size:1.5em}
+.bk-kid-parade:not(.ppg,.ppg *) .spread .page .wt.wt p:not(.yell,.rush,.big,.hand,.tight,.sm){font-size:.86em}
+.bk-coming-this-way:not(.ppg,.ppg *) .page.page .wt:not(:has(.cc,h4,.sill)){top:13.5%}
+.bk-coming-this-way .spread .page .wt.wt p.cc:only-child{font-size:.93em;line-height:1.1}
+.bk-coming-this-way .spread .page .wt.wt:has(.cc.big){top:14.3%;gap:0}.bk-coming-this-way .spread .page .wt.wt:has(.cc.big) p.cc:not(.big){font-size:.8em;line-height:1.05}
+.bk-do-it:not(.ppg,.ppg *) .page.page .wt:not(:has(.did,h4)){top:5%}
+.bk-do-it .spread .page.wide-l:has(img[src*="/arms"]) .wt.wt{right:36%;text-wrap:wrap}
+.bk-do-it:not(.ppg,.ppg *) .page:has(img[src*="/hello"]) .wt.wt p:not(.mid){font-size:1.3em}
+.bk-who-took-six .spread .page .wt p.shout:not(.s1,.s2,.s3){font-size:4.5em}.bk-who-took-six .spread .page .wt p.his.his{margin-top:10.8em}
+.bk-who-took-six:not(.ppg,.ppg *) .page.page .wt.wt:has(.eye){top:4.5%;gap:.3em}.bk-who-took-six .spread .page .wt.wt:has(.eye) p{font-size:1.2em}
+.bk-who-took-six .spread .page.art-page:has(img[src*="/night-1"]) .wt.wt{top:4.5%;font-size:.7em}.ppg.bk-who-took-six .spread .page.art-page:has(img[src*="/night-1"]) .wt.wt.wt,.ppg .bk-who-took-six .spread .page.art-page:has(img[src*="/night-1"]) .wt.wt.wt{top:4.8%;font-size:.93em}
+.bk-crowd .spread .page .wt.wt:has(.sky):not(:has(.board)){top:4%}.bk-crowd:not(.ppg,.ppg *) .page.page.wide-l .wt.wt:has(.sky){font-size:.7em}
+.bk-crowd:not(.ppg,.ppg *) .page.page .wt.wt:has(h4){top:5%}.bk-crowd:not(.ppg,.ppg *) .page .wt.wt h4{font-size:1.4em}
+.bk-true-kid:not(.ppg,.ppg *) .page.page.wide-l:has(img[src*="/lunch"]) .wt.wt{top:4.5%;right:12%;gap:.35em}
+.bk-true-kid:not(.ppg,.ppg *) .page.page:has(img[src*="/popcorn"]) .wt.wt{top:3.2%;gap:.16em;font-size:.7em}
+.bk-crowd:not(.ppg,.ppg *) .page.page .wt.wt:has(.snk){top:3.6%;gap:.1em;font-size:.7em}
+.bk-museum:not(.ppg,.ppg *) .page.page .wt.wt:has(.bay){top:4%;font-size:.68em}
+/* how much of the page the words may take before they get smaller, so a long name stays off the drawing too */
+.bk-coming-this-way .page .wt:has(.cc):not(:has(.wall)){--room:.13}.bk-coming-this-way:not(.ppg,.ppg *) .page .wt:not(:has(.cc,h4,.sill,.hand)){--room:.265}
+.bk-kid-parade:not(.ppg,.ppg *) .page.wide-r .wt:has(.yell){--room:.33}
+.bk-do-it:not(.ppg,.ppg *) .spread .page .wt h4{font-size:2.7em;white-space:nowrap}
+/* a turning page keeps its own layer, or the words of the old page show on top of the new one */
+.flip-stay{isolation:isolate}

@@ -68,7 +68,7 @@ def red(im):
     a = np.asarray(im).astype(np.float32); r, g, b = a[..., 0], a[..., 1], a[..., 2]; m = np.clip((b - r - 40) / 50, 0, 1) * (b > 90); v = b / 196.; q = a.copy()
     for k, c in enumerate((214, 62, 52)): q[..., k] = a[..., k] * (1 - m) + np.minimum(255, c * v) * m
     return Image.fromarray(q.astype(np.uint8))
-POSES = 'wave jump arms proud fork pencil shoes backpack slide pool'.split(); KP = {}
+POSES = 'wave jump arms proud fork pencil shoes backpack slide pool climb'.split(); KP = {}
 for n in POSES:
     im, KP[n], up = piece(f'{KID}/{n}.png', 50 * U, recolor=red); save(im, 'kid-' + n)
     if up: save(up, f'kid-{n}-top')
@@ -83,8 +83,8 @@ def crowd(p):
         t = Image.new('RGBA', p.size); r = m.crop((0, m.height - 3, m.width, m.height - 2)); t.paste(r.resize((m.width, PX - y - m.height + 3)), (round(x * U), y + m.height - 3)); t.paste(m.crop((0, 0, m.width, m.height - 2)), (round(x * U), y)); p.alpha_composite(t)
     return p
 red(Image.open(f'{KID}/wave.png').convert('RGBA')).save('/tmp/kid-red.png'); KIDS = {}
-p, KIDS['cover'], up = lay(cover(), '/tmp/kid-red.png', 62 * U, 79.5 * U, 43 * U); save(crowd(p), 'cover'); up and save(crowd(up) if False else up, 'cover-top')
-# the back cover: the last float drives off, the child waves. The outer 7.5 fold around the board
-s = Image.open(f'{BIG}/street-farm.png').convert('RGBA').resize((PX * 2, PX), Image.LANCZOS); p = s.crop((round(20 * U), 0, round(20 * U) + PX, PX)); put(p, 'shade', 9, 93, 62); put(p, 'wagon', 9, 88, 56); put(p, 'shade', 68, 91.5, 22); put(p, 'raccoon-proud', 61, 90, 33, True)
-p, KIDS['back'], up = lay(p, '/tmp/kid-red.png', 37 * U, 73 * U, 41 * U); save(p, 'back'); up and save(up, 'back-top')
+p, KIDS['cover'], up = lay(cover(), '/tmp/kid-red.png', 62 * U, 79.5 * U, 39 * U); save(crowd(p), 'cover'); up and save(crowd(up) if False else up, 'cover-top')
+# the back cover: the last float drives off, the child waves. The outer 7.5 fold around the board, and the logo stands on the road at 75 to 88, 82 to 89
+s = Image.open(f'{BIG}/street-farm.png').convert('RGBA').resize((PX * 2, PX), Image.LANCZOS); p = s.crop((round(20 * U), 0, round(20 * U) + PX, PX)); put(p, 'shade', 9, 84.5, 62); put(p, 'wagon', 9, 79.5, 56); put(p, 'shade', 68, 82, 22); put(p, 'raccoon-proud', 61, 80.5, 33, True)
+p, KIDS['back'], up = lay(p, '/tmp/kid-red.png', 37 * U, 64.5 * U, 32 * U); save(p, 'back'); up and save(up, 'back-top')
 print(lines(KP, 'kidp')); print(lines(KIDS))

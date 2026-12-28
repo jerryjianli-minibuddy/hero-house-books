@@ -22,7 +22,8 @@ function put(file,m){const p=path.join(root,file);let s=fs.readFileSync(p,'utf8'
 const photo=id=>{for(const f of [`assets/img/${id}.webp`,`assets/books/${id}/cover.webp`])if(fs.existsSync(path.join(root,f)))return SITE+f;return SITE+'assets/img/home-grandma.webp';};
 let n=0;
 for(const g of w.HHGifts){const f=`gifts/${g.id}.html`;if(!fs.existsSync(path.join(root,f)))continue;n++;
-  put(f,{title:`${g.name}, a personalized book | ${SHOP}`,desc:cut(g.tagline),url:SITE+f,img:photo(g.id),product:true});}
+  const [a,z]=g.set==='birthday'&&g.fit.ages||[0,1];
+  put(f,{title:`${g.name}, ${a===z?`the birthday book for turning ${a}`:'a personalized book'} | ${SHOP}`,desc:cut(g.tagline),url:SITE+f,img:photo(g.id),product:true});}
 put('index.html',{title:`Personalized hardcover books for the people you love | ${SHOP}`,desc:'Finished stories with their name, your words and your own photos in them. For kids, parents, grandparents and couples. See every page before you pay.',url:SITE,img:SITE+'assets/img/home-grandma.webp'});
 put('help.html',{title:`Shipping, changes and your photos | ${SHOP}`,desc:"What shipping costs, what you can change, when you get your money back, and what happens to your family's photos.",url:SITE+'help.html',img:SITE+'assets/img/home-grandma.webp'});
 put('contact.html',{title:`Message us | ${SHOP}`,desc:'Ask about a book, an order or a photo, or tell us what you would like us to make next.',url:SITE+'contact.html',img:SITE+'assets/img/home-grandma.webp'});

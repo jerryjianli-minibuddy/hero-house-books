@@ -2,7 +2,7 @@
    The giver has no photo. They type the child's name and pay, and the parents add the photo through a link.
    start.html?gift=<id>&ask=1     the giver's order, without the photo step
    gift.html#<order>.<n>.<key>    what the parents open: who it's from, then the usual steps with "Send it" at the end instead of payment
-   gift.html#demo=<json>          the same on the test site. Nothing is sent
+   gift.html#demo=<json>          the same, to try out. Nothing is sent
    The key sits after the #, which browsers don't send along. The shop's side is shop/src/gifts.js. */
 (function(){
 const HERE=document.currentScript.src.replace(/[^/]*$/,""),ROOT=HERE.replace(/assets\/$/,""),SHOP=window.HHShop,KEY="hh-gift";

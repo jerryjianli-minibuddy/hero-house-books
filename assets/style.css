@@ -2770,23 +2770,6 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-peanut .page .wt:has(.kl){top:3.6%;left:4%;right:1.2%;text-align:right}.bk-peanut .page .wt:has(.kr){top:3.6%;left:1.2%;right:4%;text-align:left}
 .bk-peanut.big-words .spread .page p.pr-k.pr-k:is(.kl,.kr){font-size:2.62em;line-height:.9;letter-spacing:.025em}
 .bk-peanut .page.imprint:not(.os-name) h4{font-size:1.9em}.bk-peanut .page.imprint:not(.os-name) .small{font-size:1.02em}
-/* Pepper Is Not a Rex: warm yellow school paper; rx-k = a wrong name, shouted; rx-name = the right one, in pencil */
-.bk-not-a-rex .spread,.bk-not-a-rex .spread .page,.book.bk-not-a-rex .spread .page.os-name{background:#fad970;color:#3a2417}
-.bk-not-a-rex .page :is(h4,.gn-last){color:#c8301f}
-.bk-not-a-rex.big-words .page.rx-w{font-size:calc(4.75cqi*var(--fit,1));gap:.5em}
-.ppg.big-words.bk-not-a-rex .spread .page.rx-w{font-size:calc(.805in*var(--fit,1))}
-.bk-not-a-rex .page.rx-w p{margin:0;line-height:1.24;text-wrap:pretty}
-.bk-not-a-rex.big-words .spread .page p.rx-k.rx-k{font:800 2.3em/.95 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;white-space:nowrap;transform:rotate(-2.5deg);transform-origin:0 50%;margin:.06em 0 .1em}
-.bk-not-a-rex .rx-k.ra,.bk-not-a-rex .ra{color:#d8321f}.bk-not-a-rex .rx-k.rb,.bk-not-a-rex .rb{color:#1f5f94}.bk-not-a-rex .rx-k.rc,.bk-not-a-rex .rc{color:#3b7f2a}.bk-not-a-rex .rx-k.rn{color:#d8321f}
-.bk-not-a-rex.big-words .spread .page p.rx-k.rx-k.rc{font-size:1.95em}
-.bk-not-a-rex .rx-c b{font:800 1.3em/1 "Bricolage Grotesque",sans-serif}
-.bk-not-a-rex.big-words .page.img-page .wt{font-size:calc(4.75cqi*var(--fit,1));color:#3a2417;text-shadow:none}
-.ppg.big-words.bk-not-a-rex .spread .page.img-page .wt{font-size:calc(.805in*var(--fit,1))}
-.bk-not-a-rex .page.wide-l .wt{top:9%;left:9%;right:20%;text-align:left}
-.bk-not-a-rex .page .wt:has(.rx-name){top:42%;left:5%;right:5%;text-align:center}.bk-not-a-rex.big-words .spread .page p.rx-name.rx-name{font:500 1.5em/1 "Caveat",cursive;color:#5a4636}
-.bk-not-a-rex .page:not(.wide-l,.wide-r)>.lay-box:has(.ph-slot){position:absolute;left:0;top:50%;height:auto;aspect-ratio:1;transform:translateY(-50%)}
-.bk-not-a-rex .spread .page.art-page svg.name-tags{filter:none}
-.bk-not-a-rex .page.imprint:not(.os-name) h4{font-size:1.9em}.bk-not-a-rex .page.imprint:not(.os-name) .small{font-size:1.02em;color:#3a2417}
 
 /* --room: how much of the page height the words may take there before the type gets smaller (only very long names) */
 .bk-own-room .page.wide-l:has(img[src*="/r1-"]) .wt{--room:0.39}.bk-own-room .page.wide-r:has(img[src*="/r1-"]) .wt{--room:0.39}.bk-own-room .page.wide-l:has(img[src*="/r2-"]) .wt{--room:0.4}.bk-own-room .page.wide-r:has(img[src*="/r2-"]) .wt{--room:0.255}.bk-own-room .page.wide-r:has(img[src*="/r3-"]) .wt{--room:0.215}.bk-own-room .page.wide-r:has(img[src*="/r7-"]) .wt{--room:0.31}.bk-own-room .page.wide-r:has(img[src*="/r10-"]) .wt{--room:0.255}.bk-own-room .page.wide-l:has(img[src*="/r11-"]) .wt{--room:0.225}.bk-own-room .page.wide-r:has(img[src*="/r11-"]) .wt{--room:0.24}.bk-own-room .page.wide-l:has(img[src*="/r12-"]) .wt{--room:0.27}.bk-own-room .page.wide-l:has(img[src*="/r15-"]) .wt{--room:0.375}
@@ -2819,3 +2802,38 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .ga-tips{background:var(--bg);border-radius:12px;padding:16px 18px;display:grid;gap:10px}.ga-tips h2{margin:0}.ga-tips li{line-height:1.5}
 .ga-send{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px}.ga-send p{margin:0}
 @media (min-width:720px){.ga-list{grid-template-columns:1fr 1fr}}
+/* Pepper Is Not a Rex: warm yellow school paper; rx-k = a wrong name, shouted; rx-name = the right one, in pencil */
+.bk-not-a-rex .spread,.bk-not-a-rex .spread .page,.book.bk-not-a-rex .spread .page.os-name{background:#fad970;color:#3a2417}
+.bk-not-a-rex.bk-not-a-rex .spread .page.os-ded{background:#fad970}
+.bk-not-a-rex .page :is(h4,.gn-last){color:#c8301f}
+.bk-not-a-rex.big-words .page.rx-w{font-size:calc(4.75cqi*var(--fit,1));gap:.4em}
+.ppg.big-words.bk-not-a-rex .spread .page.rx-w{font-size:calc(.805in*var(--fit,1))}
+.bk-not-a-rex .page.rx-w p{margin:0;line-height:1.17;text-wrap:pretty}
+.bk-not-a-rex .page.rx-w:has(.rx-k:not(.rn)){gap:.3em;padding-left:3.7%;padding-right:3%}.bk-not-a-rex .page.rx-w:has(.rx-k:not(.rn)) p{line-height:1.14}.bk-not-a-rex .page.rx-w:has(.rx-c){gap:.3em}.bk-not-a-rex .page.rx-w:has(.rx-c) p{line-height:1.16}
+.bk-not-a-rex.big-words .spread .page p.rx-k.rx-k{font:800 2.3em/.95 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;white-space:nowrap;transform:rotate(-2.5deg);transform-origin:0 50%;margin:.06em 0 .1em}
+.bk-not-a-rex .rx-k.ra,.bk-not-a-rex .ra{color:#d8321f}.bk-not-a-rex .rx-k.rb,.bk-not-a-rex .rb{color:#1f5f94}.bk-not-a-rex .rx-k.rc,.bk-not-a-rex .rc{color:#3b7f2a}
+.bk-not-a-rex.big-words .spread .page p.rx-k.rx-k.rn{font:700 1em/.8 "Caveat",cursive;letter-spacing:0;color:#4a3020;white-space:pre-line}
+.bk-not-a-rex.big-words .spread .page p.rx-k.rx-k.rc{font-size:1.95em}
+.bk-not-a-rex .rx-c b{font:800 1.18em/1 "Bricolage Grotesque",sans-serif}
+.bk-not-a-rex.big-words .page.img-page .wt{font-size:calc(4.75cqi*var(--fit,1));color:#3a2417;text-shadow:none}
+.ppg.big-words.bk-not-a-rex .spread .page.img-page .wt{font-size:calc(.805in*var(--fit,1))}
+.bk-not-a-rex .page.wide-l .wt{top:9%;left:9%;right:20%;text-align:left}
+.bk-not-a-rex .page .wt:has(.rx-name){top:42%;left:5%;right:5%;text-align:center}.bk-not-a-rex.big-words .spread .page p.rx-name.rx-name{font:500 1.5em/1 "Caveat",cursive;color:#5a4636}
+.bk-not-a-rex .page:not(.wide-l,.wide-r)>.lay-box:has(.ph-slot){position:absolute;left:0;top:50%;height:auto;aspect-ratio:1;transform:translateY(-50%)}
+.bk-not-a-rex .spread .page.art-page svg.name-tags{filter:none}
+.bk-not-a-rex .page.imprint:not(.os-name) h4{font-size:1.9em}.bk-not-a-rex .page.imprint:not(.os-name) .small{font-size:1.02em;color:#3a2417}
+/* Theo Has a Dragon: sand and sage; td-k = what the others make of it, in the colors of the glass dragon */
+.bk-has-a-dragon .spread,.bk-has-a-dragon .spread .page,.book.bk-has-a-dragon .spread .page.os-name,.bk-has-a-dragon.bk-has-a-dragon .spread .page.os-ded{background:#f6ecd4;color:#2b2a33}
+.bk-has-a-dragon .spread .page.td-room{background:#d3dcc6}.bk-has-a-dragon .spread .page.td-in{background:#f7e8bd}
+.bk-has-a-dragon .page :is(h4,.gn-last){color:#a8261f}
+.bk-has-a-dragon.big-words .page.td-w{font-size:calc(4.75cqi*var(--fit,1));gap:.38em}
+.ppg.big-words.bk-has-a-dragon .spread .page.td-w{font-size:calc(.805in*var(--fit,1))}
+.bk-has-a-dragon .page.td-w p{margin:0;line-height:1.16;text-wrap:pretty}
+.bk-has-a-dragon.big-words .spread .page p.td-k.td-k.tg{font-size:1.8em;white-space:nowrap}.bk-has-a-dragon.big-words .spread .page p.td-k{font:800 1.9em/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;margin:.08em 0}
+.bk-has-a-dragon .ta{color:#c0281f}.bk-has-a-dragon .tb{color:#1f5d9e}.bk-has-a-dragon .tc{color:#23733a}.bk-has-a-dragon .tg{color:#a8541a}
+.bk-has-a-dragon.big-words .spread .page p.td-small.td-small{font-size:.68em}.bk-has-a-dragon.big-words .spread .page p.td-loud.td-loud{font-size:1.4em;font-weight:600;line-height:1.05}
+.bk-has-a-dragon.big-words .page.img-page .wt{font-size:calc(4.75cqi*var(--fit,1));color:#2b2a33;text-shadow:none}
+.ppg.big-words.bk-has-a-dragon .spread .page.img-page .wt{font-size:calc(.805in*var(--fit,1))}
+.bk-has-a-dragon .page.wide-l .wt.at-t{top:9%;left:9%;right:12%;text-align:left}.bk-has-a-dragon .page.wide-r .wt.at-t{top:6%;left:12%;right:9%;text-align:left}.bk-has-a-dragon .page.wide-r:has(img[src*="/p10"]) .wt.at-t{right:21%}.bk-has-a-dragon .page .wt p{line-height:1.19}
+.bk-has-a-dragon .page:not(.wide-l,.wide-r)>.lay-box:has(.ph-slot){position:absolute;left:0;top:50%;height:auto;aspect-ratio:1;transform:translateY(-50%)}
+.bk-has-a-dragon .page.imprint:not(.os-name) h4{font-size:1.9em}.bk-has-a-dragon .page.imprint:not(.os-name) .small{font-size:1.02em;color:#2b2a33}

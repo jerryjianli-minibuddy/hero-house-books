@@ -36,12 +36,12 @@ const v=/site\.js\?v=(\w+)/.exec(fs.readFileSync(path.join(root,'start.html'),'u
 edit('start.html',[['</head>',css+'</head>'],[/<script src="assets\/site\.js/,js('checkout')+'<script src="assets/site.js']]);
 const shell=fs.readFileSync(path.join(root,'help.html'),'utf8').replace(/<!-- meta -->[\s\S]*?<!-- \/meta -->/,'').replace(/<title>[\s\S]*?<\/title>/,'').replace(/<meta name="description"[^>]*>/,'');
 const page=(f,title,id,scripts)=>{const a=shell.indexOf('<main'),b=shell.indexOf('</main>');let s=shell.slice(0,a)+`<main id="app"><div class="wrap" id="${id}"></div>`+shell.slice(b);s=s.replace('</head>',`<title>${title} | Chimney Books</title><meta name="referrer" content="no-referrer">${/name="robots"/.test(s)?'':'<meta name="robots" content="noindex,nofollow">'}${css}</head>`).replace('</body>',scripts.map(js).join('')+'</body>');fs.writeFileSync(path.join(out,f),s);};
-page('cart.html','Your order','cart',['checkout']);page('order.html','Your order','order',['checkout','order']);page('orders.html','Orders','orders',['checkout','orders']);
+page('cart.html','Your order','cart',['checkout']);page('order.html','Your order','order',['checkout','gift-link','order']);page('orders.html','Orders','orders',['checkout','orders']);
 /* every book page hides what the shop can't make yet */
 for(const f of files.filter(f=>/^gifts\/[^/]+\.html$/.test(f)))edit(f,[['</head>',css.replace('assets/','../assets/')+'</head>']]);
 /* what search engines and AI assistants read; in the live shop, only the books on sale and the pages in `find` can be found */
 const found=seo({out,books:w.HHGifts,cfg,live});
-fs.writeFileSync(path.join(out,'_headers'),'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/order.html\n  Referrer-Policy: no-referrer\n/orders.html\n  Referrer-Policy: no-referrer\n/join*\n  Referrer-Policy: no-referrer\n/team*\n  Referrer-Policy: no-referrer\n');
+fs.writeFileSync(path.join(out,'_headers'),'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/order.html\n  Referrer-Policy: no-referrer\n/orders.html\n  Referrer-Policy: no-referrer\n/gift.html\n  Referrer-Policy: no-referrer\n/gift\n  Referrer-Policy: no-referrer\n/join*\n  Referrer-Policy: no-referrer\n/team*\n  Referrer-Policy: no-referrer\n');
 /* whatever still talks like a test site */
 const left=[];for(const f of files.filter(f=>/^[^/]+\.html$|^assets\/[^/]+\.js$/.test(f))){const s=fs.readFileSync(path.join(out,f),'utf8');for(const m of s.matchAll(/[^."`>]*\b(test site|A sample\. On the real site)\b[^."`<]*/gi))left.push(`${f}: ${m[0].trim().slice(0,110)}`);}
 console.log(`${mode}: ${files.length} site files, ${cfg.sell.length} books on sale${live?`, ${found} pages open to search engines`:''}`);

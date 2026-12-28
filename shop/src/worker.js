@@ -3,9 +3,10 @@
 // Nothing is printed on a timer: only the customer's own yes moves an order to approved.
 import {price,sells} from './price.js';
 import {createSession,readSession,checkHook} from './stripe.js';
-import {DAY,MB,now,json,Stop,stop,hmac,same,live,bearer,str,kind,file,wipe} from './lib.js';
+import {DAY,MB,now,json,Stop,stop,hmac,same,live,bearer,str,kind,file,wipe,takePhoto} from './lib.js';
 import {customerMail,letter,tellOwner} from './mail.js';
 import {readSend} from './send.js';
+import {gifts,giftView,readAsk,waiting} from './gifts.js';
 import {teams,teamsDaily} from './teams.js';
 import {messages,messageList,messagesDaily} from './messages.js';
 
@@ -27,7 +28,8 @@ function readItem(it){
   const copies=it.copies===undefined?1:it.copies,fam=it.fam||0;
   if(!Number.isInteger(copies)||copies<1||copies>LIMIT.copies||!Number.isInteger(fam)||fam<0||fam>40)stop(400,'That number of copies is too high.');
   if(it.lang!=='en')stop(400,'Only English books are on sale for now.');
-  return {book:it.book,title:str(it.title,200)?it.title:'',copies,fam,send:readSend(it.send,copies+fam),lang:'en',answers:flat(it.answers,60,4000,'the names'),words:flat(it.words||{},300,2000,'your words'),free:flat(it.free||{},40,2000,'the free pages'),
+  const ask=readAsk(it.ask);
+  return {...(ask?{ask}:{}),book:it.book,title:str(it.title,200)?it.title:'',copies,fam,send:readSend(it.send,copies+fam),lang:'en',answers:flat(it.answers,60,4000,'the names'),words:flat(it.words||{},300,2000,'your words'),free:flat(it.free||{},40,2000,'the free pages'),
     ours:Array.isArray(it.ours)?it.ours.filter(x=>str(x,40)).slice(0,60):[],photos:it.photos&&typeof it.photos==='object'?it.photos:{},art:it.art&&typeof it.art==='object'?it.art:null};
 }
 async function create(env,req){
@@ -54,13 +56,7 @@ async function create(env,req){
 }
 async function upload(env,req,o,k){
   if(o.status!=='draft')stop(409,'This order is already paid.');
-  const f=await env.DB.prepare('SELECT size FROM files WHERE order_id=? AND k=?').bind(o.id,k).first();if(!f)stop(404,"That photo isn't part of this order.");
-  if(+req.headers.get('content-length')!==f.size)stop(400,'The photo changed on the way. Please try again.');
-  const body=await req.arrayBuffer();if(body.byteLength!==f.size)stop(400,'The photo changed on the way. Please try again.');
-  const type=kind(new Uint8Array(body,0,Math.min(12,body.byteLength)));if(!type)stop(415,"That file isn't a photo we can print. Use a JPEG or PNG.");
-  await env.FILES.put(`${o.id}/photos/${k}`,body,{httpMetadata:{contentType:type}});
-  await env.DB.prepare('UPDATE files SET done=1,type=? WHERE order_id=? AND k=?').bind(type,o.id,k).run();
-  return json({ok:true});
+  return takePhoto(env,req,o.id,k);
 }
 async function pay(env,o){
   if(o.status!=='draft')stop(409,'This order is already paid.');
@@ -75,7 +71,7 @@ async function markPaid(env,id,d){
   if(!ok)return false;const o=await getOrder(env,id);
   await customerMail(env,o,'paid',await orderLink(env,id));await tellOwner(env,`New order ${id}`,`${d.name} paid ${(d.paid/100).toFixed(2)}. Books: ${JSON.parse(o.items).map(i=>i.book).join(', ')}.`);return true;
 }
-const view=o=>({id:o.id,status:o.status,items:JSON.parse(o.items).map(i=>({book:i.book,title:i.title,copies:i.copies,fam:i.fam,send:i.send||[]})),subtotal:o.subtotal,shipping:o.shipping,paid:o.paid,tax:o.tax,name:o.name,address:o.address?JSON.parse(o.address):null,proof:o.proof_n,rev:o.proof_rev,note:o.note,tracking:o.tracking});
+const view=async(env,o)=>({id:o.id,status:o.status,items:await Promise.all(JSON.parse(o.items).map(async(i,n)=>({book:i.book,title:i.title,copies:i.copies,fam:i.fam,send:i.send||[],gift:await giftView(env,o,i,n)}))),subtotal:o.subtotal,shipping:o.shipping,paid:o.paid,tax:o.tax,name:o.name,address:o.address?JSON.parse(o.address):null,proof:o.proof_n,rev:o.proof_rev,note:o.note,tracking:o.tracking});
 async function answer(env,req,o){
   const b=await req.json().catch(()=>({}));
   /* the yes counts only for the pages they looked at, not for a newer set */
@@ -83,8 +79,10 @@ async function answer(env,req,o){
   if(b.yes===true){if(!await move(env,o.id,['proof'],'approved',{approved:now()}))stop(409,'This order has already moved on.');await tellOwner(env,`${o.id} said yes`,'It can go to the printer.');}
   else if(str(b.change,2000)&&b.change.trim()){if(!await move(env,o.id,['proof'],'change',{note:b.change.trim()}))stop(409,'This order has already moved on.');await tellOwner(env,`${o.id} wants a change`,b.change.trim());}
   else stop(400,'Tell us what to change.');
-  return json(view(await getOrder(env,o.id)));
+  return json(await view(env,await getOrder(env,o.id)));
 }
+/* the parents sent a photo in. The giver hears about each one; the shop once all of them are there */
+async function photoIn(env,id){const o=await getOrder(env,id);await customerMail(env,o,'paid',await orderLink(env,id));if(!waiting(o).length)await tellOwner(env,`Photos are in: ${id}`,'Its pages can be laid out now.');}
 /* ---------- Stripe tells us an order is paid ---------- */
 async function hook(env,req){
   if(!env.STRIPE_HOOK)stop(404,'Not there.');
@@ -110,11 +108,12 @@ async function hook(env,req){
 /* ---------- the shop's own side ---------- */
 async function shopSide(env,req,p){
   await admin(env,req);const m=req.method;
-  if(!p.length&&m==='GET')return json((await env.DB.prepare("SELECT id,status,created,updated,name,email,items,subtotal,shipping,paid,note,cleaned FROM orders WHERE status!='draft' ORDER BY created DESC LIMIT 300").all()).results.map(o=>({...o,items:JSON.parse(o.items).map(i=>({book:i.book,title:i.title,copies:i.copies,fam:i.fam}))})));
+  if(!p.length&&m==='GET')return json((await env.DB.prepare("SELECT id,status,created,updated,name,email,items,subtotal,shipping,paid,note,cleaned FROM orders WHERE status!='draft' ORDER BY created DESC LIMIT 300").all()).results.map(o=>({...o,waiting:waiting(o).length,items:JSON.parse(o.items).map(i=>({book:i.book,title:i.title,copies:i.copies,fam:i.fam}))})));
   if(p[0]==='messages'&&m==='GET')return messageList(env,p.slice(1));
   const o=await getOrder(env,p[0]||'');if(!o)stop(404,'No such order.');
-  if(p.length===1&&m==='GET')return json({...o,sends:env.CUSTOMER_MAIL==='on',mail:letter(o,o.status,await orderLink(env,o.id)),items:JSON.parse(o.items),address:o.address?JSON.parse(o.address):null,link:await orderLink(env,o.id),files:(await env.DB.prepare('SELECT k,size,type FROM files WHERE order_id=? AND done=1').bind(o.id).all()).results,log:(await env.DB.prepare('SELECT at,what FROM log WHERE order_id=? ORDER BY at').bind(o.id).all()).results});
+  if(p.length===1&&m==='GET')return json({...o,sends:env.CUSTOMER_MAIL==='on',mail:letter(o,o.status,await orderLink(env,o.id)),waiting:waiting(o).length,items:JSON.parse(o.items),address:o.address?JSON.parse(o.address):null,link:await orderLink(env,o.id),files:(await env.DB.prepare('SELECT k,size,type FROM files WHERE order_id=? AND done=1').bind(o.id).all()).results,log:(await env.DB.prepare('SELECT at,what FROM log WHERE order_id=? ORDER BY at').bind(o.id).all()).results});
   if(p[1]==='photos'&&m==='GET')return file(env,`${o.id}/photos/${p[2]}`);
+  if(waiting(o).length&&(p[1]==='proof'||p[1]==='status'))stop(409,"The parents haven't sent the photo yet.");
   if(p[1]==='proof'&&m==='PUT'){ /* one page picture of the real print file, into the set the customer can't see yet */
     if(!['paid','change'].includes(o.status))stop(409,`A ${o.status} order doesn't take new pages.`);
     const n=+p[2],body=await req.arrayBuffer();if(!Number.isInteger(n)||n<1||n>400||kind(new Uint8Array(body,0,Math.min(12,body.byteLength)))!=='image/jpeg')stop(400,'Pages are JPEGs numbered from 1.');
@@ -152,17 +151,18 @@ async function route(req,env){
   if(p[0]==='stripe'&&p[1]==='hook'&&m==='POST')return hook(env,req);
   if(p[0]==='admin')return shopSide(env,req,p.slice(1));
   if(p[0]==='teams')return teams(env,req,p.slice(1));
+  if(p[0]==='gifts')return gifts(env,req,p.slice(1),{getOrder,readItem,note,photoIn:id=>photoIn(env,id)});
   if(p[0]==='messages')return messages(env,req,p.slice(1));
   if(p[0]==='orders'){
     if(p.length===1&&m==='POST')return create(env,req);
     const o=await customer(env,req,p[1]||'');
-    if(p.length===2&&m==='GET')return json(view(o));
+    if(p.length===2&&m==='GET')return json(await view(env,o));
     if(p[2]==='photos'&&p.length===4&&m==='PUT')return upload(env,req,o,p[3]);
     if(p[2]==='pay'&&m==='POST')return pay(env,o);
     if(p[2]==='proof'&&m==='GET'){const n=+p[3];if(!o.proof_rev||!(n>=1&&n<=o.proof_n))stop(404,'Not there.');return file(env,`${o.id}/proof/${o.proof_rev}/${n}`,'image/jpeg');}
     if(p[2]==='answer'&&m==='POST')return answer(env,req,o);
     /* the pretend payment. It doesn't exist once MODE is live. */
-    if(p[2]==='demo-pay'&&m==='POST'&&!live(env)){await markPaid(env,o.id,{paid:o.subtotal+o.shipping,tax:0,email:'demo@example.com',name:'Demo Customer',phone:'',address:{line1:'1 Sample Street',city:'Springfield',state:'CA',postal_code:'90000',country:'US'},payment:'demo-'+o.id,session:'demo'});return json(view(await getOrder(env,o.id)));}
+    if(p[2]==='demo-pay'&&m==='POST'&&!live(env)){await markPaid(env,o.id,{paid:o.subtotal+o.shipping,tax:0,email:'demo@example.com',name:'Demo Customer',phone:'',address:{line1:'1 Sample Street',city:'Springfield',state:'CA',postal_code:'90000',country:'US'},payment:'demo-'+o.id,session:'demo'});return json(await view(env,await getOrder(env,o.id)));}
   }
   stop(404,'Not there.');
 }

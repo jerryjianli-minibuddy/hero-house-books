@@ -26,6 +26,15 @@ The site stays the plain files in this repository. This folder adds the part tha
 
 With two or more copies of a book, the customer can send some of them to other addresses (`send` on the book, checked in `src/send.js`). Each address is one more box and one more shipping (`ship` in `config.json`), also when the order ships free; two books for the same address count once. The address is typed in our own cart, because Stripe's page asks for only one. It shows on the customer's order page and on `orders.html`, and `orders.mjs pull` writes `boxes.txt`: which copies go in which box. Order one shipment per box, and give `shipped` one tracking link for each. Extra addresses are deleted with the photos. Stripe Tax works out the tax from the buyer's address only: ask whoever does the taxes before `TAX` goes on.
 
+## A gift for somebody else's child
+
+A birthday book can be ordered without a photo (`start.html?gift=<id>&ask=1`, `assets/gift-link.js`). Such a book carries `ask:{from}`. After paying, the order's page shows a link for the parents (`gift.html`), and `src/gifts.js` takes in what they send.
+
+- The link's key is made from the order number and the place of the book in the order. It opens that one book, and shows no price, address or other book.
+- The parents can change names, words and photos. The book, the copies and the addresses stay as the giver paid for them.
+- They send once. After that, changes go through the giver's look at the pages.
+- Until the photo is in, `orders.mjs pull`, the page pictures and every status change stop, and the order list says it is waiting.
+
 ## One link for the whole team
 
 The coach and class books can be filled in by many families. `src/teams.js` keeps the pages until the book is ordered; the pages people see are `join.html` and `team.html` in the site's own files (`assets/team-link.js`). On the plain test site `assets/team-demo.js` answers the same calls inside one browser.
@@ -51,6 +60,7 @@ These numbers are also written in `help.html` by `build.mjs`. Change both togeth
     node test/browser.mjs /tmp/t      # a whole order on a phone, while dev runs
     node test/address.mjs /tmp/a      # a copy for another address, phone and computer
     SHOP=https://chimney-books.chimneybooks.workers.dev node test/browser.mjs /tmp/t   # the same on the test shop
+    node test/browser3.mjs /tmp/g knock-knock   # a gift without a photo, the giver and the parents; add `desktop` for a computer
     node test/books.mjs /tmp/b knock-knock coach-soccer   # any books, every question and photo filled in, up to paid; then orders.mjs pull and make. PLAYERS=24 for a big team, LINK=1 for the families' shared link
 
 ## Opening for real (each line needs Jian's yes)

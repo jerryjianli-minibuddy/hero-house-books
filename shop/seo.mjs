@@ -35,7 +35,7 @@ ${part('Why we made it',why&&`<p class="why">${esc(why)}</p>`)}
 ${part("How it's made",`<ol class="how">${each(g.how,([a,b])=>say(g,b)&&`<li><b>${esc(say(g,a))}</b><span>${esc(say(g,b))}</span></li>`)}</ol>`)}
 ${part("What's inside",`<ul>${each(g.inside,x=>say(g,x)&&`<li>${esc(say(g,x))}</li>`)}</ul>`)}
 ${part('Questions',each(g.faq,([a,b])=>say(g,a)&&say(g,b)&&`<h3>${esc(say(g,a))}</h3><p>${esc(say(g,b))}</p>`))}
-${part('You might also like',others.length&&`<ul>${others.map(x=>`<li><a href="${x.id}.html">${esc(x.name)}</a>. ${esc(say(x,x.forLine))}</li>`).join('')}</ul>`)}</div>`;
+${part('You might also like',others.length&&`<ul>${others.map(x=>`<li><a href="${x.id}.html">${esc(x.name)}</a>. ${esc(say(x,x.forLine))}</li>`).join('')}</ul>${age?'<p><a href="../birthday-books.html">See the birthday books for every age, 1 to 10</a></p>':''}`)}</div>`;
 }
 
 const data=o=>`<script type="application/ld+json">${JSON.stringify(o).replace(/</g,'\\u003c')}</script>`;

@@ -268,11 +268,17 @@ const VOICES={"keys-asleep":{n:19,quiet:[11]},
   "same-age":{n:22,quiet:[]},
   "stay-there":{n:23,quiet:[14]},
   "you-were-right":{n:17,quiet:[13]},
-  "kid-parade":{n:17,quiet:[10]},
+  "kid-parade":{n:18,quiet:[10]},
   "needs-something":{n:21,quiet:[14]},
   "applause":{n:26,quiet:[]},
   "step-over":{n:20,quiet:[]},
-  "has-feet":{n:22,quiet:[17]}};
+  "has-feet":{n:22,quiet:[17]},
+  "stork":{n:25,quiet:[10]},
+  "cant-find-shoe":{n:19,quiet:[]},
+  "doctor-now":{n:21,quiet:[]},
+  "except":{n:26,quiet:[20]},
+  "found-a-hand":{n:21,quiet:[]},
+  "youre-welcome":{n:19,quiet:[]}};
 let readStop=null; /* only one book reads at a time */
 /* o: base = folder of the recordings, at() = pair of pages now open, total() = how many there are, go(d) = turn, named() = are the names still the sample's */
 function reader(el,id,o){

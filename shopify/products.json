@@ -5449,6 +5449,64 @@
   }
  },
  {
+  "handle": "has-a-dragon",
+  "input": {
+   "title": "Theo Has a Dragon",
+   "handle": "has-a-dragon",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "bearded dragon",
+    "lizard",
+    "pet gift",
+    "birthday",
+    "kids",
+    "children",
+    "book"
+   ],
+   "descriptionHtml": "<p>Your child tells one friend about the bearded dragon at home. By Friday the dragon is as long as a bus and eats queens, and a small army with pots on its heads is at the door. Then somebody very small puts up one arm.</p><p><strong>Hardcover, 8.5 × 8.5 in, 42 pages, for ages 4 to 8</strong></p><h3>How it works</h3><ol><li><strong>Tell us who's in it.</strong> Your child and the dragon, with the right name and color.</li><li><strong>Add one photo.</strong> Your child with the dragon. It hangs in a gold frame in the story.</li><li><strong>See the whole book.</strong> Every page, free, right away. Change anything once for free.</li><li><strong>We print it.</strong> A hardcover, made to order.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud</li><li>A dragon that gets bigger every time somebody tells it</li><li>Knights with pots on their heads and a horse with four legs in jeans</li><li>Your own photo, in a gold frame by the front door</li><li>Two pages where nobody says anything and everybody waves</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $10 off. Shipping is $6.90, and any two books ship free.</p><h3>Questions</h3><p><strong>Do they really wave?</strong><br>Yes. Bearded dragons lift one front leg and move it slowly around. It's how a small one says: I'm no trouble.</p><p><strong>Does the dragon look like ours?</strong><br>You pick sandy, orange or gray, and your real one is in the photo in the gold frame.</p><p><strong>We have a gecko, not a bearded dragon.</strong><br>Then wait a little. This story only works with a bearded dragon, because of the name and the wave.</p><p><strong>Does the child look like mine?</strong><br>You pick girl or boy and the skin. The girl has a black bob, the boy has short black hair, and the photo is really your child.</p><p><strong>Who writes the stories?</strong><br>We plan every story ourselves and edit every line. AI tools help us draft and draw. It's the same story for every family, with your details in it.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Theo Has a Dragon, a bearded dragon book | Chimney Books",
+    "description": "A funny personalized book for a child with a bearded dragon. By Friday everybody thinks it's as long as a bus. Your own photo is in the story. See it all free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/has-a-dragon.webp",
+     "alt": "The book Theo Has a Dragon on a nightstand under a lamp: on its cover a boy holds a small bearded dragon in both hands, and an enormous stained-glass dragon fills the wall behind him. A copy lies open next to it, showing the dragon with a school bus in its mouth.",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "39.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
+ },
+ {
   "handle": "what-cat",
   "input": {
    "title": "What Cat?",

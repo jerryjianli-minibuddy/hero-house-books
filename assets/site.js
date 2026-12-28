@@ -1506,14 +1506,16 @@ const PB_ICONS=[[`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
    Books with their own sample move it up; the two "full" books get a sample of their first pages up there too. */
 function phoneSample(g,given,full){
   const mq=matchMedia("(max-width:860px)"),h1=document.querySelector(".p-hero h1");if(!h1)return;
+  /* phones: the button that starts the book comes right under the book, before the description and the price (Jian, Dec 27) */
+  const cta=document.getElementById("start-btn"),row=cta.parentNode,under=()=>{const bk=document.querySelector(".p-sample-top");if(mq.matches&&bk){if(bk.nextElementSibling!==cta)bk.after(cta);}else if(cta.parentNode!==row)row.prepend(cta);};
   let el=full?null:document.getElementById("book"),home=el&&el.parentNode,next=el&&el.nextSibling;
   if(full){const BK=window.HHBooks&&HHBooks[g.id];if(!BK||!window.HHBook)return;
     const make=()=>{if(!mq.matches||el)return;el=document.createElement("div");el.className="book p-sample-top";el.setAttribute("aria-label","Sample book");
       h1.after(el);HHBook.mount(el,{book:Object.assign({},BK,{spreads:BK.spreads.slice(0,BK.sampleSpreads||8)}),base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),own:ownPages(g)});};
-    make();mq.addEventListener("change",make);return;}
+    make();under();mq.addEventListener("change",()=>{make();under();});return;}
   if(!el)return;
   const place=()=>{if(el.classList.contains("hb-fs"))return;if(mq.matches){if(el.previousElementSibling!==h1){h1.after(el);el.classList.add("p-sample-top");}}
-    else if(el.parentNode!==home){home.insertBefore(el,next&&next.parentNode===home?next:null);el.classList.remove("p-sample-top");}};
+    else if(el.parentNode!==home){home.insertBefore(el,next&&next.parentNode===home?next:null);el.classList.remove("p-sample-top");}under();};
   place();mq.addEventListener("change",place);el.addEventListener("hb-fs-close",place);
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */

@@ -2838,7 +2838,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .ppg.big-words.bk-clover-happy .spread .page.img-page .wt{font-size:calc(.73in*var(--fit,1))}
 .bk-clover-happy .page .wt.at-t{top:6.5%;left:8.5%;right:8.5%;text-align:left;--room:.42}.bk-clover-happy .page .wt.at-t p+p{margin-top:.3em}
 .bk-clover-happy .page:has(img[src*="/p4"]) .wt.at-t{--room:.6}.bk-clover-happy .page:has(img[src*="/p14"]) .wt.at-t{--room:.5;right:6%}
-.bk-clover-happy .page .wt.at-b{top:auto;bottom:5.5%;left:8.5%;right:8.5%;text-align:center;--room:.13}.bk-clover-happy .page .wt.at-b p{white-space:nowrap}
+.bk-clover-happy .page .wt.at-b{top:auto;bottom:5.5%;left:4.5%;right:4.5%;text-align:center;--room:.13}.bk-clover-happy .page .wt.at-b p{white-space:nowrap}
 .bk-clover-happy .page:not(.wide-l,.wide-r)>.lay-box:has(.ph-slot){position:absolute;left:0;top:50%;height:auto;aspect-ratio:1;transform:translateY(-50%)}
 .bk-clover-happy .page.imprint:not(.os-name) h4{font-size:1.75em;text-align:center;text-wrap:balance}
 /* Pepper Is Not a Rex: warm yellow school paper; rx-k = a wrong name, shouted; rx-name = the right one, in pencil */
@@ -2863,3 +2863,5 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-not-a-rex .page.imprint:not(.os-name) h4{font-size:1.9em}.bk-not-a-rex .page.imprint:not(.os-name) .small{font-size:1.02em;color:#3a2417}
 /* the badge on birthday covers */
 .page.img-page .lay-box svg.bday{z-index:2;margin:0;filter:none;pointer-events:none}svg.bday text{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.02em}
+/* a long name shrinks the title on a birthday cover until it ends above the photo and the badge */
+.bk-youre-welcome .page:has(svg.bday) .wt{--room:.25}.bk-kid-parade .page:has(svg.bday) .wt{--room:.25}.bk-do-it .spread .page:has(svg.bday) .wt.wt{--room:.155;top:5%}.bk-knock-knock .page:has(svg.bday) .wt{--room:.2}.bk-who-took-six .page:has(svg.bday) .wt{--room:.22}.bk-crowd .page:has(svg.bday) .wt{--room:.17}.bk-museum .spread .page:has(svg.bday) .wt.wt{--room:.125;top:14%}

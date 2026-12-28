@@ -1341,7 +1341,7 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .hb-fs-x{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:28px;line-height:1;cursor:pointer;z-index:2}
 .hb-full span{color:inherit!important;min-width:0!important;font-size:inherit!important}
 .pager span{white-space:nowrap}
-@media (max-width:640px){.pager{flex-wrap:wrap;gap:8px}.pager .hb-full{margin-left:auto}}
+@media (max-width:1000px){.pager{flex-wrap:wrap;gap:8px}.pager .hb-full{margin-left:auto}}
 @media (max-width:640px){.pager+.notice{margin-top:10px}}
 .pager .hb-full{background:var(--brand);color:#fff;border-color:var(--brand)}
 
@@ -2892,12 +2892,12 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-museum:not(.ppg,.ppg *) .page.page .wt.wt:has(.bay){top:4%;font-size:.68em}
 /* how much of the page the words may take before they get smaller, so a long name stays off the drawing too */
 .bk-coming-this-way .page .wt:has(.cc):not(:has(.wall)){--room:.13}.bk-coming-this-way:not(.ppg,.ppg *) .page .wt:not(:has(.cc,h4,.sill,.hand)){--room:.265}
-.bk-kid-parade:not(.ppg,.ppg *) .page.wide-r .wt:has(.yell){--room:.33}
+.bk-kid-parade .page.wide-r .wt:has(.yell){--room:.33}
 .bk-do-it:not(.ppg,.ppg *) .spread .page .wt h4{font-size:2.7em;white-space:nowrap}
 /* a turning page keeps its own layer, or the words of the old page show on top of the new one */
 .flip-stay{isolation:isolate}
-/* Coach books: a small round camera instead of "+ Your photo", which lay over the players and over captions. The words stay for screen readers. The cover keeps its button. */
-.hb-pg.tm:not(:has(.hb-cover,.tm-hcover)) .ph-chip{box-sizing:border-box;width:max(24px,8cqw);height:max(24px,8cqw);padding:0;overflow:hidden;text-indent:-99em;white-space:nowrap;border:max(1.5px,.5cqw) solid #fff;background:#1d4f7c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath fill-rule='evenodd' d='M9 5l-1.4 2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2.600L15 5zm3 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 1.800a2.200 2.200 0 1 0 0 4.400 2.200 2.200 0 0 0 0-4.400z'/%3E%3C/svg%3E") center/62% no-repeat}
+/* Coach, art, memory and family books: a small round camera instead of "+ Your photo", which lay over the players and over captions. The words stay for screen readers. The cover keeps its button. */
+.hb-pg:not(:has(.hb-cover,.tm-hcover)) .ph-chip{box-sizing:border-box;width:max(24px,8cqw);height:max(24px,8cqw);padding:0;overflow:hidden;text-indent:-99em;white-space:nowrap;border:max(1.5px,.5cqw) solid #fff;background:#1d4f7c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath fill-rule='evenodd' d='M9 5l-1.4 2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2.600L15 5zm3 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 1.800a2.200 2.200 0 1 0 0 4.400 2.200 2.200 0 0 0 0-4.400z'/%3E%3C/svg%3E") center/62% no-repeat}
 /* on a player's page it stands on the floor beside the feet, clear of face, shirt and speech */
 .hb-pg.tm.tm .s>.tm-alp .ph-chip,.hb-pg.tm.tm .tm-alp .ph-chip{padding:0;width:max(18px,7.5cqw);height:max(18px,7.5cqw);top:auto;bottom:-1.5cqw;transform:none}
 .hb-pg.tm.tm .a>.tm-alp .ph-chip{left:auto;right:-2cqw}.hb-pg.tm.tm .b>.tm-alp .ph-chip{right:auto;left:-2cqw}
@@ -2905,3 +2905,40 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .hb-pg.tm.tm .tm-grid .ph-chip{width:max(17px,6.5cqw);height:max(17px,6.5cqw);top:1.5cqw;right:1.5cqw}
 /* room for the rounding, or the foot of a full speech bubble was cut off */
 .tm-alt{padding-bottom:1cqw}
+/* Words covering the pictures, the other books (Dec 28, 2026): words on a picture get the printed book's size on the website too. They were up to 31% larger and ran into the drawing. */
+:is(.bk-first-big-bedtime,.bk-keys-asleep,.bk-needs-something,.bk-same-age,.bk-nervous-food,.bk-other-sock,.bk-found-a-hand,.bk-has-feet,.bk-not-a-hat,.bk-stork,.bk-stay-there):not(.ppg,.ppg *) .page.page .wt.wt{font-size:.765em}
+.bk-doctor-now:not(.ppg,.ppg *) .page.page .wt.wt.wt{font-size:.72em}
+.bk-half-of:not(.ppg,.ppg *) .page.page .wt.wt{font-size:.81em}
+.bk-one-of-each:not(.ppg,.ppg *) .page.page .wt.wt{font-size:.85em}
+/* single pages, website only */
+.bk-doctor-now:not(.ppg,.ppg *) .page.page.wide-r:has(img[src*="/r2"]) .wt.wt.wt.wt{font-size:.64em;top:3.2%}
+.bk-doctor-now:not(.ppg,.ppg *) .page.page.wide-l:has(img[src*="/r2"]) .wt.wt.wt.wt{font-size:.64em;left:18%;right:2%;top:3.2%;gap:.3em}
+.bk-needs-something:not(.ppg,.ppg *) .page.page:has(img[src*="/s2."]) .wt.wt{font-size:.58em}
+.bk-not-a-rex:not(.ppg,.ppg *) .page.page:has(img[src*="/p15."]) .wt.wt p{white-space:nowrap;font-size:.92em}
+.bk-one-of-each:not(.ppg,.ppg *) .page.page.wide-r:has(img[src*="/e15"]) .wt.wt{font-size:.8em;top:4%;gap:.35em;left:6%;right:6%}
+.bk-carry:not(.ppg,.ppg *) .page.page.wide-r:has(img[src*="/c8"]) .wt.wt{top:5%}
+.bk-carry:not(.ppg,.ppg *) .page.page.wide-r:has(:is(img[src*="/c8"],img[src*="/c7"])) .wt.wt.wt p:not(.snd){font-size:.7em;letter-spacing:-.01em}
+.bk-carry:not(.ppg,.ppg *) .page.page.wide-r:has(img[src*="/c16"]) .wt.wt.wt p{font-size:.7em}
+.bk-clover-happy:not(.ppg,.ppg *) .page.page:has(img[src*="/p8."]) .wt.wt{bottom:2.5%}
+.night-book:not(.ppg,.ppg *) .page.page.wide-l:has(img[src*="/k15."]) .wt.wt{left:6%;right:34%;top:5%}
+.night-book:not(.ppg,.ppg *) .page.page.wide-r:has(img[src*="/k15."]) .wt.wt{left:3%;right:30%;top:5%}
+.night-book:not(.ppg,.ppg *) .page.page:has(img[src*="/k16."]) .wt.wt{bottom:1.5%}
+.bk-step-over:not(.ppg,.ppg *) .page.page:has(img[src*="/w4."]) .wt.wt{bottom:3%}
+.bk-step-over:not(.ppg,.ppg *) .page.page.wide-l:has(img[src*="/w4."]) .wt.wt{right:6%}
+/* on these covers the button sits on the lower edge of the photo, not on a face */
+.hb-pg:not(.tm) .hb-cover .ph-chip{top:auto;bottom:-3.4cqw;right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}
+/* how much of the page the words may take before they shrink: long names used to push the last line onto the drawing */
+.night-book .page.page.wide-l:has(img[src*="goodnight/p1."]) .wt.wt{top:4.5%;--room:.355}
+.night-book .page:has(img[src*="best-loser/p11"]) .wt{--room:.18}.night-book .page.wide-l:has(img[src*="goodnight/p2"]) .wt{--room:.42}.bk-disappear .page.wide-r:has(img[src*="/d8"]) .wt{--room:.16}
+.bk-doctor-now .page.wide-l:has(img[src*="/r12"]) .wt{--room:.23}.bk-half-of .page.wide-r:has(img[src*="/h2"]) .wt{--room:.235}.bk-own-room .page.wide-r:has(img[src*="/r3"]) .wt{--room:.18}
+.bk-our-bed .page:has(img[src*="/y1."]) .wt{--room:.21}.bk-our-bed .page.page.wide-r:has(img[src*="/y11."]) .wt.wt{--room:.15;left:50%;top:4%}
+.bk-museum .page:has(img[src*="/heap"]) .wt{--room:.235}
+.bk-museum:not(.ppg,.ppg *) .page.page:has(img[src*="/room-two."]) .wt.wt{top:22.5%;--room:.465}
+.bk-peanut.big-words .spread .page.page:has(img[src*="/p14."]) .wt.wt{top:2.5%}.bk-peanut.big-words .spread .page.page:has(img[src*="/p14."]) p.pr-k.pr-k.pr-k{font-size:1.95em}
+.night-book .page.wide-l:has(img[src*="slowpoke/a17-"]) .wt{--room:.33}.night-book .page.page.wide-l:has(img[src*="slowpoke/a17-"]) .wt.wt{left:54%;right:2%;top:5%}.night-book .page.wide-r:has(img[src*="slowpoke/a8-"]) .wt{--room:.3}
+.night-book .page:has(img[src*="all-did-it/b20-"],img[src*="all-did-it/b21-"]) .wt{--room:.33}
+.bk-carry .page.wide-l:has(img[src*="/c16"]) .wt{--room:.42}.bk-disappear .page.wide-l .wt{--room:.42}
+.bk-two-mints .page.page.wide-l:has(img[src*="/t7."]) .wt.wt{right:6%;--room:.17}.bk-stay-there .page.wide-r:has(img[src*="/k18."]) .wt{--room:.2}
+.bk-has-a-dragon.big-words .page.page.wide-l:has(img[src*="/p7."]) .wt.wt{top:4%;--room:.26}
+.bk-peanut.big-words .spread .page.page:has(img[src*="/p19."]) p.pr-k.pr-k.pr-k{font-size:1.45em}.bk-peanut.big-words .spread .page.page:is(:has(img[src*="/p19."]),:has(img[src*="/p11."])) .wt.wt{top:3%}
+.bk-doctor-now .page.wide-r:has(img[src*="/r12"]) .wt{--room:.255}.bk-own-room .page.wide-l:has(img[src*="/r3"]) .wt{--room:.46}.bk-own-room .page.wide-r:has(img[src*="/r5"]) .wt{--room:.2}

@@ -519,6 +519,9 @@ function siblingVars(g,o){const n=Math.max(2,Math.min(5,g.sibSize||parseInt(o.Si
 /* photoLast: the title page has the name in it and is page 1, and the family's photo stands on the last page. Saves two pages. */
 /* the preview of a book with photo spots shows its first pages as they print: the name page, then the photo page across from the title */
 const previewSpreads=(g,o)=>{const S=storySpreads(g,o);return !g.spots?S:g.sample.photoLast?[...S,[{ded:1},{html:""}]]:[[S[0][0],{cls:"os-name",html:`<p>${g.id==="step-over"?L("In memory of","En memoria de"):L("This book belongs to","Este libro es de")}</p><p class="nm">${o.Owner?"{Owner}":"{Kid}"}</p>${ageLine(o)}`}],[{ded:1},S[0][1]],...S.slice(1),...(g.end?[[{end:"photo"},{end:"words"}]]:[]),...(g.sample.back?[[Object.assign({shut:true},backPage(g))]]:[])];};
+/* the book as it lies on the table (Jian, Dec 28: "This left page is the cover right? Then what's actually on the left page?"): closed, front cover up;
+   then the inside of the cover, which the printer leaves white (help.lulu.com, "Hardcover endsheets"), across from page 1 */
+const wholeBook=(g,o)=>{const [first,...rest]=previewSpreads(g,o);return [[Object.assign({},first[0],{shut:"front"})],[{inside:true},first[1]],...rest];};
 /* the drawn back cover (Jian, Dec 28: "don't we need to design cover too? Front and back"): sample.back = a page with a picture, the words are g.back.
    In the sample it comes last and alone, as the closed book (Jian, Dec 28: "Can we see the back cover too?"): next to another page it read as one more inside page */
 const backPage=g=>Object.assign({at:"t",html:`<p class="bk-say">${ES&&g.backEs||g.back}</p>`},g.sample.back);
@@ -833,23 +836,23 @@ function book(el,g,given,opt){
   if(!opt&&BKS&&BKS.sampleSpreads&&orig&&g.sample===orig.sample){let cur=given;el.classList.remove("bedtime","night-book");
     const bk=HHBook.mount(el,{book:Object.assign({},BKS,{spreads:document.body.dataset.page==="start"&&(BKS.plan||BKS.trim)?BKS.spreads:BKS.spreads.slice(0,BKS.sampleSpreads)}),base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,cur),note:()=>artNote(g,vars(g,cur)),own:ownPages(g),style:LOOK,pick:BKS.pages&&BKS.styles?pickLook:null});
     return {update(ng){cur=ng;bk.update();},title:()=>fill(BKS.title,vars(g,cur))};}
-  let i=0,SP=previewSpreads(g,V(g,given)),n=SP.length;
+  let i=0,SP=wholeBook(g,V(g,given)),n=SP.length;
   el.innerHTML=`<div class="spread" aria-live="polite"></div><div class="pager"><button type="button" data-p="-1">${L("Back","Atrás")}</button><span></span><button type="button" data-p="1">${L("Next","Siguiente")}</button></div><p class="notice"></p>`;
   const sp=el.querySelector(".spread"),lab=el.querySelector(".pager span"),[b,f]=el.querySelectorAll(".pager button"),note=el.querySelector(".notice");
   let o=V(g,given);
-  const lays=p=>storyLays(g,o,p,B),page=p=>M(storyPage(g,o,p,B));
+  const lays=p=>storyLays(g,o,p,B),page=p=>p.inside?`<div class="page in-cov"><p>${L("Inside of the cover. Blank in the printed book.","Interior de la tapa. En blanco en el libro impreso.")}</p></div>`:M(storyPage(g,o,p,B)),inner=()=>n-1-(g.sample.back?1:0); /* the open pairs of pages, without the two covers */
   if(g.sample.night)el.classList.add("bedtime","night-book");el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);(g.bed||g.tale||g.set==="jobs"||g.sibSize||g.sample.paper)&&el.classList.add("bk-"+g.id);["chalk","ink","tile","wall","tissue"].forEach(k=>el.classList.toggle(k+"-book",g.sample.look===k));el.classList.toggle("bleed-book",!!g.sample.bleed);el.classList.toggle("pen-book",g.sample.look==="pen");el.classList.toggle("paper-book",g.sample.look==="paper");
   /* phones show one page at a time (q counts single pages), and the page turns over from its left edge */
   let one=false,q=0,P=n*2;
-  function show(){const s=SP[i];(SP[i+1]||[]).forEach(p=>lays(p).forEach(u=>{new Image().src=u;}));if(g.parts){const m="bedtime night-book big-words day-book bleed-book pen-book paper-book ink-book chalk-book tile-book wall-book tissue-book".split(" ");el.classList.remove(...m,...[...el.classList].filter(c=>/^bk-/.test(c)));el.classList.add(...storyCls(g,s[1]).split(" "));}sp.classList.toggle("one",one);sp.classList.toggle("shut",!!s[0].shut);sp.innerHTML=s[0].shut?`<div class="shut-bk">${page(s[0])}<i class="cb-logo" role="img" aria-label="Chimney Books"></i></div>`:one?page(s[q%2]||s[0]):s.map(page).join("");
+  function show(){const s=SP[i],front=s[0].shut==="front";el.dataset.at=i;(SP[i+1]||[]).filter(p=>!p.inside).forEach(p=>lays(p).forEach(u=>{new Image().src=u;}));if(g.parts){const m="bedtime night-book big-words day-book bleed-book pen-book paper-book ink-book chalk-book tile-book wall-book tissue-book".split(" ");el.classList.remove(...m,...[...el.classList].filter(c=>/^bk-/.test(c)));el.classList.add(...storyCls(g,s[1]||s[0]).split(" "));}sp.classList.toggle("one",one);sp.classList.toggle("shut",!!s[0].shut);sp.innerHTML=s[0].shut?`<div class="shut-bk${front?" front":""}">${page(s[0])}${front?"":'<i class="cb-logo" role="img" aria-label="Chimney Books"></i>'}</div>`:one?page(s[q%2]||s[0]):s.map(page).join("");
     /* measured again once the story font is in: the stand-in font is wider and would shrink the words for nothing */
     const fit=()=>{if(g.sample.night)storyFit(sp);pageFit(sp);};fit();if(document.fonts)document.fonts.ready.then(fit);
-    lab.textContent=s[0].shut?L("Back cover","Contraportada"):one?L(`Page ${q+1} of ${P}`,`Página ${q+1} de ${P}`):L(`Spread ${i+1} of ${g.sample.back?n-1:n}`,`Páginas ${i+1} de ${g.sample.back?n-1:n}`);
+    lab.textContent=front?L("Front cover","Portada"):s[0].shut?L("Back cover","Contraportada"):one?L(`Page ${q+1} of ${P}`,`Página ${q+1} de ${P}`):L(`Spread ${i} of ${inner()}`,`Páginas ${i} de ${inner()}`);
     b.disabled=one?q===0:i===0;f.disabled=one?q===P-1:i===n-1;
     /* on a book's own page the names and choices sit under the sample, so "above" becomes a link down to them */
     const cap=fill(g.sample.caption,o);
     note.innerHTML=opt?"":g.mine?esc(g.mine):(document.getElementById("mine")?cap.replace(/\babove\b/,'<a href="#mine">below</a>'):cap)+(artNote(g,o)?" "+esc(artNote(g,o)):"")+(g.sample.link?` <a href="${root}${g.sample.link[1].replace("../","")}">${esc(g.sample.link[0])}</a>`:"");
-    if(!opt&&g.sample.back)note.insertAdjacentHTML("beforeend",` <button type="button" class="linkish" data-cov>${s[0].shut?L("See the front cover","Ver la portada"):L("See the back cover","Ver la contraportada")}</button>`);}
+    if(!opt&&g.sample.back)note.insertAdjacentHTML("beforeend",` <button type="button" class="linkish" data-cov>${s[0].shut&&!front?L("See the front cover","Ver la portada"):L("See the back cover","Ver la contraportada")}</button>`);}
   /* a click, tap or swipe turns the page over like paper, with a soft paper sound (keyboard arrows stay instant) */
   const cur=()=>[...sp.querySelectorAll(":scope > .page")];
   let rd=null; /* the voice that reads the sample aloud, for books that have one */
@@ -857,13 +860,13 @@ function book(el,g,given,opt){
     if(one){const r=Math.max(0,Math.min(P-1,q+d));if(r===q)return;q=r;i=q>>1;}else{const j=Math.max(0,Math.min(n-1,i+d));if(j===i)return;i=j;q=i*2;}
     show();if(rd)rd.turned();if(instant||!window.HHMotion)return;
     const ok=one?HHMotion.flip1(sp,old[0],cur()[0],fwd):HHMotion.flip(sp,old,cur(),fwd);if(!ok)HHMotion.turn(sp,fwd);else HHMotion.rustle&&HHMotion.rustle(rd&&rd.reading()?"":g.id);};
-  el.onclick=e=>{const p=e.target.closest("[data-p]");if(p)turn(+p.dataset.p);if(e.target.closest("[data-cov]"))turn(SP[i][0].shut?-n:n);};
+  el.onclick=e=>{const p=e.target.closest("[data-p]");if(p)turn(+p.dataset.p);if(e.target.closest("[data-cov]"))turn(SP[i][0].shut&&i?-n:n);};
   hhLater(()=>{if(window.HHMotion){HHMotion.turnGestures(sp,d=>turn(d));sp.style.cursor="pointer";if(HHMotion.soundButton&&!el.querySelector(".hb-sound"))el.querySelector(".pager").append(HHMotion.soundButton());if(HHMotion.fullButton&&!el.querySelector(".hb-full"))el.querySelector(".pager").append(HHMotion.fullButton(el));
     if(!opt&&!ES&&document.body.dataset.gift&&HHMotion.reader&&(rd=HHMotion.reader(el,g.id,{base:`${root}assets/voices/`,at:()=>i,total:()=>n,go:d=>turn(d,Math.abs(d)>1),named:()=>g.fields.every(f=>!f.def||o[f.k]===undefined||String(o[f.k])===String(V(g,{})[f.k]))}))){sp.after(rd.bar);rd.bar.prepend(rd.btn);}}});
   el.onkeydown=e=>{if(e.key==="ArrowRight")turn(1,true);if(e.key==="ArrowLeft")turn(-1,true);};
   show();
   if(g.spots){const on=()=>{if(!sp.isConnected){document.removeEventListener("hh-photo",on);return;}show();};document.addEventListener("hh-photo",on);}
-  return {update(ng){o=V(g,ng);SP=previewSpreads(g,o);n=SP.length;P=n*2;if(i>=n){i=n-1;q=i*2;}show();if(rd)rd.draw();},title:()=>fill(g.sample.title,o)};
+  return {update(ng){o=V(g,ng);SP=wholeBook(g,o);n=SP.length;P=n*2;if(i>=n){i=n-1;q=i*2;}show();if(rd)rd.draw();},title:()=>fill(g.sample.title,o)};
 }
 const img=(n,alt,cls,sm)=>`<img${cls?` class="${cls}"`:""} src="${root}assets/img/${n}${sm?"-sm":""}.webp" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 const pic=g=>g.photo?img(g.id,g.photo,"",true):fillSvg(art(g.card));
@@ -1590,7 +1593,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12281232",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12281243",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1601,7 +1604,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12281232`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12281243`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }
@@ -2913,7 +2916,7 @@ function start(){
       else{i.innerHTML=`<p class="notice">Leave anything as it is. The page shows what each one changes.</p><div id="qk-page" aria-hidden="true"></div><div class="fields">${details().map(detailHtml).join("")}</div>`;detailPage(details()[0].k);}},true);
     let wait=0;const soon=()=>{clearTimeout(wait);wait=setTimeout(()=>{if(steps[step]==="Your book")redraw();},250);};
     /* the same page stays open when something changes */
-    const redraw=()=>{const el=document.getElementById("st-book"),lab=el.querySelector(".pager span"),at=lab?parseInt(lab.textContent.replace(/\D*/,""),10)-1:0,h=el.offsetHeight;el.style.minHeight=h+"px";showBook();for(let i=0;i<at;i++)el.onkeydown({key:"ArrowRight"});el.style.minHeight="";quickSays();};
+    const redraw=()=>{const el=document.getElementById("st-book"),at=+el.dataset.at||0,h=el.offsetHeight;el.style.minHeight=h+"px";showBook();for(let i=0;i<at;i++)el.onkeydown({key:"ArrowRight"});el.style.minHeight="";quickSays();};
     body.addEventListener("input",e=>{const t=e.target,k=t.dataset&&t.dataset.k,ms=document.getElementById("st-miss");if(ms)ms.textContent="";if(t.dataset&&t.dataset.pick){pickWho(t.dataset.pick,t.value);return;}
       if(k&&t.closest("#qk-details")){given[k]=t.value;const f=g.fields.find(x=>x.k===k);if(!f.type){spell=false;const b=document.getElementById("st-ok");if(b)b.checked=false;}detailPage(k);soon();}},true);
     body.addEventListener("focusin",e=>{const k=e.target.closest("#qk-details .fld");if(k){const i=k.querySelector("[data-k]");if(i)detailPage(i.dataset.k);}});

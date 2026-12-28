@@ -64,7 +64,7 @@ function extra(m,i){const s=m.w&&spot(m.w),cur=m.w?HHPhotos.words(m.w).trim():ha
    ${m.tap?`<div class="ws-alts" data-taps="${i}">${m.tap.map(t=>`<button type="button" aria-pressed="${t===cur}" data-say="${esc(t)}">${esc(t)}</button>`).join("")}</div>`:""}
    ${m.w?`<label class="fld"><span>${m.tap?"Or in your own words":"In your own words"}</span><input type="text" data-w="${m.w}" maxlength="${s.max}" autocomplete="off" value="${esc(cur)}"></label>`:m.f.map(k=>ctl(k,m.tap?"Or in your own words":m.say&&m.say[k]||field(k).label)).join("")}`;}
 let bk=null;
-function drawBook(){const el=document.getElementById("qk-book");if(!el)return;const lab=el.querySelector(".pager span"),at=lab?parseInt(lab.textContent.replace(/\D*/,""),10)-1:0,g=now();
+function drawBook(){const el=document.getElementById("qk-book");if(!el)return;const at=+el.dataset.at||0,g=now();
   el.className="book qk-book";bk=P.site.open(el,g,given);for(let i=0;i<at;i++)el.onkeydown({key:"ArrowRight"});document.getElementById("qk-title").textContent=P.title(g,given);}
 const rows=()=>document.querySelectorAll(".qk-more details[data-i]").forEach(d=>{const s=state(Q.more[d.dataset.i]);d.querySelector("small").textContent=s;d.classList.toggle("set",!!s);});
 function shown(){app.innerHTML=`<div class="wrap st"><section class="st-body stack-lg"><div class="stack"><h1 class="st-h">Here it is: <i id="qk-title"></i></h1><p class="lede">Every page, finished. You can stop here. The goat won't mind.</p></div>

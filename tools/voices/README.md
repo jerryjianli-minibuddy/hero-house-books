@@ -13,7 +13,7 @@ Keep it about half and half when a book is added. `tools/listen/listen.py` reads
 This is the plan; the books that are recorded are the ones in `VOICES`.
 
 ## Record a book
-1. Write `<book>/pages.json`: `voice`, then `pages`, which has what is read on each pair of pages as the site shows them (00 is the cover, 01 the title page), `null` for a picture without words. `takes` says where each recording ends, so `[9, 19]` is pages 0 to 8, then 9 to 18. One take is about 1 to 2 minutes; longer ones may drift.
+1. Write `<book>/pages.json`: `voice`, then `pages`, which has what is read on each pair of pages as the site shows them (00 is the closed front cover, 01 the title page; the name page between them is only shown, not read), `null` for a picture without words. `takes` says where each recording ends, so `[9, 19]` is pages 0 to 8, then 9 to 18. One take is about 1 to 2 minutes; longer ones may drift.
 2. Record in Google AI Studio (aistudio.google.com/generate-speech, model gemini-3.8-flash-tts), free without a key. Put `<long pause>` between pages. `studio.js` fills in and runs a take. Save the takes as `1.wav`, `2.wav` and so on. The style box gets:
    - Mom: "A mom reading a bedtime story to her two-year-old. Soft, close, smiling, unhurried, playful on the noises"
    - Dad: "A dad reading a bedtime story to his two-year-old. Low, warm, close, a smile in the voice, unhurried, playful on the noises"

@@ -11,6 +11,8 @@
 @page{margin:0}
 /* the site hides everything but its gift card when printing */
 @media print{body *{visibility:visible!important}}
+/* a picture held in the middle with a transform reaches over the end of its sheet before the shift, and the printer then moves the family's photo to the next one and loses it. Printed pages are square, so no shift is needed */
+.ppg .page>.lay-box:has(.ph-slot){top:0!important;transform:none!important}
 *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 html,body{margin:0;background:#fff}
 body>:not(#out){display:none!important}
@@ -109,6 +111,7 @@ if(part==="interior"){let k=P.storyFit(out);
   /* a long name in a title: smaller letters until every line ends a quarter inch before the trim, and a quarter inch above our logo on the title page */
   out.querySelectorAll(".page:not(.img-page):not(.ph-full):not(.has-wt):not(.crack)").forEach(x=>{const r=x.getBoundingClientRect(),low=x.matches(".imprint")?r.bottom-96*((x.matches(".rd")?.9:.7)+.46+.25):1e9,t=document.createRange(),over=()=>[...x.querySelectorAll("h1,h2,h3,h4,p")].some(e=>{t.selectNodeContents(e);return [...t.getClientRects()].some(c=>c.width>2&&(c.right>r.right-36||c.left<r.left+30||c.bottom>low));});
     for(let f=parseFloat(x.style.getPropertyValue("--fit"))||1;f>.5&&over();){x.style.setProperty("--fit",f=Math.round((f-.04)*100)/100);k=Math.min(k,f);}});
+  out.querySelectorAll(".ph-win img").forEach(i=>{for(let e=i;(e=e.parentElement)&&!e.matches(".page");)if(getComputedStyle(e).position!=="static"&&e.offsetParent&&e.offsetTop+e.offsetHeight>e.offsetParent.clientHeight+3&&getComputedStyle(e).transform!=="none"&&e.matches(".lay-box")){problems.push("A photo's page is shifted with a transform: the photo would be missing in the print file");break;}});
   if(k<.75)warnings.push(`A page's words were shrunk to ${Math.round(k*100)}% to fit; look at it`);
   out.querySelectorAll(".page:not(.img-page):not(.ph-full)").forEach((p,i)=>{const f=p.firstElementChild;if(f&&f.getBoundingClientRect().top<p.getBoundingClientRect().top+20||p.scrollWidth>p.clientWidth+2)problems.push(`Words don't fit on a page: "${p.textContent.trim().slice(0,40)}"`);});
   /* the family's words on the last page stay clear of the colophon under them */

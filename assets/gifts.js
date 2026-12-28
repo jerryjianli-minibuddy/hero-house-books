@@ -26,7 +26,7 @@ window.HHGifts=[
  ]}
 },
 {
- id:"in-my-words", set:"parents", pick:"What their own child says about them, word for word. Be brave.", own:true, gcopy:true, sib:["Same book by {Kid}\u2019s brother, sister or cousin","Same questions about {Rel}, their own answers and drawings."], book:true, fillDemo:{raw:"photo-steps-raw",done:"photo-steps"}, bookNote:"Leo, his dad, the answers and the drawings are made up. Whoever your book is about, the drawings and photos in it are your own child’s and your own.", photo:"The hardcover book Dad, According to Leo propped on a sunny kitchen table, with a second copy open to a child’s drawing and a box of crayons", name:"In My Words", short:"Dad, According to Leo",
+ id:"in-my-words", gift:"For Mom, Dad or a grandparent, from a child aged 3 to 12", set:"parents", pick:"What their own child says about them, word for word. Be brave.", own:true, gcopy:true, sib:["Same book by {Kid}\u2019s brother, sister or cousin","Same questions about {Rel}, their own answers and drawings."], book:true, fillDemo:{raw:"photo-steps-raw",done:"photo-steps"}, bookNote:"Leo, his dad, the answers and the drawings are made up. Whoever your book is about, the drawings and photos in it are your own child’s and your own.", photo:"The hardcover book Dad, According to Leo propped on a sunny kitchen table, with a second copy open to a child’s drawing and a box of crayons", name:"In My Words", short:"Dad, According to Leo",
  tags:["parents"], forLine:"For Mom, Dad or a grandparent, from the kids", card:"kidDad",
  tagline:"Your child explains Mom, Dad or a grandparent in their own words. Every answer goes in the book exactly as they said it, next to their own drawings. You may find out how old you are.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 28 pages",
@@ -1087,7 +1087,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{art:"kidSun"},{html:`<h4>{Kids}, According to Each Other</h4><p class="small">Everything in this book is exactly what they said.</p>`}],
   [{html:`<p class="who">{X2}, what is {Y2} bad at?</p><p class="said">"Whispering."</p>`},{html:`<p class="who">{X12}, what do you want to tell {Y12}?</p><p class="said">"You can use the blue marker. Until Friday."</p>`}]
  ]}},
- {id:"voted-to-keep", siblings:true, set:"siblings", pick:"From all the kids to one grown-up. They vote.", photo:"The book Nora, Sam and June Voted to Keep Dad on a bedroom table beside a warm lamp, with a copy open to the decision to keep Dad, with a line for each child to sign", sibCard:["From all the kids, to one grown-up","A secret meeting under the kitchen table. There's one thing on the list, and it's you."], back:"The meeting was held under the kitchen table. {VoteFor} was not invited.", gcopy:true, multi:true, name:"We Voted to Keep You", short:"Nora, Sam and June Voted to Keep Dad",
+ {id:"voted-to-keep", gift:"For Mom or Dad, from two to five kids aged 4 to 9", siblings:true, set:"siblings", pick:"From all the kids to one grown-up. They vote.", photo:"The book Nora, Sam and June Voted to Keep Dad on a bedroom table beside a warm lamp, with a copy open to the decision to keep Dad, with a line for each child to sign", sibCard:["From all the kids, to one grown-up","A secret meeting under the kitchen table. There's one thing on the list, and it's you."], back:"The meeting was held under the kitchen table. {VoteFor} was not invited.", gcopy:true, multi:true, name:"We Voted to Keep You", short:"Nora, Sam and June Voted to Keep Dad",
  tags:["kids","parents"], forLine:"From all the kids to one grown-up, ages 4 to 9", card:"kidSun",
  tagline:"Your kids hold a secret meeting under the kitchen table. There's one thing on the list, and it's you. The complaints take four pages.",
  price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, one story with every kid's name",
@@ -2237,7 +2237,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{"cls": "doing", "html": "<h4>More monsters</h4><p>Need another one, {Kid}? You know what to do.</p><table class=\"tick\"><tr><td>A monster that is</td><td>Drawn by {Kid}</td></tr><tr><td>Scared of bubbles</td><td></td></tr><tr><td>Late for the bus</td><td></td></tr><tr><td>Wearing your shoes</td><td></td></tr><tr><td>Smaller than a pea</td><td></td></tr></table>"}, {"cls": "doing", "html": "<h4>For the one who sharpens the pencils</h4><ol><li>Don't help with the drawing. A monster that looks like a potato is perfect.</li><li>Ask about it. What's it called? What is it bad at?</li><li>If something scary turns up at night, draw it in the morning. Then add a hat.</li><li>Say Boo together, as loud as you like.</li><li>Being scared of monsters is ordinary at this age. If it keeps {Kid} from sleeping for weeks, talk to their doctor.</li></ol>"}]]}
 },
 {
- id:"same-age", set:"parents", pick:"For one parent, from one kid: they started on the same day", back:"{Kid} is {AgeWord}. {Grown} is {AgeWord}, too. It explains a lot.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother or sister","Same {Grown}, different age."], name:"Dad Is Six, Too", short:"Dad Is Six, Too",
+ id:"same-age", gift:"For Mom or Dad, from one child aged 4 to 9", set:"parents", pick:"For one parent, from one kid: they started on the same day", back:"{Kid} is {AgeWord}. {Grown} is {AgeWord}, too. It explains a lot.", gcopy:true, sibIdx:1, sib:["A book for {Kid}\u2019s brother or sister","Same {Grown}, different age."], name:"Dad Is Six, Too", short:"Dad Is Six, Too",
  photo:"The book Dad Is Six, Too on a nightstand under a lamp, a child in a big gray hat and a dad exactly as small on its cover, with a copy open to a page with a photo from the day the child was born",
  tags:["parents","kids"], forLine:"For a parent, from a kid aged 4 to 9", card:"kidSun",
  tagline:"Your child has worked it out. You became their parent on the day they were born, so you're exactly the same age. A patient six-year-old explains what a six-year-old dad, or mom, can and can't do yet.",
@@ -3367,7 +3367,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 }
 ,
 {
- id:"stay-there", set:"parents", pick:"For a parent who has to stay in bed and listen to breakfast being made", back:"Everything is under control. {Elder} shouldn't come down. {Elder} should not worry about the noise.", gcopy:true, name:"You Stay There, Mom", short:"You Stay There, Mom",
+ id:"stay-there", gift:"For Mom or Dad, from kids aged 3 to 9", set:"parents", pick:"For a parent who has to stay in bed and listen to breakfast being made", back:"Everything is under control. {Elder} shouldn't come down. {Elder} should not worry about the noise.", gcopy:true, name:"You Stay There, Mom", short:"You Stay There, Mom",
  photo:"The book You Stay There, Mom on a nightstand under a lamp, a white stitched bedroom door with bright threads coming out from under it and a white cat in front on its cover, with a copy open to a photo of a mom and her child and a thank you to Mom",
  tags:["kids","parents"],
  forLine:"For Mother's Day, Father's Day or a birthday, from the kids",
@@ -3499,7 +3499,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"call-back", photo:"The book You Don’t Have to Call Back on a wooden nightstand under a lamp, with a copy open to a photo of a grown daughter and her saved message to Mom", set:"parents", pick:"What a parent says on your voicemail, and what gets recorded after “Bye”", back:"{Caller} has never found the button that hangs up. {Kid} has never said anything about it.", gcopy:true, name:"You Don't Have to Call Back", short:"You Don't Have to Call Back, for Mom",
+ id:"call-back", gift:"For Mom or Dad, from a grown child", photo:"The book You Don’t Have to Call Back on a wooden nightstand under a lamp, with a copy open to a photo of a grown daughter and her saved message to Mom", set:"parents", pick:"What a parent says on your voicemail, and what gets recorded after “Bye”", back:"{Caller} has never found the button that hangs up. {Kid} has never said anything about it.", gcopy:true, name:"You Don't Have to Call Back", short:"You Don't Have to Call Back, for Mom",
  tags:["parents","grandparents"],
  forLine:"For a parent or a grandparent, from a grown child",
  tagline:"A message about soup. “Okay. Bye.” And the button that hangs up is never found, so the phone goes on listening. A funny book about everything that gets said after goodbye.",
@@ -4771,7 +4771,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
    fit:{occ:["mothers","fathers","birthday","just"],to:["mom","dad","parents"],from:["mekids","family","me"],ages:[25,60]},
    faq:[...(b.faq||[]),["Can it be for Grandma or Grandpa?","Yes. Type what the kids call them, and pick mom for a woman or dad for a man."],["Is it our real life?","No, it's a story with your family's names in it. Your own photos and words go on the first page and at the end."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]]});
  return [
- book({id:"one-of-each",draft:false,photo:"The book One of Each What? on a nightstand under a lamp, a girl drawn in raspberry ink and a boy in blue-green standing back to back on its cover with a grown-up's hand on each head, and a copy open to a page inside",mix:[["g","b"]],ages:"3 to 8",pick:"For a mom or dad of one girl and one boy",name:"One of Each What?",short:"One of Each What?",
+ book({id:"one-of-each", gift:"For Mom or Dad, from a girl and a boy aged 3 to 8",draft:false,photo:"The book One of Each What? on a nightstand under a lamp, a girl drawn in raspberry ink and a boy in blue-green standing back to back on its cover with a grown-up's hand on each head, and a copy open to a page inside",mix:[["g","b"]],ages:"3 to 8",pick:"For a mom or dad of one girl and one boy",name:"One of Each What?",short:"One of Each What?",
   back:"Everybody says it. “Oh! One of each!” {K1} and {K2} would like to know what, exactly.",
   forLine:"From a girl and a boy, for Mother's Day or Father's Day",
   tagline:"Everybody tells their parent the same thing about them. “Oh! One of each!” So the two of them make a list to find out: one of each what?",
@@ -4802,7 +4802,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
    W("e15-{pp}",p(`"Well," said the woman. "And what would you like today?"`),p(`{Par} looked at the buns, the braids, the twists, the tarts, and the one with the cherry.`,`"One of each," said {Par}.`)),
    [{cls:"doing",html:`<h4>Only {K1}</h4><p class="small">Things nobody else in this house does. {K2} writes them down.</p>${lines(6)}`},{cls:"doing",html:`<h4>Only {K2}</h4><p class="small">Things nobody else in this house does. {K1} writes them down.</p>${lines(6)}`}]
   ]}}),
- book({id:"half-of",draft:false,photo:"The book Half of Mom on a nightstand under a lamp, a mom in an apron with a line of yellow tape down the middle and a boy on each side of her on its cover, and a copy open to the page where the tape goes on",mix:[["b","b"],["g","g"]],ages:"4 to 8",pick:"For a mom or dad of two boys or two girls",name:"Half of Mom",short:"Half of Mom",
+ book({id:"half-of", gift:"For Mom or Dad, from two brothers or two sisters aged 4 to 8",draft:false,photo:"The book Half of Mom on a nightstand under a lamp, a mom in an apron with a line of yellow tape down the middle and a boy on each side of her on its cover, and a copy open to the page where the tape goes on",mix:[["b","b"],["g","g"]],ages:"4 to 8",pick:"For a mom or dad of two boys or two girls",name:"Half of Mom",short:"Half of Mom",
   back:"They measured the couch. They measured the TV. Then there was only one thing left that they had one of.",
   forLine:"From two brothers or two sisters, for Mother's Day or Father's Day",
   tagline:"Two kids run a line of tape through the whole house, so everything is fair. Then they get to their parent, who is making noodles.",
@@ -4836,7 +4836,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
    [{img:"h18-{kk}-{pg}",wide:"l",html:p(`{Par} got the middle.`),at:"t",ink:"dark"},{img:"h18-{kk}-{pg}",wide:"r",html:p(`Nobody measured.`),at:"t",ink:"dark"}],
    [{cls:"doing",html:`<h4>For {Par},</h4><p class="small">from {K1} and {K2}. Draw on this page together.</p>`},{cls:"doing",html:`<p class="small">Nobody measures it.</p>`}]
   ]}}),
- book({id:"own-room",draft:false,photo:"The book Nora Gets Her Own Room on a nightstand under a lamp, a house cut open on its cover with a girl alone in a big plum room and two boys listening at the wall, and a copy open to a page inside",mix:[["g","b","b"],["b","g","g"]],ages:"4 to 8",pick:"For a mom or dad of two boys and a girl, or two girls and a boy",name:"Nora Gets Her Own Room",short:"Nora Gets Her Own Room",
+ book({id:"own-room", gift:"For Mom or Dad, from three kids aged 4 to 8",draft:false,photo:"The book Nora Gets Her Own Room on a nightstand under a lamp, a house cut open on its cover with a girl alone in a big plum room and two boys listening at the wall, and a copy open to a page inside",mix:[["g","b","b"],["b","g","g"]],ages:"4 to 8",pick:"For a mom or dad of two boys and a girl, or two girls and a boy",name:"Nora Gets Her Own Room",short:"Nora Gets Her Own Room",
   back:"Two bedrooms. Three kids. One wall, and a lot of knocking.",
   forLine:"From three kids, one of them the only girl or the only boy",
   tagline:"Two of them share a room. The third one gets a door, a whole floor, and nobody to laugh with in the dark. And somebody has been sleeping on the couch all this time.",

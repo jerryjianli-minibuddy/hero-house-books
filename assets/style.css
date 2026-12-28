@@ -2122,7 +2122,7 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .s-row.one .s-turn{grid-column:span 2}.s-turn h4{font:600 20px/1.25 var(--body);margin:0}.s-card.s-turn p{font-size:16px;display:block}.s-go{display:flex;align-items:center;gap:16px;margin-top:8px}.s-go .price{font-size:17px}
 .s-card .badge.turn,.card .badge.turn,.g-set .badge,.p-photo .badge{font-size:14px;padding:6px 12px}.s-card.s-turn .badge.turn,.p-photo .badge.turn{top:14px;left:14px;font-size:clamp(17px,1.7vw,21px);padding:8px 16px}
 .g-set a,.p-photo{position:relative}.g-set .badge,.p-photo .badge{position:absolute;z-index:1;top:10px;left:10px;display:block;background:var(--sun);color:#3a2a00;font-family:var(--body);font-weight:700;line-height:1.3;border-radius:999px}
-.turn-line{align-self:flex-start;background:var(--sun);color:#3a2a00;font:700 16px/1.3 var(--body);padding:7px 15px;border-radius:999px}
+.card .badge,.s-card .badge{white-space:nowrap}@media (max-width:560px){.card .badge.turn{font-size:12.5px;padding:5px 9px;top:8px;left:8px}}.gift-line{margin:0;font-size:16px;color:var(--ink)}.turn-line{align-self:flex-start;background:var(--sun);color:#3a2a00;font:700 16px/1.3 var(--body);padding:7px 15px;border-radius:999px}
 @media (prefers-reduced-motion:reduce){.glide .ad-hand,.ad-step{transition:none}}
 .s-soon{display:flex;flex-direction:column;gap:6px;justify-content:center;border:1.5px dashed var(--line);border-radius:10px;padding:22px;aspect-ratio:4/3;box-sizing:border-box}
 .age-ask{display:grid;gap:10px;justify-items:start}.age-ask[hidden],.age-ask [hidden]{display:none!important}.s-head .aa-line{color:var(--ink);font-size:16px;margin:0}

@@ -47,4 +47,10 @@ const all=(await call('GET','admin/'+o.id,'a')).j;ok(all.items[0].book==='knock-
 ok(all.items[1].ask.done&&all.items[2].answers.Kid==='Eve'&&all.waiting===0&&all.files.length===3&&all.paid===adm.paid,'everything is in');
 const d=(await call('GET',A,ka)).j;ok(!d.open&&d.done&&!d.answers&&!d.words,'the link shows only that it is done');ok((await call('POST',A+'/photos',ka,{adult:true,files:F})).s===409&&(await stored()).length===3,'and changes nothing any more');
 v=(await call('GET','orders/'+o.id,o.token)).j;ok(v.items[0].gift.done&&!v.items[0].gift.link,'the giver sees it is in');ok((await call('PUT',`admin/${o.id}/proof/1`,'a',jpg())).s===200,'pages can go up now');
+/* a shower gift: nobody has a name yet. The empty name passes, the order says so, and the parents can't send the book in without one */
+const n0=(await call('POST','orders',null,{adult:true,items:[item('knock-knock','',{ask:{from:'Aunt Rosa'}})],files:[]})).j;ok(n0&&n0.id,'an order without a name starts');
+await call('POST',`orders/${n0.id}/pay`,n0.token);const w0=(await call('POST',`orders/${n0.id}/demo-pay`,n0.token)).j.items[0].gift;ok(w0&&w0.kid===''&&w0.link,'the order page knows there is no name yet');
+const [Z,kz]=part(w0.link);await call('POST',Z+'/photos',kz,{adult:true,files:[{k:'p-front',size:2000}]});await call('PUT',Z+'/photos/p-front',kz,jpg());
+ok((await call('POST',Z,kz,{adult:true,item:item('knock-knock','',{photos:{front:crop}})})).s===400,'no name, no book');
+ok((await call('POST',Z,kz,{adult:true,item:item('knock-knock','Mateo',{photos:{front:crop}})})).s===200&&(await call('GET','orders/'+n0.id,n0.token)).j.items[0].gift.kid==='Mateo','the parents bring the name');
 await mf.dispose();console.log(`gifts: ${n-bad} of ${n} checks passed`);process.exit(bad?1:0);

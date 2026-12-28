@@ -35,6 +35,8 @@ A birthday book can be ordered without a photo (`start.html?gift=<id>&ask=1`, `a
 - They send once. After that, changes go through the giver's look at the pages.
 - Until the photo is in, `orders.mjs pull`, the page pictures and every status change stop, and the order list says it is waiting.
 
+A baby shower gift (`unborn:true` on the book, First Everything) goes one step further: the giver types only their own name, the order carries an empty `Kid`, and an empty name is how the order page and the first email know to offer the card for the shower (`card.html`, `assets/shower-card.js`) instead of a photo request. The parents type the name with the photo; without it the book can't be sent in.
+
 ## One link for the whole team
 
 The coach and class books can be filled in by many families. `src/teams.js` keeps the pages until the book is ordered; the pages people see are `join.html` and `team.html` in the site's own files (`assets/team-link.js`). On the plain test site `assets/team-demo.js` answers the same calls inside one browser.

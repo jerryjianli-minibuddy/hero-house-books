@@ -4731,6 +4731,52 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
 }
 ,
 {
+ id:"first-everything", draft:true, drawn:true, unborn:true, mustPics:true, set:"baby", pick:"The baby shower gift you can buy before there's a name", back:"Winifred has done everything at least twice. {Kid} has only just started.", gcopy:true, name:"Baby's First Everything", short:"First Everything",
+ tags:["kids","parents","grandparents","new baby"],
+ forLine:"For a baby shower, before anybody has met the baby",
+ photo:"The book Luna's First Everything, with a tortoise and a baby in a coral blanket looking at each other on the cover",
+ tagline:"Winifred is a tortoise. She's a hundred and four, and she has done everything at least twice. Then the baby comes home, and every day is a first. You give the book at the shower. The parents add the name and the face later.",
+ price:39.99, priceNote:"Hardcover, 8.5 × 8.5 in, 36 pages, one story",
+ pair:[["A copy for {Copy}","They were in line to hold the baby, too."],["The Stork Made a Few Stops","The next book, about who sent the nose."]],
+ facts:[["Who buys it","Somebody who is invited to the shower"],["The moment","The shower. The book itself comes after the baby"],["Best for","The first years, and every time somebody asks how it was"],["You see it first","Every page, with one free round of changes"]],
+ fit:{occ:["baby","just"], to:["child","parents"], from:["me","family","group"], ages:[0,4]},
+ time:{collect:0, make:3, needs:"your own name. The parents add the baby's name and one photo later"},
+ fields:[{k:"Kid", label:"Baby's name", def:"Luna", must:true},{k:"Giver", label:"Who brought the book to the shower?", note:"They're in the story. A group works, too: “Mom's whole team”.", def:"Aunt Rosa", max:40, must:true},{k:"Driver", label:"Who drove home?", note:"Very carefully.", def:"Dad", max:24},{k:"Visitor", label:"Who was the first visitor?", def:"Grandma", max:24},{k:"Neck", label:"Which first goes in the middle?", type:"select", opts:["Lifted that big head","Slept on somebody"], def:"Lifted that big head"},{k:"Smile", label:"And the big photo near the end?", note:"The first real smile takes a few weeks. You can wait for it, or use one of the others.", type:"select", opts:["A smile","Just looking","Asleep"], def:"A smile"},{k:"Arms", label:"Who's in the pictures?", note:"We draw arms, hands and knees, never faces, so it can be anybody.", type:"select", opts:["Two grown-ups","One grown-up"], def:"Two grown-ups"},{k:"Skin", label:"The family's skin", type:"select", opts:["Light","Tan","Brown","Deep brown"], def:"Light"}],
+ spots:[{k:"front", ratio:.897, aim:"hood", oval:true, inch:2.1, must:true, name:"The baby's face", note:"From the front, nothing in front of it. Asleep is fine. We put only the face into the drawn blanket."},
+  {k:"smile", ratio:1, inch:8.75, near:true, must:true, same:"front", eg:"eg-smile", name:"The big photo near the end", note:"It fills a whole page. The first smile, if you have it. Leave it empty, and the photo of the face goes there."},
+  {k:"ded", ratio:1, inch:4.7, name:"A photo on the last page", note:"All of you, any day so far."},{k:"ded", max:120, keep:true, name:"Your words on the last page", note:"They go under the photo.", def:"For {Kid}, who has only just started."}],
+ face:"eg-face",
+ hoods:{"s5":[78.27,22.16,11.15,12.43]},
+ story:"Winifred is ours. The firsts are the baby's.",
+ why:"At a shower, everybody brings something for a baby nobody has met. This book waits with you. It has a name and a face in it as soon as there is one.",
+ how:[["Tell us your name","That's all we need before the birth. In the story, you're the one who brings the book."],["Hand over the card","You print it. It has a code for the parents."],["The baby comes","The parents add the name and one photo when they're ready. It doesn't matter when."],["We print it","You look through every page first. Then it's a hardcover, made to order."]],
+ inside:["One story, about three minutes read aloud","The first ride, the first night, the first bath, the first visitor","The baby's own face in the drawings, from one photo","A whole page for the first smile","A tortoise with opinions","Your name, as the one who brought the book","Two pages for the first tooth, the first step and the first word"],
+ faq:[["We don't know the name yet.","Nobody does. You order with your own name, and the parents type the baby's name after the birth."],["What do I hand over at the shower?","A card you print at home, right after you order. It shows the book and has a code the parents scan. They don't see the price."],["How long can the parents wait?","As long as they like. Nothing prints before they've sent the name and the photo, and you've looked through the pages."],["What makes a good photo?","The face from the front, with nothing in front of it. Asleep works. From the side doesn't, because half of the face would be missing."],["What if there's no smile yet?","Then the parents pick the page where the baby just looks, or the one where the baby is asleep. Winifred is moved either way."],["Does it fit every family?","The pictures show arms, hands and knees, in the skin color the parents pick, and one or two grown-ups. The one with a face is the tortoise, and the baby."],["The baby is here already.","Then start with the photo. The rest is the same."],["Is it a board book?","No. The pages are paper. You read it, the baby looks, and it's still there later."],["Who writes the stories?","We plan every story ourselves and edit every line. AI tools help us draft and draw. The firsts in it are yours."],["Can I change the words?","Yes. You see every page before we print and get one free round of changes."]],
+ sample:{title:"{Kid}'s First Everything", caption:"Sample book. {Kid} and the photo are made up. Change a name above, or tap the face to try your own photo.", coverSize:1, coverMax:2.1, photoLast:true, night:true, big:true, day:true, bleed:true, paper:true,
+  back:{img:"back"},
+  spreads:[
+  [{img:"cover", at:"t", html:"<h4>{Kid}'s First Everything</h4>"}, {cls:"fe-title", html:"<h4>{Kid}'s First Everything</h4><p class=\"small\">with some help from Winifred, who is a hundred and four</p>"}],
+  [{img:"s1",wide:"l",at:"s1",html:"<p>There was a party for a baby.</p><p>Everybody came except the baby.</p>"}, {img:"s1",wide:"r"}],
+  [{img:"s2",wide:"l"}, {img:"s2",wide:"r",at:"s2",html:"<p>Winifred came, too.</p><p>Winifred was a tortoise. She was a hundred and four, and she lived in the garden.</p><p>\"There's usually cake,\" she said.</p>"}],
+  [{img:"s3",wide:"l",at:"s3",html:"<p>{Giver} brought a book.</p><p>\"Who's in it?\" said Winifred.</p><p>\"Nobody yet,\" said {Giver}. \"The baby has to be born first.\"</p>"}, {img:"s3",wide:"r"}],
+  [{img:"s4{Room}",wide:"l"}, {img:"s4{Room}",wide:"r",at:"s4",html:"<p>Then everybody waited.</p><p>Winifred is very good at waiting. She waited so well that somebody dusted her.</p>"}],
+  [{img:"s5{One}",wide:"l"}, {img:"s5{One}",wide:"r",at:"s5",html:"<p>And then {Kid} came. It was {Kid}'s very first day.</p><p>\"A first!\" said Winifred. \"I haven't had one of those in years. I'd like another.\"</p>"}],
+  [{img:"s6",wide:"l",at:"s6",html:"<p>{Kid}'s first ride in a car seat.</p><p>{Driver} drove home very, very carefully. Winifred met them in the driveway.</p><p>Winifred had to slow down.</p>"}, {img:"s6",wide:"r"}],
+  [{img:"s7",wide:"l",ink:"light",at:"s7",html:"<p>{Kid}'s first night at home.</p><p>{Kid} cried, and then {Kid} cried again.</p><p>\"I slept through a night once,\" said Winifred. \"It was November to March.\"</p>"}, {img:"s7",wide:"r"}],
+  [{img:"s8",wide:"l"}, {img:"s8",wide:"r",at:"s8",html:"<p>{Kid}'s first bath.</p><p>\"I've had two,\" said Winifred. \"I was against both.\"</p>"}],
+  [{img:"s9",wide:"l",at:"s9l",html:"<p>So Winifred went to find a first of her own.</p><p>She put on a hat. She'd worn a hat before.</p>"}, {img:"s9",wide:"r",at:"s9r",html:"<p>She stood in a puddle. She'd done that before.</p><p>She walked backward. She'd done that, too, and it still took all day.</p>"}],
+  [{img:"s10",wide:"l",at:"s10",html:"<p>{Kid}'s first visitor was {Visitor}.</p><p>{Visitor} held {Kid} for an hour.</p><p>There was a line to be next. Winifred was in it.</p>"}, {img:"s10",wide:"r"}],
+  [{img:"s11",wide:"l",at:"s11",html:"<p>{Kid}'s first walk.</p><p>{Kid} didn't do any of the walking.</p><p>\"I've never tried it that way,\" said Winifred.</p>"}, {img:"s11",wide:"r"}],
+  [{img:"s12{Nap}",wide:"l"}, {img:"s12{Nap}",wide:"r",at:"s12",html:"{MidText}"}],
+  [{img:"s13",wide:"l",at:"s13",html:"<p>\"There must be a first left for me somewhere,\" said Winifred, and she set off to look for it.</p><p>It takes a tortoise a long time to leave.</p><p>That was lucky.</p>"}, {img:"s13",wide:"r"}],
+  [{cls:"fe-look", html:"{LookText}"}, {img:"plain", ph:[{k:"smile",x:0,y:0,w:100,h:100}]}],
+  [{img:"s15",wide:"l",at:"s15",html:"<p>Winifred turned around. There was nobody behind her.</p><p>\"Was that for me?\" she said.</p>"}, {img:"s15",wide:"r"}],
+  [{img:"s16",wide:"l"}, {img:"s16",wide:"r",at:"s16",html:"<p>People had fed Winifred lettuce. People had dusted her.</p><p>But that was the first time anybody had {did} at her like that.</p><p>\"Well,\" said Winifred. \"There it is.\"</p><p>And she stayed, to see what {Kid} would do next.</p>"}],
+  [{img:"write",wide:"l",at:"t",html:"<div class=\"fe-w\"><p>{Kid}'s first tooth</p><i></i><i></i></div><div class=\"fe-w\"><p>{Kid}'s first step</p><i></i><i></i></div>"}, {img:"write",wide:"r",at:"t",html:"<div class=\"fe-w\"><p>{Kid}'s first word</p><i></i><i></i></div>"}]
+ ]}
+}
+,
+{
  id:"stork", set:"baby", pick:"The stork's side of it: who sent the nose, the big feet and the laugh", back:"“Straight there,” said the stork. “No stops.”", gcopy:true, name:"The Stork Made a Few Stops", short:"The Stork Made a Few Stops",
  tags:["kids","parents","grandparents","new baby"],
  forLine:"For a new baby, from the whole family",
@@ -5120,6 +5166,7 @@ window.HHChoose={
 
 /* Birthday books: one photo makes the whole book (spots with same:"front" borrow it). tip = what that photo should look like, on the first step in start.html (gatherStep in site.js). more = what else there is room for, in the order of the book, folded away there. A number at the end says how many photos one line stands for. tools/qc/gather.mjs checks the counts against the photo spots. */
 window.HHGather={
+ "first-everything":{tip:"From the front, with nothing in front of the face. Asleep is fine.",more:[["The first smile","It fills a whole page near the end. Without it, the photo of the face goes there."],["All of you","Any day so far. It goes on the last page."]]},
  "coming-this-way":{tip:"Close, from the front.",more:[["You and the baby","Any day this year. It goes on the first page."],["The first days","Very small, very new."],["Just lying there","On a blanket, in a crib, on somebody."],["Two firsts","The first tooth, the first wave, the first laugh.",2],["Lunch","The messier, the better."],["Getting around","Crawling, rolling, or being carried everywhere."],["Coming to you","Put the phone on the floor and let them come."],["One from this week","For the last page."]]},
  "do-it":{tip:"Any mood is fine.",more:[["The two of you","Any day this year. It goes on the first page."],["With a spoon or a fork","Eating alone, any meal."],["With a ball","Any ball."],["In a hat or a helmet","Backwards counts."],["Pushing a button","One finger, any button."],["Very busy","Close, with the tongue out if you have one."],["One from this week","For the last page."]]},
  "but-why":{tip:"Looking at the camera, with all of their hair in the picture.",more:[["The two of you","Any day this year. It goes on the first page."],["Two things from this year","In a puddle, petting a dog, asleep in the car, with a lot of spaghetti.",2],["With somebody they like a lot","Close together, so both faces fit."],["Thinking","A serious face, or one that's looking at something."],["One from this week","For the last page."]]},

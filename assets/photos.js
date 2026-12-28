@@ -38,10 +38,16 @@ const turned=(im,rot)=>rot%180?[im.naturalHeight,im.naturalWidth]:[im.naturalWid
 /* half as wide as the egg is at height v; all of it shares of a square (heads on cartoon players, assets/heads.js) */
 const egg=v=>{const t=(v-.5)/.48;return Math.abs(t)<1?.385*Math.sqrt(1-t*t)*(1-.09*t):0;};
 const eggPath=(x,n,k)=>{x.beginPath();for(const m of [1,-1])for(let i=0;i<=60;i++){const v=m>0?i/60:1-i/60;x.lineTo(n*(.5+m*k*egg(.02+.96*v)),n*(.5+k*.96*(v-.5)));}x.closePath();};
+/* a face in the opening of a drawn hood ({hood:true}, First Everything): a little warmer, lighter and softer, and darker along the rim, the same for every photo. It never matches a skin tone */
+function hoodTone(x){const w=x.canvas.width,h=x.canvas.height,D=x.getImageData(0,0,w,h),d=D.data,T=[1.02,1,.965].map(q=>Uint8ClampedArray.from({length:256},(_,v)=>255*Math.pow(v/255,.92)*q)),R=[122,47,34];let m=0,n=0;
+  for(let i=0;i<d.length;i+=164){m+=.3*d[i]+.59*d[i+1]+.11*d[i+2];n++;}m/=n;
+  for(let y=0;y<h;y++)for(let X=0;X<w;X++){const i=(y*w+X)*4,u=(X+.5)/w*2-1,v=(y+.5)/h*2-1,e=Math.min(1,Math.max(0,(Math.sqrt(u*u+v*v)-.82)/.18)),t=.4*e*e,c=[d[i],d[i+1],d[i+2]].map(q=>m+(q-m)*.94),g=.3*c[0]+.59*c[1]+.11*c[2];
+    for(let k=0;k<3;k++){const q=T[k][Math.max(0,Math.min(255,Math.round(g+(c[k]-g)*1.1)))];d[i+k]=q+(R[k]-q)*t;}}
+  x.putImageData(D,0,0);}
 function cropCanvas(im,c,most){const rot=((c.rot||0)%360+360)%360,[RW,RH]=turned(im,rot),pw=c.w*RW,ph=c.h*RH,k=Math.min(1,(most||1600)/Math.max(pw,ph)),cv=document.createElement("canvas");
   cv.width=Math.max(1,Math.round(pw*k));cv.height=Math.max(1,Math.round(ph*k));const x=cv.getContext("2d");x.fillStyle=c.oval?"rgb(255,253,247)":"#fff";x.fillRect(0,0,cv.width,cv.height);x.imageSmoothingQuality="high";
   if(c.oval){eggPath(x,cv.width,1.02);x.clip();}if(c.tilt){x.translate(cv.width/2,cv.height/2);x.rotate(c.tilt*Math.PI/180);x.translate(-cv.width/2,-cv.height/2);}
-  x.scale(k,k);x.translate(-c.x*RW,-c.y*RH);if(rot===90)x.translate(RW,0);if(rot===180)x.translate(RW,RH);if(rot===270)x.translate(0,RH);x.rotate(rot*Math.PI/180);x.drawImage(im,0,0);return cv;}
+  x.scale(k,k);x.translate(-c.x*RW,-c.y*RH);if(rot===90)x.translate(RW,0);if(rot===180)x.translate(RW,RH);if(rot===270)x.translate(0,RH);x.rotate(rot*Math.PI/180);x.drawImage(im,0,0);if(c.hood)hoodTone(x);return cv;}
 const cut=(im,c)=>new Promise((ok,no)=>cropCanvas(im,c,1600).toBlob(b=>b?ok(URL.createObjectURL(b)):no(new Error("crop")),"image/jpeg",.92));
 /* How blurry a crop is, 0 (sharp) to 1: blur it again and see how much detail there was to lose (Crete et al., 2007). */
 function blur(im,c){const a=cropCanvas(im,c,420),w=a.width,h=a.height,d=a.getContext("2d").getImageData(0,0,w,h).data,g=new Float32Array(w*h);for(let i=0;i<g.length;i++)g[i]=.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2];
@@ -51,7 +57,7 @@ function blur(im,c){const a=cropCanvas(im,c,420),w=a.width,h=a.height,d=a.getCon
 /* the crop around an egg is this much smaller than the one around a whole head, for the same head in print */
 const EGG=.62;
 /* what to tell the parent about a crop: level 0 fine, 1 a little soft, 2 won't print well */
-function check(im,c,slot){const [RW]=turned(im,c.rot||0),ppi=Math.round(c.w*RW/slot.inch/(c.oval?EGG:1));let bl=0;try{bl=blur(im,c.oval?Object.assign({},c,{oval:false}):c);}catch(e){}
+function check(im,c,slot){const [RW]=turned(im,c.rot||0),ppi=Math.round(c.w*RW/slot.inch/(c.oval?EGG:1));let bl=0;try{bl=blur(im,c.oval||c.hood?Object.assign({},c,{oval:false,hood:false}):c);}catch(e){}
   const all=c.w>.985||c.h>.985; /* already as far out as it goes */
   if(ppi<130)return {level:2,ppi,blur:bl,text:all?L("This photo is too small to print well here. Pick a larger one.","Esta foto es muy pequeña para imprimirse bien aquí. Escoge una más grande."):L("This photo is too small to print well here. Zoom out, or pick a larger one.","Esta foto es muy pequeña para imprimirse bien aquí. Aléjala o escoge una más grande.")};
   if(bl>.66)return {level:2,ppi,blur:bl,text:L("This photo looks blurry. A sharper one will print better.","Esta foto se ve borrosa. Una más nítida se imprime mejor.")};
@@ -66,6 +72,9 @@ async function aimFace(im,R){const f=await see();if(!f)return null;const W=im.na
   let ch=Math.min(b[2]*1.08,h,w/R),cw=ch*R;const mid=(m,s,most)=>Math.max(0,Math.min(most-s,m-s/2));return {x:mid(b[1],cw,w)/w,y:mid(b[0]+b[2]*.02,ch,h)/h,w:cw/w,h:ch/h,rot:0};}
 /* a whole head with room around it, also when it's tilted, for a face on a cartoon player */
 const heads=()=>window.HHHeads?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement("script");e.src=HERE+"heads.js";e.onload=ok;e.onerror=no;document.head.append(e);});
+/* only the face, hairline to chin, set upright: for the opening of a drawn hood. side = the face looks away, and half of it would be missing */
+async function aimHood(im,R){await heads();const f=await HHHeads.front(im);if(!f)return null;let W=im.naturalWidth,H=im.naturalHeight,x=f.x,y=f.y,t=Math.round(-f.a*180/Math.PI);const q=((Math.round(t/90)%4)+4)%4;t-=90*Math.round(t/90);for(let i=0;i<q;i++){[x,y]=[H-y,x];[W,H]=[H,W];}
+  const h=Math.min(.95*f.t,W,H),w=h*R,mid=(m,n)=>Math.max(h/2,Math.min(n-h/2,m));return {x:(mid(x,W)-w/2)/W,y:(mid(y,H)-h/2)/H,w:w/W,h:h/H,rot:q*90,tilt:t,side:f.side};}
 async function aimHead(im){await heads();const f=await HHHeads.find(im);if(!f)return null;const W=im.naturalWidth,H=im.naturalHeight,s=Math.min(2.9*f.s,W,H),mid=(m,n)=>Math.max(0,Math.min(n-s,m-s/2));return {x:mid(f.x,W)/W,y:mid(f.y-.12*f.s,H)/H,w:s/W,h:s/H,rot:0};}
 const WHY={"no face":"we can't find a face in it","face not clear":"the face is hard to make out","from the side":"the face looks to the side","two faces":"two heads are very close","hood":"there's something around the face","something in front":"something is in front of the face","not all in the photo":"part of the head is outside the photo"};
 /* ---- one photo is enough ---- */
@@ -91,28 +100,29 @@ let dlg=null;
 /* the outline of the egg, 100 wide */
 const eggLine=(()=>{const l=[];for(const m of [1,-1])for(let i=0;i<=40;i++){const v=.02+.96*(m>0?i/40:1-i/40);l.push(`${(50+m*100*egg(v)).toFixed(1)} ${(100*v).toFixed(1)}`);}return `M${l.join("L")}Z`;})();
 async function open(slot,file,crop,done,drop){
-  if(dlg)return;const d=dlg=document.createElement("dialog");const HEAD=slot.aim==="head";d.className="ph-dlg"+(slot.oval?" oval":"")+(HEAD?" hd":"");d.setAttribute("aria-label",L("Fit your photo","Acomoda tu foto"));
+  if(dlg)return;const d=dlg=document.createElement("dialog");const HEAD=slot.aim==="head",HOOD=slot.aim==="hood";d.className="ph-dlg"+(slot.oval?" oval":"")+(HEAD?" hd":"");d.setAttribute("aria-label",L("Fit your photo","Acomoda tu foto"));
   d.innerHTML=`<form method="dialog" class="ph-in"><header><b>${L("Fit your photo","Acomoda tu foto")}</b><button type="button" class="ph-x" data-a="close" aria-label="${L("Cancel","Cancelar")}">×</button></header>
    <div class="ph-stage" tabindex="0" role="application" aria-label="${L("Drag to move the photo. Arrow keys move it, plus and minus zoom.","Arrastra para mover la foto. Las flechas la mueven, más y menos la acercan.")}"><img alt="" draggable="false"><i></i>${HEAD?`<svg viewBox="0 0 100 100" aria-hidden="true"><path class="o" d="M0 0H100V100H0Z${eggLine}"/><path class="l" d="${eggLine}"/></svg>`:""}</div>
    ${HEAD?`<div class="ph-head"><span class="ph-now" aria-hidden="true"><img alt="" hidden></span><div role="group" aria-label="How the head looks"><button type="button" data-a="cut" aria-pressed="true">Cut out the head</button><button type="button" data-a="egg" aria-pressed="false">Round face</button></div></div>`:""}
    <p class="ph-help">${HEAD?"":slot.oval?L("Fill the oval with the face, chin to hairline. Drag to move, pinch or slide to zoom.","Llena el óvalo con la cara, de la barbilla al pelo. Arrastra para mover, pellizca o desliza para acercar."):L("Drag to move it. Pinch or slide to zoom.","Arrastra para moverla. Pellizca o desliza para acercar.")}</p>
    <div class="ph-tools"><span aria-hidden="true">−</span><input type="range" min="0" max="100" value="0" aria-label="Zoom"><span aria-hidden="true">+</span><button type="button" class="btn ghost" data-a="turn">${L("Turn","Girar")}</button></div>
-   ${HEAD?`<label class="ph-tools ph-tilt"><small>Tilt</small><input type="range" min="-60" max="60" value="0" step="1" aria-label="Tilt the face"></label>`:""}
+   ${HEAD||HOOD?`<label class="ph-tools ph-tilt"><small>Tilt</small><input type="range" min="-60" max="60" value="0" step="1" aria-label="Tilt the face"></label>`:""}
    <p class="ph-say" aria-live="polite"></p>
    ${drop?`<button type="button" class="linkish ph-drop" data-a="drop">${L("Take this photo out","Quitar esta foto")}</button>`:""}
    <footer><button type="button" class="btn ghost" data-a="other">${L("Pick another","Escoger otra")}</button><button type="button" class="btn" data-a="ok">${L("Use this photo","Usar esta foto")}</button></footer></form>`;
   document.body.append(d);d.showModal();
   const st=d.querySelector(".ph-stage"),pic=st.querySelector("img"),zr=d.querySelector("input[type=range]"),say=d.querySelector(".ph-say"),okb=d.querySelector('[data-a="ok"]'),R=slot.ratio;
-  const P=new Map();let im=null,rot=0,z=1,cx=.5,cy=.5,most=slot.aim?14:5,tm=null,busy=false,mine=file,round=false,tilt=0,less=1,made=null,turn=0;
+  const P=new Map();let im=null,rot=0,z=1,cx=.5,cy=.5,most=slot.aim?14:5,tm=null,busy=false,mine=file,round=false,aside=false,tilt=0,less=1,made=null,turn=0;
   const tr=d.querySelector(".ph-tilt input"),help=d.querySelector(".ph-help"),now=d.querySelector(".ph-now img");
-  const fit=()=>{const m=getComputedStyle(d.querySelector(".ph-in")),w=d.clientWidth-parseFloat(m.paddingLeft)-parseFloat(m.paddingRight),h=Math.max(150,innerHeight-((innerWidth<560?330:380)+(HEAD?125:0)+(drop?44:0)));const bw=Math.floor(Math.min(w,h*R));st.style.width=bw+"px";st.style.height=Math.round(bw/R)+"px";};
+  const fit=()=>{const m=getComputedStyle(d.querySelector(".ph-in")),w=d.clientWidth-parseFloat(m.paddingLeft)-parseFloat(m.paddingRight),h=Math.max(150,innerHeight-((innerWidth<560?330:380)+(HEAD?125:HOOD?45:0)+(drop?44:0)));const bw=Math.floor(Math.min(w,h*R));st.style.width=bw+"px";st.style.height=Math.round(bw/R)+"px";};
   /* the crop: cx, cy is its middle and z how far in; z 1 is the largest crop that fits the photo */
-  const rect=()=>{const [W,H]=turned(im,rot),bw=Math.min(W,H*R)/z,w=bw/W,h=bw/R/H;if(round){cx=Math.max(0,Math.min(1,cx));cy=Math.max(0,Math.min(1,cy));return {x:cx-w/2,y:cy-h/2,w,h,rot,oval:true,tilt};}cx=Math.max(w/2,Math.min(1-w/2,cx));cy=Math.max(h/2,Math.min(1-h/2,cy));return {x:cx-w/2,y:cy-h/2,w,h,rot};};
+  const full=(W,H)=>HOOD?Math.min(W,H)*R:Math.min(W,H*R);
+  const rect=()=>{const [W,H]=turned(im,rot),bw=full(W,H)/z,w=bw/W,h=bw/R/H;if(round){cx=Math.max(0,Math.min(1,cx));cy=Math.max(0,Math.min(1,cy));return {x:cx-w/2,y:cy-h/2,w,h,rot,oval:true,tilt};}const mx=HOOD?bw/R/W/2:w/2;/* room to tilt */cx=Math.max(mx,Math.min(1-mx,cx));cy=Math.max(h/2,Math.min(1-h/2,cy));return Object.assign({x:cx-w/2,y:cy-h/2,w,h,rot},HOOD?{tilt,hood:true}:{});};
   const lay=()=>{if(!im)return;const c=rect(),[W,H]=turned(im,rot),bw=st.clientWidth,k=bw/(c.w*W);
     pic.style.width=im.naturalWidth*k+"px";pic.style.height=im.naturalHeight*k+"px";
-    pic.style.transform=`${round&&tilt?`translate(${bw/2}px,${bw/2}px) rotate(${tilt}deg) translate(${-bw/2}px,${-bw/2}px) `:""}translate(${-c.x*W*k}px,${-c.y*H*k}px) ${rot===90?`translate(${W*k}px,0)`:rot===180?`translate(${W*k}px,${H*k}px)`:rot===270?`translate(0,${H*k}px)`:""} rotate(${rot}deg)`;
-    zr.value=Math.round(100*Math.log(z/less)/Math.log(most/less));if(HEAD)tr.value=tilt;clearTimeout(tm);tm=setTimeout(judge,160);};
-  const judge=()=>{if(!im)return;const v=check(im,rect(),slot);if(HEAD&&v.level&&v.ppi<200)v.text=v.level>1?"The face is too small in this photo to print well. One taken closer will look better.":"This may print a little soft. A photo taken closer helps.";if(HEAD&&!v.level&&!made)v.text="";say.textContent=v.text;say.dataset.level=v.level;if(HEAD)show();};
+    pic.style.transform=`${(round||HOOD)&&tilt?`translate(${bw/2}px,${bw/R/2}px) rotate(${tilt}deg) translate(${-bw/2}px,${-bw/R/2}px) `:""}translate(${-c.x*W*k}px,${-c.y*H*k}px) ${rot===90?`translate(${W*k}px,0)`:rot===180?`translate(${W*k}px,${H*k}px)`:rot===270?`translate(0,${H*k}px)`:""} rotate(${rot}deg)`;
+    zr.value=Math.round(100*Math.log(z/less)/Math.log(most/less));if(tr)tr.value=tilt;clearTimeout(tm);tm=setTimeout(judge,160);};
+  const judge=()=>{if(!im)return;const v=check(im,rect(),slot);if(HOOD&&aside&&v.level<2){v.level=1;v.text="This face looks to the side, so part of it would be missing. A photo from the front works better.";}if((HEAD||HOOD)&&v.level&&v.ppi<200)v.text=v.level>1?"The face is too small in this photo to print well. One taken closer will look better.":"This may print a little soft. A photo taken closer helps.";if(HEAD&&!v.level&&!made)v.text="";say.textContent=v.text;say.dataset.level=v.level;if(HEAD)show();};
   /* a head for a cartoon player: what will stand on the shoulders, made by the same code as the page's. When it can't be cut out well, it turns into a round face the parent can fit */
   const set=(r,why)=>{round=r;less=r?.7:1;z=Math.max(less,z);d.classList.toggle("round",r);d.querySelectorAll(".ph-head button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.a==="egg")===r)));
     help.textContent=r?(why?`This one doesn't cut out cleanly${WHY[why]?": "+WHY[why]:""}. `:"")+(why?"Drag, zoom and tilt until the face fits the shape.":"Fit the face into the shape, chin at the bottom. Drag, zoom, and tilt it straight."):"One kid, with all of the hair in the picture. We cut out the head and set it straight.";};
@@ -121,21 +131,21 @@ async function open(slot,file,crop,done,drop){
     if(!round&&h.egg&&h.egg!=="parent"&&h.fit){fitTo(h.fit,c);set(true,h.egg);lay();}};
   const fitTo=(f,c)=>{const [W,H]=turned(im,rot);cx=c.x+f.x*c.w;cy=c.y+f.y*c.h;z=Math.max(.7,Math.min(most,Math.min(W,H)/(f.s*c.w*W)));let t=Math.round(-f.a*180/Math.PI);const q=((Math.round(t/90)%4)+4)%4;t-=90*Math.round(t/90);/* a sideways photo: whole quarter turns first */for(let i=0;i<q;i++){rot=(rot+90)%360;[cx,cy]=[1-cy,cx];}tilt=t;};
   /* from the screen into the tilted photo */
-  const un=(x,y)=>{const t=round?-tilt*Math.PI/180:0;return [x*Math.cos(t)-y*Math.sin(t),x*Math.sin(t)+y*Math.cos(t)];};
+  const un=(x,y)=>{const t=round||HOOD?-tilt*Math.PI/180:0;return [x*Math.cos(t)-y*Math.sin(t),x*Math.sin(t)+y*Math.cos(t)];};
   const zoom=(nz,px,py)=>{if(!im)return;const a=rect();nz=Math.max(less,Math.min(most,nz));/* keep the spot under the fingers where it is */
     let fx=px===undefined?.5:px,fy=py===undefined?.5:py;[fx,fy]=un(fx-.5,fy-.5).map(v=>v+.5);const gx=a.x+a.w*fx,gy=a.y+a.h*fy,q=z/nz;z=nz;cx=gx+a.w*q*(.5-fx);cy=gy+a.h*q*(.5-fy);lay();};
   const move=(dx,dy)=>{const c=rect();[dx,dy]=un(dx,dy);cx-=dx/st.clientWidth*c.w;cy-=dy/st.clientHeight*c.h;lay();};
   async function take(f,c){okb.disabled=true;say.textContent="";say.dataset.level=0;im=null;pic.removeAttribute("src");
-    try{const n=await load(f);if(dlg!==d)return;if(!c&&slot.aim){c=await(HEAD?aimHead(n):aimFace(n,R)).catch(()=>null);if(dlg!==d)return;}tilt=c&&c.tilt||0;if(HEAD){if(now)now.hidden=true;set(!!(c&&c.oval));}im=n;mine=f;pic.src=n.src;rot=c?c.rot||0:0;z=1;cx=.5;
+    try{const n=await load(f);if(dlg!==d)return;if(!c&&slot.aim){c=await(HEAD?aimHead(n):HOOD?aimHood(n,R):aimFace(n,R)).catch(()=>null);if(dlg!==d)return;}tilt=c&&c.tilt||0;aside=!!(c&&c.side);if(HEAD){if(now)now.hidden=true;set(!!(c&&c.oval));}im=n;mine=f;pic.src=n.src;rot=c?c.rot||0:0;z=1;cx=.5;
       const [W,H]=turned(im,rot);cy=H*R>W*1.15?.38:.5;/* in a tall photo the faces are usually above the middle */
       if(!c&&slot.air){const f=await aimFace(im,W/H>1?1:Math.min(1,R)).catch(()=>null);if(dlg!==d)return;/* some air above the hair, when the face is found */if(f){let w=Math.min(W,H*R)/W;/* side: where across the picture the face belongs, when something stands on the other side */if(slot.side){const fx=f.x+f.w/2,want=Math.min(w,fx/slot.side,(1-fx)/(1-slot.side));z=Math.max(1,Math.min(1.35,w/want));w/=z;cx=fx+(.5-slot.side)*w;}const h=w*W/R/H,top=f.y-.12*f.h;cy=Math.max(h/2,Math.min(cy,top+h/2));}}
-      if(c){cx=c.x+c.w/2;cy=c.y+c.h/2;z=Math.max(less,Math.min(most,Math.min(W,H*R)/W/c.w));}
+      if(c){cx=c.x+c.w/2;cy=c.y+c.h/2;z=Math.max(less,Math.min(most,full(W,H)/W/c.w));}
       okb.disabled=false;fit();lay();}
     catch(e){say.dataset.level=2;say.textContent=L("We couldn't open that file. Try a JPEG or PNG photo.","No pudimos abrir ese archivo. Prueba con una foto JPEG o PNG.");}}
   let was=null;const two=()=>{const [a,b]=[...P.values()],r=st.getBoundingClientRect();return {t:Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI,d:Math.hypot(a.x-b.x,a.y-b.y)||1,x:((a.x+b.x)/2-r.left)/r.width,y:((a.y+b.y)/2-r.top)/r.height};};
   st.addEventListener("pointerdown",e=>{if(e.button)return;e.preventDefault();st.focus({preventScroll:true});try{st.setPointerCapture(e.pointerId);}catch(x){}P.set(e.pointerId,{x:e.clientX,y:e.clientY});was=P.size===2?two():null;});
   st.addEventListener("pointermove",e=>{const p=P.get(e.pointerId);if(!p||!im)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
-    if(P.size===1)move(dx,dy);else if(P.size===2&&was){const n=two(),r=st.getBoundingClientRect();move((n.x-was.x)*r.width,(n.y-was.y)*r.height);zoom(z*n.d/was.d,n.x,n.y);if(round){const q=((n.t-was.t+540)%360)-180;tilt=Math.max(-60,Math.min(60,tilt+q));lay();}was=n;}});
+    if(P.size===1)move(dx,dy);else if(P.size===2&&was){const n=two(),r=st.getBoundingClientRect();move((n.x-was.x)*r.width,(n.y-was.y)*r.height);zoom(z*n.d/was.d,n.x,n.y);if(round||HOOD){const q=((n.t-was.t+540)%360)-180;tilt=Math.max(-60,Math.min(60,tilt+q));lay();}was=n;}});
   ["pointerup","pointercancel","lostpointercapture"].forEach(t=>st.addEventListener(t,e=>{if(!P.delete(e.pointerId))return;was=P.size===2?two():null;if(HEAD&&!P.size)lay();}));
   st.addEventListener("wheel",e=>{e.preventDefault();const r=st.getBoundingClientRect();zoom(z*Math.exp(-e.deltaY*.0022),(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);},{passive:false});
   st.addEventListener("keydown",e=>{const m={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];if(!im)return;if(m){e.preventDefault();move(...m);}else if(e.key==="+"||e.key==="="){e.preventDefault();zoom(z*1.12);}else if(e.key==="-"){e.preventDefault();zoom(z/1.12);}});

@@ -1296,7 +1296,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  ]}
 },
 {
- id:"thank-you-coach", team:true, set:"coach", pick:"For whoever kept the outfield awake.", own:true, book:true, bulk:[[1,29.99],[5,27.99],[10,24.99]], photo:"The book Thank You, Coach Dan standing on a wooden bleacher by a ball field, with a copy open to two players' pages and a glove holding a ball", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"Thank You, Baseball Coach", short:"Thank You, Coach Dan",
+ id:"thank-you-coach", team:true, set:"coach", pick:"For whoever kept the outfield awake.", own:true, book:true, bulk:[[1,29.99],[5,27.99],[10,24.99]], photo:"The book Thank You, Coach Dan with a cartoon baseball coach on the cover, and a copy open to two players' pages", bookNote:"This is an example. The coach, the kids, their pictures and everything they say are made up.", name:"Thank You, Baseball Coach", short:"Thank You, Coach Dan",
  tags:["coworkers","coach"], forLine:"For a baseball coach, from the whole team", card:"office",
  tagline:"Every player gets a page: their face on a cartoon player in the team's shirt, a title they earned, and their own words to the coach.",
  price:39.90, priceNote:"Hardcover, 8.5 × 8.5 in, a page for every player. Copies for the families from $24.99",
@@ -4975,7 +4975,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  {id:"coach-hockey",sport:"Hockey",name:"Hockey",a:"hockey",team:"Polar Bears",color:"Black",season:"Winter 2026",pick:"For whoever tied all those skates before the sun was up."},
  {id:"coach-lacrosse",sport:"Lacrosse",name:"Lacrosse",a:"lacrosse",team:"Otters",color:"Royal blue",season:"Spring 2026",pick:"For whoever explained the rules to every grandparent on the sideline."}];
  L.splice(L.indexOf(B)+1,0,...SP.map(x=>{const g=JSON.parse(JSON.stringify(B).replace(/a baseball coach/g,`a ${x.a} coach`)),d={Team:x.team,Season:x.season,Color:x.color};
-  Object.assign(g,{id:x.id,like:B.id,name:`Thank You, ${x.name} Coach`,pick:x.pick,photo:`The book Thank You, Coach Dan with a cartoon ${x.a} team on the cover, and a copy open to two players' pages`});if(x.draft)g.draft=true;
+  Object.assign(g,{id:x.id,like:B.id,name:`Thank You, ${x.name} Coach`,pick:x.pick,photo:`The book Thank You, Coach Dan with a cartoon ${x.a} coach on the cover, and a copy open to two players' pages`});if(x.draft)g.draft=true;
   /* the sport is the book, so nobody is asked for it */
   g.fields=g.fields.map(f=>f.k==="Sport"?{k:"Sport",label:"Sport",type:"select",opts:[x.sport],def:x.sport,opt:true,fixed:true}:d[f.k]?Object.assign(f,{def:d[f.k]}):f);return g;}));}
 /* a book marked draft:true is still missing pictures: it stays off the site. Add ?draft=1 to look at it. The print tool always sees it. */

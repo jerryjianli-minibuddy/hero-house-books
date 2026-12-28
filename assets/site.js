@@ -217,7 +217,7 @@ function vars(g,given){
   if(g.id==="knock-knock"){const K=esc(o.Kid),low=t=>{t=String(t||"").trim().replace(/[.!\s]+$/,"");return /^[A-Z][a-z]/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t;},F=String(o.Friend||"").trim(),two=!F&&!!(window.HHPhotos&&HHPhotos.get("friend")),/* two children in the door, and nobody typed the other name */J=String(o.Joke||"").trim()||g.fields.find(f=>f.k==="Joke").def;
     Object.assign(o,gp(),{KidFit:o.Kid.length>11?"long":"",can:low(o.Can).replace(/^can /,""),food:low(o.Food),third:F?`${o.Kid} and ${F}`:two?`${o.Kid} and a friend`:`${o.Kid}, taller than last year`,
       FoodTalk:/^Yes/.test(o.Liked)?'<p>"Was it good?" said Rhino.</p><p>"Yes."</p><p>"Did you finish it?"</p><p>"No."</p>':'<p>"Was it good?" said Rhino.</p><p>"No."</p>',
-      FrPic:F||two?"me-green":"kid-taller",
+      FrPic:two||F&&window.HHPhotos&&HHPhotos.get("friend")?"me-green":F?"kid-friend":"kid-taller",/* no photo of the two: the drawn child stands in the door and waves */
       FriendTalk:F||two?`<p class="news">"${K} who made a friend."</p><p>"Me?" said Rhino.</p><p>"${F?esc(F):"Somebody else"}," said ${K}. "But you, too."</p><p>"Are you five?"</p><p>"Almost."</p><p>"ME TOO," said Rhino.</p>`:`<p class="news">"${K} who got taller."</p><p>"Come in," said Rhino. "Oh. Wait."</p><p>"Are you five?"</p><p>"Almost."</p><p>"Me too," said Rhino.</p>`,
       JokeLines:J.split(/\n+|(?<=[.!?])\s+/).filter(Boolean).map(l=>`<p>${esc(l)}</p>`).join("")});}
   /* Who Took {Kid}'s Six?: for every clue what the detective says, what Marge says (on the first one), his note, what it's called at the end, the thing in the evidence bag, and, where his line needs the photo, what he (and Marge) says about the bag */
@@ -318,7 +318,7 @@ function vars(g,given){
         "Swimming":["wave","Here comes the water!","The ducks would like to say they’re impressed.","Is that water? It’s water!","The ducks are very impressed."],
         "Putting on their own shoes":["shoes","Here come the shoes!","On feet! Nobody helped! We all saw it.","Shoes! On feet!","Nobody helped! We all saw it."],
         "One bite of a new food":["food","Here comes one bite!","It counts! We checked!","One bite!","It counts! We checked!"],
-        "First day of school or preschool":["school","Here comes the first day of school!","The bear needs a tissue.","Backpack coming through!","The bear needs a tissue."],
+        "First day of school or preschool":["school","Here comes the first day of school!","Somebody needs a tissue.","Backpack coming through!","Somebody needs a tissue."],
         "A goal, or a big game":["net","Here comes the ball! Duck!","The duck looked up.","Watch out for the ball! Duck!","The duck looked up."],
         "Writing their name":["paper","Here comes the name!","All the letters! In a row!","All the letters! In a row!","It’s the name!"],
         "Sleeping in a big bed":["bed","Here comes the big bed!","Shh. Cheer quietly.","Shh. Cheer quietly.","It’s the big bed."],
@@ -327,7 +327,7 @@ function vars(g,given){
         "Stitches or a big bandage":["bandage","Here comes the bandage!","Make room, please!","Make room, please!","It’s the bandage!"],
         "A cast":["cast","Here comes the cast!","Nobody bump it!","Nobody bump it!","It’s the cast!"],
         "Getting a shot":["bandage","Here comes the shot!","It’s over! It’s already over!","It’s over! It’s already over!","That was the shot."],
-        "A new friend":["hands","Here comes the friend!","There are two of them now!","There are two of them now!","It’s the friend!"],
+        "A new friend":["hands","Here comes a new friend!","High five!","High five, everybody!","It’s a new friend!"],
         "A song or a recital":["music","Here comes the song!","The frogs know the words.","Everybody sing!","The frogs know the words."],
         "A new pet":["basket","Here comes the pet!","It’s on the wrong float. That’s fine.","Who is that on the wrong float?","It’s the pet. That’s fine."],
         "A new baby":["bottle","Here comes the baby!","The bear needs to sit down.","Everybody whisper! It’s the baby!","The bear needs to sit down."],
@@ -688,7 +688,7 @@ const tagWidth=(l,f)=>[...l.replace(/&[^;]+;/gi,"x")].reduce((n,ch)=>{const c=ch
 function storyTags(o,p,g){if(!p.tags||!p.tags.length)return "";const W=p.wide?200:100;
   return `<svg class="lay name-tags" viewBox="0 0 ${W} 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${p.tags.filter(u=>!u.n||u.n.includes(+o.nn)).filter(u=>(!u.no||!u.no.some(k=>spotFull(g,k,o)))&&(!u.has||u.has.every(k=>spotFull(g,k,o))))/* no: words for a frame whose photo wasn't sent */.map(u=>{const raw=fill((u.own&&window.HHPhotos&&HHPhotos.words(u.own).trim()?u.alt:u.t)||"{Kid}",o),t=u.f==="caps"?raw.toUpperCase():raw,
       size=l=>u.fit?Math.min(u.h||8,(u.w||20)/Math.max(...l.map(x=>tagWidth(x,u.f==="story"?"story":"hand")))):Math.min(u.h||8,(u.w||20)/(Math.max(1,...l.map(x=>[...x.replace(/&[^;]+;/gi,"x")].length))*(u.f==="hand"||!u.f?.46:u.f==="caps"?.74:.58)));
-    let lines=[t],s=size(lines);const m=!u.one&&/* one: rows of a list, no room for a second line */(u.fit||s<2.2)&&/^(\S+?-|\S+(?=\s))\s*(\S.*)$/.exec(t),two=m&&[m[1],m[2]];
+    let lines=[t],s=size(lines);if(u.like){/* like: two names in one list have the same size, also when the other one is long and breaks at its hyphen */const x=fill(u.like,o),q=/^(\S+?-|\S+(?=\s))\s*(\S.*)$/.exec(x);s=Math.min(s,Math.max(size([x]),q?Math.min(size([q[1],q[2]]),(u.h||8)*.55):0));}const m=!u.one&&/* one: rows of a list, no room for a second line */(u.fit||s<2.2)&&/^(\S+?-|\S+(?=\s))\s*(\S.*)$/.exec(t),two=m&&[m[1],m[2]];
     if(raw.includes("|")){lines=t.split("|");s=size(lines);if(u.hy){const z=lines.flatMap(l=>l.split(/(?<=-)/));if(size(z)>s*1.2){lines=z;s=size(z);}}/* hy: a long name may break at its hyphen */}/* "Me.|Asleep.": our own line breaks */else if(two&&Math.min(size(two),(u.h||8)*.55)>s){lines=two;s=Math.min(size(two),(u.h||8)*.55);}
     return lines.map((l,i)=>{const y=(u.y+(i-(lines.length-1)/2)*s).toFixed(2);return `<text x="${u.x}" y="${y}" font-size="${s.toFixed(2)}" text-anchor="${u.a||"middle"}" dominant-baseline="central" fill="${u.ink||"#3a3340"}"${u.sy?` transform="translate(0 ${(y*(1-u.sy)).toFixed(2)}) scale(1 ${u.sy})"`:u.r?` transform="rotate(${u.r} ${u.x} ${u.y})"`:""} style="font-family:${TAGF[u.f]?TAGF[u.f].replace(/"/g,"'"):TAGF.hand.replace(/"/g,"'")};font-weight:500">${l}</text>`;}).join("");}).join("")}</svg>`;}
 /* The parent's own words and photos inside a page's text:
@@ -1569,7 +1569,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12280900",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
+  const go=()=>{const v="?v=12280914",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
     s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
@@ -1580,7 +1580,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12280900`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12280914`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

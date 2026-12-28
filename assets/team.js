@@ -222,7 +222,7 @@ const coverInk=(b,o)=>b.kind==="rules"||b.kind==="story"||b.kind==="here"?"#f6f0
 /* long words shrink until they fit their part of the page; returns the smallest size used */
 /* about how wide a word is in our heavy type, in letter heights: long team names get smaller instead of breaking inside a word */
 const wide=w=>[...String(w||"")].reduce((n,c)=>n+(/[A-Z\u00c0-\u00deMmWw]/.test(c)?.7:/[ilj.,' ]/.test(c)?.3:.53),.01);
-function fit(root){let least=1;root.querySelectorAll(".tm-fit").forEach(b=>{b.style.removeProperty("--k");for(let k=1;k>.46&&b.clientHeight&&(b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1);){k-=.04;b.style.setProperty("--k",k);least=Math.min(least,k);}});return least;}
+function fit(root){let least=1;root.querySelectorAll(".tm-fit").forEach(b=>{b.style.removeProperty("--k");const T=b.matches(".tm-alt")&&b.querySelector("h4");if(T){T.style.removeProperty("--h");for(let h=1;h>.5&&b.clientWidth&&b.scrollWidth>b.clientWidth+1;)T.style.setProperty("--h",h-=.04);}/* a long word in the title makes only the title smaller */for(let k=1;k>.46&&b.clientHeight&&(b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1);){k-=.04;b.style.setProperty("--k",k);least=Math.min(least,k);}});return least;}
 
 /* whose head is still open: no photo and no cartoon head picked. 0 = the coach */
 const faceless=(n,has,url,aim)=>[...(aim?Array.from({length:n},(_,i)=>i+1):[]),0].filter(i=>!url("f"+i)&&!PL().look(has("h"+i)));

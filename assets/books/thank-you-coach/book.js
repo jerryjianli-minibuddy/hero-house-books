@@ -43,6 +43,6 @@
    {t:"photo",src:"coach-bucket",slot:4,cap:"",alt:"The coach sitting on a ball bucket by the empty field at dusk, holding a small glove somebody left behind"}],
   [{t:"teampic"},
    {t:"teamphoto",src:"team",alt:"The whole team in two rows on the grass with their coach at the end"}],
-  [{t:"sign",title:"Sign here",sub:"One pen, the whole team, at the party."},
+  [{t:"sign",title:"Sign here",sub:"One pen, the whole team, at the party.",all:true},
    {t:"end",bye:"Thank you for every Tuesday.",lines:["Love, the {Season} {Team}"]}]]};
  b.spreads=[...b.before,...b.after];return b;})();

@@ -107,6 +107,11 @@ const BODIES={
  vb8:{head:[.3103,-.0294,.8001,.2529],px:1261,shirt:[.5505,.393],r:.4553},
  vb9:{head:[.2737,-.0299,.7278,.2626],px:1217,shirt:[.5,.4152],r:.5087},
  /* the coach: c = with a net of baseballs, d = for every other sport (their heads are set a little smaller than drawn) */
+ /* the coach on the covers: e = with a trophy (front), f = open arms (title page) */
+ em:{head:[.3183,.2236,.7079,.4484],px:1926,shirt:[.5019,.5793],r:.4720,k:.86},
+ ew:{head:[.2688,.2244,.6754,.4505],px:1905,shirt:[.4747,.5769],r:.4593,k:.86},
+ fm:{head:[.3224,.2241,.6919,.4482],px:1933,shirt:[.5000,.5789],r:.4960,k:.86},
+ fw:{head:[.2961,.2256,.7001,.4509],px:1911,shirt:[.4987,.5783],r:.4607,k:.86},
  dm:{head:[.393,.085,.8,.3753],px:1492,shirt:[.6011,.5302],r:.5833,k:.86},
  dw:{head:[.267,.087,.754,.3766],px:1487,shirt:[.5034,.5259],r:.4913,k:.86},
  cm:{head:[.3276,.0122,.795,.3085],px:1313,shirt:[.5652,.4577],r:.4907},
@@ -181,12 +186,22 @@ function player(p){const t=BODIES[p.body],v=look(p.look);let back="",front,skin=
 const boss=(p,S)=>{const g=p.build||look(p.look)[0]||"m";return S["coach"+g]||(S.coach||"d")+g;};
 const own=(p,i,S)=>S.pose[((p.n||i+1)-1)%S.pose.length];
 /* everybody together. l = players; a = width / height of the place; fold = the picture runs across two pages, and nobody may stand in the middle */
-function squad(l,sport,a,fold){const S=SPORTS[sport],n=l.length,W=a*100,rows=n>15?3:n>4?2:1,per=n/rows,h=Math.max(24,Math.min(rows>2?35:47,(W-24)/per*(rows>2?2.05:1.8))),feet=rows>2?[65,81,97]:rows>1?[96-Math.min(20,h*.45),96]:[94];
+/* x = {bare: no place behind them, half: "l" or "r" = that half of the place, top: where the heads of the back row begin, low: the lowest the front row's feet may be; with top and low everybody is as big as fits} */
+function squad(l,sport,a,fold,x={}){const S=SPORTS[sport],n=l.length,W=a*100,rows=n>(x.top?12:15)?3:n>4?2:1,per=n/rows,up=.42*(rows-1),h=x.top?Math.min((x.low-x.top)/(.94+up),(W-24)/Math.ceil(per)*2.55):Math.max(24,Math.min(rows>2?35:47,(W-24)/per*(rows>2?2.05:1.8))),last=x.bare?Math.max(108,x.top+h*(.94+up)):x.low,feet=x.top?Array.from({length:rows},(_,i)=>last-(rows-1-i)*.42*h):rows>2?[65,81,97]:rows>1?[96-Math.min(20,h*.45),96]:[94];
   /* evenly along the row; the coach gets more room, so that nobody stands in front of that face */
   const even=(q,x0,x1)=>{if(q.length<2)return q.map(()=>(x0+x1)/2);const w=q.map(p=>p.coach&&rows>1?2.3:1),g=w.slice(1).map((v,i)=>(v+w[i])/2),t=g.reduce((a,b)=>a+b);let x=x0;return q.map((_,i)=>i?x+=g[i-1]*(x1-x0)/t:x);},k=Math.ceil(n/2),e=fold?17:12,X=fold?[...even(l.slice(0,k),e,W/2-12),...even(l.slice(k),W/2+12,W-e)]:even(l,e,W-e);
   const all=l.map((p,i)=>({p,i,x:X[i],row:(fold&&i>=k?i-k+(k%rows):i)%rows}));all.forEach(q=>{if(q.p.coach)q.row=0;});
-  return `<div class="pl-squad" style="aspect-ratio:${a}"><img class="pl-place" src="${HERE}${S.place}.webp" alt="">${all.sort((p,q)=>p.row-q.row||!!p.p.coach-!!q.p.coach).map(({p,i,x,row})=>{const b=p.coach?boss(p,S):own(p,i,S),t=BODIES[b],H=h*tall(t)*(rows>1?.94+.06*row:1)*(p.coach?rows>2?1.1:1.24:1),w=H*t.r,f=feet[row]-(t.up||0)*H/47;
+  return `<div class="pl-squad${x.bare?" bare":""}" style="aspect-ratio:${a}">${x.bare?"":place(S,x.half)}${x.half&&l[0]?party(l[0].color,"confetti2"):""}${all.sort((p,q)=>p.row-q.row||!!p.p.coach-!!q.p.coach).map(({p,i,x,row})=>{const b=p.coach?boss(p,S):own(p,i,S),t=BODIES[b],H=h*tall(t)*(rows>1&&!x.top?.94+.06*row:1)*(p.coach?rows>2?1.1:1.24:1),w=H*t.r,f=feet[row]-(t.up||0)*H/47;
     return `<s style="left:${(x-H*.16).toFixed(1)}cqh;top:${(feet[row]-H*.055).toFixed(1)}cqh;width:${(H*.32).toFixed(1)}cqh;height:${(H*.08).toFixed(1)}cqh"></s><div class="pl-at" style="left:${(x-w/2).toFixed(1)}cqh;top:${(f-H).toFixed(1)}cqh;width:${w.toFixed(1)}cqh">${player(Object.assign({body:b,flip:!p.coach&&i%2===0},p))}</div>`;}).join("")}</div>`;}
+/* both covers show one picture of the place: its left half on the back, its right half on the front */
+const place=(S,half)=>`<img class="pl-place${half?" h"+half:""}" src="${HERE}${S.place}.webp" alt="">`;
+/* the front cover: the coach alone, as big as the title leaves room for (Jian, Dec 27: "It should just be coach") */
+function front(p,sport){const S=SPORTS[sport],b=boss(p,{coach:"e"}),t=BODIES[b],H=55*tall(t),w=H*t.r,g=95,m=(t.head[0]+t.head[2])/2;
+  return `<div class="pl-squad one">${place(S,"r")}${party(p.color)}<s style="left:${(50-H*.2).toFixed(1)}cqh;top:${(g-H*.055).toFixed(1)}cqh;width:${(H*.4).toFixed(1)}cqh;height:${(H*.08).toFixed(1)}cqh"></s><div class="pl-at" style="left:${(50-w*m).toFixed(1)}cqh;top:${(g-H).toFixed(1)}cqh;width:${w.toFixed(1)}cqh">${player(Object.assign({body:b},p))}</div></div>`;}
+/* on both covers: confetti in the sky and a cloth banner, both partly in the team's color */
+const lay2=(n,color)=>`<div class="pl-${n}"><i style="background:${esc(color)};-webkit-mask-image:url(${HERE}${n}-c.webp);mask-image:url(${HERE}${n}-c.webp)"></i><img src="${HERE}${n}.webp" alt=""></div>`,party=(color,n)=>lay2(n||"confetti",color)+lay2("banner",color);
+/* the coach alone on a page without a place: H = how tall, in shares of the page's width, his or her head in the middle */
+const solo=(p,sport,H,k)=>{const S=SPORTS[sport],b=boss(p,k?{coach:k}:S),t=BODIES[b],w=H*(S.coach&&!k?.9:1)*tall(t)*t.r,m=(t.head[0]+t.head[2])/2;return `<div style="width:${w.toFixed(1)}cqw;margin-left:${(-w*m).toFixed(1)}cqw">${player(Object.assign({body:b},p))}</div>`;};
 /* one or two players in front of the place, for a photo spot nobody has filled */
 function scene(l,sport,i){const S=SPORTS[sport],x=l.length<2?[50]:[[28,72],[50],[34,68],[30,70]][i%4],n=x.length;
   return `<div class="pl-squad one"><img class="pl-place" style="object-position:${[12,88,50,30,70][i%5]}% 50%" src="${HERE}${S.place}.webp" alt="">${x.map((X,j)=>{const p=l[(i*2+j)%l.length],b=p.coach?boss(p,S):own(p,i+j*2,S),t=BODIES[b],H=(n>1?60:i===1?S.coach?72:82:66)/* 1 = the cover, where the coach stands alone in a small picture (the d bodies are drawn smaller) */*tall(t)*(p.coach?1.2:1),w=H*t.r,g=i===1?97:n<2?95:81/* two players stand a little higher, or the caption hides a shoe */,f=g-(t.up||0);
@@ -212,5 +227,5 @@ function face(p){const v=look(p.look),f=FACES[p.photo],d=p.photo&&(f?Object.assi
   if(d)return `<span class="pl-face" style="${only(d)}"><img src="${d.src}" alt=""></span>`;
   if(p.photo){later();return `<span class="pl-face wait" data-pl-head="${esc(p.photo)}" style="aspect-ratio:.9"><img src="${esc(p.photo)}" alt=""></span>`;}
   return v?`<span class="pl-face" style="${only(HEADS[v])}">${head(v)}</span>`:`<span class="pl-face" style="aspect-ratio:.8">${open({head:[.06,0,.94,1]},{only:true})}</span>`;}
-window.HHPlayers={mid:b=>(BODIES[b].head[0]+BODIES[b].head[2])/2,digits,mix:n=>kids[(n*5)%kids.length],face,has,look,player,squad,scene,picker,ready,poses:s=>SPORTS[s].pose,ratio:b=>BODIES[b].r*tall(BODIES[b])};
+window.HHPlayers={mid:b=>(BODIES[b].head[0]+BODIES[b].head[2])/2,digits,mix:n=>kids[(n*5)%kids.length],face,has,look,player,squad,scene,front,solo,picker,ready,poses:s=>SPORTS[s].pose,ratio:b=>BODIES[b].r*tall(BODIES[b])};
 })();

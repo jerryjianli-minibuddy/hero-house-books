@@ -2979,3 +2979,5 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-coming-this-way .page.has-kid .ph-over .ph-chip{inset:14cqw 7.5cqw auto auto!important}
 .bk-coming-this-way .page.cover .ph-over .ph-chip{inset:auto 3cqw 3cqw auto!important}
 .bk-coming-this-way .spread .page .bk-say{color:#33190f!important}
+/* on a phone the little camera would lie on the face: the whole head is the button there */
+@container (max-width:220px){.has-kid .kd-cam{display:none}}

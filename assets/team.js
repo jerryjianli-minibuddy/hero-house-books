@@ -147,7 +147,7 @@ const P={
   roll(p,o,c){const L=[];for(let n=p.from;n<=p.to;n++){const nm=c.own.has("n"+n)||(c.own.real?"":(c.book.players[n-1]||[""])[0]),t=c.own.has("t"+n),tap=(k,h,eg)=>c.own.tap(k+n,h,o,eg);
     L.push(`<li><b>${nm?tap("n",esc(nm)):c.own.print?"":tap("n",`+ ${uOf(kind(c.book)).cap} ${n}’s name`,true)}</b> ${tap("t",esc(t||ROLL[n-1]),!t&&!c.own.print)}</li>`);}
     return `<div class="tm-roll tm-fit"><ul>${L.join("")}</ul></div>`;},
-  section(p,o){return `<div class="hb-center tm-sec"><h4>${fill(p.title,o)}</h4><p>${fill(p.sub,o)}</p></div>`;},
+  section(p,o){const T=fill(p.title,o);return `<div class="hb-center tm-sec"><h4 style="--z:${Math.min(15,...T.split(/\s+/).map(w=>74/wide(w))).toFixed(1)}cqw">${T}</h4><p>${fill(p.sub,o)}</p></div>`;},
   qa(p,o,c){return `<div class="hb-qa tm-fit${p.big?" big":""}"><p class="hb-q">${head(p,o,c)}</p><p class="hb-a">${words(p.wk,p.a,o,c,p.said)}</p></div>`;},
   photo(p,o,c){const cap=words(p.wk,p.cap,o,c);return `<figure class="hb-photo">${shot(p.pk,p.src,p.alt,o,c)}${cap&&(p.cap||c.own.has(p.wk)||left(c))?`<figcaption${p.up?' class="up"':""}>${cap}</figcaption>`:""}</figure>`;},
   stats(p,o,c){const R=p.rows.map((r,i)=>[c.own.tap(p.qs[i],c.own.has(p.qs[i])?esc(c.own.has(p.qs[i])):fill(r[0],o),o),words(p.ks[i],r[1],o,c)]).filter(r=>r[1]);return `<div class="tm-stats tm-fit"><h4>${fill(p.title,o)}</h4><dl>${R.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl></div>`;},
@@ -209,7 +209,7 @@ function album(n,o,c,left,small){const d=c.own.real?[]:c.book.players[n-1]||[],n
   return `<div class="tm-al ${left?"a":"b"}${small?" s":""}"><div class="tm-alp" style="width:${w.toFixed(1)}cqw;--x:${((small?16:23)-w/2-off).toFixed(1)}cqw">${c.own.photo("f"+n,PL().player(Object.assign({word:true,body,flip},them(n,o,c))),o)}</div><div class="tm-alt tm-fit"><p class="tm-name">${A("n",d[0],`+ Player ${n}’s name`)}${worn(n,o,c)}</p><h4>${A("t",d[1],"+ Their title")}</h4>${why?`<p class="tm-why">${why}</p>`:""}<div class="tm-bub"><p>${say}</p></div></div></div>`;}
 P.pair=(p,o,c)=>`<div class="tm-pair">${album(p.n,o,c,true,true)}${p.m?album(p.m,o,c,false,true):""}</div>`;
 P.squad=(p,o,c,side)=>{const N=Array.from({length:size(o)},(_,i)=>c.own.has("n"+(i+1))||(c.own.real?"":(c.book.players[i]||[""])[0])).filter(Boolean);
-  return `<div class="tm-squad ${side}">${PL().squad(live(crew(o,c),o,c),o.Sport,2,true)}</div>${side==="l"?`<h4 class="tm-sqt">The ${fill("{Season}",o)}<br>${esc(o.Team)}</h4>`:`<p class="tm-sqn tm-fit">${N.map(esc).join(", ")}${N.length?" and ":""}${esc(o.Coach)}</p>`}`;};
+  return `<div class="tm-squad ${side}">${PL().squad(live(crew(o,c),o,c),o.Sport,2,true)}</div>${side==="l"?`<h4 class="tm-sqt" style="--z:${Math.min(8.4,84/wide(o.Team)).toFixed(1)}cqw">The ${fill("{Season}",o)}<br>${esc(o.Team)}</h4>`:`<p class="tm-sqn tm-fit">${N.map(esc).join(", ")}${N.length?" and ":""}${esc(o.Coach)}</p>`}`;};
 /* in the drawn story nobody has a page of their own, so everybody's words stand together: heads and what they say */
 P.says=(p,o,c)=>{const L=[];for(let n=p.from;n<=p.to;n++){const d=c.own.real?[]:c.book.players[n-1]||[],nm=c.own.has("n"+n)||d[0]||"",q=c.own.has("q"+n),say=q?c.own.tap("q"+n,esc(q),o):c.own.print?esc(ready(n,o)):c.own.tap("q"+n,esc(d[3]||ready(n,o)),o,true);
     L.push(`<li class="${(n-p.from)%2?"b":"a"}">${toon(c.book,o)?`<span class="tm-sayh">${PL().face(them(n,o,c))}</span>`:""}<div class="tm-bub"><p>${say}</p><b>${esc(nm)||(c.own.print?"":`Player ${n}`)}</b></div></li>`);}
@@ -220,6 +220,8 @@ function pageHtml(p,o,ctx,side){const c=Object.assign({},ctx,{own:Object.assign(
 /* the paper of the printed cover sheet, behind both boards */
 const coverInk=(b,o)=>b.kind==="rules"||b.kind==="story"||b.kind==="here"?"#f6f0e2":b.kind==="home"?color(o)[1]:color(o)[0];
 /* long words shrink until they fit their part of the page; returns the smallest size used */
+/* about how wide a word is in our heavy type, in letter heights: long team names get smaller instead of breaking inside a word */
+const wide=w=>[...String(w||"")].reduce((n,c)=>n+(/[A-Z\u00c0-\u00deMmWw]/.test(c)?.7:/[ilj.,' ]/.test(c)?.3:.53),.01);
 function fit(root){let least=1;root.querySelectorAll(".tm-fit").forEach(b=>{b.style.removeProperty("--k");for(let k=1;k>.46&&b.clientHeight&&(b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1);){k-=.04;b.style.setProperty("--k",k);least=Math.min(least,k);}});return least;}
 
 /* whose head is still open: no photo and no cartoon head picked. 0 = the coach */

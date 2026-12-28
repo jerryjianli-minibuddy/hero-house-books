@@ -26,7 +26,9 @@ A sport that isn't in `SPORTS` keeps the older pages, with photos only. One page
 
 - The jersey number is optional: answer spot `j` + player number, one or two digits, `HHPlayers.digits` cleans it. `shirt()` puts it under the team name, which moves up and gets smaller. Families can type it on their own page too (`team-link.js`, `shop/src/teams.js`).
 - On the screen (`c.own.live`) every head can be tapped, also one with a photo: `.pl-re` with a small camera, opens the photo window with "Take this photo out". Nothing of that prints.
-- Very wide hair makes the head a little smaller (`WIDE`), and a head that sits toward the words moves away from them (`off` in `album()`). After a new pose, print a team of all wide heads (`g2`) and look.
+- Player n has the same body in the team picture and on their own page: number n in `pose` (more than 15 players stand in three rows and use `pack`). The sixth is the catcher or goalie, because Zoe in our example talks about it.
+- Arms and legs take their color from the face photo (`tan` in `heads.js`); without a photo they keep one middle tone.
+- Very wide hair makes the head a little smaller (`WIDE`), and the head stands in the middle of its place, off the words and off the trimmed edge (`off` in `album()`). After a new pose, print a team of all wide heads (`g2`) and look.
 - The number of players stands under the open book (`HHTeam.count`) and on top of the players' cards (`HHTeam.many`). Both change the same answer, `Size`.
 
 ## One book for each sport

@@ -32,7 +32,7 @@ const KINDS={
 KINDS.again={max:30,u:STUDIO,keys:[["n",24,"i","First name","First names only."],["t",60,"i","What they worked on","A step, a song, a line, being brave. Anything they did more than once."],["y",12,"i","How many tries","A number, or a guess. Leave it empty if nobody counted."],["q",110,"t","How it went","Finished or not. “Not yet” is a good answer."]],
   photo:null,need:"thing they worked on",note:"One thing each student did again and again, and about how many tries it took.",head:"The students and the season",idea:"Give me ideas"};
 /* the number on the cartoon shirt, for anybody who wants one. In the example everybody has one */
-const NUM=["j",2,"i","Jersey number","Optional. It goes on the shirt, under the team’s name."],WORN=["7","12","4","23","9","1","15","3","21","8","10","5","2","17","11","6","14","20","13","18","22","16","19","24"];
+const NUM=["j",2,"i","Jersey number","Optional. It goes on the shirt, under the team’s name."],WORN=["7","12","4","23","9","1","6","3","21","8","10","5","2","17","11","15","14","20","13","18","22","16","19","24"];
 const maxOf=K=>K.max||24,uOf=K=>K.u||TEAM;
 const kind=b=>KINDS[b&&b.kind||"titles"];
 const bookOf=g=>(window.HHBooks||{})[g.id]||{};
@@ -43,7 +43,7 @@ const size=o=>Math.max(LEAST,Math.min(MOST,parseInt(o.Size,10)||12));
 const vars=o=>{o.Size=String(size(o));o.Count=WORD[size(o)];o.Next=String(size(o)+1);o.Place=PLACE[o.Sport]||"field";
   /* the example's own words, so a soccer team doesn't read about innings */
   const ball=/^(Baseball|Softball|T-ball)$/.test(o.Sport||"Baseball");o.Gag=ball?"One of us wore a glove as a hat. Two of us were sword fighting.":"One of us wore a cone as a hat. Two of us were chasing a bird.";o.Lost=ball?"glove":"water bottle";
-  o.LastPlay=ball?"Last inning, two outs, and Ava’s shoelace came undone. You called time and tied it. Then Ava hit the ball farther than anybody had all year, and ran the whole way in shoes that stayed on.":"Last minute, all even, and Ava’s shoelace came undone. You called time and tied it. Then Ava went the whole way in shoes that stayed on.";return o;};
+  o.LastPlay=ball?"Last inning, two outs, and Ruby’s shoelace came undone. You called time and tied it. Then Ruby hit the ball farther than anybody had all year, and ran the whole way in shoes that stayed on.":"Last minute, all even, and Ruby’s shoelace came undone. You called time and tied it. Then Ruby went the whole way in shoes that stayed on.";return o;};
 
 /* ---------- one coach book per sport (Jian, Dec 26: "we should just have one book for each sport") ----------
    The pages are those of Thank You, Coach; assets/books/coach-<sport>/book.js brings only the words of that sport's example, and the example's pictures are the cartoon players.
@@ -54,10 +54,10 @@ const sportBook=x=>{const G=x.guest,sky={outside:["Practices in the rain","Three
    before:[
     [{t:"back",quote:x.said,who:"{Coach}, every game"},{t:"cover",art:null,by:"From the {Season} {Team}",alt:"{Coach} with two players"}],
     [{t:"title",sub:"From the {Season} {Team}"},{t:"note",lines:["You gave {Count} kids a season.","This is what they did with it."]}],
-    [ph(0,"The first practice","Two players"),{t:"qa",k:"first",q:"The first practice",a:"{Gag} You looked at all of it and said, good, we’re all here."}],
+    [ph(0,"Paying attention","Two players"),{t:"qa",k:"first",q:"The first practice",a:"{Gag} You looked at all of it and said, good, we’re all here."}],
     [{t:"qa",k:"said",big:true,said:true,q:"What {Coach} always said",a:x.said},ph(1,"Every game","{Coach}")],
     [{t:"stats",title:"The season in numbers",rows:[["Shoelaces you tied","We stopped counting at 90"],["Times you yelled",`Once, at a ${G}`],sky,["Orange slices","All of them"],["Bugs shown to you","Every one we found"],["Scores we remember","Two"]]},
-     {t:"section",title:"The {Team}",sub:"Everybody on this team earned a title this season. Here is who had them."}]],
+     {t:"section",title:"The {Team}",sub:"Everybody on this team earned a title this season. They start on the next page."}]],
    after:[
     [ph(2,"Ready","Two players"),{t:"qa",k:"game",q:"The game we still talk about",a:x.game}],
     [{t:"qa",k:"lost",q:x.lost,qr:"The day we lost",a:"You bought everybody slushies and asked who had the bluest tongue. We had to look up the score to write this."},{t:"grid",id:"g",src:[null,null,null,null],alt:"Players"}],
@@ -121,7 +121,7 @@ const words=(k,def,o,c,q)=>{const t=c.own.has(k),w=s=>q?`\u201c${unq(s)}\u201d`:
 const head=(p,o,c)=>c.own.tap(p.qk,c.own.has(p.qk)?esc(c.own.has(p.qk)):fill(c.own.real&&p.qr||p.q,o),o);
 /* spots that show the cartoon team until there is a photo: which scene. The team photo is not one of them: it has a frame, so a photo can still be taped in */
 const EMPTY={cover:1,p1:0,p2:2,p3:4,p4:6,p5:3};
-const shot=(k,src,alt,o,c)=>{const u=c.own.url(k),i=EMPTY[k]===undefined&&!c.own.real&&!src&&/^g\d$/.test(k)?6+2*k.slice(1):EMPTY[k];if(!u&&(c.own.real||!src)&&i!==undefined&&toon(c.book,o)){const l=crew(o,c),co=l.find(x=>x.coach),K=l.filter(x=>!x.coach),s=PL().scene(k==="cover"?[K[0],co,K[2]]:i%2?[co]:K,o.Sport,i);return c.own.photo(k,s,o);}if(u||(src&&!c.own.real))return c.own.photo(k,`<img src="${u?esc(u):c.base+src+".webp"}" alt="${u?"Your photo":esc(fill(alt,o))}">`,o);return c.own.print?"":c.own.photo(k,`<span class="tm-empty"></span>`,o);};
+const shot=(k,src,alt,o,c)=>{const u=c.own.url(k),i=EMPTY[k]===undefined&&!c.own.real&&!src&&/^g\d$/.test(k)?6+2*k.slice(1):EMPTY[k];if(!u&&(c.own.real||!src)&&i!==undefined&&toon(c.book,o)){const l=crew(o,c),co=l.find(x=>x.coach),K0=l.filter(x=>!x.coach),K=k==="p3"&&!c.own.real&&K0.length===12?[...K0.slice(3),...K0.slice(0,3)]:K0/* in our example the big game is about Ava, the last on the list, so she is in that picture */,s=PL().scene(k==="cover"?[K[0],co,K[2]]:i%2?[co]:K,o.Sport,i);return c.own.photo(k,s,o);}if(u||(src&&!c.own.real))return c.own.photo(k,`<img src="${u?esc(u):c.base+src+".webp"}" alt="${u?"Your photo":esc(fill(alt,o))}">`,o);return c.own.print?"":c.own.photo(k,`<span class="tm-empty"></span>`,o);};
 /* the title, with a short "Coach Dan" kept on one line */
 const named=(b,o)=>{const C=fill("{Coach}",o),F=fill(b.title,o);return b.kind&&C.length<13?F.replace(C,C.replace(/ /g,"\u00a0")):F;};
 const left=c=>c.own.real&&!c.own.print;
@@ -203,7 +203,7 @@ const ready=(n,o)=>fill(READY[(n-1)%READY.length],o);
 const worn=(n,o,c)=>{const v=PL().digits(c.own.has("j"+n));return v?` <span class="tm-num">${c.own.tap("j"+n,"#"+v,o)}</span>`:c.own.print?"":` <span class="tm-num">${c.own.tap("j"+n,c.own.real?"+ number":"#"+WORN[(n-1)%WORN.length],o,true)}</span>`;};
 /* one player with their title and their words. small = two of them share a page */
 function album(n,o,c,left,small){const d=c.own.real?[]:c.book.players[n-1]||[],nm=c.own.has("n"+n)||d[0]||"",A=(k,def,ask)=>{const t=c.own.has(k+n);return t?c.own.tap(k+n,esc(t),o):c.own.print?"":c.own.tap(k+n,def?esc(def):ask,o,true);};
-  const poses=PL().poses(o.Sport),body=poses[(n-1)%poses.length],h=small?42:78,w=h*PL().ratio(body),flip=!left&&/1|2|4|5|6/.test(body),mid=PL().mid(body),off=Math.max(0,(left||flip?mid:1-mid)-.5)*w*.85/* a head that sits toward the words moves away from them */,why=small?"":A("y",d[2],"+ How they earned it"),q=c.own.has("q"+n),say=q?c.own.tap("q"+n,esc(q),o):c.own.print?esc(ready(n,o)):c.own.tap("q"+n,d[3]?esc(d[3]):esc(ready(n,o)),o,true);
+  const poses=PL().poses(o.Sport),body=poses[(n-1)%poses.length],h=Math.min(small?42:78,46/PL().ratio(body))/* arms spread wide make the whole player a little smaller */,w=h*PL().ratio(body),flip=!left&&/1|2|4|5|6/.test(body),mid=PL().mid(body),off=((left||flip?mid:1-mid)-.5)*w*.85/* the head stands in the middle of its place: off the words and off the edge of the page */,why=small?"":A("y",d[2],"+ How they earned it"),q=c.own.has("q"+n),say=q?c.own.tap("q"+n,esc(q),o):c.own.print?esc(ready(n,o)):c.own.tap("q"+n,d[3]?esc(d[3]):esc(ready(n,o)),o,true);
   return `<div class="tm-al ${left?"a":"b"}${small?" s":""}"><div class="tm-alp" style="width:${w.toFixed(1)}cqw;--x:${((small?16:23)-w/2-off).toFixed(1)}cqw">${c.own.photo("f"+n,PL().player(Object.assign({word:true,body,flip},them(n,o,c))),o)}</div><div class="tm-alt tm-fit"><p class="tm-name">${A("n",d[0],`+ Player ${n}’s name`)}${worn(n,o,c)}</p><h4>${A("t",d[1],"+ Their title")}</h4>${why?`<p class="tm-why">${why}</p>`:""}<div class="tm-bub"><p>${say}</p></div></div></div>`;}
 P.pair=(p,o,c)=>`<div class="tm-pair">${album(p.n,o,c,true,true)}${p.m?album(p.m,o,c,false,true):""}</div>`;
 P.squad=(p,o,c,side)=>{const N=Array.from({length:size(o)},(_,i)=>c.own.has("n"+(i+1))||(c.own.real?"":(c.book.players[i]||[""])[0])).filter(Boolean);

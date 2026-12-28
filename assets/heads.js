@@ -44,10 +44,11 @@ async function mesh(c,f){let x=f.x,y=f.y,s=f.s*1.7,a=f.a,P=null,sure=0;for(let k
     const u=(m[0]+m[2])/2,v=(m[1]+m[3])/2;x=u*Math.cos(e)-v*Math.sin(e);y=u*Math.sin(e)+v*Math.cos(e);s=1.5*Math.max(m[2]-m[0],m[3]-m[1]);a=e;}
   return {P,sure,a};}
 const OVAL=[10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109];
-/* arms and legs follow the face only part of the way, between a light and a deep tan: a photo in the shade must not make them dark, a flash not pale */
-const LIGHT=[232,190,150],MID=[211,160,119],DEEP=[164,112,76];
+/* arms and legs have the color of the face. The photo's own color would be too red or too gray in some light, so its brightness picks from drawn skin colors: [how light the face is, color] */
+const TANS=[[210,[243,211,182]],[185,[235,192,156]],[165,[219,168,128]],[145,[196,142,102]],[120,[158,106,74]],[95,[122,78,54]],[70,[96,60,43]]];
+const tan=y=>{y=cl(y,70,210);const i=Math.max(1,TANS.findIndex(t=>y>=t[0])),[a,A]=TANS[i-1],[b,B]=TANS[i],t=(y-b)/(a-b);return `rgb(${B.map((v,k)=>Math.round(v+(A[k]-v)*t)).join()})`;};
 function tone(X,f){const S=f.s,l=[];for(const [dx,dy] of [[-.2,.1],[.2,.1],[0,-.27]]){const r=Math.max(2,Math.round(.05*S)),a=X.getImageData(Math.round(f.x+dx*S)-r,Math.round(f.y+dy*S)-r,2*r,2*r).data;for(let i=0;i<a.length;i+=4)if(a[i+3])l.push([.3*a[i]+.59*a[i+1]+.11*a[i+2],0,[a[i],a[i+1],a[i+2]]]);}
-  if(l.length<20)return {};l.sort((p,q)=>p[0]-q[0]);const y=l[Math.round(l.length*.55)][0],n=l.slice(Math.round(l.length*.35),Math.round(l.length*.65)),avg=i=>Math.round(n.reduce((s,v)=>s+v[2][i],0)/n.length),t=cl((y-150)/70*.8,-1,1),B=t<0?DEEP:LIGHT;return {tone:`rgb(${MID.map((v,i)=>Math.round(v+(B[i]-v)*Math.abs(t))).join()})`,neck:[avg(0),avg(1),avg(2)]};}
+  if(l.length<20)return {};l.sort((p,q)=>p[0]-q[0]);const n=l.slice(Math.round(l.length*.35),Math.round(l.length*.65)),avg=i=>Math.round(n.reduce((s,v)=>s+v[2][i],0)/n.length),c=[avg(0),avg(1),avg(2)];return {tone:tan(.3*c[0]+.59*c[1]+.11*c[2]),neck:c};}
 /* the cut piece with its paper edge. on = the points that stay, f = {x, y, s: size of the face}, b = half as wide as the jaw */
 async function paper(X,on,w,h,f,b,egg,colors){const S=f.s;
   /* along the jaw the edge gets thinner and is gone before the chin: a white line over the neck looked like a cut (Jian, Dec 25) */

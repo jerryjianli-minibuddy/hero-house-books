@@ -1554,7 +1554,7 @@ function hearTry(g){
 }
 function gift(){
   const id=document.body.dataset.gift;if(!id)return;const g=G.find(x=>x.id===id);if(!g){location.replace(root+"index.html"+(/coach/.test(id)?"#coach":""));return;}
-  document.title=`${g.name}${turning(g)?`, the birthday book for turning ${turning(g)}`:g.gift?", a gift for Mother's Day or Father's Day":""} | Chimney Books`;
+  /* the English title stands in the page, written by tools/meta/make-meta.mjs */if(ES)document.title=`${g.name} | Chimney Books`;
   const qs=new URLSearchParams(location.search),given={};g.fields.forEach(f=>{if(qs.has(f.k))given[f.k]=qs.get(f.k);});NM.fill(g,given,qs);
   const need=null;
   /* the three closest books: same kind of moment first, then the same people, then the nearest ages; different ones on every page */

@@ -75,7 +75,7 @@ async function borrow(im,slot,c){const R=slot.ratio,rot=c.rot||0,[W,H]=turned(im
   /* near: close to the face, as far as the photo stays sharp */
   if(slot.near&&f){const z=Math.max(1,Math.min(h/Math.min(h,f.h*1.45),w*W/slot.inch/200));w/=z;h/=z;}
   /* the face, unless the cover was fitted around somebody else in the photo */
-  if(f&&Math.abs(f.x+f.w/2-cx)<c.w/2&&Math.abs(f.y+f.h/2-cy)<c.h/2+f.h/4){cx=f.x+f.w/2;cy=h<f.h*1.2?f.y+f.h/2:f.y-(slot.up?Math.max(.12*f.h,Math.min(.85*f.h,h-f.h*1.6)):.12*f.h)+h/2;/* up: room for raised hands */
+  if(f&&Math.abs(f.x+f.w/2-cx)<c.w/2&&Math.abs(f.y+f.h/2-cy)<c.h/2+f.h/4){cx=f.x+f.w/2;cy=h<f.h*1.2?f.y+f.h/2:f.y-(slot.up?Math.max(.12*f.h,Math.min(1.2*f.h,h-f.h*1.6)):.12*f.h)+h/2;/* up: room for raised hands */
     if(slot.side){const want=Math.min(w,cx/slot.side,(1-cx)/(1-slot.side)),z=Math.max(1,Math.min(1.35,w/want,w*W/slot.inch/200));w/=z;h/=z;cy=h<f.h*1.2?f.y+f.h/2:f.y-.12*f.h+h/2;cx+=(.5-slot.side)*w;}}
   return {x:mid(cx,w),y:mid(cy,h),w,h,rot};}
 let lent=0;

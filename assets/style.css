@@ -2418,7 +2418,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-our-bed .spread,.bk-our-bed .spread .page,.book.bk-our-bed .spread .page.os-name{background:#edf1ef;color:#22303f}
 .bk-our-bed .page h4{color:#22303f}.bk-our-bed .page .small{color:#4b5a68}
 .bk-our-bed .page .wt.at-bl,.bk-our-bed .page .wt.at-br{left:5%;right:5%;bottom:3.5%;font-size:.86em;text-align:center;text-wrap:balance;color:#1c2a38}
-.bk-our-bed .page .wt.at-tr{left:40%;right:5%;top:3.5%;font-size:.76em;line-height:1.3;text-align:right;text-wrap:balance}.bk-our-bed .page .wt.at-tr .nw{white-space:nowrap}
+.bk-our-bed .page .wt.at-tr{left:40%;right:5%;top:3.5%;font-size:.76em;line-height:1.3;text-align:right;text-wrap:balance}.bk-our-bed .page .wt.at-tr .nw{white-space:nowrap}.bk-our-bed .page .wt.at-tr .lng{font-size:.86em;margin-left:auto;max-width:17em}.bk-our-bed .page .wt.at-tr .lng .nw{white-space:normal}
 /* The Family Epic trips: the children's checks, everybody-pictures in layers, pictures still to be drawn, and who is the oldest */
 .hb-kid,.hb-panel .hb-kid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hb-window:has(.hb-kid),.hb-window:has(.hb-todo){position:relative}

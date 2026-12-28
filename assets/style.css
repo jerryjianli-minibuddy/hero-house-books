@@ -2315,7 +2315,7 @@ html.motion-full .hs-ctas{animation:fadeUp .8s .5s var(--ease-out) both}
 .bk-two-mints .spread,.bk-two-mints .spread .page,.book.bk-two-mints .spread .page.os-name{background:#fdf6e4}
 .bk-two-mints .page.wide-l .wt.at-tl{right:6%}
 .bk-two-mints .page.wide-r .wt.at-tr:has(.pcl){left:9%;right:43%;top:36%}
-.bk-two-mints .page .wt p.pcl{font-size:1.5em;line-height:1.35}
+.bk-two-mints .page .wt p.pcl{font-size:1.5em;line-height:1.35}.bk-two-mints .page .twice{-webkit-text-stroke:.045em currentColor}
 
 /* Chimney Books logo: the brick chimney with one yellow book, and its lettering, both drawn as shapes */
 .brand{gap:.42em;font-size:23px;color:var(--brand)}
@@ -2417,7 +2417,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-our-bed .spread,.bk-our-bed .spread .page,.book.bk-our-bed .spread .page.os-name{background:#edf1ef;color:#22303f}
 .bk-our-bed .page h4{color:#22303f}.bk-our-bed .page .small{color:#4b5a68}
 .bk-our-bed .page .wt.at-bl,.bk-our-bed .page .wt.at-br{left:5%;right:5%;bottom:3.5%;font-size:.86em;text-align:center;text-wrap:balance;color:#1c2a38}
-.bk-our-bed .page .wt.at-tr{left:50%;right:4.5%;top:4%;font-size:.84em;text-align:right;text-wrap:balance}
+.bk-our-bed .page .wt.at-tr{left:40%;right:5%;top:3.5%;font-size:.76em;line-height:1.3;text-align:right;text-wrap:balance}.bk-our-bed .page .wt.at-tr .nw{white-space:nowrap}
 /* The Family Epic trips: the children's checks, everybody-pictures in layers, pictures still to be drawn, and who is the oldest */
 .hb-kid,.hb-panel .hb-kid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hb-window:has(.hb-kid),.hb-window:has(.hb-todo){position:relative}

@@ -556,5 +556,9 @@
  "half-of": {
   "name": "Half of Mom",
   "price": 3999
+ },
+ "own-room": {
+  "name": "Nora Gets Her Own Room",
+  "price": 3999
  }
 }

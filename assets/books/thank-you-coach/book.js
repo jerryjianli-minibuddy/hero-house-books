@@ -6,7 +6,7 @@
  /* name, title, why, what the player said to the coach, a drawn head (none here), the made-up child whose photo we show (faces in assets/players.js). Two are left open on purpose, so everybody sees where a head goes */
  players:[
   ["Mateo","Mayor of Second Base","Welcomed everybody who got there. Both teams.","You said good players talk to each other, so I talked to everybody.","","mateo"],
-  ["Ruby","The Human Vacuum","If it was on the ground, it was already picked up.","You said get in front of it. Now I get in front of everything.",""],
+  ["Ruby","Shoelace Commissioner","You tied them. They came undone. This went on all spring.","I can tie them now. I still like it when you do it.",""],
   ["Owen","Dandelion Inspector","Four in one inning. Also caught the fly ball.","You never got mad about the dandelions.","","owen"],
   ["Priya","Captain of Loud","Cheered until the other dugout joined in.","I lost my voice and you said it was the best thing anybody lost all year.","","priya"],
   ["Theo","Director of Sliding","Slid into first. Slid into home. Slid into the snack table.","You told me I don’t have to slide into the car.","","theo"],
@@ -16,18 +16,18 @@
   ["Jamal","Last One Out","Carried the bats to your car after every single practice.","You said the one who stays to help is the one you can count on.","","jamal"],
   ["Nora","One More Pitch","Struck out in April. Came back in May.","You threw to me until the streetlights came on.","","nora"],
   ["Eli","The Quiet Cannon","Said about four words all season. One of them was “Out.”","Thank you for not making me talk.",""],
-  ["Ava","Shoelace Commissioner","You tied them. They came undone. This went on all spring.","I can tie them now. I still like it when you do it.","","ava"]],
+  ["Ava","The Human Vacuum","If it was on the ground, it was already picked up.","You said get in front of it. Now I get in front of everything.","","ava"]],
  before:[
   [{t:"back",quote:"“Shake it off. The next one’s yours.”",who:"{Coach}, every game"},
    {t:"cover",art:null,by:"From the {Season} {Team}",alt:"A coach on one knee tying a small player’s shoe while she grins at the camera"}],
   [{t:"title",sub:"From the {Season} {Team}"},
    {t:"note",lines:["You gave {Count} kids a season.","This is what they did with it."]}],
-  [{t:"photo",src:"first-practice",slot:0,cap:"The first practice",alt:"Young players in their own jackets around their coach, one with a glove on his head and two sword fighting with foam noodles"},
+  [{t:"photo",src:"first-practice",slot:0,cap:"Paying attention",alt:"Young players in their own jackets around their coach, one with a glove on his head and two sword fighting with foam noodles"},
    {t:"qa",k:"first",q:"The first practice",a:"{Gag} You looked at all of it and said, good, we’re all here."}],
   [{t:"qa",k:"said",big:true,said:true,q:"What {Coach} always said",a:"“Shake it off. The next one’s yours.”"},
    {t:"photo",src:"huddle",slot:1,cap:"Hands in",alt:"A ring of players’ faces and their coach looking down, all hands stacked in the middle"}],
   [{t:"stats",title:"The season in numbers",rows:[["Shoelaces you tied","We stopped counting at 90"],["Times you yelled","Once, at a goose"],["Practices in the rain","Three. Four if you count the parking lot"],["Orange slices","All of them"],["Bugs shown to you","Every one we found"],["Scores we remember","Two"]]},
-   {t:"section",title:"The {Team}",sub:"Everybody on this team earned a title this season. Here is who had them."}]],
+   {t:"section",title:"The {Team}",sub:"Everybody on this team earned a title this season. They start on the next page."}]],
  after:[
   [{t:"photo",src:"hit",slot:2,cap:"There it goes",alt:"A small player starts to run after a hit while the dugout jumps behind her"},
    {t:"qa",k:"game",q:"The game we still talk about",a:"{LastPlay}"}],

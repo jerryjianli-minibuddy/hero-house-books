@@ -1,6 +1,6 @@
 // A family's whole order in a real browser, on a phone, against `npm run dev`. node test/browser.mjs <pictures dir>
 import {createRequire} from 'module';import fs from 'fs';import path from 'path';
-const {chromium,devices}=createRequire(import.meta.url)('playwright'),out=process.argv[2]||'/tmp/shop-test',S='http://localhost:8787',root=path.join(import.meta.dirname,'../..');fs.mkdirSync(out,{recursive:true});
+const {chromium,devices}=createRequire(import.meta.url)('playwright'),out=process.argv[2]||'/tmp/shop-test',S=process.env.SHOP||'http://localhost:8787',root=path.join(import.meta.dirname,'../..');fs.mkdirSync(out,{recursive:true});
 const b=await chromium.launch(),c=await b.newContext({...devices['iPhone 13']}),p=await c.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()==='error'&&!/fonts|ERR_|Failed to load/.test(m.text())&&errs.push(m.text()));
 p.setDefaultTimeout(12000);await c.route(/fonts\.g/,r=>r.abort());const shot=n=>p.screenshot({path:`${out}/${n}.png`,fullPage:true}),say=(...a)=>console.log(...a);
 const next=async()=>{await p.locator('.st-nav [data-st=next]').first().click();await p.waitForTimeout(500);};
@@ -10,8 +10,8 @@ const photo=path.join(root,'assets/img/home-grandma.webp');
 /* book 1: a bedtime story with a photo */
 await p.goto(S+'/start.html?gift=goat-reason');await names({Kid:'Theodora'});await next();
 const spots=await p.evaluate(()=>HHGifts.find(g=>g.id==='goat-reason').spots.filter(s=>s.ratio).map(s=>s.k));say('photo spots',spots.join());
-const [ch]=await Promise.all([p.waitForEvent('filechooser'),p.locator('[data-ph]').first().click()]);await ch.setFiles({name:'g.jpg',mimeType:'image/jpeg',buffer:fs.readFileSync(path.join(root,'tools/artfix/samples/messy-00.jpg'))});await p.locator('.ph-dlg [data-a=ok]').click();await p.waitForTimeout(500);
-await next();await finish();await shot('1-checkout');
+if(await p.locator('#rh-file').count()){await p.setInputFiles('#rh-file',path.join(root,'tools/artfix/samples/messy-00.jpg'));await p.locator('.ph-dlg [data-a=ok]').click();await p.waitForTimeout(800);await shot('0-photo');}
+await finish();await shot('1-checkout');
 await p.locator('[data-ck=pay]').click();say('without the tick:',await p.locator('.ck-say').textContent());
 await p.locator('#ck-ok').check();await p.locator('[data-ck=more]').click();await p.waitForURL(/index\.html|\/#gifts|\/$/);say('header:',await p.locator('.nav-order').textContent());
 /* book 2: their art */

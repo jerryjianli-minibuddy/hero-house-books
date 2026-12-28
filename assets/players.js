@@ -29,6 +29,7 @@ const BODIES={
  bb4:{head:[.2627,.0151,.6768,.3096],px:1321,shirt:[.4704,.4663],r:.5507},
  bb5:{head:[.3075,.0151,.7244,.3096],px:1321,shirt:[.5125,.4633],r:.5467},
  bb6:{head:[.3304,.0144,.7798,.3074],px:1324,shirt:[.5327,.4592],r:.5073},
+ bb7:{head:[.3304,.0144,.7798,.3074],px:1324,shirt:[.5327,.4592],r:.5073},
  bk1:{head:[.4054,.0152,.8051,.2855],px:1317,shirt:[.5946,.4708],r:.534},
  bk2:{head:[.2983,.0149,.7017,.2798],px:1344,shirt:[.5014,.4665],r:.5167,up:3},
  bk3:{head:[.3232,.0152,.7287,.2863],px:1317,shirt:[.4993,.4632],r:.526},
@@ -82,43 +83,44 @@ const BODIES={
  cm:{head:[.3276,.0122,.795,.3085],px:1313,shirt:[.5652,.4577],r:.4907},
  cw:{head:[.2655,.0122,.8,.3085],px:1313,shirt:[.5274,.4524],r:.43}};
 /* what is drawn for each sport */
-/* pack = poses with both hands low, for a team in three rows, so nobody hides a face behind them */
-const BALL={pose:["bb1","bb2","bb3","bb4","bb5","bb6"],pack:["bb4","bb1","bb2"],coach:"c",place:"baseball-field"},SPORTS={Baseball:BALL,Softball:BALL,"T-ball":BALL,
- Basketball:{pose:["bk1","bk2","bk3","bk4","bk5","bk6"],pack:["bk6","bk3","bk5"],place:"basketball-court"},
- Soccer:{pose:["sc1","sc2","sc3","sc4","sc6","sc5"],pack:["sc1","sc3","sc5"],place:"soccer-field"},
- Football:{pose:["fb1","fb2","fb3","fb4","fb5","fb6"],pack:["fb4","fb5","fb3"],place:"football-field"},
- Volleyball:{pose:["vb1","vb2","vb3","vb4","vb5","vb6"],pack:["vb5","vb3","vb1"],place:"volleyball-court"},
- Hockey:{pose:["hk1","hk2","hk3","hk4","hk5","hk6"],pack:["hk3","hk1","hk6"],place:"hockey-rink"},
- "Tackle football":{pose:["tk1","tk2","tk3","tk4","tk5","tk6"],pack:["tk6","tk1","tk5"],place:"tackle-football-field"},
- Cheerleading:{pose:["ch1","ch2","ch3","ch5","ch6"],pack:["ch6","ch5","ch1"],place:"cheer-gym"},
- Lacrosse:{pose:["lx1","lx2","lx3","lx4","lx5","lx6"],pack:["lx6","lx1","lx4"],place:"lacrosse-field"}};
+/* pose = player 1, 2, 3 and so on, the same body in the team picture and on their own page. The sixth is the catcher or goalie, because Zoe in our example talks about it; there is one for every twelve players */
+/* volleyball: vb4, both hands straight up, is left out because the hands cover the sides of a real face */
+const BALL={pose:["bb1","bb2","bb3","bb6","bb5","bb4","bb1","bb2","bb3","bb6","bb5","bb2"],coach:"c",place:"baseball-field"},SPORTS={Baseball:BALL,Softball:{...BALL,pose:BALL.pose.map(b=>b==="bb6"?"bb7":b)}/* a yellow ball */,"T-ball":BALL,
+ Basketball:{pose:["bk1","bk2","bk3","bk4","bk5","bk6"],place:"basketball-court"},
+ Soccer:{pose:["sc1","sc2","sc3","sc6","sc5","sc4","sc1","sc2","sc3","sc6","sc5","sc3"],place:"soccer-field"},
+ Football:{pose:["fb1","fb2","fb3","fb4","fb5","fb6"],place:"football-field"},
+ Volleyball:{pose:["vb1","vb2","vb3","vb6","vb5"],place:"volleyball-court"},
+ Hockey:{pose:["hk1","hk2","hk3","hk6","hk5","hk4","hk1","hk2","hk3","hk6","hk5","hk1"],place:"hockey-rink"},
+ "Tackle football":{pose:["tk1","tk2","tk3","tk4","tk5","tk6"],place:"tackle-football-field"},
+ Cheerleading:{pose:["ch1","ch2","ch3","ch5","ch6"],place:"cheer-gym"},
+ Lacrosse:{pose:["lx1","lx2","lx3","lx4","lx6","lx5","lx1","lx2","lx3","lx4","lx6","lx1"],place:"lacrosse-field"}};
 /* all bodies are drawn at one scale; a ball over the head makes the picture taller, not the player smaller */
 const tall=t=>t.px/1321*(t.k||1);
-/* arms and legs: one middle tone that suits any head, never very light or very dark (Jian, Dec 25). With a photo it moves a little toward the face, see tone in heads.js */
+/* arms and legs: without a photo one middle tone, never very light or very dark (Jian, Dec 25). With a photo they follow the face, see skin in heads.js */
 const SKIN="#d3a077";
 /* a drawn head somebody picked, or "" (the letter at the end was a skin color once, orders may still have it) */
 const has=s=>!!SPORTS[s],look=v=>/^([gb][1-6]|m1|w1)[a-e]?$/.test(v||"")?v.slice(0,2):"";
 const grown=v=>/^[mw]/.test(v),kids=Object.keys(HEADS).filter(k=>!grown(k));
 /* the made-up people in our example, already cut out: faces/<name>.webp */
 const FACES={
- dan:{r:.723,chin:.982,mid:.502,tall:1.298,tone:"rgb(219,171,130)",neck:[219,161,140]},
- zoe:{r:1.058,chin:.991,mid:.495,tall:1.281,tone:"rgb(214,164,123)",neck:[205,146,117]},
- mateo:{r:.936,chin:.992,mid:.495,tall:1.421,tone:"rgb(218,170,130)",neck:[221,164,129]},
- owen:{r:.813,chin:.991,mid:.486,tall:1.425,tone:"rgb(220,173,132)",neck:[223,174,155]},
- priya:{r:.967,chin:.986,mid:.502,tall:1.362,tone:"rgb(215,166,125)",neck:[214,152,112]},
- theo:{r:.797,chin:.994,mid:.496,tall:1.51,tone:"rgb(214,165,124)",neck:[199,143,124]},
- sam:{r:.808,chin:.992,mid:.497,tall:1.347,tone:"rgb(219,171,130)",neck:[222,164,133]},
- lily:{r:.879,chin:.985,mid:.502,tall:1.343,tone:"rgb(215,166,126)",neck:[210,154,123]},
- jamal:{r:.727,chin:.989,mid:.495,tall:1.362,tone:"rgb(196,145,105)",neck:[163,105,79]},
- nora:{r:1.211,chin:.978,mid:.497,tall:1.372,tone:"rgb(218,170,129)",neck:[216,165,143]},
- ava:{r:1.01,chin:.985,mid:.5,tall:1.334,tone:"rgb(218,170,130)",neck:[223,165,132]}};
+ dan:{r:.723,chin:.982,mid:.502,tall:1.298,tone:"rgb(215,156,127)",neck:[209,146,122]},
+ zoe:{r:1.058,chin:.991,mid:.495,tall:1.281,tone:"rgb(215,159,127)",neck:[207,149,121]},
+ mateo:{r:.936,chin:.992,mid:.495,tall:1.421,tone:"rgb(234,181,146)",neck:[223,166,131]},
+ owen:{r:.813,chin:.991,mid:.486,tall:1.425,tone:"rgb(239,193,169)",neck:[225,176,158]},
+ priya:{r:.967,chin:.986,mid:.502,tall:1.362,tone:"rgb(222,164,124)",neck:[215,153,112]},
+ theo:{r:.797,chin:.994,mid:.496,tall:1.51,tone:"rgb(216,171,149)",neck:[202,159,146]},
+ sam:{r:.808,chin:.992,mid:.497,tall:1.347,tone:"rgb(239,189,157)",neck:[226,172,142]},
+ lily:{r:.879,chin:.985,mid:.502,tall:1.343,tone:"rgb(226,175,143)",neck:[215,161,133]},
+ jamal:{r:.727,chin:.989,mid:.495,tall:1.362,tone:"rgb(162,106,78)",neck:[170,112,87]},
+ nora:{r:1.211,chin:.978,mid:.497,tall:1.372,tone:"rgb(230,180,153)",neck:[217,165,144]},
+ ava:{r:1.01,chin:.985,mid:.5,tall:1.334,tone:"rgb(234,180,146)",neck:[223,165,132]}};
 const lay=(f,k,c,nk)=>`<i${nk?` data-neck="${nk}"`:""} style="background:${nk?shade(nk):c};-webkit-mask-image:url('${HERE}${f}-${k}.webp');mask-image:url('${HERE}${f}-${k}.webp')"></i>`;
 const head=v=>`${lay(v,"s",SKIN)}<img src="${HERE}${v.slice(0,2)}.webp" alt="">`;
 /* the name fills the chest: one line, or two when it is long and has a space. A number (Jian, Dec 26: optional) stands under it, and the name moves up and gets a little smaller */
 function shirt(team,t,num){const w=String(team).trim().toUpperCase().split(/\s+/),one=w.join(" ");let L=[one];if(one.length>8&&w.length>1){let best=1e9;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(" "),b=w.slice(i).join(" "),m=Math.max(a.length,b.length);if(m<best){best=m;L=[a,b];}}}
   const two=L.length>1,mid=num?(two?21:27):50,fs=Math.min(num?(two?22:31):two?30:36,150/Math.max(...L.map(x=>[...x].reduce((s,c)=>s+(/[MW]/.test(c)?1.25:/[IJ1.' ]/.test(c)?.5:1),0))));
   return `<svg class="pl-nm" viewBox="0 0 100 100" aria-hidden="true" style="width:${(15.8/t.r/tall(t)).toFixed(1)}%;left:${t.shirt[0]*100}%;top:${t.shirt[1]*100}%">${L.map((x,i)=>`<text x="50" y="${(mid+(i-(L.length-1)/2)*fs*1.02+fs*.35).toFixed(1)}" font-size="${fs.toFixed(1)}">${esc(x)}</text>`).join("")}${num?`<text class="n" x="50" y="${two?92:89}" font-size="${two?58:62}">${esc(num)}</text>`:""}</svg>`;}
-const WIDE=.68;
+const WIDE=.6;
 /* a number is one or two digits, 0 and 00 included */
 const digits=v=>String(v==null?"":v).replace(/\D/g,"").slice(0,2);
 /* very wide hair makes the whole head a little smaller, so that it stays off the words next to it */
@@ -126,8 +128,8 @@ const spot=(t,hh,h,low)=>{hh*=Math.min(1,WIDE*1321/t.px/(hh*h.r));const [x0,,x1,
 /* how much bigger than drawn a head is, on a body that shrinks to make room (the look Jian liked on Dec 26). 1 = as drawn */
 const BIG=()=>window.HHBig||1.5;
 const real=(t,h)=>spot(t,BIG()*(t.head[3]-t.head[1])*Math.min(1.75,.925*h.tall),h,LOW);
-/* a big head hides raised hands, so they come back in front of it: everything drawn beside the place of the head, down to the shoulders. behind = not for this one, the bat goes behind the head */
-const hands=t=>{const [a,,b,c]=t.head.map((v,i)=>((v+(i>2?.08:0))*100).toFixed(1)+"%");return `clip-path:polygon(-20% -20%,${a} -20%,${a} ${c},${b} ${c},${b} -20%,120% -20%,120% ${c},-20% ${c})`;};
+/* a big head hides raised hands, so they come back in front of it: everything drawn beside the place of the head, down to the shoulders. Along the jaw the edge runs inward, so that long hair falls behind the shoulders instead of ending in a cut-off strip. behind = not for this one, the bat goes behind the head */
+const hands=t=>{const [a,,b,y]=t.head,m=(a+b)/2,at=l=>l.map(([x,h])=>`${(x*100).toFixed(1)}% ${(h*100).toFixed(1)}%`).join();return `clip-path:polygon(${at([[-.2,-.2],[a,-.2],[a,y-.03],[m-.09,y+LOW],[m-.09,y+.04],[a,y+.04],[a,y+.08],[b,y+.08],[b,y+.04],[m+.09,y+.04],[m+.09,y+LOW],[b,y-.03],[b,-.2],[1.2,-.2],[1.2,y+.08],[-.2,y+.08]])})`;};
 /* a real chin overlaps the neck. The neck has the face's own color, in the shade of the chin, and turns into the color of the arms further down */
 const LOW=.022,dim=(c,k)=>`rgb(${c.map(v=>Math.round(v*k)).join()})`;
 const neck=(t,d)=>{if(!d.neck)return "";const [x0,,x1,y1]=t.head,w=x1-x0;return [(x0+x1)/2,y1+LOW,w*.62,.075/(t.px/1321),dim(d.neck,.62),dim(d.neck,.86),d.tone].join("|");};
@@ -145,17 +147,19 @@ function player(p){const t=BODIES[p.body],v=look(p.look);let back="",front,skin=
     const h=HEADS[v],at=spot(t,BIG()*h.px/t.px*.95,h),cut=((1-h.chin)*100-.9).toFixed(2);back=`<div class="pl-hd ly" style="${at}">${head(v)}</div>`;front=`<div class="pl-hd ly" style="${at};clip-path:inset(-5% -5% ${cut}% -5%)">${head(v)}</div>`;}
   const g=BIG(),body=`${lay(p.body,"s",skin,nk)}${lay(p.body,"c",p.color)}<img src="${HERE}${p.body}.webp" alt="">`,size=g>1?`;scale:${(1.03/(1+(g-1)*1.25*(t.head[3]-t.head[1]))).toFixed(3)};transform-origin:50% 100%`:"";
   return `<div class="pl${p.flip?" flip":""}" style="aspect-ratio:${t.r}${size}">${back}<div class="ly"${wait}>${body}</div>${p.team?shirt(p.team,t,digits(p.number)):""}${front}${g>1&&!t.behind?`<div class="ly" style="${hands(t)};pointer-events:none"${wait}>${body}</div>`:""}${p.tap&&(p.photo||v)?again(t,p):""}</div>`;}
+/* the body of one player, by their place on the list */
+const own=(p,i,S)=>S.pose[((p.n||i+1)-1)%S.pose.length];
 /* everybody together. l = players; a = width / height of the place; fold = the picture runs across two pages, and nobody may stand in the middle */
 function squad(l,sport,a,fold){const S=SPORTS[sport],n=l.length,W=a*100,rows=n>15?3:n>4?2:1,per=n/rows,h=Math.max(24,Math.min(rows>2?35:47,(W-24)/per*(rows>2?2.05:1.8))),feet=rows>2?[65,81,97]:rows>1?[96-Math.min(20,h*.45),96]:[94];
   /* evenly along the row; the coach gets more room, so that nobody stands in front of that face */
   const even=(q,x0,x1)=>{if(q.length<2)return q.map(()=>(x0+x1)/2);const w=q.map(p=>p.coach&&rows>1?2.3:1),g=w.slice(1).map((v,i)=>(v+w[i])/2),t=g.reduce((a,b)=>a+b);let x=x0;return q.map((_,i)=>i?x+=g[i-1]*(x1-x0)/t:x);},k=Math.ceil(n/2),e=fold?17:12,X=fold?[...even(l.slice(0,k),e,W/2-12),...even(l.slice(k),W/2+12,W-e)]:even(l,e,W-e);
   const all=l.map((p,i)=>({p,i,x:X[i],row:(fold&&i>=k?i-k+(k%rows):i)%rows}));all.forEach(q=>{if(q.p.coach)q.row=0;});
-  return `<div class="pl-squad" style="aspect-ratio:${a}"><img class="pl-place" src="${HERE}${S.place}.webp" alt="">${all.sort((p,q)=>p.row-q.row||!!p.p.coach-!!q.p.coach).map(({p,i,x,row})=>{const b=p.coach?(S.coach||"d")+(p.build||look(p.look)[0]||"m"):rows>2?S.pack[((i/3|0)+row)%3]:S.pose[(i+row*2)%S.pose.length],t=BODIES[b],H=h*tall(t)*(rows>1?.94+.06*row:1)*(p.coach?rows>2?1.1:1.24:1),w=H*t.r,f=feet[row]-(t.up||0)*H/47;
+  return `<div class="pl-squad" style="aspect-ratio:${a}"><img class="pl-place" src="${HERE}${S.place}.webp" alt="">${all.sort((p,q)=>p.row-q.row||!!p.p.coach-!!q.p.coach).map(({p,i,x,row})=>{const b=p.coach?(S.coach||"d")+(p.build||look(p.look)[0]||"m"):own(p,i,S),t=BODIES[b],H=h*tall(t)*(rows>1?.94+.06*row:1)*(p.coach?rows>2?1.1:1.24:1),w=H*t.r,f=feet[row]-(t.up||0)*H/47;
     return `<s style="left:${(x-H*.16).toFixed(1)}cqh;top:${(feet[row]-H*.055).toFixed(1)}cqh;width:${(H*.32).toFixed(1)}cqh;height:${(H*.08).toFixed(1)}cqh"></s><div class="pl-at" style="left:${(x-w/2).toFixed(1)}cqh;top:${(f-H).toFixed(1)}cqh;width:${w.toFixed(1)}cqh">${player(Object.assign({body:b,flip:!p.coach&&i%2===0},p))}</div>`;}).join("")}</div>`;}
 /* one or two players in front of the place, for a photo spot nobody has filled */
-function scene(l,sport,i){const S=SPORTS[sport],trio=l.length===3&&l[1].coach,x=trio?i>90?[20,50,80]:[19,50,81]:l.length<2?[50]:[[28,72],[50],[34,68],[30,70]][i%4],n=x.length;
-  return `<div class="pl-squad one"><img class="pl-place" style="object-position:${[12,88,50,30,70][i%5]}% 50%" src="${HERE}${S.place}.webp" alt="">${x.map((X,j)=>{const p=trio?l[j]:l[(i*2+j)%l.length],b=p.coach?(S.coach||"d")+(p.build||look(p.look)[0]||"m"):S.pose[(i+j*2)%S.pose.length],t=BODIES[b],H=(trio?i>90?51:75:n>1?60:66)*tall(t)*(p.coach?1.2:1),w=H*t.r,f=95-(t.up||0);
-    return `<s style="left:calc(50cqw + ${(X-50-H*.16).toFixed(1)}cqh);top:${95-H*.055}cqh;width:${H*.32}cqh;height:${H*.08}cqh"></s><div class="pl-at" style="left:calc(50cqw + ${(X-50-w/2).toFixed(1)}cqh);top:${(f-H).toFixed(1)}cqh;width:${w.toFixed(1)}cqh">${player(Object.assign({body:b,flip:!p.coach&&j>0},p))}</div>`;}).join("")}</div>`;}
+function scene(l,sport,i){const S=SPORTS[sport],trio=l.length===3&&l[1].coach,x=trio?i>90?[19,52,82]:[16,53,84]:l.length<2?[50]:[[28,72],[50],[34,68],[30,70]][i%4],n=x.length;
+  return `<div class="pl-squad one"><img class="pl-place" style="object-position:${[12,88,50,30,70][i%5]}% 50%" src="${HERE}${S.place}.webp" alt="">${x.map((X,j)=>{const p=trio?l[j]:l[(i*2+j)%l.length],b=p.coach?(S.coach||"d")+(p.build||look(p.look)[0]||"m"):own(p,i+j*2,S),t=BODIES[b],H=(trio?i>90?51:75:n>1?60:66)*tall(t)*(p.coach?1.2:1),w=H*t.r,g=trio||n<2?95:81/* two players stand a little higher, or the caption hides a shoe */,f=g-(t.up||0);
+    return `<s style="left:calc(50cqw + ${(X-50-H*.16).toFixed(1)}cqh);top:${g-H*.055}cqh;width:${H*.32}cqh;height:${H*.08}cqh"></s><div class="pl-at" style="left:calc(50cqw + ${(X-50-w/2).toFixed(1)}cqh);top:${(f-H).toFixed(1)}cqh;width:${w.toFixed(1)}cqh">${player(Object.assign({body:b,flip:!p.coach&&j>0},p))}</div>`;}).join("")}</div>`;}
 /* ---- the real heads come a moment later ---- */
 let due=null,busy=0;
 const lib=()=>window.HHHeads?Promise.resolve():lib.p||(lib.p=new Promise((y,n)=>{const s=document.createElement("script");s.src=HERE.replace(/players\/$/,"heads.js");s.onload=y;s.onerror=()=>{lib.p=null;n();};document.head.append(s);}));

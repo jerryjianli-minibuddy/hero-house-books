@@ -170,7 +170,7 @@ async function orders() {
     const ctx = await browser.newContext(view === 'phone' ? PHONE : DESK), p = await open(ctx, `start.html?gift=${g.id}`, 'order', g.id, view), say = (k, d) => add('order', g.id, view, k, d);
     const lay = async s => { for (const [k, d] of await p.evaluate(w => HHQC.layout(w), (view === 'phone' ? PHONE : DESK).viewport.width)) say(k, `${s}: ${d}`); words('order', g.id, view, await p.evaluate(() => document.body.innerText)); };
     const cur = () => p.locator('#st-steps li[aria-current]').innerText().catch(() => ''); let i = 0, typed = [];
-    if (!await p.locator('#st-names').count()) { say('order page does not open'); await ctx.close(); return; }
+    if (!await p.locator('#st-names, .gather').count()) { say('order page does not open'); await ctx.close(); return; }
     await lay('Names');
     // the pages that must hold something true: write a line, or put in a photo, for each
     const answer = async () => { for (let z = 0; z < 45; z++) { const b = p.locator('#st-pick:visible button:not([data-st])').first(); if (!await b.count()) { const n = p.locator('#st-pick:visible button[data-st=names]').first(); if (!await n.count()) return; // a choice on the first step that has to be made, not left as it was
@@ -183,6 +183,7 @@ async function orders() {
       const n = p.locator('[data-st=next]').first(); if (!await n.count()) return false; await n.click({ timeout: 4000 }).catch(() => {}); await p.waitForTimeout(250); if (await cur() === c) return false; } return false; };
     if (await walk()) say('can pay without typing any name');
     await p.goto(`${ORIGIN}/start.html?gift=${g.id}`); await p.waitForTimeout(200);
+    if (await p.locator('.gather').count()) { await lay('Find photos'); await p.locator('[data-st=next]').first().click(); await p.waitForTimeout(200); } // a birthday book begins with the photos to find
     for (const inp of await p.locator('#st-names input:visible').all()) { const t = await inp.getAttribute('type'); if (t === 'number') { await inp.fill('6').catch(() => {}); continue; } if (t && t !== 'text') continue; const v = ['Sofia', 'Mateo', 'Ruby', 'Lincoln', 'Amara', 'Jonas'][i++ % 6]; await inp.fill(v); typed.push(v); }
     /* a row of taps with nothing picked yet, like an age that is in the title */
     for (const t of await p.locator('#st-names .fld:not(.fld-many) .tapset:not(:has([aria-checked="true"]))').all()) if (await t.isVisible()) await t.locator('button').first().click();

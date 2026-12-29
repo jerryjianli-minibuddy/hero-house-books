@@ -526,7 +526,7 @@ function siblingVars(g,o){const n=Math.max(2,Math.min(5,g.sibSize||parseInt(o.Si
 /* the preview of a book with photo spots shows its first pages as they print: the name page, then the photo page across from the title */
 /* titled (Jian, Dec 28: "I mean the left page, it should say something"): the title page is page 1, and the giver's message lies across from "This book belongs to" */
 const titled=g=>!!(g.spots&&g.sample.titled);
-const previewSpreads=(g,o)=>{const S=storySpreads(g,o),name={cls:"os-name",html:`<p>${g.id==="step-over"?L("In memory of","En memoria de"):L("This book belongs to","Este libro es de")}</p><p class="nm">${o.Owner?"{Owner}":"{Kid}"}</p>${ageLine(o)}`};return !g.spots?S:g.sample.photoLast?[...S,[{ded:1},{html:""}]]:[...(titled(g)?[S[0],[{ded:1},name]]:[[S[0][0],name],[{ded:1},S[0][1]]]),...S.slice(1),...(g.end?[[{end:"photo"},{end:"words"}]]:[]),...(g.sample.back?[[Object.assign({shut:true},backPage(g))]]:[])];};
+const previewSpreads=(g,o)=>{const S=storySpreads(g,o),name={cls:"os-name",html:`<p>${g.id==="step-over"?L("In memory of","En memoria de"):L("This book belongs to","Este libro es de")}</p><p class="nm">${o.Owner?"{Owner}":"{Kid}"}</p>${ageLine(o)}`};return !g.spots?S:g.sample.photoLast?[...S,[{ded:1},{html:""}],...(g.sample.back?[[Object.assign({shut:true},backPage(g))]]:[])]:[...(titled(g)?[S[0],[{ded:1},name]]:[[S[0][0],name],[{ded:1},S[0][1]]]),...S.slice(1),...(g.end?[[{end:"photo"},{end:"words"}]]:[]),...(g.sample.back?[[Object.assign({shut:true},backPage(g))]]:[])];};
 /* the book as it lies on the table (Jian, Dec 28: "This left page is the cover right? Then what's actually on the left page?"): closed, front cover up;
    then the inside of the cover, which the printer leaves white (help.lulu.com, "Hardcover endsheets"), across from page 1 */
 const wholeBook=(g,o)=>{const [first,...rest]=previewSpreads(g,o);return [[Object.assign({},first[0],{shut:"front"})],/* nothing can be printed on the inside of the cover, so page 1 is shown alone */titled(g)?[Object.assign({},first[1],{shut:"page"})]:[{inside:true},first[1]],...rest];};
@@ -1655,7 +1655,7 @@ function gift(){
    </div></details>
    <dl class="facts">${g.facts.map(f=>`<div><dt>${esc(FACT[f[0]]||f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>
    <section class="sz" id="size"><h2>${J(g,"How big it is, next to a grown-up","How big it is")}</h2><div class="sz-fig"></div></section>
-   <a class="btn lg block" href="${startUrl(g,given)}" data-start2>Personalize this book</a>
+   <a class="btn lg block" href="${startUrl(g,given,g.unborn?{ask:"1"}:null)}" data-start2>${g.unborn?"Give it at the shower":"Personalize this book"}</a>
    <p class="notice rv-line">Every order comes with a free printable "on its way" card and the full preview pages to show on the day. <a id="rv-link" href="${revealUrl(g,given)}">See the card</a></p></div>
    <div class="stack-lg">${g.photo?`<figure class="p-photo">${turning(g)?turnTag(g):g.gift?giftTag:""}${img(g.id,g.photo)}</figure>`:""}${full?"":`<div class="book" id="book" tabindex="0" aria-label="Sample book"></div>`}
     ${full?"":`<form class="panel" id="mine" onsubmit="return false"><h3>Make the sample yours</h3><p class="notice">Type real names to see how your book would read. ${NM.star(g)?"The name stays on this device, only until you close the browser.":"Nothing is saved."}${J(g," It gets better with names you know.","")}</p>
@@ -1680,7 +1680,7 @@ function gift(){
   const bk=full?fullBook(g,given):book(document.getElementById("book"),g,given);
   phoneSample(g,given,full);const size=sizeUp(g,given);
   /* phones: once the first button has scrolled away, the price and the button stay at the bottom of the screen */
-  {const cta=document.getElementById("start-btn"),foot=document.querySelector(".site-foot"),bar=document.createElement("div");bar.className="p-bar";bar.innerHTML=`<span><b>${esc(g.name)}</b><small></small></span><a class="btn" data-start2 href="${startUrl(g,given)}">Personalize</a>`;main.append(bar);
+  {const cta=document.getElementById("start-btn"),foot=document.querySelector(".site-foot"),bar=document.createElement("div");bar.className="p-bar";bar.innerHTML=`<span><b>${esc(g.name)}</b><small></small></span><a class="btn" data-start2 href="${startUrl(g,given,g.unborn?{ask:"1"}:null)}">${g.unborn?"Give it":"Personalize"}</a>`;main.append(bar);
    const see=new Map(),io=new IntersectionObserver(es=>{es.forEach(e=>see.set(e.target,e.isIntersecting||e.target===cta&&e.boundingClientRect.top>0));const on=![...see.values()].some(Boolean);bar.classList.toggle("on",on);bar.inert=!on;const p=document.getElementById("price-big");if(p)bar.querySelector("small").textContent=p.textContent;});
    [cta,foot,...main.querySelectorAll("a[data-start2].block")].filter(Boolean).forEach(x=>io.observe(x));bar.inert=true;}
   if(g.look&&!full)lookInside(g);
@@ -1692,7 +1692,7 @@ function gift(){
   const vc=voiceOk(g)?voice(g,()=>p1()+ext()+(pick==="0"&&ship?SHIP2*cn():0)+wp()):null;
   const shipEl=document.getElementById("shipbar");let chipSync=null;
   /* the Start button carries what's been picked on this page into the preview and checkout */
-  const sUrl=()=>startUrl(g,given,{ed:ed==="heirloom"?"heirloom":"",ship:pick==="0"&&g.gcopy&&ship?"1":"",two:pick==="none"||pick==="sib"?"":pick==="0"&&g.gcopy?"copy":HERO[g.id]&&HERO[g.id][2]===+pick?"hero":"p"+pick,voice:vc&&vc.on()?"1":"",bi:bi?lang:"",more:more?"1":"",wall:wall?"1":"",fam:g.bulk&&copies?String(copies):""});
+  const sUrl=()=>startUrl(g,given,{ask:g.unborn?"1":"",ed:ed==="heirloom"?"heirloom":"",ship:pick==="0"&&g.gcopy&&ship?"1":"",two:pick==="none"||pick==="sib"?"":pick==="0"&&g.gcopy?"copy":HERO[g.id]&&HERO[g.id][2]===+pick?"hero":"p"+pick,voice:vc&&vc.on()?"1":"",bi:bi?lang:"",more:more?"1":"",wall:wall?"1":"",fam:g.bulk&&copies?String(copies):""});
   const showShip=()=>{const sub=p1()+ext()+(vc&&vc.on()?VOICE:0)+wp();shipEl.innerHTML=shipBarHtml(sub,pick==="none"?g:null);if(chipSync)chipSync(sub);const sb=document.getElementById("start-btn");if(sb)sb.href=sUrl();document.querySelectorAll("[data-start2]").forEach(a=>a.href=sUrl());};
   const showPair=()=>{pairEl.innerHTML=pairHtml(g,vars(g,given),pick,sibName,p1(),ship,note,ed==="heirloom",copies);const gs=bi&&pairEl.querySelector("label.gcopy small");if(gs)gs.textContent=`The same book in English and ${langName(lang)}, so they read it in their own language. One tap, $10 off.`;if(vc)vc.total();showShip();};showPair();
   main.addEventListener("change",e=>{if(e.target.id==="voice-on")showShip();});

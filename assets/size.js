@@ -12,13 +12,13 @@ const LOW=226; /* where the bottom edge of the book is held */
 const cls=(first,g0)=>{const s=g0.sample;return `cv${first.img?"":" type"}${s.day&&s.coverInk!=="light"?" day":""}${s.look?" "+s.look:""} bk-${g0.id}`;};
 const title=(P,g,o)=>P.curly(P.fill(g.sample.title,o)).replace(/[\w’']+-[\w’']+/g,'<span style="white-space:nowrap">$&</span>');
 /* all layers of a drawn page: skin, picture, head, photos, badge */
-const boxOf=(P,g,o,f,base)=>{const b=new DOMParser().parseFromString(P.storyPage(g,o,f,base),"text/html").querySelector(".lay-box");return `<div class="cv-art">${b?b.innerHTML:""}</div>`;};
+const boxOf=(P,g,o,f,base)=>{const b=new DOMParser().parseFromString(P.storyPage(g,o,f,base),"text/html"),l=b.querySelector(".lay-box"),i=b.querySelector("img");return `<div class="cv-art">${l?l.innerHTML:i?i.outerHTML:""}</div>`;};
 /* the drawn back of the cover sheet, or nothing for a book without one (sample.back) */
 const back=(P,g,o,base,at)=>!g.sample.back?"":`<div class="back drawn" style="width:${at.width}in">${boxOf(P,g,o,P.backPage(g),base)}<div class="say" style="left:${at.wrap+.45}in;right:.45in;top:${at.wrap+.38}in"><p>${P.curly(P.fill(P.ES&&g.backEs||g.back,o))}</p></div><p class="m cb-logo" style="right:.5in;bottom:${at.wrap+.38}in">Chimney Books</p></div>`;
 /* the front of the cover sheet; at = {wrap, width} in inches: the paper that folds over the board, and the width with it */
 function front(P,g,g0,o,base,at){const f0=g.sample.spreads[0][0],f=Object.assign({},f0,g.kids&&g.kids[P.fill(f0.img||"",o)]),s=g0.sample,t=s.coverTitle?title(P,{sample:{title:s.coverTitle}},o):title(P,g,o);/* coverTitle: a name set large, with the rest of the title (coverBy) small below it */
   /* a cover with the child drawn in: everything on the page, in its order */
-  const art=f.kid?boxOf(P,g,o,f,base)+P.stick(g,o,base):`${f.img?`<img src="${base}${P.fill(f.img,o)}.webp" alt="">`:""}${g.sample.coverHtml?P.curly(P.fill(g.sample.coverHtml,o)):""}${f.lay||f.tags||f.ph?[...new DOMParser().parseFromString(P.storyPage(g,o,f,base),"text/html").querySelectorAll(".lay,.ph-slot")].map(i=>i.outerHTML).join(""):""}${P.stick(g,o,base)}`,pd=s.coverPad;/* [width, top] in inches: a cover drawn right up to its edges is set smaller, and its mirror image fills the paper that folds over */
+  const art=f.kid||g.hoods?boxOf(P,g,o,f,base)+P.stick(g,o,base):`${f.img?`<img src="${base}${P.fill(f.img,o)}.webp" alt="">`:""}${g.sample.coverHtml?P.curly(P.fill(g.sample.coverHtml,o)):""}${f.lay||f.tags||f.ph?[...new DOMParser().parseFromString(P.storyPage(g,o,f,base),"text/html").querySelectorAll(".lay,.ph-slot")].map(i=>i.outerHTML).join(""):""}${P.stick(g,o,base)}`,pd=s.coverPad;/* [width, top] in inches: a cover drawn right up to its edges is set smaller, and its mirror image fills the paper that folds over */
   const tile=(x,y)=>`<div style="position:absolute;left:${x*pd[0]}in;top:${pd[1]+y*pd[0]}in;width:${pd[0]+.05}in;height:${pd[0]+.05}in;transform:scale(${x?-1:1},${y?-1:1})">${art}</div>`;
   return `<div class="front" style="width:${at.width}in">${pd?[[1,-1],[0,-1],[1,1],[0,1],[1,0],[0,0]].map(t=>tile(...t)).join(""):art}<h1 style="left:.5in;right:${at.wrap+.5}in;top:${at.wrap+(s.coverBy?.38:.55)}in">${g.sample.dim?t.replace(g.sample.dim,`<span class="dim">${g.sample.dim}</span>`):t}${s.coverBy?`<small>${P.fill(s.coverBy,o)}</small>`:""}</h1></div>`;}
 /* the pictures keep the top of the cover clear for two full-size lines, so a longer title gets smaller letters instead of running over the art. True when the title is so long that somebody should look. */
@@ -26,7 +26,7 @@ function fitTitle(h,type,g0){const s=g0.sample,bx=s.coverBox;/* [width, height] 
   const pic=type&&h.parentElement.querySelector(".cv-stick"); /* a photo takes the upper half */
   let k=Math.min(s.coverSize||(type?1.3:.82),pic&&s.coverSize<2?1.05:9);h.style.fontSize=k+"in";
   if(bx){k=.7;Object.assign(h.style,{textAlign:"left",right:"auto",width:bx[0]+"in",fontSize:k+"in"});}
-  while((h.offsetHeight>(bx?bx[1]:pic?3.5:s.coverMax||(type?6:1.78))*96||h.scrollWidth>h.clientWidth+1)&&k>(bx?.26:.4)){k-=.02;h.style.fontSize=k+"in";}
+  while((h.offsetHeight>(bx?bx[1]:pic?(g0.hoods?s.coverMax:3.5):s.coverMax||(type?6:1.78))*96||h.scrollWidth>h.clientWidth+1)&&k>(bx?.26:.4)){k-=.02;h.style.fontSize=k+"in";}
   return k<=(bx?.28:.42);}
 
 /* the cover as it looks from the front: the print sheet without the paper that folds over */

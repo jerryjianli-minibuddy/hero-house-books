@@ -752,7 +752,7 @@ function photoFrame(g,k,base,style,o,as){const s=Object.assign({},photoSpot(g,k)
    A fifth number is the height of the box it is fitted into. "-" after it mirrors it. "?f1" keeps it for a page whose photo f1 is there, "!f1" for one without. On the website an empty photo spot counts as filled. */
 /* The {Kid} Parade: what stands on float i, as entries for `on`. {A1} = the thing, {B1} = the child, {C1} = company in front. [thing x, y, w, h], [child x, y, h], middle of the wagon, the slide's left edge and height.
    With the drawn child: the shoes are on the feet, the child comes down the slide, and the new friend is there */
-const FLOATS={big:[[16.5,65,20,30],[63,67,52],53,30,50],f4:[[16,69.5,28,38],[60,71,37],48,27,44],f4b:[[139.5,69.5,14.5,24],[172,71,33],168,150,35],f5:[[17.5,69.5,21,27],[57,71,32],50,33,34],f6:[[106,69.5,21,27],[146,71,32],138.5,121,34]};
+const FLOATS={big:[[16.5,65,20,30],[63,67,52],53,30,50],f4:[[16,69.5,28,38],[60,71,37],48,27,44],f4b:[[139.5,69.5,14.5,24],[172,71,33],168,150,35],f5:[[17.5,69.5,21,27],[57,71,27.5],50,33,31],f6:[[106,69.5,21,27],[146,71,27.5],138.5,121,31]};
 const paradeFloat=(o,i,k)=>{const put=(l,tag)=>{const [t,c,mid,sx,sh]=FLOATS[l],no="!f"+i,yes="?f"+i,at=v=>v.map(n=>+n.toFixed(1)).join(" "),kid=n=>`kid-${n} `;let A=`t-${k} ${at(t)}`,B=kid(o["Q"+i])+at(c)+no,C="";
     if(k==="shoes"){A+=yes;B=kid("shoes")+at([mid,c[1],c[2]])+no;}
     if(k==="slide"){A+=yes;C=kid("slide")+at([sx+.31*sh,t[1]-.13*sh,.7*sh])+no;B=`t-slide ${at([sx,t[1]+1,.914*sh,sh])}-${no}`;}
@@ -1654,7 +1654,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12290133`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12290154`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

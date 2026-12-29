@@ -2664,7 +2664,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-kid-parade .spread .page.pa-sky{background:#cbecf4;padding:9%;gap:.8em}.bk-kid-parade .spread .page.pa-sky h4{font-size:2.5em}
 .bk-kid-parade .spread .page .wt p.rush{font-size:.82em!important;font-weight:700;line-height:1.16}.bk-kid-parade .spread .page .wt p.big{font-size:1.12em!important;font-weight:700;line-height:1.16}.bk-kid-parade .spread .page .wt p.hand{font:700 1.5em/1.12 var(--hand)!important}.bk-kid-parade .spread .page .wt p.tight{font-size:.68em!important;line-height:1.24}
 .bk-kid-parade .ph-win>.ph-chip{left:50%}.bk-do-it .ph-win>.ph-chip{left:50%;bottom:16%}.bk-knock-knock .ph-win>.ph-chip{left:50%}
-.bk-kid-parade .spread .page .wt p.yell.low{font-size:1.12em}.lay-name text{font-family:var(--hand);font-weight:700;fill:#2b4a9b}
+.bk-kid-parade .spread .page .wt p.yell.low{font-size:1.12em}.lay-name text{font-family:var(--hand);font-weight:700;fill:#2b4a9b}.bk-kid-parade .page .wt p.rush~p.sm+p.sm{margin-top:-.45em}.bk-kid-parade .ph-slot:not(.ph-over):is([data-ph=f5],[data-ph=f6])>.ph-win{overflow:visible;z-index:2}.bk-kid-parade .ph-slot:not(.ph-over):is([data-ph=f5],[data-ph=f6])>.ph-win>.ph-chip{bottom:-36%}
 .hb-panel img,.hb-panel .hb-kid{object-position:var(--pos,50% 50%)}
 .hb-half{position:absolute;top:0;width:200%;height:100%;display:block}
 .hb-panels.bleed{padding:0;gap:0}.hb-panels.bleed .hb-panel{border:0}.hb-panels.bleed .hb-cap{left:4.5cqw;top:4.5cqw;border:.6cqw solid #1c2340}
@@ -2977,7 +2977,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-do-it .page .kd-cam{display:none!important}
 /* on a phone the words on the button would lie on the child, so there it is only a plus */
 @container (max-width:220px){.bk-do-it .page.has-kid .ph-over .ph-chip,.bk-kid-parade .page:has(.kd-pc) .ph-over .ph-chip{font-size:0;width:26px;height:26px;padding:0;display:grid;place-items:center}.bk-do-it .page.has-kid .ph-over .ph-chip::before,.bk-kid-parade .page:has(.kd-pc) .ph-over .ph-chip::before{content:"+";font-size:18px;line-height:1}}
-@container (max-width:220px){.bk-kid-parade .page:has(.kd-pc) .ph-over .ph-chip{left:86%!important}}
+@container (max-width:220px){.bk-kid-parade .page:has(.kd-pc) .ph-over .ph-chip{left:86%!important}}@container (max-width:220px){.bk-kid-parade .page:has(.kd-pc) .ph-over:is([data-ph=f5],[data-ph=f6]) .ph-chip{left:108%!important}}
 /* Coming This Way: the photo button is only a plus, in the empty upper corner of the opening, never on the baby */
 :is(.bk-coming-this-way .page .ph-over,.bk-coming-this-way .page .ph-win) .ph-chip{inset:7px 7px auto auto!important;transform:none;font-size:0!important;width:28px;height:28px;min-width:0!important;padding:0!important;display:grid;place-items:center;text-indent:0;overflow:hidden}
 :is(.bk-coming-this-way .page .ph-over,.bk-coming-this-way .page .ph-win) .ph-chip::before{content:"+";font-size:19px;line-height:1}

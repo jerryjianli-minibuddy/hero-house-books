@@ -1692,7 +1692,7 @@ function gift(){
   const vc=voiceOk(g)?voice(g,()=>p1()+ext()+(pick==="0"&&ship?SHIP2*cn():0)+wp()):null;
   const shipEl=document.getElementById("shipbar");let chipSync=null;
   /* the Start button carries what's been picked on this page into the preview and checkout */
-  const sUrl=()=>startUrl(g,given,{ed:ed==="heirloom"?"heirloom":"",ship:pick==="0"&&g.gcopy&&ship?"1":"",two:pick==="none"||pick==="sib"?"":pick==="0"&&g.gcopy?"copy":HERO[g.id]&&HERO[g.id][2]===+pick?"hero":"p"+pick,voice:vc&&vc.on()?"1":"",bi:bi?lang:"",more:more?"1":"",wall:wall?"1":"",fam:g.bulk&&copies?String(copies):""});
+  const sUrl=()=>startUrl(g,given,{ask:g.unborn?"1":"",ed:ed==="heirloom"?"heirloom":"",ship:pick==="0"&&g.gcopy&&ship?"1":"",two:pick==="none"||pick==="sib"?"":pick==="0"&&g.gcopy?"copy":HERO[g.id]&&HERO[g.id][2]===+pick?"hero":"p"+pick,voice:vc&&vc.on()?"1":"",bi:bi?lang:"",more:more?"1":"",wall:wall?"1":"",fam:g.bulk&&copies?String(copies):""});
   const showShip=()=>{const sub=p1()+ext()+(vc&&vc.on()?VOICE:0)+wp();shipEl.innerHTML=shipBarHtml(sub,pick==="none"?g:null);if(chipSync)chipSync(sub);const sb=document.getElementById("start-btn");if(sb)sb.href=sUrl();document.querySelectorAll("[data-start2]").forEach(a=>a.href=sUrl());};
   const showPair=()=>{pairEl.innerHTML=pairHtml(g,vars(g,given),pick,sibName,p1(),ship,note,ed==="heirloom",copies);const gs=bi&&pairEl.querySelector("label.gcopy small");if(gs)gs.textContent=`The same book in English and ${langName(lang)}, so they read it in their own language. One tap, $10 off.`;if(vc)vc.total();showShip();};showPair();
   main.addEventListener("change",e=>{if(e.target.id==="voice-on")showShip();});

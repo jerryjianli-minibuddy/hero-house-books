@@ -4755,7 +4755,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  sample:{title:"{Kid}'s First Everything", caption:"Sample book. {Kid} and the photo are made up. Change a name above, or tap the face to try your own photo.", coverSize:1.02, coverMax:2.2, coverPad:[8.72,1.12], photoLast:true, night:true, big:true, day:true, bleed:true, paper:true,
   back:{img:"back"},
   spreads:[
-  [{img:"cover", whole:true, lay:"s", at:"cov", html:"<h4>{Kid}'s First Everything</h4>"}, {cls:"fe-title", html:"<h4>{Kid}'s First Everything</h4><p class=\"small\">with some help from Winifred, who is a hundred and four</p>"}],
+  [{img:"cover", whole:true, lay:"s"}, {cls:"fe-title", html:"<h4>{Kid}'s First Everything</h4><p class=\"small\">with some help from Winifred, who is a hundred and four</p>"}],
   [{img:"s1",wide:"l",at:"s1",html:"<p>There was a party for a baby.</p><p>Everybody came except the baby.</p>"}, {img:"s1",wide:"r"}],
   [{img:"s2",wide:"l"}, {img:"s2",wide:"r",at:"s2",html:"<p>Winifred came, too.</p><p>Winifred was a tortoise. She was a hundred and four, and she lived in the garden.</p><p>\"There's usually cake,\" she said.</p>"}],
   [{img:"s3",whole:true,lay:"q",wide:"l",at:"s3",html:"<p>{Giver} brought a book.</p><p>\"Who's in it?\" said Winifred.</p><p>\"Nobody yet,\" said {giver}. \"The baby has to be born first.\"</p>"}, {img:"s3",whole:true,lay:"q",wide:"r"}],

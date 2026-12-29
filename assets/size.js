@@ -26,7 +26,7 @@ function fitTitle(h,type,g0){const s=g0.sample,bx=s.coverBox;/* [width, height] 
   const pic=type&&h.parentElement.querySelector(".cv-stick"); /* a photo takes the upper half */
   let k=Math.min(s.coverSize||(type?1.3:.82),pic&&s.coverSize<2?1.05:9);h.style.fontSize=k+"in";
   if(bx){k=.7;Object.assign(h.style,{textAlign:"left",right:"auto",width:bx[0]+"in",fontSize:k+"in"});}
-  while((h.offsetHeight>(bx?bx[1]:pic?3.5:s.coverMax||(type?6:1.78))*96||h.scrollWidth>h.clientWidth+1)&&k>(bx?.26:.4)){k-=.02;h.style.fontSize=k+"in";}
+  while((h.offsetHeight>(bx?bx[1]:pic?(g0.hoods?s.coverMax:3.5):s.coverMax||(type?6:1.78))*96||h.scrollWidth>h.clientWidth+1)&&k>(bx?.26:.4)){k-=.02;h.style.fontSize=k+"in";}
   return k<=(bx?.28:.42);}
 
 /* the cover as it looks from the front: the print sheet without the paper that folds over */

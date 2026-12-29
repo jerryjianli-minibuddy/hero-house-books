@@ -1655,7 +1655,7 @@ function gift(){
    </div></details>
    <dl class="facts">${g.facts.map(f=>`<div><dt>${esc(FACT[f[0]]||f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>
    <section class="sz" id="size"><h2>${J(g,"How big it is, next to a grown-up","How big it is")}</h2><div class="sz-fig"></div></section>
-   <a class="btn lg block" href="${startUrl(g,given)}" data-start2>Personalize this book</a>
+   <a class="btn lg block" href="${startUrl(g,given,g.unborn?{ask:"1"}:null)}" data-start2>${g.unborn?"Give it at the shower":"Personalize this book"}</a>
    <p class="notice rv-line">Every order comes with a free printable "on its way" card and the full preview pages to show on the day. <a id="rv-link" href="${revealUrl(g,given)}">See the card</a></p></div>
    <div class="stack-lg">${g.photo?`<figure class="p-photo">${turning(g)?turnTag(g):g.gift?giftTag:""}${img(g.id,g.photo)}</figure>`:""}${full?"":`<div class="book" id="book" tabindex="0" aria-label="Sample book"></div>`}
     ${full?"":`<form class="panel" id="mine" onsubmit="return false"><h3>Make the sample yours</h3><p class="notice">Type real names to see how your book would read. ${NM.star(g)?"The name stays on this device, only until you close the browser.":"Nothing is saved."}${J(g," It gets better with names you know.","")}</p>
@@ -1680,7 +1680,7 @@ function gift(){
   const bk=full?fullBook(g,given):book(document.getElementById("book"),g,given);
   phoneSample(g,given,full);const size=sizeUp(g,given);
   /* phones: once the first button has scrolled away, the price and the button stay at the bottom of the screen */
-  {const cta=document.getElementById("start-btn"),foot=document.querySelector(".site-foot"),bar=document.createElement("div");bar.className="p-bar";bar.innerHTML=`<span><b>${esc(g.name)}</b><small></small></span><a class="btn" data-start2 href="${startUrl(g,given)}">Personalize</a>`;main.append(bar);
+  {const cta=document.getElementById("start-btn"),foot=document.querySelector(".site-foot"),bar=document.createElement("div");bar.className="p-bar";bar.innerHTML=`<span><b>${esc(g.name)}</b><small></small></span><a class="btn" data-start2 href="${startUrl(g,given,g.unborn?{ask:"1"}:null)}">${g.unborn?"Give it":"Personalize"}</a>`;main.append(bar);
    const see=new Map(),io=new IntersectionObserver(es=>{es.forEach(e=>see.set(e.target,e.isIntersecting||e.target===cta&&e.boundingClientRect.top>0));const on=![...see.values()].some(Boolean);bar.classList.toggle("on",on);bar.inert=!on;const p=document.getElementById("price-big");if(p)bar.querySelector("small").textContent=p.textContent;});
    [cta,foot,...main.querySelectorAll("a[data-start2].block")].filter(Boolean).forEach(x=>io.observe(x));bar.inert=true;}
   if(g.look&&!full)lookInside(g);

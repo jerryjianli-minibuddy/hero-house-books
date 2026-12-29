@@ -820,10 +820,10 @@ function kidTrim(d,b,W,path){if(!d||!d.map||!path)return "";const R=d.map.split(
 let kdN=0;
 /* a slim jaw leaves a gap between chin and collar where the wall showed: a bit of neck lies behind the head, in the lower end of the drawn egg */
 const kidFill=(d,b,W,path)=>{const [l,t,cw,ch]=kidSpot(d,b,W).match(/-?[\d.]+(?=%)/g).map(Number),mx=(b[0]+b[2])/2,rx=(b[2]-b[0])/2,ry=(b[3]-b[1])/2,X=u=>((mx+u*rx)/W-l)/cw*100,Y=u=>(b[1]+ry+ry*.985*Math.sqrt(1-u*u)-t)/ch*100,c=d.neck&&`rgb(${d.neck.map(v=>Math.round(v*.78)).join()})`;
-  let q="";for(let u=-.74;u<.75;u+=.074)q+=`${q?"L":"M"}${X(u).toFixed(2)} ${Y(u).toFixed(2)}`;
+  let q="";for(let u=-.5;u<.51;u+=.05)q+=`${q?"L":"M"}${X(u).toFixed(2)} ${Y(u).toFixed(2)}`;
   return `${c?`<svg class="kd-nk" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="${c}" d="${q}Z"/></svg>`:""}<img src="${d.src}" alt=""${kidTrim(d,b,W,path)}>`;};
 const KDEGG=`<svg viewBox="0 0 100 126" aria-hidden="true"><path class="e" d="M50 3C76 3 97 36 97 70c0 32-21 53-47 53S3 102 3 70C3 36 24 3 50 3Z"/><g class="c"><path d="M30 52h9l5-8h12l5 8h9a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V58a6 6 0 0 1 6-6Z"/><path class="p" d="M50 59v20M40 69h20"/></g></svg>`;
-function kidLay(g,p,base,o){if(!p.kid||p.kidFor&&(o||{})[p.kidFor[0]]!==p.kidFor[1])return ["",""];const d=kidFace(g,base),W=p.asp||(p.wide?2:1),b=p.kid,at=`data-kd="${b.join()}|${W}"`,pr=!!window.HHPrintRun;if(d&&d.wait)kidLater();
+function kidLay(g,p,base,o){if(!p.kid||p.kidFor&&(o||{})[p.kidFor[0]]!==p.kidFor[1])return ["",""];window.HHLine=g.sticker?"sticker":true;/* heads.js: an ink line around the head, like around everything drawn */const d=kidFace(g,base),W=p.asp||(p.wide?2:1),b=p.kid,at=`data-kd="${b.join()}|${W}"`,pr=!!window.HHPrintRun;if(d&&d.wait)kidLater();
   const inn=d&&d.src?kidFill(d,b,W,p.kidTop):KDEGG,cls=`kd-hd${p.kidUnder?" kd-under":""}${d&&d.src?"":" kd-open"}${d&&d.wait?" wait":""}`,st=`style="${kidSpot(d,b,W)}"`;
   /* the other half of a wide picture: only the skin, the head is across the fold */
   if(p.wide&&(p.wide==="l"?b[0]>=100:b[2]<=100))return [`<i class="kd-skin" ${d&&d.wait?at:""} style="${kidSkin(d,b,W)}"></i>`,""];
@@ -1654,7 +1654,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12290154`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12290521`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

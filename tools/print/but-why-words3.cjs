@@ -1,0 +1,9 @@
+// Each word of Hedgehog's becauses as its own picture: line, place, and one sheet per page. node words3.cjs <out dir>
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1000,height:2000}});
+await p.goto('http://localhost:8123/gift.html',{waitUntil:'load'}).catch(()=>{});await p.evaluate(()=>document.fonts.load('500 100px Caveat'));
+const S={r:[900,900,['Because. Because.','Yes. Because!','Because of soup.','No. Because. No.','Because, because.','Yes. Because. Yes.','Because! Because.']],l:[800,560,['Because. Yes.','No. Because!','Because, because.','Because. No.']],
+L:[900,1900,['Because. Because.','Because! Yes.','No. Because.','Because, because.','Because of soup.','Because. No.','Because. Because!','Yes. Because. Yes.','Because.','Because, because.','Because. So there.']],
+R:[900,1900,['Because.','No. Because!','Because, because.','Yes. Because.','Because. Because.','Because of socks.','Because! No.','Because. Because.','Because. Yes.','No. Because. No.','Because.']]};
+for(const n in S){const [w,h,L]=S[n];const N=await p.evaluate(([w,h,L])=>{let k=0;const F=h>1000?124:142;document.body.innerHTML=`<div id="q" style="position:fixed;z-index:99999;left:0;top:0;width:${w}px;height:${h}px;background:#000;color:#fff;font:500 ${F}px/1 Caveat;-webkit-text-stroke:3px #fff;overflow:hidden">`+L.map((t,i)=>`<div style="position:absolute;white-space:nowrap;left:${20+i*37%50}px;top:${i*h/L.length}px;transform:rotate(${(i%3-1)*.7}deg)">${t.split(' ').map(x=>`<span class="w" id="w${k++}">${x}</span>`).join(' ')}</div>`).join('')+'</div>';return k},[w,h,L]);
+await p.waitForTimeout(300);for(let i=0;i<N;i++){await p.evaluate(i=>document.querySelectorAll('.w').forEach(e=>e.style.visibility=e.id=='w'+i?'visible':'hidden'),i);await p.locator('#q').screenshot({path:`${process.argv[2]}/w3-${n}-${String(i).padStart(2,'0')}.png`})}}
+await b.close()})();

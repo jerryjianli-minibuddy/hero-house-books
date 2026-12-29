@@ -19,7 +19,7 @@ const back=(P,g,o,base,at)=>!g.sample.back?"":`<div class="back drawn" style="wi
 function front(P,g,g0,o,base,at){const f0=g.sample.spreads[0][0],f=Object.assign({},f0,g.kids&&g.kids[P.fill(f0.img||"",o)]),s=g0.sample,t=s.coverTitle?title(P,{sample:{title:s.coverTitle}},o):title(P,g,o);/* coverTitle: a name set large, with the rest of the title (coverBy) small below it */
   /* a cover with the child drawn in: everything on the page, in its order */
   const art=f.kid?boxOf(P,g,o,f,base)+P.stick(g,o,base):`${f.img?`<img src="${base}${P.fill(f.img,o)}.webp" alt="">`:""}${g.sample.coverHtml?P.curly(P.fill(g.sample.coverHtml,o)):""}${f.lay||f.tags||f.ph?[...new DOMParser().parseFromString(P.storyPage(g,o,f,base),"text/html").querySelectorAll(".lay,.ph-slot")].map(i=>i.outerHTML).join(""):""}${P.stick(g,o,base)}`,pd=s.coverPad;/* [width, top] in inches: a cover drawn right up to its edges is set smaller, and its mirror image fills the paper that folds over */
-  const tile=(x,y)=>`<div style="position:absolute;left:${x*pd[0]}in;top:${pd[1]+y*pd[0]}in;width:${pd[0]+.01}in;height:${pd[0]+.01}in;transform:scale(${x?-1:1},${y?-1:1})">${art}</div>`;
+  const tile=(x,y)=>`<div style="position:absolute;left:${x*pd[0]}in;top:${pd[1]+y*pd[0]}in;width:${pd[0]+.05}in;height:${pd[0]+.05}in;transform:scale(${x?-1:1},${y?-1:1})">${art}</div>`;
   return `<div class="front" style="width:${at.width}in">${pd?[[1,-1],[0,-1],[1,1],[0,1],[1,0],[0,0]].map(t=>tile(...t)).join(""):art}<h1 style="left:.5in;right:${at.wrap+.5}in;top:${at.wrap+(s.coverBy?.38:.55)}in">${g.sample.dim?t.replace(g.sample.dim,`<span class="dim">${g.sample.dim}</span>`):t}${s.coverBy?`<small>${P.fill(s.coverBy,o)}</small>`:""}</h1></div>`;}
 /* the pictures keep the top of the cover clear for two full-size lines, so a longer title gets smaller letters instead of running over the art. True when the title is so long that somebody should look. */
 function fitTitle(h,type,g0){const s=g0.sample,bx=s.coverBox;/* [width, height] in inches: a title set at the left, beside the art */
@@ -30,7 +30,7 @@ function fitTitle(h,type,g0){const s=g0.sample,bx=s.coverBox;/* [width, height] 
   return k<=(bx?.28:.42);}
 
 /* the cover as it looks from the front: the print sheet without the paper that folds over */
-function cover(g,given){const P=window.HHPrint,base=`${P.site.root}assets/books/${g.id}/`,BK=window.HHBooks&&HHBooks[g.id];
+function cover(g,given,from){const P=window.HHPrint,base=from!=null?from:`${P.site.root}assets/books/${g.id}/`,BK=window.HHBooks&&HHBooks[g.id];
   if(P.ready(g)){const wrap=.75,o=P.storyVars(g,given),f=g.sample.spreads[0][0];
     return {html:`<div class="${cls(f,g)}" style="width:9.482in;height:10.25in;position:absolute;left:-.11in;top:-${wrap+.12}in">${front(P,g,g,o,base,{wrap,width:9.482})}</div>`,fit:el=>{const h=el.querySelector(".front h1");if(h)fitTitle(h,!f.img,g);}};}
   const pg=BK&&BK.spreads.flat().find(p=>p&&p.t==="cover");if(!pg||!window.HHBook)return null;
@@ -55,5 +55,5 @@ function mount(el,g,given){
   new ResizeObserver(()=>fit()).observe(el);draw();if(document.fonts)document.fonts.ready.then(draw);
   return {update(ng){given=ng;draw();},edition(on){heir=on;draw();}};
 }
-window.HHSize={cls,title,front,back,fitTitle,mount};
+window.HHSize={cls,title,front,back,fitTitle,cover,mount};
 })();

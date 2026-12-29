@@ -841,6 +841,11 @@ function artNote(g,o){
   if(g.id==="far-youve-come"&&o.Stage!=="High school")return document.body.dataset.page==="start"?"":`This sample is the high school book. ${o.Stage==="8th grade"?"An 8th grade book goes from kindergarten to 8th grade, 28 pages":`A ${String(o.Stage).toLowerCase()} book has a page for each year since they were one, 24 pages`}. You see yours in the next steps.`;
   if(g.id==="boring-day"&&/^(Dad|Papa|Grandpa)$/.test(o.Grown))return `The words say ${o.Grown}. The grown-up in these pictures wears a hat and a big coat and has brown hair to the shoulders.`;
   return "";}
+/* assets/size.js and assets/cover.css: the printed cover, as the size picture and the closed front cover of a sample show it. Loaded once, with the page's own version number. */
+let sizeKit;const withSize=()=>sizeKit||(sizeKit=new Promise(ok=>{const me=[...document.scripts].find(x=>/assets\/site\.js/.test(x.src)),v=me?new URL(me.src).search:"",c=document.createElement("link"),s=document.createElement("script"),both=()=>{if(c.sheet&&window.HHSize)ok(window.HHSize);};
+  c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;c.onload=both;s.src=`${root}assets/size.js${v}`;s.onload=both;document.head.append(c,s);}));
+/* a drawn cover whose page carries no words: its title is set only on the printed cover */
+const coverBare=(g,p)=>!!(p&&p.img&&!p.html);
 /* opt (the private preview of one custom order, assets/preview.js): base = where the pictures are, map = turns each page's html (sets the order's own pictures) */
 function book(el,g,given,opt){
   /* books whose finished layout has its pictures (assets/books/<id>/book.js, sampleSpreads set) show the first ~15 pages of it */
@@ -856,9 +861,13 @@ function book(el,g,given,opt){
   if(g.sample.night)el.classList.add("bedtime","night-book");el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);(g.bed||g.tale||g.set==="jobs"||g.sibSize||g.sample.paper)&&el.classList.add("bk-"+g.id);["chalk","ink","tile","wall","tissue"].forEach(k=>el.classList.toggle(k+"-book",g.sample.look===k));el.classList.toggle("bleed-book",!!g.sample.bleed);el.classList.toggle("pen-book",g.sample.look==="pen");el.classList.toggle("paper-book",g.sample.look==="paper");
   /* phones show one page at a time (q counts single pages), and the page turns over from its left edge */
   let one=false,q=0,P=n*2;
-  function show(){const s=SP[i],front=s[0].shut==="front";el.dataset.at=i;(SP[i+1]||[]).filter(p=>!p.inside).forEach(p=>lays(p).forEach(u=>{new Image().src=u;}));if(g.parts){const m="bedtime night-book big-words day-book bleed-book pen-book paper-book ink-book chalk-book tile-book wall-book tissue-book".split(" ");el.classList.remove(...m,...[...el.classList].filter(c=>/^bk-/.test(c)));el.classList.add(...storyCls(g,s[1]||s[0]).split(" "));}sp.classList.toggle("one",one);sp.classList.toggle("shut",!!s[0].shut);sp.innerHTML=s[0].shut?`<div class="shut-bk${front?" front":""}">${page(s[0])}${front?"":'<i class="cb-logo" role="img" aria-label="Chimney Books"></i>'}</div>`:one?page(s[q%2]||s[0]):s.map(page).join("");
+  /* a drawn cover gets its title from the printed cover (assets/size.js), as soon as that is here */
+  const bare=coverBare(g,SP[0][0]),real=()=>{const c=sp.querySelector(".cv-real>div");if(c)c.style.transform=`scale(${c.parentElement.clientWidth/(8.74*96)})`;};let cv=null,now=given;
+  new ResizeObserver(()=>{if(bare)real();if(fitNow)fitNow();}).observe(sp);let fitNow=null; /* a phone turned sideways: the words are measured again */
+  if(bare){if(!window.HHSize)withSize().then(()=>{if(sp.isConnected&&!i)show();});}
+  function show(){const s=SP[i],front=s[0].shut==="front";el.dataset.at=i;(SP[i+1]||[]).filter(p=>!p.inside).forEach(p=>lays(p).forEach(u=>{new Image().src=u;}));if(g.parts){const m="bedtime night-book big-words day-book bleed-book pen-book paper-book ink-book chalk-book tile-book wall-book tissue-book".split(" ");el.classList.remove(...m,...[...el.classList].filter(c=>/^bk-/.test(c)));el.classList.add(...storyCls(g,s[1]||s[0]).split(" "));}sp.classList.toggle("one",one);sp.classList.toggle("shut",!!s[0].shut);sp.innerHTML=s[0].shut?`<div class="shut-bk${front?" front":""}">${front&&bare&&window.HHSize?`<div class="cv-real"><div>${M((cv=HHSize.cover(g,now,B)).html).replace("<h1 ",'<h1 role="heading" aria-level="3" ')}</div></div>`:page(s[0])}${front?"":'<i class="cb-logo" role="img" aria-label="Chimney Books"></i>'}</div>`:one?page(s[q%2]||s[0]):s.map(page).join("");
     /* measured again once the story font is in: the stand-in font is wider and would shrink the words for nothing */
-    const fit=()=>{if(g.sample.night)storyFit(sp);pageFit(sp);};fit();if(document.fonts)document.fonts.ready.then(fit);
+    const fit=()=>{if(g.sample.night)storyFit(sp);pageFit(sp);const c=sp.querySelector(".cv-real>div");if(c&&cv){cv.fit(c);real();}};fitNow=fit;fit();if(document.fonts)document.fonts.ready.then(fit);
     lab.textContent=front?L("Front cover","Portada"):s[0].shut?L("Back cover","Contraportada"):one?L(`Page ${q+1} of ${P}`,`Página ${q+1} de ${P}`):L(`Spread ${i} of ${inner()}`,`Páginas ${i} de ${inner()}`);
     b.disabled=one?q===0:i===0;f.disabled=one?q===P-1:i===n-1;
     /* on a book's own page the names and choices sit under the sample, so "above" becomes a link down to them */
@@ -878,7 +887,7 @@ function book(el,g,given,opt){
   el.onkeydown=e=>{if(e.key==="ArrowRight")turn(1,true);if(e.key==="ArrowLeft")turn(-1,true);};
   show();
   if(g.spots){const on=()=>{if(!sp.isConnected){document.removeEventListener("hh-photo",on);return;}show();};document.addEventListener("hh-photo",on);}
-  return {update(ng){o=V(g,ng);SP=wholeBook(g,o);n=SP.length;P=n*2;if(i>=n){i=n-1;q=i*2;}show();if(rd)rd.draw();},title:()=>fill(g.sample.title,o)};
+  return {update(ng){now=ng;o=V(g,ng);SP=wholeBook(g,o);n=SP.length;P=n*2;if(i>=n){i=n-1;q=i*2;}show();if(rd)rd.draw();},title:()=>fill(g.sample.title,o)};
 }
 const img=(n,alt,cls,sm)=>`<img${cls?` class="${cls}"`:""} src="${root}assets/img/${n}${sm?"-sm":""}.webp" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 const pic=g=>g.photo?img(g.id,g.photo,"",true):fillSvg(art(g.card));
@@ -1604,8 +1613,7 @@ function phoneSample(g,given,full){
 }
 /* the shadow person holding this book at its real size (assets/size.js), fetched when the shopper gets near it */
 function sizeUp(g,given){const el=document.getElementById("size");let z=null,heir=false,t=0;
-  const go=()=>{const v="?v=12281557",c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;document.head.append(c);
-    s.src=`${root}assets/size.js${v}`;const both=()=>{if(c.sheet&&window.HHSize&&!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}};c.onload=both;s.onload=both;document.head.append(s);};
+  const go=()=>withSize().then(()=>{if(!z){z=HHSize.mount(el,g,given);if(heir)z.edition(true);}});
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:"600px"});io.observe(el);
   document.addEventListener("hh-photo",()=>{if(z)z.update(given);});
   return {update(){clearTimeout(t);t=setTimeout(()=>{if(z)z.update(given);},150);},edition(on){heir=on;if(z)z.edition(on);}};}

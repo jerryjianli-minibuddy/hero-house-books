@@ -6,7 +6,7 @@
    Both run in the page. The limits are at the bottom; pages that a person has looked at and accepted are in words-on-art.json. */
 export function wordLines(q){const R=[];document.querySelectorAll(q).forEach((x,n)=>{const pg=x.matches('.ppg')&&x.querySelector('.page,.hb-pg')||x,P=pg.getBoundingClientRect();if(!P.width||!pg.querySelector('img'))return;
  const vis=e=>{for(let y=e;y&&y!==document.body;y=y.parentElement){const c=getComputedStyle(y);if(c.display==='none'||c.visibility==='hidden'||+c.opacity<.05)return false;}return true;};
- const card=e=>{for(let y=e;y&&y!==pg;y=y.parentElement){const c=getComputedStyle(y),m=/rgba?\(([^)]+)\)/.exec(c.backgroundColor),a=m?m[1].split(',').map(Number):[0,0,0,0];if((a.length<4||a[3]>.6))return true;}return false;};
+ const card=e=>{for(let y=e;y&&y!==pg;y=y.parentElement){if(y.matches('.cv,.front'))continue;const c=getComputedStyle(y),m=/rgba?\(([^)]+)\)/.exec(c.backgroundColor),a=m?m[1].split(',').map(Number):[0,0,0,0];if((a.length<4||a[3]>.6))return true;}return false;};
  const w=document.createTreeWalker(pg,4);for(let t;t=w.nextNode();){const e=t.parentElement;if(!t.data.trim()||e.closest('svg,.ph-slot,.ph-chip,.ph-own,.ph-win,button:not(.ws),style,script,[aria-hidden="true"]')||!vis(e)||card(e))continue;
   const r=document.createRange(),c=getComputedStyle(e),m=/rgba?\(([^)]+)\)/.exec(c.color)[1].split(',').map(Number).slice(0,3);
   /* one box per line, cut to where the letters are */
@@ -18,7 +18,7 @@ export async function gradeLines([url,R,sx,sy,scale]){const im=new Image();im.sr
  return R.map(o=>{const x0=Math.max(1,Math.round((o.x-sx)*f)),x1=Math.min(W-3,Math.round((o.x+o.w-sx)*f)),y0=Math.max(1,Math.round((o.y-sy)*f)),y1=Math.min(H-3,Math.round((o.y+o.h-sy)*f));let n=0,e=0,lo=0,L=lum(...o.ink);const cols=new Set();
   for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=(y*W+x)*4,j=i+8,v=i+W*8;const D=(a,b)=>Math.hypot(d[a]-d[b],d[a+1]-d[b+1],d[a+2]-d[b+2]);const q=Math.max(D(i,j),D(i,v));n++;if(q>45){e++;cols.add(x);}const B=lum(d[i],d[i+1],d[i+2]);if((Math.max(L,B)+.05)/(Math.min(L,B)+.05)<3)lo++;}
   return {...o,edge:n?+(e/n).toFixed(3):0,wide:x1>x0?+(cols.size/(x1-x0)).toFixed(3):0,low:n?+(lo/n).toFixed(3):0};});}
-export const HIDE=`.qc-nowords .page *:not(svg *),.qc-nowords .hb-pg *:not(svg *){color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:0!important;text-shadow:none!important;text-decoration-color:transparent!important}`;
+export const HIDE=`.qc-nowords :is(.page,.cv-real) *:not(svg *),.qc-nowords .hb-pg *:not(svg *){color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:0!important;text-shadow:none!important;text-decoration-color:transparent!important}`;
 /* an accepted line: the book, the words it starts with, and why it is fine */
 export const covers=(line,ok)=>(line.wide>WIDE||line.low>LOW)&&!(ok||[]).some(x=>x.words==='*'||line.t.startsWith(x.words));
 export const WIDE=.12,LOW=.35;

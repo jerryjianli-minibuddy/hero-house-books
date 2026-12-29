@@ -1,4 +1,4 @@
-# Opens the home page and looks at every cover of the big book there (tools/qc/covers.mjs): no words over a drawing, no leftover labels, the same cover as in the book.
+# Opens the home page and looks at every cover of the big book there (tools/qc/covers.mjs): no words over a drawing, no leftover labels, the same cover as in the book. Then the closed front cover on every book page: it has a title, clear of the drawing and the edge.
 name: Home page covers
 on:
   pull_request:
@@ -12,7 +12,7 @@ jobs:
   covers:
     name: covers
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,5 +22,8 @@ jobs:
           npm install --no-save --prefix "$RUNNER_TEMP/pw" playwright@1.63.0
           "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
       - run: node tools/qc/covers.mjs
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+      - run: node tools/qc/qc.mjs words --live --covers
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules

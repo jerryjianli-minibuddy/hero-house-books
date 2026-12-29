@@ -17,6 +17,16 @@ A computer can't see a third arm or a missing ladle. "No problems" from `look` n
 
 The page around the book (layout, buttons, forms, prices) belongs to the weekly check of the whole site, not here.
 
+## The covers on the home page
+
+The big book at the top of the home page sets each title itself (`FACE` in `assets/motion.js`, `COVER` in `assets/inside.js`). After changing the cover of a book that stands there:
+
+    node tools/mockup/home-covers.mjs        (only covers put together from pieces: the coach book, You're Welcome)
+    python3 tools/covers/make-small.py
+    node tools/qc/covers.mjs --shots /tmp/covers
+
+The last one must say 0 to fix. `--all` saves a picture of every cover, `--fast` looks at one phone only. Don't put labels like "Your photo" on a cover: only what the real book has.
+
 ## The short start
 
 Parents are asked for a name and a few taps, then see the finished book (`g.quick`, at the end of `assets/gifts.js`). After adding a story there, or changing its words or fields:

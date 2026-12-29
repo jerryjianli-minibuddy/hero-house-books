@@ -22,7 +22,7 @@
 .front u .io-nm::after{display:none}
 .front b .io-w{margin:0 .04em}
 .front small .io-w{margin:0 .1em}
-.front.io-long b>span{font-size:.86em}.front.io-long u .io-nm{font-size:.6em}
+.hs-b .front b .io-line{font-size:calc(var(--u)*.05*var(--k,1))}
 .io-nm.io-out{opacity:0;filter:blur(3px)}
 .hs-b .front .io-line{display:block;margin-top:.5em;font:500 calc(var(--u)*.05)/1.3 var(--body);letter-spacing:0;color:inherit;opacity:.92}
 .hs-b .front i{position:relative}.hs-b .front.real i{position:absolute}

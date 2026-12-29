@@ -120,13 +120,13 @@ for i, m in enumerate(holes(im, 4), 1):
     y, x = np.where(np.asarray(m) > 128); print('wall %d win:[%.2f,%.2f,%.2f,%.2f] ratio:%.4f' % (i, x.min() / PX * 100, y.min() / PX * 100, (x.max() + 1 - x.min()) / PX * 100, (y.max() + 1 - y.min()) / PX * 100, (x.max() + 1 - x.min()) / (y.max() + 1 - y.min()))); every = Image.fromarray(np.maximum(np.asarray(every), np.asarray(m))); sticky += corners(m, .2)
 save(tape(im, sticky, 5.6), 'wall-empty'); r = im.convert('RGBA'); r.putalpha(every.point(lambda v: 255 - v)); save(tape(outline(r, every), sticky, 5.6), 'wall', 90)
 # the cover: the drawing, moved a little to the left and up because the board isn't in the middle of the sheet, and the taped card on its wall
-c = get('cover'); c = c.crop((8, 8, c.width - 8, c.height - 8)).resize((PX, PX), Image.LANCZOS); z = .93; d = PX // 5
+c = get('cover'); c = c.crop((8, 8, c.width - 8, c.height - 8)).resize((PX, PX), Image.LANCZOS); z = .88; d = PX // 5
 # more room around it: the wall runs on sideways and up, the floorboards run on along their own lines, away from the point where they'd meet
 import cv2
 Y, X = (np.mgrid[0:PX + 2 * d, 0:PX + 2 * d].astype(np.float32) - d) / PX; vx, vy, floor = .479, .587, .853; e = 1e-6
 t = np.minimum(1, np.where(Y > floor, np.minimum((1 - vy) / np.maximum(Y - vy, e), np.where(X > .5, (1 - vx) / np.maximum(X - vx, e), vx / np.maximum(vx - X, e))), 1)); sx = np.where(Y > floor, vx + (X - vx) * t, X); sy = np.where(Y > floor, np.maximum(vy + (Y - vy) * t, floor), Y)
 c = Image.fromarray(cv2.remap(np.asarray(c), (sx * (PX - 1)).astype(np.float32), (sy * (PX - 1)).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)); c = c.resize((round(c.width * z), round(c.height * z)), Image.LANCZOS)
-x, y = round((.5 * PX + d) * z - .476 * PX), round((.93 * PX + d) * z - .905 * PX); c = c.crop((x, y, x + PX, y + PX))
+x, y = round((.5 * PX + d) * z - .432 * PX), round((.93 * PX + d) * z - .905 * PX); c = c.crop((x, y, x + PX, y + PX))
 # the child (Jian, Dec 28: "One cropped head can appear on so many pages"): the family's own cut-out head on a drawn body, see KID.md
 import json, os, tempfile
 from PIL import ImageDraw
@@ -141,9 +141,9 @@ def child(page, name, p, x, y, h, flip=False):
 def shadow(page, x, y, w):
     e = Image.new('L', page.size, 0); ImageDraw.Draw(e).ellipse([v * U for v in (x - w / 2, y - 1.3, x + w / 2, y + 1.7)], fill=90); page.paste((60, 34, 20), (0, 0), e.filter(ImageFilter.GaussianBlur(U * .5)))
 # the cover: the child beside the pale six, with the detective
-c = calm(c, (25,)); shadow(c, 83, 89, 19); child(c, 'cover', 'hips', 83, 90, 57)
+c = calm(c, (25,)); shadow(c, 75, 89, 16); child(c, 'cover', 'hips', 75, 90, 49)  # the board ends at 88.4, the elbow at 85.7
 # the back: he'll be there after lunch. The child waits in front of the house. The logo stands at 75 to 88, 81 to 89
-b = KEEP['garden-noon']; b = b.crop((round(73.1 * U), 0, round(73.1 * U) + PX, PX)); shadow(b, 28, 92.3, 40); child(b, 'back', 'sit', 28, 93, 47)
+b = KEEP['garden-noon']; b = b.crop((round(73.1 * U), 0, round(73.1 * U) + PX, PX)); shadow(b, 28, 88.6, 38); child(b, 'back', 'sit', 28, 89.3, 45)  # the board ends at 92.7 from the top
 # two pages wide: at the pale six in the morning, and at the door in the evening; and at the box with the Seven
 for name, p, x, y, h, w, f in (('hall', 'hips', 31, 89, 70, 22, 0), ('garden-evening', 'wave', 27, 85.5, 62, 20, 0), ('big-box', 'wave', 13.5, 63.5, 50, 15, 1)): b = KEEP[name].convert('RGB'); shadow(b, x, y - .8, w); child(b, name, p, x, y, h, f)
 # caught: a round light on the red wall

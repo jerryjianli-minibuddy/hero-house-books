@@ -52,7 +52,7 @@ def shadow(page, x, y, w):
 # the cover: the board isn't in the middle of the sheet, and the outer 7.5 fold around it
 c = Image.new('RGBA', (PX, PX), CREAM + (255,)); shadow(c, 25.5, 89, 19); shadow(c, 63, 89.2, 22); put(c, hug(), 13, 89.4, 25); child(c, 'cover', 'ask', 63, 90, 54.5)
 # the back: the child sits on the big book, Hedgehog stands behind. The logo stands at 75 to 88, 81 to 89
-b = get('book-house'); q = b.height; t = b.resize((1, 1), Image.BOX, (0, 0, q // 2, q // 3)).getpixel((0, 0)); e = Image.new('RGB', (round(q * 2.3), q * 2), t); e.paste(b, (0, q // 2)); b = e; z = 1.45; x0 = round(q * .56); y0 = round(q * (.5 - .14)); b = b.crop((x0, y0, x0 + round(q * z), y0 + round(q * z))).resize((PX, PX), Image.LANCZOS).convert('RGBA'); child(b, 'back', 'edge', 34.5, 77.5, 36.5)
+b = get('book-house'); q = b.height; t = b.resize((1, 1), Image.BOX, (0, 0, q // 2, q // 3)).getpixel((0, 0)); e = Image.new('RGB', (round(q * 2.3), q * 2), t); e.paste(b, (0, q // 2)); b = e; z = 1.75; x0 = round(q * .449); y0 = round(q * .225); b = b.crop((x0, y0, x0 + round(q * z), y0 + round(q * z))).resize((PX, PX), Image.LANCZOS).convert('RGBA'); child(b, 'back', 'edge', 34.9, 71.9, 30.2)
 # loose figures for the pages, and the small rooms behind them in the picture frames
 for n in ('ask', 'jacket', 'puddle', 'snow', 'more', 'spoon', 'edge'):
     im, KP[n], up = pose(f'{KID}/{n}.png', 90 * U, big=BIG); save(im, 'kid-' + n)

@@ -372,7 +372,7 @@ function vars(g,given){
   if(g.id==="bear-smaller"){const bear=/bear|teddy|\bted\b|\bos[oa]\b|osit[oa]/i.test(o.Toy);o.Floor=bear?"":"-empty";o.CoverAlt=bear?"A small stuffed bear, all alone on a big wooden floor":"A big wooden floor in the sun, with nobody on it";}
   /* First Everything: the parents pick what was true, and two pictures and three pages follow */
   if(g.id==="first-everything"){const K=o.Kid,nap=/^Slept/.test(o.Neck),s=o.Smile;
-    Object.assign(o,gp(),{SkinKey:{Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"",Room:/^One/.test(o.Arms)?"-room":"",One:/^One/.test(o.Arms)?"-one":"",Nap:nap?"-nap":"",
+    Object.assign(o,gp(),{SkinKey:{Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"",giver:String(o.Giver).replace(/^(The|My|Our|His|Her|Their) (?=\S)/,m=>m.toLowerCase()),NameFit:K.length>12?"s2":K.length>7?"s1":"",Room:/^One|big belly/.test(o.Arms)?"-room":"",One:/^One/.test(o.Arms)?"-one":"",Nap:nap?"-nap":"",
       MidText:(nap?[`${K}'s first nap on ${o.Driver}.`,`${o.Driver} couldn't move for two hours.`,'"That\'s how I started," said Winifred.']:[`${K}'s head went up. ${K} had a look around. ${K}'s head went down.`,'"It\'s heavy, a head," said Winifred. "I keep mine indoors."']).map(t=>`<p>${esc(t)}</p>`).join(""),
       LookText:(/^Just/.test(s)?[`${K} looked at Winifred.`,`${K} kept looking.`]:/^Asleep/.test(s)?[`${K} was sound asleep.`,`And ${K} smiled.`]:[`${K} looked at Winifred.`,`And ${K} smiled.`]).map(t=>`<p>${esc(t)}</p>`).join(""),did:/^Just/.test(s)?"looked":"smiled"});}
   if(g.id==="stork"){const w=String(o.Weight).trim().replace(/[.!\s]+$/,"");o.WeightText=!w||/know/i.test(w)?"The needle went up, and up, and up.":w+"!";}
@@ -469,6 +469,7 @@ function vars(g,given){
   if(o.Kid)o.aKid=(/^(eu|ew)/i.test(o.Kid)||!/^[aeiou]/i.test(String(o.Kid).normalize("NFD"))?"a ":"an ")+o.Kid;
   /* color choices: a field with lay:"j:pj" paints letter j with the layers hero/pj-<picture>-<color>; its first choice is the color in the picture itself, unless the field has all:true (then that choice has layers too) */
   o.Lays={};g.fields.forEach(f=>{if(f.lay){const [c,p]=f.lay.split(":"),v=o[f.k];o.Lays[c]=v&&(f.all||v!==f.opts[0])&&f.opts.includes(v)?[p,v.toLowerCase().replace(/ /g,"-"),f.one]:[p,""];}});
+  if(g.id==="first-everything")o.Lays.q=["gv",{Light:"light",Tan:"tan","Deep brown":"deep"}[o.GiverSkin]||""];/* the hands that hold the book */
   if(g.id==="peanut")o.Lays.o=["ct",{"Black and white":"black","Cream and white":"cream"}[o.Fur]||"",1];
   if(g.id==="what-cat")o.Lays.r=["gr",GRANDS.test(o.Grown)?"gray":""];
   if(g.set==="jobs")o.Lays.g=["gr",o.Gray||"",true];   /* gray hair for a grandparent, over any skin */
@@ -2942,7 +2943,7 @@ function start(){
     if(name==="One photo")gatherStep(body,g,list,GL);
     else if(name==="Names"&&Q)quickNames();
     else if(name==="Your book"&&Q)quickBook();
-    else if(name==="Names"&&asks())GL.names(body,g.fields.map((f,i)=>heroKeys(g,o()).includes(f.k)?fieldHtml(f,given[f.k],"s"+i):"").join(""));
+    else if(name==="Names"&&asks())GL.names(body,g.fields.map((f,i)=>heroKeys(g,o()).includes(f.k)?fieldHtml(f,given[f.k],"s"+i):"").join(""),g.fields.map((f,i)=>f.k==="GiverSkin"?fieldHtml(Object.assign({},f,{label:"Your skin",note:"One page shows your hands."}),given[f.k],"s"+i):"").join(""));
     else if(name==="Names"){body.innerHTML=`<div class="panel stack st-card"><h1>${L(J(g,"Who's the star?","Who's it for?"),"¿Para quién es?")}</h1><p class="notice">${GL&&GL.fill?"Check the name, and add what only you know. Next you see it all in the book.":from?L(`${esc(from)} has paid for this book. `,`${esc(from)} ya pagó este libro. `):""}${GL&&GL.fill?"":L("Type the real names. Next you see them in the book, before any price or payment."+J(g," Save the full middle name for when somebody's in trouble.",""),"Escribe los nombres reales. Luego los ves en el libro, antes de cualquier precio o pago.")}</p>
       ${g.peek!=null?`<div class="book st-peek" id="st-peek" aria-hidden="true"></div>`:""}${g.trio?`<div class="fam-sw" id="st-fam"><p><b>${L("Who are the kids?","¿Quiénes son los niños?")}</b></p><div class="fam-row"></div><div class="fam-out"></div></div>`:""}<form class="fields" id="st-names" onsubmit="return false">${g.fields.map((f,i)=>fieldHtml(f,given[f.k],"s"+i)).join("")}</form>
       <div class="st-nav">${list?`<button type="button" class="btn ghost" data-st="back">Back</button>`:""}<button type="button" class="btn" data-st="next">${slots||spots&&!list||g.artUp?L("Next","Siguiente"):L("Show me the book","Muéstrame el libro")}</button></div>${ES||!window.HHEs||!HHEs.gifts[g.id]?"":`<p class="notice es-link"><a href="${location.pathname}?${(()=>{const q=new URLSearchParams(location.search);q.set("lang","es");return q;})()}" lang="es" hreflang="es">¿Lo quieres en español? Todo el libro en español, mismo precio.</a></p>`}</div>`;if(g.trio)trioSwitch(g,given,document.getElementById("st-fam"),document.getElementById("st-names"));peek();}

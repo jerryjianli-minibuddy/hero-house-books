@@ -50,16 +50,18 @@ const tan=y=>{y=cl(y,70,210);const i=Math.max(1,TANS.findIndex(t=>y>=t[0])),[a,A
 function tone(X,f){const S=f.s,l=[];for(const [dx,dy] of [[-.2,.1],[.2,.1],[-.15,.2],[.15,.2],[0,.02],[0,-.2]]){const r=Math.max(2,Math.round(.05*S)),a=X.getImageData(Math.round(f.x+dx*S)-r,Math.round(f.y+dy*S)-r,2*r,2*r).data;for(let i=0;i<a.length;i+=4)if(a[i+3])l.push([.3*a[i]+.59*a[i+1]+.11*a[i+2],0,[a[i],a[i+1],a[i+2]]]);}
   if(l.length<20)return {};l.sort((p,q)=>p[0]-q[0]);const n=l.slice(Math.round(l.length*.5),Math.round(l.length*.8))/* the lit half: no glasses, no hair, no shadow */,avg=i=>Math.round(n.reduce((s,v)=>s+v[2][i],0)/n.length),c=[avg(0),avg(1),avg(2)];return {tone:skin(c),neck:c};}
 /* the cut piece with its paper edge. on = the points that stay, f = {x, y, s: size of the face}, b = half as wide as the jaw */
-async function paper(X,on,w,h,f,b,egg,colors){const S=f.s;
+async function paper(X,on,w,h,f,b,egg,colors,long){const S=f.s;
   /* along the jaw the edge gets thinner and is gone before the chin: a white line over the neck looked like a cut (Jian, Dec 25) */
   const rim=(x,y)=>{const u=Math.abs(x-f.x)/b;return Math.max(cl(1-(y-f.y-(egg?.2:.02)*S)/(.2*S),0,1),cl((u-1.08)/.14,0,1));};
   const E=Math.max(4,.033*S),P=Math.ceil(E)+3,W=w+2*P,H=h+2*P,big=new Uint8Array(W*H);for(let y=0;y<h;y++)for(let x=0;x<w;x++)big[(y+P)*W+x+P]=on[y*w+x];
-  const out=far(big,W,H),inn=far(big.map(v=>1-v),W,H),src=X.getImageData(0,0,w,h).data,Q=sheet(W,H),D=Q.createImageData(W,H),o=D.data;let x0=W,x1=0,y0=H,y1=0;
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,d=big[i]?.5-inn[i]:out[i]-.5,e=E*rim(x-P,y-P),a=cl(e-d+.5,0,1);if(!a)continue;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
+  const out=far(big,W,H),inn=far(big.map(v=>1-v),W,H),src=X.getImageData(0,0,w,h).data;let x0=W,x1=0,y0=H,y1=0;
+  const draw=edge=>{const Q=sheet(W,H),D=Q.createImageData(W,H),o=D.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,d=big[i]?.5-inn[i]:out[i]-.5,e=E*edge(x-P,y-P),a=cl(e-d+.5,0,1);if(!a)continue;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
     let r=253,g=250,l=243;const px=x-P,py=y-P;if(px>=0&&py>=0&&px<w&&py<h){const j=(py*w+px)*4,t=cl(-2*e/E-d+.5,0,1)*src[j+3]/255;r+=(src[j]-r)*t;g+=(src[j+1]-g)*t;l+=(src[j+2]-l)*t;}
-    o[i*4]=r;o[i*4+1]=g;o[i*4+2]=l;o[i*4+3]=a*255;}
-  Q.putImageData(D,0,0);const nw=x1-x0+1,nh=y1-y0+1,F=sheet(nw,nh);F.drawImage(Q.canvas,-x0,-y0);
-  return {src:await new Promise(r=>F.canvas.toBlob(v=>r(URL.createObjectURL(v)),"image/png")),r:nw/nh,chin:Math.min(1,(f.y+.52*S+P-y0)/nh),mid:(f.x+P-x0)/nw,tall:nh/S,egg:egg||"",...colors};}
+    o[i*4]=r;o[i*4+1]=g;o[i*4+2]=l;o[i*4+3]=a*255;}Q.putImageData(D,0,0);return Q.canvas;};
+  const save=c=>{const F=sheet(x1-x0+1,y1-y0+1);F.drawImage(c,-x0,-y0);return new Promise(r=>F.canvas.toBlob(v=>r(URL.createObjectURL(v)),"image/png"));};
+  /* long hair lies on the sleeves: no edge there, or it wipes out the elbow. `back` has the edge all around, for hair that hangs behind the body */
+  const all=draw(rim),chin=f.y+.52*S,top=long&&draw((x,y)=>rim(x,y)*cl(1-(y-chin+.16*S)/(.16*S),0,1)),nw=x1-x0+1,nh=y1-y0+1;
+  return {src:await save(top||all),...(top?{back:await save(all)}:{}),r:nw/nh,chin:Math.min(1,(chin+P-y0)/nh),mid:(f.x+P-x0)/nw,tall:nh/S,egg:egg||"",...colors};}
 /* the face in an egg: x, y its middle, k how tall */
 function egg(X,w,h,x,y,k,why,colors){const on=new Uint8Array(w*h);for(let v=0;v<h;v++){const q=HHPhotos.egg((v-y)/k+.5)*k;if(q>0)for(let u=Math.max(0,Math.ceil(x-q));u<Math.min(w,x+q);u++)on[v*w+u]=1;}
   const S=k*.96/1.44;return paper(X,on,w,h,{x,y:y+.48*k-.52*S,s:S},.3*S,why,colors);}
@@ -119,7 +121,7 @@ async function make(url){
   let area=0,cutoff=0;for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(!on[i])continue;area++;if(px[(i-1)*4+3]<128||px[(i+1)*4+3]<128||px[(i-N)*4+3]<128||px[(i+N)*4+3]<128)cutoff++;}
   if(cutoff>.42*T)return oval("not all in the photo");if(area<.5*T*T)return oval("face not clear");
   if(bd){let y=N-1;while(y>chin&&!on[y*N+Math.round(cx)])y--;const r=await paper(g,on,N,N,Object.assign({},f,{y:f.y}),b,"",colors);return Object.assign(r,{fit});}
-  const r=await paper(g,on,N,N,f,b,"",colors);if(long&&(long[0]||long[1]))r.up=Math.min(1,r.chin+.03);return Object.assign(r,{fit});}
+  const lg=long&&(long[0]||long[1]),r=await paper(g,on,N,N,f,b,"",colors,lg);if(lg)r.up=Math.min(1,r.chin+.03);return Object.assign(r,{fit});}
 /* how a face measured from hairline to chin compares to the size everything else here is measured in */
 const SIZE=1.12;
 /* one after the other: the models take a second or two for each photo */

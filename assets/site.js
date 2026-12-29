@@ -524,10 +524,12 @@ function siblingVars(g,o){const n=Math.max(2,Math.min(5,g.sibSize||parseInt(o.Si
 /* the spreads of a ready-made story for this family (a spread marked n is only for that many children) */
 /* photoLast: the title page has the name in it and is page 1, and the family's photo stands on the last page. Saves two pages. */
 /* the preview of a book with photo spots shows its first pages as they print: the name page, then the photo page across from the title */
-const previewSpreads=(g,o)=>{const S=storySpreads(g,o);return !g.spots?S:g.sample.photoLast?[...S,[{ded:1},{html:""}]]:[[S[0][0],{cls:"os-name",html:`<p>${g.id==="step-over"?L("In memory of","En memoria de"):L("This book belongs to","Este libro es de")}</p><p class="nm">${o.Owner?"{Owner}":"{Kid}"}</p>${ageLine(o)}`}],[{ded:1},S[0][1]],...S.slice(1),...(g.end?[[{end:"photo"},{end:"words"}]]:[]),...(g.sample.back?[[Object.assign({shut:true},backPage(g))]]:[])];};
+/* titled (Jian, Dec 28: "I mean the left page, it should say something"): the title page is page 1, and the giver's message lies across from "This book belongs to" */
+const titled=g=>!!(g.spots&&g.sample.titled);
+const previewSpreads=(g,o)=>{const S=storySpreads(g,o),name={cls:"os-name",html:`<p>${g.id==="step-over"?L("In memory of","En memoria de"):L("This book belongs to","Este libro es de")}</p><p class="nm">${o.Owner?"{Owner}":"{Kid}"}</p>${ageLine(o)}`};return !g.spots?S:g.sample.photoLast?[...S,[{ded:1},{html:""}]]:[...(titled(g)?[S[0],[{ded:1},name]]:[[S[0][0],name],[{ded:1},S[0][1]]]),...S.slice(1),...(g.end?[[{end:"photo"},{end:"words"}]]:[]),...(g.sample.back?[[Object.assign({shut:true},backPage(g))]]:[])];};
 /* the book as it lies on the table (Jian, Dec 28: "This left page is the cover right? Then what's actually on the left page?"): closed, front cover up;
    then the inside of the cover, which the printer leaves white (help.lulu.com, "Hardcover endsheets"), across from page 1 */
-const wholeBook=(g,o)=>{const [first,...rest]=previewSpreads(g,o);return [[Object.assign({},first[0],{shut:"front"})],[{inside:true},first[1]],...rest];};
+const wholeBook=(g,o)=>{const [first,...rest]=previewSpreads(g,o);return [[Object.assign({},first[0],{shut:"front"})],/* nothing can be printed on the inside of the cover, so page 1 is shown alone */titled(g)?[Object.assign({},first[1],{shut:"page"})]:[{inside:true},first[1]],...rest];};
 /* the drawn back cover (Jian, Dec 28: "don't we need to design cover too? Front and back"): sample.back = a page with a picture, the words are g.back.
    In the sample it comes last and alone, as the closed book (Jian, Dec 28: "Can we see the back cover too?"): next to another page it read as one more inside page */
 const backPage=g=>Object.assign({at:"t",html:`<p class="bk-say">${ES&&g.backEs||g.back}</p>`},g.sample.back);
@@ -857,7 +859,7 @@ function book(el,g,given,opt){
   el.innerHTML=`<div class="spread" aria-live="polite"></div><div class="pager"><button type="button" data-p="-1">${L("Back","Atrás")}</button><span></span><button type="button" data-p="1">${L("Next","Siguiente")}</button></div><p class="notice"></p>`;
   const sp=el.querySelector(".spread"),lab=el.querySelector(".pager span"),[b,f]=el.querySelectorAll(".pager button"),note=el.querySelector(".notice");
   let o=V(g,given);
-  const lays=p=>storyLays(g,o,p,B),page=p=>p.inside?`<div class="page in-cov"><p>${L("Inside of the cover. Blank in the printed book.","Interior de la tapa. En blanco en el libro impreso.")}</p></div>`:M(storyPage(g,o,p,B)),inner=()=>n-1-(g.sample.back?1:0); /* the open pairs of pages, without the two covers */
+  const lays=p=>storyLays(g,o,p,B),page=p=>p.inside?`<div class="page in-cov"><p>${L("Inside of the cover. Blank in the printed book.","Interior de la tapa. En blanco en el libro impreso.")}</p></div>`:M(storyPage(g,o,p,B)),pre=titled(g)?1:0,inner=()=>n-1-pre-(g.sample.back?1:0); /* the open pairs of pages, without the two covers */
   if(g.sample.night)el.classList.add("bedtime","night-book");el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);(g.bed||g.tale||g.set==="jobs"||g.sibSize||g.sample.paper)&&el.classList.add("bk-"+g.id);["chalk","ink","tile","wall","tissue"].forEach(k=>el.classList.toggle(k+"-book",g.sample.look===k));el.classList.toggle("bleed-book",!!g.sample.bleed);el.classList.toggle("pen-book",g.sample.look==="pen");el.classList.toggle("paper-book",g.sample.look==="paper");
   /* phones show one page at a time (q counts single pages), and the page turns over from its left edge */
   let one=false,q=0,P=n*2;
@@ -865,15 +867,15 @@ function book(el,g,given,opt){
   const bare=coverBare(g,SP[0][0]),real=()=>{const c=sp.querySelector(".cv-real>div");if(c)c.style.transform=`scale(${c.parentElement.clientWidth/(8.74*96)})`;};let cv=null,now=given;
   new ResizeObserver(()=>{if(bare)real();if(fitNow)fitNow();}).observe(sp);let fitNow=null; /* a phone turned sideways: the words are measured again */
   if(bare){if(!window.HHSize)withSize().then(()=>{if(sp.isConnected&&!i)show();});}
-  function show(){const s=SP[i],front=s[0].shut==="front";el.dataset.at=i;(SP[i+1]||[]).filter(p=>!p.inside).forEach(p=>lays(p).forEach(u=>{new Image().src=u;}));if(g.parts){const m="bedtime night-book big-words day-book bleed-book pen-book paper-book ink-book chalk-book tile-book wall-book tissue-book".split(" ");el.classList.remove(...m,...[...el.classList].filter(c=>/^bk-/.test(c)));el.classList.add(...storyCls(g,s[1]||s[0]).split(" "));}sp.classList.toggle("one",one);sp.classList.toggle("shut",!!s[0].shut);sp.innerHTML=s[0].shut?`<div class="shut-bk${front?" front":""}">${front&&bare&&window.HHSize?`<div class="cv-real"><div>${M((cv=HHSize.cover(g,now,B)).html).replace("<h1 ",'<h1 role="heading" aria-level="3" ')}</div></div>`:page(s[0])}${front?"":'<i class="cb-logo" role="img" aria-label="Chimney Books"></i>'}</div>`:one?page(s[q%2]||s[0]):s.map(page).join("");
+  function show(){const s=SP[i],front=s[0].shut==="front",sole=s[0].shut==="page";el.dataset.at=i;(SP[i+1]||[]).filter(p=>!p.inside).forEach(p=>lays(p).forEach(u=>{new Image().src=u;}));if(g.parts){const m="bedtime night-book big-words day-book bleed-book pen-book paper-book ink-book chalk-book tile-book wall-book tissue-book".split(" ");el.classList.remove(...m,...[...el.classList].filter(c=>/^bk-/.test(c)));el.classList.add(...storyCls(g,s[1]||s[0]).split(" "));}sp.classList.toggle("one",one);sp.classList.toggle("shut",!!s[0].shut);sp.innerHTML=s[0].shut?`<div class="shut-bk${front?" front":sole?" sole":""}">${front&&bare&&window.HHSize?`<div class="cv-real"><div>${M((cv=HHSize.cover(g,now,B)).html).replace("<h1 ",'<h1 role="heading" aria-level="3" ')}</div></div>`:page(s[0])}${front||sole?"":'<i class="cb-logo" role="img" aria-label="Chimney Books"></i>'}</div>`:one?page(s[q%2]||s[0]):s.map(page).join("");
     /* measured again once the story font is in: the stand-in font is wider and would shrink the words for nothing */
     const fit=()=>{if(g.sample.night)storyFit(sp);pageFit(sp);const c=sp.querySelector(".cv-real>div");if(c&&cv){cv.fit(c);real();}};fitNow=fit;fit();if(document.fonts)document.fonts.ready.then(fit);
-    lab.textContent=front?L("Front cover","Portada"):s[0].shut?L("Back cover","Contraportada"):one?L(`Page ${q+1} of ${P}`,`Página ${q+1} de ${P}`):L(`Spread ${i} of ${inner()}`,`Páginas ${i} de ${inner()}`);
+    lab.textContent=front?L("Front cover","Portada"):sole?L("Page 1","Página 1"):s[0].shut?L("Back cover","Contraportada"):one?L(`Page ${q+1} of ${P}`,`Página ${q+1} de ${P}`):L(`Spread ${i-pre} of ${inner()}`,`Páginas ${i-pre} de ${inner()}`);
     b.disabled=one?q===0:i===0;f.disabled=one?q===P-1:i===n-1;
     /* on a book's own page the names and choices sit under the sample, so "above" becomes a link down to them */
     const cap=fill(g.sample.caption,o);
     note.innerHTML=opt?"":g.mine?esc(g.mine):(document.getElementById("mine")?cap.replace(/\babove\b/,'<a href="#mine">below</a>'):cap)+(artNote(g,o)?" "+esc(artNote(g,o)):"")+(g.sample.link?` <a href="${root}${g.sample.link[1].replace("../","")}">${esc(g.sample.link[0])}</a>`:"");
-    if(!opt&&g.sample.back)note.insertAdjacentHTML("beforeend",` <button type="button" class="linkish" data-cov>${s[0].shut&&!front?L("See the front cover","Ver la portada"):L("See the back cover","Ver la contraportada")}</button>`);}
+    if(!opt&&g.sample.back)note.insertAdjacentHTML("beforeend",` <button type="button" class="linkish" data-cov>${s[0].shut&&!front&&!sole?L("See the front cover","Ver la portada"):L("See the back cover","Ver la contraportada")}</button>`);}
   /* a click, tap or swipe turns the page over like paper, with a soft paper sound (keyboard arrows stay instant) */
   const cur=()=>[...sp.querySelectorAll(":scope > .page")];
   let rd=null; /* the voice that reads the sample aloud, for books that have one */
@@ -881,7 +883,7 @@ function book(el,g,given,opt){
     if(one){const r=Math.max(0,Math.min(P-1,q+d));if(r===q)return;q=r;i=q>>1;}else{const j=Math.max(0,Math.min(n-1,i+d));if(j===i)return;i=j;q=i*2;}
     show();if(rd)rd.turned();if(instant||!window.HHMotion)return;
     const ok=one?HHMotion.flip1(sp,old[0],cur()[0],fwd):HHMotion.flip(sp,old,cur(),fwd);if(!ok)HHMotion.turn(sp,fwd);else HHMotion.rustle&&HHMotion.rustle(rd&&rd.reading()?"":g.id);};
-  el.onclick=e=>{const p=e.target.closest("[data-p]");if(p)turn(+p.dataset.p);if(e.target.closest("[data-cov]"))turn(SP[i][0].shut&&i?-n:n);};
+  el.onclick=e=>{const p=e.target.closest("[data-p]");if(p)turn(+p.dataset.p);if(e.target.closest("[data-cov]"))turn(i===n-1?-n:n);};
   hhLater(()=>{if(window.HHMotion){HHMotion.turnGestures(sp,d=>turn(d));sp.style.cursor="pointer";if(HHMotion.soundButton&&!el.querySelector(".hb-sound"))el.querySelector(".pager").append(HHMotion.soundButton());if(HHMotion.fullButton&&!el.querySelector(".hb-full"))el.querySelector(".pager").append(HHMotion.fullButton(el));
     if(!opt&&!ES&&document.body.dataset.gift&&HHMotion.reader&&(rd=HHMotion.reader(el,g.id,{base:`${root}assets/voices/`,at:()=>i,total:()=>n,go:d=>turn(d,Math.abs(d)>1),named:()=>g.fields.every(f=>!f.def||o[f.k]===undefined||String(o[f.k])===String(V(g,{})[f.k]))}))){sp.after(rd.bar);rd.bar.prepend(rd.btn);}}});
   el.onkeydown=e=>{if(e.key==="ArrowRight")turn(1,true);if(e.key==="ArrowLeft")turn(-1,true);};
@@ -1623,7 +1625,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12290204`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12281821`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }
@@ -1668,7 +1670,7 @@ function gift(){
   <section class="stack" style="padding-top:20px"><h2>Why we made it</h2><p class="why">${esc(plain(fill(g.why,V(g,given))))}</p></section>
   <section class="stack-lg" id="how"><h2>How it's made</h2><ol class="how">${g.how.map(h=>`<li><b>${esc(h[0])}</b><span>${esc(h[1])}${h[1]==="A hardcover, made to order."&&g.tags.includes("kids")?J(g," Then somebody asks you to read it again.",""):""}</span></li>`).join("")}</ol><p class="notice">What we'll need from you: ${esc(g.time.needs)}.${J(g," That's the whole homework.","")}</p></section>
   <section class="stack"><h2>What's inside</h2><ul>${g.inside.map(x=>`<li>${esc(plain(fill(x,vars(g,given))))}</li>`).join("")}</ul></section>
-  ${ES?"":`<section class="hear-it" id="hear"><div class="stack"><h2>It can read itself</h2><p>There's a code on the first page. Scan it with any phone and an AI voice reads your whole book aloud, with your own names in it. You hear paper when it's time to turn the page. No app, and only someone holding the book has the code.${J(g," For the nights when you've read it four times already.","")}</p><p id="hear-try" hidden></p></div></section>`}
+  ${ES?"":`<section class="hear-it" id="hear"><div class="stack"><h2>It can read itself</h2><p>There's a code at the front of the book. Scan it with any phone and an AI voice reads your whole book aloud, with your own names in it. You hear paper when it's time to turn the page. No app, and only someone holding the book has the code.${J(g," For the nights when you've read it four times already.","")}</p><p id="hear-try" hidden></p></div></section>`}
   <section class="stack"><h2>Questions</h2><div class="faq">${g.faq.map(f=>`<details><summary>${esc(plain(fill(f[0],V(g,given))))}</summary><p>${esc(plain(fill(f[1],V(g,given))))}${f[2]?` <a href="${root}${f[2][1]}">${esc(f[2][0])}</a>`:""}</p></details>`).join("")}</div></section>
   <section class="stack-lg"><h2>${J(g,"While you're here","You might also like")}</h2><div class="cards">${others.map(card).join("")}</div>${turning(g)&&!ES?`<p><a class="h-link" href="${root}birthday-books.html">See the birthday books for every age, 1 to 10</a></p>`:""}</section></div>`;
   hearTry(g);

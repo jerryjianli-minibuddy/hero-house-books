@@ -6,7 +6,8 @@
 //   node tools/qc/qc.mjs gate <book id ...|--live> [--reviews dir]
 //     says whether a book is ready. A book passes only if every picture was looked at, nothing is open,
 //     and neither the pictures nor the words changed since. Exit code 0 = ready, 2 = not ready.
-//   node tools/qc/qc.mjs words <book id ...|--live> [--shots dir]
+//   node tools/qc/qc.mjs words <book id ...|--live> [--shots dir] [--covers]
+//     --covers: only the closed front cover on each book page (a few minutes for all books)
 //     opens the sample on the website (phone, narrow, desktop) and the print pages with normal, long and short names, sibling books with 2 to 5 children,
 //     and stops when words lie on something drawn (words-on-art.mjs), print over other words, are cut off, leave their page, or a picture isn't on its own page. "look" runs it, too.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
@@ -14,7 +15,7 @@ import {fileURLToPath} from 'node:url'; import {createRequire} from 'node:module
 import {wordLines,gradeLines,covers,HIDE,WIDE} from './words-on-art.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const argv=process.argv.slice(2),cmd=argv.shift(),opt={},ids=[];
-while(argv.length){const a=argv.shift();if(a==='--live')opt.live=true;else if(a.startsWith('--'))opt[a.slice(2)]=argv.shift();else ids.push(a);}
+while(argv.length){const a=argv.shift();if(a==='--live')opt.live=true;else if(a==='--covers')opt.covers=true;else if(a.startsWith('--'))opt[a.slice(2)]=argv.shift();else ids.push(a);}
 const REVIEWS=opt.reviews||'/mnt/project-files/qc/reviews';
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex').slice(0,16),bookDir=id=>path.join(ROOT,'assets/books',id);
 
@@ -97,13 +98,16 @@ async function words(g,b,U,shots){
   const id=g.id,stops=new Set(),fam=g.siblings&&!g.sibSize?[2,3,4,5]:[0],seen={site:0,print:0},no=noLayout(g);if(no)stops.add(no);
   const own=fs.existsSync(path.join(bookDir(id),'book.js'))&&!(g.sample&&g.sample.spreads.flat().some(p=>p.img)),page=path.join(ROOT,'gifts',id+'.html');let shot=0;
   for(const [n,a0] of Object.entries(nameSets(g)))for(const k of fam){const a=k?{...a0,SibCount:String(k)}:a0,who=`${n} names${k?`, ${k} children`:''}`,add=async(p,where,x,sel)=>{x.forEach(y=>stops.add(`${where} (${who}): ${y}`));if(shots&&x.length&&shot<40){fs.mkdirSync(shots,{recursive:true});await p.locator(sel).first().screenshot({path:path.join(shots,`${id}-${++shot}.png`)}).catch(()=>{});}};
-    if(fs.existsSync(page)){const p=await b.newPage({viewport:{width:1300,height:900},deviceScaleFactor:2});await p.goto(`${U}gifts/${id}.html?${new URLSearchParams({...a,...(g.draft?{draft:1}:{})})}`);await p.waitForSelector('.spread .page,.hb-spread .hb-pg',{timeout:15000}).catch(()=>{});
-      const kind=await p.evaluate(()=>document.querySelector('.hb-spread .hb-pg')?'hb':document.querySelector('.spread .page')?'st':'');if(!kind){stops.add('the sample on the website never opened');await p.close();continue;}
-      await p.addStyleTag({content:HIDE+' *{transition:none!important;animation:none!important}'});const sel=kind==='hb'?'.hb-spread':'.spread',q=kind==='hb'?'.hb-spread .hb-pg':'.spread .page',step=d=>p.evaluate(async([kind,d])=>{const e=document.querySelector(kind==='hb'?'.hb-stage':'.spread'),read=()=>{const x=document.querySelector(kind==='hb'?'.hb-count':'.pager span');return x?x.textContent:'';},was=read();e.dispatchEvent(new KeyboardEvent('keydown',{key:d>0?'ArrowRight':'ArrowLeft',bubbles:true}));await document.fonts.ready;await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)));return {moved:read()!==was,at:read()};},[kind,d]);
-      for(const w of [1300,575,390]){await p.setViewportSize({width:w,height:900});for(let i=0;i<80&&(await step(-1)).moved;i++);await p.waitForTimeout(120);let at=await p.evaluate(()=>(document.querySelector('.hb-count,.pager span')||{}).textContent);
-        for(let i=0;i<80;i++){const r=await p.evaluate(overlaps,q);seen.site++;if(n!=='short'&&w!==575)r.bad.push(...await onArt(p,q,sel,id,2));await add(p,`website ${w} wide, ${at}`,r.bad,sel);const s=await step(1);if(!s.moved)break;at=s.at;}}
+    if(fs.existsSync(page)){const p=await b.newPage({viewport:{width:1300,height:900},deviceScaleFactor:2});await p.goto(`${U}gifts/${id}.html?${new URLSearchParams({...a,...(g.draft?{draft:1}:{})})}`);await p.waitForSelector('.spread :is(.page,.cv-real),.hb-spread .hb-pg',{timeout:15000}).catch(()=>{});
+      const kind=await p.evaluate(()=>document.querySelector('.hb-spread .hb-pg')?'hb':document.querySelector('.spread :is(.page,.cv-real)')?'st':'');if(!kind){stops.add('the sample on the website never opened');await p.close();continue;}
+      await p.addStyleTag({content:HIDE+' *{transition:none!important;animation:none!important}'});const sel=kind==='hb'?'.hb-spread':'.spread',q=kind==='hb'?'.hb-spread .hb-pg':'.spread .page,.spread .cv-real',step=d=>p.evaluate(async([kind,d])=>{const e=document.querySelector(kind==='hb'?'.hb-stage':'.spread'),read=()=>{const x=document.querySelector(kind==='hb'?'.hb-count':'.pager span');return x?x.textContent:'';},was=read();e.dispatchEvent(new KeyboardEvent('keydown',{key:d>0?'ArrowRight':'ArrowLeft',bubbles:true}));await document.fonts.ready;await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)));return {moved:read()!==was,at:read()};},[kind,d]);
+      for(const w of opt.covers?[1300,390]:[1300,575,390]){await p.setViewportSize({width:w,height:900});if(!opt.covers)for(let i=0;i<80&&(await step(-1)).moved;i++);await p.waitForTimeout(120);
+        /* the closed front cover: it has a title, and the title keeps off the edge */
+        if(kind==='st'){await p.waitForFunction(()=>!document.querySelector('.shut-bk.front')||document.querySelector('.shut-bk.front').innerText.trim(),null,{timeout:6000}).catch(()=>{});const r=await p.evaluate(()=>{const e=document.querySelector('.shut-bk.front');if(!e)return '';const h=e.querySelector('.cv-real h1');if(!h)return e.querySelector('.wt,p,h4')?'':'the front cover has no title';const t=document.createRange();t.selectNodeContents(h);const b=t.getBoundingClientRect(),P=e.getBoundingClientRect();return b.top<P.top+P.height*.012||b.right>P.right-P.width*.02||b.left<P.left+P.width*.02?'the title on the front cover is too close to the edge':'';});if(r)await add(p,`website ${w} wide, front cover`,[r],sel);}
+        let at=await p.evaluate(()=>(document.querySelector('.hb-count,.pager span')||{}).textContent);
+        for(let i=0;i<80;i++){const r=await p.evaluate(overlaps,q);seen.site++;/* front covers a person has looked at: "front covers" in words-on-art.json */if(n!=='short'&&w!==575&&!((ACCEPTED['front covers']||{})[id]&&await p.evaluate(()=>!!document.querySelector('.shut-bk.front'))))r.bad.push(...await onArt(p,q,sel,id,2));await add(p,`website ${w} wide, ${at}`,r.bad,sel);if(opt.covers)break;const s=await step(1);if(!s.moved)break;at=s.at;}}
       await p.close();}
-    const p=await b.newPage({viewport:{width:1700,height:1000}});if(!own)await p.addInitScript(o=>{window.ORDER=o;},{book:id,qc:true,lang:'en',answers:a});
+    if(opt.covers)continue;const p=await b.newPage({viewport:{width:1700,height:1000}});if(!own)await p.addInitScript(o=>{window.ORDER=o;},{book:id,qc:true,lang:'en',answers:a});
     await p.goto(`${U}tools/print/${own?'print':'story-book'}.html?part=interior&book=${id}${own?'&'+new URLSearchParams({...a,...(g.draft?{draft:1}:{})}):''}`);await p.waitForFunction(own?`document.querySelector('.ppg')&&[...document.images].every(i=>i.complete)`:'window.__report',null,{timeout:60000}).catch(()=>{});await p.evaluate(()=>document.fonts.ready);if(own)await p.waitForFunction('window.__ready||window.__report',null,{timeout:30000}).catch(()=>{});/* the page fits its words after the letters are in */
     /* some pages shrink their words a moment after the letters are in: wait until nothing moves any more */
     for(let was='',i=0;i<20;i++){const now=await p.evaluate(()=>[...document.querySelectorAll('.ppg *')].map(e=>e.getBoundingClientRect().height|0).join());if(i>1&&now===was)break;was=now;await p.waitForTimeout(400);}

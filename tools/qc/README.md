@@ -17,6 +17,10 @@ A computer can't see a third arm or a missing ladle. "No problems" from `look` n
 
 The page around the book (layout, buttons, forms, prices) belongs to the weekly check of the whole site, not here.
 
+## The front cover on a book page
+
+A story book's sample opens with its closed front cover. If the first page has no words of its own, the site shows the printed cover (`cover` in `assets/size.js`, styles in `assets/cover.css`), so a change there changes the site and the print file together. `node tools/qc/qc.mjs words --live --covers` checks only these covers: a title is there, clear of the edge and of the drawing. Covers a person has looked at and accepted: "front covers" in `words-on-art.json`.
+
 ## The covers on the home page
 
 The big book at the top of the home page sets each title itself (`FACE` in `assets/motion.js`, `COVER` in `assets/inside.js`). After changing the cover of a book that stands there:

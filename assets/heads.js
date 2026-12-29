@@ -4,7 +4,7 @@
    The head is turned upright, then cut: hair, face, ears and a hat stay; neck, shoulders and hoods go. When that can't be done well (no face, a hood, from the side,
    a hand in front, two children cheek to cheek, a head that leaves the photo) it is the face in a clean egg instead: never a bad cut (Jian, Dec 25).
    A photo that was already fitted in the egg by the parent (HHPhotos.cropCanvas, crop.oval) is recognized by its plain corners.
-   HHHeads.find(image) -> {x, y, s}: the biggest face, in the photo's own points. HHHeads.get(url) -> {src, r: width / height, chin, mid: where the chin is, as shares, tall: height in face sizes, egg: why it is an egg, or "",
+   HHHeads.find(image) -> {x, y, s}: the biggest face, in the photo's own points. HHHeads.get(url) -> {src, r: width / height, chin, mid: where the chin is, as shares, tall: height in face sizes, map: where long hair is, egg: why it is an egg, or "",
    fit: where an egg would go, {x, y, s: width} as shares of the photo and a: how far the face is turned,
    tone: a color for the arms, neck: the face's own color, for the bit of neck under the chin}. */
 (function(){
@@ -61,7 +61,9 @@ async function paper(X,on,w,h,f,b,egg,colors,long){const S=f.s;
   const save=c=>{const F=sheet(x1-x0+1,y1-y0+1);F.drawImage(c,-x0,-y0);return new Promise(r=>F.canvas.toBlob(v=>r(URL.createObjectURL(v)),"image/png"));};
   /* long hair lies on the sleeves: no edge there, or it wipes out the elbow. `back` has the edge all around, for hair that hangs behind the body */
   const all=draw(rim),chin=f.y+.52*S,top=long&&draw((x,y)=>rim(x,y)*cl(1-(y-chin+.16*S)/(.16*S),0,1)),nw=x1-x0+1,nh=y1-y0+1;
-  return {src:await save(top||all),...(top?{back:await save(all)}:{}),r:nw/nh,chin:Math.min(1,(chin+P-y0)/nh),mid:(f.x+P-x0)/nw,tall:nh/S,egg:egg||"",...colors};}
+  /* a small map of long hair, 72 wide: site.js cuts off what a raised arm parts from the head */
+  const mw=72,mh=Math.round(72*nh/nw),map=long&&Array.from({length:mh},(_,y)=>Array.from({length:mw},(_,x)=>{const i=Math.round(y0+(y+.5)/mh*nh)*W+Math.round(x0+(x+.5)/mw*nw);return big[i]||out[i]<=E*.8?1:0;}).join("")).join("|");
+  return {src:await save(top||all),...(top?{back:await save(all),map}:{}),r:nw/nh,chin:Math.min(1,(chin+P-y0)/nh),mid:(f.x+P-x0)/nw,tall:nh/S,egg:egg||"",...colors};}
 /* the face in an egg: x, y its middle, k how tall */
 function egg(X,w,h,x,y,k,why,colors){const on=new Uint8Array(w*h);for(let v=0;v<h;v++){const q=HHPhotos.egg((v-y)/k+.5)*k;if(q>0)for(let u=Math.max(0,Math.ceil(x-q));u<Math.min(w,x+q);u++)on[v*w+u]=1;}
   const S=k*.96/1.44;return paper(X,on,w,h,{x,y:y+.48*k-.52*S,s:S},.3*S,why,colors);}
@@ -90,8 +92,13 @@ async function make(url){
   let sg;try{const q=sheet(256);q.fillStyle="#808080";q.fillRect(0,0,256,256);q.drawImage(g.canvas,0,0,256,256);sg=(await ask("seg",floats(q)))[0];}catch(e){return oval("no model");}
   /* 0 background, 1 hair, 2 neck and hands, 3 face, 4 clothes, 5 other things: hats, glasses. As shares that add up to 1 */
   const p=Array.from({length:6},()=>new Float32Array(65536));for(let i=0;i<65536;i++){let t=0,mx=-1e9;for(let k=0;k<6;k++)mx=Math.max(mx,sg[i*6+k]);for(let k=0;k<6;k++)t+=p[k][i]=Math.exp(sg[i*6+k]-mx);for(let k=0;k<6;k++)p[k][i]/=t;}
-  const at=(a,x,y)=>{const u=cl((x+.5)*256/N-.5,0,254.99),v=cl((y+.5)*256/N-.5,0,254.99),i=u|0,j=v|0,r=u-i,s=v-j,o=j*256+i;return (a[o]*(1-r)+a[o+1]*r)*(1-s)+(a[o+256]*(1-r)+a[o+257]*r)*s;};
+  /* a second, closer look at the hair on each side: only there does the model see the bit of room between the head and a pigtail, or a lawn between curls */
+  const near=async d=>{const n=1.7*T,X=cx+d*.62*T,Y=chin-.5*T,q=sheet(256);q.fillStyle="#808080";q.fillRect(0,0,256,256);q.drawImage(g.canvas,(n/2-X)*256/n,(n/2-Y)*256/n,N*256/n,N*256/n);const r=(await ask("seg",floats(q)))[0],o=p.map(()=>new Float32Array(65536));
+    for(let i=0;i<65536;i++){let t=0,m=-1e9;for(let k=0;k<6;k++)m=Math.max(m,r[i*6+k]);for(let k=0;k<6;k++)t+=o[k][i]=Math.exp(r[i*6+k]-m);for(let k=0;k<6;k++)o[k][i]/=t;}p.forEach((a,k)=>{a[d<0?"l":"r"]={a:o[k],x:X-n/2,y:Y-n/2,n};});};
+  const get=(a,u,v)=>{u=cl(u*256-.5,0,254.99);v=cl(v*256-.5,0,254.99);const i=u|0,j=v|0,r=u-i,s=v-j,o=j*256+i;return (a[o]*(1-r)+a[o+1]*r)*(1-s)+(a[o+256]*(1-r)+a[o+257]*r)*s;};
+  const at=(a,x,y)=>{const v=get(a,(x+.5)/N,(y+.5)/N),c=x<cx?a.l:a.r;if(!c)return v;const e=(x+.5-c.x)/c.n,f=(y+.5-c.y)/c.n,w=cl(Math.min(e,f,1-e,1-f)/.08,0,1)*cl((Math.abs(x-cx)/T-.3)/.08,0,1);return w?v*(1-w)+w*get(c.a,e,f):v;};
   const part=(x0,x1,y0,y1,...ks)=>{let t=0,n=0;for(let y=y0;y<y1;y+=4)for(let x=x0;x<x1;x+=4){n++;for(const k of ks)t+=at(p[k],x,y);}return n?t/n:0;};
+  for(const d of [-1,1])if(part(Math.round(cx+Math.min(d*.5,d*.95)*T),Math.round(cx+Math.max(d*.5,d*.95)*T),Math.round(Math.max(0,brow)),Math.round(Math.min(N,chin+.3*T)),1)>.1)try{await near(d);}catch(e){}
   /* a hat sits on top; a hood or a scarf also runs down past the eyes */
   const top=part(cx-.3*T,cx+.3*T,L[10][1]-.3*T,L[10][1]-.05*T,4,5),side=Math.max(part(xl-.2*T,xl-.04*T,eye,L[1][1],4,5),part(xr+.04*T,xr+.2*T,eye,L[1][1],4,5));if(top>.35&&side>.45)return oval("hood");
   {let wide=0;for(let y=Math.round(brow-.5*T);y<brow-.05*T;y+=6){let a=N,b=0;/* only cloth that touches the head: arms that are up beside it, with a bit of the room between, are no hood */if(y>0)for(const d of [-4,4])for(let x=cx,gap=0;x>=0&&x<N&&gap<.07*T;x+=d){if(at(p[0],x,y)>.5){gap+=4;continue;}gap=0;if(at(p[4],x,y)+at(p[5],x,y)>.5){a=Math.min(a,x);b=Math.max(b,x);}}wide=Math.max(wide,b-a);}wide/=xr-xl;/* hair shows in front of a hood, never in front of a cap */if(wide>1.75||wide>1.1&&top<.2||side>.75||Math.min(part(xl-.12*T,xl,eye,mouth,4,5),part(xr,xr+.12*T,eye,mouth,4,5))>.42)return oval("hood");}/* the last one: a headscarf, never cut into a cap */
@@ -100,7 +107,7 @@ async function make(url){
   let hid=0,skin=0,all=0,beard=0,bn=0;for(let y=0;y<N;y+=3)for(let x=0;x<N;x+=3)if(poly[y*N+x]){all++;const a=at(p[2],x,y)+at(p[4],x,y)+at(p[0],x,y);if(y<chin-.08*T){hid+=a;}skin+=at(p[3],x,y);if(y>mouth+.1*T){bn++;beard+=at(p[1],x,y);}}
   if(hid/all>.085)return oval("something in front");if(skin/all<.45)return oval("face not clear");const bd=beard/Math.max(1,bn)>.3;
   const s=new Float32Array(N*N);let wl=0,wr=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;/* nobody's head is wider or taller than this: what lies outside is a neighbor's */
-    if(px[i*4+3]<128||Math.hypot((x-cx)/(1.02*T),(y-chin+.72*T)/(1.2*T))>1)continue;const hat=Math.abs(x-cx)<.68*T?cl((brow+.12*T-y)/(.08*T),0,1):0,v=at(p[1],x,y)+at(p[3],x,y)+hat*(at(p[4],x,y)+at(p[5],x,y));s[i]=poly[i]?Math.max(v,y<chin-.06*T?1:v):v;
+    if(px[i*4+3]<128||Math.hypot((x-cx)/(1.02*T),(y-chin+.72*T)/(1.2*T))>1)continue;const hat=Math.abs(x-cx)<.68*T?cl((brow+.12*T-y)/(.08*T),0,1):0,v=at(p[1],x,y)+at(p[3],x,y)+hat*(at(p[4],x,y)+at(p[5],x,y));/* loose hair with the room shining through stays out */s[i]=poly[i]?Math.max(v,y<chin-.06*T?1:v):v-.12;
     if(y>brow&&y<mouth&&v>.5){wl=Math.max(wl,cx-x);wr=Math.max(wr,x-cx);}}
   /* below the eyes the hair gets shorter toward the chin in one round line, like a bob: no square ends, no strands over the shirt */
   const mass=d=>part(cx+Math.min(d*.3,d*.85)*T,cx+Math.max(d*.3,d*.85)*T,chin+.06*T,Math.min(N,chin+.36*T),1),long=!bd&&[mass(-1)>.22,mass(1)>.22],end=u=>{const v=Math.abs(u)/T;return chin+(.34-1.5*Math.max(0,v-.5)**2-1.1*Math.max(0,.42-v)**2)*T;};
@@ -111,10 +118,15 @@ async function make(url){
   let on=box(box(s,N,N,Math.round(.012*T)),N,N,Math.round(.012*T)).map(v=>v>.5?1:0);
   /* nothing thinner than a finger, no notch narrower than one, no holes, and only the piece the face is in */
   const R=.045*T,shrink=(a,r)=>far(a.map(v=>1-v),N,N).map(v=>v>r?1:0),grow=(a,r)=>far(a,N,N).map(v=>v<=r+.5?1:0);on=shrink(grow(on,.03*T),.03*T);on=grow(shrink(on,R),R);
+  /* a calm line around the hair, no spikes and nicks */
+  {const r=Math.round(.028*T),q=box(box(Float32Array.from(on),N,N,r),N,N,r);on=on.map((v,i)=>poly[i]&&i/N<chin-.06*T?v:q[i]>.5?1:0);}
   on=flood(on,N,N,[Math.round(L[1][1])*N+Math.round(L[1][0])]);{const off=on.map(v=>1-v),e=[];for(let i=0;i<N;i++)e.push(i,(N-1)*N+i,i*N,i*N+N-1);const o=flood(off,N,N,e);
     /* a bit of the room that shows between the head and a pigtail stays open */
-    const seen=Uint8Array.from(o);for(let i=0;i<off.length;i++)if(off[i]&&!seen[i]){const l=[i];seen[i]=1;let b=0;for(let k=0;k<l.length;k++){const j=l[k],x=j%N;b+=at(p[0],x,j/N|0);for(const q of [x?j-1:-1,x<N-1?j+1:-1,j-N,j+N])if(q>=0&&q<off.length&&off[q]&&!seen[q]){seen[q]=1;l.push(q);}}if(l.length>.0015*T*T&&b/l.length>.55)for(const j of l)o[j]=1;}
+    const seen=Uint8Array.from(o);for(let i=0;i<off.length;i++)if(off[i]&&!seen[i]){const l=[i];seen[i]=1;let b=0;for(let k=0;k<l.length;k++){const j=l[k],x=j%N;b+=at(p[0],x,j/N|0);for(const q of [x?j-1:-1,x<N-1?j+1:-1,j-N,j+N])if(q>=0&&q<off.length&&off[q]&&!seen[q]){seen[q]=1;l.push(q);}}if(l.length>.005*T*T&&b/l.length>.55)for(const j of l)o[j]=1;}
     on=o.map(v=>1-v);}
+  /* the line itself lies a hair inside, and lawn along it is peeled off: a green line showed on dark jaws */
+  {on=shrink(on,.007*T);const d=g.getImageData(0,0,N,N).data;for(let k=0;k<.05*T;k++){const e=[];for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x,G=d[i*4+1];if(on[i]&&G>d[i*4]+3&&G>d[i*4+2]+3&&!(on[i-1]&&on[i+1]&&on[i-N]&&on[i+N]))e.push(i);}if(!e.length)break;for(const i of e)on[i]=0;}
+    const r=Math.round(.012*T),q=box(Float32Array.from(on),N,N,r);on=flood(on.map((v,i)=>q[i]>.5?1:0),N,N,[Math.round(L[1][1])*N+Math.round(L[1][0])]);}
   /* hair and cheeks in front of a lawn take its color along their edge */
   {const inn=far(on.map(v=>1-v),N,N),I=g.getImageData(0,0,N,N),d=I.data;for(let i=0;i<on.length;i++)if(on[i]&&inn[i]<.09*T){const x=i%N,y=i/N|0,r=d[i*4],b=d[i*4+2],m=Math.max(r*.93,b);if(d[i*4+1]>m&&at(p[1],x,y)+at(p[3],x,y)+at(p[0],x,y)>.6)d[i*4+1]=m;}g.putImageData(I,0,0);}
   /* does the head run out of the photo? A short bit is fine under the paper edge */

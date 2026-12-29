@@ -112,7 +112,7 @@ def basket():
     r = room('bassinet'); N = r.width / 900; box = [round(v * N) for v in (985, 125, 1740, 880)]; box = [box[0] - round(906 * N), box[1], box[2] - round(906 * N), box[3]]; n = round(47 * U)
     im = r.crop(box).resize((n, n), Image.LANCZOS); f = im.convert('RGBA'); k = 755; s = 4; m = Image.new('L', (n * s, n * s), 0); g = n * s / k
     rim = [(42, 328), (60, 352), (100, 376), (160, 396), (240, 408), (330, 413), (375, 414), (430, 412), (520, 404), (600, 390), (660, 370), (696, 346), (712, 326)]
-    ImageDraw.Draw(m).polygon([(x * g, y * g) for x, y in rim + [(755, 326), (755, 755), (0, 755), (0, 328)]], fill=255); f.putalpha(m.resize((n, n), Image.LANCZOS)); e = opening(47, 47).resize((n, n)); im = im.convert('RGBA'); im.alpha_composite(e); f.alpha_composite(e); save(rounded(im), 'win-first'); save(f, 'win-first-fr')
+    ImageDraw.Draw(m).polygon([(x * g, y * g) for x, y in rim + [(755, 326), (755, 755), (0, 755), (0, 328)]], fill=255); f.putalpha(m.resize((n, n), Image.LANCZOS)); e = opening(47, 47).resize((n, n)); im = im.convert('RGBA'); im.alpha_composite(e); f.alpha_composite(e); save(rounded(im), 'win-first'); f = Image.fromarray(np.dstack([np.asarray(f)[..., :3], np.minimum(np.asarray(f)[..., 3], np.asarray(rounded(im))[..., 3])])); save(f, 'win-first-fr')
 basket()
 window('win-lie', 56, 56, 'blanket'); window('win-a', 56, 56, 'room-low', .1); window('win-b', 62, 62, 'room-low', .8); window('win-eat', 66, 66, 'room-low', .33); window('win-move', 71, 71, 'room-low', .55); window('win-hold', 71, 71, 'room-low', 1); window('win-now', 84, 71.5, 'room-low', 1)  # whoever stands holds on to the armchair
 def wood(im):
@@ -158,14 +158,15 @@ AT = {'first': at('swaddle', 49.6, 79.3, 30), 'lie': at('swaddle', 45, 81, 42), 
   'b': {n: at(n, 45, 84, 51) for n in ('sit', 'wave', 'clap')},
   'move': {'crawl': at('crawl', 48.5, 83, 55), 'tummy': at('tummy', 48.5, 83.5, 52), 'sit': at('sit', 48.5, 83, 56), 'stand': at('stand', 58, 85.6, 60), 'carried': f"kid-carried {83.4 - (lambda H, k: H * (k['asp'] - k['foot'] / 100 - (k['kid'][0] + k['kid'][2]) / 200))(62 / (1 - 2 * KP['carried']['foot'] / 100), KP['carried']):.1f} 82.5 62"}}
 
-def child(page, name, pose, x, y, h, over=None, flip=False):
+def child(page, name, pose, x, y, h, over=None, flip=False, front=None):
     im, KIDS[name], up = lay(page, f'{KID}/{pose}.png', x * U, y * U, h * U, flip=flip, big=BIG)
     if over: im.alpha_composite(over)
     save(im, name)
+    if front: up = up or Image.new('RGBA', im.size); up.alpha_composite(front)  # who stands in front of long hair
     if up: save(up, name + '-top')
 # the cover: the baby comes toward the two mice
 fr = cover(True); r = room('room-low'); q = r.height; b = r.crop((round((r.width - q) * .52), 0, round((r.width - q) * .52) + q, q)).resize((round(C['w'] * U), round(C['w'] * U)), Image.LANCZOS)
-p = Image.new('RGBA', (PX, PX), (60, 30, 30, 255)); p.paste(b, (round(C['x'] * U), round(C['y'] * U) - b.height)); child(p, 'cover', 'crawl', 52, 83, 33, over=fr)
+p = Image.new('RGBA', (PX, PX), (60, 30, 30, 255)); p.paste(b, (round(C['x'] * U), round(C['y'] * U) - b.height)); m = Image.new('RGBA', (PX, PX)); put(m, get('backs'), 10.5, 89, 33); child(p, 'cover', 'crawl', 52, 83, 33, over=fr, front=m)
 # the face under the couch: the largest baby in the book, on the right page, with the two mice in front
 g = get('gap-fr').resize((PX * 2, PX), Image.LANCZOS); r = room('room-low'); r = r.crop((0, round(r.height * .09), round(r.width * .91), r.height)).resize((PX * 2, PX), Image.LANCZOS).convert('RGBA')
 # on the tummy, propped on the arms, so the collar is right under the chin and a photo from the front sits straight on the neck

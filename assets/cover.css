@@ -97,3 +97,6 @@
 .cv.bk-youre-welcome .back.drawn p.m{right:1.18in!important}/* in front of the drawn wall, not across its edge */
 .cv.bk-true-kid .back.drawn .cb-logo{color:#17262e}/* on the light studio floor */
 .cv.bk-museum .back.drawn{color:#26334d}.cv.bk-museum .back.drawn .say p{font-family:"Source Serif 4",serif;font-size:.23in}/* dark words and logo on the cream wall */
+/* First Everything: the baby's face in the round opening of the hood */
+.cv .cv-art .hd-op{position:absolute;box-sizing:border-box;margin:0;padding:0;border:.03in solid #24160f;border-radius:50%;overflow:hidden;background:#fffdf7}.cv .cv-art .hd-op img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.cv.bk-first-everything .front .cv-art{left:0;width:100%;height:100%;transform:none}.cv.bk-first-everything{background:#bfe0ee;color:#23402b}.cv.bk-first-everything :is(.back,.sp){background:#bfe0ee;color:#23402b}.cv.bk-first-everything .front h1{color:#1f5a34;text-shadow:none;top:1.02in!important;font-weight:600;letter-spacing:-.02em}.cv.bk-first-everything .back.drawn .say p{font:500 .3in/1.35 "Fraunces",var(--display);color:#23402b}

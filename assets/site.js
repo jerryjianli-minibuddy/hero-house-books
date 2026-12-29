@@ -303,7 +303,7 @@ function vars(g,given){
     const K=esc(o.Kid),names=String(o.Help||"").split(/\s*[,;\n]\s*|\s+and\s+|\s*&\s*/).map(x=>x.trim()).filter(Boolean).slice(0,6);
     Object.assign(o,gp(),{KID:o.Kid.toUpperCase(),TitleFit:Math.max(...o.Kid.split(" ").map(w=>w.length))>9?"s1":"",KidFit:o.Kid.length>12?"s2":o.Kid.length>8?"s1":"",Credits:`<dl>${[[K.toUpperCase(),K],["STUNTS",K],["SNACKS",K],...(names.length?[["HELP",names.map(esc).join("<br>")]]:[]),["WIND","Forty hamsters"],["DRAGON","Keith"],["TIME TO MAKE","Ten years"],["VOLCANO","Not needed"]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`});}
   /* The Museum of {Kid}: the sign, what the guide says, and what the bat asks in room two, for each thing the family picked */
-  if(g.id==="museum"){const T={"A sport, a goal, a big game":["{KID} IN THE MUD","This is from the Muddy Period. In those days the knees were never clean.","Never?","Once. Nobody knows how.","ball"],
+  if(g.id==="museum"){const T={"A sport, a goal, a big game":["{KID} AND THE BALL","This is from the Ball Period. In those days every lamp was nervous.","Every lamp?","There are fewer now.","ball"],
         "Baking or cooking":["{KID} IN THE KITCHEN","Here {Kid} has made something to eat. We still don't know what it was.","Where is it now?","They found one plate.","whisk"],
         "A friend":["{KID} AND FRIEND","{Kid} and a friend. We asked them what was so funny. They told us, and then they couldn't stop.","Was it funny?","They said you had to be there.","hats"],
         "Riding a bike or a scooter":["{KID} ON WHEELS","Notice the wheels. In those days people went to the corner and back all day long.","What was at the corner?","The corner.","wheel"],
@@ -311,7 +311,7 @@ function vars(g,given){
         "Reading a long book":["{KID} WITH BOOK","{Kid} read this by flashlight. Everybody in the house believed it was dark in there.","Did anybody find out?","Everybody.","book"],
         "Music":["{KID}, LOUD","{Kid} played this every day until it was right. The neighbors know it by heart, too.","Do they like it?","They do now.","recorder"],
         "Being in a show":["{KID} ON STAGE","Here {Kid} is on a stage. {Kid} knew every word. So did the front row, by then.","Who's in the front row?","Family. You can tell by the phones.","curtain"],
-        "Drawing or making things":["{KID} AND ALL THE TAPE","This took {Kid} a whole Sunday and all the tape in the house.","What is it?","It's finished.","tape"],
+        "Drawing or making things":["{KID} AND ALL THE PAINT","This took {Kid} a whole Sunday and all the paint in the house.","What is it?","It's finished.","tape"],
         "A pet":["{KID} WITH ANIMAL","{Kid} and an animal. We believe the animal was in charge.","What makes you think so?","Look who brings the food.","leash"],
         "A new baby":["{KID} AND SOMEBODY SMALL","This is very small and very loud. We keep it in a separate room.","May I hold it?","Sit down first.","rattle"],
         "A big trip":["{KID}, FAR FROM HOME","{Kid} traveled a very long way to stand in front of this. Then {Kid} asked for a snack.","Did {Kid} get one?","Three. We have the wrappers.","suitcase"],
@@ -790,7 +790,7 @@ const kidFace=(g,base)=>{const P=window.HHPhotos,p=P&&P.get("front");if(p)return
 const kidTone=d=>{if(!d||!d.tone||!d.neck||d.lit)return d;const t=d.tone.match(/\d+/g).map((v,i)=>(+v+d.neck[i])/2),y=.3*t[0]+.59*t[1]+.11*t[2],f=Math.min(1.14,Math.max(1.03,1.14-(y-150)*.0024)),c=t.map(v=>v*f),/* red cheeks make red hands: a drawn hand is as red as skin that light usually is */red=.7*Math.max(0,c[0]-c[1]-Math.min(54,Math.max(30,54-(y*f-145)*.42)));return Object.assign({},d,{lit:true,tone:`rgb(${[c[0],c[1]+red,c[2]+.6*red].map(v=>Math.min(250,Math.round(v))).join()})`});};
 const kidSkin=(d,b,W)=>{const t=d&&d.tone||"#e9bb95";if(!d||!d.neck)return `background:${t}`;const n=k=>`rgb(${d.neck.map(v=>Math.round(v*k)).join()})`,w=b[2]-b[0],h=b[3]-b[1];return `background:radial-gradient(ellipse ${(w*.62/W).toFixed(2)}% ${(h*.3).toFixed(2)}% at ${((b[0]+b[2])/2/W).toFixed(2)}% ${(b[3]+h*.05).toFixed(2)}%,${n(.7)} 12%,${n(.88)} 48%,${t} 100%)`;};
 const kidSpot=(d,b,W)=>{const e=b[3]-b[1],mid=(b[0]+b[2])/2,k=b[4]||1.42;if(!d||!d.src){const h=e*k*1.02,w=h/1.26;return `left:${((mid-w/2)/W).toFixed(2)}%;top:${(b[3]+e*.05-h).toFixed(2)}%;width:${(w/W).toFixed(2)}%;height:${h.toFixed(2)}%`;}
-  let h=e*k*Math.min(1.75,.88*d.tall);h*=Math.min(1,e*k*1.24/(h*d.r));const w=h*d.r;return `left:${((mid-w*d.mid)/W).toFixed(2)}%;top:${(b[3]+e*.07-h*d.chin).toFixed(2)}%;width:${(w/W).toFixed(2)}%;height:${h.toFixed(2)}%`;};
+  const up=d.up||1;/* long hair hangs below the chin: only the head itself is measured */let h=e*k*Math.min(1.75,.88*d.tall*up)/up;h*=Math.min(1,e*k*1.24/(h*d.r));const w=h*d.r;return `left:${((mid-w*d.mid)/W).toFixed(2)}%;top:${(b[3]+e*.07-h*d.chin).toFixed(2)}%;width:${(w/W).toFixed(2)}%;height:${h.toFixed(2)}%`;};
 const KDEGG=`<svg viewBox="0 0 100 126" aria-hidden="true"><path class="e" d="M50 3C76 3 97 36 97 70c0 32-21 53-47 53S3 102 3 70C3 36 24 3 50 3Z"/><g class="c"><path d="M30 52h9l5-8h12l5 8h9a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V58a6 6 0 0 1 6-6Z"/><path class="p" d="M50 59v20M40 69h20"/></g></svg>`;
 function kidLay(g,p,base,o){if(!p.kid||p.kidFor&&(o||{})[p.kidFor[0]]!==p.kidFor[1])return ["",""];const d=kidFace(g,base),W=p.asp||(p.wide?2:1),b=p.kid,at=`data-kd="${b.join()}|${W}"`,pr=!!window.HHPrintRun;if(d&&d.wait)kidLater();
   const inn=d&&d.src?`<img src="${d.src}" alt="">`:KDEGG,cls=`kd-hd${p.kidUnder?" kd-under":""}${d&&d.src?"":" kd-open"}${d&&d.wait?" wait":""}`,st=`style="${kidSpot(d,b,W)}"`;
@@ -1623,7 +1623,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12281557`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12281743`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

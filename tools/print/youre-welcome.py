@@ -63,9 +63,10 @@ def page(name, color, items, before=None):
     save(p, name)
 
 KIDS = {}
-def child(p, name, pose, x, y, h, after=(), flip=False, big=1.18):
+def child(p, name, pose, x, y, h, after=(), flip=False, big=1.18, over=None, **more):
     """the child on the finished page p: x = the middle of the egg, y = the soles, h = head to shoe, in 800ths. White edge around the body only: the cut-out head brings its own"""
-    im, meta, top_ = lay(p, f'{KID}/{pose}.png', x * K, y * K, h * K, rim=7 * K, flip=flip, big=big)
+    im, meta, top_ = lay(p, f'{KID}/{pose}.png', x * K, y * K, h * K, rim=7 * K, flip=flip, big=big, **more)
+    if over: im.alpha_composite(over)
     for s_ in after: sticker(im, *s_)
     im.save(f'{OUT}/{name}.webp', quality=88, method=4); KIDS[name] = meta
     if top_: top_.save(f'{OUT}/{name}-top.webp', quality=88, method=4)
@@ -76,7 +77,7 @@ def ground(color, items, before=None):
     return p
 
 # the cover's outer 60 fold around the board, and the bottom edge folds at 740, so its monsters stay 90 away from the sides and end at 716
-child(ground(ORANGE, [('side', 520, 300, 148, False, 3), ('proud', 86, 544, 138), ('boss', 78, 392, 150, True), ('peep', 535, 548, 145), ('jump', 236, 610, 96)]), 'cover', 'proud', 400, 705, 410, big=1.12)
+child(ground(ORANGE, [('lookup', 562, 385, 122), ('proud', 86, 544, 138), ('boss', 78, 392, 150, True), ('peep', 535, 548, 145), ('jump', 236, 610, 96)]), 'cover', 'proud', 400, 705, 410, big=1.12)
 def through(p, box):
     """a drawn wall or ceiling line runs on behind a hand: the white rim of the sticker doesn't cut it, only the figure itself does"""
     x0, y0, x1, y1 = [round(v * K) for v in box]; q = p.crop((x0, y0, x1, y1)).convert('RGB'); r, g, b = q.split(); span = ImageChops.subtract(ImageChops.lighter(ImageChops.lighter(r, g), b), ImageChops.darker(ImageChops.darker(r, g), b)); m = span.point(lambda v: max(0, min(255, (58 - v) * 12)))
@@ -84,38 +85,57 @@ def through(p, box):
 p = flat(SKY); d = ImageDraw.Draw(p); d.rectangle((718 * K, 0, PX, PX), fill='#fff8ea'); d.rectangle((714 * K, 0, 719 * K, PX), fill='#2a2320')
 for s in [('bow', 40, 70, 280), ('list', 335, 50, 245), ('fshrug', 60, 440, 262), ('wavepip', 375, 462, 166), ('side', 572, 290, 194, True)]: sticker(p, *s)
 through(p, (714, 270, 719, 690)); save(p, 'p1')
-p = flat(YELLOW); d = ImageDraw.Draw(p); d.rectangle((0, 0, PX, round(74 * K) - 1), fill='#fff8ea'); d.rectangle((0, round(74 * K), PX, round(80 * K) - 1), fill='#2a2320'); sticker(p, 'ceil', 70, 62, 390); through(p, (45, 74, 485, 80)); child(p, 'p2', 'tall', 610, 712, 520, flip=True)
+p = flat(YELLOW); d = ImageDraw.Draw(p); d.rectangle((0, 0, PX, round(74 * K) - 1), fill='#fff8ea'); d.rectangle((0, round(74 * K), PX, round(80 * K) - 1), fill='#2a2320'); sticker(p, 'ceil', 70, 62, 390); through(p, (45, 74, 485, 80)); child(p, 'p2', 'tall', 560, 712, 500, flip=True)
 # the back cover: Lou leans in from behind a wall, the others have come along. The logo stands at 508 to 610, 610 to 670, so nobody is there. The outer 60 fold around the board
 p = flat(ORANGE); d = ImageDraw.Draw(p); d.rectangle((664 * K, 0, PX, PX), fill='#fff8ea'); d.rectangle((660 * K, 0, 665 * K, PX), fill='#2a2320')
 for s in [('side', 522, 262, 190, True), ('peep', 98, 186, 128), ('boss', 84, 352, 165, True), ('proud', 96, 540, 140), ('jump', 412, 622, 92)]: sticker(p, *s)
 through(p, (660, 240, 665, 660)); child(p, 'back', 'wave-right', 360, 715, 380)
 page('t3', GREEN, [('late', 420, 500, 290)])
 photo('p3', GREEN, (120, 60, 560, 620, 16, -1.5), [('whistle', 28, 520, 212), ('jump', 562, 540, 196, False, -6)])
-for n, pose in (('p3', 'jump'), ('p3-bike', 'bike')): child(ground(GREEN, [('boss', 50, 120, 215, True), ('jump', 590, 90, 160)]), n, pose, 400, 695, 505)
+child(ground(GREEN, [('boss', 50, 120, 215, True), ('jump', 590, 90, 160)]), 'p3', 'jump', 400, 695, 505)
+# off the bike, so the helmet may hang on the handlebar: the child stands in front of it (bike-alone: the drawn bike without its rider)
+child(ground(GREEN, [('boss', 40, 100, 200, True), ('jump', 610, 80, 150), ('bike-alone', 170, 395, 440)]), 'p3-bike', 'proud', 385, 705, 505)
 photo('p4', SKY, (70, 70, 560, 620, 16, 1.5), [('side', 575, 190, 186, False, 1.5), ('boss', 28, 560, 212, True)])
 child(ground(SKY, [('lookup', 590, 330, 150), ('whistle', 45, 460, 215, True)]), 'p4', 'stool', 400, 700, 545)
 page('t4', SKY, [('hat', 60, 480, 240), ('bow', 300, 490, 250), ('hide', 565, 510, 200)])
 def puddles(d):
     """under each dripping shoe, drawn like the stickers: white rim, ink line, a light"""
-    for cx, cy in ((116, 640), (404, 640)):
+    for cx, cy in ((106, 590),):
         for grow, c in ((13, '#ffffff'), (5, '#1b1a1f'), (0, '#8fd3e8')): d.ellipse(((cx - 44 - grow) * K, (cy - 17 - grow) * K, (cx + 44 + grow) * K, (cy + 17 + grow) * K), fill=c)
         d.arc(((cx - 31) * K, (cy - 9) * K, (cx + 28) * K, (cy + 12) * K), 185, 265, fill='#ffffff', width=max(1, round(3 * K)))
 def smooth(draw, color):
     """drawn at four times the size, so round lines have no steps"""
     global K; k = K; K = k * 4; big = Image.new('RGBA', (PX * 4, PX * 4), color); draw(ImageDraw.Draw(big)); K = k; return big.resize((PX, PX), Image.LANCZOS)
-p = smooth(puddles, ORANGE); sticker(p, 'shoes', 60, 268, 400); child(p, 'p5', 'small-shoe', 608, 690, 450)
+p = smooth(puddles, ORANGE); sticker(p, 'one-shoe', 60, 388, 290); child(p, 'p5', 'small-shoe', 560, 700, 520)
 page('t6', LILAC, [('full', 200, 480, 470)])
 photo('p6', LILAC, (130, 95, 550, 550, 16, 1.5), [('peep', 28, 540, 194), ('me', 596, 520, 175)])
 for n, pose in (('p6', 'fork'), ('p6-soup', 'bowl')): child(ground(LILAC, [('peep', 45, 380, 240), ('me', 600, 500, 160)]), n, pose, 440, 695, 510)
 photo('p7', PINK, (50, 80, 520, 600, 16, -1.5), [('rope', 548, 290, 224, True)])
-child(ground(PINK, [('hug-2', 60, 170, 330)]), 'p7', 'arms-open', 575, 712, 480)
+def note(p):
+    """a note on the wall: the friend's name is set on it (tags in gifts.js)"""
+    for m, c in ((box(478, 58, 262, 142, -4, None), '#1b1a1f'), (box(483, 63, 252, 132, -4, None), '#fffdf6')): p.paste(Image.new('RGBA', p.size, c), (0, 0), m)
+    p.paste(Image.new('RGBA', p.size, YELLOW), (0, 0), box(580, 44, 62, 26, 5, None)); return p
+child(note(ground(PINK, [('hug-2', 60, 170, 330)])), 'p7', 'arms-open', 555, 730, 470)
 page('t7', PINK, [('whistle', 90, 490, 240, True), ('jump', 480, 510, 230)])
 photo('p9', GRAY, (170, 45, 460, 470, 16, 0), [('sit', 128, 478, 545)])
 child(ground(GRAY, [('sit', 45, 350, 500)]), 'p9', 'sit-knees', 640, 598, 380)
 photo('p10', YELLOW, (100, 40, 545, 665, 16, 1.5), [('jump', 572, 170, 200), ('boss', 28, 330, 196, True), ('push', 330, 575, 233)])
 child(ground(YELLOW, [('push', 45, 480, 290), ('jump', 60, 70, 190), ('boss', 585, 330, 185)]), 'p10', 'jump', 440, 700, 520)
 photo('p10-pool', YELLOW, (100, 40, 545, 665, 16, 1.5), [('jump', 572, 170, 200), ('boss', 28, 330, 196, True), ('wave', 100, 560, 192)])
-child(ground(YELLOW, [('wave', 40, 420, 330), ('jump', 60, 60, 170), ('boss', 610, 400, 165)]), 'p10-pool', 'pool', 470, 560, 450)
+def pool(cx, cy, rx, ry, hx, hr):
+    """the deep end: an oval of water, a ring of ripples where somebody comes up. Returns the water, and the front of it that lies over whoever is in it"""
+    def draw(d):
+        e = lambda x, y, a, b, c: d.ellipse(((x - a) * K, (y - b) * K, (x + a) * K, (y + b) * K), fill=c)
+        e(cx, cy, rx + 13, ry + 13, '#ffffff'); e(cx, cy, rx + 5, ry + 5, '#1b1a1f'); e(cx, cy, rx, ry, '#4fb4dc')
+        for a, c in ((2.3, '#8fd3e8'), (2.17, '#4fb4dc'), (1.65, '#8fd3e8'), (1.5, '#4fb4dc')): e(hx, cy, hr * a, hr * a * .3, c)
+        for x, y, w in ((-.72, -.28, 50), (.7, -.34, 44), (-.5, .62, 56), (.48, .66, 48), (.82, .2, 36), (-.86, .22, 34)): d.arc(((cx + x * rx - w) * K, (cy + y * ry - 9) * K, (cx + x * rx + w) * K, (cy + y * ry + 11) * K), 200, 340, fill='#dff4fb', width=round(5 * K))
+        e(hx, cy, hr, hr * .27, '#1b1a1f'); e(hx, cy, hr - 5, hr * .27 - 5, '#2f8fbd')
+    w = smooth(draw, YELLOW)
+    m = smooth(lambda d: (d.rectangle((0, cy * K, 800 * K, 800 * K), fill='#ffffff'), d.ellipse(((hx - hr + 5) * K, (cy - hr * .27 + 5) * K, (hx + hr - 5) * K, (cy + hr * .27 - 5) * K), fill='#000000')), '#000000').convert('L')
+    f = w.copy(); f.putalpha(m); return w, f
+W, FRONT = pool(440, 585, 330, 130, 444, 84)
+for s_ in [('jump', 50, 50, 170), ('boss', 625, 330, 150)]: sticker(W, *s_)
+child(W, 'p10-pool', 'swim', 450, 620, 410, over=FRONT, deep=.42); q_ = Image.open(f'{OUT}/p10-pool.webp').convert('RGBA'); sticker(q_, 'wave', 20, 560, 215); q_.save(f'{OUT}/p10-pool.webp', quality=88, method=4)
 page('p11', CREAM, [('list', 90, 486, 255), ('me', 490, 500, 190)])
 page('p12', CREAM, [('proud', 90, 470, 240), ('lookup', 530, 454, 145)])
 page('p13', SKY, [('mshrug', 40, 60, 330), ('hide', 450, 70, 290), ('yell', 40, 440, 290), ('lookup', 370, 400, 165), ('innocent', 560, 480, 160)])

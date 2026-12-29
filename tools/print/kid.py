@@ -22,11 +22,13 @@ def kid(o, k, seed, skin=None):
     keep &= np.abs(f - tone).max(2) < 60
     gb = f[..., 1] - f[..., 2]; keep &= (gb < tone[1] - tone[2] + 7) & (f[..., 0] - f[..., 1] > .62 * (tone[0] - tone[1]))  # wood, noodles and straw are yellower than skin: a spoon in the hand keeps its color
     # the shadow on the skin (at a cuff, under the chin) is redder and darker than the skin itself: it becomes a shadow on whatever color comes behind
-    rg = f[..., 0] - f[..., 1]; shade = new & ~egg & ~keep & (f[..., 0] > 175) & (rg > 38) & (rg < 104) & (gb > 0) & (gb < tone[1] - tone[2] + 7) & (f.sum(2) < tone.sum() - 8); shade = N.binary_opening(shade, iterations=1); near_ = N.binary_dilation(keep, iterations=r(4)); m_ = (box[0] + box[2]) // 2; near_[box[3]:box[3] + r(70), m_ - r(70):m_ + r(70)] = True; shade = N.binary_propagation(near_ & shade, mask=shade) if keep.any() else shade & False; shade |= N.binary_closing(keep | shade, iterations=r(2)) & new & ~egg & ~keep & (f[..., 0] > 200) & (rg > 14) & (gb > 0) & (gb < tone[1] - tone[2] + 7)
+    rg = f[..., 0] - f[..., 1]; shade = new & ~egg & ~keep & (f[..., 0] > 175) & (rg > 38) & (rg < 104) & (gb > 0) & (gb < tone[1] - tone[2] + 7) & (f.sum(2) < tone.sum() - 8); shade |= new & ~egg & ~keep & (f[..., 0] > 225) & (rg > 50) & (rg < 110) & (gb > 0) & (gb < tone[1] - tone[2] + 24); shade = N.binary_opening(shade, iterations=1); near_ = N.binary_dilation(keep, iterations=r(4)); m_ = (box[0] + box[2]) // 2; near_[box[3]:box[3] + r(70), m_ - r(70):m_ + r(70)] = True; shade = N.binary_propagation(near_ & shade, mask=shade) if keep.any() else shade & False; shade |= N.binary_closing(keep | shade, iterations=r(2)) & new & ~egg & ~keep & (f[..., 0] > 200) & (rg > 14) & (gb > 0) & (gb < tone[1] - tone[2] + 7)
     # everything between the skin and the ink lines around it is a mix of the two; the darkest it gets there is the ink
     ink = np.array([58, 30, 48], np.float32); d = ink - tone; near = N.binary_dilation(keep, iterations=r(4)); a = ((f - tone) @ d / (d @ d)).clip(0, 1)
-    off = np.abs(f - (tone + a[..., None] * d)).max(2); mix = near & (off < 34) | keep; a = np.where(a < .05, 0, a)
+    off = np.abs(f - (tone + a[..., None] * d)).max(2); yellow = gb > np.maximum(tone[1] - tone[2] + 8, .95 * rg + 6); mix = near & (off < 34) & ~yellow | keep; a = np.where(a < .05, 0, a)
     dark = ((tone.sum() - f.sum(2)) / (tone.sum() - ink.sum())).clip(0, 1); a = np.where(shade, dark, a); mix |= shade
+    # a fingertip cut off from the rest of the hand by its lines is still skin
+    lab, n = N.label(new & ~egg & ~mix & (f[..., 0] > 225) & (rg > 14) & (rg < 110) & (gb > 0) & (gb < tone[1] - tone[2] + 14)); size = N.sum(lab > 0, lab, range(n + 1)); by = N.binary_dilation(mix, iterations=r(9)); part = N.sum(by, lab, range(n + 1)) / np.maximum(1, size); tip = np.isin(lab, [i for i in range(1, n + 1) if size[i] < 900 * u * u and part[i] > .5]); a = np.where(tip, dark, a); mix |= tip
     # light specks left over between skin and line would shine on a dark hand
     lab, n = N.label(new & ~egg & ~mix & (f.sum(2) > 330)); size = N.sum(lab > 0, lab, range(n + 1)); by = N.binary_dilation(mix, iterations=r(2)); part = N.sum(by, lab, range(n + 1)) / np.maximum(1, size); speck = np.isin(lab, [i for i in range(1, n + 1) if size[i] < 90 * u * u and part[i] > .8]); a = np.where(speck, dark, a); mix |= speck
     out = np.dstack([f, np.full((H, W), 255, np.float32)]); out[mix, :3] = ink; out[mix, 3] = a[mix] * 255
@@ -39,14 +41,14 @@ def kid(o, k, seed, skin=None):
         x0, x1 = span.start + hole[0] - r(5), span.start + hole[-1] + r(6); out[row - r(34):row, x0:x1] = out[row, x0:x1]
     return out.clip(0, 255).astype(np.uint8), [*(float(v) for v in (box[0] / W, box[1] / H, box[2] / W, box[3] / H))], tone
 
-def hands(im, o, k, b, air=None):
-    """Hands that are up beside the head belong in front of big hair. im, b: what kid() gave. Returns the layer (only the arms, RGBA) and their shape as an SVG path in hundredths of the page, for kidTop in gifts.js: the skin color lies in that shape. None when no hand is up. air = where nothing is drawn at all: the inside of a strap that hangs from a hand stays open"""
+def hands(im, o, k, b, air=None, deep=.9):
+    """Hands that are up beside the head belong in front of big hair. im, b: what kid() gave. Returns the layer (only the arms, RGBA) and their shape as an SVG path in hundredths of the page, for kidTop in gifts.js: the skin color lies in that shape. None when no hand is up. air = where nothing is drawn at all: the inside of a strap that hangs from a hand stays open. deep = how far below the chin the layer may reach, in heads: less where the child stands behind a frame"""
     H, W = k.shape[:2]; u = H / 1408; x0, y0, x1, y1 = b[0] * W, b[1] * H, b[2] * W, b[3] * H; e = y1 - y0; r = lambda v: max(1, round(v * u))
     d = N.binary_opening(np.abs(k.astype(int) - o).max(2) > 14, iterations=r(1)); lab, _ = N.label(N.binary_dilation(d, iterations=r(2))); d = N.binary_fill_holes(d & (lab == lab[round((y0 + y1) / 2), round((x0 + x1) / 2)]))
     if air is not None: lab, n = N.label(d & air); size = N.sum(lab > 0, lab, range(n + 1)); inner = np.isin(lab, [i for i in range(1, n + 1) if size[i] > 120 * u * u and not (N.binary_dilation(lab == i, iterations=2) & ~d).any()]); d &= ~N.binary_dilation(inner, iterations=r(1))
     # the arm down to the shoulder, all of it outside the face: hair falls behind it, and ends at its line, never at a straight cut
     Y, X = np.mgrid[:H, :W]; g = .06 * e; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; w = x1 - x0; face = ((X - cx) / (.56 * w)) ** 2 + ((Y - cy) / (.57 * e)) ** 2 < 1
-    m = d & ~face & (np.abs(X - cx) > .24 * w) & (Y < y1 + .9 * e) & (Y > y0 - .3 * e)
+    m = d & ~face & (np.abs(X - cx) > .24 * w) & (Y < y1 + deep * e) & (Y > y0 - .3 * e)
     up = d & (Y < y1 + .34 * e) & ((X < x0 - g) | (X > x1 + g)) & (Y > y0 - .3 * e); hu, nu = N.label(up); lift = np.zeros_like(up)  # the hands themselves: only the side where one is up
     for i in range(1, nu + 1):
         c = hu == i
@@ -72,9 +74,9 @@ def close(im, k):
         m = lab[q] == i + 1
         if size[i] <= size.max() * .05 and not (near[q] & m).any(): im[q][m] = np.concatenate([k[q][m], np.full((m.sum(), 1), 255)], 1)
 
-def lay(page, pose, x, y, h, rim=0, flip=False, big=1.18):
+def lay(page, pose, x, y, h, rim=0, flip=False, big=1.18, deep=.9, dx=0):
     """a cut-out pose on a finished page (RGBA image): x = the middle of the egg, y = the soles, h = how tall, all in pixels. rim = a white sticker edge around the body only: the cut-out head brings its own paper edge.
-    Returns the page with the holes, {kid, kidTop} for gifts.js and the layer with the raised hands, or None. big = how much larger than the egg the head is"""
+    Returns the page with the holes, {kid, kidTop} for gifts.js and the layer with the raised hands, or None. big = how much larger than the egg the head is; dx = the head this much further right than the egg, in egg widths, where the drawn collar isn't under it"""
     c = Image.open(pose).convert('RGBA'); c = c.crop(c.getbbox()); PW, PH = page.size
     if flip: c = c.transpose(Image.FLIP_LEFT_RIGHT)
     H = round(h); c = c.resize((round(c.width * H / c.height), H), Image.LANCZOS); a = np.asarray(c).astype(int)
@@ -85,7 +87,7 @@ def lay(page, pose, x, y, h, rim=0, flip=False, big=1.18):
         full = Image.new('RGBA', page.size); put(full, c); shape = np.asarray(full)[..., 3] > 128; r = max(1, round(rim * 1.9)); e = Image.new('L', page.size); e.paste(Image.fromarray((N.binary_dilation(np.pad(egg, r), iterations=r) * 255).astype(np.uint8)), (left - r, top - r))
         d = N.distance_transform_edt(~(shape & ~(np.asarray(e) > 0))); plain.paste(Image.new('RGBA', page.size, '#ffffff'), (0, 0), Image.fromarray((np.clip(rim + .5 - d, 0, 1) * 255).astype(np.uint8)))
     withit = plain.copy(); put(withit, c); o, k = (np.asarray(v.convert('RGB')) for v in (plain, withit))
-    im, b, t = kid(o, k, ((left + cx) / PW, (top + cy) / PH)); w = PW / PH; close(im, k); up = hands(im, o, k, b); meta = dict(kid=[round(v * 100 * (w if i % 2 == 0 else 1), 2) for i, v in enumerate(b)] + [big])
+    im, b, t = kid(o, k, ((left + cx) / PW, (top + cy) / PH)); w = PW / PH; close(im, k); up = hands(im, o, k, b, deep=deep) if deep else None; b = [v + dx * (b[2] - b[0]) if i % 2 == 0 else v for i, v in enumerate(b)]; meta = dict(kid=[round(v * 100 * (w if i % 2 == 0 else 1), 2) for i, v in enumerate(b)] + [big])
     if up: meta['kidTop'] = up[1]
     return Image.fromarray(im), meta, up and Image.fromarray(up[0])
 

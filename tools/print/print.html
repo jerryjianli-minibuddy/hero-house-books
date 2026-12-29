@@ -107,6 +107,8 @@ async function go(){
  const page=(p,side)=>HHBook.pageHtml?HHBook.pageHtml(p,o,ctx,side):"";
  const png=h=>q.get("img")&&!O?h.replace(/\.webp"/g,'.png"'):h;
  const out=document.getElementById("out");
+ /* big print: the same larger type the family saw on its order page */
+ if(O&&O.big&&part!=="cover")out.classList.add("bigprint");
  if(q.has("check"))document.body.classList.add("check");
  if(part==="cover"){
   const W=+q.get("w")||19,H=+q.get("h")||10.25,sp=+q.get("spine")||.25,wrap=+q.get("wrap")||.75,over=+q.get("over")||.125;

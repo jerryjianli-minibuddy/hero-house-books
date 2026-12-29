@@ -2111,7 +2111,7 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .s-head h2{font-size:clamp(26px,2.5vw,34px);line-height:1.12}.s-head p{color:var(--muted);max-width:34ch}
 .s-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:4px}
 .s-ages button{background:#fff}.age-pick{display:grid;gap:10px;width:100%;max-width:340px}
-.s-ages.ten{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.s-ages.ten button{padding-inline:0;min-height:44px;text-align:center;justify-content:center;font-size:17px}.s-ages.ten button:first-child{grid-column:1/-1}
+.s-ages.ten{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.s-ages.ten button{padding-inline:0;min-height:44px;text-align:center;justify-content:center;font-size:17px}
 .age-dial{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:end;gap:4px}
 .ad-step{width:44px;height:44px;padding:0;border:1.5px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font:500 22px/1 var(--body);cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1)}.ad-step:active{transform:scale(.95)}
 .ad-face{position:relative;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:14px}.ad-face:active{cursor:grabbing}.ad-face:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:4px}.ad-face svg{display:block;width:100%;height:auto;overflow:visible}
@@ -2314,7 +2314,7 @@ html.motion-full .hs-ctas{animation:fadeUp .8s .5s var(--ease-out) both}
 .nav-l.ages a:not(.nav-all){min-width:38px;padding:8px 6px;margin:8px 0;text-align:center;border-radius:8px;font-variant-numeric:tabular-nums}
 @media (hover:hover) and (pointer:fine){.nav-l.ages a:not(.nav-all):hover{background:var(--cream);text-decoration:none}}
 @media (max-width:900px){.nav-l.ages{grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 18px}.nav-l.ages span{grid-column:1/-1;margin:0}
- .nav-l.ages a:not(.nav-all){margin:0;padding:13px 0;border:1px solid var(--line)}.nav-l.ages .nav-all{grid-column:1/-1;border:0;padding:6px 0 2px}.nav-l.ages a:nth-of-type(1){grid-column:1/-1}.nav-l.ages a:nth-of-type(12){grid-column:span 2}}
+ .nav-l.ages a:not(.nav-all){margin:0;padding:13px 0;border:1px solid var(--line)}.nav-l.ages .nav-all{grid-column:1/-1;border:0;padding:6px 0 2px}}
 .h-kind ul.ages{display:flex;flex-wrap:wrap;gap:6px}.h-kinds .h-kind ul.ages a{min-width:36px;padding:7px 9px;text-align:center;border:1px solid var(--line);border-radius:8px}
 /* the four tiles on the home page, each with its collections under it */
 .h-kinds{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px}

@@ -5,7 +5,7 @@
 // "img" (optional) is a folder of print-size pictures with the same names as the web ones. Exit code 0 = ready, 2 = needs a person.
 // The last step shrinks both files to the printer's size (size.mjs).
 // Needs puppeteer-core, pdf-lib and @sparticuz/chromium; set CHROME=/path/to/chrome to use another headless Chrome.
-import puppeteer from 'puppeteer-core';
+import puppeteer from 'puppeteer-core'; import {lostType} from './type.mjs';
 import fs from 'fs'; import path from 'path'; import {pathToFileURL,fileURLToPath} from 'url';
 import {spawnSync} from 'child_process'; import vm from 'vm';
 import {addCode,saveWords,codeNotes} from './listen.mjs';
@@ -47,7 +47,7 @@ for(const part of ['interior','cover']){
   if(fonts){await p.setRequestInterception(true);p.on('request',r=>/fonts\.(googleapis|gstatic)\.com/.test(r.url())?r.abort():r.continue());}
   await p.goto(`${tool}?part=${part}${order.lang==='es'?'&lang=es':''}${part==='cover'&&reports.interior.pages?'&'+new URLSearchParams(laid(reports.interior.pages)):''}`,{waitUntil:'load',timeout:240000});
   if(fonts)await p.addStyleTag({content:fs.readFileSync(fonts,'utf8').replace(/url\((?!data:)([^)]+)\)/g,(m,u)=>`url(${pathToFileURL(path.resolve(path.dirname(fonts),u.replace(/["']/g,''))).href})`)});
-  await Promise.race([p.waitForFunction('window.__report',{timeout:240000}),broke]); /* a broken page never reports, so don't wait for it */await p.evaluate(()=>document.fonts.ready);
+  await Promise.race([p.waitForFunction('window.__report',{timeout:240000}),broke]); /* a broken page never reports, so don't wait for it */await p.evaluate(()=>document.fonts.ready);errs.push(...await lostType(p));
   const file=`${name} - ${order.book} - ${part}.pdf`;
   await p.pdf({path:path.join(out,file),preferCSSPageSize:true,printBackground:true,timeout:300000});
   const r=await p.evaluate(()=>window.__report);if(errs.length){r.status='needs_you';r.problems.push(...errs);}

@@ -122,5 +122,10 @@ async function find(im){const k=Math.min(1,1600/Math.max(im.naturalWidth,im.natu
   let r=await real(await faces(c));for(const part of [.6,.32]){if(r)return r;const z=Math.max(W,H)*part,l=[];for(let y=0;y<H-.2*z||!y;y+=.7*z)for(let x=0;x<W-.2*z||!x;x+=.7*z)l.push(...await look(c,x+z/2,y+z/2,z,0));
     const keep=[];l.sort((p,q)=>q.p-p.p).forEach(f=>{if(!keep.some(g=>Math.hypot(g.x-f.x,g.y-f.y)<.5*Math.max(g.s,f.s)))keep.push(f);});r=await real(keep);}
   return r;}
-window.HHHeads={find,now:u=>done[u],get:u=>done[u]?Promise.resolve(done[u]):wait[u]||(wait[u]=line=line.catch(()=>{}).then(()=>make(u)).then(h=>(delete wait[u],done[u]=h)))};
+/* the biggest face, hairline to chin: its middle, how tall (t) and how far it's turned (a), in the photo's own points; side = seen too much from the side to stand in an opening */
+async function front(im){const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),A=sheet(Math.round(im.naturalWidth*k),Math.round(im.naturalHeight*k)),c=A.canvas;A.drawImage(im,0,0,c.width,c.height);const l=await faces(c);l.sort((p,q)=>q.s*q.p-p.s*p.p);
+  for(const f of l.slice(0,5)){const m=await mesh(c,f);if(m.sure<.4)continue;const P=m.P,C=Math.cos(-m.a),S=Math.sin(-m.a),u=i=>P[i][0]*C-P[i][1]*S,v=i=>P[i][0]*S+P[i][1]*C,x0=u(234),x1=u(454),y0=v(10),y1=v(152),X=(x0+x1)/2,Y=(y0+y1)/2,ya=(u(1)-x0)/(x1-x0||1);
+    return {x:(X*C+Y*S)/k,y:(-X*S+Y*C)/k,t:(y1-y0)/k,a:m.a,side:ya<.22||ya>.78};}
+  return null;}
+window.HHHeads={find,front,now:u=>done[u],get:u=>done[u]?Promise.resolve(done[u]):wait[u]||(wait[u]=line=line.catch(()=>{}).then(()=>make(u)).then(h=>(delete wait[u],done[u]=h)))};
 })();

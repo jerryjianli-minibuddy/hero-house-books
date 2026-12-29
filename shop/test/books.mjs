@@ -6,6 +6,7 @@ import {createRequire} from 'module';import fs from 'fs';import path from 'path'
 const {chromium,devices}=createRequire(import.meta.url)('playwright'),[out,...ids]=process.argv.slice(2),S=process.env.SHOP||'http://localhost:8787';fs.mkdirSync(out,{recursive:true});
 const NAMES=['Sofia','Mateo','Ruby','Lincoln','Amara','Jonas','Priya','Owen','Lucia','Theo','Hazel','Kai'],done=fs.existsSync(out+'/orders.json')?JSON.parse(fs.readFileSync(out+'/orders.json')):{};
 const photo=n=>{const f=`${out}/photo-${n}.jpg`;if(!fs.existsSync(f))execFileSync('convert',['-size','3200x3200',`gradient:hsl(${n*47%360},70%,75%)-hsl(${(n*47+60)%360},60%,45%)`,'-gravity','center','-pointsize','1100','-fill','white','-stroke','black','-strokewidth','12','-annotate','0',String(n),'-quality','88',f]);return f;};
+const TEAM=id=>/^(thank-you-coach|coach-)/.test(id);
 const b=await chromium.launch();let bad=0;
 async function order(id){
   const c=await b.newContext({...devices['iPhone 13'],deviceScaleFactor:1}),p=await c.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));p.setDefaultTimeout(9000);await c.route(/fonts\.g/,r=>r.abort());
@@ -28,17 +29,18 @@ async function order(id){
     for(let z=0;z<3&&!await p.locator('main [data-wk=n1]').count();z++)await next();await open();
     if(await p.locator('main [data-wk=q1]').first().inputValue()!=='Family 1 says thank you, Coach.')throw new Error("the families' words did not arrive");
   };
-  let filled=false;
+  let filled=false,art=false;
   /* a team book: every player gets a name, a number, a title and words. A photo for the odd ones, a cartoon head for the others */
   const team=async()=>{
     const open=()=>p.evaluate(()=>document.querySelectorAll('main details').forEach(d=>d.open=true)),all=(q,a)=>p.evaluate(([q,a])=>[...new Set([...document.querySelectorAll(q)].filter(e=>e.offsetParent).map(e=>e.dataset[a]))],[q,a]);await open();
-    if(!await p.locator('[data-wk=n1]').count())throw new Error('no place for the players');
-    if(filled)return;filled=true;if(process.env.LINK)await families(open);
+    const T=TEAM(id);if(T&&!await p.locator('[data-wk=n1]').count())throw new Error('no place for the players');
+    if(filled)return;filled=true;if(T&&process.env.LINK)await families(open);
     const TITLE=['Mayor of Second Place','Minister of Snacks','Captain of Loud','The Calm One','Keeper of the Water Bottles'],LINE=['Knew the snack schedule by heart.','Waved every time.','Asked the question we were all wondering about.'],SAY=['You never got mad about the dandelions.','I can do it by myself now. Thank you, Coach.','You told us to have fun and then we did.'];
-    for(const w of await all('main [data-wk]','wk')){const f=p.locator(`main [data-wk="${w}"]:visible`).first(),[,a,i]=/^([a-z]+?)(\d*)$/.exec(w);
+    for(const w of await all('main [data-wk]','wk')){const f=p.locator(`main [data-wk="${w}"]:visible`).first(),[,a,i]=/^([a-z]+?)(\d*)$/.exec(w)||[];
       if(!await f.count()||await f.inputValue())continue;
+      if(!T){/* a question of their own is allowed, not needed */if(!await f.evaluate(e=>!!e.closest('details details')))await f.fill(`Words for ${w}.`);continue;}
       await f.fill(i&&a==='n'?NAMES[(i-1)%NAMES.length]+(i>NAMES.length?' '+'BCDEFGHIJKLM'[(i-1)%NAMES.length]+'.':''):i&&a==='j'?String(+i+2):i&&a==='t'?TITLE[i%TITLE.length]:i&&a==='y'?LINE[i%LINE.length]:i&&a==='q'?SAY[i%SAY.length]:'Words from the team.');}
-    for(const h of await all('main [data-ph]','ph')){const i=/^f(\d+)$/.exec(h);if(i&&+i[1]&&process.env.LINK)continue;if(i&&+i[1]&&i[1]%2===0){const box=p.locator('main details').filter({has:p.locator(`[data-wk="n${i[1]}"]`)}).last(),b=box.locator('[data-head]');if(await b.count()){await b.nth(i[1]%await b.count()).click();await open();continue;}}
+    for(const h of await all('main [data-ph]','ph')){const i=/^f(\d+)$/.exec(h);if(T&&i&&+i[1]&&process.env.LINK)continue;if(T&&i&&+i[1]&&i[1]%2===0){const box=p.locator('main details').filter({has:p.locator(`[data-wk="n${i[1]}"]`)}).last(),b=box.locator('[data-head]');if(await b.count()){await b.nth(i[1]%await b.count()).click();await open();continue;}}
       await put(p.locator(`main [data-ph="${h}"]:visible`).first());await open();}
   };
   try{
@@ -56,7 +58,9 @@ async function order(id){
       if(await p.locator('.ck').count())break;
       if(await p.locator('#st-ok').count())await p.locator('#st-ok').check({timeout:2500}).catch(()=>{});
       for(let z=0;z<60;z++){const t=p.locator('#st-pick:visible button:not([data-st])').first();if(!await t.count())break;if(await t.getAttribute('data-ph')!==null)await put(t);else{await t.click();await dialog();}}
-      if(/^(thank-you-coach|coach-)/.test(id)&&await p.locator('[data-wk=n1]').count())await team();
+      if(await p.locator('main [data-wk]:visible').count()&&(TEAM(id)||!await p.locator('#st-pick').count()))await team();
+      /* My First Art Book: enough drawings to fill it */
+      if(await p.locator('#st-art').count()&&!art){art=true;await p.locator('#st-art').setInputFiles(Array.from({length:21},()=>photo(++n)));await p.waitForTimeout(6000);await dialog();}
       const miss=await p.locator('#st-miss').innerText().catch(()=>'');await next();if(await cur()===step&&!await p.locator('.ck').count()&&round>2&&miss)throw new Error(`stops at "${step}": ${miss}`);
     }
     await p.waitForSelector('.ck');const todo=await p.locator('.ck-say').allInnerTexts();if(todo.join('').includes('missing'))throw new Error('not ready to order');const sum=(await p.locator('.ck .st-sum').innerText()).replace(/\s+/g,' ');await p.locator('#ck-ok').check();await p.locator('[data-ck=pay]').click();await p.waitForSelector('#demo',{timeout:60000});await p.locator('#demo').click();await p.waitForSelector('.od-steps');

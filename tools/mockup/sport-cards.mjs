@@ -1,4 +1,4 @@
-/* The shop picture of each coach book: its real cover and two real player pages on a quiet ground, the way the class books are shown. Also the picture for the big book at the top of the home page.
+/* The shop picture of each coach book: its real cover and two real player pages on a quiet ground, the way the class books are shown. The big book at the top of the home page has its own script: home-covers.mjs.
    Run it again after a change to the cover, the player pages or a sport's drawings. From the repo root, with a local server on it:
    node tools/mockup/sport-cards.mjs [id ...] [--server=http://localhost:8123]     (needs playwright and cwebp or python3 with Pillow) */
 import {createRequire} from "node:module";import {execFileSync} from "node:child_process";import fs from "node:fs";import os from "node:os";import path from "node:path";
@@ -20,8 +20,5 @@ await Promise.all([0,1,2].map(async k=>{const p=await b.newPage({viewport:{width
      <div id="c"><div class="bk op"><div class="hb-book hb-team">${pg(AT)}</div></div><div class="bk cv"><div class="hb-book hb-team">${pg(0)}</div></div></div>`;
     await document.fonts.ready;await Promise.all(["700 20px 'Bricolage Grotesque'","700 20px Caveat","600 20px 'Source Serif 4'"].map(f=>document.fonts.load(f)));HHBook.fit(document.body);await Promise.all([...document.images].map(i=>{i.loading="eager";return i.decode().catch(()=>{});}));return "";},{id,bg:GROUND[id]||"#eee",AT});
   if(ok){console.log(id,ok);continue;}
-  await p.waitForTimeout(500);const f=path.join(tmp,id+".png");await p.screenshot({path:f});webp(f,`assets/img/${id}.webp`,1152);webp(f,`assets/img/${id}-sm.webp`,640);console.log(id,"done");
-  if(id==="thank-you-coach"){await p.setViewportSize({width:900,height:900});await p.evaluate(id=>{const g=HHPrint.gift(id),B=HHBooks[id];
-     document.body.innerHTML=`<style>body{margin:0}#c{position:fixed;inset:0;overflow:hidden}#c .pl-squad{width:100%;height:100%}</style><div id="c">${HHPlayers.scene([{coach:true,n:0,photo:B.coachFace,build:"m",color:HHTeam.color(HHPrint.vars(g,{}))[0]}],"Baseball",1)}</div>`;return Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));},id);
-   await p.waitForTimeout(400);const t=path.join(tmp,"team.png");await p.screenshot({path:t});webp(t,"assets/books/thank-you-coach/cover-team.webp",900);await p.setViewportSize({width:1152,height:864});}}
+  await p.waitForTimeout(500);const f=path.join(tmp,id+".png");await p.screenshot({path:f});webp(f,`assets/img/${id}.webp`,1152);webp(f,`assets/img/${id}-sm.webp`,640);console.log(id,"done");}
 }));await b.close();

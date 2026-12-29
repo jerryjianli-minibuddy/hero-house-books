@@ -35,6 +35,8 @@ A birthday book can be ordered without a photo (`start.html?gift=<id>&ask=1`, `a
 - They send once. After that, changes go through the giver's look at the pages.
 - Until the photo is in, `orders.mjs pull`, the page pictures and every status change stop, and the order list says it is waiting.
 
+A baby shower gift (`unborn:true` on the book, First Everything) goes one step further: the giver types only their own name, the order carries an empty `Kid`, and an empty name is how the order page and the first email know to offer the card for the shower (`card.html`, `assets/shower-card.js`) instead of a photo request. The parents type the name with the photo; without it the book can't be sent in.
+
 ## One link for the whole team
 
 The coach and class books can be filled in by many families. `src/teams.js` keeps the pages until the book is ordered; the pages people see are `join.html` and `team.html` in the site's own files (`assets/team-link.js`). On the plain test site `assets/team-demo.js` answers the same calls inside one browser.
@@ -61,7 +63,7 @@ These numbers are also written in `help.html` by `build.mjs`. Change both togeth
     node test/address.mjs /tmp/a      # a copy for another address, phone and computer
     SHOP=https://chimney-books.chimneybooks.workers.dev node test/browser.mjs /tmp/t   # the same on the test shop
     node test/browser3.mjs /tmp/g knock-knock   # a gift without a photo, the giver and the parents; add `desktop` for a computer
-    node test/books.mjs /tmp/b knock-knock coach-soccer   # any books, every question and photo filled in, up to paid; then orders.mjs pull and make. PLAYERS=24 for a big team, LINK=1 for the families' shared link
+    node test/books.mjs /tmp/b knock-knock coach-soccer   # any book on sale, every question and photo filled in, up to paid; then orders.mjs pull and make. PLAYERS=24 for a big team, LINK=1 for the families' shared link
 
 ## Opening for real (each line needs Jian's yes)
 

@@ -9,12 +9,14 @@
 //   node shop/orders.mjs shipped CB-XXXXXXXX https://tracking [https://second-box]
 // An order can have copies for other addresses. pull writes boxes.txt: which copies go where. Order one shipment per box.
 process.on('uncaughtException',e=>{console.error(e.message);process.exit(1);});
-import fs from 'fs';import path from 'path';import {execFileSync,spawnSync} from 'child_process';import {place} from './src/send.js';
+import fs from 'fs';import path from 'path';import {execFileSync,spawnSync} from 'child_process';import vm from 'vm';import {place} from './src/send.js';
 const looked=process.argv.includes('--looked'),[cmd,id,arg,...more]=process.argv.slice(2).filter(x=>x!=='--looked'),URL_=process.env.SHOP_URL,KEY=process.env.SHOP_KEY,PF=process.env.PROJECT_FILES||'/mnt/project-files',here=import.meta.dirname,tools=path.join(here,'../tools/print');
 if(!cmd||!URL_||!KEY){console.error('Set SHOP_URL and SHOP_KEY. Commands: list, pull, make, proof, printing, shipped');process.exit(1);}
 if(cmd!=='list'&&!/^CB-[A-Z0-9]{8}$/.test(id||'')){console.error('Which order? CB-XXXXXXXX');process.exit(1);}
 const call=async(p,o={})=>{const r=await fetch(`${URL_}/api/admin${p}`,{...o,headers:{authorization:'Bearer '+KEY}});if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'HTTP '+r.status);return r;};
 const dir=path.join(cmd==='shipped'||!arg?PF+'/orders':arg,id||''),status=async b=>{const r=await (await call(`/${id}/status`,{method:'POST',body:JSON.stringify(b)})).json();if(r.mail)console.log(r.mail.sent?`Emailed ${r.mail.to}`:`Not emailed. To send by hand:\nTo: ${r.mail.to}\nSubject: ${r.mail.subject}\n\n${r.mail.text}`);};
+/* books made of the family's own answers print big type by themselves; for the drawn stories somebody still has to do it */
+const own=b=>{const w={document:{}};w.window=w;vm.runInNewContext(fs.readFileSync(path.join(here,'../assets/gifts.js'),'utf8'),w);return !!(w.HHGifts.find(g=>g.id===b)||{}).own;};
 /* the print-size pictures, wherever that book's set was made */
 const pictures=b=>['bedtime','siblings','gifts','coach'].map(x=>`${PF}/${x}/print-size/${b}`).find(d=>fs.existsSync(d));
 const save=(f,o)=>fs.writeFileSync(f,JSON.stringify(o,null,1));
@@ -29,7 +31,7 @@ if(cmd==='pull'){
     const have={};for(const f of o.files.filter(f=>f.k.startsWith(n+'-'))){const file=`photos/${f.k.slice(2)}.${{'image/png':'png','image/webp':'webp'}[f.type]||'jpg'}`;fs.writeFileSync(path.join(d,file),Buffer.from(await (await call(`/${id}/photos/${f.k}`)).arrayBuffer()));have[f.k.slice(2)]=file;}
     const spot=k=>({src:have['p-'+k],crop:it.photos[k]&&it.photos[k].crop,...(it.photos[k]&&it.photos[k].same?{same:it.photos[k].same}:{})}),keep=old.listen?{listen:old.listen}:{};
     if(it.art)save(path.join(d,'order.json'),{kid:it.answers.Kid,age:+it.answers.Age||undefined,lang:it.lang,...(it.free.style?{style:it.free.style}:{}),...(it.free.big?{big:true}:{}),cover:it.art.cover,...(have['p-face']?{face:spot('face')}:{}),pieces:it.art.pieces.map((p,i)=>({src:have['a-'+i],...p})),...keep});
-    else save(path.join(d,'order.json'),{book:it.book,lang:it.lang,answers:it.answers,photos:Object.fromEntries(Object.keys(it.photos).map(k=>[k,spot(k)])),words:it.words,...(pictures(it.book)?{img:pictures(it.book)}:{}),...keep});
+    else save(path.join(d,'order.json'),{book:it.book,lang:it.lang,answers:it.answers,photos:Object.fromEntries(Object.keys(it.photos).map(k=>[k,spot(k)])),words:it.words,...(pictures(it.book)?{img:pictures(it.book)}:{}),...(it.free.big&&own(it.book)?{big:true}:{}),...keep});
     save(path.join(d,'free.json'),{book:it.book,answers:it.answers,...it.free,...(have.rh?{rhimg:have.rh}:{})});
     console.log(`book ${n+1}: ${it.book}, "${it.title}", ${it.copies+it.fam} printed, ${Object.keys(have).length} photos${it.ours.length?`. Left as our words: ${it.ours.join(', ')}`:''}`);
   }
@@ -45,7 +47,7 @@ if(cmd==='make'){
   let stop=0;for(const b of fs.readdirSync(dir).filter(x=>/^book-\d+$/.test(x)).sort()){const d=path.join(dir,b),o=JSON.parse(fs.readFileSync(path.join(d,'order.json'))),out=path.join(d,'print');fs.rmSync(out,{recursive:true,force:true});console.log('\n'+b);
     const r=spawnSync('node',[path.join(tools,o.pieces?'make-art-book.mjs':'make-story-book.mjs'),path.join(d,'order.json'),out,...(process.env.FONTS?[process.env.FONTS]:[])],{stdio:'inherit'});if(r.status)stop=1;
     /* the free pages the customer picked: made on their own, then merged in (tools/print/README.md, Free pages) */
-    const f=JSON.parse(fs.readFileSync(path.join(d,'free.json'))),pages=['pat','ac','np','rh','o18','lny'].filter(k=>f[k]),hand=['wd','bed','lny',...(o.pieces?[]:['big'])].filter(k=>f[k]);
+    const f=JSON.parse(fs.readFileSync(path.join(d,'free.json'))),pages=['pat','ac','np','rh','o18','lny'].filter(k=>f[k]),hand=['wd','bed','lny',...(o.pieces||o.big?[]:['big'])].filter(k=>f[k]);
     if(pages.length){const x=spawnSync('node',[path.join(here,'free-pages.mjs'),d],{stdio:'inherit'});if(x.status)stop=1;}
     if(hand.length){stop=1;console.log('Still to do by hand: '+hand.map(k=>({wd:'wedding date on the cover',bed:'bedtime edition',lny:'Lunar New Year cover',big:'big print'})[k]).join(', '));}}
   save(path.join(dir,'made.json'),{stop});process.exitCode=stop?2:0;console.log(stop?'\nA PERSON HAS TO LOOK before this goes up.':'\nReady to look through, then: proof');

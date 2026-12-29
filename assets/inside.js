@@ -62,21 +62,21 @@ async function spread(id,w,h){await ready(id);if(document.fonts)await document.f
 
 /* ---------- the covers ---------- */
 /* say = the sample's names as the cover prints them, alt = what they change to for a moment, name = the field the box fills if it isn't PAGE's,
-   slip = [words, left, top, tilt] on a spot the family really fills, line = the small line under the title (coverBy in gifts.js) */
+   slip = [words, left, top, tilt] on a spot the family really fills, never over a face or a drawing, line = the small line under the title (coverBy in gifts.js) */
 const COVER={
-  "goat-reason":{say:"Nora",alt:"Ella"},
-  "in-my-words":{say:"Leo",alt:"Max",slip:["Your child’s drawing",64,96,-2]},
-  "our-bed":{say:"Dana and Marcus",alt:"Priya and Tom",line:"Dana and Marcus",down:"7%",bg:"#cfdbdb"},
+  "goat-reason":{say:"Nora",h:31,alt:"Ella"},
+  "in-my-words":{say:"Leo",alt:"Max"},
+  "our-bed":{say:"Dana and Marcus",h:26,alt:"Priya and Tom",line:"Dana and Marcus",down:"7%",bg:"#cfdbdb"},
   "our-words":{say:"Riveras",alt:"Parkers"},
-  "very-old":{say:"Nora, Sam and June",alt:"Ella, Max and Ruby"},
+  "very-old":{say:"Nora, Sam and June",h:23,alt:"Ella, Max and Ruby"},
   "clang":{say:"Luna",alt:"Theo",line:"Luna is asleep."},
   "best-loser":{say:"Otis",alt:"Milo"},
-  "thank-you-coach":{say:"Coach Dan",alt:"Coach Kim",slip:["Your team’s faces",50,93,-2]},
+  "thank-you-coach":{say:"Coach Dan",alt:"Coach Kim",line:"From the Spring 2026 Comets"},
   "socks":{say:"Biscuit",alt:"Pepper",name:"Dog"},
-  "two-mints":{say:"Otis",alt:"Ezra",line:"For Otis, about Grandpa’s coat"},
+  "two-mints":{say:"Otis",h:22,alt:"Ezra",line:"For Otis, about Grandpa’s coat"},
   "grandpas-stories":{say:"Walt",alt:"Joe",slip:["Your photo",50,93,-2]},
-  "youre-welcome":{say:"Sam",alt:"Ava"},
-  "fridge-gallery":{say:"Maya",alt:"Lucy",slip:["Your child’s drawing",50,95,-2]}
+  "youre-welcome":{say:"Sam",h:23,alt:"Ava"},
+  "fridge-gallery":{say:"Maya",alt:"Lucy"}
 };
 function start(){
   const hs=stage.hs,{items,books,info}=hs;
@@ -94,12 +94,17 @@ function start(){
   const given=c=>{const t=typed.trim();return !t?null:{[c.field]:c.id==="thank-you-coach"&&!/^coach\b/i.test(t)?"Coach "+t:t};};
   /* the box fills one name; a line that holds two names keeps the other one */
   const both=(c,n)=>{const re=new RegExp(`(?<![\\p{L}])(${rx(c.def)}|${rx(n)})(?![\\p{L}])`,"gu");return c.c.say.replace(re,w=>w===c.def?n:c.def);}; /* June, on "Nora, Sam and June": June, Sam and Nora */
-  const names=()=>{x.hidden=!typed.trim();covers.forEach(c=>{if(!c)return;const v=given(c),n=v&&v[c.field];
+  /* a long name makes the words smaller until they fit: the title keeps off the drawing (h = its room, in % of the cover), a name on a badge stays on the badge */
+  const fit=c=>{const f=c.f,H=f.clientHeight,b=f.querySelector("b"),over=()=>b.scrollWidth>b.clientWidth+1||(f.classList.contains("at-bn")?b.scrollHeight>b.clientHeight+1:c.c.h&&b.offsetHeight>H*c.c.h/100);
+    if(!H)return;let k=1;b.style.setProperty("--k",1);while(k>.4&&over())b.style.setProperty("--k",(k-=.04).toFixed(2));
+    f.querySelectorAll("u").forEach(u=>{if(u.dataset.fs===undefined)u.dataset.fs=u.style.fontSize;u.style.fontSize=u.dataset.fs;const w=f.clientWidth*.125;if(u.offsetWidth>w)u.style.fontSize=(parseFloat(getComputedStyle(u).fontSize)*w/u.offsetWidth).toFixed(2)+"px";});};
+  const joined=t=>t.replace(/-/g,"\u2060-\u2060"); /* Mary-Jo stays on one line */
+  const names=()=>{x.hidden=!typed.trim();covers.forEach(c=>{if(!c)return;const v=given(c),n=v&&joined(v[c.field]);
     c.f.querySelectorAll(".io-was").forEach(s=>{s.textContent=s.dataset.was;s.classList.remove("io-was");});
     c.spots.forEach(s=>{s.textContent=n&&c.c.say.includes(c.def)?both(c,n):c.c.say;});
     /* the box's name can also stand outside the outline: "Told by Grandpa Walt, for Noah" */
     if(n&&!c.c.say.includes(c.def)){const w=document.createTreeWalker(c.f,NodeFilter.SHOW_TEXT);let x;while((x=w.nextNode()))if(c.def&&x.data.includes(c.def)){const s=document.createElement("span");s.className="io-was";s.dataset.was=c.def;s.textContent=n;const r=x.splitText(x.data.indexOf(c.def));r.data=r.data.slice(c.def.length);r.before(s);break;}}
-    c.f.classList.toggle("io-long",!!n&&n.length>8);});};
+    fit(c);});};
   /* the middle book shows once that its name is not fixed: another family's name, and back */
   let t=[],turned=-1;const stop=()=>{t.forEach(clearTimeout);t=[];if(turned>=0){const c=covers[turned];c.spots.forEach(s=>s.classList.remove("io-out"));turned=-1;names();}};
   const swap=(c,words)=>{c.spots.forEach(s=>s.classList.add("io-out"));t.push(setTimeout(()=>c.spots.forEach(s=>{s.textContent=words;s.classList.remove("io-out");}),200));};
@@ -113,6 +118,7 @@ function start(){
   const again=()=>{const n=NM.name();if(document.activeElement===input||n===typed)return;stop();input.value=typed=n;names();hold();};
   document.addEventListener("hh-name",again);addEventListener("storage",again);addEventListener("pageshow",e=>{if(e.persisted)again();});
   names();hold();demo();
+  if(document.fonts)document.fonts.ready.then(()=>covers.forEach(c=>c&&fit(c)));let rs=0;addEventListener("resize",()=>{clearTimeout(rs);rs=setTimeout(()=>covers.forEach(c=>c&&fit(c)),200);});
 }
 window.HHInside={PAGE,spread};
 if(stage.hs)start();else stage.addEventListener("hs-ready",start,{once:true});

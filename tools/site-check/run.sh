@@ -17,5 +17,7 @@ wait $A
 wait $B
 # every live book, website and print pages: words over words, with 2 to 5 children and long and short names
 node tools/qc/qc.mjs words --live --shots "$OUT/words" > "$OUT/words.log" 2>&1
+# the big book at the top of the home page: words over a drawing, leftover labels, covers that no longer match the book
+node tools/qc/covers.mjs --shots "$OUT/covers" > "$OUT/covers.log" 2>&1
 node tools/site-check/site-qc.mjs --only speed --out "$OUT/speed" --previous "$LAST/speed/report.json" > "$OUT/speed.log" 2>&1
-cat "$OUT/pages.log" "$OUT/books.log" "$OUT/words.log" "$OUT/speed.log"
+cat "$OUT/pages.log" "$OUT/books.log" "$OUT/words.log" "$OUT/covers.log" "$OUT/speed.log"

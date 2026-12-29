@@ -55,7 +55,9 @@ async function paper(X,on,w,h,f,b,egg,colors,long){const S=f.s;
   const rim=(x,y)=>{const u=Math.abs(x-f.x)/b;return Math.max(cl(1-(y-f.y-(egg?.2:.02)*S)/(.2*S),0,1),cl((u-1.08)/.14,0,1));};
   const E=Math.max(4,.033*S),P=Math.ceil(E)+3,W=w+2*P,H=h+2*P,big=new Uint8Array(W*H);for(let y=0;y<h;y++)for(let x=0;x<w;x++)big[(y+P)*W+x+P]=on[y*w+x];
   const out=far(big,W,H),inn=far(big.map(v=>1-v),W,H),src=X.getImageData(0,0,w,h).data;let x0=W,x1=0,y0=H,y1=0;
-  const draw=edge=>{const Q=sheet(W,H),D=Q.createImageData(W,H),o=D.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,d=big[i]?.5-inn[i]:out[i]-.5,e=E*edge(x-P,y-P),a=cl(e-d+.5,0,1);if(!a)continue;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
+  /* the paper edge needs room: in the small gap between the head and a pigtail there is none */
+  const room=(()=>{const o=new Uint8Array(W*H),l=[],r=1.7*E;for(let i=0;i<W*H;i++)if((i<W||i>=W*(H-1)||i%W===0||i%W===W-1)&&!big[i]){o[i]=1;l.push(i);}for(let k=0;k<l.length;k++){const j=l[k],x=j%W;for(const q of [x?j-1:-1,x<W-1?j+1:-1,j-W,j+W])if(q>=0&&q<W*H&&!o[q]&&!big[q]&&(out[q]>r||k<0)){o[q]=1;l.push(q);}}const f=far(o,W,H);return f.map((v,i)=>v<=r+(big[i]?6:1.5)?1:0);})();
+  const draw=edge=>{const Q=sheet(W,H),D=Q.createImageData(W,H),o=D.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,d=big[i]?.5-inn[i]:out[i]-.5,e=room[i]?E*edge(x-P,y-P):0,a=cl(e-d+.5,0,1);if(!a)continue;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
     let r=253,g=250,l=243;const px=x-P,py=y-P;if(px>=0&&py>=0&&px<w&&py<h){const j=(py*w+px)*4,t=cl(-2*e/E-d+.5,0,1)*src[j+3]/255;r+=(src[j]-r)*t;g+=(src[j+1]-g)*t;l+=(src[j+2]-l)*t;}
     o[i*4]=r;o[i*4+1]=g;o[i*4+2]=l;o[i*4+3]=a*255;}Q.putImageData(D,0,0);return Q.canvas;};
   const save=c=>{const F=sheet(x1-x0+1,y1-y0+1);F.drawImage(c,-x0,-y0);return new Promise(r=>F.canvas.toBlob(v=>r(URL.createObjectURL(v)),"image/png"));};
@@ -120,6 +122,12 @@ async function make(url){
   const R=.045*T,shrink=(a,r)=>far(a.map(v=>1-v),N,N).map(v=>v>r?1:0),grow=(a,r)=>far(a,N,N).map(v=>v<=r+.5?1:0);on=shrink(grow(on,.03*T),.03*T);on=grow(shrink(on,R),R);
   /* a calm line around the hair, no spikes and nicks */
   {const r=Math.round(.028*T),q=box(box(Float32Array.from(on),N,N,r),N,N,r);on=on.map((v,i)=>poly[i]&&i/N<chin-.06*T?v:q[i]>.5?1:0);}
+  /* short hair: no dark crumbs of it in the corner between the ear and the jaw */
+  if(!bd)for(let y=Math.round(mouth-.12*T);y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(on[i]&&!poly[i]&&!(long&&long[x<cx?0:1])&&at(p[3],x,y)<.5&&Math.abs(x-cx)<.62*T)on[i]=0;}
+  /* below the chin each side is one lock that gets narrower toward its end: no stubs, no bits of lawn between the curls */
+  for(const d of [-1,1])if(long&&long[d<0?0:1]){const y0=Math.round(chin+.02*T),I=[],O=[];let yE=y0;for(let y=y0-Math.round(.05*T);y<Math.min(N-1,chin+.36*T);y++){let a=1e9,o=0;for(let x=0;x<N;x++){const u=(x-cx)*d;if(u>.2*T&&on[y*N+x]){a=Math.min(a,u);o=Math.max(o,u);}}if(o){I.push(a);O.push(o);yE=y;}else if(y>=y0)break;else{I.push(NaN);O.push(NaN);}}
+    const k0=Math.round(.05*T);if(yE-y0<.08*T||!(O[k0]>I[k0]))continue;const r=Math.round(.12*T),calm=(a,k)=>{let t=0,n=0;for(let j=k-r;j<=k+r;j++)if(a[j]>=0){t+=a[j];n++;}return n?t/n:a[k];};
+    const wide=O[k0]-I[k0],tip=I[k0]+.45*wide,e=1.8+2.5*wide/T;for(let y=y0;y<=yE+1;y++){const k=Math.min(y-y0+k0,I.length-1),t=cl((y-y0)/(yE-y0),0,1),m=1-(1-t**e)**.65,g=cl(t/.2,0,1),i0=calm(I,k)*g+I[k]*(1-g),o0=calm(O,k)*g+O[k]*(1-g),i1=i0*(1-m)+tip*m,o1=o0*(1-m)+tip*m;for(let x=0;x<N;x++){const u=(x-cx)*d;if(u>.2*T)on[y*N+x]=u>=i1&&u<=o1&&t<1?1:0;}}}
   on=flood(on,N,N,[Math.round(L[1][1])*N+Math.round(L[1][0])]);{const off=on.map(v=>1-v),e=[];for(let i=0;i<N;i++)e.push(i,(N-1)*N+i,i*N,i*N+N-1);const o=flood(off,N,N,e);
     /* a bit of the room that shows between the head and a pigtail stays open */
     const seen=Uint8Array.from(o);for(let i=0;i<off.length;i++)if(off[i]&&!seen[i]){const l=[i];seen[i]=1;let b=0;for(let k=0;k<l.length;k++){const j=l[k],x=j%N;b+=at(p[0],x,j/N|0);for(const q of [x?j-1:-1,x<N-1?j+1:-1,j-N,j+N])if(q>=0&&q<off.length&&off[q]&&!seen[q]){seen[q]=1;l.push(q);}}if(l.length>.005*T*T&&b/l.length>.55)for(const j of l)o[j]=1;}
@@ -129,6 +137,12 @@ async function make(url){
     const r=Math.round(.012*T),q=box(Float32Array.from(on),N,N,r);on=flood(on.map((v,i)=>q[i]>.5?1:0),N,N,[Math.round(L[1][1])*N+Math.round(L[1][0])]);}
   /* hair and cheeks in front of a lawn take its color along their edge */
   {const inn=far(on.map(v=>1-v),N,N),I=g.getImageData(0,0,N,N),d=I.data;for(let i=0;i<on.length;i++)if(on[i]&&inn[i]<.09*T){const x=i%N,y=i/N|0,r=d[i*4],b=d[i*4+2],m=Math.max(r*.93,b);if(d[i*4+1]>m&&at(p[1],x,y)+at(p[3],x,y)+at(p[0],x,y)>.6)d[i*4+1]=m;}g.putImageData(I,0,0);}
+  /* what shows between the lowest curls (lawn, neck, a shirt) takes the color of the hair, softly, so it reads as more hair */
+  if(long&&(long[0]||long[1])){const I=g.getImageData(0,0,N,N),d=I.data,lum=i=>d[i*4]+d[i*4+1]+d[i*4+2]+30;for(const s0 of [-1,1]){if(!long[s0<0?0:1])continue;const all=[];
+    for(let y=Math.round(eye);y<chin;y+=3)for(let x=0;x<N;x+=3){const i=y*N+x;if((x-cx)*s0>.2*T&&on[i]&&!poly[i]&&at(p[1],x,y)>.9){const t=lum(i);all.push([t,(d[i*4]-d[i*4+2])/t,d[i*4+1]/t,d[i*4],d[i*4+1],d[i*4+2]]);}}if(all.length<60)continue;
+    const by=(k,v)=>all.map(a=>a[k]).sort((a,b)=>a-b)[Math.floor(v*(all.length-1))],mid=by(0,.6),top=by(0,.93),c1=by(1,.93),g1=by(2,.93),m=[3,4,5].map(k=>by(k,.6)),ms=m[0]+m[1]+m[2]+30;
+    for(let y=Math.round(chin-.3*T);y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if((x-cx)*s0<.42*T||!on[i]||poly[i])continue;const t=lum(i),e=Math.max((t-top)/(.6*top),((d[i*4]-d[i*4+2])/t-c1)/.08,(d[i*4+1]/t-g1)/.025);if(e<=0)continue;
+      const w=cl(e,0,1)*cl((y-chin+.3*T)/(.15*T),0,1)*cl(((x-cx)*s0-.42*T)/(.05*T),0,1)*(y<chin?cl(1-2.5*at(p[3],x,y),0,1):1),v=(mid+.4*(Math.min(t,1.7*top)-mid))/ms;for(let k=0;k<3;k++)d[i*4+k]+=(m[k]*v-d[i*4+k])*w;d[i*4+3]=255;}}g.putImageData(I,0,0);px.set(d);}
   /* does the head run out of the photo? A short bit is fine under the paper edge */
   let area=0,cutoff=0;for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(!on[i])continue;area++;if(px[(i-1)*4+3]<128||px[(i+1)*4+3]<128||px[(i-N)*4+3]<128||px[(i+N)*4+3]<128)cutoff++;}
   if(cutoff>.42*T)return oval("not all in the photo");if(area<.5*T*T)return oval("face not clear");

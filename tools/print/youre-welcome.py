@@ -75,8 +75,8 @@ def ground(color, items, before=None):
     for s in items: sticker(p, *s)
     return p
 
-# the cover's outer 60 fold around the board, so its monsters stay 80 away from the edge
-child(ground(ORANGE, [('side', 545, 300, 148, False, 3), ('proud', 76, 552, 160), ('boss', 78, 392, 150, True), ('peep', 560, 548, 145), ('jump', 236, 610, 96)]), 'cover', 'proud', 400, 705, 410, big=1.12)
+# the cover's outer 60 fold around the board, and the bottom edge folds at 740, so its monsters stay 90 away from the sides and end at 716
+child(ground(ORANGE, [('side', 520, 300, 148, False, 3), ('proud', 86, 544, 138), ('boss', 78, 392, 150, True), ('peep', 535, 548, 145), ('jump', 236, 610, 96)]), 'cover', 'proud', 400, 705, 410, big=1.12)
 def through(p, box):
     """a drawn wall or ceiling line runs on behind a hand: the white rim of the sticker doesn't cut it, only the figure itself does"""
     x0, y0, x1, y1 = [round(v * K) for v in box]; q = p.crop((x0, y0, x1, y1)).convert('RGB'); r, g, b = q.split(); span = ImageChops.subtract(ImageChops.lighter(ImageChops.lighter(r, g), b), ImageChops.darker(ImageChops.darker(r, g), b)); m = span.point(lambda v: max(0, min(255, (58 - v) * 12)))
@@ -87,7 +87,7 @@ through(p, (714, 270, 719, 690)); save(p, 'p1')
 p = flat(YELLOW); d = ImageDraw.Draw(p); d.rectangle((0, 0, PX, round(74 * K) - 1), fill='#fff8ea'); d.rectangle((0, round(74 * K), PX, round(80 * K) - 1), fill='#2a2320'); sticker(p, 'ceil', 70, 62, 390); through(p, (45, 74, 485, 80)); child(p, 'p2', 'tall', 610, 712, 520, flip=True)
 # the back cover: Lou leans in from behind a wall, the others have come along. The logo stands at 508 to 610, 610 to 670, so nobody is there. The outer 60 fold around the board
 p = flat(ORANGE); d = ImageDraw.Draw(p); d.rectangle((664 * K, 0, PX, PX), fill='#fff8ea'); d.rectangle((660 * K, 0, 665 * K, PX), fill='#2a2320')
-for s in [('side', 522, 262, 190, True), ('peep', 98, 186, 128), ('boss', 84, 352, 165, True), ('proud', 84, 548, 165), ('jump', 412, 622, 92)]: sticker(p, *s)
+for s in [('side', 522, 262, 190, True), ('peep', 98, 186, 128), ('boss', 84, 352, 165, True), ('proud', 96, 540, 140), ('jump', 412, 622, 92)]: sticker(p, *s)
 through(p, (660, 240, 665, 660)); child(p, 'back', 'wave-right', 360, 715, 380)
 page('t3', GREEN, [('late', 420, 500, 290)])
 photo('p3', GREEN, (120, 60, 560, 620, 16, -1.5), [('whistle', 28, 520, 212), ('jump', 562, 540, 196, False, -6)])

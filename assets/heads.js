@@ -101,17 +101,25 @@ async function make(url){
     if(px[i*4+3]<128||Math.hypot((x-cx)/(1.02*T),(y-chin+.72*T)/(1.2*T))>1)continue;const hat=Math.abs(x-cx)<.68*T?cl((brow+.12*T-y)/(.08*T),0,1):0,v=at(p[1],x,y)+at(p[3],x,y)+hat*(at(p[4],x,y)+at(p[5],x,y));s[i]=poly[i]?Math.max(v,y<chin-.06*T?1:v):v;
     if(y>brow&&y<mouth&&v>.5){wl=Math.max(wl,cx-x);wr=Math.max(wr,x-cx);}}
   /* below the eyes the hair gets shorter toward the chin in one round line, like a bob: no square ends, no strands over the shirt */
+  const mass=d=>part(cx+Math.min(d*.3,d*.85)*T,cx+Math.max(d*.3,d*.85)*T,chin+.06*T,Math.min(N,chin+.36*T),1),long=!bd&&[mass(-1)>.22,mass(1)>.22],end=u=>{const v=Math.abs(u)/T;return chin+(.34-1.5*Math.max(0,v-.5)**2-1.1*Math.max(0,.42-v)**2)*T;};
+  /* the end of a ponytail that looks out under an ear, but not beside the cheek, would be a lump */
+  const cheek=(a,b)=>part(a,b,eye+.12*T,mouth-.04*T,1),stub=!bd&&[!long[0]&&cheek(xl-.16*T,xl-.02*T)<.5,!long[1]&&cheek(xr+.02*T,xr+.16*T)<.5];
   const low=chin+.045*T;wl=Math.min(wl+2,.95*T);wr=Math.min(wr+2,.95*T);
-  for(let y=Math.round(eye);y<N;y++){const t=(y-eye)/(low-eye),q=t<1?Math.pow(1-t*t*t,1/3):0;for(let x=0;x<N;x++){const u=x-cx,i=y*N+x;if(bd&&Math.abs(u)<.3*T&&y<chin+.35*T)continue;if(u<-wl*q||u>wr*q)s[i]=0;}}
+  for(let y=Math.round(eye);y<N;y++){const t=(y-eye)/(low-eye),q=t<1?Math.pow(1-t*t*t,1/3):0;for(let x=0;x<N;x++){const u=x-cx,i=y*N+x;if(bd&&Math.abs(u)<.3*T&&y<chin+.35*T)continue;if(long&&long[u<0?0:1]&&y>brow){if(y>end(u)||y>chin&&Math.abs(u)<.2*T)s[i]=0;else if(y>chin-.1*T&&!poly[i])s[i]=Math.min(1,at(p[1],x,y)*1.25);continue;}if(stub&&stub[u<0?0:1]&&y>L[1][1]){const c=(u<0?cx-xl:xr-cx)+.05*T,k=cl((y-L[1][1])/(mouth-L[1][1]),0,1),j=cl((y-mouth+.06*T)/(chin-mouth),0,1);if(!poly[i]&&Math.abs(u)>c*(1-.6*j*j)-.03*T*j+(1-k)*.3*T){s[i]=0;continue;}}if(u<-wl*q||u>wr*q)s[i]=0;}}
   let on=box(box(s,N,N,Math.round(.012*T)),N,N,Math.round(.012*T)).map(v=>v>.5?1:0);
   /* nothing thinner than a finger, no notch narrower than one, no holes, and only the piece the face is in */
   const R=.045*T,shrink=(a,r)=>far(a.map(v=>1-v),N,N).map(v=>v>r?1:0),grow=(a,r)=>far(a,N,N).map(v=>v<=r+.5?1:0);on=shrink(grow(on,.03*T),.03*T);on=grow(shrink(on,R),R);
-  on=flood(on,N,N,[Math.round(L[1][1])*N+Math.round(L[1][0])]);{const off=on.map(v=>1-v),e=[];for(let i=0;i<N;i++)e.push(i,(N-1)*N+i,i*N,i*N+N-1);const o=flood(off,N,N,e);on=o.map(v=>1-v);}
+  on=flood(on,N,N,[Math.round(L[1][1])*N+Math.round(L[1][0])]);{const off=on.map(v=>1-v),e=[];for(let i=0;i<N;i++)e.push(i,(N-1)*N+i,i*N,i*N+N-1);const o=flood(off,N,N,e);
+    /* a bit of the room that shows between the head and a pigtail stays open */
+    const seen=Uint8Array.from(o);for(let i=0;i<off.length;i++)if(off[i]&&!seen[i]){const l=[i];seen[i]=1;let b=0;for(let k=0;k<l.length;k++){const j=l[k],x=j%N;b+=at(p[0],x,j/N|0);for(const q of [x?j-1:-1,x<N-1?j+1:-1,j-N,j+N])if(q>=0&&q<off.length&&off[q]&&!seen[q]){seen[q]=1;l.push(q);}}if(l.length>.0015*T*T&&b/l.length>.55)for(const j of l)o[j]=1;}
+    on=o.map(v=>1-v);}
+  /* hair and cheeks in front of a lawn take its color along their edge */
+  {const inn=far(on.map(v=>1-v),N,N),I=g.getImageData(0,0,N,N),d=I.data;for(let i=0;i<on.length;i++)if(on[i]&&inn[i]<.09*T){const x=i%N,y=i/N|0,r=d[i*4],b=d[i*4+2],m=Math.max(r*.93,b);if(d[i*4+1]>m&&at(p[1],x,y)+at(p[3],x,y)+at(p[0],x,y)>.6)d[i*4+1]=m;}g.putImageData(I,0,0);}
   /* does the head run out of the photo? A short bit is fine under the paper edge */
   let area=0,cutoff=0;for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(!on[i])continue;area++;if(px[(i-1)*4+3]<128||px[(i+1)*4+3]<128||px[(i-N)*4+3]<128||px[(i+N)*4+3]<128)cutoff++;}
   if(cutoff>.42*T)return oval("not all in the photo");if(area<.5*T*T)return oval("face not clear");
   if(bd){let y=N-1;while(y>chin&&!on[y*N+Math.round(cx)])y--;const r=await paper(g,on,N,N,Object.assign({},f,{y:f.y}),b,"",colors);return Object.assign(r,{fit});}
-  return Object.assign(await paper(g,on,N,N,f,b,"",colors),{fit});}
+  const r=await paper(g,on,N,N,f,b,"",colors);if(long&&(long[0]||long[1]))r.up=Math.min(1,r.chin+.03);return Object.assign(r,{fit});}
 /* how a face measured from hairline to chin compares to the size everything else here is measured in */
 const SIZE=1.12;
 /* one after the other: the models take a second or two for each photo */

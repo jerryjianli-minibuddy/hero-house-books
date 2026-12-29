@@ -4,6 +4,7 @@
    FIRST: the categories (SHELVES in site.js) that move to the front of the opening screen, in this order. The others keep the order of CAST in motion.js.
    See a look early:   index.html?season=spring   (winter, spring, summer, fall, mothers, holidays; it stays while you click around; ?season=off ends it)
    See any day:        index.html?day=2027-04-05  (look and books of that day, on that page)
+   The first one named is the big book in the middle: only a best seller goes there (Jian, Dec 28, 2026), so birthday stays first and the season's book stands next to it. Mom & Dad may lead before their days.
    To drop a look or a change of books, delete its line.
    Holidays that move, like Mother's Day, need a new line every year. */
 (function(){
@@ -16,10 +17,9 @@ const LOOKS=[
   ["fall","09-01","11-25"]
 ];
 const FIRST=[
-  [["parents","thanks"],"2027-04-05","2027-06-20"], /* Mother's Day, graduation, Father's Day. BEFORE APRIL 5: In My Words needs a cover with Mom for Mother's Day; the one it has is of Dad */
-  [["hard-things"],"2027-07-12","2027-08-08"],                    /* back to school */
-  [["grandparents"],"2027-08-09","2027-09-12"],                   /* until Grandparents Day */
-  [["bedtime","family"],"11-26","01-01"]
+  [["parents","coach"],"2027-04-05","2027-06-20"], /* Mother's Day, graduation, Father's Day. BEFORE APRIL 5: In My Words needs a cover with Mom for Mother's Day; the one it has is of Dad */
+  [["birthday","hard-things"],"2027-07-12","2027-08-08"],  /* back to school */
+  [["birthday","grandparents"],"2027-08-09","2027-09-12"]  /* until Grandparents Day */
 ];
 /* the words in front of the offer, English and Spanish. A look without words shows the offer alone. */
 const HI={holidays:{hi:"Happy holidays",es:"Felices fiestas"},mothers:{hi:"Mother's Day is May 9",es:"El Día de la Madre es el 9 de mayo"}};

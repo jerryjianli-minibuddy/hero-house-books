@@ -70,6 +70,11 @@ def child(p, name, pose, x, y, h, after=(), flip=False, big=1.18, over=None, **m
     for s_ in after: sticker(im, *s_)
     im.save(f'{OUT}/{name}.webp', quality=88, method=4); KIDS[name] = meta
     if top_: top_.save(f'{OUT}/{name}-top.webp', quality=88, method=4)
+def lay_plain(p, c, x, y, h):
+    """a cut-out drawing with the same white edge as the monsters: x = its middle, y = where it sits, h = how tall"""
+    from scipy import ndimage as N; import numpy as np
+    c = c.resize((round(c.width * h * K / c.height), round(h * K)), Image.LANCZOS); full = Image.new('RGBA', p.size); full.alpha_composite(c, (round(x * K - c.width / 2), round(y * K) - c.height)); d = N.distance_transform_edt(np.asarray(full)[..., 3] < 128)
+    p.paste(Image.new('RGBA', p.size, '#ffffff'), (0, 0), Image.fromarray((np.clip(7 * K + .5 - d, 0, 1) * 255).astype(np.uint8))); p.alpha_composite(full); return p
 def ground(color, items, before=None):
     p = flat(color)
     if before: before(ImageDraw.Draw(p))
@@ -109,7 +114,7 @@ def smooth(draw, color):
 p = smooth(puddles, ORANGE); sticker(p, 'one-shoe', 60, 388, 290); child(p, 'p5', 'small-shoe', 560, 700, 520)
 page('t6', LILAC, [('full', 200, 480, 470)])
 photo('p6', LILAC, (130, 95, 550, 550, 16, 1.5), [('peep', 28, 540, 194), ('me', 596, 520, 175)])
-for n, pose in (('p6', 'fork'), ('p6-soup', 'bowl')): child(ground(LILAC, [('peep', 45, 380, 240), ('me', 600, 500, 160)]), n, pose, 440, 695, 510)
+for n, pose in (('p6', 'fork'), ('p6-soup', 'bowl')): child(ground(LILAC, [('peep', 45, 380, 240), ('me', 600, 500, 160)]), n, pose, 440, 695, 510, **({'reach': .3} if pose == 'bowl' else {}))
 photo('p7', PINK, (50, 80, 520, 600, 16, -1.5), [('rope', 548, 290, 224, True)])
 def note(p):
     """a note on the wall: the friend's name is set on it (tags in gifts.js)"""
@@ -118,7 +123,9 @@ def note(p):
 child(note(ground(PINK, [('hug-2', 60, 170, 330)])), 'p7', 'arms-open', 555, 730, 470)
 page('t7', PINK, [('whistle', 90, 490, 240, True), ('jump', 480, 510, 230)])
 photo('p9', GRAY, (170, 45, 460, 470, 16, 0), [('sit', 128, 478, 545)])
-child(ground(GRAY, [('sit', 45, 350, 500)]), 'p9', 'sit-knees', 640, 598, 380)
+# a day that wasn't good: no photo here, a laughing face stopped every reader. The child sits under a blanket, only the sneakers look out; without that drawing the page shows the five of them alone
+if os.path.exists(f'{KID}/blanket.png'): p = ground(GRAY, [('sit', 40, 350, 500)]); b_ = Image.open(f'{KID}/blanket.png').convert('RGBA'); b_ = b_.crop(b_.getbbox()); save(lay_plain(p, b_, 640, 598, 290), 'p9')
+else: page('p9', GRAY, [('sit', 150, 330, 500)])
 photo('p10', YELLOW, (100, 40, 545, 665, 16, 1.5), [('jump', 572, 170, 200), ('boss', 28, 330, 196, True), ('push', 330, 575, 233)])
 child(ground(YELLOW, [('push', 45, 480, 290), ('jump', 60, 70, 190), ('boss', 585, 330, 185)]), 'p10', 'jump', 440, 700, 520)
 photo('p10-pool', YELLOW, (100, 40, 545, 665, 16, 1.5), [('jump', 572, 170, 200), ('boss', 28, 330, 196, True), ('wave', 100, 560, 192)])
@@ -129,13 +136,12 @@ def pool(cx, cy, rx, ry, hx, hr):
         e(cx, cy, rx + 13, ry + 13, '#ffffff'); e(cx, cy, rx + 5, ry + 5, '#1b1a1f'); e(cx, cy, rx, ry, '#4fb4dc')
         for a, c in ((2.3, '#8fd3e8'), (2.17, '#4fb4dc'), (1.65, '#8fd3e8'), (1.5, '#4fb4dc')): e(hx, cy, hr * a, hr * a * .3, c)
         for x, y, w in ((-.72, -.28, 50), (.7, -.34, 44), (-.5, .62, 56), (.48, .66, 48), (.82, .2, 36), (-.86, .22, 34)): d.arc(((cx + x * rx - w) * K, (cy + y * ry - 9) * K, (cx + x * rx + w) * K, (cy + y * ry + 11) * K), 200, 340, fill='#dff4fb', width=round(5 * K))
-        e(hx, cy, hr, hr * .27, '#1b1a1f'); e(hx, cy, hr - 5, hr * .27 - 5, '#2f8fbd')
-    w = smooth(draw, YELLOW)
+    w = smooth(draw, YELLOW); top = smooth(lambda d: (draw(d), d.arc(((hx - hr - 6) * K, (cy - hr * .27 - 4) * K, (hx + hr + 6) * K, (cy + hr * .27 + 4) * K), 8, 172, fill='#dff4fb', width=round(6 * K))), YELLOW)  # a light ripple around the waist, no hole in the water
     m = smooth(lambda d: (d.rectangle((0, cy * K, 800 * K, 800 * K), fill='#ffffff'), d.ellipse(((hx - hr + 5) * K, (cy - hr * .27 + 5) * K, (hx + hr - 5) * K, (cy + hr * .27 - 5) * K), fill='#000000')), '#000000').convert('L')
-    f = w.copy(); f.putalpha(m); return w, f
+    f = top.copy(); f.putalpha(m); return w, f
 W, FRONT = pool(440, 585, 330, 130, 444, 84)
-for s_ in [('jump', 50, 50, 170), ('boss', 625, 330, 150)]: sticker(W, *s_)
-child(W, 'p10-pool', 'swim', 450, 620, 410, over=FRONT, deep=.42); q_ = Image.open(f'{OUT}/p10-pool.webp').convert('RGBA'); sticker(q_, 'wave', 20, 560, 215); q_.save(f'{OUT}/p10-pool.webp', quality=88, method=4)
+for s_ in [('jump', 50, 50, 170), ('boss', 622, 160, 150)]: sticker(W, *s_)
+child(W, 'p10-pool', 'swim-shirt', 450, 620, 410, over=FRONT, deep=.42); q_ = Image.open(f'{OUT}/p10-pool.webp').convert('RGBA'); sticker(q_, 'wave', 30, 545, 190); q_.save(f'{OUT}/p10-pool.webp', quality=88, method=4)
 page('p11', CREAM, [('list', 90, 486, 255), ('me', 490, 500, 190)])
 page('p12', CREAM, [('proud', 90, 470, 240), ('lookup', 530, 454, 145)])
 page('p13', SKY, [('mshrug', 40, 60, 330), ('hide', 450, 70, 290), ('yell', 40, 440, 290), ('lookup', 370, 400, 165), ('innocent', 560, 480, 160)])

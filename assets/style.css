@@ -2174,10 +2174,10 @@ button.h-link{background:none;border-width:0 0 1.5px;padding-inline:0;font-famil
 .hb-readers .hb-read{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 18px 0 14px;font:600 14px/1 var(--body);border-radius:999px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
 .hb-readers .hb-read b{font:inherit;color:inherit;min-width:5.4em;text-align:left}
 .hb-readers em{font-style:normal;font-size:13px}
-.hb-readers em[hidden]{display:none}
+.hb-readers em[hidden],.hb-readers[hidden]{display:none}
 @media (max-width:640px){.hb-readers .hb-read{width:100%;justify-content:center}.hb-readers .hb-read b{min-width:0}.hb-readers em{width:100%;text-align:center}}
 .hb-fs .hb-readers{justify-content:center;margin:10px 0 0;position:absolute;left:0;bottom:0}
-.hb-fs .hb-readers em{display:none}
+.hb-fs .hb-readers em{position:absolute;left:2px;top:100%;width:auto;margin-top:4px;font-size:11px;line-height:1.2;white-space:nowrap;color:#cfd8d4}
 .hb-fs .hb-readers .hb-read{height:36px;width:auto}
 /* Something That Starts with U: a guessing game in the car. No pictures, they'd give it away. The letters are highway signs. */
 .night-book .page.rd{position:relative;justify-content:center;background:#f4f3ee;color:#20302a}.night-book .page.rd p{font-size:1.45em;line-height:1.35;margin:0 0 .6em}

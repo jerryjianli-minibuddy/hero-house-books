@@ -280,12 +280,13 @@ const VOICES={"keys-asleep":{n:19,quiet:[11],nonote:true},
   "found-a-hand":{n:21,quiet:[]},
   "youre-welcome":{n:19,quiet:[]}};
 let readStop=null; /* only one book reads at a time */
-/* o: base = folder of the recordings, at() = pair of pages now open, total() = how many there are, go(d) = turn, named() = are the names still the sample's.
+/* o: base = folder of the recordings, at() = pair of pages now open, total() = how many there are, go(d) = turn, named() = what differs from the sample ("names", "names and details" or nothing).
    0 is the closed front cover, read by 00.mp3. 1 is the first opening, the name page, which nobody reads. From 2 on a recording is one number behind.
+   cut: 1 = the last pair is left out (the photo page at the end, in the preview of a family that put nothing there), so its recording is left out too.
    titled: 1 is the title page alone, read by 01.mp3, and 2 is the giver's message beside the child's name, read by 01-note.mp3 (tools/voices/split-title.py). quiet 1 = a title page with nothing to read, nonote = no recording of a message */
 function reader(el,id,o){
-  const B=VOICES[id];if(!B||!window.Audio||o.total()!==B.n+1)return null;
-  const end=B.n,rec=i=>i&&i-1,T=!!o.titled,quiet=i=>T&&i===1?B.quiet.includes(1):T&&i===2?!!B.nonote:i===1||i>1&&B.quiet.includes(rec(i));
+  const B=VOICES[id];const end=B?B.n-(o.cut||0):0;if(!B||!window.Audio||o.total()!==end+1)return null;
+  const rec=i=>i&&i-1,T=!!o.titled,quiet=i=>T&&i===1?B.quiet.includes(1):T&&i===2?!!B.nonote:i===1||i>1&&B.quiet.includes(rec(i));
   let on=false,timer=null,mine=false,clip="";
   const a=new Audio(),nxt=new Audio();a.preload=nxt.preload="none";
   const src=i=>`${o.base}${id}/${T&&i===1?"01":T&&i===2?"01-note":String(rec(i)).padStart(2,"0")}.mp3`;
@@ -294,15 +295,19 @@ function reader(el,id,o){
   const say=bar.appendChild(document.createElement("em"));
   const draw=()=>{btn.setAttribute("aria-pressed",on?"true":"false");
     btn.innerHTML=`<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="${on?"M6 5h4v14H6zM14 5h4v14h-4z":"M7 4.5v15l12-7.5z"}" fill="currentColor"/></svg><b>${on?"Pause":"Read to me"}</b>`;
-    say.textContent=o.named()?"":"It reads the sample's names.";say.hidden=!say.textContent;};
+    const w=o.named();say.textContent=w?`It reads the sample's ${w}.`:"";say.hidden=!say.textContent;
+    /* a choice that adds or drops a page: the recording no longer fits, so the button steps aside */
+    bar.hidden=o.total()!==end+1;if(bar.hidden&&on)stop();};
   const stop=()=>{if(on)stopMusic();on=false;clearTimeout(timer);a.pause();if(readStop===stop)readStop=null;draw();};
-  const next=wait=>{clearTimeout(timer);timer=setTimeout(()=>{if(!on)return;if(o.at()>=end){stop();return;}mine=true;o.go(1);mine=false;page(700);},wait);};
+  const next=wait=>{clearTimeout(timer);timer=setTimeout(()=>{if(!on)return;if(!el.isConnected||o.at()>=end){stop();return;}mine=true;o.go(1);mine=false;page(700);},wait);};
   /* the voice waits for the paper to settle */
   const page=wait=>{clearTimeout(timer);a.pause();music(id,true);const i=o.at();
     const j=i||T?i+1:2;if(j<=end&&!quiet(j)){nxt.preload="auto";nxt.src=src(j);}
     if(quiet(i)){next(i===1?2200:3200);return;}
     a.src=clip=src(i);const play=()=>{if(on)a.play().catch(e=>{if(e.name!=="AbortError")stop();});};
     if(wait)timer=setTimeout(play,wait);else play();};
+  /* the order page takes the preview away between steps, and the voice goes with it */
+  a.ontimeupdate=()=>{if(on&&!el.isConnected)stop();};
   a.onended=()=>next(650);a.onerror=()=>{if(on)stop();};
   const start=()=>{if(readStop)readStop();readStop=stop;on=true;wake();draw();if(o.at()>=end){mine=true;o.go(-end);mine=false;}page(0);};
   /* paused in the middle of a page: carry on from the same word */

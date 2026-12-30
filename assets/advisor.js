@@ -89,7 +89,7 @@ function brain(G){
     {id:"their",when:a=>grown(a)||["partner","teacher","arts","coach","coworker","friend","family"].includes(a.who),form:"their",ask:a=>grown(a)?`What do the ${a.who.startsWith("grand")?"grandkids":"kids"} call ${a.who==="parents"?"them":a.who==="mom"||a.who==="grandma"?"her":"him"}?`:a.who==="partner"?"What are your names?":a.who==="family"?"What's your family name?":"What's their name?",note:()=>"Only so you can see it in the books. Skip it if you like."},
     {id:"sport",when:a=>a.who==="coach",ask:()=>"What does the team play?",opts:()=>[...G.filter(g=>g.set==="coach").map(g=>[g.id,g.name.replace(/^Thank You, | Coach$/g,"")]),["other","Something else"]]},
     {id:"photo",when:a=>a.who!=="memory"&&!["teacher","arts","coach","coworker"].includes(a.who),form:"photo",ask:a=>a.who==="child"?`Would you like to see ${a.name||"your child"} in the books?`:a.who==="pet"?`Do you have a photo of ${a.pet||"your pet"}?`:"Do you have a photo to put in the book?",
-      note:a=>a.who==="child"?"Add a photo and I'll put it on the first page of every book that has room for one.":a.who==="partner"?"One of the two of you is perfect.":grown(a)?"One of them with the kids is perfect.":"I'll put it on the first page of every book that has room for one."},
+      note:a=>a.who==="child"?"Add a photo and I'll put it at the front of every book that has room for one.":a.who==="partner"?"One of the two of you is perfect.":grown(a)?"One of them with the kids is perfect.":"I'll put it at the front of every book that has room for one."},
     {id:"look",when:a=>a.who==="child"||a.who==="sibs",form:"look",ask:a=>a.who==="sibs"?"What do they look like?":`What does ${nm(a)} look like?`,note:a=>a.who==="sibs"?"I'll match the pictures where the book can.":"Four quick taps. I'll match the child in the pictures where the book can."},
     {id:"need",when:a=>a.who==="child",ask:()=>"What's the book for?",opts:a=>live(a,NEED,3)},
     {id:"bed",when:a=>a.need==="bed",ask:a=>`What happens at bedtime with ${nm(a)}?`,opts:a=>live(a,BED,2)},
@@ -267,7 +267,7 @@ const filled=q=>q.form==="about"?a[q.id==="kids"?"kidAge":"age"]!==undefined||a[
 /* what changed since the last answer, said in one line */
 function echo(){if(heard)return heard;const n=B.rank(a).length;if(!a.who)return "";
   if(a.hard||a.bed&&a.bed!=="fine")return "Good. There's a book about exactly that.";
-  if(a.done.photo&&face&&!a.done.look)return "Lovely photo. It goes on the first page.";
+  if(a.done.photo&&face&&!a.done.look)return "Lovely photo. It goes at the front, over your message.";
   if(a.who==="child"&&a.bM&&a.done.about&&!a.done.photo&&[1,2].includes(B.monthsTo(a.bM)))return `${a.name||"Your child"} turns ${a.age+1} ${B.monthsTo(a.bM)===1?"next month":`in ${B.MON[a.bM-1]}`}. ${n} ${n===1?"book fits":"books fit"} so far.`;
   if(a.who==="child"&&a.age!==undefined)return `${n} ${n===1?"book fits":"books fit"} ${a.name||"your child"} so far.`;
   if(a.who==="memory")return "I'm sorry. We'll keep this short.";
@@ -295,7 +295,7 @@ const go=()=>{back=null;B.clean(a);render(true);};
 const nice=g=>{const l=[];if(g.fields.some(f=>f.k==="Skin")&&a.skin)l.push("skin");if(g.fields.some(f=>f.k==="Hair")&&a.hair&&a.who==="child")l.push("hair");if(a.color&&g.fields.some(f=>["Fav","Paj","Cap","Light"].includes(f.k)&&f.opts&&f.opts.includes(a.color)))l.push("favorite color");return l;};
 const and=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" and "+l[l.length-1];
 function reasons(x){const g=x.g,w=x.why.slice(0,3),n=nice(g),sp=(g.spots||[]).filter(s=>s.ratio).length,ready=P.ready(g);
-  if(n.length)w.push(`The pictures match the ${and(n)} you picked`);if(a.photo&&dedOf(g)&&ready)w.push(sp>1?`Your photo is on the first page, and there's room for ${sp-1} more`:"Your photo is on the first page");
+  if(n.length)w.push(`The pictures match the ${and(n)} you picked`);if(a.photo&&dedOf(g)&&ready)w.push(sp>1?`Your photo is at the front, and there's room for ${sp-1} more`:"Your photo is at the front");
   if(ready&&a.who==="child"&&(a.skin||a.hair)&&!g.fields.some(f=>f.k==="Skin"||f.k==="Hair"))w.push("The pictures in this one are the same for every child. The name and the details change");
   if(!ready)w.push(`Made from your own answers. We'll need ${g.time&&g.time.needs||"a few things from you"}`);
   return `<ul class="ticks">${w.map(t=>`<li>${esc(t)}</li>`).join("")}${x.warn.map(t=>`<li class="w">${esc(t)}</li>`).join("")}</ul>`;}

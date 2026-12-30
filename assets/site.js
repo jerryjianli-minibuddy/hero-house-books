@@ -946,7 +946,7 @@ function book(el,g,given,opt){
     const ok=one?HHMotion.flip1(sp,old[0],cur()[0],fwd):HHMotion.flip(sp,old,cur(),fwd);if(!ok)HHMotion.turn(sp,fwd);else HHMotion.rustle&&HHMotion.rustle(rd&&rd.reading()?"":g.id);};
   el.onclick=e=>{const p=e.target.closest("[data-p]");if(p)turn(+p.dataset.p);if(e.target.closest("[data-cov]"))turn(i===n-1?-n:n);};
   hhLater(()=>{if(window.HHMotion){HHMotion.turnGestures(sp,d=>turn(d));sp.style.cursor="pointer";if(HHMotion.soundButton&&!el.querySelector(".hb-sound"))el.querySelector(".pager").append(HHMotion.soundButton());if(HHMotion.fullButton&&!el.querySelector(".hb-full"))el.querySelector(".pager").append(HHMotion.fullButton(el));
-    if(!opt&&!ES&&(document.body.dataset.gift||document.body.dataset.page==="listen")&&HHMotion.reader&&(rd=HHMotion.reader(el,g.id,{base:`${root}assets/voices/`,at:()=>i,total:()=>n,go:d=>turn(d,Math.abs(d)>1),named:()=>g.fields.every(f=>!f.def||o[f.k]===undefined||String(o[f.k])===String(V(g,{})[f.k]))}))){sp.after(rd.bar);rd.bar.prepend(rd.btn);}}});
+    if(!opt&&!ES&&(document.body.dataset.gift||document.body.dataset.page==="listen")&&HHMotion.reader&&(rd=HHMotion.reader(el,g.id,{base:`${root}assets/voices/`,titled:titled(g),at:()=>i,total:()=>n,go:d=>turn(d,Math.abs(d)>1),named:()=>g.fields.every(f=>!f.def||o[f.k]===undefined||String(o[f.k])===String(V(g,{})[f.k]))}))){sp.after(rd.bar);rd.bar.prepend(rd.btn);}}});
   el.onkeydown=e=>{if(e.key==="ArrowRight")turn(1,true);if(e.key==="ArrowLeft")turn(-1,true);};
   show();
   if(g.spots){const on=()=>{if(!sp.isConnected){document.removeEventListener("hh-photo",on);return;}show();};document.addEventListener("hh-photo",on);}
@@ -1736,7 +1736,7 @@ const tableKind=(()=>{const n=navigator,u=n.userAgent,ios=/iPad|iPhone|iPod/.tes
   return /Android/.test(u)&&!/Firefox|OculusBrowser|; wv\)/.test(u)?"android":"";})();
 const onTable=g=>!!tableKind&&TABLE.includes(g.id);
 document.addEventListener("click",e=>{if(!e.target.closest("[data-table]"))return;const id=document.body.dataset.gift,g=G.find(x=>x.id===id);if(!g)return;
-  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=12302015`,location.href).href,a=document.createElement("a");
+  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=12301221`,location.href).href,a=document.createElement("a");
   if(tableKind==="ios"){/* the picture inside the link is what makes Safari open the viewer at once; the size stays the book's own */a.rel="ar";a.href=file("usdz")+"#allowsContentScaling=0";a.append(document.createElement("img"));}
   else a.href=`intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(file("glb"))}&mode=ar_preferred&resizable=false&title=${encodeURIComponent(g.name)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href.split("#")[0]+"#size")};end;`;
   a.style.display="none";document.body.append(a);a.click();setTimeout(()=>a.remove(),2000);});
@@ -1746,7 +1746,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12301151`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12301221`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }
@@ -2486,7 +2486,7 @@ function clients(){
 
 /* ---------- Spanish books: the same gift with Spanish names, field labels, choices and sample (assets/es.js) ---------- */
 function esGift(g){const t=ES&&HHEs.gifts[g.id];if(!t)return g;
-  return Object.assign({},g,{name:t.name,forLine:t.forLine,tagline:t.tagline,pair:t.pair,sample:t.sample.spreads.length?t.sample:Object.assign({},g.sample,{title:t.sample.title,caption:t.sample.caption}),
+  return Object.assign({},g,{name:t.name,forLine:t.forLine,tagline:t.tagline,pair:t.pair,sample:t.sample.spreads.length?Object.assign({titled:g.sample.titled},t.sample):Object.assign({},g.sample,{title:t.sample.title,caption:t.sample.caption}),
     fields:g.fields.map(f=>{const x=t.f[f.k];return x?Object.assign({},f,{label:x[0]},x[1]?{def:x[1]}:{},x[2]?{optEs:x[2]}:{}):f;})});}
 const esStartUrl=(g,given)=>startUrl(g,given||{},{lang:"es"});
 

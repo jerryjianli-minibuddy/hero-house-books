@@ -223,7 +223,7 @@ function turnGestures(el,go){
 /* Read to me (Jian, Dec 23): a recorded voice reads the sample and the pages turn by themselves. The reader picks who reads.
    Recordings: assets/voices/<book>/<voice>/NN.mp3, 00 = the closed cover, then one file for each open pair of pages from the title page on. They say the sample's own names.
    VOICES: n = number of recordings and quiet pairs, quiet = pairs with a picture and no words. How to record another book: tools/voices/README.md */
-const VOICES={"keys-asleep":{n:19,quiet:[11]},
+const VOICES={"keys-asleep":{n:19,quiet:[11],nonote:true},
   "clang":{n:25,quiet:[]},
   "other-sock":{n:12,quiet:[]},
   "wave":{n:14,quiet:[10]},
@@ -246,25 +246,25 @@ const VOICES={"keys-asleep":{n:19,quiet:[11]},
   "boring-day":{n:19,quiet:[]},
   "one-second-ouch":{n:22,quiet:[]},
   "you-asleep":{n:27,quiet:[]},
-  "socks":{n:27,quiet:[]},
+  "socks":{n:27,quiet:[1]},
   "loudest-no":{n:18,quiet:[]},
   "our-words":{n:24,quiet:[]},
   "not-a-hat":{n:22,quiet:[]},
   "illustrator":{n:21,quiet:[]},
-  "heard-half":{n:26,quiet:[]},
+  "heard-half":{n:26,quiet:[1]},
   "nervous-food":{n:21,quiet:[]},
   "oldest-quits":{n:18,quiet:[]},
   "used-to-be-quiet":{n:18,quiet:[]},
-  "everybodys-nose":{n:13,quiet:[]},
+  "everybodys-nose":{n:13,quiet:[],nonote:true},
   "good-dad":{n:16,quiet:[13]},
-  "nothing-to-see":{n:19,quiet:[]},
+  "nothing-to-see":{n:19,quiet:[1]},
   "one-of-each":{n:19,quiet:[]},
   "two-mints":{n:22,quiet:[17]},
   "slowpoke":{n:20,quiet:[]},
   "starts-with-u":{n:26,quiet:[]},
   "carry":{n:20,quiet:[12]},
   "all-did-it":{n:22,quiet:[14]},
-  "our-bed":{n:18,quiet:[15]},
+  "our-bed":{n:18,quiet:[1,15]},
   "same-age":{n:22,quiet:[]},
   "stay-there":{n:23,quiet:[14]},
   "you-were-right":{n:17,quiet:[13]},
@@ -281,13 +281,14 @@ const VOICES={"keys-asleep":{n:19,quiet:[11]},
   "youre-welcome":{n:19,quiet:[]}};
 let readStop=null; /* only one book reads at a time */
 /* o: base = folder of the recordings, at() = pair of pages now open, total() = how many there are, go(d) = turn, named() = are the names still the sample's.
-   0 is the closed front cover, read by 00.mp3. 1 is the first opening, the name page, which nobody reads. From 2 on a recording is one number behind */
+   0 is the closed front cover, read by 00.mp3. 1 is the first opening, the name page, which nobody reads. From 2 on a recording is one number behind.
+   titled: 1 is the title page alone, read by 01.mp3, and 2 is the giver's message beside the child's name, read by 01-note.mp3 (tools/voices/split-title.py). quiet 1 = a title page with nothing to read, nonote = no recording of a message */
 function reader(el,id,o){
   const B=VOICES[id];if(!B||!window.Audio||o.total()!==B.n+1)return null;
-  const end=B.n,rec=i=>i&&i-1,quiet=i=>i===1||i>1&&B.quiet.includes(rec(i));
+  const end=B.n,rec=i=>i&&i-1,T=!!o.titled,quiet=i=>T&&i===1?B.quiet.includes(1):T&&i===2?!!B.nonote:i===1||i>1&&B.quiet.includes(rec(i));
   let on=false,timer=null,mine=false,clip="";
   const a=new Audio(),nxt=new Audio();a.preload=nxt.preload="none";
-  const src=i=>`${o.base}${id}/${String(rec(i)).padStart(2,"0")}.mp3`;
+  const src=i=>`${o.base}${id}/${T&&i===1?"01":T&&i===2?"01-note":String(rec(i)).padStart(2,"0")}.mp3`;
   const btn=document.createElement("button");btn.type="button";btn.className="hb-read";
   const bar=document.createElement("div");bar.className="hb-readers";
   const say=bar.appendChild(document.createElement("em"));
@@ -298,7 +299,7 @@ function reader(el,id,o){
   const next=wait=>{clearTimeout(timer);timer=setTimeout(()=>{if(!on)return;if(o.at()>=end){stop();return;}mine=true;o.go(1);mine=false;page(700);},wait);};
   /* the voice waits for the paper to settle */
   const page=wait=>{clearTimeout(timer);a.pause();music(id,true);const i=o.at();
-    const j=i?i+1:2;if(j<=end&&!quiet(j)){nxt.preload="auto";nxt.src=src(j);}
+    const j=i||T?i+1:2;if(j<=end&&!quiet(j)){nxt.preload="auto";nxt.src=src(j);}
     if(quiet(i)){next(i===1?2200:3200);return;}
     a.src=clip=src(i);const play=()=>{if(on)a.play().catch(e=>{if(e.name!=="AbortError")stop();});};
     if(wait)timer=setTimeout(play,wait);else play();};

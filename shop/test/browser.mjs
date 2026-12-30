@@ -13,7 +13,7 @@ const spots=await p.evaluate(()=>HHGifts.find(g=>g.id==='goat-reason').spots.fil
 if(await p.locator('#rh-file').count()){await p.setInputFiles('#rh-file',path.join(root,'tools/artfix/samples/messy-00.jpg'));await p.locator('.ph-dlg [data-a=ok]').click();await p.waitForTimeout(800);await shot('0-photo');}
 await finish();await shot('1-checkout');
 await p.locator('[data-ck=pay]').click();say('without the tick:',await p.locator('.ck-say').textContent());
-await p.locator('#ck-ok').check();await p.locator('[data-ck=more]').click();await p.waitForURL(/index\.html|\/#gifts|\/$/);say('header:',await p.locator('.nav-order').textContent());
+await p.locator('#ck-ok').check();await p.locator('[data-ck=more]').click();await p.waitForURL(/index\.html|\/#gifts|\/$/);say('header:',await p.locator('.hd-cart').getAttribute('aria-label'));
 /* book 2: their art */
 await p.goto(S+'/start.html?gift=fridge-gallery');await names({Kid:'Theodora',Age:'6'});await next();
 await next();await finish();say('no art:',(await p.locator('.ck .notice').first().textContent()));

@@ -4309,7 +4309,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   {k:"smile", ratio:0.898, over:true, inch:5.8, frame:"p4-fr", win:[10.56, 10.56, 66.38, 73.88], tilt:-1.5, name:"A big smile", note:"The school picture works, and so does any other."},
   {k:"food", ratio:1, over:true, inch:5.7, frame:"p6-fr", win:[18.06, 13.69, 65.12, 65.12], tilt:-1.5, name:"You tried {food}", note:"The face they made is better than the food."},
   {k:"friend", ratio:0.859, over:true, inch:5.4, frame:"p7-fr", win:[8.06, 11.81, 61.38, 71.38], tilt:1.5, eg:"eg-friend", name:"{Kid} and {Friend}", note:"The two of them together."},
-  {k:"hard", ratio:0.977, over:true, inch:4.7, frame:"p9-fr", win:[23.06, 7.44, 53.88, 55.12], name:"A quiet day", note:"If you like: a day on the couch, a bandage, a hug. Leave it empty, and the five monsters sit there."},
+  {k:"hard", ratio:0.977, over:true, inch:4.7, frame:"p9-fr", win:[23.06, 7.44, 53.88, 55.12], name:"A quiet day", note:"If you like: a day on the couch, a bandage, a hug. Leave it empty, and the page shows a child under a blanket, next to all five monsters."},
   {k:"big", ratio:0.81, over:true, inch:6, frame:"p10{BigKey}-fr", win:[14.31, 6.81, 64.5, 79.5], tilt:-1.5, name:"You {big}", note:"The big one of the year. It comes back near the end, large, so pick the one you love most."},
   {k:"now", ratio:0.868, over:true, inch:5.8, frame:"p17-fr", win:[15.56, 9.31, 66.38, 76.38], tilt:1.5, eg:"eg-now", name:"{Kid} today", note:"A new photo, from this week."},
   {k:"last", max:140, name:"Your words on the last page", note:"In your own handwriting style, under the monsters' last line.", def:"We love you. Happy birthday!"}],

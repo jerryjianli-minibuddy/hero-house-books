@@ -8,30 +8,31 @@ const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'../..'),check
 const w={location:{hostname:'',search:''}};w.window=w;vm.createContext(w);vm.runInContext(fs.readFileSync(path.join(root,'assets/gifts.js'),'utf8'),w);
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const cut=(t,n=155)=>{t=t.replace(/\s+/g,' ').trim();if(t.length<=n)return t;const s=t.slice(0,n+1),e=Math.max(s.lastIndexOf('. '),s.lastIndexOf('? '));return e>70?s.slice(0,e+1):s.slice(0,s.lastIndexOf(' ')).replace(/[,;:]$/,'')+'…';};
-const block=({title,desc,url,img,product})=>`<!-- meta: written by tools/meta/make-meta.mjs -->
+/* share = the title in a message, when the page's own title is too long: phones show about two lines of 20 letters. */
+const block=({title,share,desc,url,img,product})=>`<!-- meta: written by tools/meta/make-meta.mjs -->
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta property="og:site_name" content="${SHOP}"><meta property="og:type" content="${product?'product':'website'}"><meta property="og:url" content="${url}">
-<meta property="og:title" content="${esc(title.replace(` | ${SHOP}`,''))}"><meta property="og:description" content="${esc(desc)}">
+<meta property="og:title" content="${esc(share||title.replace(` | ${SHOP}`,''))}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${img}"><meta name="twitter:card" content="summary_large_image">
 <!-- /meta -->`;
 let stale=[];
 function put(file,m){const p=path.join(root,file);let s=fs.readFileSync(p,'utf8');const b=block(m);
   const next=/<!-- meta:[\s\S]*?<!-- \/meta -->/.test(s)?s.replace(/<!-- meta:[\s\S]*?<!-- \/meta -->/,()=>b):s.replace(/<meta name="description"[^>]*>\n?/,'').replace(/<title>[\s\S]*?<\/title>/,()=>b);
   if(next!==s){stale.push(file);if(!check)fs.writeFileSync(p,next);}}
-const photo=id=>{for(const f of [`assets/img/${id}.webp`,`assets/books/${id}/cover.webp`])if(fs.existsSync(path.join(root,f)))return SITE+f;return SITE+'assets/img/home-grandma.webp';};
+const photo=id=>{for(const f of [`assets/img/${id}.webp`,`assets/books/${id}/cover.webp`])if(fs.existsSync(path.join(root,f)))return SITE+f;return SITE+'assets/img/share.jpg';};
 let n=0;
 for(const g of w.HHGifts){const f=`gifts/${g.id}.html`;if(!fs.existsSync(path.join(root,f)))continue;n++;
   const [a,z]=g.set==='birthday'&&g.fit.ages||[0,1];
   /* after the name, the words people type when they look for it: the age, the day, or a gift from the team. site.js leaves this title alone. */
   const kind=a===z?`Personalized ${a}${['th','st','nd','rd'][a]||'th'} birthday book`:g.gift?"A gift for Mother's Day or Father's Day":g.set==='coach'?'A gift book from the whole team':'A personalized book';
   put(f,{title:`${g.name}${/[?!.]$/.test(g.name)?' ':': '}${kind} | ${SHOP}`,desc:cut(g.tagline),url:SITE+f,img:photo(g.id),product:true});}
-put('index.html',{title:`Personalized hardcover books for the people you love | ${SHOP}`,desc:'Finished stories with their name, your words and your own photos in them. For kids, parents, grandparents and couples. See every page before you pay.',url:SITE,img:SITE+'assets/img/home-grandma.webp'});
+put('index.html',{title:`Personalized hardcover books for the people you love | ${SHOP}`,share:'Personalized books starring your family',desc:'Finished stories with their name, your words and your own photos in them. For kids, parents, grandparents and couples. See every page before you pay.',url:SITE,img:SITE+'assets/img/share.jpg'});
 put('birthday-books.html',{title:`Personalized birthday books for ages 1 to 10 | ${SHOP}`,desc:'A different story for every birthday, about the year your child just had, with their name and face in it. One photo is enough. See every page before you pay.',url:SITE+'birthday-books.html',img:SITE+'assets/img/youre-welcome.webp'});
-put('help.html',{title:`Shipping, changes and your photos | ${SHOP}`,desc:"What shipping costs, what you can change, when you get your money back, and what happens to your family's photos.",url:SITE+'help.html',img:SITE+'assets/img/home-grandma.webp'});
+put('help.html',{title:`Shipping, changes and your photos | ${SHOP}`,desc:"What shipping costs, what you can change, when you get your money back, and what happens to your family's photos.",url:SITE+'help.html',img:SITE+'assets/img/share.jpg'});
 put('listen.html',{title:`Listen to our books | ${SHOP}`,desc:'Tap a book and it reads itself out loud, with music and turning pages.',url:SITE+'listen.html',img:SITE+'assets/img/goat-reason.webp'});
 put('party-gift.html',{title:`Birthday party gifts | ${SHOP}`,desc:"Going to a child's birthday party? These books need only a name and a few taps.",url:SITE+'party-gift.html',img:SITE+'assets/img/illustrator.webp'});
-put('contact.html',{title:`Message us | ${SHOP}`,desc:'Ask about a book, an order or a photo, or tell us what you would like us to make next.',url:SITE+'contact.html',img:SITE+'assets/img/home-grandma.webp'});
+put('contact.html',{title:`Message us | ${SHOP}`,desc:'Ask about a book, an order or a photo, or tell us what you would like us to make next.',url:SITE+'contact.html',img:SITE+'assets/img/share.jpg'});
 put('choose.html',{title:`Find the right book for them | ${SHOP}`,desc:"Answer a few quick questions, add a photo if you like, and see the books that fit, with their name in them.",url:SITE+'choose.html',img:SITE+'assets/img/chooser.webp'});
 console.log(`${n} books checked, ${stale.length} page${stale.length===1?'':'s'} ${check?'out of date':'updated'}`);
 if(check&&stale.length){console.log(stale.join('\n'));process.exit(1);}

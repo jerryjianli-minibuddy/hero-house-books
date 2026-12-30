@@ -2972,7 +2972,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .page.img-page .lay-box .lay.kd-pc{inset:auto;pointer-events:none}.page.img-page .lay-box .kd-pc .kd-hd{pointer-events:auto}.kd-clip{position:absolute;inset:0}.kd-clip .kd-skin{position:absolute;inset:0;display:block}.page.img-page .lay-box .kd-pc>img.kd-body{position:absolute;inset:0;width:100%;height:100%!important;max-width:none;object-fit:fill;border:0;border-radius:0;box-shadow:none;pointer-events:none}
 .page:has(.kd-pc):has(.ph-over) .kd-cam{display:none}.bk-kid-parade .page .ph-over>.ph-chip,.bk-kid-parade .page .ph-over>.ph-win>.ph-chip{inset:auto auto -17cqw 50%!important;transform:translateX(-50%);white-space:nowrap}.bk-kid-parade .ph-over:has(>.ph-win)>.ph-win{overflow:visible}
 .bk-youre-welcome .page.has-kid .ph-over .ph-chip{font-size:max(9px,3.4cqw);padding:.45em .9em}
-/* no child is drawn on the page about hard days: the button stands under the five monsters */.bk-youre-welcome .ph-slot[data-ph="hard"]>.ph-win>.ph-chip{bottom:-52%!important}.bk-youre-welcome .ph-slot[data-ph="hard"]>.ph-win{overflow:visible}
+/* the page about hard days: the button stands under the row of monsters and the child in the blanket */.bk-youre-welcome .ph-slot[data-ph="hard"]>.ph-win>.ph-chip{bottom:-52%!important}.bk-youre-welcome .ph-slot[data-ph="hard"]>.ph-win{overflow:visible}
 .bk-do-it .page.has-kid .ph-over>.ph-win>.ph-chip,.bk-do-it .page.has-kid .ph-over>.ph-chip{inset:0 -11cqw auto auto!important;font-size:max(9px,3.6cqw);padding:.45em .9em}
 .bk-do-it .page.has-kid .ph-over[data-ph="busy"]>.ph-chip{inset:3cqw 3cqw auto auto!important}
 .bk-do-it .page.has-kid .ph-over>.ph-win{overflow:visible}

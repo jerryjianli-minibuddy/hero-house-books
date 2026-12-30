@@ -1172,6 +1172,7 @@ a{color:var(--brand)}
 .p-benefits li{display:flex;gap:10px;align-items:center}
 .p-benefits svg{width:20px;height:20px;flex:none;color:var(--brand)}
 .p-cta-row{display:flex;flex-direction:column;gap:10px}
+.p-early{margin:0 0 4px;font-size:1rem;line-height:1.5;text-wrap:pretty}
 .p-cta-row .btn{justify-content:center}
 .p-sub-ctas{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px}
 .p-sub-ctas a{color:var(--ink);font-weight:600;text-underline-offset:4px}
@@ -1292,7 +1293,8 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .p-sample-top{display:none}
 @media (max-width:860px){
  .p-sample-top{display:block;margin:6px 0 4px}
- .p-sample-top + #start-btn{margin:4px 0 8px}
+ .p-sample-top + #start-btn,.p-early + #start-btn{margin:4px 0 8px}
+ .p-sample-top + .p-early{margin:8px 0}
  .p-sample-top .hb-jump{display:none}
 }
 @media (max-width:900px){

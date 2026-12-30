@@ -11,7 +11,7 @@ The site stays the plain files in this repository. This folder adds the part tha
 3. Stripe tells us it's paid. The order shows on `orders.html`.
 4. Claude runs `orders.mjs pull`, `make`, looks at every page, then `proof`. The customer gets their page with the real print pages.
 5. The customer says yes or asks for a change. **Nothing can be marked as printing without a yes to exactly those pages.** There is no timer.
-6. `orders.mjs printing`, then `shipped` with the tracking link.
+6. `orders.mjs links` puts the print files in the private storage and gives an address for each. RPI fetches them there; the address can't be guessed, opens only that file, and ends after 7 days or when the order ships. Then `orders.mjs printing`, then `shipped` with the tracking link.
 
 | | |
 |---|---|

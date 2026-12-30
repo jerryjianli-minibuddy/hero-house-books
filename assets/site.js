@@ -640,6 +640,36 @@ const homeUrl=h=>`${document.getElementById("shelves-a")?"":root+"index.html"}${
 const collections=c=>c.ages?[...Object.keys(AGE_BOOKS).map(n=>n==="0"?{name:"0",label:"0, books for a baby shower",shelf:"birthday",href:homeUrl("#baby-shower")}:{name:n,label:`Birthday books for age ${n}`,shelf:"birthday",href:homeUrl(`#age-${n}`)}),{name:`11...${OLDEST}`,label:`Birthdays from 11 to ${OLDEST}`,shelf:"birthday",href:homeUrl("#age-11")}]:c.parts?c.parts.map(([name,set])=>({name,shelf:c.in.includes(set)?set:c.in[c.in.length-1],href:homeUrl(`?for=${set}#gifts`)})):c.in.map(id=>SHELVES.find(s=>s.id===id)).filter(s=>s&&onShelf(s).length).map(s=>({name:s.nav||s.name,shelf:s.id,href:homeUrl("#"+s.id)}));
 const menu=()=>GROUPS.map(c=>{const l=collections(c);return l.length<2?`<a href="${l[0].href}" data-shelf="${l[0].shelf}">${esc(c.name)}</a>`:
   `<div class="nav-g"><button type="button" aria-expanded="false" aria-controls="nav-${c.id}" data-shelf="${l[0].shelf}">${esc(c.name)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="nav-p" id="nav-${c.id}" hidden><div class="nav-l${c.ages?" ages":""}">${c.ages?"<span>How old are they turning?</span>":""}${l.map(x=>`<a href="${x.href}" data-shelf="${x.shelf}"${x.label?` aria-label="${x.label}"`:""}>${esc(x.name)}</a>`).join("")}<a class="nav-all" href="${homeUrl("#gifts")}">All books</a></div></div></div>`;}).join("")+`<a class="nav-all" href="${homeUrl("#gifts")}">All books</a>`;
+/* The menu button on the left, the cart and the account (Jian, Dec 30: "account icon and cart icon", "a hamburger menu ... on the left-hand side").
+   On phones the menu takes the place of the row of categories; on computers the row stays. The account shows only where signing in works: in the shop (window.HHShop). */
+const inside=()=>/(?:^|; )hh-in=1/.test(document.cookie),inCart=()=>SHOP&&+localStorage.getItem("hh-cart")||0;
+const ICON={menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',cart:'<path d="M3 4h2.2l2.3 11h10l2-8H6"/><circle cx="9" cy="19" r="1.4"/><circle cx="16" cy="19" r="1.4"/>',me:'<circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.6-4 3.5-6 7.2-6s6.6 2 7.2 6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>'};
+const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+const burger=()=>`<button type="button" class="hd-i hd-menu" aria-haspopup="dialog" aria-label="${ES?"Abrir el menú":"Open the menu"}">${ico("menu")}</button>`;
+const cartSays=n=>ES?`Carrito, ${n} ${n===1?"libro":"libros"}`:n?`Cart, ${n} ${n===1?"book":"books"}`:"Cart, empty";
+const icons=()=>`<div class="hd-r">${SHOP?`<a class="hd-i hd-me${inside()?" on":""}" href="${root}account.html" aria-label="${inside()?"Your account":"Sign in"}">${ico("me")}</a>`:""}<a class="hd-i hd-cart" href="${root}cart.html" aria-label="${cartSays(inCart())}">${ico("cart")}<b${inCart()?"":" hidden"}>${inCart()}</b></a></div>`;
+function side(){
+  const li=(href,t,x="")=>`<li><a href="${href}"${x}>${esc(t)}</a></li>`,en=ES?' lang="en" hreflang="en"':"";
+  const books=ES?`<ul>${li(root+"es.html#libros","Todos los libros")}${li(root+"es.html#como","Cómo funciona")}</ul>`:
+    GROUPS.map(c=>{const l=collections(c);return l.length<2?`<ul>${li(l[0].href,c.name)}</ul>`:`<details name="side"><summary>${esc(c.name)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>${c.ages?"<p>How old are they turning?</p>":""}<ul${c.ages?' class="ages"':""}>${l.map(x=>li(x.href,x.name,x.label?` aria-label="${x.label}"`:"")).join("")}</ul></details>`;}).join("")+`<ul>${li(homeUrl("#gifts"),"All books")}</ul>`;
+  return `<dialog class="side" aria-label="${ES?"Menú":"Menu"}"><div class="side-top"><a class="btn" href="${root}${ES?"es.html#libros":"choose.html"}">${ES?"Empieza tu libro":"Start your book"}</a><button type="button" class="hd-i" data-side="x" aria-label="${ES?"Cerrar el menú":"Close the menu"}">${ico("x")}</button></div>
+  ${SHOP?`<section><h2>Your account</h2><ul>${inside()?li(root+"account.html","Your orders"):li(root+"account.html","Sign in")}${li(root+"cart.html","Your cart")}</ul></section>`:""}
+  <section><h2>${ES?"Libros":"Books"}</h2>${books}</section>
+  <section><h2>${ES?"Ayuda":"Help"}</h2><ul>${li(root+"contact.html","Message us",en)}${ES?"":li(homeUrl("#how"),"How it works")+li(homeUrl("#faq"),"Questions")}${li(root+"help.html#shipping","Shipping",en)}${li(root+"help.html#changes","Changes and refunds",en)}${li(root+"help.html#photos","Your photos and privacy",en)}${ES?li(root+"index.html","English",en):""}</ul></section>
+  ${SHOP&&inside()?`<section><button type="button" class="linkish" data-side="out">Log out</button></section>`:""}</dialog>`;}
+/* logging out also forgets the orders of that account on this device, so the next person at this computer doesn't find them */
+window.HHOut=async()=>{const a=await fetch("/api/account").then(r=>r.json()),r=await fetch("/api/account/out",{method:"POST"});if(!r.ok)throw new Error("out");
+  try{const m=JSON.parse(localStorage.getItem("hh-orders")||"{}");(a.orders||[]).forEach(o=>delete m[o.id]);localStorage.setItem("hh-orders",JSON.stringify(m));}catch(e){}location.href=root+"index.html";};
+function sideWork(){
+  const d=document.querySelector("dialog.side"),b=document.querySelector(".hd-menu");
+  b.addEventListener("click",()=>{d.showModal();d.scrollTop=0;document.documentElement.classList.add("side-on");});
+  d.addEventListener("close",()=>document.documentElement.classList.remove("side-on"));
+  /* a tap beside the menu, on the cross or on any link closes it; a link on this same page has to close it too */
+  d.addEventListener("click",async e=>{const x=e.target.closest("[data-side]");
+    if(x&&x.dataset.side==="out"){x.disabled=true;try{await HHOut();}catch(err){x.disabled=false;x.textContent="That didn't work. Try again.";}return;}
+    if(x||e.target===d||e.target.closest("a"))d.close();});
+  document.addEventListener("hh-cart",()=>{const c=document.querySelector(".hd-cart"),n=inCart();c.setAttribute("aria-label",cartSays(n));c.lastElementChild.textContent=n;c.lastElementChild.hidden=!n;});
+}
 /* the row of collections under a big category: opens with a tap, a click, Enter, or by resting the mouse on it. Escape, a tap elsewhere or leaving it closes it. */
 function menuWork(){
   const head=document.querySelector(".site-head"),gs=[...head.querySelectorAll(".nav-g")];if(!gs.length)return;
@@ -664,12 +694,12 @@ function chrome(){
   const enUrl=(()=>{if(document.body.dataset.page==="paper")return `${root}paper-anniversary.html`;if(document.body.dataset.page!=="start")return `${root}index.html`;const q=new URLSearchParams(location.search);q.delete("lang");return `${root}start.html?${q}`;})();
   head.innerHTML=ES?`<div class="testbar">Sitio de prueba. Todas las personas, frases, dibujos y fotos son inventados, y nada está a la venta todavía. <b lang="en">Spanish text not yet checked by a native speaker.</b></div>
   <div class="offerbar">${HI?`<b>${HI.es}.</b> $10 menos en cada libro extra.`:"<b>$10 menos en cada libro extra.</b>"}<span class="ob-more"> Uno para mamá, otro para la abuela. Sin código.</span></div>
-  <header class="site-head"><div class="wrap"><a class="brand" href="${root}es.html">${logo}${logoWord}</a>
-  <nav class="nav" aria-label="Menú"><a href="${root}es.html#libros">Todos los libros</a><a class="nav-hide" href="${root}es.html#como">Cómo funciona</a><a class="lang-sw" href="${enUrl}" lang="en" hreflang="en">English</a></nav><a class="nav-cta" href="${root}es.html#libros">Empieza tu libro</a></div></header>`:`<div class="testbar">Test site.<span class="ob-more"> Every person, quote, drawing and photo here is made up, and nothing is for sale yet.</span><span class="ob-short"> Nothing is for sale yet.</span></div>
+  <header class="site-head"><div class="wrap">${burger()}<a class="brand" href="${root}es.html">${logo}${logoWord}</a>
+  <nav class="nav" aria-label="Menú"><a href="${root}es.html#libros">Todos los libros</a><a class="nav-hide" href="${root}es.html#como">Cómo funciona</a><a class="lang-sw" href="${enUrl}" lang="en" hreflang="en">English</a></nav><a class="nav-cta" href="${root}es.html#libros">Empieza<span class="cta-more"> tu libro</span></a>${icons()}</div></header>`:`<div class="testbar">Test site.<span class="ob-more"> Every person, quote, drawing and photo here is made up, and nothing is for sale yet.</span><span class="ob-short"> Nothing is for sale yet.</span></div>
   <div class="offerbar">${HI?`<b>${HI.hi}.</b> ${OFFER}.`:`<b>${OFFER}.</b>`}<span class="ob-more"> One for Mom, one for Grandma, no hurt feelings. No code needed.</span></div>
-  <header class="site-head"><div class="wrap"><a class="brand" href="${root}index.html">${logo}${logoWord}</a>
-  <nav class="nav" aria-label="Main">${menu()}</nav>${SHOP&&+localStorage.getItem("hh-cart")?`<a class="nav-cta nav-order" href="${root}cart.html">Your order (${+localStorage.getItem("hh-cart")})</a>`:""}<a class="nav-cta" href="${root}choose.html">Start<span class="cta-more"> your book</span></a></div></header>`;
-  document.body.prepend(...head.childNodes);menuWork();
+  <header class="site-head"><div class="wrap">${burger()}<a class="brand" href="${root}index.html">${logo}${logoWord}</a>
+  <nav class="nav" aria-label="Main">${menu()}</nav><a class="nav-cta" href="${root}choose.html">Start<span class="cta-more"> your book</span></a>${icons()}</div></header>`;
+  head.insertAdjacentHTML("beforeend",side());document.body.prepend(...head.childNodes);menuWork();sideWork();
   const foot=document.createElement("footer");foot.className="site-foot";
   foot.innerHTML=ES?`<div class="wrap"><div class="foot-grid"><div class="foot-brand"><span class="brand">${logo}${logoWord}</span><p>Libros que tienen de protagonista a quien más quieres.</p></div>
    <div><h4>Libros</h4><ul><li><a href="${root}es.html#libros">Todos los libros</a></li><li><a href="${root}es.html#como">Cómo funciona</a></li><li><a href="${root}index.html">English</a></li></ul></div>
@@ -1706,7 +1736,7 @@ const tableKind=(()=>{const n=navigator,u=n.userAgent,ios=/iPad|iPhone|iPod/.tes
   return /Android/.test(u)&&!/Firefox|OculusBrowser|; wv\)/.test(u)?"android":"";})();
 const onTable=g=>!!tableKind&&TABLE.includes(g.id);
 document.addEventListener("click",e=>{if(!e.target.closest("[data-table]"))return;const id=document.body.dataset.gift,g=G.find(x=>x.id===id);if(!g)return;
-  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=12302000`,location.href).href,a=document.createElement("a");
+  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=12302006`,location.href).href,a=document.createElement("a");
   if(tableKind==="ios"){/* the picture inside the link is what makes Safari open the viewer at once; the size stays the book's own */a.rel="ar";a.href=file("usdz")+"#allowsContentScaling=0";a.append(document.createElement("img"));}
   else a.href=`intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(file("glb"))}&mode=ar_preferred&resizable=false&title=${encodeURIComponent(g.name)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href.split("#")[0]+"#size")};end;`;
   a.style.display="none";document.body.append(a);a.click();setTimeout(()=>a.remove(),2000);});

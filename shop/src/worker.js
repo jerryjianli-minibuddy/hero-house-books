@@ -8,6 +8,7 @@ import {customerMail,letter,tellOwner} from './mail.js';
 import {readSend} from './send.js';
 import {gifts,giftView,readAsk,waiting} from './gifts.js';
 import {teams,teamsDaily} from './teams.js';
+import {account,accountsDaily,whoIs} from './account.js';
 import {messages,messageList,messagesDaily} from './messages.js';
 
 const LIMIT={items:10,copies:20,files:140,file:25*MB,order:600*MB,json:400000,perVisitor:12,perDay:300,unpaid:4096*MB};
@@ -49,8 +50,8 @@ async function create(env,req){
     env.DB.prepare("SELECT count(*) n FROM orders WHERE status='draft' AND created>?").bind(since),
     env.DB.prepare("SELECT coalesce(sum(f.size),0) n FROM files f JOIN orders o ON o.id=f.order_id WHERE o.status='draft'")]);
   if(mine.results[0].n>=LIMIT.perVisitor||all.results[0].n>=LIMIT.perDay||held.results[0].n+bytes>LIMIT.unpaid)stop(429,'Too many orders were started just now. Please try again later.');
-  const p=price(items),abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789',id='CB-'+[...crypto.getRandomValues(new Uint8Array(8))].map(x=>abc[x%abc.length]).join(''),t=now();
-  await env.DB.batch([env.DB.prepare('INSERT INTO orders (id,status,created,updated,who,items,subtotal,shipping) VALUES (?,?,?,?,?,?,?,?)').bind(id,'draft',t,t,who,JSON.stringify(items),p.subtotal,p.shipping),
+  const p=price(items),abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789',me=await whoIs(env,req),id='CB-'+[...crypto.getRandomValues(new Uint8Array(8))].map(x=>abc[x%abc.length]).join(''),t=now();
+  await env.DB.batch([env.DB.prepare('INSERT INTO orders (id,status,created,updated,who,items,subtotal,shipping,account) VALUES (?,?,?,?,?,?,?,?,?)').bind(id,'draft',t,t,who,JSON.stringify(items),p.subtotal,p.shipping,me&&me.id),
     ...files.map(f=>env.DB.prepare('INSERT INTO files (order_id,k,size) VALUES (?,?,?)').bind(id,f.k,f.size)),note(env,id,'started')]);
   return json({id,token:await linkToken(env,id),subtotal:p.subtotal,shipping:p.shipping,total:p.total});
 }
@@ -142,7 +143,7 @@ export async function daily(env,t=now()){
   /* photos, words and pages: 60 days after it ships, so a damaged book can still be printed again inside the 14 days we give; refunded orders after 30 */
   const done=(await env.DB.prepare("SELECT id FROM orders WHERE cleaned IS NULL AND ((status='shipped' AND shipped<?) OR (status='refunded' AND updated<?)) LIMIT 20").bind(t-60*DAY,t-30*DAY).all()).results;
   for(const {id} of done)await clean(env,id);
-  return {drafts:old.length,cleaned:done.length,teams:await teamsDaily(env,t),messages:await messagesDaily(env,t)};
+  return {drafts:old.length,cleaned:done.length,teams:await teamsDaily(env,t),messages:await messagesDaily(env,t),accounts:await accountsDaily(env,t)};
 }
 
 async function route(req,env){
@@ -152,6 +153,7 @@ async function route(req,env){
   if(p[0]==='admin')return shopSide(env,req,p.slice(1));
   if(p[0]==='teams')return teams(env,req,p.slice(1));
   if(p[0]==='gifts')return gifts(env,req,p.slice(1),{getOrder,readItem,note,photoIn:id=>photoIn(env,id)});
+  if(p[0]==='account')return account(env,req,p.slice(1),{getOrder,linkToken});
   if(p[0]==='messages')return messages(env,req,p.slice(1));
   if(p[0]==='orders'){
     if(p.length===1&&m==='POST')return create(env,req);

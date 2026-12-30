@@ -10,7 +10,9 @@ Every book is made for one family, so we can't take returns or give refunds once
 
 **A real problem.** If your book arrives torn, bent or wet, has missing pages or a printing fault that spoils a page, or doesn't match the pages you approved, send us a photo within 14 days of getting it. We'll print and ship a new one free, and you don't need to send the first one back. If we can't get you a good copy, we refund the order.
 
-**It never came.** If the tracking stops or says delivered and it isn't there, write to us. We'll send a new one free, or refund the order if we can't.
+**Tracking says delivered, but it isn't there.** Please check with neighbors and give it two business days, because packages are sometimes marked early. If it still hasn't turned up, write to us and we'll help you ask the carrier. Once tracking shows a book was delivered to the address on your order, we can't refund it or replace it for free.
+
+**It got lost on the way.** If tracking stops and the book never arrives, we'll send a new one free, or refund the order if we can't.
 
 **A mistake in what you sent us.** If you find a typo in a book you approved, or the address you gave us was wrong, we'll print it again at half price, plus shipping.
 

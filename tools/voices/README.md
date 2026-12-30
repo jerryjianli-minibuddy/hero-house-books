@@ -25,6 +25,8 @@ This is the plan; the books that are recorded are the ones in `VOICES`.
 3. `pip install sherpa-onnx soundfile numpy`, unpack `sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8` from the asr-models release of k2-fsa/sherpa-onnx, then run `make.py`. It listens to each take, compares it with `pages.json` and prints CHECK for every word that differs. Spelling (Norah, Sh) is fine; a wrong word needs a new take.
 4. Add the book to `VOICES` in `assets/motion.js` (`n` = pairs of pages, `quiet` = the `null` ones) and bump the `?v=` tags.
 
+Then add the book to `CUTS` in `split-title.py` and run it: the title page stands alone as page 1 and the giver's message comes after it, so `01.mp3` is cut in two (`01.mp3` the title page, `01-note.mp3` the message). In `VOICES`, `1` in `quiet` means the title page has no recording, `nonote:true` that the message has none.
+
 If the words of a sample change, its recordings have to be made again.
 
 Cut by hand after `make.py`, so running it again undoes these: `disappear/00.mp3` (the voice said "Nora" twice) and `used-to-be-quiet/17.mp3`

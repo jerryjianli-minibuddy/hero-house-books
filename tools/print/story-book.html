@@ -101,10 +101,10 @@ if(part==="interior"){
   out.querySelectorAll(".x-log").forEach(p=>{const c=getComputedStyle(p).backgroundColor;if(dark(/, 0\)$/.test(c)?getComputedStyle(p.parentElement).backgroundColor:c))p.classList.add("pale");});
 }else{
   /* a thick book has a wider spine and a wider cover sheet */
-  const sp=+q.get("spine")||g0.sample.spine||.25,W=+q.get("w")||18.75+sp,H=+q.get("h")||10.25,wrap=.75,fw=(W-sp)/2,t=HHSize.title(P,g,o);
+  const sp=+q.get("spine")||g0.sample.spine||.25,W=+q.get("w")||18.75+sp,H=+q.get("h")||10.25,wrap=.75,fw=(W-sp)/2,t=HHSize.title(P,g,o),/* the ten birthday books stand on the shelf as a set: a big age on every spine, all at the same height */bday=g0.set==="birthday"&&S[0].some(p=>p.bday)?+o.Age||g0.fit.ages[0]:0;
   document.head.insertAdjacentHTML("beforeend",`<style>@page{size:${W}in ${H}in}</style>`);
   out.innerHTML=`<div class="${HHSize.cls(S[0][0],g0)}" style="width:${W}in;height:${H}in">${HHSize.back(P,g,o,base,{wrap,width:fw})||`<div class="back" style="width:${fw}in;padding:0 ${wrap+.3}in;box-sizing:border-box"><p>${/* a name with a hyphen stays on one line */(t=>/-/.test(o.Kid||"")&&o.Kid.length<19?t.split(o.Kid).join(`<span style="white-space:nowrap">${o.Kid}</span>`):t)(P.curly(P.fill((P.ES?g0.backEs:g.back)||g.sample.title,o)))}</p><p class="m cb-logo">Chimney Books</p></div>`}
-   <div class="sp" style="left:${fw}in;width:${sp}in"><span>${t}</span></div>${HHSize.front(P,g,g0,o,base,{wrap,width:fw})}
+   <div class="sp" style="left:${fw}in;width:${sp}in">${bday?`<b class="yr${bday>9?" two":""}">${bday}</b>`:""}<span>${t}</span></div>${HHSize.front(P,g,g0,o,base,{wrap,width:fw})}
    ${[0,fw+sp].map((l,i)=>`<div class="board" style="left:${i?l:wrap}in;top:${wrap}in;width:${fw-wrap}in;height:${H-2*wrap}in"></div>`).join("")}</div>`;
 }
 if(q.has("check"))document.body.classList.add("check");document.body.classList.add("b-"+g0.id);

@@ -3092,3 +3092,4 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-first-everything .spread .page .wt.wt.at-cov{left:6%;right:6%;top:6%;text-align:center}.bk-first-everything .spread .page .wt.at-cov h4{font:600 2.7em/1.03 var(--display);letter-spacing:-.02em;color:#1f5a34;margin:0;text-wrap:balance}
 .bk-first-everything .spread .page .wt:is(.at-s2,.at-s4,.at-s5,.at-s11,.at-s12,.at-s13,.at-s16) p{text-wrap:pretty}.bk-first-everything .spread .page .wt.wt.at-s2{gap:.4em}.bk-first-everything .spread .page .wt.at-s2 p:last-child{margin-top:1.1em}
 .bk-first-everything .spread .page .wt.at-s2 p{line-height:1.24}.bk-first-everything .spread .page .wt.wt.at-s2{top:2.5%}
+.bk-stork .spread .page.page .wt.wt.at-t{top:5%;gap:.45em;left:4%;right:4%}.bk-stork:not(.ppg,.ppg *) .spread .page.page .wt.wt.at-t{font-size:.72em}

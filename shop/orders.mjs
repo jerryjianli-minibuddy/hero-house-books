@@ -5,13 +5,15 @@
 //   node shop/orders.mjs make  CB-XXXXXXXX [dir]     the print files; stops where a person has to look
 //   node shop/orders.mjs proof CB-XXXXXXXX [dir]     every page as a picture, on the customer's page. Look through them yourself first;
 //                                                    --looked says you settled what make stopped on
+//   node shop/orders.mjs links CB-XXXXXXXX [dir]     private addresses the printer can fetch the files from, for one week; refused without
+//                                                    the customer's yes. Give them to nobody but the printer
 //   node shop/orders.mjs printing CB-XXXXXXXX        after the files are with the printer; refused without the customer's yes
 //   node shop/orders.mjs shipped CB-XXXXXXXX https://tracking [https://second-box]
 // An order can have copies for other addresses. pull writes boxes.txt: which copies go where. Order one shipment per box.
 process.on('uncaughtException',e=>{console.error(e.message);process.exit(1);});
 import fs from 'fs';import path from 'path';import {execFileSync,spawnSync} from 'child_process';import vm from 'vm';import {place} from './src/send.js';
 const looked=process.argv.includes('--looked'),[cmd,id,arg,...more]=process.argv.slice(2).filter(x=>x!=='--looked'),URL_=process.env.SHOP_URL,KEY=process.env.SHOP_KEY,PF=process.env.PROJECT_FILES||'/mnt/project-files',here=import.meta.dirname,tools=path.join(here,'../tools/print');
-if(!cmd||!URL_||!KEY){console.error('Set SHOP_URL and SHOP_KEY. Commands: list, pull, make, proof, printing, shipped');process.exit(1);}
+if(!cmd||!URL_||!KEY){console.error('Set SHOP_URL and SHOP_KEY. Commands: list, pull, make, proof, links, printing, shipped');process.exit(1);}
 if(cmd!=='list'&&!/^CB-[A-Z0-9]{8}$/.test(id||'')){console.error('Which order? CB-XXXXXXXX');process.exit(1);}
 const call=async(p,o={})=>{const r=await fetch(`${URL_}/api/admin${p}`,{...o,headers:{authorization:'Bearer '+KEY}});if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'HTTP '+r.status);return r;};
 const dir=path.join(cmd==='shipped'||!arg?PF+'/orders':arg,id||''),status=async b=>{const r=await (await call(`/${id}/status`,{method:'POST',body:JSON.stringify(b)})).json();if(r.mail)console.log(r.mail.sent?`Emailed ${r.mail.to}`:`Not emailed. To send by hand:\nTo: ${r.mail.to}\nSubject: ${r.mail.subject}\n\n${r.mail.text}`);};
@@ -60,5 +62,8 @@ if(cmd==='proof'){
   const files=fs.readdirSync(tmp).sort();for(const f of files){n++;await call(`/${id}/proof/${n}`,{method:'PUT',body:fs.readFileSync(path.join(tmp,f))});}
   await status({to:'proof',pages:n});console.log(`${n} pages are up for the customer.`);
 }
+if(cmd==='links')for(const b of fs.readdirSync(dir).filter(x=>/^book-\d+$/.test(x)).sort()){const d=path.join(dir,b,'print'),all=fs.readdirSync(d);
+  for(const part of ['cover','interior']){const f=all.find(x=>x.endsWith(part+'.pdf'));if(!f)throw new Error(`${b} has no ${part}.`);
+    const r=await (await call(`/${id}/print/${b.slice(5)}-${part}.pdf`,{method:'PUT',body:fs.readFileSync(path.join(d,f))})).json();console.log(`${b} ${part}, until ${new Date(r.until).toISOString().slice(0,16)} UTC\n${r.url}`);}}
 if(cmd==='printing'){const f=path.join(dir,'boxes.txt'),n=fs.existsSync(f)?(fs.readFileSync(f,'utf8').match(/^BOX /gm)||[]).length:0;if(n>1)console.log(`This order goes to ${n} addresses. Check that the printer has all ${n}: ${f}`);await status({to:'printing'});}
 if(cmd==='shipped')await status({to:'shipped',tracking:[arg,...more].filter(Boolean).join('\n')});

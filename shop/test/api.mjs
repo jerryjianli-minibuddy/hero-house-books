@@ -67,14 +67,25 @@ const item=(book,more={})=>({book,title:'T',lang:'en',copies:1,answers:{Kid:'Nor
   ok((await call('GET',A+'/proof/2',{key})).b.length===102,'customer sees page 2');ok((await call('GET',A+'/proof/3',{key})).s===404,'no page 3');ok((await call('GET',A+'/proof/1')).s===404,'pages need the link');
   ok((await call('POST',A+'/answer',{key,body:{change:'Fix p2',rev:1}})).j.status==='change','change asked');
   ok((await call('POST',B+'/status',{key:ak,body:{to:'printing'}})).s===409,"can't print during a change");
+  ok((await call('PUT',B+'/print/1-cover.pdf',{key:ak,body:'%PDF-1'})).s===409,'no printer link without the yes');
   await call('PUT',B+'/proof/1',{key:ak,body:jpg(300)});ok((await call('POST',B+'/status',{key:ak,body:{to:'proof',pages:1}})).s===200,'new pages');
   ok((await call('POST',A+'/answer',{key,body:{yes:true,rev:1}})).s===409,'a yes to the old pages does not count');
   ok((await call('POST',A+'/answer',{key,body:{yes:true,rev:2}})).j.status==='approved','yes');
+  /* the printer's private addresses */
+  ok((await call('PUT',B+'/print/1-cover.pdf',{body:'%PDF-1'})).s===401&&(await call('PUT',B+'/print/1-cover.pdf',{key,body:'%PDF-1'})).s===401,'only the shop puts print files up');
+  ok((await call('PUT',B+'/print/..%2Fphotos',{key:ak,body:'x'})).s===400,'odd print file name');
+  const pl=(await call('PUT',B+'/print/1-cover.pdf',{key:ak,body:'%PDF-cover'})).j,pu=pl.url.split('/api/')[1],in7=pl.until-Date.now();
+  ok(pl.url.startsWith(SITE+'/api/print/')&&in7>6.9*864e5&&in7<=7*864e5,'a printer link for a week');
+  ok((await call('GET',pu)).b.toString()==='%PDF-cover','the printer gets the file');{const h=await mf.dispatchFetch(SITE+'/api/'+pu,{method:'HEAD'});ok(h.status===200&&h.headers.get('content-type')==='application/pdf','and may ask first');}
+  ok((await call('GET',pu.replace('1-cover','1-interior'))).s===404,'the link opens one file only');ok((await call('GET',pu.slice(0,-1)+(pu.endsWith('0')?'1':'0'))).s===404,'a guessed key');
+  ok((await call('GET',pu.replace(/until=\d+/,'until='+(pl.until+864e5)))).s===404,'nobody can make it last longer');ok((await call('GET',pu.split('?')[0])).s===404,'no key');
+  {const old=Date.now()-1000,k=crypto.createHmac('sha256','k').update(`print:${o.id}/1-cover.pdf:${old}`).digest('hex');const oldLink=`print/${o.id}/1-cover.pdf?until=${old}&key=${k}`;ok((await call('GET',oldLink)).s===404,'an old link');}
   ok((await call('POST',A+'/answer',{key,body:{change:'wait',rev:2}})).s===409,'no change after yes');
   ok((await call('POST',B+'/status',{key:ak,body:{to:'printing'}})).s===200,'printing');
   ok((await call('POST',B+'/status',{key:ak,body:{to:'shipped',tracking:'javascript:alert(1)'}})).s===400,'odd tracking link');
   ok((await call('POST',B+'/status',{key:ak,body:{to:'shipped',tracking:'https://ups.com/1 javascript:x'}})).s===400,'one odd link of two');
   ok((await call('POST',B+'/status',{key:ak,body:{to:'shipped',tracking:'https://ups.com/1\nhttps://ups.com/2'}})).j.mail.text.includes('each box here:\nhttps://ups.com/1\nhttps://ups.com/2'),'shipped in two boxes');
+  ok((await call('GET',pu)).s===404,'the print files are gone once it shipped');
   /* cleaning up */
   const r2=await mf.getR2Bucket('FILES'),left=async()=>(await r2.list({prefix:o.id+'/'})).objects.length,cron=async()=>{const w=await mf.getWorker();await w.scheduled({cron:'17 9 * * *'});};
   await cron();ok(await left()===2,'nothing deleted early: '+await left());

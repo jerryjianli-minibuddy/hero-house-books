@@ -3157,3 +3157,4 @@ dialog.side a:focus-visible,dialog.side summary:focus-visible{outline:2px solid 
 @media (max-width:860px){.ls-player{grid-template-columns:minmax(0,1fr);gap:18px}.party-two{grid-template-columns:1fr}}
 @media (max-width:560px){.ls{gap:40px;padding-block:28px 56px}.ls-grid{grid-template-columns:1fr 1fr;gap:20px 12px}.card .body p.pg-ask{display:block}}
 .h-links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.bk-stork .spread .page.page .wt.wt.at-t{top:5%;gap:.45em;left:4%;right:4%}.bk-stork:not(.ppg,.ppg *) .spread .page.page .wt.wt.at-t{font-size:.72em}

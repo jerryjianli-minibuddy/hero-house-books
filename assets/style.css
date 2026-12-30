@@ -2925,6 +2925,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .kd-top{position:absolute;inset:0;pointer-events:none;z-index:1}.page.img-page .lay-box .kd-top>svg{filter:none!important}.kd-top>svg,.page.img-page .lay-box .kd-top>img,.cv .kd-top>img{position:absolute;inset:0;width:100%;height:100%!important;max-width:none;object-fit:fill;display:block;border:0;border-radius:0;box-shadow:none}
 /* Words covering the pictures, the other books (Dec 28, 2026): words on a picture get the printed book's size on the website too. They were up to 31% larger and ran into the drawing. */
 :is(.bk-first-big-bedtime,.bk-keys-asleep,.bk-needs-something,.bk-same-age,.bk-nervous-food,.bk-other-sock,.bk-found-a-hand,.bk-has-feet,.bk-not-a-hat,.bk-stork,.bk-stay-there):not(.ppg,.ppg *) .page.page .wt.wt{font-size:.765em}
+.bk-stork .spread .page.page .wt.wt.at-t{top:5%;gap:.45em;left:4%;right:4%}.bk-stork:not(.ppg,.ppg *) .spread .page.page .wt.wt.at-t{font-size:.72em}
 .bk-doctor-now:not(.ppg,.ppg *) .page.page .wt.wt.wt{font-size:.72em}
 .bk-half-of:not(.ppg,.ppg *) .page.page .wt.wt{font-size:.81em}
 .bk-one-of-each:not(.ppg,.ppg *) .page.page .wt.wt{font-size:.85em}

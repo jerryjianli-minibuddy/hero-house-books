@@ -18,11 +18,16 @@ os.makedirs(OUT, exist_ok=True)
 
 ORANGE, YELLOW, SKY, GREEN, PINK, CREAM, LILAC, GRAY = '#ff6b3d', '#ffd23f', '#8fd3e8', '#a9d96c', '#ffb3c7', '#fff8ea', '#cdb9f2', '#cdd8dd'
 
+def whole(m):
+    """a pinhole in the white edge would show a fleck of the page"""
+    from scipy import ndimage as N; import numpy as np
+    a = np.asarray(m).copy(); lab, n = N.label(a[..., 3] < 250); size = N.sum(lab > 0, lab, range(n + 1)); bad = N.binary_dilation(np.isin(lab, [i for i in range(1, n + 1) if size[i] < 60 * K * K]), iterations=1) & (a[..., 3] < 255)
+    q = a[bad].astype(int); q[:, :3] = (q[:, :3] * q[:, 3:] + 255 * (255 - q[:, 3:])) // 255; q[:, 3] = 255; a[bad] = q; return Image.fromarray(a)
 def sticker(page, name, x, y, w, flip=False, rot=0):
     m = Image.open(f'{ST}/{name}.png').convert('RGBA')
     if flip: m = m.transpose(Image.FLIP_LEFT_RIGHT)
     W = round(w * K)
-    m = m.resize((W, round(m.height * W / m.width)), Image.LANCZOS)
+    m = m.resize((W, round(m.height * W / m.width)), Image.LANCZOS); m = whole(m)
     if rot: m = m.rotate(rot, Image.BICUBIC, expand=True)
     page.alpha_composite(m, (max(0, round(x * K)), max(0, round(y * K)))) if x >= 0 and y >= 0 else page.alpha_composite(m, (0, 0), (max(0, round(-x * K)), max(0, round(-y * K))))
 
@@ -73,7 +78,7 @@ def child(p, name, pose, x, y, h, after=(), flip=False, big=1.18, over=None, **m
 def lay_plain(p, c, x, y, h):
     """a cut-out drawing with the same white edge as the monsters: x = its middle, y = where it sits, h = how tall"""
     from scipy import ndimage as N; import numpy as np
-    c = c.resize((round(c.width * h * K / c.height), round(h * K)), Image.LANCZOS); full = Image.new('RGBA', p.size); full.alpha_composite(c, (round(x * K - c.width / 2), round(y * K) - c.height)); d = N.distance_transform_edt(np.asarray(full)[..., 3] < 128)
+    c = c.resize((round(c.width * h * K / c.height), round(h * K)), Image.LANCZOS); full = Image.new('RGBA', p.size); full.alpha_composite(c, (round(x * K - c.width / 2), round(y * K) - c.height)); d = N.distance_transform_edt(np.asarray(full)[..., 3] < 128); gap, n = N.label(d > 7 * K); size = N.sum(gap > 0, gap, range(n + 1)); d[np.isin(gap, [i for i in range(1, n + 1) if size[i] < 400 * K * K])] = 0  # no flecks of the page between the spokes
     p.paste(Image.new('RGBA', p.size, '#ffffff'), (0, 0), Image.fromarray((np.clip(7 * K + .5 - d, 0, 1) * 255).astype(np.uint8))); p.alpha_composite(full); return p
 def ground(color, items, before=None):
     p = flat(color)
@@ -85,21 +90,28 @@ def ground(color, items, before=None):
 child(ground(ORANGE, [('lookup', 562, 385, 122), ('proud', 86, 544, 138), ('boss', 78, 392, 150, True), ('peep', 535, 548, 145), ('jump', 236, 610, 96)]), 'cover', 'proud', 400, 705, 410, big=1.12)
 def through(p, box):
     """a drawn wall or ceiling line runs on behind a hand: the white rim of the sticker doesn't cut it, only the figure itself does"""
-    x0, y0, x1, y1 = [round(v * K) for v in box]; q = p.crop((x0, y0, x1, y1)).convert('RGB'); r, g, b = q.split(); span = ImageChops.subtract(ImageChops.lighter(ImageChops.lighter(r, g), b), ImageChops.darker(ImageChops.darker(r, g), b)); m = span.point(lambda v: max(0, min(255, (58 - v) * 12)))
+    x0, y0, x1, y1 = [round(v * K) for v in box]; x1 = int(box[2] * K) + (box[2] - box[0] < 20); q = p.crop((x0, y0, x1, y1)).convert('RGB'); r, g, b = q.split(); span = ImageChops.subtract(ImageChops.lighter(ImageChops.lighter(r, g), b), ImageChops.darker(ImageChops.darker(r, g), b)); m = span.point(lambda v: max(0, min(255, (58 - v) * 12)))
     p.paste(Image.new('RGBA', q.size, '#2a2320'), (x0, y0), m)
+def tidy(p, box, wall):
+    """right of a door line only Lou's fingers show: the straight cut of the sticker, its ink and its white edge go"""
+    from scipy import ndimage as N; import numpy as np
+    x0, y0, x1, y1 = [int(v * K) for v in box]; x0 += 1; a = np.asarray(p.crop((x0, y0, x1, y1)).convert('RGB')).astype(int); blue = N.binary_opening((a[..., 2] - a[..., 0] > 40), iterations=max(1, round(K)))
+    lab, n = N.label(blue); size = N.sum(blue, lab, range(n + 1)); blue = np.isin(lab, [i for i in range(1, n + 1) if size[i] > 60 * K * K]); far = N.distance_transform_edt(~blue) - 11 * K
+    p.paste(Image.new('RGBA', (x1 - x0, y1 - y0), wall), (x0, y0), Image.fromarray((np.clip(far + .5, 0, 1) * 255).astype(np.uint8)))
 p = flat(SKY); d = ImageDraw.Draw(p); d.rectangle((718 * K, 0, PX, PX), fill='#fff8ea'); d.rectangle((714 * K, 0, 719 * K, PX), fill='#2a2320')
-for s in [('bow', 40, 70, 280), ('list', 335, 50, 245), ('fshrug', 60, 440, 262), ('wavepip', 375, 462, 166), ('side', 572, 290, 194, True)]: sticker(p, *s)
-through(p, (714, 270, 719, 690)); save(p, 'p1')
+for s in [('bow', 40, 70, 280), ('list', 335, 50, 245), ('fshrug', 60, 440, 262), ('wavepip', 375, 462, 166), ('side', 569, 290, 194, True)]: sticker(p, *s)
+tidy(p, (719, 270, 775, 690), '#fff8ea'); through(p, (714, 270, 719, 690)); save(p, 'p1')
 p = flat(YELLOW); d = ImageDraw.Draw(p); d.rectangle((0, 0, PX, round(74 * K) - 1), fill='#fff8ea'); d.rectangle((0, round(74 * K), PX, round(80 * K) - 1), fill='#2a2320'); sticker(p, 'ceil', 70, 62, 390); through(p, (45, 74, 485, 80)); child(p, 'p2', 'tall', 560, 712, 500, flip=True)
 # the back cover: Lou leans in from behind a wall, the others have come along. The logo stands at 508 to 610, 610 to 670, so nobody is there. The outer 60 fold around the board
 p = flat(ORANGE); d = ImageDraw.Draw(p); d.rectangle((664 * K, 0, PX, PX), fill='#fff8ea'); d.rectangle((660 * K, 0, 665 * K, PX), fill='#2a2320')
-for s in [('side', 522, 262, 190, True), ('peep', 98, 186, 128), ('boss', 84, 352, 165, True), ('proud', 96, 540, 140), ('jump', 412, 622, 92)]: sticker(p, *s)
-through(p, (660, 240, 665, 660)); child(p, 'back', 'wave-right', 360, 715, 380)
+for s in [('side', 517, 262, 190, True), ('peep', 98, 186, 128), ('boss', 84, 352, 165, True), ('proud', 96, 540, 140), ('jump', 412, 622, 92)]: sticker(p, *s)
+tidy(p, (665, 240, 720, 660), '#fff8ea'); through(p, (660, 240, 665, 660)); child(p, 'back', 'wave-right', 360, 715, 380)
 page('t3', GREEN, [('late', 420, 500, 290)])
 photo('p3', GREEN, (120, 60, 560, 620, 16, -1.5), [('whistle', 28, 520, 212), ('jump', 562, 540, 196, False, -6)])
 child(ground(GREEN, [('boss', 50, 120, 215, True), ('jump', 590, 90, 160)]), 'p3', 'jump', 400, 695, 505)
-# off the bike, so the helmet may hang on the handlebar: the child stands in front of it (bike-alone: the drawn bike without its rider)
-child(ground(GREEN, [('boss', 40, 100, 200, True), ('jump', 610, 80, 150), ('bike-alone', 170, 395, 440)]), 'p3-bike', 'proud', 385, 705, 505)
+# off the bike, so the helmet may hang on the handlebar: the child stands left of it, over the back wheel, so long hair leaves the helmet free
+B_ = Image.open(f'{KID}/bike-whole.png').convert('RGBA'); B_ = B_.crop(B_.getbbox())
+child(lay_plain(ground(GREEN, [('boss', 418, 62, 170), ('jump', 618, 120, 145)]), B_, 470, 712, 350), 'p3-bike', 'proud', 265, 705, 485)
 photo('p4', SKY, (70, 70, 560, 620, 16, 1.5), [('side', 575, 190, 186, False, 1.5), ('boss', 28, 560, 212, True)])
 child(ground(SKY, [('lookup', 590, 330, 150), ('whistle', 45, 460, 215, True)]), 'p4', 'stool', 400, 700, 545)
 page('t4', SKY, [('hat', 60, 480, 240), ('bow', 300, 490, 250), ('hide', 565, 510, 200)])
@@ -139,9 +151,9 @@ def pool(cx, cy, rx, ry, hx, hr):
     w = smooth(draw, YELLOW); top = smooth(lambda d: (draw(d), d.arc(((hx - hr - 6) * K, (cy - hr * .27 - 4) * K, (hx + hr + 6) * K, (cy + hr * .27 + 4) * K), 8, 172, fill='#dff4fb', width=round(6 * K))), YELLOW)  # a light ripple around the waist, no hole in the water
     m = smooth(lambda d: (d.rectangle((0, cy * K, 800 * K, 800 * K), fill='#ffffff'), d.ellipse(((hx - hr + 5) * K, (cy - hr * .27 + 5) * K, (hx + hr - 5) * K, (cy + hr * .27 - 5) * K), fill='#000000')), '#000000').convert('L')
     f = top.copy(); f.putalpha(m); return w, f
-W, FRONT = pool(440, 585, 330, 130, 444, 84)
-for s_ in [('jump', 50, 50, 170), ('boss', 622, 160, 150)]: sticker(W, *s_)
-child(W, 'p10-pool', 'swim-shirt', 450, 620, 410, over=FRONT, deep=.42); q_ = Image.open(f'{OUT}/p10-pool.webp').convert('RGBA'); sticker(q_, 'wave', 30, 545, 190); q_.save(f'{OUT}/p10-pool.webp', quality=88, method=4)
+W, FRONT = pool(440, 585, 330, 130, 444, 78)
+for s_ in [('jump', 50, 50, 170), ('boss', 622, 40, 150)]: sticker(W, *s_)
+child(W, 'p10-pool', 'swim-2', 446, 604, 380, over=FRONT, deep=.42); q_ = Image.open(f'{OUT}/p10-pool.webp').convert('RGBA'); sticker(q_, 'wave', 30, 545, 190); q_.save(f'{OUT}/p10-pool.webp', quality=88, method=4)
 page('p11', CREAM, [('list', 90, 486, 255), ('me', 490, 500, 190)])
 page('p12', CREAM, [('proud', 90, 470, 240), ('lookup', 530, 454, 145)])
 page('p13', SKY, [('mshrug', 40, 60, 330), ('hide', 450, 70, 290), ('yell', 40, 440, 290), ('lookup', 370, 400, 165), ('innocent', 560, 480, 160)])

@@ -4735,7 +4735,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
  tags:["kids","parents","grandparents","new baby"],
  forLine:"For a baby shower, before anybody has met the baby",
  photo:"The book Luna's First Everything, with a tortoise and a baby in a coral blanket looking at each other on the cover",
- tagline:"Winifred is a tortoise. She's a hundred and four, and she has done everything at least twice. Then the baby comes home, and every day is a first. You give the book at the shower. The parents add the name and the face later.",
+ tagline:"Winifred is a tortoise. She's a hundred and four, and she has done everything at least twice. Then the baby comes home, and every day is a first. It's a gift for the shower, and it's finished after the birth, with the baby's name and face in it.",
  price:39.99, priceNote:"Hardcover, 8¼ × 8¼ in, 36 pages, one story",
  pair:[["A copy for {Copy}","They were in line to hold the baby, too."],["The Stork Made a Few Stops","The next book, about who sent the nose."]],
  facts:[["Who buys it","Somebody who is invited to the shower"],["The moment","The shower. The book itself comes after the baby"],["Best for","The first years, and every time somebody asks how it was"],["You see it first","Every page, with one free round of changes"]],

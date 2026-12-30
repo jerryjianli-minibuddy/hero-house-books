@@ -31,3 +31,4 @@ If the words of a sample change, its recordings have to be made again.
 
 Cut by hand after `make.py`, so running it again undoes these: `disappear/00.mp3` (the voice said "Nora" twice) and `used-to-be-quiet/17.mp3`
 (the book stops in the middle of the last sentence, the voice finished it; cut at 10.49 s).
+`kid-parade/08.mp3`, `09.mp3` and `17.mp3` come from a later recording (Dec 30, 2026, `fix-dec30.wav` next to the raw takes), because the book's words changed.

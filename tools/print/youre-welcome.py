@@ -124,7 +124,7 @@ child(note(ground(PINK, [('hug-2', 60, 170, 330)])), 'p7', 'arms-open', 555, 730
 page('t7', PINK, [('whistle', 90, 490, 240, True), ('jump', 480, 510, 230)])
 photo('p9', GRAY, (170, 45, 460, 470, 16, 0), [('sit', 128, 478, 545)])
 # a day that wasn't good: no photo here, a laughing face stopped every reader. The child sits under a blanket, only the sneakers look out; without that drawing the page shows the five of them alone
-if os.path.exists(f'{KID}/blanket.png'): p = ground(GRAY, [('sit', 40, 350, 500)]); b_ = Image.open(f'{KID}/blanket.png').convert('RGBA'); b_ = b_.crop(b_.getbbox()); save(lay_plain(p, b_, 640, 598, 290), 'p9')
+if os.path.exists(f'{KID}/blanket.png'): p = ground(GRAY, [('sit', 46, 350, 440)]); b_ = Image.open(f'{KID}/blanket.png').convert('RGBA'); b_ = b_.crop(b_.getbbox()); save(lay_plain(p, b_, 622, 568, 256), 'p9')
 else: page('p9', GRAY, [('sit', 150, 330, 500)])
 photo('p10', YELLOW, (100, 40, 545, 665, 16, 1.5), [('jump', 572, 170, 200), ('boss', 28, 330, 196, True), ('push', 330, 575, 233)])
 child(ground(YELLOW, [('push', 45, 480, 290), ('jump', 60, 70, 190), ('boss', 585, 330, 185)]), 'p10', 'jump', 440, 700, 520)

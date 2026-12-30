@@ -910,6 +910,8 @@ function artNote(g,o){
 /* assets/size.js and assets/cover.css: the printed cover, as the size picture and the closed front cover of a sample show it. Loaded once, with the page's own version number. */
 let sizeKit;const withSize=()=>sizeKit||(sizeKit=new Promise(ok=>{const me=[...document.scripts].find(x=>/assets\/site\.js/.test(x.src)),v=me?new URL(me.src).search:"",c=document.createElement("link"),s=document.createElement("script"),both=()=>{if(c.sheet&&window.HHSize)ok(window.HHSize);};
   c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;c.onload=both;s.src=`${root}assets/size.js${v}`;s.onload=both;document.head.append(c,s);}));
+/* how the finished book was last turned */
+const SPUN={};
 /* a drawn cover whose page carries no words: its title is set only on the printed cover */
 const coverBare=(g,p)=>!!(p&&p.img&&!p.html);
 /* opt (the private preview of one custom order, assets/preview.js): base = where the pictures are, map = turns each page's html (sets the order's own pictures) */
@@ -929,17 +931,22 @@ function book(el,g,given,opt){
   let one=false,q=0,P=n*2;
   /* a drawn cover gets its title from the printed cover (assets/size.js), as soon as that is here */
   const bare=coverBare(g,SP[0][0]),real=()=>{const c=sp.querySelector(".cv-real>div");if(c)c.style.transform=`scale(${c.parentElement.clientWidth/(8.74*96)})`;};let cv=null,now=given;
+  /* the finished book on the order page: closed, it can be turned by hand, spine and all (HHSize.spin in assets/size.js, Jian, Dec 30) */
+  const turns=document.body.dataset.page==="start"&&!opt&&isReady(g),lid=()=>SP[i][0].shut&&SP[i][0].shut!=="page",spun=()=>turns&&!!window.HHSize&&lid();let lidAt=null;
   new ResizeObserver(()=>{if(bare)real();if(fitNow)fitNow();}).observe(sp);let fitNow=null; /* a phone turned sideways: the words are measured again */
-  if(bare){if(!window.HHSize)withSize().then(()=>{if(sp.isConnected&&!i)show();});}
-  function show(){const s=SP[i],front=s[0].shut==="front",sole=s[0].shut==="page";el.dataset.at=i;(SP[i+1]||[]).filter(p=>!p.inside).forEach(p=>lays(p).forEach(u=>{new Image().src=u;}));if(g.parts){const m="bedtime night-book big-words day-book bleed-book pen-book paper-book ink-book chalk-book tile-book wall-book tissue-book".split(" ");el.classList.remove(...m,...[...el.classList].filter(c=>/^bk-/.test(c)));el.classList.add(...storyCls(g,s[1]||s[0]).split(" "));}sp.classList.toggle("one",one);sp.classList.toggle("shut",!!s[0].shut);sp.innerHTML=s[0].shut?`<div class="shut-bk${front?" front":sole?" sole":""}">${front&&bare&&window.HHSize?`<div class="cv-real"><div>${M((cv=HHSize.cover(g,now,B)).html).replace("<h1 ",'<h1 role="heading" aria-level="3" ')}</div></div>`:page(s[0])}${front||sole?"":'<i class="cb-logo" role="img" aria-label="Chimney Books"></i>'}</div>`:one?page(s[q%2]||s[0]):s.map(page).join("");
+  if(bare||turns){if(!window.HHSize)withSize().then(()=>{if(sp.isConnected&&(turns?lid():!i))show();});}
+  function show(){const s=SP[i],front=s[0].shut==="front",sole=s[0].shut==="page";el.dataset.at=i;(SP[i+1]||[]).filter(p=>!p.inside).forEach(p=>lays(p).forEach(u=>{new Image().src=u;}));if(g.parts){const m="bedtime night-book big-words day-book bleed-book pen-book paper-book ink-book chalk-book tile-book wall-book tissue-book".split(" ");el.classList.remove(...m,...[...el.classList].filter(c=>/^bk-/.test(c)));el.classList.add(...storyCls(g,s[1]||s[0]).split(" "));}sp.classList.toggle("one",one);sp.classList.toggle("shut",!!s[0].shut);sp.classList.toggle("spin",!!spun());sp.innerHTML=spun()?`<div class="sn"></div>`:s[0].shut?`<div class="shut-bk${front?" front":sole?" sole":""}">${front&&bare&&window.HHSize?`<div class="cv-real"><div>${M((cv=HHSize.cover(g,now,B)).html).replace("<h1 ",'<h1 role="heading" aria-level="3" ')}</div></div>`:page(s[0])}${front||sole?"":'<i class="cb-logo" role="img" aria-label="Chimney Books"></i>'}</div>`:one?page(s[q%2]||s[0]):s.map(page).join("");
+    if(spun()){const at=front?"front":"back",k=g.id+at,first=!SPUN.id;if(SPUN.id!==g.id)Object.assign(SPUN,{id:g.id,yaw:0,close:0});const sn=sp.firstChild;sn.addEventListener("sn-side",e=>{lab.textContent={front:L("Front cover","Portada"),spine:L("The spine","El lomo"),back:L("Back cover","Contraportada")}[e.detail];});
+      /* drawn again for a new photo or name, it stays the way it was turned */
+      HHSize.spin(sn,g,now,B,{at:lidAt===k||lidAt===null&&SPUN.at===k?null:at,st:SPUN,intro:first&&front,map:M,open:()=>turn(front?1:-1)});lidAt=SPUN.at=k;}else lidAt="";
     /* measured again once the story font is in: the stand-in font is wider and would shrink the words for nothing */
     const fit=()=>{if(g.sample.night)storyFit(sp);pageFit(sp);const c=sp.querySelector(".cv-real>div");if(c&&cv){cv.fit(c);real();}};fitNow=fit;fit();if(document.fonts)document.fonts.ready.then(fit);
-    lab.textContent=front?L("Front cover","Portada"):sole?L("Page 1","Página 1"):s[0].shut?L("Back cover","Contraportada"):one?L(`Page ${q+1} of ${P}`,`Página ${q+1} de ${P}`):L(`Spread ${i-pre} of ${inner()}`,`Páginas ${i-pre} de ${inner()}`);
+    if(!spun())lab.textContent=front?L("Front cover","Portada"):sole?L("Page 1","Página 1"):s[0].shut?L("Back cover","Contraportada"):one?L(`Page ${q+1} of ${P}`,`Página ${q+1} de ${P}`):L(`Spread ${i-pre} of ${inner()}`,`Páginas ${i-pre} de ${inner()}`);
     b.disabled=one?q===0:i===0;f.disabled=one?q===P-1:i===n-1;
     /* on a book's own page the names and choices sit under the sample, so "above" becomes a link down to them */
     const cap=fill(g.sample.caption,o);
-    note.innerHTML=opt?"":g.mine?esc(g.mine):(document.getElementById("mine")?cap.replace(/\babove\b/,'<a href="#mine">below</a>'):cap)+(artNote(g,o)?" "+esc(artNote(g,o)):"")+(g.sample.link?` <a href="${root}${g.sample.link[1].replace("../","")}">${esc(g.sample.link[0])}</a>`:"");
-    if(!opt&&g.sample.back)note.insertAdjacentHTML("beforeend",` <button type="button" class="linkish" data-cov>${s[0].shut&&!front&&!sole?L("See the front cover","Ver la portada"):L("See the back cover","Ver la contraportada")}</button>`);}
+    note.innerHTML=opt?"":spun()?front?L("Drag the book to see its spine and its back. Tap it to open.","Arrastra el libro para ver el lomo y la parte de atrás. Tócalo para abrirlo."):L("Drag the book to turn it around.","Arrastra el libro para girarlo."):g.mine?esc(g.mine):(document.getElementById("mine")?cap.replace(/\babove\b/,'<a href="#mine">below</a>'):cap)+(artNote(g,o)?" "+esc(artNote(g,o)):"")+(g.sample.link?` <a href="${root}${g.sample.link[1].replace("../","")}">${esc(g.sample.link[0])}</a>`:"");
+    if(!opt&&g.sample.back&&!(spun()&&front))note.insertAdjacentHTML("beforeend",` <button type="button" class="linkish" data-cov>${s[0].shut&&!front&&!sole?L("See the front cover","Ver la portada"):L("See the back cover","Ver la contraportada")}</button>`);}
   /* a click, tap or swipe turns the page over like paper, with a soft paper sound (keyboard arrows stay instant) */
   const cur=()=>[...sp.querySelectorAll(":scope > .page")];
   let rd=null; /* the voice that reads the sample aloud, for books that have one */
@@ -1739,7 +1746,7 @@ const tableKind=(()=>{const n=navigator,u=n.userAgent,ios=/iPad|iPhone|iPod/.tes
   return /Android/.test(u)&&!/Firefox|OculusBrowser|; wv\)/.test(u)?"android":"";})();
 const onTable=g=>!!tableKind&&TABLE.includes(g.id);
 document.addEventListener("click",e=>{if(!e.target.closest("[data-table]"))return;const id=document.body.dataset.gift,g=G.find(x=>x.id===id);if(!g)return;
-  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=12301408`,location.href).href,a=document.createElement("a");
+  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=12301453`,location.href).href,a=document.createElement("a");
   if(tableKind==="ios"){/* the picture inside the link is what makes Safari open the viewer at once; the size stays the book's own */a.rel="ar";a.href=file("usdz")+"#allowsContentScaling=0";a.append(document.createElement("img"));}
   else a.href=`intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(file("glb"))}&mode=ar_preferred&resizable=false&title=${encodeURIComponent(g.name)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href.split("#")[0]+"#size")};end;`;
   a.style.display="none";document.body.append(a);a.click();setTimeout(()=>a.remove(),2000);});
@@ -1749,7 +1756,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12301408`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12301453`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

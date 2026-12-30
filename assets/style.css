@@ -3168,3 +3168,31 @@ dialog.side a:focus-visible,dialog.side summary:focus-visible{outline:2px solid 
 .iv-stage .notice{text-align:center;margin:10px 0 0}.iv-stage #iv-eg:empty,.iv-say:empty{display:none}.iv-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}.iv-stage .iv-say.bad{color:#a3262c;font-weight:600}.iv-book{padding-bottom:48px}.iv-book p{max-width:60ch;margin:0}#iv-print{display:none}
 @media (max-width:760px){.iv-grid{gap:16px}.iv-stage{display:contents}.iv-stage canvas{order:-2;max-width:400px;margin-inline:auto}.iv-stage #iv-eg{order:-1;margin:0}.iv-acts{margin-top:4px}.iv-acts .btn{flex:1 1 100%;justify-content:center}}
 @media print{body:has(#iv-print>img)>*{display:none}body:has(#iv-print>img)>main{display:block;margin:0;padding:0}main:has(#iv-print>img)>.wrap{display:none}#iv-print:has(img){display:flex;width:10in;height:7in;margin:0}#iv-print img{visibility:visible;width:5in;height:7in;display:block}}
+
+/* ---------- the finished book, closed, to turn by hand: front, spine and back (HHSize.spin in assets/size.js) ---------- */
+.sn{grid-column:1/-1;position:relative;width:100%;height:100%;min-width:0}
+/* cut off at the sides only: the spine close by is longer than a phone is wide */
+.sn-box{position:absolute;inset:-30px 0;overflow-x:clip;overflow-y:visible;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.sn.held .sn-box{cursor:grabbing}.hb-fs .sn-box{touch-action:none}
+.sn.near .sn-box{--l:0%;--r:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--l) var(--r),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--l) var(--r),transparent)}.sn.near.cut-l .sn-box{--l:9%}.sn.near.cut-r .sn-box{--r:91%}
+.sn img{-webkit-user-drag:none}.sn .cv :is(img,svg){pointer-events:none}/* a tap reaches the photo spot under them */
+.sn-bk{position:absolute;left:50%;top:50%;width:0;height:0}
+.sn-f,.sn-e{position:absolute;left:0;top:0;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sn-f{overflow:hidden}
+.sn-front{border-radius:.02in .06in .06in .02in}.sn-back{border-radius:.06in .02in .02in .06in}
+.sn-sh{position:absolute;inset:0;background:#0b0f1c;opacity:0;pointer-events:none;z-index:20}
+/* the groove beside the spine, where a hardcover bends */
+.sn-front::after,.sn-back::after{content:"";position:absolute;inset:0 auto 0 0;width:.5in;z-index:19;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.1),transparent 45%,rgba(0,0,0,.2) 62%,rgba(255,255,255,.12) 80%,transparent)}.sn-back::after{inset:0 0 0 auto;transform:scaleX(-1)}
+/* the edges of the two covers, and the pages a little way in between them */
+.sn-e{--b:.09in}
+.sn-in-f,.sn-in-b{width:calc(var(--w) - .06in);height:calc(var(--h) - .06in);margin:calc(var(--h)/-2 + .03in) 0 0 calc(var(--w)/-2 + .03in);background:linear-gradient(90deg,var(--cc) .4in,#ece6d8 0)}.sn-in-f{background:linear-gradient(270deg,var(--cc) .4in,#ece6d8 0)}
+.sn-rim-r,.sn-pg-r{width:var(--d);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--d)/-2)}
+.sn-rim-t,.sn-rim-b,.sn-pg-t,.sn-pg-b{width:var(--w);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--w)/-2)}
+.sn-rim-r{background:linear-gradient(90deg,var(--cc) var(--b),transparent 0 calc(100% - var(--b)),var(--cc) 0);filter:brightness(.8)}
+.sn-rim-t,.sn-rim-b{background:linear-gradient(var(--cc) var(--b),transparent 0 calc(100% - var(--b)),var(--cc) 0);filter:brightness(.85)}
+.sn-pg-r{background:repeating-linear-gradient(90deg,#fbf8f0 0 1.2px,#d9d2c2 1.2px 2px)}
+.sn-pg-t,.sn-pg-b{background:repeating-linear-gradient(#fbf8f0 0 1.2px,#d9d2c2 1.2px 2px)}
+.sn-floor{position:absolute;left:50%;bottom:16px;width:min(46%,calc(100% - 40px));height:20px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,25,60,.42),transparent)}
+.hb-fs .sn-floor{background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+.sn-go{position:absolute;right:0;bottom:0;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 13px 0 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 13px/1 var(--body);cursor:pointer}
+@media (hover:hover){.sn-go:hover{border-color:var(--brand)}}.sn-go:active{transform:scale(.97)}
+.sn-pg-r{height:calc(var(--h) - .26in);margin-top:calc(var(--h)/-2 + .13in)}.sn-pg-t,.sn-pg-b{width:calc(var(--w) - .13in);transform-origin:calc(var(--w)/2) 50%}

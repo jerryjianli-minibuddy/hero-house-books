@@ -22,6 +22,12 @@ The site stays the plain files in this repository. This folder adds the part tha
 | `pages/` | the cart, the customer's order page and `orders.html` |
 | `orders.mjs` | Claude's side of an order. Needs `SHOP_URL` and `SHOP_KEY` in the environment |
 
+## The account
+
+Behind the icon in the header is `account.html`: sign in with Google, past orders, log out, delete the account (`src/account.js`, `migrations/0004_accounts.sql`, `node test/account.mjs`). Nobody needs one to buy. It holds Google's number for the person, their email and first name; books that aren't ordered stay on the device, and nothing about a child is copied into it. An order belongs to an account when it was made while signed in, was paid with the same email, or was added from the device it was made on. Unused accounts go after two years.
+
+It is on once the Worker has two secrets, `GOOGLE_ID` and `GOOGLE_SECRET`. Until then the demo shop shows a pretend sign-in. In Google's console (Google Auth Platform > Clients > Web application) the redirect address is `<shop address>/api/account/back`, one line for the test shop and one for chimneybooks.com. The app asks only for `openid email profile`, which needs no review by Google. Google shows the support email to everybody who signs in, so it has to be hi@chimneybooks.com, never a private address. **Set both before `build.mjs live`**, or the icon leads to a page that says signing in isn't ready.
+
 ## A copy for another address
 
 With two or more copies of a book, the customer can send some of them to other addresses (`send` on the book, checked in `src/send.js`). Each address is one more box and one more shipping (`ship` in `config.json`), also when the order ships free; two books for the same address count once. The address is typed in our own cart, because Stripe's page asks for only one. It shows on the customer's order page and on `orders.html`, and `orders.mjs pull` writes `boxes.txt`: which copies go in which box. Order one shipment per box, and give `shipped` one tracking link for each. Extra addresses are deleted with the photos. Stripe Tax works out the tax from the buyer's address only: ask whoever does the taxes before `TAX` goes on.

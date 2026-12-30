@@ -8,3 +8,4 @@ A brick chimney, and one of the bricks is a yellow book sliding out (chosen by J
 - Colors: green #1d5550, book yellow #f6c344, cream #fbf4e8.
 - The copy in the page header and footer is `logo` and `logoWord` in `assets/site.js`.
 - Keep clear of: a house made from a book, a glowing window, smoke in a curl (ours is two round puffs), and cream with orange (Chimneybook, a US company, uses these). No trademark sign next to the name.
+- `email-icon.png`: the icon with round corners, shown in the signature of every email from hi@chimneybooks.com. Never move or delete it: emails already sent load it from here.

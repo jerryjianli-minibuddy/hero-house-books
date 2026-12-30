@@ -1001,7 +1001,7 @@ const noBook=n=>n!==null&&n>0&&!(n<=10&&booksAt(n).some(g=>!standIn(g,n)));
 function bookAsk(el,about){const box=el.querySelector(".age-ask"),line=box.querySelector(".aa-line"),open=box.querySelector(".aa-open"),f=box.querySelector("form"),done=box.querySelector(".aa-done"),top=f.querySelector(".aa-top"),sayEl=f.querySelector(".msg-say"),btn=f.querySelector("[type=submit]");let ready=null,check={token:()=>null,again(){}};
   const say=(t,bad)=>{sayEl.textContent=t;sayEl.classList.toggle("bad",!!bad);};
   const M=()=>ready=ready||new Promise((ok,no)=>{const v=(/[?&](v=\w+)/.exec((document.querySelector('script[src*="assets/site.js"]')||{}).src||"")||[])[1],s=document.createElement("script");s.src=`${root}assets/contact.js${v?"?"+v:""}`;s.onload=()=>ok(window.HHMessage);s.onerror=()=>{ready=null;s.remove();no(new Error("The connection dropped, so nothing was sent. Please try again."));};document.head.append(s);})
-    .then(m=>{top.textContent=m.TOP;top.hidden=!m.TOP;if(m.MAIL&&!window.HHShop)btn.textContent="Open it in my email";m.guard(f.querySelector(".aa-check")).then(c=>{check=c;});return m;});
+    .then(m=>{top.textContent=m.TOP;top.hidden=!m.TOP;m.mailForm(f);m.guard(f.querySelector(".aa-check")).then(c=>{check=c;});return m;});
   const show=()=>{open.hidden=true;open.setAttribute("aria-expanded","true");done.hidden=true;f.hidden=false;f.querySelector("input,textarea").focus();M().catch(()=>{});};
   open.addEventListener("click",show);f.querySelector(".aa-close").addEventListener("click",()=>{f.hidden=true;open.hidden=false;open.setAttribute("aria-expanded","false");open.focus();});
   el.addEventListener("click",e=>{if(e.target.closest("[data-ask-age]")){show();box.scrollIntoView({block:"center"});}});
@@ -1021,7 +1021,7 @@ const requestBox=o=>`<div class="age-ask"${o.line?"":" hidden"}><p class="aa-lin
   <label class="fld"><span>Your email, so we can answer</span><input type="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required></label>
   <div class="msg-web" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div><div class="aa-check"></div>
   <div class="aa-acts"><button type="submit" class="btn">Send request</button><button type="button" class="linkish aa-close">Close</button></div>
-  <p class="msg-say" role="status" aria-live="polite"></p><p class="aa-small">We use this only to answer you, and delete it after 90 days.</p></form>
+  <p class="msg-say" role="status" aria-live="polite"></p><p class="aa-small msg-keep">We use this only to answer you, and delete it after 90 days.</p></form>
   <p class="aa-done" tabindex="-1" hidden><b></b> <span></span></p></div>`;
 const agePicker=()=>`<div class="age-pick"><div class="chips s-ages ten" role="group" aria-label="How old are they turning?">${Array.from({length:11},(_,n)=>`<button type="button" data-turning="${n}"${n?"":' aria-label="0, for a baby shower"'} aria-pressed="false">${n}</button>`).join("")}</div>
   <div class="age-dial"><button type="button" class="ad-step" data-step="-1" aria-label="One year younger">&minus;</button><div class="ad-face"><svg viewBox="0 0 200 125" aria-hidden="true"><path class="ad-arc" d="M18 100A82 82 0 0 1 182 100"/><g class="ad-ticks">${[0,1,2,3,4,5,6,7,8,9,10,20,30,40,50,60,70,80,90,100,110,120].map(n=>`<path d="M100 ${n%10||!n?24:22}V${n%50&&n!==10?28:32}" transform="rotate(${dialDeg(n).toFixed(1)} 100 100)"/>`).join("")}</g><g class="ad-ends"><text x="18" y="123">0</text><text x="49" y="13">10</text><text x="182" y="123">${OLDEST}</text></g><g class="ad-hand"><path d="M100 46V30"/><circle cx="100" cy="18" r="11"/></g></svg><output class="ad-n" for="age-range">?</output>
@@ -1654,7 +1654,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12290521`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12300950`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

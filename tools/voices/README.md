@@ -7,7 +7,7 @@ Keep it about half and half when a book is added. `tools/listen/listen.py` reads
 
 - Mom (Sulafat): keys-asleep, other-sock, wave, boring-day, one-second-ouch, night-shift, heard-half, eight-oh-one, our-words, oldest-quits, used-to-be-quiet, shh, everybodys-nose, good-dad, nothing-to-see, one-of-each, slowpoke, starts-with-u, two-mints
 - Grandma (Gacrux): goes-first, goodnight-goes, old-house, very-old, call-back, cant-find-shoe, doctor-now, except, has-feet, stork
-- Dad (Achird): goodnight, disappear, one-question, just-a-minute, voted-to-keep, loudest-no, nervous-food, not-a-hat, illustrator, you-asleep, clang, socks, all-did-it, carry, found-a-hand, our-bed, same-age, stay-there, you-were-right, youre-welcome
+- Dad (Achird): goodnight, disappear, one-question, just-a-minute, voted-to-keep, loudest-no, nervous-food, not-a-hat, illustrator, you-asleep, clang, socks, all-did-it, carry, found-a-hand, our-bed, same-age, stay-there, you-were-right, youre-welcome, crowd
 - Grandpa (Algenib): goat-reason, never-bremen, best-loser, a-pear, applause, kid-parade, needs-something, step-over
 
 This is the plan; the books that are recorded are the ones in `VOICES`.
@@ -32,3 +32,4 @@ If the words of a sample change, its recordings have to be made again.
 Cut by hand after `make.py`, so running it again undoes these: `disappear/00.mp3` (the voice said "Nora" twice) and `used-to-be-quiet/17.mp3`
 (the book stops in the middle of the last sentence, the voice finished it; cut at 10.49 s).
 `kid-parade/08.mp3`, `09.mp3` and `17.mp3` come from a later recording (Dec 30, 2026, `fix-dec30.wav` next to the raw takes), because the book's words changed.
+`crowd`: the voice also read the title page in take 1, right before the message. That repeat of the cover was cut away by hand (the title page is quiet).

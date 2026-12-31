@@ -4015,7 +4015,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   [{scene:"up",wide:"l",at:"t",html:"<p class=\"up\">\"It's nicer from here,\" said the bat.</p><p>So everybody tried it. The beaver almost did. Mr. Plunk looked at the rules. There was no rule about that.</p>"}, {scene:"up2",wide:"r"}],
   [{cls:"mu-red", html:"<p class=\"say\">\"The next room is the most serious room of all,\" said Mr. Plunk. \"Please hold hands.\"</p>"}, {img:"curtain",at:"t",html:"<p class=\"spot\">They held hands.</p>"}],
   [{scene:"big",wide:"l",at:"t",html:"<p class=\"room\">ROOM FOUR</p><p class=\"sign huge {KidFit}\">{KID},</p><p class=\"sign huge\">{same:face|HOLDING STILL.~MAKING A FACE.}</p><p class=\"sign\">{same:face|FOR ONE SECOND.~ON PURPOSE.}</p>"}, {scene:"face",wide:"r"}],
-  [{cls:"mu-cream", html:"<p>Nobody laughed.</p><p>Nobody even looked at anybody.</p><p>And then somebody did.</p>"}, {img:"row-of-cheeks"}],
+  [{cls:"mu-cream", html:"<p>Nobody laughed.</p><p>Nobody even looked at anybody.</p><p>And then somebody laughed.</p>"}, {img:"row-of-cheeks"}],
   [{cls:"mu-red", html:"<p class=\"honk\">HONK!</p>"}, {img:"honk"}],
   [{cls:"mu-cream", html:"<p>It was Mr. Plunk.</p><p>He had been holding it in since Room One.</p><p>Then it was very quiet. Mr. Plunk took off his badge.</p><p>\"I broke a rule,\" he said. \"I can't be the guide anymore.\"</p>"}, {img:"stare"}],
   [{scene:"door",wide:"l",at:"t",html:"<p class=\"lead\">And then<br>the front<br>door<br>opened.</p>"}, {scene:"now",wide:"r"}],

@@ -306,7 +306,7 @@ function vars(g,given){
     Object.assign(o,gp(),{KID:o.Kid.toUpperCase(),TitleFit:Math.max(...o.Kid.split(" ").map(w=>w.length))>9?"s1":"",KidFit:o.Kid.length>12?"s2":o.Kid.length>8?"s1":"",Credits:`<dl>${[[K.toUpperCase(),K],["STUNTS",K],["SNACKS",K],...(names.length?[["HELP",names.map(esc).join("<br>")]]:[]),["WIND","Forty hamsters"],["DRAGON","Keith"],["TIME TO MAKE","Ten years"],["VOLCANO","Not needed"]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`});}
   /* The Museum of {Kid}: the sign, what the guide says, and what the bat asks in room two, for each thing the family picked */
   if(g.id==="museum"){const T={"A sport, a goal, a big game":["{KID} AND THE BALL","This is from the Ball Period. In those days every lamp was nervous.","Every lamp?","There are fewer now.","ball"],
-        "Baking or cooking":["{KID} IN THE KITCHEN","Here {Kid} has made something to eat. We still don't know what it was.","Where is it now?","They found one plate.","whisk"],
+        "Baking or cooking":["{KID} IN THE KITCHEN","Here {Kid} has made something to eat. We still don't know what it was.","Where is it now?","All that was left was one plate.","whisk"],
         "A friend":["{KID} AND FRIEND","{Kid} and a friend. We asked them what was so funny. They told us, and then they couldn't stop.","Was it funny?","They said you had to be there.","hats"],
         "Riding a bike or a scooter":["{KID} ON WHEELS","Notice the wheels. In those days people went to the corner and back all day long.","What was at the corner?","The corner.","wheel"],
         "Swimming":["{KID} IN WATER","This is from the Wet Period. Everything in this room is still a little damp.","Is that why there's a bucket?","Yes.","goggles","Did {Kid} ever come out?","Once. For a sandwich."],
@@ -1754,7 +1754,7 @@ const tableKind=(()=>{const n=navigator,u=n.userAgent,ios=/iPad|iPhone|iPod/.tes
   return /Android/.test(u)&&!/Firefox|OculusBrowser|; wv\)/.test(u)?"android":"";})();
 const onTable=g=>!!tableKind&&TABLE.includes(g.id);
 document.addEventListener("click",e=>{if(!e.target.closest("[data-table]"))return;const id=document.body.dataset.gift,g=G.find(x=>x.id===id);if(!g)return;
-  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=12301558`,location.href).href,a=document.createElement("a");
+  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=12301656`,location.href).href,a=document.createElement("a");
   if(tableKind==="ios"){/* the picture inside the link is what makes Safari open the viewer at once; the size stays the book's own */a.rel="ar";a.href=file("usdz")+"#allowsContentScaling=0";a.append(document.createElement("img"));}
   else a.href=`intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(file("glb"))}&mode=ar_preferred&resizable=false&title=${encodeURIComponent(g.name)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href.split("#")[0]+"#size")};end;`;
   a.style.display="none";document.body.append(a);a.click();setTimeout(()=>a.remove(),2000);});
@@ -1764,7 +1764,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12301558`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12301656`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

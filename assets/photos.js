@@ -58,10 +58,13 @@ function blur(im,c){const a=cropCanvas(im,c,420),w=a.width,h=a.height,d=a.getCon
 const EGG=.62;
 /* what to tell the parent about a crop: level 0 fine, 1 a little soft, 2 won't print well */
 function check(im,c,slot){const [RW]=turned(im,c.rot||0),ppi=Math.round(c.w*RW/slot.inch/(c.oval?EGG:1));let bl=0;try{bl=blur(im,c.oval||c.hood?Object.assign({},c,{oval:false,hood:false}):c);}catch(e){}
-  const all=c.w>.985||c.h>.985; /* already as far out as it goes */
-  if(ppi<130)return {level:2,ppi,blur:bl,text:all?L("This photo is too small to print well here. Pick a larger one.","Esta foto es muy pequeña para imprimirse bien aquí. Escoge una más grande."):L("This photo is too small to print well here. Zoom out, or pick a larger one.","Esta foto es muy pequeña para imprimirse bien aquí. Aléjala o escoge una más grande.")};
+  /* low: a spot with its own limits. A big cartoon head looks fine with fewer points than a photo that fills a page (compared in print size, Dec 30) */
+  const [lo,hi]=slot.low||[130,200];const all=c.w>.985||c.h>.985; /* already as far out as it goes */
+  if(slot.low&&ppi<lo)return {level:2,ppi,blur:bl,text:"The face is too small in this photo to print well. One taken closer will look better."};
+  if(ppi<lo)return {level:2,ppi,blur:bl,text:all?L("This photo is too small to print well here. Pick a larger one.","Esta foto es muy pequeña para imprimirse bien aquí. Escoge una más grande."):L("This photo is too small to print well here. Zoom out, or pick a larger one.","Esta foto es muy pequeña para imprimirse bien aquí. Aléjala o escoge una más grande.")};
   if(bl>.66)return {level:2,ppi,blur:bl,text:L("This photo looks blurry. A sharper one will print better.","Esta foto se ve borrosa. Una más nítida se imprime mejor.")};
-  if(ppi<200||bl>.58)return {level:1,ppi,blur:bl,text:all||ppi>=200?L("This may print a little soft.","Puede salir un poco suave al imprimir."):L("This may print a little soft. Zooming out helps.","Puede salir un poco suave al imprimir. Alejarla ayuda.")};
+  if(slot.low&&(ppi<hi||bl>.58))return {level:1,ppi,blur:bl,text:"This may print a little soft. A photo taken closer is sharper."};
+  if(ppi<hi||bl>.58)return {level:1,ppi,blur:bl,text:all||ppi>=hi?L("This may print a little soft.","Puede salir un poco suave al imprimir."):L("This may print a little soft. Zooming out helps.","Puede salir un poco suave al imprimir. Alejarla ayuda.")};
   return {level:0,ppi,blur:bl,text:L("Sharp enough to print.","Se imprime bien.")};}
 /* where the biggest face in a photo is, found on this device (assets/faces), as a crop that frames it from chin to hairline; null if there is none */
 let eyes=null;const HERE=document.currentScript?document.currentScript.src.replace(/[^/]*$/,""):"assets/",VER=document.currentScript?new URL(document.currentScript.src).search:"";
@@ -123,7 +126,7 @@ async function open(slot,file,crop,done,drop,page){
     pic.style.width=im.naturalWidth*k+"px";pic.style.height=im.naturalHeight*k+"px";
     pic.style.transform=`${(round||HOOD)&&tilt?`translate(${bw/2}px,${bw/R/2}px) rotate(${tilt}deg) translate(${-bw/2}px,${-bw/R/2}px) `:""}translate(${-c.x*W*k}px,${-c.y*H*k}px) ${rot===90?`translate(${W*k}px,0)`:rot===180?`translate(${W*k}px,${H*k}px)`:rot===270?`translate(0,${H*k}px)`:""} rotate(${rot}deg)`;
     zr.value=Math.round(100*Math.log(z/less)/Math.log(most/less));if(tr)tr.value=tilt;clearTimeout(tm);tm=setTimeout(judge,160);};
-  const judge=()=>{if(!im)return;const v=check(im,rect(),slot);if(HOOD&&aside&&v.level<2){v.level=1;v.text="This face looks to the side, so part of it would be missing. A photo from the front works better.";}if((HEAD||HOOD)&&v.level&&v.ppi<200)v.text=v.level>1?"The face is too small in this photo to print well. One taken closer will look better.":"This may print a little soft. A photo taken closer helps.";if(HEAD&&!v.level&&!made)v.text="";say.textContent=v.text;say.dataset.level=v.level;if(HEAD)show();};
+  const judge=()=>{if(!im)return;const v=check(im,rect(),slot);if(HOOD&&aside&&v.level<2){v.level=1;v.text="This face looks to the side, so part of it would be missing. A photo from the front works better.";}if((HEAD||HOOD)&&v.level&&v.ppi<(slot.low||[0,200])[1])v.text=v.level>1?"The face is too small in this photo to print well. One taken closer will look better.":"This may print a little soft. A photo taken closer helps.";if(HEAD&&!v.level&&!made)v.text="";say.textContent=v.text;say.dataset.level=v.level;if(HEAD)show();};
   /* a head for a cartoon player: what will stand on the shoulders, made by the same code as the page's. When it can't be cut out well, it turns into a round face the parent can fit */
   const set=(r,why)=>{round=r;less=r?.7:1;z=Math.max(less,z);d.classList.toggle("round",r);d.querySelectorAll(".ph-head button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.a==="egg")===r)));
     help.textContent=r?(why?`This one doesn't cut out cleanly${WHY[why]?": "+WHY[why]:""}. `:"")+(why?"Drag, zoom and tilt until the face fits the shape.":"Fit the face into the shape, chin at the bottom. Drag, zoom, and tilt it straight."):"One kid, with all of the hair in the picture. We cut out the head and set it straight.";};
@@ -193,6 +196,8 @@ window.HHPhotos={faces:see,borrow,egg,peek,bring,use,swap,stash,unstash,pick,cro
   /* several photos picked at once (assets/quick.js): no cropper opens, the largest crop goes in and a tap on the photo moves it */
   async place(slot,file){const im=await load(file),R=slot.ratio,W=im.naturalWidth,H=im.naturalHeight,bw=Math.min(W,H*R),w=bw/W,h=bw/R/H,cy=H*R>W*1.15?.38:.5,crop={x:(1-w)/2,y:Math.max(0,Math.min(1-h,cy-h/2)),w,h,rot:0},v=check(im,crop,slot);
     put(slot.k)({file,name:file.name||"",crop,url:await cut(im,crop),src:im.src,level:v.level,text:v.text});},
+  /* a photo with a crop that is known already: a head out of the team photo (assets/team-photo.js) */
+  async lay(slot,file,crop){const im=await load(file),v=check(im,crop,slot);put(slot.k)({file,name:file.name||"",crop,url:await cut(im,crop),src:im.src,level:v.level,text:v.text});},
   remove(k){const p=S.pics[k];if(!p)return;URL.revokeObjectURL(p.url);delete S.pics[k];save();tell();const s=S.slots.find(x=>x.k===k);share(s&&s.same&&S.pics[s.same]?s.same:k);},
   fit:(slot,file,done)=>open(slot,file,null,done),
   /* what an order needs so the print file matches: the original's file name and its crop */

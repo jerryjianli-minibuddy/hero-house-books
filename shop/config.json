@@ -5,6 +5,7 @@
   "find": ["index.html", "birthday-books.html", "choose.html", "help.html", "contact.html"],
   "extras": [],
   "heirloom": false,
+  "tax": { "states": { "CA": 0.0725 }, "districts": "home", "home": null },
   "ship": 690,
   "free_at": 6900,
   "extra_off": 1000

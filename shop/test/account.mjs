@@ -12,7 +12,7 @@ const make=async vars=>{const mf=new Miniflare(convertV4MiniflareOptions({module
     const t=await r.text();let j=null;try{j=JSON.parse(t);}catch{}return {s:r.status,j,to:r.headers.get('location')||'',set};}};};
   return {mf,db,browser};};
 const item=t=>({book:'keys-asleep',title:t,lang:'en',copies:1,answers:{Kid:'Nora'}});
-const buy=async(x,t)=>{const o=(await x.go('POST','orders',{body:{adult:true,items:[item(t)],files:[]}})).j;await x.go('POST',`orders/${o.id}/demo-pay`,{h:{authorization:'Bearer '+o.token}});return o;};
+const buy=async(x,t)=>{const o=(await x.go('POST','orders',{body:{adult:true,to:{name:'Ann Lee',line1:'1 Main St',line2:'',city:'Fresno',state:'CA',zip:'93650'},items:[item(t)],files:[]}})).j;await x.go('POST',`orders/${o.id}/demo-pay`,{h:{authorization:'Bearer '+o.token}});return o;};
 /* ---- Google ---- */
 {const {mf,db,browser}=await make({MODE:'demo',GOOGLE_ID:'our-id',GOOGLE_SECRET:'our-secret',GOOGLE_URL:`http://localhost:${google.address().port}`});
   const signIn=async(x,person,twist={})=>{const r=await x.go('GET','account/google'),q=new URL(r.to).searchParams;who={iss:'https://accounts.google.com',aud:'our-id',exp:Date.now()/1e3+3600,nonce:q.get('nonce'),email_verified:true,given_name:'Ann',...person,...twist.claims};

@@ -19,7 +19,7 @@ The site stays the plain files in this repository. This folder adds the part tha
 | `config.json` | the books on sale, which extras, shipping and the extra-book discount. The build stops if they differ from the site's. |
 | `build.mjs demo` / `live` | makes `dist/` and `src/books.json` (prices, from `assets/gifts.js`). `live` refuses to build while any page still talks about a test site. |
 | `seo.mjs` | what search engines and AI assistants read: the words of every book in the page itself, and in the live shop the sitemap, product data and product list. Only books in `sell` and pages in `find` (config.json) can be found; everything else stays hidden. Check: `node test/seo.mjs`. |
-| `src/` | the service. `price.js`, `stripe.js`, `rpi.js`, `owner.js`, `mail.js`, `worker.js` |
+| `src/` | the service. `price.js`, `tax.js`, `money.js`, `desk.js`, `stripe.js`, `rpi.js`, `owner.js`, `mail.js`, `worker.js` |
 | `pages/` | the cart, the customer's order page and `orders.html` |
 | `orders.mjs` | Claude's side of an order. Needs `SHOP_URL` and `SHOP_KEY` in the environment |
 
@@ -35,6 +35,21 @@ The site stays the plain files in this repository. This folder adds the part tha
 - Stripe: the demo shop uses its sandbox once `STRIPE_KEY` starts with `sk_test_`; until then the payment is pretend. `orders.mjs stripe` checks the key and tells Stripe where to report. In the demo shop `STRIPE_HOOK` isn't needed.
 
 Tests: `node test/printer.mjs`, and `node test/whole.mjs` for one order through every step in a browser (its first lines say how).
+
+## Sales tax, refunds, and what needs a person
+
+The buyer's address is asked in the cart, not on Stripe's page, because the tax depends on it. `src/tax.js` works out the tax of each box from where that box goes and hands Stripe one rate for each line, so Stripe Tax (0.5% of every sale) isn't used.
+
+- On when `TAX` is `on`. Only states in `tax.states` of `config.json` are charged: California, 7.25%. Below $500,000 a year a California seller adds district tax only in the districts where the business sits: put the city and county with their full rates in `tax.home` or the variable `TAX_HOME`, like `{"city":"Fresno","city_rate":0.0835,"county":"Fresno","county_rate":0.07975}`. A live shop with `TAX` on and no home takes no orders. `"districts":"all"` charges the full rate of every address. A tax adviser should confirm this once.
+- The rate comes from the state's own lookup (CDTFA), which gets street, city and ZIP, no name. If it is down, the state rate is charged and the sale goes on.
+- Shipping isn't taxed as long as it is its own line and not above what the printer charges for it. What is above shows in the report. Never call it "handling".
+- `src/money.js`: refunds (only the owner's sign-in, the button shows the exact amount first; refunds made in Stripe are picked up too) and the report by month, quarter or year with the lines of the California return, and a spreadsheet file. The tax of each box stays with the order after the family's things are deleted.
+- `src/desk.js`: the "Needs you" list: alerts (a dispute with its deadline, a failed print, a server error), orders that wait too long, emails to send by hand with reminders, photo storage, and the pause switch.
+- A disputed payment, or one Stripe warns about, puts the order on hold: nothing prints until the owner releases it.
+- "Send this box again" on a shipped order makes a new print of that box for free, after the price is approved like any other.
+- `order.html` without a link asks for the order number and email (`POST /api/find`, ten tries an hour). An order whose parents add the photo can't be opened that way.
+
+Tests: `node test/money.mjs`.
 
 ## The account
 
@@ -68,7 +83,7 @@ The coach and class books can be filled in by many families. `src/teams.js` keep
 
 ## Photos and privacy
 
-Private storage, readable only through the service: the customer's own link opens their pages, the shop key opens photos. The link's secret sits after `#`. A daily job deletes unpaid orders with their photos after 3 days (later only while a payment page is still open), and photos, words and pages 60 days after shipping (30 after a refund). The sale itself (name, address, amount) stays for the books. `orders.html` can delete a family's photos at once when they ask. Copies pulled to `/mnt/project-files/orders/` are not covered by that job: delete the order's folder when it ships.
+Private storage, readable only through the service: the customer's own link opens their pages, the shop key opens photos. The link's secret sits after `#`. A daily job deletes unpaid orders with their photos after a day (later only while a payment page is still open), and photos, words and pages 60 days after shipping (30 after a refund). Print files go 30 days after shipping, or 7 when more than half of the free storage is used. The addresses of extra copies stay until 180 days after the payment, to answer a dispute. The sale itself (name, address, amount, tax) stays for the books. New orders with photos are refused before the free 10 GB are full. `orders.html` can delete a family's photos at once when they ask. Copies pulled to `/mnt/project-files/orders/` are not covered by that job: delete the order's folder when it ships.
 
 These numbers are also written in `help.html` by `build.mjs`. Change both together.
 
@@ -89,8 +104,8 @@ These numbers are also written in `help.html` by `build.mjs`. Change both togeth
 
 1. Done Dec 27, 2026, in demo mode: Cloudflare account, database `chimney-orders`, private storage `chimney-order-files`, and the test shop at https://chimney-books.chimneybooks.workers.dev. Cloudflare builds it from this repository when something in `shop/` changes; start a build by hand after other changes (folder `shop`, build `node build.mjs demo`, deploy `npx wrangler deploy`). New files in `migrations/` are not applied by that build: run them on the database first.
 2. Secrets with `wrangler secret put`: `ORDER_KEY` and `ADMIN_KEY` (long and random), `OWNER_KEY`, `RPI_KEY`, `STRIPE_KEY`, `STRIPE_HOOK`, `TURNSTILE_KEY`, `OWNER_MAIL`. Never in a file. Changing `ORDER_KEY` breaks every customer's link.
-3. Stripe in test mode first, with `MODE` still pointing at a test address. The webhook goes to `/api/stripe/hook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `charge.refunded` and `charge.dispute.created`.
-4. `TAX` to `on` once there is a seller's permit and the state is registered in Stripe Tax.
+3. Stripe in test mode first, with `MODE` still pointing at a test address. The webhook goes to `/api/stripe/hook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `charge.refunded`, `charge.dispute.created`, `charge.dispute.closed` and `radar.early_fraud_warning.created`.
+4. `TAX` to `on` and the home address in `tax.home` once there is a seller's permit. Not before: tax may only be collected with a permit.
 5. Emails: `EMAIL` binding (`send_email` in `wrangler.jsonc`), `MAIL_FROM` (an address at chimneybooks.com), and the secret `OWNER_MAIL`, verified in Cloudflare as a destination address. `CUSTOMER_MAIL` to `on` needs Cloudflare's $5 plan; without it `orders.html` shows each email to send by hand.
 6. "Message us" (`contact.html`, `src/messages.js`): needs step 5, or the live shop refuses messages. Make a free Turnstile widget for the check that a person is writing, with `TURNSTILE_SITE` in `vars` and `TURNSTILE_KEY` as a secret. Messages also show at the end of `orders.html`; unsent ones are emailed again daily and all are deleted after 90 days (the number is also in `contact.html`).
 7. `MODE` to `live`, `SITE` to `https://chimneybooks.com`, `node build.mjs live`, deploy, then move the address.

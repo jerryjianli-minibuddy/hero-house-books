@@ -11,8 +11,8 @@ const item=(book,Kid,more={})=>({book,title:Kid,copies:1,fam:0,lang:'en',answers
 const crop={crop:{x:0,y:0,w:10,h:10}};
 
 /* the giver */
-ok((await call('POST','orders',null,{adult:true,items:[item('knock-knock','Leo',{ask:{from:'  '}})],files:[]})).s===400,'a gift needs the name of the giver');
-const o=(await call('POST','orders',null,{adult:true,items:[item('knock-knock','Leo',{copies:2,words:{ded:'From Rosa'},ask:{from:'Aunt  Rosa',done:5}}),item('museum','Mia',{ask:{from:'Aunt Rosa'}}),item('crowd','Eve',{photos:{front:crop}})],files:[{k:'2-p-front',size:2000}]})).j;
+ok((await call('POST','orders',null,{adult:true,to:{name:'Ann Lee',line1:'1 Main St',line2:'',city:'Fresno',state:'CA',zip:'93650'},items:[item('knock-knock','Leo',{ask:{from:'  '}})],files:[]})).s===400,'a gift needs the name of the giver');
+const o=(await call('POST','orders',null,{adult:true,to:{name:'Ann Lee',line1:'1 Main St',line2:'',city:'Fresno',state:'CA',zip:'93650'},items:[item('knock-knock','Leo',{copies:2,words:{ded:'From Rosa'},ask:{from:'Aunt  Rosa',done:5}}),item('museum','Mia',{ask:{from:'Aunt Rosa'}}),item('crowd','Eve',{photos:{front:crop}})],files:[{k:'2-p-front',size:2000}]})).j;
 ok(o&&o.id,'the order starts');await call('PUT',`orders/${o.id}/photos/2-p-front`,o.token,jpg());
 let v=(await call('GET','orders/'+o.id,o.token)).j;ok(v.items[0].gift&&v.items[0].gift.link===null&&!v.items[2].gift,'no link before it is paid');
 await call('POST',`orders/${o.id}/pay`,o.token);v=(await call('POST',`orders/${o.id}/demo-pay`,o.token)).j;
@@ -48,7 +48,7 @@ ok(all.items[1].ask.done&&all.items[2].answers.Kid==='Eve'&&all.waiting===0&&all
 const d=(await call('GET',A,ka)).j;ok(!d.open&&d.done&&!d.answers&&!d.words,'the link shows only that it is done');ok((await call('POST',A+'/photos',ka,{adult:true,files:F})).s===409&&(await stored()).length===3,'and changes nothing any more');
 v=(await call('GET','orders/'+o.id,o.token)).j;ok(v.items[0].gift.done&&!v.items[0].gift.link,'the giver sees it is in');ok((await call('PUT',`admin/${o.id}/proof/1`,'a',jpg())).s===200,'pages can go up now');
 /* a shower gift: nobody has a name yet. The empty name passes, the order says so, and the parents can't send the book in without one */
-const n0=(await call('POST','orders',null,{adult:true,items:[item('knock-knock','',{ask:{from:'Aunt Rosa'}})],files:[]})).j;ok(n0&&n0.id,'an order without a name starts');
+const n0=(await call('POST','orders',null,{adult:true,to:{name:'Ann Lee',line1:'1 Main St',line2:'',city:'Fresno',state:'CA',zip:'93650'},items:[item('knock-knock','',{ask:{from:'Aunt Rosa'}})],files:[]})).j;ok(n0&&n0.id,'an order without a name starts');
 await call('POST',`orders/${n0.id}/pay`,n0.token);const w0=(await call('POST',`orders/${n0.id}/demo-pay`,n0.token)).j.items[0].gift;ok(w0&&w0.kid===''&&w0.link,'the order page knows there is no name yet');
 const [Z,kz]=part(w0.link);await call('POST',Z+'/photos',kz,{adult:true,files:[{k:'p-front',size:2000}]});await call('PUT',Z+'/photos/p-front',kz,jpg());
 ok((await call('POST',Z,kz,{adult:true,item:item('knock-knock','',{photos:{front:crop}})})).s===400,'no name, no book');

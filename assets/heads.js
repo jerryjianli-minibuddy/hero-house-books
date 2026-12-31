@@ -4,7 +4,7 @@
    The head is turned upright, then cut: hair, face, ears and a hat stay; neck, shoulders and hoods go. When that can't be done well (no face, a hood, from the side,
    a hand in front, two children cheek to cheek, a head that leaves the photo) it is the face in a clean egg instead: never a bad cut (Jian, Dec 25).
    A photo that was already fitted in the egg by the parent (HHPhotos.cropCanvas, crop.oval) is recognized by its plain corners.
-   HHHeads.find(image) -> {x, y, s}: the biggest face, in the photo's own points. HHHeads.get(url) -> {src, r: width / height, chin, mid: where the chin is, as shares, tall: height in face sizes, map: where long hair is, egg: why it is an egg, or "",
+   HHHeads.find(image) -> {x, y, s}: the biggest face, in the photo's own points. HHHeads.get(url) -> {src, r: width / height, chin, mid: where the chin is, as shares, tall: height in face sizes, map: where long hair is, egg: why it is an egg, or "", weak: why a cut isn't as good as it could be, or "" (team books only: they have no eggs unless there is no face at all),
    fit: where an egg would go, {x, y, s: width} as shares of the photo and a: how far the face is turned,
    tone: a color for the arms, neck: the face's own color, for the bit of neck under the chin}. */
 (function(){
@@ -93,8 +93,12 @@ async function make(url){
   const place=()=>{const inside=(x,y,k)=>{let o=0;for(let t=0;t<24;t++){const v=t/23*.94+.03,q=HHPhotos.egg(v)*k;for(const u of [x-q,x+q]){const i=Math.round(y+(v-.5)*k)*N+Math.round(u);if(u<0||u>=N||!(px[i*4+3]>200))o++;}}return o;};
     const low=chin+.05*T;for(let K=1.55*T;K>1.12*T;K-=.03*T)for(const d of [0,.05,-.05,.1,-.1])if(inside(f.x+d*T,low-.48*K,K)<2)return [f.x+d*T,low-.48*K,K];return [f.x,low-.48*1.15*T,1.15*T];};
   const [ex,ey,ek]=place(),there=back(X0,Y0,size,m.a,N)(ex,ey),fit={x:there[0]/w,y:there[1]/h,s:ek/z/w,a:m.a},oval=async why=>Object.assign(await egg(g,N,N,ex,ey,ek,why,colors),{fit});
-  const ya=(L[1][0]-xl)/(xr-xl||1);if(ya<.14||ya>.86)return oval("from the side");
-  if(F.slice(1).some(q=>Math.hypot(q.x-F[0].x,q.y-F[0].y)<1.35*F[0].s&&q.p>.75&&q.s>.5*F[0].s))return oval("two faces");
+  /* the team books: every head is cut along its own line, or a page of round and cut heads looks messy (Jian, Dec 30). What made it hard is kept in "weak", and the parent is asked for a clearer photo */
+  const cutAll=!window.HHLine;let weak="";const hard=why=>{if(!cutAll)return true;weak=weak||why;return false;};
+  /* the other faces nearby, turned like this one: what is nearer to them is theirs */
+  const them=cutAll?F.slice(1).filter(q=>q.p>.6&&q.s>.4*F[0].s&&Math.hypot(q.x-F[0].x,q.y-F[0].y)<3*F[0].s).map(q=>{const u=q.x-X0,v=q.y-Y0,C=Math.cos(-m.a),D=Math.sin(-m.a);return [(u*C-v*D)*z+N/2,(u*D+v*C)*z+N/2,q.s/F[0].s];}):[];
+  const ya=(L[1][0]-xl)/(xr-xl||1);if((ya<.14||ya>.86)&&hard("from the side"))return oval("from the side");
+  if(F.slice(1).some(q=>Math.hypot(q.x-F[0].x,q.y-F[0].y)<1.35*F[0].s&&q.p>.75&&q.s>.5*F[0].s)&&hard("two faces"))return oval("two faces");
   let sg;try{const q=sheet(256);q.fillStyle="#808080";q.fillRect(0,0,256,256);q.drawImage(g.canvas,0,0,256,256);sg=(await ask("seg",floats(q)))[0];}catch(e){return oval("no model");}
   /* 0 background, 1 hair, 2 neck and hands, 3 face, 4 clothes, 5 other things: hats, glasses. As shares that add up to 1 */
   const p=Array.from({length:6},()=>new Float32Array(65536));for(let i=0;i<65536;i++){let t=0,mx=-1e9;for(let k=0;k<6;k++)mx=Math.max(mx,sg[i*6+k]);for(let k=0;k<6;k++)t+=p[k][i]=Math.exp(sg[i*6+k]-mx);for(let k=0;k<6;k++)p[k][i]/=t;}
@@ -106,16 +110,16 @@ async function make(url){
   const part=(x0,x1,y0,y1,...ks)=>{let t=0,n=0;for(let y=y0;y<y1;y+=4)for(let x=x0;x<x1;x+=4){n++;for(const k of ks)t+=at(p[k],x,y);}return n?t/n:0;};
   for(const d of [-1,1])if(part(Math.round(cx+Math.min(d*.5,d*.95)*T),Math.round(cx+Math.max(d*.5,d*.95)*T),Math.round(Math.max(0,brow)),Math.round(Math.min(N,chin+.3*T)),1)>.1)try{await near(d);}catch(e){}
   /* a hat sits on top; a hood or a scarf also runs down past the eyes */
-  const top=part(cx-.3*T,cx+.3*T,L[10][1]-.3*T,L[10][1]-.05*T,4,5),side=Math.max(part(xl-.2*T,xl-.04*T,eye,L[1][1],4,5),part(xr+.04*T,xr+.2*T,eye,L[1][1],4,5));if(top>.35&&side>.45)return oval("hood");
+  const top=part(cx-.3*T,cx+.3*T,L[10][1]-.3*T,L[10][1]-.05*T,4,5),side=Math.max(part(xl-.2*T,xl-.04*T,eye,L[1][1],4,5),part(xr+.04*T,xr+.2*T,eye,L[1][1],4,5));if(top>.35&&side>.45&&hard("hood"))return oval("hood");
   /* a cap shades the face, and a small face has little skin between eyes, mouth and beard: the arms got far too dark (team photo, Dec 30). Then only the cheeks and the nose count */
   if(top>.35){const l=[50,280,101,330,117,346,205,425,6,197].map(i=>{const r=Math.max(2,Math.round(.03*S)),a=g.getImageData(Math.round(L[i][0])-r,Math.round(L[i][1])-r,2*r,2*r).data,t=[0,0,0];for(let j=0;j<a.length;j+=4)for(let q=0;q<3;q++)t[q]+=a[j+q]*4/a.length;return t;}).sort((a,b)=>.3*(a[0]-b[0])+.59*(a[1]-b[1])+.11*(a[2]-b[2])).slice(3,9),c=[0,1,2].map(i=>Math.round(l.reduce((v,t)=>v+t[i],0)/6));Object.assign(colors,arms(c));}
-  {let wide=0;for(let y=Math.round(brow-.5*T);y<brow-.05*T;y+=6){let a=N,b=0;/* only cloth that touches the head: arms that are up beside it, with a bit of the room between, are no hood */if(y>0)for(const d of [-4,4])for(let x=cx,gap=0;x>=0&&x<N&&gap<.07*T;x+=d){if(at(p[0],x,y)>.5){gap+=4;continue;}gap=0;if(at(p[4],x,y)+at(p[5],x,y)>.5){a=Math.min(a,x);b=Math.max(b,x);}}wide=Math.max(wide,b-a);}wide/=xr-xl;/* hair shows in front of a hood, never in front of a cap */if(wide>1.75||wide>1.1&&top<.2||side>.75||Math.min(part(xl-.12*T,xl,eye,mouth,4,5),part(xr,xr+.12*T,eye,mouth,4,5))>.42)return oval("hood");}/* the last one: a headscarf, never cut into a cap */
+  {let wide=0;for(let y=Math.round(brow-.5*T);y<brow-.05*T;y+=6){let a=N,b=0;/* only cloth that touches the head: arms that are up beside it, with a bit of the room between, are no hood */if(y>0)for(const d of [-4,4])for(let x=cx,gap=0;x>=0&&x<N&&gap<.07*T;x+=d){if(at(p[0],x,y)>.5){gap+=4;continue;}gap=0;if(at(p[4],x,y)+at(p[5],x,y)>.5){a=Math.min(a,x);b=Math.max(b,x);}}wide=Math.max(wide,b-a);}wide/=xr-xl;/* hair shows in front of a hood, never in front of a cap */if(wide>1.75||wide>1.1&&top<.2||side>.75||Math.min(part(xl-.12*T,xl,eye,mouth,4,5),part(xr,xr+.12*T,eye,mouth,4,5))>.42)if(hard("hood"))return oval("hood");}/* the last one: a headscarf, never cut into a cap */
   /* the face itself: a hand or a sleeve in front of it can't be cut away */
   const poly=new Uint8Array(N*N);{const q=sheet(N);q.beginPath();OVAL.forEach((i,k)=>q[k?"lineTo":"moveTo"](...L[i]));q.fill();const d=q.getImageData(0,0,N,N).data;for(let i=0;i<poly.length;i++)poly[i]=d[i*4+3]>127?1:0;}
   let hid=0,skin=0,all=0,beard=0,bn=0;for(let y=0;y<N;y+=3)for(let x=0;x<N;x+=3)if(poly[y*N+x]){all++;const a=at(p[2],x,y)+at(p[4],x,y)+at(p[0],x,y);if(y<chin-.08*T){hid+=a;}skin+=at(p[3],x,y);if(y>mouth+.1*T){bn++;beard+=at(p[1],x,y);}}
-  if(hid/all>.085)return oval("something in front");if(skin/all<.45)return oval("face not clear");const bd=beard/Math.max(1,bn)>.3;
+  if(hid/all>.085&&hard("something in front"))return oval("something in front");if(skin/all<.45&&hard("face not clear"))return oval("face not clear");const bd=beard/Math.max(1,bn)>.3;
   const s=new Float32Array(N*N);let wl=0,wr=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;/* nobody's head is wider or taller than this: what lies outside is a neighbor's */
-    if(px[i*4+3]<128||Math.hypot((x-cx)/(1.02*T),(y-chin+.72*T)/(1.2*T))>1)continue;const hat=Math.abs(x-cx)<.68*T?cl((brow+.12*T-y)/(.08*T),0,1):0,v=at(p[1],x,y)+at(p[3],x,y)+hat*(at(p[4],x,y)+at(p[5],x,y));/* loose hair with the room shining through stays out */s[i]=poly[i]?Math.max(v,y<chin-.06*T?1:v):v-.12;
+    if(px[i*4+3]<128||Math.hypot((x-cx)/(1.02*T),(y-chin+.72*T)/(1.2*T))>1)continue;if(them.length&&!poly[i]&&them.some(t=>Math.hypot(x-t[0],y-t[1])/t[2]<Math.hypot(x-cx,y-chin+.6*T)))continue;const hat=Math.abs(x-cx)<.68*T&&!(cutAll&&ya>.3&&ya<.7&&brow-y>.2*T&&Math.hypot((x-cx)/(.61*T),(brow-y)/(.9*T))>1)/* a shirt behind the cap is no cap */?cl((brow+.12*T-y)/(.08*T),0,1):0,v=at(p[1],x,y)+at(p[3],x,y)+hat*(at(p[4],x,y)+at(p[5],x,y));/* loose hair with the room shining through stays out */s[i]=poly[i]?Math.max(v,y<chin-.06*T?1:v):v-.12;
     if(y>brow&&y<mouth&&v>.5){wl=Math.max(wl,cx-x);wr=Math.max(wr,x-cx);}}
   /* below the eyes the hair gets shorter toward the chin in one round line, like a bob: no square ends, no strands over the shirt */
   const mass=d=>part(cx+Math.min(d*.3,d*.85)*T,cx+Math.max(d*.3,d*.85)*T,chin+.06*T,Math.min(N,chin+.36*T),1),long=!bd&&[mass(-1)>.22,mass(1)>.22],/* a ponytail that comes forward, loose hair beside the cheek, pigtails: all of it stays, or a girl reads as a boy with short hair. How much hair there is outside the face from the eyes down, in face sizes, and how wide it is at once */
@@ -135,7 +139,9 @@ async function make(url){
   /* a calm line around the hair, no spikes and nicks */
   {const r=Math.round(.028*T),q=box(box(Float32Array.from(on),N,N,r),N,N,r);on=on.map((v,i)=>poly[i]&&i/N<chin-.06*T?v:q[i]>.5?1:0);}
   /* on a cap no more than a cap: when somebody stands close behind, their shirt or cap would grow on top of it */
-  if(top>.35){let y=0,n=0,m=0;for(;y<brow&&n<.12*T;y++){n=m=0;for(let x=0;x<N;x++)if(on[y*N+x]){n++;m+=x-cx;}}if(brow-y>.95*T||Math.abs(m/n)>.17*T)return oval("somebody behind");}
+  if(top>.35){let y=0,n=0,m=0;for(;y<brow&&n<.12*T;y++){n=m=0;for(let x=0;x<N;x++)if(on[y*N+x]){n++;m+=x-cx;}}if(brow-y>.95*T||Math.abs(m/n)>.17*T){if(hard("somebody behind"))return oval("somebody behind");
+    /* no higher and wider than a cap is */
+    for(let v=0;v<brow;v++)for(let x=0;x<N;x++)if(on[v*N+x]&&Math.hypot((x-cx)/(.62*T),(brow-v)/(.74*T))>1)on[v*N+x]=0;}}
   /* short hair: no dark crumbs of it in the corner between the ear and the jaw */
   if(!bd)for(let y=Math.round(mouth-.12*T);y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(on[i]&&!poly[i]&&!(long&&long[x<cx?0:1])&&at(p[3],x,y)<.5&&Math.abs(x-cx)<.62*T)on[i]=0;}
   /* below the chin each side is one lock that gets narrower toward its end: no stubs, no bits of lawn between the curls */
@@ -192,9 +198,11 @@ async function make(url){
       g.putImageData(I,0,0);px.set(d);}}}
   /* does the head run out of the photo? A short bit is fine under the paper edge */
   let area=0,cutoff=0;for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(!on[i])continue;area++;if(px[(i-1)*4+3]<128||px[(i+1)*4+3]<128||px[(i-N)*4+3]<128||px[(i+N)*4+3]<128)cutoff++;}
-  if(cutoff>.42*T)return oval("not all in the photo");if(area<.5*T*T)return oval("face not clear");
-  if(bd){let y=N-1;while(y>chin&&!on[y*N+Math.round(cx)])y--;const r=await paper(g,on,N,N,Object.assign({},f,{y:f.y}),b,"",colors);return Object.assign(r,{fit});}
-  const lg=long&&(long[0]||long[1]),r=await paper(g,on,N,N,f,b,"",colors,lg);if(lg)r.up=Math.min(1,r.chin+.03);return Object.assign(r,{fit});}
+  /* a hat the photo ends in: the calm line runs a little inside the edge of the photo */
+  if(cutAll&&!weak.startsWith("not")){const e=Math.ceil(.03*T);let n=0;for(let x=e;x<N-e;x++){let y=0;while(y<brow&&!on[y*N+x])y++;if(y<brow&&(y<e||px[((y-e)*N+x)*4+3]<128))n++;}if(n>.3*T)cutoff=T;}
+  if(cutoff>.42*T&&(cutAll?(weak="not all in the photo",false):true))return oval("not all in the photo");if(area<.5*T*T)return oval("face not clear");
+  if(bd){let y=N-1;while(y>chin&&!on[y*N+Math.round(cx)])y--;const r=await paper(g,on,N,N,Object.assign({},f,{y:f.y}),b,"",colors);return Object.assign(r,{fit,weak});}
+  const lg=long&&(long[0]||long[1]),r=await paper(g,on,N,N,f,b,"",colors,lg);if(lg)r.up=Math.min(1,r.chin+.03);return Object.assign(r,{fit,weak});}
 /* how a face measured from hairline to chin compares to the size everything else here is measured in */
 const SIZE=1.12;
 /* one after the other: the models take a second or two for each photo */

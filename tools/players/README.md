@@ -27,7 +27,7 @@ A sport that isn't in `SPORTS` keeps the older pages, with photos only. One page
 - The jersey number is optional: answer spot `j` + player number, one or two digits, `HHPlayers.digits` cleans it. `shirt()` puts it under the team name, which moves up and gets smaller. Families can type it on their own page too (`team-link.js`, `shop/src/teams.js`).
 - On the screen (`c.own.live`) every head can be tapped, also one with a photo: `.pl-re` with a small camera, opens the photo window with "Take this photo out". Nothing of that prints.
 - Player n has the same body in the team picture and on their own page: number n in `pose`, in every team size. The sixth is the catcher or goalie, because Zoe in our example talks about it.
-- Arms and legs take their color from the face photo (`skin` in `heads.js`; the numbers for our made-up faces in `FACES` come from the same function); without a photo they keep one middle tone.
+- One neutral skin color for every body, `SKIN` in `players.js` (Jian, Dec 30: "Make the skin color neutral so white, black and Asian can all fit, not too white not too dark"). It never follows the photo. Judge a change beside a very pale and a very dark face.
 - Very wide hair makes the head a little smaller (`WIDE`), and the head stands in the middle of its place, off the words and off the trimmed edge (`off` in `album()`). After a new pose, print a team of all wide heads (`g2`) and look.
 - The number of players stands under the open book (`HHTeam.count`) and on top of the players' cards (`HHTeam.many`). Both change the same answer, `Size`.
 
@@ -57,7 +57,8 @@ The third sheet (bodies 7 to 9, baseball 8 to 10) was prepared with `coach/playe
 
 - `assets/team-photo.js` (Jian, Dec 30): the button "Use one team photo" in the roster opens "Who's who?". `HHHeads.team` finds every face, the parent taps a name or types a new one, and each head becomes its own small photo in the player's spot. A head can be replaced later like any photo. Nothing leaves the browser.
 - Sharpness: a face needs about 145 photo points to print acceptably (`low:[75,125]` on the spot). An original phone photo of 12 kids has that, one sent through a chat often doesn't; the window says so.
-- Under a cap the arm color comes from cheeks and nose only. When a neighbor's shirt or cap touches the cap, the head stays in a round frame (`somebody behind` in `assets/heads.js`).
+- No round heads in team books (Jian, Dec 30: "the heads, with some cropped, some round, look very disorganized"). `heads.js` always cuts along the outline there (`cutAll`), and what made it hard comes back as `weak`. The parent gets a list of those heads with the reason (`softList` and `FLAW` in `team.js`) and is asked for a clearer photo, cap and all. The order file lists them as warnings. Birthday books (`HHLine`) still have the egg.
+- A coach who ended up among the players: "This is a coach, not a player" on the player's card or in "Change these pages" moves photo and words to an assistant coach's place, and the players after them move up (`HHPhotos.move`). A name that begins with "Coach" makes the head a coach in "Who's who?".
 - Every head is a player or a coach (Jian, Dec 30): the switch in the window. Up to three more coaches (`AIDES` in `assets/team.js`: `a1` to `a3` = photo, `an#` = name, `ha#` = cartoon head) stand in the back of the team picture, are named with the team and get a line to sign. Without a team photo they are added under "Assistant coaches?" in the roster. After the players they share one page of thanks (`P.aides`, `at#` = what to thank them for; it takes the place of the empty bench page when there is one, else the book grows by two pages). They are never on the covers (Jian, Dec 30: "inside the book, not on covers").
 - With more than one coach, `squad` spaces each row by itself: coaches and some kids in the back, the next row in the gaps. Books with one coach keep the old line-up. Look at 5, 10, 14 and 24 players after a change.
 - A head that is too small or blurry gets a red "!", and "Not clear? Use a better photo" swaps it right there. The spelling panel lists it again before checkout.
@@ -67,6 +68,12 @@ The third sheet (bodies 7 to 9, baseball 8 to 10) was prepared with `coach/playe
 - `pageEdit` in `assets/site.js`: the one small "Change" button (`.hb-chg`) in the row with Back and Next lists the headshot, every photo and every word on the open pages. On the order page it also leads back to the earlier steps; on a book's own page it hides where nothing can be changed. Nothing else goes under the book: in full screen every extra line makes the book smaller (Jian, Dec 30). The steps at the top can be tapped too. Nothing is lost, and the book opens again where it was. A new way to mount a book there needs `edit` (`HHBook.mount(..,{edit})` or `bk.edit(edit)`).
 
 The trophy in the coach's hand (`em`, `ew`): the first drawings had the fist only touching the cup (Jian, Dec 30: "The coach is holding the trophy, just the fist touching it"). `coach/players/tools/covers/grip.py` in the project folder took the trophy off and hung it by its handle inside the fist; the old layers are in `coach/players/before-grip/`. After a change to these two: `sport-cards.mjs`, `home-covers.mjs`, `make-small.py`, then `node tools/qc/covers.mjs` must say 0.
+
+## The page with everybody (`note`)
+
+Trading cards on the team's color (`card` in `players.js`, `.tm-deck` in `style.css`); a tall cap looks out over its card. The number of columns is chosen so that no card stands alone in the last row: look at 5, 9, 12, 18 and 24 players after a change.
+
+A player page shows "how they earned it" only when somebody wrote it. A player who tells the coach nothing gets one of 30 different ready lines (`READY` in `team.js`), so no two in a team of 24 are the same.
 
 ## Full screen reading
 

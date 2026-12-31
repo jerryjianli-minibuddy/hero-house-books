@@ -4,7 +4,7 @@
 // one the demo shop reads, RPI_KEY the only one the live shop reads. Docs: https://docs.api.rpiprint.com/OAS3/public-api-OAS3.yaml
 import {now,json,stop,hmac,same,live} from './lib.js';
 import {boxes} from './send.js';
-import {tellOwner} from './mail.js';
+import {alarm} from './mail.js';
 import books from './books.json';
 
 /* every book we sell: 210 x 210 mm hardcover, gloss cover, 100# dull pages (Dec 30, 2026). tools/print/size.mjs has its sizes */
@@ -34,7 +34,7 @@ function toRpi(o,box,product,more={}){
 /* the boxes that still have to go, with what the printer asks for each */
 async function quote(env,o){
   const rows=latest(await list(env,o.id)),out=[];
-  for(const box of boxes(o)){const had=rows.find(r=>r.box===box.n);if(had&&!DEAD.includes(had.status))continue;
+  for(const box of boxes(o)){const had=rows.find(r=>r.box===box.n);if(had&&!DEAD.includes(had.status)&&!had.again)continue;
     const pages={};for(const b of box.books)pages[b.at]=await pagesOf(env,o,b.at);
     const r=await rpi(env,'POST','/orders/pricing/estimate',toRpi(o,box,b=>({pageCount:pages[b.at]})));if(!r.ok)stop(502,said(r));
     const j=r.j,tax=(j.shippingTax||0)+(j.itemsPricing||[]).reduce((s,i)=>s+(i.totalTaxAmount||0),0),total=cents((j.productionPrice||0)+(j.shippingPrice||0)+tax);
@@ -50,14 +50,14 @@ async function read(env,row,j){
   const total=cents(j.pricing?.orderTotal||0);
   await env.DB.prepare('UPDATE prints SET status=?,cents=coalesce(?,cents),tracking=?,problem=?,updated=? WHERE id=?').bind(st,total||null,track.join('\n')||null,bad||null,now(),row.id).run();
   if(st!==row.status){await env.DB.prepare('INSERT INTO log VALUES (?,?,?)').bind(row.order_id,now(),`printer, box ${row.box}: ${st.toLowerCase().replace(/_/g,' ')}`).run();
-    if(DEAD.includes(st)||st==='EXCEPTION')await tellOwner(env,`The printer stopped: ${row.order_id}`,`Box ${row.box}: ${st}. ${bad}`);}}
+    if(DEAD.includes(st)||st==='EXCEPTION')await alarm(env,`The printer stopped: ${row.order_id}`,`Box ${row.box}: ${st}. ${bad}`);}}
 async function ask(env,row){
   const r=await rpi(env,'GET','/orders/'+row.id);if(r.ok)return read(env,row,r.j);
   /* our message never arrived. Known for sure only after a while */
   if(r.s===404&&row.status==='SENDING'&&now()-row.sent>5*6e4)await env.DB.prepare("UPDATE prints SET status='FAILED',problem='It never reached the printer.',updated=? WHERE id=?").bind(now(),row.id).run();}
 /* asks about every box that is still on its way, then marks the order shipped once all of them are */
 export async function follow(env,o,{ship}){
-  if(!printerOn(env)||o.status!=='printing')return;
+  if(!printerOn(env)||!['printing','shipped'].includes(o.status))return;
   for(const row of latest(await list(env,o.id)))if(row.status!=='SHIPPED'&&!DEAD.includes(row.status))await ask(env,row);
   const rows=latest(await list(env,o.id));if(rows.length&&rows.length===boxes(o).length&&rows.every(r=>r.status==='SHIPPED'))await ship(o,rows.map(r=>r.tracking).filter(Boolean).join('\n'));}
 
@@ -67,17 +67,23 @@ export async function printer(env,req,p,o,role,help){
   if(!p[0]&&m==='GET')return json({on:printerOn(env),test:!live(env),approve:role==='owner',boxes:latest(await list(env,o.id))});
   if(!printerOn(env))stop(503,`The printer isn't connected yet: ${live(env)?'RPI_KEY':'RPI_TEST_KEY'} is missing in Cloudflare.`);
   if(p[0]==='ask'&&m==='POST'){await follow(env,o,help);return json({ok:true});}
-  if(!['approved','printing'].includes(o.status))stop(409,"The customer hasn't said yes to these pages, so they can't be printed.");
+  /* lost, damaged or wrong: the box goes to the printer once more, after Jian has seen the price like the first time */
+  if(p[0]==='again'&&m==='POST'){if(role!=='owner')stop(403,'Only the owner can send a box again.');const b=await req.json().catch(()=>({})),row=latest(await list(env,o.id)).find(r=>r.box===b.box);
+    if(!row||row.status!=='SHIPPED'||o.status!=='shipped')stop(409,'Only a box that has shipped can go again.');const why=String(b.why||'').trim().slice(0,200);if(!why)stop(400,'Why does it go again?');
+    await env.DB.batch([env.DB.prepare('UPDATE prints SET again=? WHERE id=?').bind(why,row.id),env.DB.prepare('INSERT INTO log VALUES (?,?,?)').bind(o.id,now(),`box ${row.box} has to go again: ${why}`)]);return json({ok:true});}
+  const again=o.status==='shipped'&&latest(await list(env,o.id)).some(r=>r.again||DEAD.includes(r.status));
+  if(p[0]==='cancel'?!['approved','printing','shipped','refunded'].includes(o.status):!['approved','printing'].includes(o.status)&&!again)stop(409,"The customer hasn't said yes to these pages, so they can't be printed.");
   if(p[0]==='price'&&m==='GET')return json(await quote(env,o));
   if(role!=='owner')stop(403,'Only the owner can approve or cancel a print, signed in on the orders page.');
   if(p[0]==='send'&&m==='POST'){
+    if(o.hold)stop(409,`This order is on hold: ${o.hold}.`);
     const q=await quote(env,o),b=await req.json().catch(()=>({}));if(!q.boxes.length)stop(409,'Everything is with the printer already.');
     if(b.total!==q.total)stop(409,`The price is $${(q.total/100).toFixed(2)} now. Please look again.`);
     const all=boxes(o),wrong=[];
     for(const x of q.boxes){
       /* the number comes from before the price was asked, so a second tap gets the same one and stops at the table's key */
       const box=all.find(y=>y.n===x.n),attempt=x.attempt,id=`${o.id}-${x.n}-${attempt}${live(env)?'':'t'}`;
-      try{await env.DB.batch([env.DB.prepare("INSERT INTO prints (id,order_id,box,attempt,status,cents,sent,updated) VALUES (?,?,?,?,'SENDING',?,?,?)").bind(id,o.id,x.n,attempt,x.total,now(),now()),
+      try{await env.DB.batch([env.DB.prepare("INSERT INTO prints (id,order_id,box,attempt,status,cents,ship,tax,sent,updated) VALUES (?,?,?,?,'SENDING',?,?,?,?,?)").bind(id,o.id,x.n,attempt,x.total,x.ship,x.tax,now(),now()),
         env.DB.prepare('INSERT INTO log VALUES (?,?,?)').bind(o.id,now(),`the owner approved printing box ${x.n} for $${(x.total/100).toFixed(2)}${live(env)?'':', as a test'}`)]);}catch{stop(409,'This is being sent already.');}
       const links={};for(const y of box.books)links[y.at]={coverUrl:await help.link(o.id,`${y.at}-cover.pdf`),gutsUrl:await help.link(o.id,`${y.at}-interior.pdf`)};
       let r;try{r=await rpi(env,'POST','/orders/create',toRpi(o,box,y=>links[y.at],{customerOrderId:id,webhookUrl:`${env.SITE}/api/rpi/${id}?key=${await hookKey(env,id)}`}));}
@@ -98,5 +104,5 @@ export async function printerHook(env,req,p,help){
   const id=p[0]||'';if(!env.ORDER_KEY||!/^CB-[A-Z0-9]{8}-\d+-\d+t?$/.test(id)||!await same(new URL(req.url).searchParams.get('key')||'',await hookKey(env,id)))stop(404,'Not there.');
   const o=await help.getOrder(env,id.slice(0,11));if(o)await follow(env,o,help);return json({ok:true});}
 export async function printerDaily(env,help){
-  if(!printerOn(env))return 0;const l=(await env.DB.prepare("SELECT * FROM orders WHERE status='printing' AND id IN (SELECT order_id FROM prints) LIMIT 30").all()).results;
+  if(!printerOn(env))return 0;const l=(await env.DB.prepare("SELECT * FROM orders WHERE (status='printing' AND id IN (SELECT order_id FROM prints)) OR (status='shipped' AND id IN (SELECT order_id FROM prints WHERE status NOT IN ('SHIPPED','FAILED','REJECTED','CANCELLED'))) LIMIT 30").all()).results;
   for(const o of l)try{await follow(env,o,help);}catch(e){console.error('printer',o.id,e&&e.message);}return l.length;}

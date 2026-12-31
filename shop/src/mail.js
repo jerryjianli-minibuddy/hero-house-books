@@ -7,8 +7,25 @@ const T={
   printing:(o,l)=>['Your book is at the printer',`You said yes, so your book is being printed now and can't be changed any more.\n\nWe'll email you when it ships. Your order's page:\n${l}`],
   shipped:(o,l)=>['Your book is on its way',`It has shipped.${o.tracking?`\n\nFollow ${o.tracking.includes('\n')?'each box':'it'} here:\n${o.tracking}`:''}\n\nIf anything is wrong with it, send us a photo within 14 days:\n${l.split('/order.html')[0]}/contact.html?about=problem&order=${o.id}\n\nYour order's page:\n${l}`]};
 export const letter=(o,step,link)=>{if(!T[step])return null;const [subject,text]=T[step](o,link);return {to:o.email,subject,text,sent:false};};
+/* the email an order needs right now, or null once it went out. `mailed` on the order remembers the last one.
+   Pages without an answer get a reminder after 7 and 21 days; after 30 the shop cancels and refunds */
+const keyOf=(o,step)=>step+(step==='proof'?':'+o.proof_rev:step==='paid'?':'+waiting(o).length:'');
+const nudge=(o,l,n)=>({to:o.email,subject:'Your book is waiting for your yes',text:`The pages of your order ${o.id} are ready, and nothing prints until you've looked through them:\n${l}\n\nIf something isn't right, tell us there and we change it.${n>1?"\n\nIf we don't hear from you within 30 days of our first email, we cancel the order and refund it in full.":''}`});
+/* US rules: when an order can't ship within 30 days, the customer chooses between waiting and all the money back */
+const LATE_DAYS=20,lateNow=(o,t)=>['paid','change','approved','printing'].includes(o.status)&&!o.late&&o.paidat&&t-o.paidat>LATE_DAYS*864e5;
+export function due(o,link,t){
+  if((o.mailed||'').startsWith(keyOf(o,o.status))&&lateNow(o,t)&&o.email)return {key:'late',to:o.email,subject:'Your book is taking longer than it should',text:`Your order ${o.id} is late, and we're sorry.\n\nYou can choose. If you want to wait, please answer this email and say so. If you don't want to wait, answer and we refund all of it.\n\nYour order's page:\n${link}`};
+  const k=keyOf(o,o.status),m=letter(o,o.status,link);if(!m||!o.email)return null;if(!(o.mailed||'').startsWith(k))return {key:k,to:m.to,subject:m.subject,text:m.text};
+  if(o.status!=='proof'||!o.proofed)return null;const days=(t-o.proofed)/864e5,n=days>=21?2:days>=7?1:0,had=+((/#(\d)$/.exec(o.mailed)||[])[1]||0);return n>had?{key:`${k}#${n}`,...nudge(o,link,n)}:null;}
+export const sentMail=(env,id,key)=>key==='late'?env.DB.prepare('UPDATE orders SET late=? WHERE id=?').bind(Date.now(),id).run():env.DB.prepare('UPDATE orders SET mailed=? WHERE id=?').bind(key,id).run();
+export async function mailDaily(env,t,orderLink){if(env.CUSTOMER_MAIL!=='on'||!env.EMAIL)return;
+  for(const o of (await env.DB.prepare("SELECT * FROM orders WHERE status='proof' AND proofed<?").bind(t-7*864e5).all()).results){const d=due(o,await orderLink(env,o.id),t);if(!d||!d.key.includes('#'))continue;try{await env.EMAIL.send({from:env.MAIL_FROM,to:d.to,subject:d.subject,text:d.text});await sentMail(env,o.id,d.key);}catch(e){console.error('mail',e&&e.message);}}}
 export async function customerMail(env,o,step,link){
   const m=letter(o,step,link);if(!m)return null;const {subject,text}=m;
-  if(env.CUSTOMER_MAIL==='on'&&env.EMAIL&&o.email)try{await env.EMAIL.send({from:env.MAIL_FROM,to:o.email,subject,text});m.sent=true;}catch(e){console.error('mail',e&&e.message);await tellOwner(env,`An email didn't go out: ${o.id}`,`${subject}\nSend it from the orders page.`);}
+  if(env.CUSTOMER_MAIL==='on'&&env.EMAIL&&o.email)try{await env.EMAIL.send({from:env.MAIL_FROM,to:o.email,subject,text});m.sent=true;await sentMail(env,o.id,keyOf(o,step));}catch(e){console.error('mail',e&&e.message);await alarm(env,`An email didn't go out: ${o.id}`,`${subject}\nSend it from the orders page.`);}
   return m;}
 export async function tellOwner(env,subject,text){if(!env.EMAIL||!env.OWNER_MAIL)return;try{await env.EMAIL.send({from:env.MAIL_FROM,to:env.OWNER_MAIL,subject,text:`${text}\n\n${env.SITE}/orders.html`});}catch(e){console.error('owner mail',e&&e.message);}}
+/* something is wrong. It stays on orders.html until somebody ticks it off, and is emailed as well once email works. The same trouble twice is one line */
+export async function alarm(env,subject,text){try{const had=await env.DB.prepare('SELECT id FROM alerts WHERE subject=? AND done IS NULL').bind(subject).first();
+  if(had){await env.DB.prepare('UPDATE alerts SET times=times+1,at=?,text=? WHERE id=?').bind(Date.now(),text,had.id).run();return;}
+  await env.DB.prepare('INSERT INTO alerts (at,subject,text) VALUES (?,?,?)').bind(Date.now(),subject,text).run();}catch(e){console.error('alarm',e&&e.message);}await tellOwner(env,subject,text);}

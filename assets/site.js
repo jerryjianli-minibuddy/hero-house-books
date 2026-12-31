@@ -805,7 +805,7 @@ const spotFull=(g,k,o)=>{const s=(g&&g.spots||[]).find(x=>x.k===k)||{};return !!
 const layOn=(l,p,base,o,g)=>!l?"":l.map(t=>{const m=/^(\S+) (-?[\d.]+) ([\d.]+) ([\d.]+)(?: ([\d.]+))?(-)?(?:([?!])(\w+))?$/.exec(fill(t,o)),W=p.wide?2:1;if(!m)return "";const x=+m[2],w=+m[4];if(m[7]&&spotFull(g,m[8],o)!==(m[7]==="?"))return "";
   /* a loose child: "kid-wave 45 65 30" = the middle of the head, the soles, how tall. g.kidp = the numbers of each pose (piece() in tools/print/kid.py) */
   if(/^kid-/.test(m[1])&&g&&g.kidp){const n=m[1].slice(4),k=g.kidp[n];if(!k)return "";const h=w/(1-2*k.foot/100),left=x-h*(k.kid[0]+k.kid[2])/200,wd=h*k.asp;if(p.wide&&(p.wide==="l"?left>=100:left+wd<=100))return "";const q=kidLay(g,{img:`kid-${n}`,kid:k.kid,kidTop:k.kidTop,asp:k.asp,hdAt:p.hdAt},base,o);
-    return `<div class="lay kd-pc" style="left:${(left/W).toFixed(2)}%;bottom:${(100-m[3]-h*k.foot/100).toFixed(2)}%;width:${(wd/W).toFixed(2)}%;height:${h.toFixed(2)}%">${k.back?"":q[3]||""}${k.clip.split(";").map(c=>`<div class="kd-clip" style="clip-path:polygon(${c})">${q[0]}</div>`).join("")}<img class="kd-body" src="${base}kid-${n}.webp" alt="">${k.back?"":q[1]}${q[2]||""}</div>`;}/* back:true = seen from behind, no head is laid on */
+    return `<div class="lay kd-pc" style="left:${(left/W).toFixed(2)}%;bottom:${(100-m[3]-h*k.foot/100).toFixed(2)}%;width:${(wd/W).toFixed(2)}%;height:${h.toFixed(2)}%">${k.back||k.noBk?"":q[3]||""}${k.clip.split(";").map(c=>`<div class="kd-clip" style="clip-path:polygon(${c})">${q[0]}</div>`).join("")}<img class="kd-body" src="${base}kid-${n}.webp" alt="">${k.back?"":q[1]}${q[2]||""}</div>`;}/* back:true = seen from behind, no head is laid on */
   if(p.wide&&(p.wide==="l"?x>=100:x+w<=100))return "";if(m[1]==="t-paper"&&o.Kid&&longName(o.Kid)){const big=w===20,bw=big?62:52;return `<img class="lay lay-on" src="${base}t-pencil.webp" alt="" decoding="async" style="left:${x/W}%;bottom:${+(100-m[3]).toFixed(2)}%;width:${w/W}%;height:${m[5]}%;object-fit:contain;object-position:bottom">`+banner(o.Kid,x+(big?5:6),+m[3]+(big?14:11.5),bw,W,base);}
   return `<img class="lay lay-on" src="${base}${m[1]}.webp" alt="" decoding="async" style="left:${x/W}%;bottom:${+(100-m[3]).toFixed(2)}%;width:${w/W}%${m[5]?`;height:${m[5]}%;object-fit:contain;object-position:bottom`:""}${m[6]?";transform:scaleX(-1)":""}${/^win-.*-fr$/.test(m[1])?";z-index:1":""}">${m[1]==="t-paper"&&o.Kid?scroll(o.Kid,`left:${x/W}%;bottom:${+(100-m[3]).toFixed(2)}%;width:${w/W}%;height:${m[5]}%`):""}`;}).join("");
 /* the color of a food somebody typed */
@@ -864,7 +864,7 @@ const kidFill=(d,b,W,path)=>{const [l,t,cw,ch]=kidSpot(d,b,W).match(/-?[\d.]+(?=
 /* long hair beside a raised arm falls behind the shoulder (kidTrim takes it off the shirt) and comes out again below the arm: the same head once more, behind the drawn child */
 const kidBack=(d,b,W,path)=>d&&d.rim?`<img src="${d.rim}" alt="">`:d&&d.src&&kidTrim(d,b,W,path)?`<img src="${d.src}" alt="">`:"";
 const KDEGG=`<svg viewBox="0 0 100 126" aria-hidden="true"><path class="e" d="M50 3C76 3 97 36 97 70c0 32-21 53-47 53S3 102 3 70C3 36 24 3 50 3Z"/><g class="c"><path d="M30 52h9l5-8h12l5 8h9a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V58a6 6 0 0 1 6-6Z"/><path class="p" d="M50 59v20M40 69h20"/></g></svg>`;
-function kidLay(g,p,base,o){if(!p.kid||p.kidFor&&(o||{})[p.kidFor[0]]!==p.kidFor[1])return ["",""];window.HHLine=g.sticker?"sticker":true;/* heads.js: an ink line around the head, like around everything drawn */const d=kidFace(g,base,p.hdAt),W=p.asp||(p.wide?2:1),b=p.kid,on=p.hdAt===undefined?"":p.hdAt,at=`data-kd="${b.join()}|${W}" data-on="${on}"`,pr=!!window.HHPrintRun;if(d&&d.wait)kidLater();
+function kidLay(g,p,base,o){if(!p.kid||p.kidFor&&(o||{})[p.kidFor[0]]!==p.kidFor[1])return ["",""];window.HHLine=g.sticker?"sticker":true;window.HHNeck=g.slim?.105:0;/* heads.js: an ink line around the head, like around everything drawn */const d=kidFace(g,base,p.hdAt),W=p.asp||(p.wide?2:1),b=p.kid,on=p.hdAt===undefined?"":p.hdAt,at=`data-kd="${b.join()}|${W}" data-on="${on}"`,pr=!!window.HHPrintRun;if(d&&d.wait)kidLater();
   const inn=d&&d.src?kidFill(d,b,W,p.kidTop):KDEGG,cls=`kd-hd${p.kidUnder?" kd-under":""}${d&&d.src?"":" kd-open"}${d&&d.wait?" wait":""}`,st=`style="${kidSpot(d,b,W)}"`;
   /* the other half of a wide picture: only the skin, the head is across the fold */
   if(p.wide&&(p.wide==="l"?b[0]>=100:b[2]<=100))return [`<i class="kd-skin" ${d&&d.wait?at:""} style="${kidSkin(d,b,W)}"></i>`,""];
@@ -1786,7 +1786,7 @@ const tableKind=(()=>{const n=navigator,u=n.userAgent,ios=/iPad|iPhone|iPod/.tes
   return /Android/.test(u)&&!/Firefox|OculusBrowser|; wv\)/.test(u)?"android":"";})();
 const onTable=g=>!!tableKind&&TABLE.includes(g.id);
 document.addEventListener("click",e=>{if(!e.target.closest("[data-table]"))return;const id=document.body.dataset.gift,g=G.find(x=>x.id===id);if(!g)return;
-  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=12310505`,location.href).href,a=document.createElement("a");
+  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=12310625`,location.href).href,a=document.createElement("a");
   if(tableKind==="ios"){/* the picture inside the link is what makes Safari open the viewer at once; the size stays the book's own */a.rel="ar";a.href=file("usdz")+"#allowsContentScaling=0";a.append(document.createElement("img"));}
   else a.href=`intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(file("glb"))}&mode=ar_preferred&resizable=false&title=${encodeURIComponent(g.name)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href.split("#")[0]+"#size")};end;`;
   a.style.display="none";document.body.append(a);a.click();setTimeout(()=>a.remove(),2000);});
@@ -1796,7 +1796,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12310505`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12310625`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

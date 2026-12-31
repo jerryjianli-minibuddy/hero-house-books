@@ -60,7 +60,7 @@ async function paper(X,on,w,h,f,b,egg,colors,long){const S=f.s;
   const E0=E;/* the paper edge needs room: in the small gap between the head and a pigtail there is none */
   const room=(()=>{const o=new Uint8Array(W*H),l=[],r=1.7*E;for(let i=0;i<W*H;i++)if((i<W||i>=W*(H-1)||i%W===0||i%W===W-1)&&!big[i]){o[i]=1;l.push(i);}for(let k=0;k<l.length;k++){const j=l[k],x=j%W;for(const q of [x?j-1:-1,x<W-1?j+1:-1,j-W,j+W])if(q>=0&&q<W*H&&!o[q]&&!big[q]&&(out[q]>r||k<0)){o[q]=1;l.push(q);}}const f=far(o,W,H);return f.map((v,i)=>v<=r+(big[i]?6:1.5)?1:0);})();
   /* a sticker is cut in one easy line: narrow bays between the hair and the cheek are white, not a sliver of the page */
-  const bay=white&&(()=>{const f=far(big.map((v,i)=>v||out[i]<=2.4*E?0:1),W,H);return f.map(v=>v>1.4*E?1:0);})();
+  const bay=white&&(()=>{const f=far(big.map((v,i)=>v||out[i]<=3.2*E?0:1),W,H);return f.map(v=>v>2.2*E?1:0);})();
   /* in a hollow of the hair the line leaves a hair-thin gap to the hair: closed */
   if(ink){const z=Math.max(2,Math.round(I*.8)),full=room.map((v,i)=>v||big[i]?1:0);for(let y=z;y<H-z;y++)for(let x=z;x<W-z;x++){const i=y*W+x;if(full[i])continue;for(const q of [1,W,W+1,W-1]){let a=0,b=0;for(let k=1;k<=z;k++){a=a||full[i+q*k];b=b||full[i-q*k];}if(a&&b){room[i]=1;break;}}}}
   /* between two long locks the chin meets the neck without a line, or a short dash is left there */
@@ -178,7 +178,7 @@ async function make(url){
   {on=shrink(on,.007*T);const d=g.getImageData(0,0,N,N).data;for(let k=0;k<.05*T;k++){const e=[];for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x,G=d[i*4+1];if(on[i]&&!nape[i]&&G>d[i*4]+3&&G>d[i*4+2]+3&&!(on[i-1]&&on[i+1]&&on[i-N]&&on[i+N]))e.push(i);}if(!e.length)break;for(const i of e)on[i]=0;}
     const r=Math.round(.012*T),q=box(Float32Array.from(on),N,N,r);on=flood(on.map((v,i)=>q[i]>.5?1:0),N,N,[Math.round(L[1][1])*N+Math.round(L[1][0])]);}
   /* between two locks the neck goes up to the chin itself: a strip of hair there ended in a straight dark line across the neck */
-  if(long&&long[0]&&long[1])for(let y=Math.round(chin-.06*T);y<N;y++)for(let x=Math.round(cx-.135*T);x<=cx+.135*T;x++){const i=y*N+x;if(on[i]&&!poly[i])on[i]=0;}
+  const ng=window.HHNeck||.135;/* a book whose drawn neck is slim says so (slim:true) */if(long&&long[0]&&long[1])for(let y=Math.round(chin-.06*T);y<N;y++)for(let x=Math.round(cx-ng*T);x<=cx+ng*T;x++){const i=y*N+x;if(on[i]&&!poly[i])on[i]=0;}
   /* long straight hair ends in uneven points, not in a round lobe like a helmet. Straight: the light changes from side to side far more than from top to bottom */
   if(long&&(long[0]||long[1])){const d=g.getImageData(0,0,N,N).data,m=Math.max(2,Math.round(.008*T)),lum=i=>d[i*4]+d[i*4+1]+d[i*4+2];const str=k=>{const s0=k?1:-1;let h=0,v=0;for(let y=Math.round(mouth-.2*T);y<chin+.02*T;y+=2)for(let u=Math.round(.44*T);u<.75*T;u+=2){const x=Math.round(cx+u*s0),i=y*N+x;if(x<m||x>=N-m||!on[i]||poly[i]||nape[i]||at(p[1],x,y)<.8)continue;h+=Math.abs(lum(i+m)-lum(i-m));v+=Math.abs(lum(i+m*N)-lum(i-m*N));}
     return h/(v+1);},sides=[0,1].filter(k=>long[k]),all=sides.map(str);if(all.reduce((a,b)=>a+b)>1.65*all.length)for(const k of sides){const s0=k?1:-1,E=[];for(let u=0;u<.95*T;u++){const x=Math.round(cx+u*s0);let y=N-2;if(x<1||x>N-2)break;while(y>chin&&!(on[y*N+x]&&!poly[y*N+x]))y--;if(y>chin+.06*T)E.push([x,y]);}

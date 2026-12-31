@@ -179,7 +179,8 @@ function soundButton(){
 
 /* Full screen reading (Jian, Dec 21: "I want it to look like a book, but the phone screen is not big enough").
    The open book fills the screen. If the phone stays upright, the book lies sideways so it uses the long side:
-   turn the phone to read it. Android also locks the screen sideways when it can. */
+   turn the phone to read it. It fills the page and never asks for the browser's own full screen mode: there Chrome lays
+   "Drag from top and swipe..." over the book every time, and no page can switch that off (Jian, Dec 30: "very annoying"). */
 function fullButton(el){
   const b=document.createElement("button");b.type="button";b.className="hb-full";b.setAttribute("aria-label","Read full screen");
   b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Full screen</span>';
@@ -193,23 +194,24 @@ function openFull(el){
   const x=document.createElement("button");x.type="button";x.className="hb-fs-x";x.setAttribute("aria-label","Close full screen");x.innerHTML="&times;";
   document.body.append(back);back.append(el);el.classList.add("hb-fs");back.append(x);
   document.documentElement.classList.add("hb-fs-on");
-  /* the phone may answer "turn sideways" only after the reader has closed the book: then nothing may be sized any more, or the book stayed wider than its page (Dec 28) */
+  /* once the book is closed nothing may be sized any more, or it stays wider than its page (Dec 28) */
   const fit=()=>{if(!back.isConnected)return;const W=innerWidth,H=innerHeight,rot=H>W*1.15;back.classList.toggle("rot",rot);el.classList.toggle("rot",rot);
     const lw=rot?H:W,lh=rot?W:H; /* the long and short sides as the reader sees them */
-    const w=Math.max(260,Math.min(lw-96,(lh-92)*2,1400));el.style.width=w+"px";};
+    const w=Math.max(260,Math.min(lw-96,(lh-92)*2,1400));el.style.width=w+"px";
+    /* whatever stands under the book, all of it stays on the screen: the book gives way */
+    const over=el.offsetHeight-(lh-12);if(over>0)el.style.width=Math.max(260,w-over*2)+"px";};
   fit();addEventListener("resize",fit);
-  const close=()=>{if(!fsOpen)return;fsOpen=null;removeEventListener("resize",fit);document.removeEventListener("keydown",key);document.removeEventListener("fullscreenchange",fsc);
+  const close=()=>{if(!fsOpen)return;fsOpen=null;removeEventListener("resize",fit);document.removeEventListener("keydown",key);removeEventListener("popstate",pop);
     el.classList.remove("hb-fs","rot");el.style.width="";ph.replaceWith(el);back.remove();el.dispatchEvent(new Event("hb-fs-close"));document.documentElement.classList.remove("hb-fs-on");
-    try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock();}catch(e){}
-    if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});};
+    if(history.state&&history.state.hbFull)history.back();};
   const key=e=>{if(e.key==="Escape")close();};
-  const fsc=()=>{if(!document.fullscreenElement&&fsOpen)close();};
+  /* the phone's Back button closes the book instead of leaving the page */
+  const pop=()=>{if(!(history.state&&history.state.hbFull))close();};
   x.onclick=close;back.addEventListener("click",e=>{if(e.target===back)close();});
   document.addEventListener("keydown",key);
   fsOpen=close;
-  const de=document.documentElement;
-  if(de.requestFullscreen)de.requestFullscreen({navigationUI:"hide"}).then(()=>{document.addEventListener("fullscreenchange",fsc);
-    if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock("landscape").catch(()=>{});}).then(fit,()=>{}).catch(()=>{});
+  try{history.pushState(Object.assign({},history.state,{hbFull:1}),"");}catch(e){}
+  addEventListener("popstate",pop);
   const st=el.querySelector(".hb-stage,.spread");if(st)st.focus&&st.focus({preventScroll:true});
 }
 /* swipe or tap on the book to turn: right side or swipe left goes forward */

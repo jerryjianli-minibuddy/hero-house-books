@@ -64,6 +64,10 @@ The third sheet (bodies 7 to 9, baseball 8 to 10) was prepared with `coach/playe
 
 ## Change these pages (all books)
 
-- `pageEdit` in `assets/site.js`: the button under the book on the order page lists every photo and word on the open pages and leads back to the earlier steps. The steps at the top can be tapped too. Nothing is lost, and the book opens again where it was. A new way to mount a book there needs `edit` (`HHBook.mount(..,{edit})` or `bk.edit(edit)`).
+- `pageEdit` in `assets/site.js`: the one small "Change" button (`.hb-chg`) in the row with Back and Next lists the headshot, every photo and every word on the open pages. On the order page it also leads back to the earlier steps; on a book's own page it hides where nothing can be changed. Nothing else goes under the book: in full screen every extra line makes the book smaller (Jian, Dec 30). The steps at the top can be tapped too. Nothing is lost, and the book opens again where it was. A new way to mount a book there needs `edit` (`HHBook.mount(..,{edit})` or `bk.edit(edit)`).
 
 The trophy in the coach's hand (`em`, `ew`): the first drawings had the fist only touching the cup (Jian, Dec 30: "The coach is holding the trophy, just the fist touching it"). `coach/players/tools/covers/grip.py` in the project folder took the trophy off and hung it by its handle inside the fist; the old layers are in `coach/players/before-grip/`. After a change to these two: `sport-cards.mjs`, `home-covers.mjs`, `make-small.py`, then `node tools/qc/covers.mjs` must say 0.
+
+## Full screen reading
+
+- `openFull` in `assets/motion.js` fills the page and never calls `requestFullscreen`: Chrome would lay its own "exit full screen" message over the book, and a page can't switch that off (Jian, Dec 30). The phone's Back button closes the book.

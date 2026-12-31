@@ -300,7 +300,7 @@ function mount(el,opt){
   /* a team's or a class's book: how many players, right under the pages */
   const many=opt.book.team&&opt.own&&window.HHTeam&&!window.HHPrintRun?document.createElement("div"):null;if(many){many.className="tm-count";noteEl.before(many);el.querySelector(".look-bar").before(many);}
   /* on the order page: change what is on these two pages, or go back to an earlier step (HHEdit, assets/site.js) */
-  let eb=null;const edit=f=>{eb=document.createElement("button");eb.type="button";eb.className="btn ghost page-edit";eb.onclick=()=>f(pg);el.querySelector(".look-bar").prepend(eb);ebText();},ebText=()=>{eb.textContent=i===0||book.spreads[i].shut?(es()?"Cambiar la portada":"Change the cover"):es()?"Cambiar estas páginas":"Change these pages";};
+  let eb=null;const edit=f=>{eb=document.createElement("button");eb.type="button";eb.className="hb-chg";eb.innerHTML=HHChg();eb.setAttribute("aria-label",HHChg(1));eb.onclick=()=>f(pg);cnt.after(eb);ebText();},ebText=()=>eb.classList.toggle("off",!!opt.canEdit&&!opt.canEdit(pg));
   const setMany=()=>{if(!many)return;const z=many.querySelector("select");if(z)z.value=String(HHTeam.size(o));else many.innerHTML=HHTeam.count(opt.book,o);};
   const setNote=()=>{setMany();const t=opt.note?opt.note():"";noteEl.textContent=t;noteEl.hidden=!t;};
   function show(){setNote();pg.className=`hb-book hb-${style}`;

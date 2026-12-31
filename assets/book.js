@@ -299,13 +299,15 @@ function mount(el,opt){
   const noteEl=document.createElement("p");noteEl.className="hb-artnote";noteEl.setAttribute("role","status");el.append(noteEl);
   /* a team's or a class's book: how many players, right under the pages */
   const many=opt.book.team&&opt.own&&window.HHTeam&&!window.HHPrintRun?document.createElement("div"):null;if(many){many.className="tm-count";noteEl.before(many);el.querySelector(".look-bar").before(many);}
+  /* on the order page: change what is on these two pages, or go back to an earlier step (HHEdit, assets/site.js) */
+  let eb=null;const edit=f=>{eb=document.createElement("button");eb.type="button";eb.className="btn ghost page-edit";eb.onclick=()=>f(pg);el.querySelector(".look-bar").prepend(eb);ebText();},ebText=()=>{eb.textContent=i===0||book.spreads[i].shut?(es()?"Cambiar la portada":"Change the cover"):es()?"Cambiar estas páginas":"Change these pages";};
   const setMany=()=>{if(!many)return;const z=many.querySelector("select");if(z)z.value=String(HHTeam.size(o));else many.innerHTML=HHTeam.count(opt.book,o);};
   const setNote=()=>{setMany();const t=opt.note?opt.note():"";noteEl.textContent=t;noteEl.hidden=!t;};
   function show(){setNote();pg.className=`hb-book hb-${style}`;
     if(one){const s=book.spreads[i],side=p===0?"r":(p%2?"l":"r");pg.innerHTML=`<div class="hb-spread one${p===0?" is-cover":""}">${pageHtml(p===0?s[1]:s[p%2?0:1],o,ctx,side)}</div>`;
       cnt.textContent=p===0?label(0):(es()?`Página ${p} de ${P-1}`:`Page ${p} of ${P-1}`);}
     else{pg.innerHTML=spreadHtml(book,i,o,ctx);fit(pg);cnt.textContent=i===0||book.spreads[i].shut?label(i,book):`${label(i,book)} ${es()?"de":"of"} ${book.face?book.count:n*2-2}`;}
-    jump.forEach((b,k)=>b.setAttribute("aria-current",k===i?"true":"false"));if(opt.onShow)opt.onShow(i);}
+    jump.forEach((b,k)=>b.setAttribute("aria-current",k===i?"true":"false"));if(eb)ebText();if(opt.onShow)opt.onShow(i);}
   const pages=()=>{const sp=pg.querySelector(".hb-spread");return sp?[...sp.querySelectorAll(":scope > .hb-pg")]:[];};
   const anim=(old,fwd,instant)=>{if(instant||!window.HHMotion)return;const sp=pg.querySelector(".hb-spread");if(!sp)return;
     const ok=one?HHMotion.flip1(sp,old[0],pages()[0],fwd):HHMotion.flip(sp,old,pages(),fwd);if(!ok)HHMotion.turn(pg,fwd);else if(HHMotion.rustle)HHMotion.rustle(opt.mood||((/books\/([^/]+)\//.exec(opt.base||"")||[])[1]));};
@@ -324,11 +326,12 @@ function mount(el,opt){
   const covers=()=>{if(pickBox){const at=pickBox.querySelector(".ab-pick>div"),x=at?at.scrollLeft:0;pickBox.innerHTML=HHArtBook.picker(book,o,opt.base,style);HHArtBook.fit(pickBox);pickBox.querySelector(".ab-pick>div").scrollLeft=x;}};
   if(pickBox){pickBox.className="ab-looks";el.append(pickBox);covers();pickBox.addEventListener("click",e=>{const f=e.target.closest("[data-face]");if(f)return HHArtBook.onFace(f);const b=e.target.closest("[data-look]");if(!b||b.dataset.look===style)return;style=ctx.style=b.dataset.look;show();looks();opt.pick(style);});
     const face=()=>{if(!pg.isConnected)return document.removeEventListener("hh-photo",face);show();covers();};document.addEventListener("hh-photo",face);}
+  if(opt.edit)edit(opt.edit);
   show();
   if((book.pages||pickBox)&&document.fonts)document.fonts.ready.then(()=>{if(!pg.isConnected)return;fit(pg);if(pickBox)HHArtBook.fit(pickBox);});
   if(opt.own){const on=()=>{if(!pg.isConnected){document.removeEventListener("hh-photo",on);return;}resize();show();};document.addEventListener("hh-photo",on);}
   return {
-    go,get index(){return i;},count:n,slots:slots.length,
+    go,edit,get index(){return i;},count:n,slots:slots.length,
     update(){o=opt.vars();resize();show();covers();},
     style(s){style=ctx.style=s;show();looks();},get look(){return style;},
     photos(files){ctx.photos.forEach(u=>u&&URL.revokeObjectURL(u));ctx.photos=[];[...files].slice(0,slots.length).forEach((f,k)=>ctx.photos[k]=URL.createObjectURL(f));go(firstSpread(0));return ctx.photos.length;},

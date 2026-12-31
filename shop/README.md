@@ -8,19 +8,33 @@ The site stays the plain files in this repository. This folder adds the part tha
 
 1. The customer makes a book as today. Photos stay in their browser, also for books waiting in the cart.
 2. "Continue to payment" sends the names, words and photos to us, then opens Stripe. The service works out the price itself; the browser's number is never charged. Photos are redrawn as plain JPEGs first, so the place and time they were taken are gone.
-3. Stripe tells us it's paid. The order shows on `orders.html`.
-4. Claude runs `orders.mjs pull`, `make`, looks at every page, then `proof`. The customer gets their page with the real print pages.
+3. Stripe tells us it's paid. If that message gets lost, the customer's page and the daily job ask Stripe themselves. The order shows on `orders.html`.
+4. Claude runs `orders.mjs pull`, `make`, looks at every page, then `proof`. The customer gets their page with the real print pages, and the print files go into the private storage with them.
 5. The customer says yes or asks for a change. **Nothing can be marked as printing without a yes to exactly those pages.** There is no timer.
-6. `orders.mjs links` puts the print files in the private storage and gives an address for each. RPI fetches them there; the address can't be guessed, opens only that file, and ends after 7 days or when the order ships. Then `orders.mjs printing`, then `shipped` with the tracking link.
+6. Jian opens the order on `orders.html`, sees the printer's price and approves. The shop sends one print order for each box to RPI, which fetches the files at private addresses that can't be guessed, open one file each, and end after 7 days or when the order ships.
+7. RPI's news moves the order on to shipped, with the tracking links. Without RPI's key, `orders.mjs links`, `printing` and `shipped` do steps 6 and 7 by hand.
 
 | | |
 |---|---|
 | `config.json` | the books on sale, which extras, shipping and the extra-book discount. The build stops if they differ from the site's. |
 | `build.mjs demo` / `live` | makes `dist/` and `src/books.json` (prices, from `assets/gifts.js`). `live` refuses to build while any page still talks about a test site. |
 | `seo.mjs` | what search engines and AI assistants read: the words of every book in the page itself, and in the live shop the sitemap, product data and product list. Only books in `sell` and pages in `find` (config.json) can be found; everything else stays hidden. Check: `node test/seo.mjs`. |
-| `src/` | the service. `price.js`, `stripe.js`, `mail.js`, `worker.js` |
+| `src/` | the service. `price.js`, `stripe.js`, `rpi.js`, `owner.js`, `mail.js`, `worker.js` |
 | `pages/` | the cart, the customer's order page and `orders.html` |
 | `orders.mjs` | Claude's side of an order. Needs `SHOP_URL` and `SHOP_KEY` in the environment |
+
+## The orders page and the printer
+
+`orders.html` is for Jian: every order with its next step, addresses, the price at the printer, emails to send, messages. The password is the secret `OWNER_KEY` (12 letters or more, made up by Jian). It stays signed in for 30 days on that device; changing the secret signs every device out. `ADMIN_KEY` is for `orders.mjs`. It opens the same data, but **only the password can approve or cancel a print**, because RPI's terms ask for a person's approval of every order a machine sends.
+
+- `src/rpi.js` sends only an order whose customer said yes, with the files that came with exactly those pages, at the price Jian saw. Each box and try has its own number (`CB-XXXXXXXX-box-try`, with a `t` in the demo shop) that RPI takes once, so two taps print once.
+- RPI has one address for tests and real printing; the key decides. The demo shop reads only `RPI_TEST_KEY`, the live shop only `RPI_KEY`. The names keep a real print out of the demo shop, so never put the Production key under `RPI_TEST_KEY`.
+- RPI's messages are not believed: they only make the shop ask RPI. The daily job asks too.
+- RPI gets our own email address, and the order number instead of the title, which has the child's name.
+- An address can be changed there until the order is at the printer.
+- Stripe: the demo shop uses its sandbox once `STRIPE_KEY` starts with `sk_test_`; until then the payment is pretend. `orders.mjs stripe` checks the key and tells Stripe where to report. In the demo shop `STRIPE_HOOK` isn't needed.
+
+Tests: `node test/printer.mjs`, and `node test/whole.mjs` for one order through every step in a browser (its first lines say how).
 
 ## The account
 
@@ -54,7 +68,7 @@ The coach and class books can be filled in by many families. `src/teams.js` keep
 
 ## Photos and privacy
 
-Private storage, readable only through the service: the customer's own link opens their pages, the shop key opens photos. The link's secret sits after `#`. A daily job deletes unpaid orders with their photos after 3 days, and photos, words and pages 60 days after shipping (30 after a refund). The sale itself (name, address, amount) stays for the books. `orders.html` can delete a family's photos at once when they ask. Copies pulled to `/mnt/project-files/orders/` are not covered by that job: delete the order's folder when it ships.
+Private storage, readable only through the service: the customer's own link opens their pages, the shop key opens photos. The link's secret sits after `#`. A daily job deletes unpaid orders with their photos after 3 days (later only while a payment page is still open), and photos, words and pages 60 days after shipping (30 after a refund). The sale itself (name, address, amount) stays for the books. `orders.html` can delete a family's photos at once when they ask. Copies pulled to `/mnt/project-files/orders/` are not covered by that job: delete the order's folder when it ships.
 
 These numbers are also written in `help.html` by `build.mjs`. Change both together.
 
@@ -74,7 +88,7 @@ These numbers are also written in `help.html` by `build.mjs`. Change both togeth
 ## Opening for real (each line needs Jian's yes)
 
 1. Done Dec 27, 2026, in demo mode: Cloudflare account, database `chimney-orders`, private storage `chimney-order-files`, and the test shop at https://chimney-books.chimneybooks.workers.dev. Cloudflare builds it from this repository when something in `shop/` changes; start a build by hand after other changes (folder `shop`, build `node build.mjs demo`, deploy `npx wrangler deploy`). New files in `migrations/` are not applied by that build: run them on the database first.
-2. Secrets with `wrangler secret put`: `ORDER_KEY` and `ADMIN_KEY` (long and random), `STRIPE_KEY`, `STRIPE_HOOK`, `TURNSTILE_KEY`, `OWNER_MAIL`. Never in a file. Changing `ORDER_KEY` breaks every customer's link.
+2. Secrets with `wrangler secret put`: `ORDER_KEY` and `ADMIN_KEY` (long and random), `OWNER_KEY`, `RPI_KEY`, `STRIPE_KEY`, `STRIPE_HOOK`, `TURNSTILE_KEY`, `OWNER_MAIL`. Never in a file. Changing `ORDER_KEY` breaks every customer's link.
 3. Stripe in test mode first, with `MODE` still pointing at a test address. The webhook goes to `/api/stripe/hook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `charge.refunded` and `charge.dispute.created`.
 4. `TAX` to `on` once there is a seller's permit and the state is registered in Stripe Tax.
 5. Emails: `EMAIL` binding (`send_email` in `wrangler.jsonc`), `MAIL_FROM` (an address at chimneybooks.com), and the secret `OWNER_MAIL`, verified in Cloudflare as a destination address. `CUSTOMER_MAIL` to `on` needs Cloudflare's $5 plan; without it `orders.html` shows each email to send by hand.

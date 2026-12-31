@@ -5,8 +5,8 @@ import {DAY,now,json,stop,hmac,same,live} from './lib.js';
 
 const STAY=90*DAY,UNUSED=730*DAY,SECURE='Path=/; Secure; SameSite=Lax';
 const google=env=>!!(env.GOOGLE_ID&&env.GOOGLE_SECRET),pretend=env=>!live(env)&&!google(env);
-const random=()=>[...crypto.getRandomValues(new Uint8Array(32))].map(x=>x.toString(16).padStart(2,'0')).join('');
-const cookie=(req,k)=>{for(const c of (req.headers.get('cookie')||'').split(/; */)){const i=c.indexOf('=');if(c.slice(0,i)===k)return c.slice(i+1);}return '';};
+export const random=()=>[...crypto.getRandomValues(new Uint8Array(32))].map(x=>x.toString(16).padStart(2,'0')).join('');
+export const cookie=(req,k)=>{for(const c of (req.headers.get('cookie')||'').split(/; */)){const i=c.indexOf('=');if(c.slice(0,i)===k)return c.slice(i+1);}return '';};
 const hashOf=(env,t)=>hmac(env.ORDER_KEY,'login:'+t);
 const backTo=env=>env.SITE+'/api/account/back';
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');

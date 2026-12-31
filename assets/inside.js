@@ -80,7 +80,7 @@ const COVER={
 };
 function start(){
   const hs=stage.hs,{items,books,info}=hs;
-  const bar=document.createElement("form");bar.className="io-name";bar.innerHTML=`<label for="io-in">Try a name</label><input id="io-in" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Nora"><button type="button" class="io-x" aria-label="Clear the name" hidden>&#215;</button>`;stage.before(bar);
+  const bar=document.createElement("form");bar.className="io-name";bar.innerHTML=`<label for="io-in">Try a name</label><input id="io-in" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Nora"><button type="button" class="io-x" aria-label="Clear the name" hidden>&#215;</button>`;const room=document.querySelector(".io-wait");/* index.html keeps its place free, so the book doesn't jump when the box arrives */if(room)room.replaceWith(bar);else stage.before(bar);
   const input=bar.querySelector("input"),x=bar.querySelector(".io-x");input.value=typed;bar.addEventListener("submit",e=>{e.preventDefault();input.blur();});
   const covers=items.map((it,i)=>{const c=COVER[it.id];if(!c)return null;const f=books[i].querySelector(".front"),h=f.querySelector("b"),in1=document.createElement("span");in1.append(...h.childNodes);h.append(in1); /* one box, so a title split by the outline still breaks its lines the same way */
     if(c.line)f.querySelector("b").insertAdjacentHTML("beforeend",`<small class="io-line">${esc(c.line)}</small>`);

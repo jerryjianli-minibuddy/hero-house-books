@@ -1129,7 +1129,8 @@ function tryIt(){
   given.Kid=NM.of(g);
   box.innerHTML=g.fields.filter(f=>(el.dataset.fields||"Kid").split(",").includes(f.k)).map((f,i)=>fieldHtml(f,given[f.k],"try"+i)).join("");
   const show=()=>{const o=V(g,given),S=previewSpreads(g,o),pair=[S.find(s=>s.some(p=>p.ph)),S.find(s=>s.some(p=>p.ded))].filter(Boolean);
-    el.innerHTML=pair.map(s=>`<div class="spread">${s.map(p=>storyPage(g,o,p,base)).join("")}</div>`).join("");
+    /* far down the page: its pictures wait until somebody comes near, so the covers at the top arrive first */
+    el.innerHTML=pair.map(s=>`<div class="spread">${s.map(p=>storyPage(g,o,p,base)).join("")}</div>`).join("").replace(/<img (?!loading)/g,'<img loading="lazy" ');
     storyFit(el);if(document.fonts)document.fonts.ready.then(()=>storyFit(el));
     go.href=startUrl(g,given);const n=String(given.Kid||"").trim();go.textContent=n?`See ${n}'s whole book`:"See the whole book";};
   box.addEventListener("input",e=>{const k=e.target.dataset.k;if(k){given[k]=e.target.value;show();if(k==="Kid")NM.set(given[k]);}});

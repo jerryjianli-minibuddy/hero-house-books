@@ -383,9 +383,9 @@ ready(()=>{
       const face=fc?`<div class="f front real at-${fc.at}${fc.sans?" sans":""}" style="--ink:${fc.ink};--fs:${fc.fs};--tw:${fc.w||88}%;--down:${fc.down||0}%${fc.bg?`;background:${fc.bg}`:""}">${fc.t?"":`<i data-bg="${img}"></i>`}<b>${esc(cv[1])}</b>${(fc.tags||[]).map(t=>`<u style="left:${t[1]}%;top:${t[2]}%;rotate:${t[3]}deg;${t[4]||t[0].length>5?`font-size:calc(var(--u)*${t[4]||.031})`:""}">${esc(t[0])}</u>`).join("")}<s></s></div>`:`<div class="f front${it.id==="fridge-gallery"?" ink":it.id==="in-my-words"?" ink taped":""}"><b>${esc(cv[1])}</b><i data-bg="${img}"${it.id==="fridge-gallery"?' style="background-position:50% 62%"':""}></i><small>${esc(cv[2])}</small><s></s></div>`;
       el.innerHTML=`<div class="hs-shadow"></div><div class="hs-tag" aria-hidden="true">${esc(it.kind)}</div><div class="hs-b" aria-hidden="true"><div class="f page"><b>${esc(cv[1])}</b><em>Chimney Books</em></div><div class="f spine"></div><div class="f edge"></div><div class="f bottom"></div>${face}</div>`;
       track.appendChild(el);return el;}),inner=books.map(b=>b.querySelector(".hs-b")),shade=books.map(b=>b.querySelector(".hs-shadow")),tags=books.map(b=>b.querySelector(".hs-tag"));
-    stage.prepend(track);
+    stage.prepend(track);const early=stage.querySelector(".hs-first");
     /* covers load as they come near the middle, from the small copies (tools/covers); the full picture stands in if there isn't one */
-    const dress=b=>{const i=b.querySelector("[data-bg]");if(!i)return;const full=i.dataset.bg,sm=full.replace(/^assets\/books\/([\w-]+)\/([\w-]+)\.webp$/,"assets/covers/$1--$2.webp"),im=new Image();im.fetchPriority="high";i.removeAttribute("data-bg"); /* before the small pictures further down the page */
+    const dress=b=>{const i=b.querySelector("[data-bg]");if(!i)return;const full=i.dataset.bg,sm=full.replace(/^assets\/books\/([\w-]+)\/([\w-]+)\.webp$/,"assets/covers/$1--$2.webp"),im=new Image();im.fetchPriority=b===books[at(pos)]?"high":"auto";i.removeAttribute("data-bg"); /* before the small pictures further down the page */
       im.onload=()=>{i.style.backgroundImage=`url(${im.src})`;};im.onerror=()=>{im.onerror=null;i.style.backgroundImage=`url(${full})`;};im.src=sm;};
     const info=document.createElement("div");info.className="hs-info";info.setAttribute("aria-live","polite");
     info.innerHTML=`<button type="button" class="hs-arrow" data-d="-1" aria-label="Previous book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><a class="hs-text"><small></small><b></b><span></span></a><button type="button" class="hs-arrow" data-d="1" aria-label="Next book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>`;
@@ -395,6 +395,8 @@ ready(()=>{
     let pos=0,vel=0,target=0,soft=70,drag=null,moved=0,raf=0,last=0,cur=-1,u=300,W=1200,intro=reduce?1:0,grow=0,lit=false,over=false,inView=true,auto=!reduce,tx=0,ty=0,rx=0,ry=0;
     /* held = the books stay where they are while somebody types a name (assets/inside.js) */
     let held=false;const tell=t=>stage.dispatchEvent(new CustomEvent(t));
+    /* rest = the page has loaded. Until then a phone fetches only the covers it can show: the middle one and its two neighbors */
+    let rest=document.readyState==="complete";if(!rest)addEventListener("load",()=>{rest=true;paint();});
     const wrap=d=>((d+n/2)%n+n)%n-n/2,at=p=>((Math.round(p)%n)+n)%n;
     const size=()=>{W=stage.clientWidth;const phone=W<700;u=Math.round(phone?Math.min(W*.6,290):Math.max(230,Math.min(W*.27,innerHeight*.355,380)));stage.style.setProperty("--u",u+"px");};
     const say=i=>{if(i===cur)return;cur=i;const it=items[i];txt.classList.remove("in");void txt.offsetWidth;tK.textContent=it.kind;tB.textContent=it.use;tS.textContent=`See ${it.name}`;txt.href=it.href;txt.classList.add("in");books.forEach((b,k)=>b.classList.toggle("mid",k===i));tell("hs-mid");};
@@ -404,8 +406,8 @@ ready(()=>{
     const wide=items.map(it=>(SHAPE[it.id]||[1])[0]);
     const paint=()=>{const push=items.reduce((p,_,i)=>p+Math.max(0,1-Math.abs(wrap(i-pos)))*(Math.max(0,wide[i]*(1+grow)-1)/2),0);books.forEach((b,i)=>{const d=wrap(i-pos),a=Math.abs(d),side=Math.sign(d),[lx,ls]=lane(a),mid=Math.max(0,1-a),op=Math.max(0,Math.min(1,2.9-a))*(a<.5?1:Math.min(1,intro*1.4));
         if(op<=0){b.style.visibility="hidden";return;}
-        if(a<3.2)dress(b);
-        const s=ls*(1+mid*grow)*(.94+.06*intro),x=side*(lx+push*Math.min(1,a))*u*intro,turn=-side*Math.min(1,a)*24+mid*ry;
+        if(a<(rest||W>=700?3.2:1.6))dress(b);
+        const s=ls*(1+mid*grow)*(.94+.06*(early?Math.max(intro,mid):intro)),x=side*(lx+push*Math.min(1,a))*u*intro,turn=-side*Math.min(1,a)*24+mid*ry;
         b.style.visibility="visible";b.style.opacity=op.toFixed(3);b.style.zIndex=String(100-Math.round(a*10));
         b.style.transform=`translate3d(${x.toFixed(2)}px,0,0) scale(${s.toFixed(4)})`;
         inner[i].style.transform=`rotateX(${(mid*rx).toFixed(2)}deg) rotateY(${turn.toFixed(2)}deg)`;shade[i].style.opacity=(.35+.65*mid).toFixed(2);
@@ -443,7 +445,7 @@ ready(()=>{
       a.addEventListener("focus",()=>{if(a.matches(":focus-visible"))light(id);});a.addEventListener("blur",()=>off(200));
       if(a.tagName==="BUTTON")a.addEventListener("click",()=>{light(id);off(6000);});});
     [stage,info].forEach(el=>{el.addEventListener("pointerenter",()=>clearTimeout(offT));el.addEventListener("pointerleave",()=>off(700));});
-    size();paint();kick();
+    size();paint();if(early)early.remove();kick();
     stage.hs={items,books,info,go,mid:()=>cur,hold:v=>{held=v;}};tell("hs-ready");
     let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{size();paint();kick();},120);});
   }

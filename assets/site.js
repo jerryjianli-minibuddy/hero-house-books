@@ -306,7 +306,7 @@ function vars(g,given){
     Object.assign(o,gp(),{KID:o.Kid.toUpperCase(),TitleFit:Math.max(...o.Kid.split(" ").map(w=>w.length))>9?"s1":"",KidFit:o.Kid.length>12?"s2":o.Kid.length>8?"s1":"",Credits:`<dl>${[[K.toUpperCase(),K],["STUNTS",K],["SNACKS",K],...(names.length?[["HELP",names.map(esc).join("<br>")]]:[]),["WIND","Forty hamsters"],["DRAGON","Keith"],["TIME TO MAKE","Ten years"],["VOLCANO","Not needed"]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`});}
   /* The Museum of {Kid}: the sign, what the guide says, and what the bat asks in room two, for each thing the family picked */
   if(g.id==="museum"){const T={"A sport, a goal, a big game":["{KID} AND THE BALL","This is from the Ball Period. In those days every lamp was nervous.","Every lamp?","There are fewer now.","ball"],
-        "Baking or cooking":["{KID} IN THE KITCHEN","Here {Kid} has made something to eat. We still don't know what it was.","Where is it now?","They found one plate.","whisk"],
+        "Baking or cooking":["{KID} IN THE KITCHEN","Here {Kid} has made something to eat. We still don't know what it was.","Where is it now?","All that was left was one plate.","whisk"],
         "A friend":["{KID} AND FRIEND","{Kid} and a friend. We asked them what was so funny. They told us, and then they couldn't stop.","Was it funny?","They said you had to be there.","hats"],
         "Riding a bike or a scooter":["{KID} ON WHEELS","Notice the wheels. In those days people went to the corner and back all day long.","What was at the corner?","The corner.","wheel"],
         "Swimming":["{KID} IN WATER","This is from the Wet Period. Everything in this room is still a little damp.","Is that why there's a bucket?","Yes.","goggles","Did {Kid} ever come out?","Once. For a sandwich."],
@@ -816,7 +816,7 @@ const ownSpots=()=>G.forEach(g=>{const BK=g.own&&window.HHBook&&window.HHBooks&&
 const ownPages=g=>!g.own||!g.spots||!window.HHPhotos?null:{url:k=>{const p=HHPhotos.get(k);return p?p.url:"";},words:(k,o)=>wordsHtml(g,o,k),has:k=>HHPhotos.words(k).trim(),tap:(k,h,o,eg)=>wordsTap(g,o,k,h,eg),def:(k,o)=>{const s=wordSpot(g,k);return fill(L(s.def,s.defEs),o);},real:!!window.HHPrintRun||document.body.dataset.page==="start",
   photo:(k,h,o)=>{const s=photoSpot(g,k),p=HHPhotos.get(k);return window.HHPrintRun?h:`<button type="button" class="ph-own" data-ph="${k}" aria-label="${esc(p?L("Move or change your photo","Mover o cambiar tu foto"):L("Add your photo","Agregar tu foto"))}: ${esc(spotName(s,o))}">${h}${p?"":`<span class="ph-chip">+ ${phChip(s)}</span>`}</button>`;}};
 /* a spot is often named after the question beside it, which the family may have changed */
-const spotName=(s,o)=>{const v=Object.assign({},o),W=k=>k&&window.HHPhotos?HHPhotos.words(k).trim():"";if(s.nq)v.NQ=W(s.nq)||plain(fill(L(s.q,s.qe),v));return W(s.qk)||plain(fill(L(s.name,s.nameEs),v));};
+const spotName=(s,o)=>{const v=Object.assign({},o),W=k=>k&&window.HHPhotos?HHPhotos.words(k).trim():"";if(s.nq)v.NQ=W(s.nq)||plain(fill(L(s.q,s.qe),v));return W(s.qk)||plain(fill(L(s.name,s.nameEs||s.name),v));};
 const phChip=s=>s.chip?L(s.chip,s.chipEs):L("Your photo","Tu foto");
 /* the photo page across from the title: the photo and a few words under it */
 function dedPage(g,o,base){const P=window.HHPhotos,own=P&&P.words("ded").trim(),pr=!!window.HHPrintRun,has=P&&P.get("ded");if(pr&&!has&&!own&&!wordSpot(g,"ded").keep)return `<div class="page"></div>`;
@@ -925,7 +925,7 @@ function book(el,g,given,opt){
   const BKS=!ES&&window.HHBook&&window.HHBooks&&HHBooks[g.id],orig=(window.HHGifts||[]).find(x=>x.id===g.id),B=opt&&opt.base!=null?opt.base:`${root}assets/books/${g.id}/`,M=opt&&opt.map||(h=>h);
   if(!opt&&BKS&&BKS.sampleSpreads&&orig&&g.sample===orig.sample){let cur=given;el.classList.remove("bedtime","night-book");
     const bk=HHBook.mount(el,{book:Object.assign({},BKS,{spreads:document.body.dataset.page==="start"&&(BKS.plan||BKS.trim)?BKS.spreads:BKS.spreads.slice(0,BKS.sampleSpreads)}),base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,cur),note:()=>artNote(g,vars(g,cur)),own:ownPages(g),style:LOOK,pick:BKS.pages&&BKS.styles?pickLook:null});
-    return {update(ng){cur=ng;bk.update();},title:()=>fill(BKS.title,vars(g,cur))};}
+    return {get index(){return bk.index;},go:(k,q)=>bk.go(k,q),edit:f=>bk.edit(f),update(ng){cur=ng;bk.update();},title:()=>fill(BKS.title,vars(g,cur))};}
   let i=0,SP=wholeBook(g,V(g,given)),n=SP.length;
   el.innerHTML=`<div class="spread" aria-live="polite"></div><div class="pager"><button type="button" data-p="-1">${L("Back","Atrás")}</button><span></span><button type="button" data-p="1">${L("Next","Siguiente")}</button></div><p class="notice"></p>`;
   const sp=el.querySelector(".spread"),lab=el.querySelector(".pager span"),[b,f]=el.querySelectorAll(".pager button"),note=el.querySelector(".notice");
@@ -968,7 +968,7 @@ function book(el,g,given,opt){
   el.onkeydown=e=>{if(e.key==="ArrowRight")turn(1,true);if(e.key==="ArrowLeft")turn(-1,true);};
   show();
   if(g.spots){const on=()=>{if(!sp.isConnected){document.removeEventListener("hh-photo",on);return;}show();};document.addEventListener("hh-photo",on);}
-  return {update(ng){now=ng;o=V(g,ng);SP=wholeBook(g,o);n=SP.length;P=n*2;if(i>=n){i=n-1;q=i*2;}show();if(rd)rd.draw();},title:()=>fill(g.sample.title,o)};
+  return {get index(){return i;},go(k){turn(one?k*2-q:k-i,true);},edit(f){const b=document.createElement("button");b.type="button";b.className="btn ghost page-edit";b.textContent=L("Change these pages","Cambiar estas páginas");b.onclick=()=>f(sp);(fb||el.querySelector(".pager")).after(b);},update(ng){now=ng;o=V(g,ng);SP=wholeBook(g,o);n=SP.length;P=n*2;if(i>=n){i=n-1;q=i*2;}show();if(rd)rd.draw();},title:()=>fill(g.sample.title,o)};
 }
 const img=(n,alt,cls,sm)=>`<img${cls?` class="${cls}"`:""} src="${root}assets/img/${n}${sm?"-sm":""}.webp" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 const pic=g=>g.photo?img(g.id,g.photo,"",true):fillSvg(art(g.card));
@@ -1685,6 +1685,24 @@ function askBox(o,g){const w=(g&&g.crowd?`We're making a real book for ${o.Honor
 const askMoney=(o,g)=>`<label class="split-tick"><input type="checkbox" id="split-ask"${SPL.ask?" checked":""}><span>Ask them to chip in too, in the same message</span></label>`;
 const teamAsk=(o,g)=>{const w=HHTeam.ask(o,g)+(SPL.ask?"\n\n"+splitWords(g,o,splitSum(g,o)):"");const off=HHTeam.offer(g),on=off.includes("team.html#");return off+`<details class="tl-self"${on?"":" open"}><summary><b>Or collect it yourself</b></summary><p>Send this to the ${HHTeam.say(g).all} chat, then put in what comes back.</p><p class="ask-msg">${esc(w).split("\n").join("<br>")}</p>${askMoney(o,g)}${sendBtns("",w,["Send it","Copy the message"])}</details>`;};
 const memQ=(o,g)=>g&&g.crowd?["What {Honoree} always got right","What we'd never have finished without {Honoree}","The day everybody still talks about","What {Honoree} would say about all this"]:L(["What {Loved} did for a living","How {Loved} fell in love","The trip everybody still talks about","What {Loved} cooked, and what {he} burned","Where {Loved} was happiest","What {Loved} would say about all this"],["En qué trabajaba {Loved}","Cómo se enamoró {Loved}","El viaje del que todos siguen hablando","Lo que cocinaba {Loved}, y lo que se le quemaba","Dónde era más feliz {Loved}","Qué diría {Loved} de todo esto"]);
+/* ---------- "Change these pages" (Jian, Dec 30: "Need a go back option to change photos and names etc on any page") ----------
+   everything the family can change on the pages that are open now, in one window, and the way back to the earlier steps. root = the open pages, back = [[name of the step, what to do]] */
+function pageEdit(g,given,root,back){const keys=[],add=k=>{if(k&&!keys.includes(k))keys.push(k);},team=!!g.team,o=V(g,given),pair=k=>{const m=team&&/^([fa])([1-9]\d*)$/.exec(k);return m?(m[1]==="a"?"an":"n")+m[2]:"";};
+  root.querySelectorAll("[data-ph],[data-ws],[data-who]").forEach(e=>add(e.dataset.who||e.dataset.ph||e.dataset.ws));
+  const word=(s,name)=>`<label class="fld"><span><b>${esc(name||spotName(s,o))}</b></span>${s.max>60?`<textarea data-wk="${s.k}" rows="${s.multi?6:2}" maxlength="${s.max}"></textarea>`:`<input type="text" data-wk="${s.k}"${team&&/^j\d/.test(s.k)?' data-digits inputmode="numeric"':""} maxlength="${s.max}" autocomplete="off">`}</label>`;
+  const done=new Set(),li=k=>{if(done.has(k))return "";done.add(k);const p=photoSpot(g,k),w=wordSpot(g,k);if(p){const n=pair(k)&&wordSpot(g,pair(k)),m=n&&k[0]==="f"?keys.filter(x=>!photoSpot(g,x)&&/^[a-z]+(\d+)$/.test(x)&&x!==n.k&&wordSpot(g,x)&&wordSpot(g,x).n===p.n):[];/* a player's own words stand with their photo */if(n)done.add(n.k);m.forEach(x=>done.add(x));return `<li><div class="pe-pic" data-pecard="${k}"></div>${n?word(n,"First name"):""}${m.map(x=>word(wordSpot(g,x))).join("")}</li>`;}return w?`<li>${word(w)}</li>`:"";};
+  /* photos with their names first, so that a player's name isn't asked for twice */
+  const list=[...keys.filter(k=>photoSpot(g,k)),...keys.filter(k=>!photoSpot(g,k))].map(li).join(""),d=document.createElement("dialog"),T=L("Change these pages","Cambiar estas páginas");d.className="ph-dlg pe-dlg";d.setAttribute("aria-label",T);
+  d.innerHTML=`<form method="dialog" class="ph-in"><header><b>${T}</b><button type="button" class="ph-x" data-a="close" aria-label="${L("Close","Cerrar")}">×</button></header>
+   ${list?`<ul class="pe-list">${list}</ul>`:`<p class="notice">${L("The pictures, names and choices on these pages are one step back.","Los dibujos, los nombres y las opciones de estas páginas están un paso atrás.")}</p>`}
+   ${back.length?`<div class="pe-back"><p>${L("Something else? Go back. Nothing you added gets lost.","¿Algo más? Regresa. No se pierde nada de lo que agregaste.")}</p><div>${back.map((b,i)=>`<button type="button" class="btn ghost" data-back="${i}">${esc(b[0])}</button>`).join("")}</div></div>`:""}
+   <footer><button type="button" class="btn" data-a="close">${L("Done","Listo")}</button></footer></form>`;
+  document.body.append(d);const ws=[...d.querySelectorAll("[data-wk]")],draw=()=>{if(!d.isConnected){document.removeEventListener("hh-photo",draw);return;}
+    d.querySelectorAll("[data-pecard]").forEach(c=>{const s=photoSpot(g,c.dataset.pecard),p=HHPhotos.get(s.k),name=pair(s.k)&&HHPhotos.words(pair(s.k)).trim()||spotName(s,o),h=`<button type="button" class="pe-im" data-ph="${s.k}" aria-label="${esc(`${p?L("Move or change the photo","Mover o cambiar la foto"):L("Add a photo","Agregar una foto")}: ${name}`)}" style="aspect-ratio:${s.ratio}">${p?`<img src="${esc(p.url)}" alt="">`:"<b>+</b>"}</button><div><b>${esc(name)}</b>${p&&p.level?`<small class="ph-say" data-level="${p.level}">${esc(p.level===1&&s.aim==="head"?L("A little soft in print","Un poco borrosa al imprimir"):p.text)}</small>`:""}<button type="button" class="btn ghost" data-phx="new" data-k="${s.k}">${p?L("Use another photo","Usar otra foto"):L("Add a photo","Agregar una foto")}</button></div>`;if(c._h!==h){c._h=h;c.innerHTML=h;}});
+    ws.forEach(w=>{if(document.activeElement!==w)w.value=HHPhotos.words(w.dataset.wk);const s=wordSpot(g,w.dataset.wk);w.placeholder=s.def?plain(fill(L(s.def,s.defEs||s.def),o)).slice(0,120):"";});};
+  if(window.HHPhotos){draw();document.addEventListener("hh-photo",draw);}d.tabIndex=-1;d.showModal();d.focus({preventScroll:true});const shut=()=>{if(d.open)d.close();d.remove();};
+  d.addEventListener("input",e=>{const w=e.target.dataset.wk;if(w)HHPhotos.setWords(wordSpot(g,w),e.target.value);});d.addEventListener("submit",e=>e.preventDefault());d.addEventListener("close",()=>d.remove());
+  d.addEventListener("click",e=>{if(e.target===d)return shut();const a=e.target.closest("[data-a]"),b=e.target.closest("[data-back]");if(a)shut();else if(b){shut();back[+b.dataset.back][1]();}});}
 function photoPanel(el,g,given){HHPhotos.book=g.id;LAST_GIVEN=given;
   /* every spot in story order: photos as cards, words as boxes to type in, with ours showing until they write their own */
   const li=s=>s.ratio?`<li data-card="${s.k}"></li>`:`<li class="ws-card"${s.by?` data-mem="${s.n}"`:""}><label class="fld"><span><b>${esc(L(s.name,s.nameEs))}</b><small>${esc(L(s.note,s.noteEs)||"")}</small></span><textarea id="ws-${s.k}" data-wk="${s.k}" rows="${s.multi?7:s.by?3:2}" maxlength="${s.max}"></textarea></label>${s.by?`<input type="text" data-wk="${s.by}" maxlength="40" autocomplete="off" aria-label="${L("Who wrote it","Quién lo escribió")}">`:""}${s.alts&&!s.of?`<div class="ws-alts" data-alts="${s.k}"></div>`:""}${s.qk?`<details class="ws-q"><summary>${s.tale?L("Ask something else","Preguntar otra cosa"):L("Change the question","Cambiar la pregunta")}</summary><input type="text" data-wk="${s.qk}" maxlength="${s.tale?60:80}" autocomplete="off" aria-label="${L("Your question","Tu pregunta")}"><div class="ws-more"></div></details>`:""}</li>`;
@@ -1754,7 +1772,7 @@ const tableKind=(()=>{const n=navigator,u=n.userAgent,ios=/iPad|iPhone|iPod/.tes
   return /Android/.test(u)&&!/Firefox|OculusBrowser|; wv\)/.test(u)?"android":"";})();
 const onTable=g=>!!tableKind&&TABLE.includes(g.id);
 document.addEventListener("click",e=>{if(!e.target.closest("[data-table]"))return;const id=document.body.dataset.gift,g=G.find(x=>x.id===id);if(!g)return;
-  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=12301558`,location.href).href,a=document.createElement("a");
+  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=12301656`,location.href).href,a=document.createElement("a");
   if(tableKind==="ios"){/* the picture inside the link is what makes Safari open the viewer at once; the size stays the book's own */a.rel="ar";a.href=file("usdz")+"#allowsContentScaling=0";a.append(document.createElement("img"));}
   else a.href=`intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(file("glb"))}&mode=ar_preferred&resizable=false&title=${encodeURIComponent(g.name)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href.split("#")[0]+"#size")};end;`;
   a.style.display="none";document.body.append(a);a.click();setTimeout(()=>a.remove(),2000);});
@@ -1764,7 +1782,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12301558`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12301656`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }
@@ -2886,6 +2904,9 @@ function start(){
   const row=(name,v,title,sub,add,cur)=>`<label class="pair-opt${cur===v?" on":""}"><input type="radio" name="${name}" value="${v}"${cur===v?" checked":""}><span><b>${title}</b>${sub?`<small>${sub}</small>`:""}</span><em>${add}</em></label>`;
   const payLink=()=>{const a=document.querySelector('#soon a[href*="thanks.html"]');if(a)a.href=`${root}thanks.html?`+new URLSearchParams(Object.assign({gift:g.id},Object.fromEntries(Object.entries(given).filter(([,v])=>String(v).trim()!=="")),ed==="heirloom"?{ed}:{},two!=="none"?{two}:{},awayFee()?{ship:"1"}:{},two==="hero"&&hero2.trim()?{hero2:hero2.trim()}:{},lunar?{edn:"lunar"}:{},lnyc?{cv:"lny"}:{},o18?{o18:"1"}:{},pat?{fav:pfav.join(","),pal:ppal}:{pp:"0"},wd?{wd}:{},AC_KEY[g.id]&&!ac?{ac:"0"}:{},ac&&acl.some(x=>x.trim())?{acl:acl.slice(0,acLetters(acWord(o()[AC_KEY[g.id]])).length).map(x=>x.replace(/\|/g," ").trim()).join("|")}:{},o18&&o18f.trim()?{o18f:o18f.trim()}:{},lnyc&&lwish.trim()?{lw:lwish.trim()}:{},rh?{}:{rh:"0"},ES?{lang:"es"}:{},bed?{bed:"1"}:{},bed&&gnames.trim()?{gn:gnames.trim()}:{},bed&&gpet.trim()?{gp:gpet.trim()}:{},from?{from}:{},from&&bded?{bded}:{},npOk(g)&&!np?{np:"0"}:{},np&&why.trim()?{why:why.trim()}:{},g.bulk&&fam?{fam:String(fam)}:{},xo.voice?{voice:"1"}:{},xo.bi?{bi:xlang}:{},xo.more?{more:"1"}:{},xo.wall?{wall:"1"}:{},xo.puzzle?{puzzle:"1"}:{},xo.cal?{cal:"1"}:{},bigOn()?{big:"1"}:{},g.artUp&&LOOK?{style:LOOK}:{}));};
   const go=k=>{step=Math.max(0,Math.min(steps.length-1,k));render();window.scrollTo(0,0);};
+  /* tap an earlier step to go back to it. Everything typed and every photo is still there */
+  bar.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(+b.dataset.go);});
+  const edit=root=>pageEdit(g,given,root,steps.slice(0,step).map((s,i)=>[ES?SN[s]:s,()=>go(i)]));
   const FREE=L("Free","Gratis");
   const fileNote=()=>ES?`${files.length} foto${files.length>1?"s":""} agregada${files.length>1?"s":""}.`:`${files.length} photo${files.length>1?"s":""} added.`;
   let lastTitle="";const bookTitle=()=>{const t=document.getElementById("st-title");return t&&t.textContent?t.textContent:g.name;};
@@ -2948,11 +2969,12 @@ function start(){
   const artPlan=n=>window.HHArtBook?HHArtBook.plan(n):{room:0};
   /* the book of their own art, in the look they picked: the same pages the print tool makes (assets/artbook.js) */
   const artBook=()=>HHArtBook.build(arts.map((a,i)=>{const P=placardOf(a,i,capCtx()),l=a.look||{};return {url:a.url,ar:a.ar,c:l.c1,c2:l.c2,title:P.title,line:P.line,said:P.said,note:P.note,words:a.cap&&a.cap.words};}),frontAt());
-  function showBook(){goOk();const el=document.getElementById("st-book"),t=document.getElementById("st-title");if(!el)return;
+  function showBook(){goOk();const el=document.getElementById("st-book"),t=document.getElementById("st-title");if(!el)return;/* back from an earlier step: the book opens where it was */const at=bk&&bk.index||0;
     el.classList.toggle("bedtime",bed);
-    if(full){bk=HHBook.mount(el,{book:wd?wdBook(BK,wd):BK,base:`${root}assets/books/${g.id}/`,vars:o,own:ownPages(g)});if(files.length)bk.photos(files);t.innerHTML=fill(BK.title,o());}
-    else if(g.artUp&&arts.length&&window.HHArtBook){const B=artBook(),n=arts.length;el.classList.remove("book");bk=HHBook.mount(el,{book:B,base:"",mood:g.id,vars:o,style:LOOK,pick:pickLook,note:()=>L(`Your preview, with your ${n===1?"piece":`${n} pieces`}: ${B.count} pages, as it prints.${openLine(n)}`,`Tu vista previa, con ${n===1?"tu dibujo":`tus ${n} dibujos`}: ${B.count} páginas, tal como se imprime.${openLine(n)}`)});t.innerHTML=fill(B.title,o());}
-    else{const gb0=gb();if(Q)el.className="book"+(bigOn()?" bigprint":"");bk=book(el,bed?bedGift(g,o(),gnames,gpet):isReady(g)||Q?Object.assign({},gb0,{mine:L("Your book, page for page. Tap Full screen to read it like the real thing.","Tu libro, página por página. Toca pantalla completa para leerlo como el de verdad.")}):gb0,given);t.innerHTML=bk.title();}
+    if(full){bk=HHBook.mount(el,{book:wd?wdBook(BK,wd):BK,base:`${root}assets/books/${g.id}/`,vars:o,own:ownPages(g),edit});if(files.length)bk.photos(files);t.innerHTML=fill(BK.title,o());}
+    else if(g.artUp&&arts.length&&window.HHArtBook){const B=artBook(),n=arts.length;el.classList.remove("book");bk=HHBook.mount(el,{book:B,base:"",mood:g.id,vars:o,edit,style:LOOK,pick:pickLook,note:()=>L(`Your preview, with your ${n===1?"piece":`${n} pieces`}: ${B.count} pages, as it prints.${openLine(n)}`,`Tu vista previa, con ${n===1?"tu dibujo":`tus ${n} dibujos`}: ${B.count} páginas, tal como se imprime.${openLine(n)}`)});t.innerHTML=fill(B.title,o());}
+    else{const gb0=gb();if(Q)el.className="book"+(bigOn()?" bigprint":"");bk=book(el,bed?bedGift(g,o(),gnames,gpet):isReady(g)||Q?Object.assign({},gb0,{mine:L("Your book, page for page. Tap Full screen to read it like the real thing.","Tu libro, página por página. Toca pantalla completa para leerlo como el de verdad.")}):gb0,given);bk.edit(edit);t.innerHTML=bk.title();}
+    if(at&&bk.go)bk.go(at,true);
     lastTitle=bookTitle();const cv=document.getElementById("lny-cv");if(cv)cv.innerHTML=lnyAnyCover(bookTitle(),"");}
   /* the group's share, kept in step with the order; the "ask the families" step uses the same numbers */
   const spNow=()=>({base:+(p1()+xt()+(g.bulk?0:ext())).toFixed(2),copies:g.bulk?fam:0}),spSet=n=>{fam=famClamp(n);checkout();};
@@ -3091,7 +3113,7 @@ function start(){
     document.addEventListener("hh-photo",()=>{const i=document.querySelector("#qk-photos .qk-in");if(!document.getElementById("st-names-list"))return;if(i&&i.innerHTML)i.innerHTML=photoGrid();soon();});}
   function render(){
     const name=steps[step];
-    bar.innerHTML=steps.map((s,i)=>`<li${i===step?' aria-current="step"':""}${i<step?' class="done"':""}><span>${i+1}</span>${esc(ES?SN[s]:s)}</li>`).join("");
+    bar.innerHTML=steps.map((s,i)=>`<li${i===step?' aria-current="step"':""}${i<step?' class="done"':""}>${i<step?`<button type="button" data-go="${i}" aria-label="${esc(L(`Go back to ${s}`,`Volver a ${SN[s]||s}`))}">`:""}<span>${i+1}</span>${esc(ES?SN[s]:s)}${i<step?"</button>":""}</li>`).join("");
     if(name==="One photo")gatherStep(body,g,list,GL);
     else if(name==="Names"&&Q)quickNames();
     else if(name==="Your book"&&Q)quickBook();

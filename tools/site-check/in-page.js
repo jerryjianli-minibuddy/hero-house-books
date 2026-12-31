@@ -19,7 +19,7 @@ window.HHQC = (() => {
     const over = document.documentElement.scrollWidth - vw;
     if (over > 1) { const w = all.filter(e => vis(e) && e.getBoundingClientRect().right > vw + .5 && getComputedStyle(e).position !== 'fixed').slice(0, 3).map(name); add('page slides sideways', `${over}px too wide: ${w.join(' | ')}`); }
     // one short word alone on the last line of a heading, label or button
-    for (const el of document.querySelectorAll('h1,h2,h3,.eyebrow,.btn,button,nav a')) { if (!vis(el) || inBook(el) || el.closest('.ws-alts,.ws-more') || el.children.length > 1 || el.querySelector('b,small,div')) continue;
+    for (const el of document.querySelectorAll('h1,h2,h3,.eyebrow,.btn,button,nav a')) { if (!vis(el) || inBook(el) || el.closest('.ws-alts,.ws-more,.st-steps') || el.children.length > 1 || el.querySelector('b,small,div')) continue;
       const l = lines(el); if (l.length < 2) continue; const last = l[l.length - 1], widest = Math.max(...l.map(x => x.right - x.left));
       if ((last.right - last.left) < widest * .15) add('one word left alone on a line', name(el));
       if (/^(A|BUTTON)$/.test(el.tagName) && l.length > 2) add('button text on three or more lines', name(el)); }

@@ -14,8 +14,10 @@ function thumb(im,f){const c=document.createElement("canvas"),n=c.width=c.height
 async function piece(im,f,name){const W=im.naturalWidth,H=im.naturalHeight,cx=f.x+.12*f.s*Math.sin(f.a),cy=f.y-.12*f.s*Math.cos(f.a),span=(z,m,n)=>{const s=Math.min(z,n);return [Math.round(Math.max(0,Math.min(n-s,m-s/2))),Math.round(s)];},[x,w]=span(3.8*f.s,cx,W),[y,h]=span(3.8*f.s,cy,H);
   const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,x,y,w,h,0,0,w,h);const b=await new Promise((ok,no)=>c.toBlob(v=>v?ok(v):no(new Error("piece")),"image/jpeg",.95));
   const s=Math.min(2.9*f.s,w,h),mid=(m,n)=>Math.max(0,Math.min(n-s,m-s/2));return {file:new File([b],name,{type:"image/jpeg"}),crop:{x:mid(cx-x,w)/w,y:mid(cy-y,h)/h,w:s/w,h:s/h,rot:0}};}
-/* printed points per inch of a head: the same sum HHPhotos.check makes. 2 = won't print well, 1 = a little soft */
-const level=(f,slot)=>{const p=2.9*f.s/slot.inch,l=slot.low||[130,200];return p<l[0]?2:p<l[1]?1:0;};
+/* what HHPhotos says about a head, too small or blurry: level 2 = won't print well, 1 = a little soft. A clearer photo counts instead */
+const level=(im,f,slot)=>{if(f.alt)return f.alt.level||0;if(f.lv===undefined){const W=im.naturalWidth,H=im.naturalHeight,s=Math.min(2.9*f.s,W,H),mid=(m,n)=>Math.max(0,Math.min(n-s,m-s/2)),v=HHPhotos.check(im,{x:mid(f.x,W)/W,y:mid(f.y,H)/H,w:s/W,h:s/H,rot:0},slot);f.lv=v.level;f.why=v.ppi<(slot.low||[130])[0]?"small":"blurry";}return f.lv;};
+/* f.who: 1, 2, 3 = a player on the list, 0 = the coach the book is for, "Name" = a new player, "@Name" = another coach, null = left out. f.co = this is a coach (Jian, Dec 30: "we need a differentiator between players and coaches") */
+const other=w=>typeof w==="string"&&w[0]==="@";
 
 async function open(q){if(last&&last.id===q.id)return show(q);choose(f=>start(q,f));}
 async function start(q,file){last={id:q.id,file,faces:null,at:0,own:false};show(q);}
@@ -23,28 +25,32 @@ function show(q){
   const st=last,d=document.createElement("dialog");d.className="ph-dlg tp-dlg";d.setAttribute("aria-label","Who is who in the team photo");
   d.innerHTML=`<form method="dialog" class="ph-in"><header><b>Who’s who?</b><button type="button" class="ph-x" data-a="close" aria-label="Close">×</button></header>
    <div class="tp-pic"><img alt="Your team photo"><div class="tp-marks"></div></div><p class="ph-help tp-help" aria-live="polite"></p>
-   <div class="tp-who" hidden><img alt=""><div class="tp-ask"><b></b><p class="ph-say" aria-live="polite"></p><div class="tp-names"></div><div class="tp-type"><input type="text" maxlength="24" autocomplete="off" aria-label="Another name" placeholder="Another name"><button type="button" class="btn ghost" data-a="type">Add</button></div></div></div>
+   <div class="tp-who" hidden><img alt=""><div class="tp-ask"><b></b><div class="tp-role" role="group" aria-label="Player or coach"><button type="button" data-role="0">Player</button><button type="button" data-role="1">Coach</button></div><p class="ph-say" aria-live="polite"></p><button type="button" class="linkish tp-new" data-a="new"></button><div class="tp-names"></div><div class="tp-type"><input type="text" maxlength="24" autocomplete="off" aria-label="Another name" placeholder="Another name"><button type="button" class="btn ghost" data-a="type">Add</button></div></div></div>
    ${q.pic?`<label class="tp-own" hidden><input type="checkbox"><span>Put the whole photo on the team page, too</span></label>`:""}
-   <footer><button type="button" class="btn ghost" data-a="other">Another photo</button><button type="button" class="btn" data-a="ok" disabled>Put them in the book</button></footer></form>`;
+   <footer><button type="button" class="btn ghost" data-a="other">Another photo</button><button type="button" class="btn" data-a="ok" disabled>Put them in</button></footer></form>`;
   document.body.append(d);d.tabIndex=-1;d.showModal();d.focus({preventScroll:true});
   const $=s=>d.querySelector(s),img=$(".tp-pic img"),marks=$(".tp-marks"),help=$(".tp-help"),who=$(".tp-who"),okb=$('[data-a="ok"]'),inp=$(".tp-type input"),own=$(".tp-own input");let im=null,busy=false;
   const here=()=>d.isConnected&&last===st,shut=()=>{if(d.open)d.close();d.remove();},names=()=>q.names().map((n,i)=>({n:i+1,name:n})),
-    of=w=>w==null?"":w===0?q.coach:typeof w==="string"?w:q.names()[w-1]||"";
+    of=w=>w==null?"":w===0?q.coach:other(w)?w.slice(1):typeof w==="string"?w:q.names()[w-1]||"";
   const next=()=>{const l=st.faces,n=l.length;for(let k=1;k<=n;k++){const i=(st.at+k)%n;if(l[i].who===undefined){st.at=i;return;}}};
   const draw=()=>{const l=st.faces,W=im.naturalWidth,H=im.naturalHeight,named=l.filter(f=>f.who!=null).length,open=l.filter(f=>f.who===undefined).length;
-    marks.innerHTML=l.map((f,i)=>`<button type="button" data-f="${i}" class="${i===st.at?"on":""}${f.who===null?" no":f.who===undefined?"":" yes"}" style="left:${(f.x/W*100).toFixed(2)}%;top:${(f.y/H*100).toFixed(2)}%;width:${(f.s*1.5/W*100).toFixed(2)}%" aria-label="Head ${i+1}${f.who===null?", left out":f.who===undefined?"":", "+esc(of(f.who))}" aria-pressed="${i===st.at}">${f.who!=null?`<span>${esc(of(f.who))}</span>`:""}</button>`).join("");
-    help.textContent=!l.length?"We couldn’t find a face in this one. Tap a face in the photo, or try another photo.":open?`${l.length} ${l.length===1?"head":"heads"} found. Tap the right name for each. Somebody missing? Tap their face in the photo.`:"That’s everybody. Tap a head to change its name.";
-    if(open&&l.filter(x=>level(x,q.slots(1))>1).length>l.length/2)help.textContent=`${l.length} heads found, but they’re small. If this photo came through a chat, ask for the original: it’s sharper. You can still tap the names.`;
-    const f=l[st.at];who.hidden=!f;if(f){if(!f.pic)f.pic=thumb(im,f);const i=who.querySelector("img");if(i.src!==f.pic)i.src=f.pic;who.querySelector("b").textContent=f.who===undefined?"Who’s this?":f.who===null?"Left out of the book":`This is ${of(f.who)}`;
-      const lv=f.who===null?0:level(f,q.slots(1)),say=who.querySelector(".ph-say");say.dataset.level=lv;say.textContent=lv>1?"Too small to print well.":"";
+    marks.innerHTML=l.map((f,i)=>`<button type="button" data-f="${i}" class="${i===st.at?"on":""}${f.co&&f.who!==null?" co":""}${f.who!==null&&level(im,f,q.slots(1))>1?" weak":""}${f.who===null?" no":f.who===undefined?"":" yes"}" style="left:${(f.x/W*100).toFixed(2)}%;top:${(f.y/H*100).toFixed(2)}%;width:${(f.s*1.5/W*100).toFixed(2)}%" aria-label="Head ${i+1}${f.who===null?", left out":f.who===undefined?"":", "+esc(of(f.who))}" aria-pressed="${i===st.at}">${f.who!=null?`<span>${esc(of(f.who))}</span>`:""}</button>`).join("");
+    help.textContent=!l.length?"We couldn’t find a face in this one. Tap a face in the photo, or try another photo.":open?`${l.length} ${l.length===1?"head":"heads"} found. Say who each one is. Somebody missing? Tap their face in the photo.`:"That’s everybody. Tap a head to change its name.";
+    if(open&&l.filter(x=>level(im,x,q.slots(1))>1&&x.why==="small").length>l.length/2)help.textContent=`${l.length} heads found, but they’re small. If this photo came through a chat, ask for the original: it’s sharper. You can still tap the names.`;
+    const f=l[st.at];who.hidden=!f;if(f){if(!f.pic)f.pic=thumb(im,f);const i=who.querySelector("img");if(i.src!==f.pic)i.src=f.pic;who.querySelector("b").textContent=f.who===undefined?"Who’s this?":f.who===null?"Left out of the book":`This is ${of(f.who)}`;who.querySelectorAll("[data-role]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.role==="1")===!!f.co)));
+      const lv=f.who===null?0:level(im,f,q.slots(1)),say=who.querySelector(".ph-say");say.dataset.level=lv>1?2:0;say.textContent=lv>1?f.alt?"This one isn’t clear enough either.":f.why==="small"?"Too small to print well.":"Too blurry to print well.":f.alt?"The clearer photo is in.":"";const nb=who.querySelector(".tp-new");nb.hidden=f.who===null;nb.textContent=f.alt?"Use another photo":"Not clear? Use a better photo";
       const taken=new Map(l.map((x,j)=>[x.who,j]).filter(x=>x[0]!=null&&x[1]!==st.at)),chip=(w,t)=>`<button type="button" data-w="${esc(w)}" aria-pressed="${f.who===w}">${esc(t)}</button>`;
-      $(".tp-names").innerHTML=names().filter(x=>x.name&&!taken.has(x.n)).map(x=>chip(x.n,x.name)).join("")+l.map((x,j)=>typeof x.who==="string"&&j===st.at?chip(x.who,x.who):"").join("")+(taken.has(0)?"":chip(0,q.coach))+`<button type="button" class="tp-skip" data-w="no" aria-pressed="${f.who===null}">Leave out</button>`;}
-    okb.disabled=!named;okb.textContent=named?`Put ${named===1?"1 head":named+" heads"} in the book`:"Put them in the book";
+      const mine=typeof f.who==="string"&&other(f.who)===!!f.co?chip(f.who,of(f.who)):"";inp.placeholder=f.co?"Another coach":"Another name";inp.setAttribute("aria-label",f.co?"Another coach’s name":"Another name");
+      $(".tp-names").innerHTML=(f.co?(taken.has(0)?"":chip(0,q.coach))+q.coaches().filter(x=>x&&"@"+x!==f.who&&!taken.has("@"+x)).map(x=>chip("@"+x,x)).join(""):names().filter(x=>x.name&&!taken.has(x.n)).map(x=>chip(x.n,x.name)).join(""))+mine+`<button type="button" class="tp-skip" data-w="no" aria-pressed="${f.who===null}">Leave out</button>`;}
+    okb.disabled=!named;okb.textContent=named?`Put ${named===1?"1 head":named+" heads"} in`:"Put them in";
     if(own){own.closest("label").hidden=!l.length;own.checked=st.own;}};
   const set=w=>{const l=st.faces,f=l[st.at];if(!f)return;const fresh=f.who===undefined;f.who=f.who===w?undefined:w;if(fresh)next();draw();if(matchMedia("(pointer:fine)").matches&&l[st.at].who===undefined)inp.focus({preventScroll:true});};
+  const no=t=>{const s=who.querySelector(".ph-say");s.dataset.level=1;s.textContent=t;};
   const type=()=>{const t=inp.value.replace(/\s+/g," ").trim();if(!t)return;const same=x=>x.toLowerCase()===t.toLowerCase(),i=q.names().findIndex(same),f=st.faces[st.at];if(!f)return;
-    if(st.faces.some(x=>x!==f&&(typeof x.who==="string"&&same(x.who)||i>=0&&x.who===i+1))){who.querySelector(".ph-say").dataset.level=1;who.querySelector(".ph-say").textContent=`${t} already has a head. Two of them? Add a last initial.`;return;}
-    const free=q.max-q.names().filter(Boolean).length-st.faces.filter(x=>x!==f&&typeof x.who==="string").length;if(i<0&&free<1){who.querySelector(".ph-say").dataset.level=1;who.querySelector(".ph-say").textContent=`The book holds ${q.max} players, and it’s full.`;return;}
+    if(f.co){if(st.faces.some(x=>x!==f&&(x.who===0&&same(q.coach)||other(x.who)&&same(x.who.slice(1)))))return no(`${t} already has a head.`);if(same(q.coach)){inp.value="";f.who=undefined;return set(0);}
+      const known=new Set([...q.coaches().filter(Boolean),...st.faces.filter(x=>x!==f&&other(x.who)).map(x=>x.who.slice(1))].map(x=>x.toLowerCase()));if(!known.has(t.toLowerCase())&&known.size>=q.coaches().length)return no(`The book has room for ${q.coach} and ${q.coaches().length} more coaches.`);inp.value="";f.who=undefined;return set("@"+t);}
+    if(st.faces.some(x=>x!==f&&(typeof x.who==="string"&&!other(x.who)&&same(x.who)||i>=0&&x.who===i+1))){who.querySelector(".ph-say").dataset.level=1;who.querySelector(".ph-say").textContent=`${t} already has a head. Two of them? Add a last initial.`;return;}
+    const free=q.max-q.names().filter(Boolean).length-st.faces.filter(x=>x!==f&&typeof x.who==="string"&&!other(x.who)).length;if(i<0&&free<1){who.querySelector(".ph-say").dataset.level=1;who.querySelector(".ph-say").textContent=`The book holds ${q.max} players, and it’s full.`;return;}
     inp.value="";f.who=undefined;set(i>=0?i+1:t);};
   async function look(){img.src="";okb.disabled=true;who.hidden=true;marks.innerHTML="";help.textContent="Opening your photo…";
     try{im=await HHPhotos.load(st.file);}catch(e){if(here())help.textContent="We couldn’t open that file. Try a JPEG or PNG photo.";return;}
@@ -59,13 +65,16 @@ function show(q){
     if(f){const i=st.faces.findIndex(g=>Math.hypot(g.x-f.x,g.y-f.y)<.6*f.s);if(i>=0){st.at=i;return draw();}}else if(z.length)f={x,y,s,a:0};else{help.textContent="No face there that we can see. Try the middle of a face, or another photo.";return;}
     st.faces.push(f);st.at=st.faces.length-1;draw();});
   $(".tp-names").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;const w=b.dataset.w;set(w==="no"?null:/^\d+$/.test(w)?+w:w);});
+  $(".tp-role").addEventListener("click",e=>{const b=e.target.closest("[data-role]"),f=st.faces&&st.faces[st.at];if(!b||!f)return;const co=b.dataset.role==="1";if(co===!!f.co&&f.who!==null)return;f.co=co;f.who=undefined;draw();});
+  /* one head that isn't clear: a photo of its own, fitted in the usual window */
+  const better=()=>{const f=st.faces[st.at];choose(file=>HHPhotos.fit(q.slots(f.co?"f0":1),file,p=>{f.alt={file:p.file,crop:p.crop,level:p.level};f.pic=p.url;if(here())draw();}));};
   inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();type();}});if(own)own.addEventListener("change",()=>{st.own=own.checked;});
   d.addEventListener("submit",e=>e.preventDefault());d.addEventListener("close",()=>d.remove());
-  d.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b||busy)return;const a=b.dataset.a;if(a==="close")shut();else if(a==="type")type();
+  d.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b||busy)return;const a=b.dataset.a;if(a==="close")shut();else if(a==="type")type();else if(a==="new")better();
     else if(a==="other")choose(f=>{shut();start(q,f);});
     else if(a==="ok"){busy=true;okb.disabled=true;help.textContent="Cutting out heads…";let bad=0,n=0;const soft=[];
-      for(const f of st.faces){if(f.who==null)continue;let w=f.who;if(typeof w==="string"){const t=w;w=q.place(t);if(!w)continue;f.who=w;}
-        try{const p=await piece(im,f,`team-photo-head-${++n}.jpg`);await HHPhotos.lay(q.slots(w),p.file,p.crop);if(level(f,q.slots(1))>1)soft.push(of(w));}catch(x){bad++;}}
+      for(const f of st.faces){if(f.who==null)continue;let w=f.who;if(other(w)){w=q.aide(w.slice(1));if(!w)continue;}else if(typeof w==="string"){const t=w;w=q.place(t);if(!w)continue;f.who=w;}
+        try{n++;const p=f.alt||await piece(im,f,`team-photo-head-${n}.jpg`);await HHPhotos.lay(q.slots(w),p.file,p.crop);if((HHPhotos.get(q.slots(w).k)||{}).level>1)soft.push(of(f.who));}catch(x){bad++;}}
       if(st.own&&q.pic&&own&&own.checked)try{await HHPhotos.place(q.pic,st.file);}catch(x){}
       shut();q.done(n-bad,soft);}});
   look();}

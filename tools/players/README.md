@@ -57,3 +57,10 @@ The third sheet (bodies 7 to 9, baseball 8 to 10) was prepared with `coach/playe
 - `assets/team-photo.js` (Jian, Dec 30): the button "Use one team photo" in the roster opens "Who's who?". `HHHeads.team` finds every face, the parent taps a name or types a new one, and each head becomes its own small photo in the player's spot. A head can be replaced later like any photo. Nothing leaves the browser.
 - Sharpness: a face needs about 145 photo points to print acceptably (`low:[75,125]` on the spot). An original phone photo of 12 kids has that, one sent through a chat often doesn't; the window says so.
 - Under a cap the arm color comes from cheeks and nose only. When a neighbor's shirt or cap touches the cap, the head stays in a round frame (`somebody behind` in `assets/heads.js`).
+- Every head is a player or a coach (Jian, Dec 30): the switch in the window. Up to three more coaches (`AIDES` in `assets/team.js`: `a1` to `a3` = photo, `an#` = name, `ha#` = cartoon head) stand in the back of the team picture, are named with the team and get a line to sign. They have no page of their own.
+- With more than one coach, `squad` spaces each row by itself: coaches and some kids in the back, the next row in the gaps. Books with one coach keep the old line-up. Look at 5, 10, 14 and 24 players after a change.
+- A head that is too small or blurry gets a red "!", and "Not clear? Use a better photo" swaps it right there. The spelling panel lists it again before checkout.
+
+## Change these pages (all books)
+
+- `pageEdit` in `assets/site.js`: the button under the book on the order page lists every photo and word on the open pages and leads back to the earlier steps. The steps at the top can be tapped too. Nothing is lost, and the book opens again where it was. A new way to mount a book there needs `edit` (`HHBook.mount(..,{edit})` or `bk.edit(edit)`).

@@ -851,7 +851,7 @@ function kidTrim(d,b,W,path){if(!d||!d.map||!path)return "";const R=d.map.split(
   /* where a sleeve goes up, the ends of long hair lay on the collar like two black tips: there the hair falls behind the shoulder. The line of the shirt from the neck to the drawn arm, in shares of the head */
   let fall="";{const stk=window.HHLine==="sticker",mid=(b[0]+b[2])/2,ew=b[2]-b[0],e=b[3]-b[1],P=loops.flat(),X=v=>((v/W-l)/cw).toFixed(4),Y=v=>((v-t)/ch).toFixed(4);for(const s of [-1,1]){const q=P.filter(v=>(v[0]-mid)*s>0),u=Math.min(...q.map(v=>(v[0]-mid)*s));if(!q.length||u>.32*ew)continue;
     const near=q.filter(v=>(v[0]-mid)*s<u+.03*ew),y=Math.max(Math.min(...near.map(v=>v[1])),b[3]-.09*e),z=b[3]+e;if(window.HHHigh&&d.jaw){/* the shirt reaches up to the chin (high:true): off along the jaw */const n1=Math.min(...near.map(v=>v[1])),low=n1>b[3]+.1*e/* the arm's layer begins at the strap, the collar is in the picture below */,x1=+X(mid+s*(low?.5:u/ew+.01)*ew),y1=+Y(low?b[3]-.08*e:n1),J=d.jaw.filter(v=>(v[0]-X(mid))*s>0&&(v[0]-x1)*s<0).sort((p,q)=>(p[0]-q[0])*s);if(J.length){fall+=`M${X(mid)} ${J[0][1]}`+J.map(v=>`L${v[0]} ${Math.max(v[1],y1)}`).join("")+`L${x1} ${y1}V${Y(z)}H${X(mid)}Z`;continue;}}
-    fall+=`M${X(mid+s*.13*ew)} ${Y(b[3]+(stk?.035:.085)*e)}L${X(mid+s*(u+.01*ew))} ${Y(y+(stk?-.02:.02)*e)}V${Y(z)}H${X(mid+s*.13*ew)}Z`;}}
+    fall+=`M${X(mid+s*.13*ew)} ${Y(b[3]+(stk?.035:.085)*e)}L${X(mid+s*(u+.01*ew))} ${Y(y+.02*e)}V${Y(z)}H${X(mid+s*.13*ew)}Z`;}}
   if(!fall&&!off.some(v=>v))return "";const cut=Uint8Array.from(off,(v,i)=>v||!(on[i]&&around(i,1,j=>head[j]))&&around(i,2,j=>off[j])?1:0),is=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&cut[y*w+x];
   /* one line around each piece, no squares side by side: their seams showed in print */
   const go={},add=(a,b)=>(go[a]=go[a]||[]).push(b);for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(is(x,y)){if(!is(x,y-1))add([x,y],[x+1,y]);if(!is(x+1,y))add([x+1,y],[x+1,y+1]);if(!is(x,y+1))add([x+1,y+1],[x,y+1]);if(!is(x-1,y))add([x,y+1],[x,y]);}
@@ -865,7 +865,7 @@ const kidFill=(d,b,W,path)=>{const [l,t,cw,ch]=kidSpot(d,b,W).match(/-?[\d.]+(?=
 /* long hair beside a raised arm falls behind the shoulder (kidTrim takes it off the shirt) and comes out again below the arm: the same head once more, behind the drawn child */
 const kidBack=(d,b,W,path)=>d&&d.rim?`<img src="${d.rim}" alt="">`:d&&d.src&&kidTrim(d,b,W,path)?`<img src="${d.src}" alt="">`:"";
 const KDEGG=`<svg viewBox="0 0 100 126" aria-hidden="true"><path class="e" d="M50 3C76 3 97 36 97 70c0 32-21 53-47 53S3 102 3 70C3 36 24 3 50 3Z"/><g class="c"><path d="M30 52h9l5-8h12l5 8h9a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V58a6 6 0 0 1 6-6Z"/><path class="p" d="M50 59v20M40 69h20"/></g></svg>`;
-function kidLay(g,p,base,o){if(!p.kid||p.kidFor&&(o||{})[p.kidFor[0]]!==p.kidFor[1])return ["",""];window.HHLine=g.sticker?"sticker":true;window.HHNeck=g.slim?.105:0;window.HHHigh=!!g.high;/* heads.js: an ink line around the head, like around everything drawn */const d=kidFace(g,base,p.hdAt),W=p.asp||(p.wide?2:1),b=p.kid,on=p.hdAt===undefined?"":p.hdAt,at=`data-kd="${b.join()}|${W}" data-on="${on}"`,pr=!!window.HHPrintRun;if(d&&d.wait)kidLater();
+function kidLay(g,p,base,o){if(!p.kid||p.kidFor&&(o||{})[p.kidFor[0]]!==p.kidFor[1])return ["",""];window.HHLine=g.sticker?"sticker":true;window.HHNeck=g.slim?.105:0;window.HHRound=!!g.round;window.HHHigh=!!g.high;/* heads.js: an ink line around the head, like around everything drawn */const d=kidFace(g,base,p.hdAt),W=p.asp||(p.wide?2:1),b=p.kid,on=p.hdAt===undefined?"":p.hdAt,at=`data-kd="${b.join()}|${W}" data-on="${on}"`,pr=!!window.HHPrintRun;if(d&&d.wait)kidLater();
   const inn=d&&d.src?kidFill(d,b,W,p.kidTop):KDEGG,cls=`kd-hd${p.kidUnder?" kd-under":""}${d&&d.src?"":" kd-open"}${d&&d.wait?" wait":""}`,st=`style="${kidSpot(d,b,W)}"`;
   /* the other half of a wide picture: only the skin, the head is across the fold */
   if(p.wide&&(p.wide==="l"?b[0]>=100:b[2]<=100))return [`<i class="kd-skin" ${d&&d.wait?at:""} style="${kidSkin(d,b,W)}"></i>`,""];
@@ -1787,7 +1787,7 @@ const tableKind=(()=>{const n=navigator,u=n.userAgent,ios=/iPad|iPhone|iPod/.tes
   return /Android/.test(u)&&!/Firefox|OculusBrowser|; wv\)/.test(u)?"android":"";})();
 const onTable=g=>!!tableKind&&TABLE.includes(g.id);
 document.addEventListener("click",e=>{if(!e.target.closest("[data-table]"))return;const id=document.body.dataset.gift,g=G.find(x=>x.id===id);if(!g)return;
-  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=12310723`,location.href).href,a=document.createElement("a");
+  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=12310929`,location.href).href,a=document.createElement("a");
   if(tableKind==="ios"){/* the picture inside the link is what makes Safari open the viewer at once; the size stays the book's own */a.rel="ar";a.href=file("usdz")+"#allowsContentScaling=0";a.append(document.createElement("img"));}
   else a.href=`intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(file("glb"))}&mode=ar_preferred&resizable=false&title=${encodeURIComponent(g.name)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href.split("#")[0]+"#size")};end;`;
   a.style.display="none";document.body.append(a);a.click();setTimeout(()=>a.remove(),2000);});
@@ -1797,7 +1797,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12310723`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=12310929`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* The big book at the top of the home page (Jian, Dec 28, 2026: "Why are the words still writing over the face? And why it says your team's face on this cover?").
    The home page sets the title of each cover itself, so a new cover in a book can leave an old one there. qc.mjs words never opened the home page.
-     node tools/qc/covers.mjs [--shots dir] [--fast]        exit code 2 = something is wrong
+     node tools/qc/covers.mjs [--shots dir] [--fast] [--day 2027-04-10 (the books of that day)]        exit code 2 = something is wrong
    For every book there, on two phones and a computer, with our name, a very short and a very long one, it stops when
      - the title or a small line lies on something drawn, can't be read, or leaves the cover or its badge,
      - a label stands on the cover that isn't in LABELS below,
@@ -10,7 +10,7 @@
    It uses a server of its own. Nothing is written into the repo. */
 import http from 'node:http';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {fileURLToPath} from 'node:url';import {createRequire} from 'node:module';
 import {gradeLines,WIDE,LOW} from './words-on-art.mjs';import {HOME,shoot} from '../mockup/home-covers.mjs';
-const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'),av=process.argv,shots=av.includes('--shots')&&av[av.indexOf('--shots')+1],fast=av.includes('--fast');
+const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'),av=process.argv,shots=av.includes('--shots')&&av[av.indexOf('--shots')+1],fast=av.includes('--fast'),DAY=av.includes('--day')&&av[av.indexOf('--day')+1];
 /* a label is fine only where the real book has a photo spot that shows our own picture, and where it covers nothing that matters */
 const LABELS={'grandpas-stories':['Your photo']};
 /* names on a drawn badge, looked at: they belong on the drawing */
@@ -28,7 +28,7 @@ const lines=()=>{const f=document.querySelector('.hs-book.mid .front'),P=f.getBo
   return {R,P:{x:P.left,y:P.top,r:P.right,b:P.bottom,w:P.width},title:(()=>{const t=f.querySelector('b').cloneNode(true);t.querySelectorAll('small').forEach(s=>s.remove());return t.textContent.replace(/\u2060/g,'');})()};};
 const flat=s=>s.replace(/[’‘']/g,"'").replace(/\s+/g,' ').trim().toLowerCase();
 for(const w of fast?[390]:[360,390,1300])for(const nm of ['','Al','Maximiliana-Ro']){
-  const p=await b.newPage({viewport:{width:w,height:w<700?844:860},deviceScaleFactor:2,reducedMotion:'reduce'});await p.goto(U+'/index.html');await p.waitForFunction(()=>{const s=document.getElementById('float-stage');return s&&s.hs&&document.getElementById('io-in');});
+  const p=await b.newPage({viewport:{width:w,height:w<700?844:860},deviceScaleFactor:2,reducedMotion:'reduce'});await p.goto(U+'/index.html'+(DAY?'?day='+DAY:''));await p.waitForFunction(()=>{const s=document.getElementById('float-stage');return s&&s.hs&&document.getElementById('io-in');});
   await p.addStyleTag({content:'.qc-nw .hs-book .front *{color:transparent!important;text-shadow:none!important}.qc-nw .hs-book .front :is(.io-nm::after,s,.io-slip,.hs-stick){visibility:hidden!important}.qc-nw .hs-book .front .io-nm::after{display:none!important}.hs-book .front s{display:none!important}'});
   if(nm){await p.fill('#io-in',nm);}await p.evaluate(()=>document.fonts.ready);
   const ids=await p.evaluate(()=>document.getElementById('float-stage').hs.items.map(i=>i.id));

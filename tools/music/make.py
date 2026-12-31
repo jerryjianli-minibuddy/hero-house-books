@@ -87,9 +87,12 @@ STYLE = {
   "stride": lambda d, v, r, f, b, k, w: [B(i, 1.2, r if i % 8 == 0 else f, .66) for i in range(0, d, 4)] + chop(range(2, d, 4), v, .8, .46),
   "tick": lambda d, v, r, f, b, k, w: [B(i, .8, r if i % 8 == 0 else f, .62) for i in range(0, d, 4)] + arp(d, [0, 2, 1, 2], v[:3], .42, ring=.7) + [hit(i, 76 if i % 4 == 0 else 77, .24) for i in range(0, d, 2)],
   "gallop": lambda d, v, r, f, b, k, w: [B(i, .9, r if i % 8 < 4 else f, .66) for i in range(0, d, 2)] + [x for i in range(0, d, 4) for x in [[i + 1, .6, n, .38, "chord"] for n in v[:2]] + [[i + 2, .9, n, .48, "chord"] for n in v[:3]] + [[i + 3, .6, n, .34, "chord"] for n in v[:2]]] + [hit(i, 41, .34) for i in range(0, d, 8)] + [hit(i, 54, .16) for i in range(2, d, 4)],
+  # clapping along: a bass that skips, strums between the beats, claps on two and four
+  "clap": lambda d, v, r, f, b, k, w: [B(i, l, n, .72) for i, l, n in ((0, 1.6, r), (3, .8, r), (4, 1.6, f), (7, .8, f)) if i < d] + chop([x for x in (1, 2, 5, 6) if x < d], v[:3], .8, .48)
+           + [hit(i, 39, .34) for i in range(2, d, 4)] + [hit(i, 54, .2 if i % 2 else .13) for i in range(d)] + [hit(i, 36, .34) for i in range(0, d, 4)],
   "tango": lambda d, v, r, f, b, k, w: [B(i, l, n, .72) for i, l, n in ((0, 2.4, r), (3, .8, v[0] - 12), (4, 1.6, f), (6, 1.6, r)) if i < d] + chop([x for x in (2, 6) if x < d], v[:3], .7, .5) + [hit(i, 54, .16) for i in (4,) if i < d],
 }
-CHORD = {"waltz-harp": "harp", "rock": "harp", "box": "celesta", "minuet": "harpsichord", "pick": "steel", "bossa": "nylon", "swing": "jazzguitar", "tiptoe": "pizz", "island": "nylon", "jig": "steel", "banjo": "banjo",
+CHORD = {"waltz-harp": "harp", "rock": "harp", "box": "celesta", "minuet": "harpsichord", "pick": "steel", "bossa": "nylon", "swing": "jazzguitar", "tiptoe": "pizz", "island": "nylon", "clap": "steel", "jig": "steel", "banjo": "banjo",
          "stride": "piano", "tick": "pizz", "gallop": "pizz", "tango": "nylon"}
 BASS = {"waltz-harp": "harp", "rock": "harp", "box": "harp", "roll": None, "minuet": "cello", "tiptoe": "pizz", "tick": "pizz", "stride": "piano", "gallop": "cello"}
 

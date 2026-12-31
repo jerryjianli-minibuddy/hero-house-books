@@ -17,9 +17,12 @@ async function use(book,slots){S.book=book;if(slots&&slots.length)S.slots=slots;
   await tx("readwrite",s=>{const c=s.openCursor();c.onsuccess=()=>{const x=c.result;if(!x)return;if(!x.value||Date.now()-x.value.t>KEEP)x.delete();x.continue();};});
   const v=await tx("readonly",s=>s.get(book));if(!v||S.book!==book)return;
   S.words=Object.assign(typeof v.words==="string"?(v.words?{ded:v.words}:{}):v.words||{},S.words);S.sealed=Object.assign({},v.sealed,S.sealed);
+  /* a spot the book no longer has: its photo moves to the spot that took over (was:"cover" on the coach's face), unless there is one already */
+  let moved=false;for(const s of slots||[])if(s.was&&v.pics[s.was]&&!(slots||[]).some(x=>x.k===s.was)){moved=true;const p=v.pics[s.was];delete v.pics[s.was];if(v.pics[s.k]||S.pics[s.k])continue;
+      try{const c=s.aim==="head"&&await aimHead(await load(p.file)).catch(()=>null);v.pics[s.k]=Object.assign({},p,c?{crop:c}:{});}catch(e){}if(S.book!==book)return;}
   for(const k in v.pics){if(S.pics[k])continue;try{const p=v.pics[k],im=await load(p.file),url=await cut(im,p.crop);if(S.book!==book)return;if(!S.pics[k])S.pics[k]={file:p.file,name:p.name,crop:p.crop,helper:p.helper,same:p.same,url,src:im.src};
       const s=(slots||[]).find(x=>x.k===k.replace(/^front-at-.*/,"front"));if(s){const v=check(im,p.crop,s);Object.assign(S.pics[k],{level:v.level,text:v.text});}}catch(e){}}
-  tell();for(const k of new Set(S.slots.map(s=>s.same).filter(Boolean)))if(S.pics[k]&&S.slots.some(s=>s.same===k&&!S.pics[s.k]))await share(k);}
+  if(moved)save();tell();for(const k of new Set(S.slots.map(s=>s.same).filter(Boolean)))if(S.pics[k]&&S.slots.some(s=>s.same===k&&!S.pics[s.k]))await share(k);}
 /* ---- the book helper (assets/advisor.js) shows many books on one page ---- */
 /* put this book's photos and words down and pick up another's */
 async function swap(book,slots){if(wait)await new Promise(r=>setTimeout(r,80));S.pics={};S.words={};S.sealed={};await use(book,slots);}

@@ -45,6 +45,7 @@ The third sheet (bodies 7 to 9, baseball 8 to 10) was prepared with `coach/playe
 
 ## Covers, and one face on many pages (Dec 28, 2026)
 
+- The cover is always the drawn one. There is no photo spot for the cover alone any more; a photo saved there earlier becomes the coach's head (`was:"cover"` on `f0`, `use` in `assets/photos.js`; Jian, Dec 30).
 - Front: the coach alone with a trophy (`em`, `ew`), a cloth banner with the title, confetti. No players (Jian, Dec 27). A tap there adds the coach's face ("Coach’s photo"). Back: the whole team under a second banner with the coach's own words. Both halves stand on one picture of the sport's place (`front`, `squad` with `half`).
 - The title page has the coach with open arms (`fm`, `fw`). Banner and confetti (`banner`, `confetti`, `confetti2` = only the upper pieces, for the back) take the team's color through a mask, like the shirts.
 - In print one place picture runs over the whole sheet. Printing needs it larger: `<place>-cover.webp`, 4200 px wide (enlarger in the project files, `pictures-daily/tools/enlarge.py`). A new sport needs one.

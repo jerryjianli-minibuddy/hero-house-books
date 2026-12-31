@@ -53,23 +53,27 @@ function tone(X,f){const S=f.s,l=[];for(const [dx,dy] of [[-.2,.1],[.2,.1],[-.15
 /* the cut piece with its paper edge. on = the points that stay, f = {x, y, s: size of the face}, b = half as wide as the jaw */
 async function paper(X,on,w,h,f,b,egg,colors,long){const S=f.s;
   /* along the jaw the edge gets thinner and is gone before the chin: a white line over the neck looked like a cut (Jian, Dec 25) */
-  const rim=(x,y)=>{const u=Math.abs(x-f.x)/b;if(white)return (I+(E-I)*Math.max(cl((f.y+.38*S-y)/(.12*S),0,1),cl((u-1.12)/.15,0,1)))/E;if(ink)return 1;return Math.max(cl(1-(y-f.y-(egg?.2:.02)*S)/(.2*S),0,1),cl((u-1.08)/.14,0,1));};
-  /* the birthday books are drawn with an ink line around everything: there the head has one too, all the way around, chin and hair (HHLine, set by site.js). Team books keep the paper edge. "sticker" (You're Welcome): a white edge outside the line, like around the drawn stickers; it ends before the collar */
-  const ink=!!window.HHLine,white=window.HHLine==="sticker",I=Math.max(1.5,.0125*S),C=ink?[52,38,32]:[253,250,243],E=white?I+.05*S:ink?I:Math.max(4,.033*S),P=Math.ceil(E)+3,W=w+2*P,H=h+2*P,big=new Uint8Array(W*H);for(let y=0;y<h;y++)for(let x=0;x<w;x++)big[(y+P)*W+x+P]=on[y*w+x];
+  const rim=(x,y)=>{const u=Math.abs(x-f.x)/b;if(ink)return 1;return Math.max(cl(1-(y-f.y-(egg?.2:.02)*S)/(.2*S),0,1),cl((u-1.08)/.14,0,1));};
+  /* the birthday books are drawn with an ink line around everything: there the head has one too, all the way around, chin and hair (HHLine, set by site.js). Team books keep the paper edge. "sticker" (You're Welcome): a white edge outside the line, like around the drawn stickers; site.js lays it behind the drawn body */
+  const ink=!!window.HHLine,white=window.HHLine==="sticker",white0=white,I=Math.max(1.5,.0125*S),C=ink?[52,38,32]:[253,250,243],E=white?I+.05*S:ink?I:Math.max(4,.033*S),P=Math.ceil(E)+3,W=w+2*P,H=h+2*P,big=new Uint8Array(W*H);for(let y=0;y<h;y++)for(let x=0;x<w;x++)big[(y+P)*W+x+P]=on[y*w+x];
   const out=far(big,W,H),inn=far(big.map(v=>1-v),W,H),src=X.getImageData(0,0,w,h).data;let x0=W,x1=0,y0=H,y1=0;
-  /* the paper edge needs room: in the small gap between the head and a pigtail there is none */
+  const E0=E;/* the paper edge needs room: in the small gap between the head and a pigtail there is none */
   const room=(()=>{const o=new Uint8Array(W*H),l=[],r=1.7*E;for(let i=0;i<W*H;i++)if((i<W||i>=W*(H-1)||i%W===0||i%W===W-1)&&!big[i]){o[i]=1;l.push(i);}for(let k=0;k<l.length;k++){const j=l[k],x=j%W;for(const q of [x?j-1:-1,x<W-1?j+1:-1,j-W,j+W])if(q>=0&&q<W*H&&!o[q]&&!big[q]&&(out[q]>r||k<0)){o[q]=1;l.push(q);}}const f=far(o,W,H);return f.map((v,i)=>v<=r+(big[i]?6:1.5)?1:0);})();
   /* a sticker is cut in one easy line: narrow bays between the hair and the cheek are white, not a sliver of the page */
   const bay=white&&(()=>{const f=far(big.map((v,i)=>v||out[i]<=2.4*E?0:1),W,H);return f.map(v=>v>1.4*E?1:0);})();
-  const draw=edge=>{const Q=sheet(W,H),D=Q.createImageData(W,H),o=D.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,d=big[i]?.5-inn[i]:out[i]-.5,e=room[i]?E*edge(x-P,y-P):0,a=bay&&bay[i]&&edge(x-P,y-P)>.9?1:cl(e-d+.5,0,1);if(!a)continue;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
+  /* in a hollow of the hair the line leaves a hair-thin gap to the hair: closed */
+  if(ink){const z=Math.max(2,Math.round(I*.8)),full=room.map((v,i)=>v||big[i]?1:0);for(let y=z;y<H-z;y++)for(let x=z;x<W-z;x++){const i=y*W+x;if(full[i])continue;for(const q of [1,W,W+1,W-1]){let a=0,b=0;for(let k=1;k<=z;k++){a=a||full[i+q*k];b=b||full[i-q*k];}if(a&&b){room[i]=1;break;}}}}
+  /* between two long locks the chin meets the neck without a line, or a short dash is left there */
+  if(long===2&&ink)for(let y=Math.round(f.y+.3*S)+P;y<Math.min(H,f.y+.59*S+P);y++)for(let x=Math.max(0,Math.round(f.x-.2*S)+P);x<=Math.min(W-1,f.x+.2*S+P);x++)if(!big[y*W+x])room[y*W+x]=0;
+  const draw=(edge,plain)=>{const E=plain?I:E0,white=!plain&&white0,Q=sheet(W,H),D=Q.createImageData(W,H),o=D.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,d=big[i]?.5-inn[i]:out[i]-.5,e=room[i]?E*edge(x-P,y-P):0,a=white&&bay[i]&&edge(x-P,y-P)>.9?1:cl(e-d+.5,0,1);if(!a)continue;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
     let [r,g,l]=C;if(white&&!big[i]){const t=cl(d-I+.5,0,1);r+=(255-r)*t;g+=(255-g)*t;l+=(255-l)*t;}const px=x-P,py=y-P;if(px>=0&&py>=0&&px<w&&py<h){const j=(py*w+px)*4,t=cl(-2*e/E-d+.5,0,1)*src[j+3]/255;r+=(src[j]-r)*t;g+=(src[j+1]-g)*t;l+=(src[j+2]-l)*t;}
     o[i*4]=r;o[i*4+1]=g;o[i*4+2]=l;o[i*4+3]=a*255;}Q.putImageData(D,0,0);return Q.canvas;};
   const save=c=>{const F=sheet(x1-x0+1,y1-y0+1);F.drawImage(c,-x0,-y0);return new Promise(r=>F.canvas.toBlob(v=>r(URL.createObjectURL(v)),"image/png"));};
   /* long hair lies on the sleeves: no edge there, or it wipes out the elbow. `back` has the edge all around, for hair that hangs behind the body */
-  const all=draw(rim),chin=f.y+.52*S,top=long&&!ink&&draw((x,y)=>rim(x,y)*cl(1-(y-chin+.16*S)/(.16*S),0,1)),nw=x1-x0+1,nh=y1-y0+1;
+  const all=draw(rim),/* a sticker: the white edge (rim) lies behind the drawn body, the head on top has only the ink line */line=white&&draw(()=>1,true),chin=f.y+.52*S,top=long&&!ink&&draw((x,y)=>rim(x,y)*cl(1-(y-chin+.16*S)/(.16*S),0,1)),nw=x1-x0+1,nh=y1-y0+1;
   /* a small map of long hair, 72 wide: site.js cuts off what a raised arm parts from the head */
   const mw=72,mh=Math.round(72*nh/nw),map=long&&Array.from({length:mh},(_,y)=>Array.from({length:mw},(_,x)=>{const i=Math.round(y0+(y+.5)/mh*nh)*W+Math.round(x0+(x+.5)/mw*nw);return big[i]||out[i]<=E*.8?1:0;}).join("")).join("|");
-  return {src:await save(top||all),...(top?{back:await save(all)}:{}),...(map?{map}:{}),r:nw/nh,chin:Math.min(1,(chin+P-y0)/nh),mid:(f.x+P-x0)/nw,tall:nh/S,egg:egg||"",...colors};}
+  return {src:await save(line||top||all),...(line?{rim:await save(all)}:{}),...(top?{back:await save(all)}:{}),...(map?{map}:{}),r:nw/nh,chin:Math.min(1,(chin+P-y0)/nh),mid:(f.x+P-x0)/nw,tall:nh/S,egg:egg||"",...colors};}
 /* the face in an egg: x, y its middle, k how tall */
 function egg(X,w,h,x,y,k,why,colors){const on=new Uint8Array(w*h);for(let v=0;v<h;v++){const q=HHPhotos.egg((v-y)/k+.5)*k;if(q>0)for(let u=Math.max(0,Math.ceil(x-q));u<Math.min(w,x+q);u++)on[v*w+u]=1;}
   const S=k*.96/1.44;return paper(X,on,w,h,{x,y:y+.48*k-.52*S,s:S},.3*S,why,colors);}
@@ -210,7 +214,7 @@ async function make(url){
   if(cutAll&&!weak.startsWith("not")){const e=Math.ceil(.03*T);let n=0;for(let x=e;x<N-e;x++){let y=0;while(y<brow&&!on[y*N+x])y++;if(y<brow&&(y<e||px[((y-e)*N+x)*4+3]<128))n++;}if(n>.3*T)cutoff=T;}
   if(cutoff>.42*T&&(cutAll?(weak="not all in the photo",false):true))return oval("not all in the photo");if(area<.5*T*T)return oval("face not clear");
   if(bd){let y=N-1;while(y>chin&&!on[y*N+Math.round(cx)])y--;const r=await paper(g,on,N,N,Object.assign({},f,{y:f.y}),b,"",colors);return Object.assign(r,{fit,weak});}
-  const lg=long&&(long[0]||long[1]),r=await paper(g,on,N,N,f,b,"",colors,lg);if(lg)r.up=Math.min(1,r.chin+.03);return Object.assign(r,{fit,weak});}
+  const lg=long&&(long[0]&&long[1]?2:long[0]||long[1]),r=await paper(g,on,N,N,f,b,"",colors,lg);if(lg)r.up=Math.min(1,r.chin+.03);return Object.assign(r,{fit,weak});}
 /* how a face measured from hairline to chin compares to the size everything else here is measured in */
 const SIZE=1.12;
 /* one after the other: the models take a second or two for each photo */

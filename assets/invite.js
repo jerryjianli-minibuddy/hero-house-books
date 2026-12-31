@@ -41,7 +41,7 @@ const pics={},pic=u=>pics[u]||(pics[u]=new Promise((ok,no)=>{const i=new Image()
 const logo=()=>pics.logo||(pics.logo=fetch(`${root}assets/logo/logo-stacked-color.svg`).then(r=>r.text()).then(t=>pic(URL.createObjectURL(new Blob([t.replace("<svg ",'<svg width="580" height="340" ')],{type:"image/svg+xml"})))).catch(()=>null));
 const fonts=f=>Promise.all([`700 100px "Bricolage Grotesque"`,`600 100px "${f}"`,`500 60px "Caveat"`,`400 50px "Source Serif 4"`,`600 50px "Source Serif 4"`].map(x=>document.fonts.load(x).catch(()=>0)));
 const heads=()=>window.HHHeads?Promise.resolve():pics.heads||(pics.heads=new Promise((ok,no)=>{const s=document.createElement("script");s.src=document.querySelector('script[src*="/site.js"]').src.replace("site.js","heads.js");s.onload=ok;s.onerror=()=>{delete pics.heads;s.remove();no(new Error("heads"));};document.head.append(s);}));
-async function face(g){window.HHLine=g.sticker?"sticker":true;const p=HHPhotos.get("front");if(!p)return H.tone(Object.assign({eg:true},g.face,{src:`${root}assets/books/${g.id}/${g.face.src}.webp`}));
+async function face(g){window.HHLine=g.sticker?"sticker":true;const p=HHPhotos.get("front");if(!p)return H.tone(Object.assign({eg:true},g.face,{src:`${root}assets/books/${g.id}/${g.face.src}.webp`},g.face.rim?{rim:`${root}assets/books/${g.id}/${g.face.rim}.webp`}:{}));
   await heads();window.HHLine=g.sticker?"sticker":true;return H.tone(await HHHeads.get(p.url));}
 /* the words in as few lines as fit, as big as they fit */
 function lines(x,t,font,w,h,most,least,lead,max){const words=t.split(/\s+/).filter(Boolean);for(let z=most;z>=least;z-=2){x.font=font(z);const l=[];for(const q of words){const n=l.length?l[l.length-1]+" "+q:q;if(l.length&&x.measureText(n).width<=w)l[l.length-1]=n;else l.push(q);}
@@ -50,13 +50,15 @@ function lines(x,t,font,w,h,most,least,lead,max){const words=t.split(/\s+/).filt
       if(l.length===2){const all=l.join(" ").split(" ");let best=l,b=Math.abs(x.measureText(l[0]).width-x.measureText(l[1]).width);for(let i=1;i<all.length;i++){const u=[all.slice(0,i).join(" "),all.slice(i).join(" ")],m=u.map(v=>x.measureText(v).width);if(Math.max(...m)<=w&&Math.abs(m[0]-m[1])<b){b=Math.abs(m[0]-m[1]);best=u;}}return {z,l:best};}
       return {z,l};}}return {z:least,l:[t]};}
 async function scene(x,g,d,a){const base=`${root}assets/books/${g.id}/`,p=Object.assign({},g.kids&&g.kids.cover,g.sample.spreads[0][0]),b=p.kid,down=Math.round((a.down||0)/100*W);
-  const [bg,top,hd]=await Promise.all([pic(base+"cover.webp"),p.kidTop?pic(base+"cover-top.webp"):null,pic(d.src)]);
+  const [bg,top,hd,rim]=await Promise.all([pic(base+"cover.webp"),p.kidTop?pic(base+"cover-top.webp"):null,pic(d.src),d.rim&&p.kidBk?pic(d.rim):null]);
   const c=document.createElement("canvas");c.width=c.height=W;const q=c.getContext("2d"),u=W/100;q.imageSmoothingQuality="high";
   /* the skin lies behind the drawing and shows through its holes: darker under the chin */
   q.fillStyle=d.tone||"#e9bb95";q.fillRect(0,0,W,W);
   if(d.neck){const n=(k,o)=>`rgba(${d.neck.map(v=>Math.round(v*k)).join()},${o})`,w=b[2]-b[0],h=b[3]-b[1];q.save();q.translate((b[0]+b[2])/2*u,(b[3]+h*.05)*u);q.scale(w*.62*u,h*.3*u);const r=q.createRadialGradient(0,0,0,0,0,1);r.addColorStop(.12,n(.7,1));r.addColorStop(.48,n(.88,1));r.addColorStop(1,d.tone);q.fillStyle=r;q.beginPath();q.arc(0,0,1,0,7);q.fill();q.restore();}
   q.drawImage(bg,0,0,W,W);
   const [l,t,w,h]=H.spot(d,b,1).match(/-?[\d.]+(?=%)/g).map(v=>v*u),s=H.fill(d,b,1,p.kidTop),nk=/<path fill="([^"]+)" d="([^"]+)"/.exec(s),cut=/clip-rule="evenodd" d="([^"]+)"/.exec(s);
+  /* a sticker: the white edge around the hair lies behind the drawn body */
+  if(rim){q.save();const m=new Path2D();for(const c of p.kidBk.split(";"))m.addPath(new Path2D("M"+c.replace(/%/g,"").split(",").join("L")+"Z"),new DOMMatrix([u,0,0,u,0,0]));q.clip(m);q.drawImage(rim,l,t,w,h);q.restore();}
   if(nk){q.save();q.translate(l,t);q.scale(w/100,h/100);q.fillStyle=nk[1];q.fill(new Path2D(nk[2]));q.restore();}
   q.save();if(cut){const m=new Path2D();m.addPath(new Path2D(cut[1]),new DOMMatrix([w,0,0,h,l,t]));q.clip(m,"evenodd");}q.drawImage(hd,l,t,w,h);q.restore();
   if(p.kidTop){q.save();q.scale(u,u);q.fillStyle=d.tone||"#e9bb95";q.fill(new Path2D(p.kidTop));q.restore();q.drawImage(top,0,0,W,W);}

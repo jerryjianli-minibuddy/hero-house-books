@@ -1,5 +1,6 @@
 // A gift without a photo, in a real browser against `npm run dev`: the giver on a phone, the parents on another phone. node test/browser3.mjs <pictures dir> [book] [desktop]
 import {createRequire} from 'module';import fs from 'fs';import path from 'path';
+import {fill} from './fill.mjs';
 const {chromium,devices}=createRequire(import.meta.url)('playwright'),out=process.argv[2]||'/tmp/shop-gift',G=process.argv[3]||'knock-knock',S=process.env.SHOP||'http://localhost:8787',root=path.join(import.meta.dirname,'../..');fs.mkdirSync(out,{recursive:true});
 import {execFileSync} from 'child_process';const big=out+'/face.jpg';execFileSync('convert',[path.join(root,'assets/img/home-grandma.webp'),'-resize','3000x3000','-quality','90',big]);
 let bad=0;const ok=(c,t)=>{console.log(c?'ok  ':'FAIL',t);if(!c)bad++;},how=process.argv[4]==='desktop'?{viewport:{width:1280,height:860}}:{...devices['iPhone 13']};
@@ -11,7 +12,7 @@ await p.locator('[data-st=next]').click();await p.waitForTimeout(700);await p.lo
 await p.locator('#st-miss [data-st=names]').click();await p.locator('#gl-by').fill('Aunt Rosa');ok(await p.locator('#st-names [data-k=Kid]').inputValue()==='Leo'&&/Aunt Rosa/.test(await p.locator('#gl-line').inputValue()),'nothing typed is lost');
 await p.locator('[data-st=next]').click();await p.waitForTimeout(700);ok(!await p.locator('#st-pick,#ph-panel,#xtra').count(),"nothing on the page asks for what the giver can't know");await p.shot('3-book');
 await p.locator('#st-ok').check();await p.locator('#st-go').click();await p.waitForSelector('.ck');await p.waitForTimeout(300);ok(/parents add the photo/.test(await p.locator('.ck-list').textContent()),'the order says who adds the photo');await p.shot('4-checkout');ok(await p.wide()<=0,'nothing slides sideways');
-await p.locator('#ck-ok').check();await p.locator('[data-ck=pay]').click();await p.locator('#demo').click();await p.waitForSelector('.side-acts');await p.shot('5-order');
+await fill(p);await p.locator('#ck-ok').check();await p.locator('[data-ck=pay]').click();await p.locator('#demo').click();await p.waitForSelector('.side-acts');await p.shot('5-order');
 const link=await p.locator('.side-acts').getAttribute('data-url');ok(/gift\.html#CB-/.test(link),'the link for the parents');
 /* the parents, on their own phone */
 const q=await person(),here=link.replace(/^https?:\/\/[^/]+/,S);await q.goto(here);await q.waitForSelector('#gl-start');await q.shot('6-parents');ok(!/\$\d/.test(await q.locator('body').innerText()),'no price on it');

@@ -12,8 +12,8 @@ export function readSend(list,total){
   const out=list.map(a=>{
     if(!a||typeof a!=='object'||!Number.isInteger(a.n)||a.n<1)stop(400,'Please check the extra addresses.');
     const r={n:a.n,name:tidy(a.name),line1:tidy(a.line1),line2:tidy(a.line2),city:tidy(a.city),state:tidy(a.state).toUpperCase(),zip:tidy(a.zip)};
-    if(!r.name||!r.line1||!r.city||['name','line1','line2','city'].some(k=>!str(r[k],80)))stop(400,'One of the extra addresses is missing its name, street or city.');
-    if(!STATES.includes(r.state)||!/^\d{5}(-\d{4})?$/.test(r.zip))stop(400,'Please check the state and ZIP code of the extra address.');
+    if(!r.name||!r.line1||!r.city||!str(r.name,80)||['line1','line2','city'].some(k=>!str(r[k],50)))stop(400,'An address is missing its name, street or city, or one line is over 50 letters.');
+    if(!STATES.includes(r.state)||!/^\d{5}(-\d{4})?$/.test(r.zip))stop(400,'Please check the state and ZIP code.');
     return r;});
   if(out.reduce((s,a)=>s+a.n,0)>total-1)stop(400,'At least one copy has to go to your own address.');
   return out;

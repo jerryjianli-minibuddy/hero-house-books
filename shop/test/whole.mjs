@@ -2,12 +2,13 @@
 // In three other windows: node test/pretend.mjs 8790, then npm run dev with .dev.vars that also has OWNER_KEY, STRIPE_KEY=sk_test_x, RPI_TEST_KEY="Basic dGVzdA==",
 // STRIPE_API and RPI_API=http://localhost:8790. Then: node test/whole.mjs <pictures dir>, with SHOP_KEY and OWNER_KEY in the environment
 import {createRequire} from 'module';import fs from 'fs';import path from 'path';import {spawnSync} from 'child_process';
+import {fill} from './fill.mjs';
 const {chromium,devices}=createRequire(import.meta.url)('playwright'),out=process.argv[2]||'/tmp/whole',S='http://localhost:8787',M='http://localhost:8790',root=path.join(import.meta.dirname,'../..');fs.mkdirSync(out,{recursive:true});
 const b=await chromium.launch(),errs=[],win=async o=>{const c=await b.newContext(o);await c.route(/fonts\.g/,r=>r.abort());const p=await c.newPage();p.setDefaultTimeout(20000);p.on('pageerror',e=>errs.push(e.message));return p;},say=(...a)=>console.log(...a);
 const p=await win(devices['iPhone 13']),shot=(q,n)=>q.screenshot({path:`${out}/${n}.png`,fullPage:true});
 await p.goto(S+'/start.html?gift=goat-reason');for(const [k,v] of [['Kid','Theodora']])await p.locator(`#st-names [data-k="${k}"]`).first().fill(v);await p.locator('.st-nav [data-st=next]').first().click();await p.waitForTimeout(500);
 if(await p.locator('#rh-file').count()){await p.setInputFiles('#rh-file',path.join(root,'tools/artfix/samples/messy-00.jpg'));await p.locator('.ph-dlg [data-a=ok]').click();await p.waitForTimeout(800);}
-await p.locator('#st-ok').check();await p.locator('#st-go').click();await p.waitForSelector('.ck');await p.locator('#ck-ok').check();await p.locator('[data-ck=pay]').click();
+await p.locator('#st-ok').check();await p.locator('#st-go').click();await p.waitForSelector('.ck');await fill(p);await shot(p,'0-cart');await p.locator('#ck-ok').check();await p.locator('[data-ck=pay]').click();
 await p.waitForSelector('.od-steps',{timeout:60000});await shot(p,'1-paid');const id=/CB-\w{8}/.exec(await p.locator('#order').textContent())[0];say('paid at the pretend Stripe:',id,p.url());
 const run=(...a)=>{const r=spawnSync('node',[path.join(root,'shop/orders.mjs'),a[0],id,out+'/orders',...a.slice(1)],{encoding:'utf8',env:{...process.env,SHOP_URL:S}});say(a[0],r.status,(r.stdout+r.stderr).trim().split('\n').slice(-4).join(' | '));return r.status;};
 run('pull');run('make');if(run('proof'))run('proof','--looked');
@@ -20,5 +21,12 @@ const sent=(await (await fetch(M+'/seen')).json())[id+'-1-1t'];say('the printer 
 for(const u of Object.values(sent.body.orderItems[0].product)){const r=await fetch(u),x=Buffer.from(await r.arrayBuffer());say('file',r.status,x.length,x.subarray(0,5).toString());}
 await fetch(`${M}/move/${id}-1-1t/SHIPPED`);await j.locator('[data-ask]').click();await j.waitForFunction(()=>/Shipped\./.test(document.querySelector('.notice').textContent));await shot(j,'9-shipped');
 await p.reload();await p.waitForSelector('.od-steps');await shot(p,'10-customer');
+/* the customer finds the order again without the link */
+const q=await win(devices['iPhone 13']);await q.goto(S+'/order.html');await shot(q,'10b-find');await q.fill('[name=id]',id);await q.fill('[name=email]','ann@example.com');await q.locator('#order form button').click();await q.waitForSelector('.od-steps');say('found it with number and email');
+/* part of the money back, the box once more, the report, a pause */
+await j.locator('summary',{hasText:'Refund'}).click();await j.locator('[data-refund] [name=kind]').selectOption('books');await j.fill('[data-refund] [name=amount]','10.00');await j.locator('[data-refund] button').click();await j.waitForFunction(()=>/Refund \$10\./.test(document.querySelector('[data-refund] button').textContent));await shot(j,'12-refund');await j.locator('[data-refund] button').click();await j.waitForFunction(()=>/goes back/.test(document.querySelector('.ck-say').textContent));
+await j.locator('summary',{hasText:'Send this box again'}).click();await j.fill('[data-again] [name=why]','Lost in the mail');await j.locator('[data-again] button').click();await j.waitForFunction(()=>/see the price/.test(document.querySelector('.ck-say').textContent));await j.locator('[data-price]').click();await j.locator('[data-send]').waitFor();await shot(j,'13-again');await j.locator('[data-send]').click();await j.waitForFunction(()=>!document.querySelector('[data-send]'));say('again:',Object.keys(await (await fetch(M+'/seen')).json()).join(' '));
+await j.goto(S+'/orders.html');await j.locator('[data-money]').waitFor();await shot(j,'14-needs-you');await j.locator('[data-money]').click();await j.waitForSelector('#span');await shot(j,'15-report');const [dl]=await Promise.all([j.waitForEvent('download'),j.locator('[data-csv]').click()]);say(dl.suggestedFilename(),'\n'+fs.readFileSync(await dl.path(),'utf8'));
+await j.locator('[data-back]').click();await j.locator('[data-switch]').click();await shot(j,'16-pause');await j.locator('#pz .btn').click();await j.waitForFunction(()=>/The shop is paused/.test(document.body.textContent));say('paused:',JSON.stringify(await (await fetch(S+'/api/shop')).json()));await j.locator('[data-switch]').click();await j.locator('#pz .btn').click();await j.locator('[data-money]').waitFor();
 const k=await win({viewport:{width:1280,height:900}});await k.context().addCookies(await j.context().cookies());await k.goto(S+'/orders.html');await k.locator('[data-open]').first().waitFor();await shot(k,'11-computer');
 say('errors',JSON.stringify(errs));await b.close();

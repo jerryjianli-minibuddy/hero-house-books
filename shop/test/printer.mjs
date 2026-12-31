@@ -8,7 +8,7 @@ const make=async vars=>{const mf=new Miniflare(convertV4MiniflareOptions({module
   const call=async(m,p,{body,key,cookie,h}={})=>{const r=await mf.dispatchFetch(SITE+'/api/'+p,{method:m,headers:{...(key?{authorization:'Bearer '+key}:{}),...(cookie?{cookie}:{}),...h},body:body===undefined?undefined:body instanceof Uint8Array||typeof body==='string'?body:JSON.stringify(body)});const t=Buffer.from(await r.arrayBuffer());let j=null;try{j=JSON.parse(t.toString());}catch{}return {s:r.status,j,t:t.toString(),c:r.headers.get('set-cookie')||''};};
   const cron=async()=>{const w=await mf.getWorker();await w.scheduled({cron:'17 9 * * *'});};
   return {mf,db,call,cron};};
-const order={adult:true,files:[],items:[{book:'keys-asleep',title:'Nora book',lang:'en',copies:2,answers:{Kid:'Nora'},send:[{n:1,name:'Grandma',line1:'2 Oak Ave',line2:'',city:'Reno',state:'NV',zip:'89501'}]}]};
+const order={adult:true,to:{name:'Ann Lee',line1:'1 Main St',line2:'',city:'Fresno',state:'CA',zip:'93650'},files:[],items:[{book:'keys-asleep',title:'Nora book',lang:'en',copies:2,answers:{Kid:'Nora'},send:[{n:1,name:'Grandma',line1:'2 Oak Ave',line2:'',city:'Reno',state:'NV',zip:'89501'}]}]};
 const {mf,db,call,cron}=await make({STRIPE_KEY:'sk_test_1',RPI_TEST_KEY:'Basic dGVzdA==',RPI_KEY:'Basic LIVE',OWNER_KEY:PASS}),ak='admin-key';
 const start=async()=>{await db.prepare("UPDATE orders SET who='x'").run();const o=(await call('POST','orders',{body:order})).j;return {...o,A:'orders/'+o.id,B:'admin/'+o.id};},sess=()=>Object.values(state.sessions).at(-1),pay=()=>Object.assign(sess(),{status:'complete',payment_status:'paid'});
 /* ---- Stripe's sandbox in the demo shop ---- */
@@ -27,6 +27,7 @@ ok((await call('POST',o.A+'/pay',{key:o.token})).s===409,'no second payment');
  const gone=await start();await call('POST',gone.A+'/pay',{key:gone.token});sess().status='expired';await db.prepare('UPDATE orders SET created=created-4*864e5,updated=updated-2*864e5 WHERE id=?').bind(gone.id).run();
  await cron();const st=async id=>(await db.prepare('SELECT status FROM orders WHERE id=?').bind(id).first())?.status;ok(await st(w.id)==='paid','the daily job finds a forgotten payment');ok(await st(open.id)==='draft','an open payment page keeps its order');ok(!await st(gone.id),'an expired one goes');
  state.sessions.cs_test_x={...sess(),id:'cs_test_x',client_reference_id:o.id,payment_status:'paid',amount_subtotal:6998,payment_intent:'pi_x'};state.events.evt_2={id:'evt_2',type:'checkout.session.completed',data:{object:{id:'cs_test_x'}}};await call('POST','stripe/hook',{body:{id:'evt_2'}});await call('POST','stripe/hook',{body:{id:'evt_2'}});
+ state.refunds.push({id:'re_5',payment_intent:(await db.prepare('SELECT payment FROM orders WHERE id=?').bind(o.id).first()).payment,amount:500,status:'succeeded',created:Math.floor(Date.now()/1000),metadata:{}});
  state.events.evt_3={id:'evt_3',type:'charge.refunded',data:{object:{refunded:false,amount_refunded:500,payment_intent:(await db.prepare('SELECT payment FROM orders WHERE id=?').bind(o.id).first()).payment}}};await call('POST','stripe/hook',{body:{id:'evt_3'}});
  const log=(await call('GET',o.B,{key:ak})).j.log.map(l=>l.what);ok(log.filter(x=>x.startsWith('paid a second time')).length===1,'a double payment is noted once '+log);ok(log.some(x=>x.includes('$5.00')),'a part refund is noted');}
 /* ---- the owner's door ---- */
@@ -62,7 +63,7 @@ ok((await call('POST',hookOf(ids[0]).replace(/key=./,'key=z'),{body:{}})).s===40
 q=(await S(J,'/price')).j;ok(q.boxes.length===1,'only the refused box goes again');ok((await S(J,'/send',{total:q.total})).s===200&&Object.keys(state.orders).length===3,'sent again');
 const id3=Object.keys(state.orders).at(-1);ok((await S(K,'/cancel',{})).s===403,"a script can't cancel");
 state.orders[ids[1]].status='SHIPPED';await call('POST',hookOf(ids[1]),{body:{}});ok((await call('GET',o.A,{key:o.token})).j.status==='printing','one box of two shipped');
-state.orders[id3].status='SHIPPED';await cron();r=(await call('GET',o.A,{key:o.token})).j;ok(r.status==='shipped'&&r.tracking.split('\n').length===2,'shipped, found by the daily job '+r.tracking);ok(!(await (await mf.getR2Bucket('FILES')).list({prefix:o.id+'/print/'})).objects.length,'print files gone');
+state.orders[id3].status='SHIPPED';await cron();r=(await call('GET',o.A,{key:o.token})).j;ok(r.status==='shipped'&&r.tracking.split('\n').length===2,'shipped, found by the daily job '+r.tracking);ok((await (await mf.getR2Bucket('FILES')).list({prefix:o.id+'/print/'})).objects.length===2,'print files kept for a second copy');
 /* signing out, wrong passwords */
 await call('POST','owner/out',{cookie});ok((await call('GET','admin',{cookie})).s===401,'signed out');let s;for(let i=0;i<9;i++)s=(await call('POST','owner/in',{body:{key:'x'+i}})).s;ok(s===429&&(await call('POST','owner/in',{body:{key:PASS}})).s===429,'guessing is stopped');ok((await call('POST','owner/in',{body:{key:PASS},h:{'cf-connecting-ip':'8.8.8.8'}})).s===200,'but not for Jian elsewhere');
 await mf.dispose();

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Test: the book that opens as you scroll | Chimney Books</title>
+<meta name="theme-color" content="#c9dccf">
+<!-- A test page (Jian, Dec 31, 2026). Nothing links here, and the shop build leaves the tools folder out. How it works: README.md -->
+<link rel="icon" href="../../assets/logo/favicon.svg">
+<link rel="preload" as="image" href="cover.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#c9dccf;--ink:#16403c;--brand:#1d5550;--paper:#fffdf6}
+*{box-sizing:border-box}
+html{background:var(--sage)}
+body{margin:0;color:var(--ink);font:400 17px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.run{height:calc(100svh*var(--len,5.8))}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(120% 80% at 50% 35%,#dbe9df,var(--sage) 62%,#bcd3c4)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.logo{position:absolute;z-index:3;left:clamp(18px,4vw,48px);top:clamp(14px,2.4vh,28px)}
+.logo img{display:block;height:34px;width:auto}
+.head{position:absolute;z-index:2;left:0;right:0;top:clamp(62px,10.5svh,96px);padding:0 22px;text-align:center}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(29px,8.3vw,37px)}
+h1 em{font-style:normal;white-space:nowrap}
+.name{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:var(--paper);border-radius:999px;padding:5px 8px 5px 20px;box-shadow:0 1px 0 rgba(22,64,60,.12),0 8px 24px -14px rgba(22,64,60,.5)}
+.name span{font-size:15px;font-weight:600;white-space:nowrap}
+.name input{font:600 17px/1 Inter,sans-serif;color:var(--ink);width:8.2em;height:44px;border:0;border-radius:999px;background:#eaf2ec;padding:0 16px}
+.name input::placeholder{color:#55736d;font-weight:400;opacity:1}
+.name:focus-within{outline:3px solid var(--brand);outline-offset:2px}.name input:focus{outline:0}
+.hint{position:absolute;z-index:2;left:0;right:0;bottom:clamp(12px,2.6svh,26px);text-align:center;font-size:15px;font-weight:600;margin:0}
+.hint svg{display:block;margin:3px auto 0;animation:nod 1.8s ease-in-out infinite}
+@keyframes nod{50%{transform:translateY(5px)}}
+.cap{position:absolute;z-index:2;left:0;right:0;bottom:clamp(48px,11svh,110px);margin:0 auto;padding:0 28px;max-width:640px;text-align:center;font:500 clamp(23px,6.2vw,34px)/1.15 Fraunces,Georgia,serif;letter-spacing:-.015em;text-wrap:balance}
+.end{position:absolute;z-index:3;left:0;right:0;bottom:clamp(20px,4svh,44px);padding:0 22px;text-align:center}
+h2{font-size:clamp(28px,7.6vw,46px);overflow-wrap:anywhere}
+.go{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;align-items:center;margin:16px 0 12px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 24px;border-radius:999px;background:var(--brand);color:#fff;font-weight:600;text-decoration:none;transition:transform .16s ease-out,background .16s}
+.btn:active{transform:scale(.97)}@media(hover:hover){.btn:hover{background:#174640}}
+.lnk{color:var(--ink);font-weight:600;padding:12px 4px;text-underline-offset:4px}
+a:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.end p{margin:0 auto;font-size:15px;max-width:36em}
+.fade{opacity:0;visibility:hidden}
+@media(min-width:900px),(min-aspect-ratio:5/4){
+ .head{right:auto;left:clamp(28px,7vw,120px);width:min(42vw,600px);top:50%;transform:translateY(-50%);text-align:left;padding:0}
+ h1{font-size:clamp(28px,4.9vw,74px)}.name{margin-top:clamp(12px,3.4svh,30px)}
+ .cap{bottom:5svh;max-width:none}
+}
+@media(min-width:900px){.logo img{height:40px}}
+/* a phone held sideways: the open book left, the words right */
+@media(min-aspect-ratio:5/4) and (max-height:519px){.end{left:51%;bottom:auto;top:50%;transform:translateY(-50%)}.end p{font-size:14px}h2{font-size:26px}.cap{bottom:8px;font-size:20px}.hint svg{display:none}}
+@media(max-height:620px) and (max-aspect-ratio:5/4){.hint svg{display:none}h1{font-size:26px}.name{margin-top:10px}}
+/* without WebGL: the cover, and the way to the book */
+.flat .run{height:auto}.flat .stage{position:relative;height:auto;padding:96px 0 40px}.flat .stage>*{position:static;transform:none;margin-left:auto;margin-right:auto;text-align:center}.flat .fade{opacity:1!important;visibility:visible!important}.flat canvas{width:min(72vw,420px);height:auto;margin:28px auto;box-shadow:0 24px 40px -20px rgba(22,64,60,.6)}.flat :is(.hint,.cap){display:none}
+@media(prefers-reduced-motion:reduce){.hint svg{animation:none}}
+</style>
+</head>
+<body>
+<main class="run" id="run"><div class="stage" id="stage">
+ <canvas id="gl" role="img" aria-label="A hardcover children's book that opens and turns its pages as you scroll"></canvas>
+ <a class="logo" href="../../index.html"><img src="../../assets/logo/logo-color.svg" alt="Chimney Books" width="150" height="34"></a>
+ <div class="head" id="head"><h1>Personalized books that star the people <em>you love.</em></h1>
+  <label class="name"><span>Their name</span><input id="kid" type="text" maxlength="24" placeholder="Leo" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label></div>
+ <p class="hint" id="hint">Scroll to open the book<svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l9 8 9-8"/></svg></p>
+ <p class="cap fade" data-at="2.05,2.75">It knows who it belongs to.</p>
+ <p class="cap fade" data-at="3.4,4.9">Their name runs through the whole story.</p>
+ <p class="cap fade" data-at="6.75,7.75">One photo of their face puts them in the pictures.</p>
+ <div class="end fade" id="end"><h2>It’s <span data-kid>Leo</span>’s book now.</h2>
+  <div class="go"><a class="btn" id="go" href="../../start.html?gift=knock-knock">Make this book</a><a class="lnk" href="../../gifts/knock-knock.html">About this book</a></div>
+  <p>Hardcover, $39.99. This one is for turning five, and there's one for every birthday from 1 to 10. The boy in the photo is made up.</p></div>
+</div></main>
+<script src="opening.js"></script>
+</body></html>

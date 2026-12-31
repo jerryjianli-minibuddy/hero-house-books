@@ -6,7 +6,7 @@
      ?part=interior|cover [&lang=es] [&w=19&h=10.25&spine=.25] [&check=1 trim and safety lines] -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=12281812"><link rel="stylesheet" href="../../assets/cover.css?v=12281812">
+<link rel="stylesheet" href="../../assets/style.css?v=12301625"><link rel="stylesheet" href="../../assets/cover.css?v=12301625">
 <style>
 @page{margin:0}
 /* the site hides everything but its gift card when printing */
@@ -60,8 +60,9 @@ body>:not(#out){display:none!important}
 .ppg.chalk-book .spread .page.x-log{background:#f6eedb;color:#2b2a26}.ppg.chalk-book .spread .page.x-log h4{color:#a8352a}
 .check .ppg::after{content:"";position:absolute;inset:.125in;outline:1px solid red;box-shadow:inset 0 0 0 .5in rgba(47,111,214,.14);pointer-events:none}
 .check .cv .board{position:absolute;outline:1px dashed red}
+/* the name page lies across from the message: one paper */.ppg .spread .page.page.x-own.x-own{background:#f8f3e7}/* the four books with the biggest words: a long name stays in one piece */.ppg:is(.bk-everybodys-nose,.bk-wave,.bk-good-dad,.bk-disappear) .spread .page.os-ded p{font-size:1.05em}.ppg .spread .page.x-own.on-light :is(h4,p),.ppg .spread .page.x-own.on-light .hear{color:#3a4152!important}.ppg .spread .page.x-own.on-light :is(.nm,.yr){color:#1d4f7c!important}
 </style></head><body><div id="out"></div>
-<script src="../../assets/art.js?v=12281812"></script><script src="../../assets/gifts.js?v=12281812"></script><script src="../../assets/es.js?v=12281812"></script><script src="../../assets/photos.js?v=12281812"></script><script src="order.js"></script><script src="../../assets/qr.js?v=12281812"></script><script src="listen.js"></script><script src="logo.js"></script><script src="../../assets/site.js?v=12281812"></script><script src="../../assets/size.js?v=12281812"></script>
+<script src="../../assets/art.js?v=12301625"></script><script src="../../assets/gifts.js?v=12301625"></script><script src="../../assets/es.js?v=12301625"></script><script src="../../assets/photos.js?v=12301625"></script><script src="order.js"></script><script src="../../assets/qr.js?v=12301625"></script><script src="listen.js"></script><script src="logo.js"></script><script src="../../assets/site.js?v=12301625"></script><script src="../../assets/size.js?v=12301625"></script>
 <script>
 (async()=>{
 const q=new URLSearchParams(location.search),O=window.ORDER||{book:q.get("book")||"goat-reason",answers:{}},P=window.HHPrint,g0=P.gift(O.book),L=P.L;
@@ -82,7 +83,7 @@ if(part==="interior"){
   /* three names or more go on lines of their own */
   const sibs=g.siblings?[1,2,3,4,5].slice(0,+o.nn).map(i=>o["Sib"+i]).filter(Boolean):[],owner=sibs.length>2?sibs.map(esc).join("<br>"):esc(o.Owner||o.Kid);
   /* photoLast: the title page comes first and carries the code; the family's photo and the colophon share the last page */
-  const late=!!g0.sample.photoLast,into=(h,t)=>h.replace(/<\/div>\s*$/,t+"</div>"),pages=late?[into(P.storyPage(g,o,S[0].find(p=>p.html),base),HHListen.tile(L)),...S.slice(1).flat().map(p=>P.storyPage(g,o,p,base))]:[x("x-mid",`<h4>${g0.id==="step-over"?L("In memory of","En memoria de"):L("This book belongs to","Este libro es de")}</h4><p class="nm">${owner}</p>${P.ageLine(o)}${HHListen.tile(L)}`),g.spots?P.storyPage(g,o,{ded:1},base):x("",""),P.storyPage(g,o,S[0].find(p=>p.html&&!p.img)||S[0].find(p=>p.html),base),...S.slice(1).flat().map(p=>P.storyPage(g,o,p,base))],look=[...(late?[""]:["","",""]),...S.slice(1).flat().map(p=>g.parts?P.storyCls(g,p):"")];
+  const late=!!g0.sample.photoLast,into=(h,t)=>h.replace(/<\/div>\s*$/,t+"</div>"),/* titled: the title page is page 1, then the giver's message across from the name page (with the code) */titled=!!(g.spots&&g0.sample.titled),front3=l=>titled?[l[2],l[1],l[0].replace("page x-mid","page x-mid x-own")]:l,pages=late?[into(P.storyPage(g,o,(S[0].find(p=>p.html&&!p.img)||S[0].find(p=>p.html)),base),HHListen.tile(L)),...S.slice(1).flat().map(p=>P.storyPage(g,o,p,base))]:[...front3([x("x-mid",`<h4>${g0.id==="step-over"?L("In memory of","En memoria de"):L("This book belongs to","Este libro es de")}</h4><p class="nm">${owner}</p>${P.ageLine(o)}${HHListen.tile(L)}`),g.spots?P.storyPage(g,o,{ded:1},base):x("",""),P.storyPage(g,o,/* the same title page as in the sample: a cover made of type is not printed twice */titled&&S[0][1]&&S[0][1].html?S[0][1]:S[0].find(p=>p.html&&!p.img)||S[0].find(p=>p.html),base)]),...S.slice(1).flat().map(p=>P.storyPage(g,o,p,base))],look=[...(late?[""]:["","",""]),...S.slice(1).flat().map(p=>g.parts?P.storyCls(g,p):"")];
   const colo=x("x-mid x-colo",`<i class="cb-logo" role="img" aria-label="Chimney Books"></i><p>${g0.id==="step-over"?L("Made for everybody who stepped over","Hecho para quienes pasaron por encima de"):L("Made for","Hecho para")} ${esc(o.Owner||o.Kid).replace(/^The (?=\S)/,"the ")}.</p><p>© ${new Date().getFullYear()} Chimney Books</p>`),log=g0.sample.log?x("x-log",`<h4>${g0.sample.log[0]}</h4><div class="cols">${g0.sample.log.slice(1).map(c=>`<div><b>${c}</b>${"<i></i>".repeat(8)}</div>`).join("")}</div>`):x("x-log",`<h4>${L("Nights we read this","Noches que lo leímos")}</h4>${"<i></i>".repeat(9)}`);
   if(P.endUsed(g))pages.push(P.storyPage(g,o,{end:"photo"},base),P.storyPage(g,o,{end:"words"},base));else if(P.endKept(g))pages.push(P.storyPage(g,o,{end:"words"},base));
   const told=pages.length;/* pages 2 to here are the story, and the voice reads them *//* a closing photo or closing words are two pages more: in a book without room at the end they are added to it */if((P.endUsed(g)||P.endKept(g))&&pages.length>=want)want=pages.length+1;const left=want-pages.length;if(left>=2)pages.push(log);
@@ -94,16 +95,18 @@ if(part==="interior"){
   if(pages.length!==want)problems.push(`${pages.length} pages, but we sell ${want}`);if(pages.length%2)problems.push("Odd number of pages");if(pages.length<24)problems.push("Under the printer's 24 pages");
   pages.forEach((h,i)=>{const l=/ wide-l/.test(h),r=/ wide-r/.test(h);if((l&&(i%2===0||!/ wide-r/.test(pages[i+1]||"")))||(r&&!/ wide-l/.test(pages[i-1]||"")))problems.push(`Page ${i+1}: half of a picture across both pages is not next to its other half`);});
   document.head.insertAdjacentHTML("beforeend","<style>@page{size:8.75in 8.75in}</style>");
-  out.innerHTML=pages.map((h,i)=>`<div class="ppg book ${look[i]||cls}${late&&!i?" late-title":""}"${(late||i)&&i<told?" data-read":""}><div class="spread">${h}</div></div>`).join("");
+  out.innerHTML=pages.map((h,i)=>`<div class="ppg book ${look[i]||cls}${late&&!i?" late-title":""}"${(late||i!==(titled?2:0))&&i<told?" data-read":""}><div class="spread">${h}</div></div>`).join("");
   /* the list of nights is written on with a pencil or pen: in a dark book it gets cream paper and dark lines */
   const dark=c=>{const m=(c.match(/[\d.]+/g)||[]).map(Number);return (m.length<4||m[3]>0)&&m[0]+m[1]+m[2]<330;};
+  /* the message and the name page lie side by side: the same paper, and the light words of a night book turn dark on it */
+  if(titled){const m=out.querySelector(".os-ded"),n=out.querySelector(".x-own");if(m&&n){const bg=getComputedStyle(m).backgroundColor;if(!/, 0\)$/.test(bg))n.style.setProperty("background",getComputedStyle(m).background,"important");if(!dark(getComputedStyle(n.querySelector(".nm")).color)&&!dark(bg))n.classList.add("on-light");}}
   out.querySelectorAll(".x-log").forEach(p=>{const c=getComputedStyle(p).backgroundColor;if(dark(/, 0\)$/.test(c)?getComputedStyle(p.parentElement).backgroundColor:c))p.classList.add("pale");});
 }else{
   /* a thick book has a wider spine and a wider cover sheet */
-  const sp=+q.get("spine")||g0.sample.spine||.25,W=+q.get("w")||18.75+sp,H=+q.get("h")||10.25,wrap=.75,fw=(W-sp)/2,t=HHSize.title(P,g,o);
+  const sp=+q.get("spine")||g0.sample.spine||.25,W=+q.get("w")||18.75+sp,H=+q.get("h")||10.25,wrap=.75,fw=(W-sp)/2;
   document.head.insertAdjacentHTML("beforeend",`<style>@page{size:${W}in ${H}in}</style>`);
-  out.innerHTML=`<div class="${HHSize.cls(S[0][0],g0)}" style="width:${W}in;height:${H}in">${HHSize.back(P,g,o,base,{wrap,width:fw})||`<div class="back" style="width:${fw}in;padding:0 ${wrap+.3}in;box-sizing:border-box"><p>${/* a name with a hyphen stays on one line */(t=>/-/.test(o.Kid||"")&&o.Kid.length<19?t.split(o.Kid).join(`<span style="white-space:nowrap">${o.Kid}</span>`):t)(P.curly(P.fill((P.ES?g0.backEs:g.back)||g.sample.title,o)))}</p><p class="m cb-logo">Chimney Books</p></div>`}
-   <div class="sp" style="left:${fw}in;width:${sp}in"><span>${t}</span></div>${HHSize.front(P,g,g0,o,base,{wrap,width:fw})}
+  out.innerHTML=`<div class="${HHSize.cls(S[0][0],g0)}" style="width:${W}in;height:${H}in">${HHSize.backHtml(P,g,g0,o,base,{wrap,width:fw})}
+   ${HHSize.spineHtml(P,g,g0,o,fw,sp)}${HHSize.front(P,g,g0,o,base,{wrap,width:fw})}
    ${[0,fw+sp].map((l,i)=>`<div class="board" style="left:${i?l:wrap}in;top:${wrap}in;width:${fw-wrap}in;height:${H-2*wrap}in"></div>`).join("")}</div>`;
 }
 if(q.has("check"))document.body.classList.add("check");document.body.classList.add("b-"+g0.id);

@@ -11,7 +11,7 @@ The site stays the plain files in this repository. This folder adds the part tha
 3. Stripe tells us it's paid. The order shows on `orders.html`.
 4. Claude runs `orders.mjs pull`, `make`, looks at every page, then `proof`. The customer gets their page with the real print pages.
 5. The customer says yes or asks for a change. **Nothing can be marked as printing without a yes to exactly those pages.** There is no timer.
-6. `orders.mjs printing`, then `shipped` with the tracking link.
+6. `orders.mjs links` puts the print files in the private storage and gives an address for each. RPI fetches them there; the address can't be guessed, opens only that file, and ends after 7 days or when the order ships. Then `orders.mjs printing`, then `shipped` with the tracking link.
 
 | | |
 |---|---|
@@ -21,6 +21,12 @@ The site stays the plain files in this repository. This folder adds the part tha
 | `src/` | the service. `price.js`, `stripe.js`, `mail.js`, `worker.js` |
 | `pages/` | the cart, the customer's order page and `orders.html` |
 | `orders.mjs` | Claude's side of an order. Needs `SHOP_URL` and `SHOP_KEY` in the environment |
+
+## The account
+
+Behind the icon in the header is `account.html`: sign in with Google, past orders, log out, delete the account (`src/account.js`, `migrations/0004_accounts.sql`, `node test/account.mjs`). Nobody needs one to buy. It holds Google's number for the person, their email and first name; books that aren't ordered stay on the device, and nothing about a child is copied into it. An order belongs to an account when it was made while signed in, was paid with the same email, or was added from the device it was made on. Unused accounts go after two years.
+
+It is on once the Worker has two secrets, `GOOGLE_ID` and `GOOGLE_SECRET`. Until then the demo shop shows a pretend sign-in. In Google's console (Google Auth Platform > Clients > Web application) the redirect address is `<shop address>/api/account/back`, one line for the test shop and one for chimneybooks.com. The app asks only for `openid email profile`, which needs no review by Google. Google shows the support email to everybody who signs in, so it has to be hi@chimneybooks.com, never a private address. **Set both before `build.mjs live`**, or the icon leads to a page that says signing in isn't ready.
 
 ## A copy for another address
 

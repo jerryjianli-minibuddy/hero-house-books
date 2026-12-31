@@ -8,6 +8,7 @@ import {customerMail,letter,tellOwner} from './mail.js';
 import {readSend} from './send.js';
 import {gifts,giftView,readAsk,waiting} from './gifts.js';
 import {teams,teamsDaily} from './teams.js';
+import {account,accountsDaily,whoIs} from './account.js';
 import {messages,messageList,messagesDaily} from './messages.js';
 
 const LIMIT={items:10,copies:20,files:140,file:25*MB,order:600*MB,json:400000,perVisitor:12,perDay:300,unpaid:4096*MB};
@@ -20,6 +21,26 @@ const note=(env,id,what)=>env.DB.prepare('INSERT INTO log VALUES (?,?,?)').bind(
 /* moves an order on only from the states it may come from, so two taps or two messages can't do it twice */
 async function move(env,id,from,to,more={}){const ks=Object.keys(more),r=await env.DB.prepare(`UPDATE orders SET status=?,updated=?${ks.map(k=>`,${k}=?`).join('')} WHERE id=? AND status IN (${from.map(()=>'?').join(',')})`).bind(to,now(),...ks.map(k=>more[k]),id,...from).run();
   if(!r.meta.changes)return false;await note(env,id,to).run();return true;}
+
+/* ---------- the printer ---------- */
+/* The printer fetches a book's files itself, so they need an address it can open without a password. This one can't be guessed, opens one file
+   and stops working after a week, the time RPI asks for. The files are gone as soon as the book has shipped. */
+const PRINT=/^[1-9]\d?-(cover|interior)\.pdf$/,printKey=(env,id,f,until)=>hmac(env.ORDER_KEY,`print:${id}/${f}:${until}`);
+async function printIn(env,req,o,f){
+  if(!PRINT.test(f||''))stop(400,'Print files are called 1-cover.pdf or 1-interior.pdf.');
+  if(!['approved','printing'].includes(o.status))stop(409,"The customer hasn't said yes to these pages, so the printer can't have them.");
+  const size=+req.headers.get('content-length');if(!size||size>95*MB)stop(413,'A print file can be 95 MB at most.');
+  await env.FILES.put(`${o.id}/print/${f}`,req.body,{httpMetadata:{contentType:'application/pdf'}});
+  const until=now()+7*DAY;await note(env,o.id,'printer link '+f).run();
+  return json({url:`${env.SITE}/api/print/${o.id}/${f}?until=${until}&key=${await printKey(env,o.id,f,until)}`,until});
+}
+async function printOut(env,url,id,f,head){
+  const until=+url.searchParams.get('until');
+  if(!env.ORDER_KEY||!/^CB-[A-Z0-9]{8}$/.test(id||'')||!PRINT.test(f||'')||!(until>now())||!await same(url.searchParams.get('key')||'',await printKey(env,id,f,until)))stop(404,'Not there.');
+  if(!head)return file(env,`${id}/print/${f}`,'application/pdf');
+  const h=await env.FILES.head(`${id}/print/${f}`);if(!h)stop(404,'Not there.');
+  return new Response(null,{headers:{'content-type':'application/pdf','content-length':String(h.size),'cache-control':'private, no-store'}});
+}
 
 /* ---------- the customer ---------- */
 const flat=(o,n,len,what)=>{if(!o||typeof o!=='object'||Array.isArray(o))stop(400,`Missing ${what}.`);const e=Object.entries(o);if(e.length>n||e.some(([k,v])=>!/^[\w-]{1,40}$/.test(k)||!str(v,len)))stop(400,`Something in ${what} is too long.`);return Object.fromEntries(e);};
@@ -49,8 +70,8 @@ async function create(env,req){
     env.DB.prepare("SELECT count(*) n FROM orders WHERE status='draft' AND created>?").bind(since),
     env.DB.prepare("SELECT coalesce(sum(f.size),0) n FROM files f JOIN orders o ON o.id=f.order_id WHERE o.status='draft'")]);
   if(mine.results[0].n>=LIMIT.perVisitor||all.results[0].n>=LIMIT.perDay||held.results[0].n+bytes>LIMIT.unpaid)stop(429,'Too many orders were started just now. Please try again later.');
-  const p=price(items),abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789',id='CB-'+[...crypto.getRandomValues(new Uint8Array(8))].map(x=>abc[x%abc.length]).join(''),t=now();
-  await env.DB.batch([env.DB.prepare('INSERT INTO orders (id,status,created,updated,who,items,subtotal,shipping) VALUES (?,?,?,?,?,?,?,?)').bind(id,'draft',t,t,who,JSON.stringify(items),p.subtotal,p.shipping),
+  const p=price(items),abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789',me=await whoIs(env,req),id='CB-'+[...crypto.getRandomValues(new Uint8Array(8))].map(x=>abc[x%abc.length]).join(''),t=now();
+  await env.DB.batch([env.DB.prepare('INSERT INTO orders (id,status,created,updated,who,items,subtotal,shipping,account) VALUES (?,?,?,?,?,?,?,?,?)').bind(id,'draft',t,t,who,JSON.stringify(items),p.subtotal,p.shipping,me&&me.id),
     ...files.map(f=>env.DB.prepare('INSERT INTO files (order_id,k,size) VALUES (?,?,?)').bind(id,f.k,f.size)),note(env,id,'started')]);
   return json({id,token:await linkToken(env,id),subtotal:p.subtotal,shipping:p.shipping,total:p.total});
 }
@@ -125,10 +146,11 @@ async function shopSide(env,req,p){
       ok=await move(env,o.id,['paid','change'],'proof',{proof_n:n,proof_rev:o.proof_rev+1,note:null});if(ok)await wipe(env,`${o.id}/proof/${o.proof_rev}/`);}
     else if(b.to==='printing')ok=await move(env,o.id,['approved'],'printing');
     else if(b.to==='shipped'){const links=(str(b.tracking||'',4000)?b.tracking||'':'x').split(/\s+/).filter(Boolean); /* one for each box */
-      if(links.length>41||links.some(l=>!/^https:\/\/\S{4,400}$/.test(l)))stop(400,'Each tracking link must start with https://');ok=await move(env,o.id,['printing'],'shipped',{tracking:links.join('\n')||null,shipped:now()});}
+      if(links.length>41||links.some(l=>!/^https:\/\/\S{4,400}$/.test(l)))stop(400,'Each tracking link must start with https://');ok=await move(env,o.id,['printing'],'shipped',{tracking:links.join('\n')||null,shipped:now()});if(ok)await wipe(env,`${o.id}/print/`);}
     else stop(400,'Not a step.');
     if(!ok)stop(409,b.to==='printing'?"The customer hasn't said yes to these pages, so it can't be printed.":`A ${o.status} order can't go to ${b.to}.`);
     const mail=await customerMail(env,await getOrder(env,o.id),b.to,await orderLink(env,o.id));return json({ok:true,mail});}
+  if(p[1]==='print'&&m==='PUT')return printIn(env,req,o,p[2]);
   if(p[1]==='files'&&m==='DELETE'){await clean(env,o.id);return json({ok:true});}
   stop(404,'Not there.');
 }
@@ -142,16 +164,18 @@ export async function daily(env,t=now()){
   /* photos, words and pages: 60 days after it ships, so a damaged book can still be printed again inside the 14 days we give; refunded orders after 30 */
   const done=(await env.DB.prepare("SELECT id FROM orders WHERE cleaned IS NULL AND ((status='shipped' AND shipped<?) OR (status='refunded' AND updated<?)) LIMIT 20").bind(t-60*DAY,t-30*DAY).all()).results;
   for(const {id} of done)await clean(env,id);
-  return {drafts:old.length,cleaned:done.length,teams:await teamsDaily(env,t),messages:await messagesDaily(env,t)};
+  return {drafts:old.length,cleaned:done.length,teams:await teamsDaily(env,t),messages:await messagesDaily(env,t),accounts:await accountsDaily(env,t)};
 }
 
 async function route(req,env){
   const url=new URL(req.url),p=url.pathname.split('/').slice(2).map(decodeURIComponent),m=req.method;
-  if(m!=='GET'&&p[0]!=='stripe'){const from=req.headers.get('origin');if(from&&from!==new URL(env.SITE).origin&&from!==url.origin)stop(403,'Not from here.');}
+  if(m!=='GET'&&m!=='HEAD'&&p[0]!=='stripe'){const from=req.headers.get('origin');if(from&&from!==new URL(env.SITE).origin&&from!==url.origin)stop(403,'Not from here.');}
   if(p[0]==='stripe'&&p[1]==='hook'&&m==='POST')return hook(env,req);
+  if(p[0]==='print'&&p.length===3&&(m==='GET'||m==='HEAD'))return printOut(env,url,p[1],p[2],m==='HEAD');
   if(p[0]==='admin')return shopSide(env,req,p.slice(1));
   if(p[0]==='teams')return teams(env,req,p.slice(1));
   if(p[0]==='gifts')return gifts(env,req,p.slice(1),{getOrder,readItem,note,photoIn:id=>photoIn(env,id)});
+  if(p[0]==='account')return account(env,req,p.slice(1),{getOrder,linkToken});
   if(p[0]==='messages')return messages(env,req,p.slice(1));
   if(p[0]==='orders'){
     if(p.length===1&&m==='POST')return create(env,req);

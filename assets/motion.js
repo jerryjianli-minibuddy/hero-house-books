@@ -130,7 +130,7 @@ const TUNES={"first-star":[68.57143,"goodnight goodnight-warm big-bedtime hold-y
   "banjo-fence":[68.57143,"not-a-rex slowpoke socks three-houses picked-us our-pet"],
   "rag-tag":[72.91138,"all-did-it best-loser clang we-forgot fridge-gallery"],
   "kitchen-polka":[80.0,"good-dad oldest-quits a-pear two-stars two-and-two how-we-got-coach"],
-  "bear-in-a-scarf":[48.0,"other-sock illustrator sit-down bear-smaller own-room"],
+  "bear-in-a-scarf":[48.0,"other-sock illustrator sit-down bear-smaller own-room first-everything"],
   "beanstalk":[60.95238,"goat-reason uh-oh tell-you-something knock-knock but-why who-took-six museum crowd true-kid"],
   "trail":[68.57143,"crumbs-home has-feet family-epic thank-you-coach"],
   "tango-for-a-wolf":[67.36841,"red-knew nervous-food except"],
@@ -223,7 +223,7 @@ function turnGestures(el,go){
 /* Read to me (Jian, Dec 23): a recorded voice reads the sample and the pages turn by themselves. The reader picks who reads.
    Recordings: assets/voices/<book>/<voice>/NN.mp3, 00 = the closed cover, then one file for each open pair of pages from the title page on. They say the sample's own names.
    VOICES: n = number of recordings and quiet pairs, quiet = pairs with a picture and no words. How to record another book: tools/voices/README.md */
-const VOICES={"keys-asleep":{n:19,quiet:[11]},
+const VOICES={"keys-asleep":{n:19,quiet:[11],nonote:true},
   "clang":{n:25,quiet:[]},
   "other-sock":{n:12,quiet:[]},
   "wave":{n:14,quiet:[10]},
@@ -246,25 +246,25 @@ const VOICES={"keys-asleep":{n:19,quiet:[11]},
   "boring-day":{n:19,quiet:[]},
   "one-second-ouch":{n:22,quiet:[]},
   "you-asleep":{n:27,quiet:[]},
-  "socks":{n:27,quiet:[]},
+  "socks":{n:27,quiet:[1]},
   "loudest-no":{n:18,quiet:[]},
   "our-words":{n:24,quiet:[]},
   "not-a-hat":{n:22,quiet:[]},
   "illustrator":{n:21,quiet:[]},
-  "heard-half":{n:26,quiet:[]},
+  "heard-half":{n:26,quiet:[1]},
   "nervous-food":{n:21,quiet:[]},
   "oldest-quits":{n:18,quiet:[]},
   "used-to-be-quiet":{n:18,quiet:[]},
-  "everybodys-nose":{n:13,quiet:[]},
+  "everybodys-nose":{n:13,quiet:[],nonote:true},
   "good-dad":{n:16,quiet:[13]},
-  "nothing-to-see":{n:19,quiet:[]},
+  "nothing-to-see":{n:19,quiet:[1]},
   "one-of-each":{n:19,quiet:[]},
   "two-mints":{n:22,quiet:[17]},
   "slowpoke":{n:20,quiet:[]},
   "starts-with-u":{n:26,quiet:[]},
   "carry":{n:20,quiet:[12]},
   "all-did-it":{n:22,quiet:[14]},
-  "our-bed":{n:18,quiet:[15]},
+  "our-bed":{n:18,quiet:[1,15]},
   "same-age":{n:22,quiet:[]},
   "stay-there":{n:23,quiet:[14]},
   "you-were-right":{n:17,quiet:[13]},
@@ -273,35 +273,41 @@ const VOICES={"keys-asleep":{n:19,quiet:[11]},
   "applause":{n:26,quiet:[]},
   "step-over":{n:20,quiet:[]},
   "has-feet":{n:22,quiet:[17]},
-  "stork":{n:25,quiet:[10]},
+  "stork":{n:19,quiet:[7]},
   "cant-find-shoe":{n:19,quiet:[]},
   "doctor-now":{n:21,quiet:[]},
   "except":{n:26,quiet:[20]},
   "found-a-hand":{n:21,quiet:[]},
   "youre-welcome":{n:19,quiet:[]}};
 let readStop=null; /* only one book reads at a time */
-/* o: base = folder of the recordings, at() = pair of pages now open, total() = how many there are, go(d) = turn, named() = are the names still the sample's.
-   0 is the closed front cover, read by 00.mp3. 1 is the first opening, the name page, which nobody reads. From 2 on a recording is one number behind */
+/* o: base = folder of the recordings, at() = pair of pages now open, total() = how many there are, go(d) = turn, named() = what differs from the sample ("names", "names and details" or nothing).
+   0 is the closed front cover, read by 00.mp3. 1 is the first opening, the name page, which nobody reads. From 2 on a recording is one number behind.
+   cut: 1 = the last pair is left out (the photo page at the end, in the preview of a family that put nothing there), so its recording is left out too.
+   titled: 1 is the title page alone, read by 01.mp3, and 2 is the giver's message beside the child's name, read by 01-note.mp3 (tools/voices/split-title.py). quiet 1 = a title page with nothing to read, nonote = no recording of a message */
 function reader(el,id,o){
-  const B=VOICES[id];if(!B||!window.Audio||o.total()!==B.n+1)return null;
-  const end=B.n,rec=i=>i&&i-1,quiet=i=>i===1||i>1&&B.quiet.includes(rec(i));
+  const B=VOICES[id];const end=B?B.n-(o.cut||0):0;if(!B||!window.Audio||o.total()!==end+1)return null;
+  const rec=i=>i&&i-1,T=!!o.titled,quiet=i=>T&&i===1?B.quiet.includes(1):T&&i===2?!!B.nonote:i===1||i>1&&B.quiet.includes(rec(i));
   let on=false,timer=null,mine=false,clip="";
   const a=new Audio(),nxt=new Audio();a.preload=nxt.preload="none";
-  const src=i=>`${o.base}${id}/${String(rec(i)).padStart(2,"0")}.mp3`;
+  const src=i=>`${o.base}${id}/${T&&i===1?"01":T&&i===2?"01-note":String(rec(i)).padStart(2,"0")}.mp3`;
   const btn=document.createElement("button");btn.type="button";btn.className="hb-read";
   const bar=document.createElement("div");bar.className="hb-readers";
   const say=bar.appendChild(document.createElement("em"));
   const draw=()=>{btn.setAttribute("aria-pressed",on?"true":"false");
     btn.innerHTML=`<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="${on?"M6 5h4v14H6zM14 5h4v14h-4z":"M7 4.5v15l12-7.5z"}" fill="currentColor"/></svg><b>${on?"Pause":"Read to me"}</b>`;
-    say.textContent=o.named()?"":"It reads the sample's names.";say.hidden=!say.textContent;};
+    const w=o.named();say.textContent=w?`It reads the sample's ${w}.`:"";say.hidden=!say.textContent;
+    /* a choice that adds or drops a page: the recording no longer fits, so the button steps aside */
+    bar.hidden=o.total()!==end+1;if(bar.hidden&&on)stop();};
   const stop=()=>{if(on)stopMusic();on=false;clearTimeout(timer);a.pause();if(readStop===stop)readStop=null;draw();};
-  const next=wait=>{clearTimeout(timer);timer=setTimeout(()=>{if(!on)return;if(o.at()>=end){stop();return;}mine=true;o.go(1);mine=false;page(700);},wait);};
+  const next=wait=>{clearTimeout(timer);timer=setTimeout(()=>{if(!on)return;if(!el.isConnected||o.at()>=end){stop();return;}mine=true;o.go(1);mine=false;page(700);},wait);};
   /* the voice waits for the paper to settle */
   const page=wait=>{clearTimeout(timer);a.pause();music(id,true);const i=o.at();
-    const j=i?i+1:2;if(j<=end&&!quiet(j)){nxt.preload="auto";nxt.src=src(j);}
+    const j=i||T?i+1:2;if(j<=end&&!quiet(j)){nxt.preload="auto";nxt.src=src(j);}
     if(quiet(i)){next(i===1?2200:3200);return;}
     a.src=clip=src(i);const play=()=>{if(on)a.play().catch(e=>{if(e.name!=="AbortError")stop();});};
     if(wait)timer=setTimeout(play,wait);else play();};
+  /* the order page takes the preview away between steps, and the voice goes with it */
+  a.ontimeupdate=()=>{if(on&&!el.isConnected)stop();};
   a.onended=()=>next(650);a.onerror=()=>{if(on)stop();};
   const start=()=>{if(readStop)readStop();readStop=stop;on=true;wake();draw();if(o.at()>=end){mine=true;o.go(-end);mine=false;}page(0);};
   /* paused in the middle of a page: carry on from the same word */

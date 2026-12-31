@@ -6,8 +6,8 @@
 /* ---------- what each book is like ---------- */
 const list=s=>s.split(" ");
 const TONE={
-  funny:list("not-a-rex clover-happy has-a-dragon own-room what-cat half-of one-of-each has-feet kid-parade coming-this-way do-it knock-knock but-why who-took-six museum crowd true-kid stay-there except our-bed stork bear-smaller found-a-hand same-age goat-reason big-bedtime not-a-hat nervous-food best-loser loudest-no illustrator voted-to-keep oldest-quits all-did-it cant-find-shoe used-to-be-quiet never-bremen three-houses put-him-back in-the-hair terribly uh-oh sit-down fairest still-up mitten-fits needs-something doctor-now eight-oh-one heard-half boring-day our-words call-back you-asleep nothing-to-see clang a-pear socks shh family-epic in-my-words coach-rules you-were-right applause starts-with-u thank-you-coach each-other keys-asleep one-question wave disappear very-old just-a-minute"),
-  warm:list("not-a-rex clover-happy has-a-dragon own-room what-cat half-of one-of-each found-a-hand coming-this-way do-it knock-knock but-why who-took-six museum crowd true-kid has-feet stay-there except stork bear-smaller goat-reason old-house very-old call-back step-over two-mints applause starts-with-u just-a-minute voted-to-keep slowpoke cant-find-shoe tell-you-something everybodys-here grandpas-stories two-sides our-bed youre-welcome kid-parade far-youve-come our-pet socks goodnight-goes welcome-baby thank-you-coach again in-my-words used-to-be-quiet"),
+  funny:list("not-a-rex clover-happy has-a-dragon own-room what-cat half-of one-of-each has-feet kid-parade coming-this-way do-it knock-knock but-why who-took-six museum crowd true-kid stay-there except our-bed stork first-everything bear-smaller found-a-hand same-age goat-reason big-bedtime not-a-hat nervous-food best-loser loudest-no illustrator voted-to-keep oldest-quits all-did-it cant-find-shoe used-to-be-quiet never-bremen three-houses put-him-back in-the-hair terribly uh-oh sit-down fairest still-up mitten-fits needs-something doctor-now eight-oh-one heard-half boring-day our-words call-back you-asleep nothing-to-see clang a-pear socks shh family-epic in-my-words coach-rules you-were-right applause starts-with-u thank-you-coach each-other keys-asleep one-question wave disappear very-old just-a-minute"),
+  warm:list("not-a-rex clover-happy has-a-dragon own-room what-cat half-of one-of-each found-a-hand coming-this-way do-it knock-knock but-why who-took-six museum crowd true-kid has-feet stay-there except stork first-everything bear-smaller goat-reason old-house very-old call-back step-over two-mints applause starts-with-u just-a-minute voted-to-keep slowpoke cant-find-shoe tell-you-something everybodys-here grandpas-stories two-sides our-bed youre-welcome kid-parade far-youve-come our-pet socks goodnight-goes welcome-baby thank-you-coach again in-my-words used-to-be-quiet"),
   calm:list("goodnight goodnight-goes goes-first other-sock keys-asleep big-bedtime first-big-bedtime night-shift old-house disappear wave")};
 /* books that only make sense for one situation: never shown unless an answer asked for them */
 const ONLY=list("own-room half-of one-of-each in-loving-memory welcome-baby big-sibling far-youve-come from-all-of-us our-pet socks shh clang nothing-to-see call-back step-over applause two-mints");
@@ -89,7 +89,7 @@ function brain(G){
     {id:"their",when:a=>grown(a)||["partner","teacher","arts","coach","coworker","friend","family"].includes(a.who),form:"their",ask:a=>grown(a)?`What do the ${a.who.startsWith("grand")?"grandkids":"kids"} call ${a.who==="parents"?"them":a.who==="mom"||a.who==="grandma"?"her":"him"}?`:a.who==="partner"?"What are your names?":a.who==="family"?"What's your family name?":"What's their name?",note:()=>"Only so you can see it in the books. Skip it if you like."},
     {id:"sport",when:a=>a.who==="coach",ask:()=>"What does the team play?",opts:()=>[...G.filter(g=>g.set==="coach").map(g=>[g.id,g.name.replace(/^Thank You, | Coach$/g,"")]),["other","Something else"]]},
     {id:"photo",when:a=>a.who!=="memory"&&!["teacher","arts","coach","coworker"].includes(a.who),form:"photo",ask:a=>a.who==="child"?`Would you like to see ${a.name||"your child"} in the books?`:a.who==="pet"?`Do you have a photo of ${a.pet||"your pet"}?`:"Do you have a photo to put in the book?",
-      note:a=>a.who==="child"?"Add a photo and I'll put it on the first page of every book that has room for one.":a.who==="partner"?"One of the two of you is perfect.":grown(a)?"One of them with the kids is perfect.":"I'll put it on the first page of every book that has room for one."},
+      note:a=>a.who==="child"?"Add a photo and I'll put it at the front of every book that has room for one.":a.who==="partner"?"One of the two of you is perfect.":grown(a)?"One of them with the kids is perfect.":"I'll put it at the front of every book that has room for one."},
     {id:"look",when:a=>a.who==="child"||a.who==="sibs",form:"look",ask:a=>a.who==="sibs"?"What do they look like?":`What does ${nm(a)} look like?`,note:a=>a.who==="sibs"?"I'll match the pictures where the book can.":"Four quick taps. I'll match the child in the pictures where the book can."},
     {id:"need",when:a=>a.who==="child",ask:()=>"What's the book for?",opts:a=>live(a,NEED,3)},
     {id:"bed",when:a=>a.need==="bed",ask:a=>`What happens at bedtime with ${nm(a)}?`,opts:a=>live(a,BED,2)},
@@ -118,10 +118,10 @@ function brain(G){
     else if(a.who&&!g.fit.to.some(t=>TO[a.who].includes(t)))return null;
     if(a.who&&!only)s+=4;
     if(hit.length){hit.forEach(p=>s+=p.b[g.id]);}else if(WORRY.includes(g.id))s-=5;
-    const wanted=hit.length||only||(a.who==="baby"&&(g.id==="welcome-baby"||g.id==="clang"))||(g.id==="from-all-of-us"&&(a.who==="coworker"||a.who==="friend"||a.who==="teacher"))||(g.id==="shh"&&a.occ==="birthday")||(g.id==="call-back"&&a.from==="grownkid");
+    const wanted=hit.length||only||(a.who==="baby"&&(g.id==="first-everything"||g.id==="welcome-baby"||g.id==="clang"))||(g.id==="from-all-of-us"&&(a.who==="coworker"||a.who==="friend"||a.who==="teacher"))||(g.id==="shh"&&a.occ==="birthday")||(g.id==="call-back"&&a.from==="grownkid");
     if(ONLY.includes(g.id)&&!wanted)return null;
     if(g.id==="call-back"&&a.from==="kids")return null;
-    if(a.who==="baby"){if(g.id==="welcome-baby")s+=10;else if(g.id==="clang")s+=8;else if(g.id==="coming-this-way"){if(a.occ!=="birthday")return null;s+=9;}else if(!g.fit.ages||g.fit.ages[0]>0||(g.id==="youre-welcome"||g.id==="kid-parade")&&(s+=2,false))return null;else s+=3;}
+    if(a.who==="baby"){if(g.id==="first-everything")s+=11;else if(g.id==="welcome-baby")s+=10;else if(g.id==="clang")s+=8;else if(g.id==="coming-this-way"){if(a.occ!=="birthday")return null;s+=9;}else if(!g.fit.ages||g.fit.ages[0]>0||(g.id==="youre-welcome"||g.id==="kid-parade")&&(s+=2,false))return null;else s+=3;}
     if(a.who==="sibs"){if(!sb){if(g.id!=="family-epic"&&g.id!=="fridge-gallery")return null;}else{if(n<sb[0]||n>sb[1])return null;s+=8;why.push(sb[0]===sb[1]?`Made for exactly ${NUM[n]} children`:`All ${NUM[n]} names are in it`);}}
     else if(sb&&!hit.length&&!grown(a))return null;
     else if(sb&&sb[0]===4)return null;
@@ -267,7 +267,7 @@ const filled=q=>q.form==="about"?a[q.id==="kids"?"kidAge":"age"]!==undefined||a[
 /* what changed since the last answer, said in one line */
 function echo(){if(heard)return heard;const n=B.rank(a).length;if(!a.who)return "";
   if(a.hard||a.bed&&a.bed!=="fine")return "Good. There's a book about exactly that.";
-  if(a.done.photo&&face&&!a.done.look)return "Lovely photo. It goes on the first page.";
+  if(a.done.photo&&face&&!a.done.look)return "Lovely photo. It goes at the front, over your message.";
   if(a.who==="child"&&a.bM&&a.done.about&&!a.done.photo&&[1,2].includes(B.monthsTo(a.bM)))return `${a.name||"Your child"} turns ${a.age+1} ${B.monthsTo(a.bM)===1?"next month":`in ${B.MON[a.bM-1]}`}. ${n} ${n===1?"book fits":"books fit"} so far.`;
   if(a.who==="child"&&a.age!==undefined)return `${n} ${n===1?"book fits":"books fit"} ${a.name||"your child"} so far.`;
   if(a.who==="memory")return "I'm sorry. We'll keep this short.";
@@ -295,7 +295,7 @@ const go=()=>{back=null;B.clean(a);render(true);};
 const nice=g=>{const l=[];if(g.fields.some(f=>f.k==="Skin")&&a.skin)l.push("skin");if(g.fields.some(f=>f.k==="Hair")&&a.hair&&a.who==="child")l.push("hair");if(a.color&&g.fields.some(f=>["Fav","Paj","Cap","Light"].includes(f.k)&&f.opts&&f.opts.includes(a.color)))l.push("favorite color");return l;};
 const and=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" and "+l[l.length-1];
 function reasons(x){const g=x.g,w=x.why.slice(0,3),n=nice(g),sp=(g.spots||[]).filter(s=>s.ratio).length,ready=P.ready(g);
-  if(n.length)w.push(`The pictures match the ${and(n)} you picked`);if(a.photo&&dedOf(g)&&ready)w.push(sp>1?`Your photo is on the first page, and there's room for ${sp-1} more`:"Your photo is on the first page");
+  if(n.length)w.push(`The pictures match the ${and(n)} you picked`);if(a.photo&&dedOf(g)&&ready)w.push(sp>1?`Your photo is at the front, and there's room for ${sp-1} more`:"Your photo is at the front");
   if(ready&&a.who==="child"&&(a.skin||a.hair)&&!g.fields.some(f=>f.k==="Skin"||f.k==="Hair"))w.push("The pictures in this one are the same for every child. The name and the details change");
   if(!ready)w.push(`Made from your own answers. We'll need ${g.time&&g.time.needs||"a few things from you"}`);
   return `<ul class="ticks">${w.map(t=>`<li>${esc(t)}</li>`).join("")}${x.warn.map(t=>`<li class="w">${esc(t)}</li>`).join("")}</ul>`;}

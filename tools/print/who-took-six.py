@@ -124,8 +124,14 @@ c = get('cover'); c = c.crop((8, 8, c.width - 8, c.height - 8)).resize((PX, PX),
 # more room around it: the wall runs on sideways and up, the floorboards run on along their own lines, away from the point where they'd meet
 import cv2
 Y, X = (np.mgrid[0:PX + 2 * d, 0:PX + 2 * d].astype(np.float32) - d) / PX; vx, vy, floor = .479, .587, .853; e = 1e-6
+# on the right the drawing itself goes on too: the flowers one pattern step further, the skirting board and the boards of the floor mirrored
+u = (X - vx) / np.maximum(Y - vy, e); u0, u1 = .5, 1.26; u = np.where(u > u1, u1 - np.abs((u - u1 + (u1 - u0)) % (2 * (u1 - u0)) - (u1 - u0)), u); wall, turn = .771, .972
+flat = c.crop((0, 0, PX, round(PX * .75))).resize((450, 338), Image.BOX); g = np.asarray(flat).astype(np.float32).mean(2); g -= N.gaussian_filter(g, 12); g = g[8:225]; STEPC = min(range(56, 90), key=lambda k: float(((g[:, k:] - g[:, :-k]) ** 2).mean())) / 450; print('cover: a flower every', STEPC)
+X0 = X; X = np.where(Y > floor, np.where(u1 > u, np.where(X > .5, vx + u * (Y - vy), X), X), np.where((X > turn), np.where(Y > wall, 2 * turn - X, X - STEPC * np.ceil((X - turn) / STEPC)), X)).astype(np.float32)
 t = np.minimum(1, np.where(Y > floor, np.minimum((1 - vy) / np.maximum(Y - vy, e), np.where(X > .5, (1 - vx) / np.maximum(X - vx, e), vx / np.maximum(vx - X, e))), 1)); sx = np.where(Y > floor, vx + (X - vx) * t, X); sy = np.where(Y > floor, np.maximum(vy + (Y - vy) * t, floor), Y)
-c = Image.fromarray(cv2.remap(np.asarray(c), (sx * (PX - 1)).astype(np.float32), (sy * (PX - 1)).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)); c = c.resize((round(c.width * z), round(c.height * z)), Image.LANCZOS)
+soft = cv2.GaussianBlur(np.asarray(c).astype(np.float32), (0, 0), PX / 9, borderType=cv2.BORDER_REPLICATE); near = (X0 > turn) & (Y < wall)
+light = lambda x: cv2.remap(soft, (np.clip(x, 0, 1) * (PX - 1)).astype(np.float32), (np.clip(Y, 0, 1) * (PX - 1)).astype(np.float32), cv2.INTER_LINEAR); lift = np.where(near[..., None], light(X0) - light(X), 0)
+c = Image.fromarray(cv2.remap(np.asarray(c), (sx * (PX - 1)).astype(np.float32), (sy * (PX - 1)).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)); c = Image.fromarray((np.asarray(c) + lift).clip(0, 255).astype('uint8')); c = c.resize((round(c.width * z), round(c.height * z)), Image.LANCZOS)
 x, y = round((.5 * PX + d) * z - .432 * PX), round((.93 * PX + d) * z - .905 * PX); c = c.crop((x, y, x + PX, y + PX))
 # the child (Jian, Dec 28: "One cropped head can appear on so many pages"): the family's own cut-out head on a drawn body, see KID.md
 import json, os, tempfile

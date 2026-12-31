@@ -56,7 +56,7 @@ im = wide(get('big-frame')); im, m = split(im, grow(im, hole(im)), (244, 233, 20
 # the front door, wider than it was drawn, so that a whole child fits: only the empty opening grows, the wall beside it moves over
 im = get('front-door'); w, h = im.size; x0, x1, more = round(w * .668), round(w * .764), round(w * .085)
 c = Image.new('RGB', (w + more, h)); c.paste(im.crop((0, 0, x0, h)), (0, 0)); c.paste(im.crop((x0, 0, x1, h)).resize((x1 - x0 + more, h), Image.LANCZOS), (x0, 0)); c.paste(im.crop((x1, 0, w, h)), (x1 + more, 0))
-im = heal(wide(c.crop((round(more * .35), 0, round(more * .35) + w, h))), [(39.28, 75.8, 1.36, 1.65)]); save(im, 'front-door'); frame(im, doorway(hole(im)), 'front-door-fr')
+im = wide(c.crop((round(more * .35), 0, round(more * .35) + w, h))); save(im, 'front-door'); frame(im, doorway(hole(im)), 'front-door-fr')
 plain({'cream': (246, 243, 236), 'red': (163, 52, 56), 'navy': (38, 51, 77)})
 stickers({'ball': 'ball', 'whisk': 'whisk', 'hats': 'party-hats', 'wheel': 'wheel', 'goggles': 'goggles', 'book': 'thick-book', 'recorder': 'recorder', 'curtain': 'stage', 'tape': 'tape', 'leash': 'leash-bowl', 'rattle': 'rattle', 'suitcase': 'suitcase', 'tooth': 'tooth', 'tent': 'tent', 'brick': 'brick', 'bag': 'school-bag', 'hill': 'hill', 'empty': 'empty-cushion'}, 32)
 

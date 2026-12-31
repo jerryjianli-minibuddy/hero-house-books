@@ -51,3 +51,9 @@ The third sheet (bodies 7 to 9, baseball 8 to 10) was prepared with `coach/playe
 - Faces from the same photos are on the note, numbers, team, sign, ride, last and thank-you pages (`album0` in `assets/team.js`). Families give one photo per person.
 - The sample shows the book as it is printed: closed front cover, white inside of the cover, every page, white inside of the back, back cover (`mount` in `assets/book.js`).
 - The sheets were cut with `coach/players/tools/covers/` in the project files. Look at 5, 12 and 24 players after a change: `squad` with `top` and `low` makes everybody as big as fits between the banner and the ground.
+
+## One team photo for every head
+
+- `assets/team-photo.js` (Jian, Dec 30): the button "Use one team photo" in the roster opens "Who's who?". `HHHeads.team` finds every face, the parent taps a name or types a new one, and each head becomes its own small photo in the player's spot. A head can be replaced later like any photo. Nothing leaves the browser.
+- Sharpness: a face needs about 145 photo points to print acceptably (`low:[75,125]` on the spot). An original phone photo of 12 kids has that, one sent through a chat often doesn't; the window says so.
+- Under a cap the arm color comes from cheeks and nose only. When a neighbor's shirt or cap touches the cap, the head stays in a round frame (`somebody behind` in `assets/heads.js`).

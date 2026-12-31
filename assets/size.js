@@ -12,13 +12,13 @@ const LOW=226; /* where the bottom edge of the book is held */
 const cls=(first,g0)=>{const s=g0.sample;return `cv${first.img?"":" type"}${s.day&&s.coverInk!=="light"?" day":""}${s.look?" "+s.look:""} bk-${g0.id}`;};
 const title=(P,g,o)=>P.curly(P.fill(g.sample.title,o)).replace(/[\w’']+-[\w’']+/g,'<span style="white-space:nowrap">$&</span>');
 /* all layers of a drawn page: skin, picture, head, photos, badge */
-const boxOf=(P,g,o,f,base)=>{const b=new DOMParser().parseFromString(P.storyPage(g,o,f,base),"text/html").querySelector(".lay-box");return `<div class="cv-art">${b?b.innerHTML:""}</div>`;};
+const boxOf=(P,g,o,f,base)=>{const b=new DOMParser().parseFromString(P.storyPage(g,o,f,base),"text/html"),l=b.querySelector(".lay-box"),i=b.querySelector("img");return `<div class="cv-art">${l?l.innerHTML:i?i.outerHTML:""}</div>`;};
 /* the drawn back of the cover sheet, or nothing for a book without one (sample.back) */
 const back=(P,g,o,base,at)=>!g.sample.back?"":`<div class="back drawn" style="width:${at.width}in">${boxOf(P,g,o,P.backPage(g),base)}<div class="say" style="left:${at.wrap+.45}in;right:.45in;top:${at.wrap+.38}in"><p>${P.curly(P.fill(P.ES&&g.backEs||g.back,o))}</p></div><p class="m cb-logo" style="right:.5in;bottom:${at.wrap+.38}in">Chimney Books</p></div>`;
 /* the front of the cover sheet; at = {wrap, width} in inches: the paper that folds over the board, and the width with it */
 function front(P,g,g0,o,base,at){const f0=g.sample.spreads[0][0],f=Object.assign({},f0,g.kids&&g.kids[P.fill(f0.img||"",o)]),s=g0.sample,t=s.coverTitle?title(P,{sample:{title:s.coverTitle}},o):title(P,g,o);/* coverTitle: a name set large, with the rest of the title (coverBy) small below it */
   /* a cover with the child drawn in: everything on the page, in its order */
-  const art=f.kid?boxOf(P,g,o,f,base)+P.stick(g,o,base):`${f.img?`<img src="${base}${P.fill(f.img,o)}.webp" alt="">`:""}${g.sample.coverHtml?P.curly(P.fill(g.sample.coverHtml,o)):""}${f.lay||f.tags||f.ph?[...new DOMParser().parseFromString(P.storyPage(g,o,f,base),"text/html").querySelectorAll(".lay,.ph-slot")].map(i=>i.outerHTML).join(""):""}${P.stick(g,o,base)}`,pd=s.coverPad;/* [width, top] in inches: a cover drawn right up to its edges is set smaller, and its mirror image fills the paper that folds over */
+  const art=f.kid||g.hoods?boxOf(P,g,o,f,base)+P.stick(g,o,base):`${f.img?`<img src="${base}${P.fill(f.img,o)}.webp" alt="">`:""}${g.sample.coverHtml?P.curly(P.fill(g.sample.coverHtml,o)):""}${f.lay||f.tags||f.ph?[...new DOMParser().parseFromString(P.storyPage(g,o,f,base),"text/html").querySelectorAll(".lay,.ph-slot")].map(i=>i.outerHTML).join(""):""}${P.stick(g,o,base)}`,pd=s.coverPad;/* [width, top] in inches: a cover drawn right up to its edges is set smaller, and its mirror image fills the paper that folds over */
   const tile=(x,y)=>`<div style="position:absolute;left:${x*pd[0]}in;top:${pd[1]+y*pd[0]}in;width:${pd[0]+.05}in;height:${pd[0]+.05}in;transform:scale(${x?-1:1},${y?-1:1})">${art}</div>`;
   return `<div class="front" style="width:${at.width}in">${pd?[[1,-1],[0,-1],[1,1],[0,1],[1,0],[0,0]].map(t=>tile(...t)).join(""):art}<h1 style="left:.5in;right:${at.wrap+.5}in;top:${at.wrap+(s.coverBy?.38:.55)}in">${g.sample.dim?t.replace(g.sample.dim,`<span class="dim">${g.sample.dim}</span>`):t}${s.coverBy?`<small>${P.fill(s.coverBy,o)}</small>`:""}</h1></div>`;}
 /* the pictures keep the top of the cover clear for two full-size lines, so a longer title gets smaller letters instead of running over the art. True when the title is so long that somebody should look. */
@@ -26,7 +26,7 @@ function fitTitle(h,type,g0){const s=g0.sample,bx=s.coverBox;/* [width, height] 
   const pic=type&&h.parentElement.querySelector(".cv-stick"); /* a photo takes the upper half */
   let k=Math.min(s.coverSize||(type?1.3:.82),pic&&s.coverSize<2?1.05:9);h.style.fontSize=k+"in";
   if(bx){k=.7;Object.assign(h.style,{textAlign:"left",right:"auto",width:bx[0]+"in",fontSize:k+"in"});}
-  while((h.offsetHeight>(bx?bx[1]:pic?3.5:s.coverMax||(type?6:1.78))*96||h.scrollWidth>h.clientWidth+1)&&k>(bx?.26:.4)){k-=.02;h.style.fontSize=k+"in";}
+  while((h.offsetHeight>(bx?bx[1]:pic?(g0.hoods?s.coverMax:3.5):s.coverMax||(type?6:1.78))*96||h.scrollWidth>h.clientWidth+1)&&k>(bx?.26:.4)){k-=.02;h.style.fontSize=k+"in";}
   return k<=(bx?.28:.42);}
 
 /* the cover as it looks from the front: the print sheet without the paper that folds over */
@@ -35,6 +35,74 @@ function cover(g,given,from){const P=window.HHPrint,base=from!=null?from:`${P.si
     return {html:`<div class="${cls(f,g)}" style="width:9.482in;height:10.25in;position:absolute;left:-.11in;top:-${wrap+.12}in">${front(P,g,g,o,base,{wrap,width:9.482})}</div>`,fit:el=>{const h=el.querySelector(".front h1");if(h)fitTitle(h,!f.img,g);}};}
   const pg=BK&&BK.spreads.flat().find(p=>p&&p.t==="cover");if(!pg||!window.HHBook)return null;
   return {html:`<div class="hb-book hb-${(BK.styles||HHBook.STYLES)[0][0]}" style="width:8.5in">${HHBook.pageHtml(pg,P.vars(g,given),{book:BK,base,own:P.ownPages(g)},"r")}</div>`,fit(){}};}
+
+/* ---------- the closed book, to turn by hand (Jian, Dec 30, 2026: "can we spin the book in 3D? Because the spine has something to show too") ----------
+   The finished book on the order page. Its front, spine and back are cut from the same cover sheet the printer gets. */
+/* spine width by number of pages, and the sheet, in the inches covers are laid out at: the same numbers as laid() in tools/print/size.mjs */
+const sheetOf=(g,o)=>{const n=(g.pagesBy&&g.pagesBy[o.nn])||+(/(\d+) pages/.exec(g.priceNote)||[,24])[1];return {fw:9.482,sp:n<=54?.2722:n<=118?.4533:n<=182?.6344:.8155,wrap:.75,h:10.25};};
+/* the spine and the back of the cover sheet, as they print */
+const spineHtml=(P,g,g0,o,fw,sp)=>{const bday=/* the ten birthday books stand on the shelf as a set: a big age on every spine, all at the same height */g0.set==="birthday"&&P.storySpreads(g,o)[0].some(p=>p.bday)?+o.Age||g0.fit.ages[0]:0;
+  return `<div class="sp" style="left:${fw}in;width:${sp}in">${bday?`<b class="yr${bday>9?" two":""}">${bday}</b>`:""}<span>${title(P,g,o)}</span></div>`;};
+const backHtml=(P,g,g0,o,base,at)=>back(P,g,o,base,at)||`<div class="back" style="width:${at.width}in;padding:0 ${at.wrap+.3}in;box-sizing:border-box"><p>${/* a name with a hyphen stays on one line */(t=>/-/.test(o.Kid||"")&&o.Kid.length<19?t.split(o.Kid).join(`<span style="white-space:nowrap">${o.Kid}</span>`):t)(P.curly(P.fill((P.ES?g0.backEs:g.back)||g.sample.title,o)))}</p><p class="m cb-logo">Chimney Books</p></div>`;
+
+const FRONT=28,SPINE=81,BACK=152,mod=a=>(a%360+360)%360; /* degrees the book is turned: the spine shows a little beside both covers */
+/* st keeps how the book stands while the page around it is drawn again: {yaw, close} (close: 1 = the book lies on its back with the spine near the eye).
+   at = "front" or "back": the side it shows first. intro: one full turn. open() = a tap on the book. */
+function spin(el,g,given,base,{at,st,intro,open,map}){
+  const P=window.HHPrint,o=P.storyVars(g,given),M=map||(h=>h),{fw,sp,wrap,h}=sheetOf(g,o),W=2*fw+sp,bw=fw-wrap,bh=h-2*wrap,c=cls(g.sample.spreads[0][0],g),L=P.L;
+  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* a window cut into the sheet; x = where it starts */
+  const face=(k,x,w,html)=>`<div class="sn-f sn-${k}"${k==="front"?"":' aria-hidden="true"'} style="width:${w}in;height:${bh}in;margin:${-bh/2}in 0 0 ${-w/2}in"><div class="${c}" style="position:absolute;left:${k==="spine"?0:-x}in;top:${-wrap}in;width:${k==="spine"?w:W}in;height:${h}in${/* the sheet's pattern goes on where the back ends */k==="spine"?`;background-position-x:${-x}in`:""}">${html}</div><i class="sn-sh"></i></div>`;
+  el.innerHTML=`<div class="sn-box"><div class="sn-floor"></div><div class="sn-bk" style="--d:${sp}in;--w:${bw}in;--h:${bh}in">${["in-f","in-b","pg-r","pg-t","pg-b","rim-r","rim-t","rim-b"].map(k=>`<i class="sn-e sn-${k}"></i>`).join("")}
+    ${face("front",fw+sp,bw,M(front(P,g,g,o,base,{wrap,width:fw})).replace("<h1 ",'<h1 role="heading" aria-level="3" '))}${face("back",wrap,bw,M(backHtml(P,g,g,o,base,{wrap,width:fw})))}${face("spine",fw,sp,spineHtml(P,g,g,o,0,sp))}</div></div><button type="button" class="sn-go"></button>`;
+  el.querySelectorAll(".sn-back :is(button,a,input)").forEach(b=>{b.tabIndex=-1;});
+  const box=el.querySelector(".sn-box"),bk=el.querySelector(".sn-bk"),btn=el.querySelector(".sn-go"),floor=el.querySelector(".sn-floor"),h1=el.querySelector(".sn-front h1"),q=k=>el.querySelector(".sn-"+k),shade=["front","back","spine"].map(k=>q(k).lastElementChild);
+  const col=e=>{const v=getComputedStyle(e).backgroundColor;return /, 0\)$|transparent/.test(v)?"":v;};bk.style.setProperty("--cc",col(q("spine").querySelector(".sp"))||col(q("spine").firstElementChild)||"#333");
+  /* where each side sits on the book. The inside comes first in the page and the covers last, so nothing has to be sorted by depth: Chrome loses pieces when it does that */
+  const D=sp/2,X=bw/2,Y=bh/2,at3=(rot,z)=>`${rot} translateZ(${(z*96).toFixed(2)}px)`,SIT=Object.entries({"in-f":at3("",D-.09)+" rotateY(180deg)","in-b":at3("",.09-D),"pg-r":at3("rotateY(90deg)",X-.13),"pg-t":at3("rotateX(90deg)",Y-.13),"pg-b":at3("rotateX(-90deg)",Y-.13),"rim-r":at3("rotateY(90deg)",X),"rim-t":at3("rotateX(90deg)",Y),"rim-b":at3("rotateX(-90deg)",Y),front:at3("",D),back:at3("rotateY(180deg)",D),spine:at3("rotateY(-90deg)",X)}).map(([n,t])=>[q(n),t]);
+  let eye=900,k=0,near=0,mid=0,low=0; /* px per inch of the standing book, of the spine close by, the part of the spine in the middle then, and how far down it lies */
+  const draw=()=>{const s=st.close,y=st.yaw*Math.PI/180,z=k+(near-k)*s;
+    const to=`perspective(${eye}px) translate3d(${(-mid*near*s).toFixed(2)}px,${(low*s).toFixed(2)}px,${(-bw/2*z*s).toFixed(2)}px) scale3d(${[z,z,z].map(v=>(v/96).toFixed(5))}) rotateZ(${(-90*s).toFixed(2)}deg) rotateX(${(-5*(1-s)).toFixed(2)}deg) rotateY(${st.yaw.toFixed(2)}deg) `;SIT.forEach(([e,t])=>{e.style.transform=to+t;});
+    const dark=n=>Math.max(0,Math.min(.5,(.8-n)*.6)).toFixed(3);[Math.cos(y)-.25*Math.sin(y)+s*.75,-Math.cos(y)+.25*Math.sin(y),Math.sin(y)*.75+s*.3].forEach((n,i)=>{shade[i].style.opacity=dark(n);});
+    floor.style.transform=`translateX(-50%) scaleX(${(.12+.88*Math.abs(Math.cos(y))).toFixed(3)})`;floor.style.opacity=1-s;el.classList.toggle("near",s>.5);};
+  const side=()=>{const a=mod(st.to!=null?st.to:st.yaw);return (st.toClose!=null?st.toClose:st.close)>.5?"spine":a<90||a>270?"front":"back";};
+  const NEXT={front:["spine",L("Spine","Lomo"),L("Turn the book to its spine","Girar el libro para ver el lomo")],spine:["back",L("Back","Atrás"),L("Turn the book to its back cover","Girar el libro para ver la contraportada")],back:["front",L("Front","Portada"),L("Turn the book to its front cover","Girar el libro para ver la portada")]};
+  const say=()=>{const n=side();btn.innerHTML=`<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${NEXT[n][1]}</span>`;btn.setAttribute("aria-label",NEXT[n][2]);el.dataset.side=n;el.dispatchEvent(new CustomEvent("sn-side",{bubbles:true,detail:n}));};
+  let raf=0;
+  const go=(yaw,close,ms,ease)=>{cancelAnimationFrame(raf);st.to=yaw;st.toClose=close;say();const y0=st.yaw,c0=st.close,t0=performance.now(),E=ease||(t=>t<.5?4*t*t*t:1-Math.pow(2-2*t,3)/2),
+      step=t=>{if(!el.isConnected)return;const f=calm||ms<=0?1:Math.min(1,Math.max(0,(t-t0)/ms)),e=E(f);st.yaw=y0+(yaw-y0)*e;st.close=c0+(close-c0)*e;if(f===1){st.yaw=yaw;st.close=close;st.to=st.toClose=null;}draw();if(f<1)raf=requestAnimationFrame(step);};
+    step(t0);if(!calm&&ms>0){cancelAnimationFrame(raf);raf=requestAnimationFrame(step);}};
+  const out=t=>1-Math.pow(1-t,3),ahead=a=>st.yaw+(mod(a-st.yaw)||360); /* always on in the same direction */
+  btn.onclick=e=>{e.stopPropagation();const n=NEXT[side()][0];go(ahead({front:FRONT,spine:SPINE,back:BACK}[n]),n==="spine"?1:0,900);};
+  /* let go: it swings on a little. A book left on its edge would show nothing, so there it comes to rest on a side, and on the spine it comes close enough to read */
+  const rest=v=>{let y=st.yaw+Math.max(-150,Math.min(150,v*220)),a=mod(y),d=0,close=0;if(a>68&&a<112){d=SPINE-a;close=1;}else if(a>235&&a<=270)d=235-a;else if(a>270&&a<318)d=318-a;go(y+d,close,close?800:650,out);};
+  let from=null,held=-1e3;/* a turn that ends on a photo spot is not a tap on it */box.addEventListener("click",e=>{if(performance.now()-held<80){e.stopPropagation();e.preventDefault();}},true);
+  const rot=()=>!!el.closest(".hb-fs.rot"),along=e=>rot()?e.clientY:e.clientX,across=e=>rot()?e.clientX:e.clientY;
+  box.addEventListener("pointerdown",e=>{e.stopPropagation();if(e.button||from)return;from={id:e.pointerId,x:along(e),y:across(e),yaw:0,moved:false,last:along(e),t:e.timeStamp,v:0};});
+  box.addEventListener("pointermove",e=>{if(!from||e.pointerId!==from.id)return;const x=along(e);if(!from.moved){if(Math.abs(x-from.x)<6)return;if(Math.abs(across(e)-from.y)>Math.abs(x-from.x)&&e.pointerType==="touch"&&!rot())return;
+      from.moved=true;cancelAnimationFrame(raf);st.to=st.toClose=null;from.x=x;from.yaw=st.yaw;from.c=st.close;from.t0=e.timeStamp;try{box.setPointerCapture(e.pointerId);}catch(_){}el.classList.add("held");}
+    const per=180/Math.max(150,bh*k*1.1),dt=Math.max(1,e.timeStamp-from.t);from.v=.6*from.v+.4*(x-from.last)*per/dt;from.last=x;from.t=e.timeStamp;st.yaw=from.yaw+(x-from.x)*per;
+    st.close=from.c*Math.max(0,1-Math.abs(x-from.x)/50);draw();if(el.dataset.side!==side())say();});
+  const up=e=>{if(!from||e.pointerId!==from.id)return;const f=from;from=null;el.classList.remove("held");
+    if(f.moved){rest(e.type==="pointercancel"||e.timeStamp-f.t>90?0:f.v);held=performance.now();return;}
+    if(e.type==="pointerup"&&Math.abs(across(e)-f.y)<10&&!e.target.closest("[data-ph],a,button,input,label"))open();};
+  box.addEventListener("pointerup",up);box.addEventListener("pointercancel",up);box.addEventListener("dragstart",e=>e.preventDefault());
+  const measure=()=>{const w=el.clientWidth,H=el.clientHeight;if(!w||!H)return;k=Math.min(w/2,H)*.95/bh;
+    /* the whole spine if its words are large enough that way, or the age and the title */
+    const yr=q("spine").querySelector(".yr"),tx=q("spine").querySelector(".sp span"),half=tx.offsetHeight/96/2,top=yr?.75-wrap+.12:bh/2-half-.45,end=Math.min(bh,bh/2+half+.45),all=(w-16)/bh;
+    if(all>=60||end-top>bh*.92){near=all;mid=0;}else{near=Math.min(92,(w-8)/(end-top));mid=(top+end)/2-bh/2;}
+    low=Math.min(0,H/2-46-sp*near/2-bw/2*Math.cos(SPINE*Math.PI/180)*near);/* clear of the button *//* the ends that run off fade out */const a=bh/2+mid-w/2/near;el.classList.toggle("cut-r",a+w/near<bh-.05);el.classList.toggle("cut-l",a>.3);
+    eye=Math.max(700,Math.round(H*4.5));draw();};
+  const fit=()=>{if(h1)fitTitle(h1,!g.sample.spreads[0][0].img,g);measure();};
+  fit();if(document.fonts)document.fonts.ready.then(()=>el.isConnected&&fit());new ResizeObserver(measure).observe(el);
+  if(at){st.yaw=at==="back"?BACK:FRONT;st.close=0;}
+  st.to=st.toClose=null;
+  if(intro&&!calm){st.yaw=FRONT-360;draw();say();
+    /* once the pictures are there and the book is on the screen */
+    const pics=[...el.querySelectorAll("img")].map(i=>i.decode?i.decode().catch(()=>0):0),seen=new Promise(r=>{const io=new IntersectionObserver(l=>{if(l.some(x=>x.isIntersecting)){io.disconnect();r();}},{threshold:.6});io.observe(el);});
+    Promise.all([seen,Promise.race([Promise.all(pics),new Promise(r=>setTimeout(r,2500))])]).then(()=>setTimeout(()=>{if(el.isConnected&&st.yaw===FRONT-360&&!from)go(FRONT,0,2600,t=>t<.5?2*t*t:1-Math.pow(2-2*t,2)/2);},350));
+  }else{draw();say();}
+}
 
 const inch=n=>String(n).replace(/\.54?$/,"½").replace(/\.27$/,"¼");
 function mount(el,g,given){
@@ -55,5 +123,5 @@ function mount(el,g,given){
   new ResizeObserver(()=>fit()).observe(el);draw();if(document.fonts)document.fonts.ready.then(draw);
   return {update(ng){given=ng;draw();},edition(on){heir=on;draw();}};
 }
-window.HHSize={cls,title,front,back,fitTitle,cover,mount};
+window.HHSize={cls,title,front,back,backHtml,spineHtml,fitTitle,cover,mount,spin};
 })();

@@ -214,7 +214,7 @@ async function make(url){
   if(cutAll&&!weak.startsWith("not")){const e=Math.ceil(.03*T);let n=0;for(let x=e;x<N-e;x++){let y=0;while(y<brow&&!on[y*N+x])y++;if(y<brow&&(y<e||px[((y-e)*N+x)*4+3]<128))n++;}if(n>.3*T)cutoff=T;}
   if(cutoff>.42*T&&(cutAll?(weak="not all in the photo",false):true))return oval("not all in the photo");if(area<.5*T*T)return oval("face not clear");
   if(bd){let y=N-1;while(y>chin&&!on[y*N+Math.round(cx)])y--;const r=await paper(g,on,N,N,Object.assign({},f,{y:f.y}),b,"",colors);return Object.assign(r,{fit,weak});}
-  const lg=long&&(long[0]&&long[1]?2:long[0]||long[1]),r=await paper(g,on,N,N,f,b,"",colors,lg);if(lg)r.up=Math.min(1,r.chin+.03);return Object.assign(r,{fit,weak});}
+  const lg=long&&(long[0]&&long[1]?2:long[0]||long[1]),r=await paper(g,on,N,N,f,b,"",colors,lg);if(lg){r.up=Math.min(1,r.chin+.03);/* the line of the jaw, from left to right, in shares of the picture: site.js takes long hair off a high collar right under it */const nh=r.tall*S;r.jaw=[];for(let k=-14;k<15;k++){const x=Math.round(cx+k*.03*T);let y=Math.min(N-1,Math.round(chin+.1*T));while(y>eye&&!poly[y*N+x])y--;if(y>eye)r.jaw.push([+(r.mid+(x-cx)/(nh*r.r)).toFixed(4),+(r.chin+(y+.008*T-chin)/nh).toFixed(4)]);}}return Object.assign(r,{fit,weak});}
 /* how a face measured from hairline to chin compares to the size everything else here is measured in */
 const SIZE=1.12;
 /* one after the other: the models take a second or two for each photo */

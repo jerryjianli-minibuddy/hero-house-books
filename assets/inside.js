@@ -16,6 +16,7 @@ const PAGE={
   "clang":{at:9,name:"Baby",mark:["Baby","Grown","Loud"],keep:"l"},
   "best-loser":{at:11,name:"Kid",mark:["Kid","Pal"],keep:"r",eg:YW+"eg-friend.webp"},
   "thank-you-coach":{at:7,name:"Coach",mark:["Coach","Team"],keep:"l"},
+  "coach-basketball":{at:7,name:"Coach",mark:["Coach","Team"],keep:"l"},
   "socks":{at:20,name:"You",mark:["You","Dog"],keep:"r"},
   "two-mints":{at:7,name:"Kid",mark:["Kid","Elder"],keep:"r"},
   "grandpas-stories":{at:7,name:"Grandkid",mark:["Elder","Grandkid"],words:".hb-a",keep:"r",chip:[".hb-photo","Your photo"]},
@@ -25,14 +26,15 @@ const PAGE={
   "eight-oh-one":{at:16,name:"Kid",mark:["Kid"],keep:"l",eg:YW+"eg-face.webp"},
   "goodnight":{at:"end",name:"Kid",mark:["Kid"],keep:"l",eg:YW+"eg-quiet.webp"}
 };
+const COACH=new Set(["thank-you-coach","coach-basketball"]);
 const esc=P.site.esc,gift=id=>P.gift(id);
 const NM=window.HHName;let typed=NM.name();
-const givenOf=id=>{const s=PAGE[id],t=typed.trim();return !t||!s?{}:{[s.name]:id==="thank-you-coach"&&!/^coach\b/i.test(t)?"Coach "+t:t};};
+const givenOf=id=>{const s=PAGE[id],t=typed.trim();return !t||!s?{}:{[s.name]:COACH.has(id)&&!/^coach\b/i.test(t)?"Coach "+t:t};};
 
 /* ---------- the four books with their own page layouts load when they are needed ---------- */
 const got={},load=src=>got[src]||(got[src]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.append(s);}));
-const OWN=new Set(["each-other","in-my-words","grandpas-stories","thank-you-coach","fridge-gallery"]);
-const ready=id=>!OWN.has(id)?Promise.resolve():Promise.all([load("assets/book.js"),id==="thank-you-coach"?load("assets/players.js").then(()=>load("assets/team.js")):0]).then(()=>load(`${B}${id}/book.js`));
+const OWN=new Set(["each-other","in-my-words","grandpas-stories","thank-you-coach","coach-basketball","fridge-gallery"]);
+const ready=id=>!OWN.has(id)?Promise.resolve():Promise.all([load("assets/book.js"),COACH.has(id)?load("assets/players.js").then(()=>load("assets/team.js")):0]).then(()=>load(`${B}${id}/book.js`));
 
 /* ---------- yellow marker over the family's own words ---------- */
 const rx=t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
@@ -71,6 +73,7 @@ const COVER={
   "very-old":{say:"Nora, Sam and June",h:23,alt:"Ella, Max and Ruby"},
   "clang":{say:"Luna",alt:"Theo",line:"Luna is asleep."},
   "best-loser":{say:"Otis",alt:"Milo"},
+  "coach-basketball":{say:"Coach Dan",alt:"Coach Kim",line:"From the Winter 2026 Kangaroos"},
   "thank-you-coach":{say:"Coach Dan",alt:"Coach Kim",line:"From the Spring 2026 Comets"},
   "socks":{say:"Biscuit",alt:"Pepper",name:"Dog"},
   "two-mints":{say:"Otis",h:22,alt:"Ezra",line:"For Otis, about Grandpa’s coat"},
@@ -80,7 +83,7 @@ const COVER={
 };
 function start(){
   const hs=stage.hs,{items,books,info}=hs;
-  const bar=document.createElement("form");bar.className="io-name";bar.innerHTML=`<label for="io-in">Try a name</label><input id="io-in" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Nora"><button type="button" class="io-x" aria-label="Clear the name" hidden>&#215;</button>`;stage.before(bar);
+  const bar=document.createElement("form");bar.className="io-name";bar.innerHTML=`<label for="io-in">Try a name</label><input id="io-in" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Nora"><button type="button" class="io-x" aria-label="Clear the name" hidden>&#215;</button>`;const room=document.querySelector(".io-wait");/* index.html keeps its place free, so the book doesn't jump when the box arrives */if(room)room.replaceWith(bar);else stage.before(bar);
   const input=bar.querySelector("input"),x=bar.querySelector(".io-x");input.value=typed;bar.addEventListener("submit",e=>{e.preventDefault();input.blur();});
   const covers=items.map((it,i)=>{const c=COVER[it.id];if(!c)return null;const f=books[i].querySelector(".front"),h=f.querySelector("b"),in1=document.createElement("span");in1.append(...h.childNodes);h.append(in1); /* one box, so a title split by the outline still breaks its lines the same way */
     if(c.line)f.querySelector("b").insertAdjacentHTML("beforeend",`<small class="io-line">${esc(c.line)}</small>`);
@@ -91,7 +94,7 @@ function start(){
     t.forEach(n=>{const at=n.data.indexOf(c.say),s=document.createElement("span");s.className="io-nm";s.textContent=c.say;const rest=n.splitText(at);rest.data=rest.data.slice(c.say.length);const w=document.createElement("span"),end=/^\S*/.exec(rest.data)[0];w.className="io-w"+(c.say.includes(" ")?"":" one");rest.data=rest.data.slice(end.length);w.append(s,end);rest.before(w);spots.push(s);}); /* w keeps the comma or the ’s with its name */
     const g=gift(it.id),field=c.name||PAGE[it.id].name,def=(g.fields.find(x=>x.k===field)||{}).def||"";
     return {id:it.id,c,g,field,def,spots,f};});
-  const given=c=>{const t=typed.trim();return !t?null:{[c.field]:c.id==="thank-you-coach"&&!/^coach\b/i.test(t)?"Coach "+t:t};};
+  const given=c=>{const t=typed.trim();return !t?null:{[c.field]:COACH.has(c.id)&&!/^coach\b/i.test(t)?"Coach "+t:t};};
   /* the box fills one name; a line that holds two names keeps the other one */
   const both=(c,n)=>{const re=new RegExp(`(?<![\\p{L}])(${rx(c.def)}|${rx(n)})(?![\\p{L}])`,"gu");return c.c.say.replace(re,w=>w===c.def?n:c.def);}; /* June, on "Nora, Sam and June": June, Sam and Nora */
   /* a long name makes the words smaller until they fit: the title keeps off the drawing (h = its room, in % of the cover), a name on a badge stays on the badge */

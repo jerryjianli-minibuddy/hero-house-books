@@ -46,7 +46,7 @@ function show(q){
     if(own){own.closest("label").hidden=!l.length;own.checked=st.own;}};
   const set=w=>{const l=st.faces,f=l[st.at];if(!f)return;const fresh=f.who===undefined;f.who=f.who===w?undefined:w;if(fresh)next();draw();if(matchMedia("(pointer:fine)").matches&&l[st.at].who===undefined)inp.focus({preventScroll:true});};
   const no=t=>{const s=who.querySelector(".ph-say");s.dataset.level=1;s.textContent=t;};
-  const type=()=>{const t=inp.value.replace(/\s+/g," ").trim();if(!t)return;const same=x=>x.toLowerCase()===t.toLowerCase(),i=q.names().findIndex(same),f=st.faces[st.at];if(!f)return;
+  const type=()=>{const t=inp.value.replace(/\s+/g," ").trim();if(!t)return;if(!st.faces[st.at].co&&/^coach\b/i.test(t)){st.faces[st.at].co=true;st.faces[st.at].who=undefined;}const same=x=>x.toLowerCase()===t.toLowerCase(),i=q.names().findIndex(same),f=st.faces[st.at];if(!f)return;
     if(f.co){if(st.faces.some(x=>x!==f&&(x.who===0&&same(q.coach)||other(x.who)&&same(x.who.slice(1)))))return no(`${t} already has a head.`);if(same(q.coach)){inp.value="";f.who=undefined;return set(0);}
       const known=new Set([...q.coaches().filter(Boolean),...st.faces.filter(x=>x!==f&&other(x.who)).map(x=>x.who.slice(1))].map(x=>x.toLowerCase()));if(!known.has(t.toLowerCase())&&known.size>=q.coaches().length)return no(`The book has room for ${q.coach} and ${q.coaches().length} assistant coaches.`);inp.value="";f.who=undefined;return set("@"+t);}
     if(st.faces.some(x=>x!==f&&(typeof x.who==="string"&&!other(x.who)&&same(x.who)||i>=0&&x.who===i+1))){who.querySelector(".ph-say").dataset.level=1;who.querySelector(".ph-say").textContent=`${t} already has a head. Two of them? Add a last initial.`;return;}
@@ -74,7 +74,7 @@ function show(q){
     else if(a==="other")choose(f=>{shut();start(q,f);});
     else if(a==="ok"){busy=true;okb.disabled=true;help.textContent="Cutting out heads…";let bad=0,n=0;const soft=[];
       for(const f of st.faces){if(f.who==null)continue;let w=f.who;if(other(w)){w=q.aide(w.slice(1));if(!w)continue;}else if(typeof w==="string"){const t=w;w=q.place(t);if(!w)continue;f.who=w;}
-        try{n++;const p=f.alt||await piece(im,f,`team-photo-head-${n}.jpg`);await HHPhotos.lay(q.slots(w),p.file,p.crop);if((HHPhotos.get(q.slots(w).k)||{}).level>1)soft.push(of(f.who));}catch(x){bad++;}}
+        try{n++;const p=f.alt||await piece(im,f,`team-photo-head-${n}.jpg`);help.textContent=`Cutting out heads… ${n} of ${st.faces.filter(x=>x.who!=null).length}`;await HHPhotos.lay(q.slots(w),p.file,p.crop);const got=HHPhotos.get(q.slots(w).k)||{};await HHHeads.get(got.url).catch(()=>{});if(got.level>1||HHTeam.flaw(q.slots(w).k))soft.push(of(f.who));}catch(x){bad++;}}
       if(st.own&&q.pic&&own&&own.checked)try{await HHPhotos.place(q.pic,st.file);}catch(x){}
       shut();q.done(n-bad,soft);}});
   look();}

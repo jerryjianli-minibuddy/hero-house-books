@@ -20,7 +20,7 @@ async function use(book,slots){S.book=book;if(slots&&slots.length)S.slots=slots;
   /* a spot the book no longer has: its photo moves to the spot that took over (was:"cover" on the coach's face), unless there is one already */
   let moved=false;for(const s of slots||[])if(s.was&&v.pics[s.was]&&!(slots||[]).some(x=>x.k===s.was)){moved=true;const p=v.pics[s.was];delete v.pics[s.was];if(v.pics[s.k]||S.pics[s.k])continue;
       try{const c=s.aim==="head"&&await aimHead(await load(p.file)).catch(()=>null);v.pics[s.k]=Object.assign({},p,c?{crop:c}:{});}catch(e){}if(S.book!==book)return;}
-  for(const k in v.pics){if(S.pics[k])continue;try{const p=v.pics[k],im=await load(p.file),url=await cut(im,p.crop);if(S.book!==book)return;if(!S.pics[k])S.pics[k]={file:p.file,name:p.name,crop:p.crop,helper:p.helper,same:p.same,url,src:im.src};
+  for(const k in v.pics){if(S.pics[k])continue;try{const p=v.pics[k],im=await load(p.file);if(p.crop&&p.crop.oval){/* round faces from before are cut out now */const c=await aimHead(im).catch(()=>null);if(c)p.crop=c;}const url=await cut(im,p.crop);if(S.book!==book)return;if(!S.pics[k])S.pics[k]={file:p.file,name:p.name,crop:p.crop,helper:p.helper,same:p.same,url,src:im.src};
       const s=(slots||[]).find(x=>x.k===k.replace(/^front-at-.*/,"front"));if(s){const v=check(im,p.crop,s);Object.assign(S.pics[k],{level:v.level,text:v.text});}}catch(e){}}
   if(moved)save();tell();for(const k of new Set(S.slots.map(s=>s.same).filter(Boolean)))if(S.pics[k]&&S.slots.some(s=>s.same===k&&!S.pics[s.k]))await share(k);}
 /* ---- the book helper (assets/advisor.js) shows many books on one page ---- */
@@ -82,7 +82,7 @@ const heads=()=>window.HHHeads?Promise.resolve():new Promise((ok,no)=>{const e=d
 async function aimHood(im,R){await heads();const f=await HHHeads.front(im);if(!f)return null;let W=im.naturalWidth,H=im.naturalHeight,x=f.x,y=f.y,t=Math.round(-f.a*180/Math.PI);const q=((Math.round(t/90)%4)+4)%4;t-=90*Math.round(t/90);for(let i=0;i<q;i++){[x,y]=[H-y,x];[W,H]=[H,W];}
   const h=Math.min(.95*f.t,W,H),w=h*R,mid=(m,n)=>Math.max(h/2,Math.min(n-h/2,m));return {x:(mid(x,W)-w/2)/W,y:(mid(y,H)-h/2)/H,w:w/W,h:h/H,rot:q*90,tilt:t,side:f.side};}
 async function aimHead(im){await heads();const f=await HHHeads.find(im);if(!f)return null;const W=im.naturalWidth,H=im.naturalHeight,s=Math.min(2.9*f.s,W,H),mid=(m,n)=>Math.max(0,Math.min(n-s,m-s/2));return {x:mid(f.x,W)/W,y:mid(f.y-.12*f.s,H)/H,w:s/W,h:s/H,rot:0};}
-const WHY={"no face":"we can't find a face in it","face not clear":"the face is hard to make out","from the side":"the face looks to the side","two faces":"two heads are very close","hood":"there's something around the face","something in front":"something is in front of the face","not all in the photo":"part of the head is outside the photo"};
+const WHY={"no face":"we can't find a face in it","face not clear":"the face is hard to make out","from the side":"the face looks to the side","two faces":"two heads are very close","hood":"there's something around the face","something in front":"something is in front of the face","not all in the photo":"part of the head or the cap is outside the photo","somebody behind":"somebody is right behind"};
 /* ---- one photo is enough ---- */
 /* a spot with same:"front" borrows the cover's photo until the parent picks another for it. The largest crop that fits, with the face where the spot wants it. The borrowed one is kept and ordered like any other photo, marked same. */
 async function borrow(im,slot,c){const R=slot.ratio,rot=c.rot||0,[W,H]=turned(im,rot),mid=(m,s)=>Math.max(0,Math.min(1-s,m-s/2)),f=rot?null:await aimFace(im,1).catch(()=>null);
@@ -110,40 +110,41 @@ async function open(slot,file,crop,done,drop,page){
   if(dlg)return;const d=dlg=document.createElement("dialog");const HEAD=slot.aim==="head",HOOD=slot.aim==="hood";d.className="ph-dlg"+(slot.oval?" oval":"")+(HEAD?" hd":"");d.setAttribute("aria-label",L("Fit your photo","Acomoda tu foto"));
   d.innerHTML=`<form method="dialog" class="ph-in"><header><b>${page?L("Change the headshot","Cambiar la foto de la cara"):L("Fit your photo","Acomoda tu foto")}</b><button type="button" class="ph-x" data-a="close" aria-label="${L("Cancel","Cancelar")}">×</button></header>
    <div class="ph-stage" tabindex="0" role="application" aria-label="${L("Drag to move the photo. Arrow keys move it, plus and minus zoom.","Arrastra para mover la foto. Las flechas la mueven, más y menos la acercan.")}"><img alt="" draggable="false"><i></i>${HEAD?`<svg viewBox="0 0 100 100" aria-hidden="true"><path class="o" d="M0 0H100V100H0Z${eggLine}"/><path class="l" d="${eggLine}"/></svg>`:""}</div>
-   ${HEAD?`<div class="ph-head"><span class="ph-now" aria-hidden="true"><img alt="" hidden></span><div role="group" aria-label="How the head looks"><button type="button" data-a="cut" aria-pressed="true">Cut out the head</button><button type="button" data-a="egg" aria-pressed="false">Round face</button></div></div>`:""}
+   ${HEAD?`<div class="ph-head"><span class="ph-now" aria-hidden="true"><img alt="" hidden></span><p>The head, cut out. Whole head and cap in the picture, nothing in front of the face, nobody right behind.</p></div>`:""}
    <p class="ph-help">${HEAD?"":slot.oval?L("Fill the oval with the face, chin to hairline. Drag to move, pinch or slide to zoom.","Llena el óvalo con la cara, de la barbilla al pelo. Arrastra para mover, pellizca o desliza para acercar."):L("Drag to move it. Pinch or slide to zoom.","Arrastra para moverla. Pellizca o desliza para acercar.")}</p>
    <div class="ph-tools"><span aria-hidden="true">−</span><input type="range" min="0" max="100" value="0" aria-label="Zoom"><span aria-hidden="true">+</span><button type="button" class="btn ghost" data-a="turn">${L("Turn","Girar")}</button></div>
-   ${HEAD||HOOD?`<label class="ph-tools ph-tilt"><small>Tilt</small><input type="range" min="-60" max="60" value="0" step="1" aria-label="Tilt the face"></label>`:""}
+   ${HOOD?`<label class="ph-tools ph-tilt"><small>Tilt</small><input type="range" min="-60" max="60" value="0" step="1" aria-label="Tilt the face"></label>`:""}
    <p class="ph-say" aria-live="polite"></p>
    ${drop?`<button type="button" class="linkish ph-drop" data-a="drop">${page?L("Use the same photo as the other pages","Usar la misma foto que en las demás páginas"):L("Take this photo out","Quitar esta foto")}</button>`:""}
    ${page?`<footer class="ph-each"><button type="button" class="btn ghost" data-a="here">${L("Only on this page","Solo en esta página")}</button><button type="button" class="btn" data-a="ok">${L("Use it on every page","Usarla en todas")}</button></footer>`:`<footer><button type="button" class="btn ghost" data-a="other">${L("Pick another","Escoger otra")}</button><button type="button" class="btn" data-a="ok">${L("Use this photo","Usar esta foto")}</button></footer>`}</form>`;if(page)d.querySelector(".ph-stage").insertAdjacentHTML("beforebegin",`<button type="button" class="btn ghost ph-new" data-a="other">${L("Pick a new photo","Escoger otra foto")}</button>`);
   document.body.append(d);d.showModal();
   const st=d.querySelector(".ph-stage"),pic=st.querySelector("img"),zr=d.querySelector("input[type=range]"),say=d.querySelector(".ph-say"),hereb=d.querySelector('[data-a="here"]')||{},okb=d.querySelector('[data-a="ok"]'),R=slot.ratio;
-  const P=new Map();let im=null,rot=0,z=1,cx=.5,cy=.5,most=slot.aim?14:5,tm=null,busy=false,mine=file,round=false,aside=false,tilt=0,less=1,made=null,turn=0;
+  const P=new Map();let im=null,rot=0,z=1,cx=.5,cy=.5,most=slot.aim?14:5,tm=null,busy=false,mine=file,aside=false,tilt=0,less=1,made=null,turn=0;
   const tr=d.querySelector(".ph-tilt input"),help=d.querySelector(".ph-help"),now=d.querySelector(".ph-now img");
   const fit=()=>{const m=getComputedStyle(d.querySelector(".ph-in")),w=d.clientWidth-parseFloat(m.paddingLeft)-parseFloat(m.paddingRight),h=Math.max(150,innerHeight-((innerWidth<560?330:380)+(HEAD?125:HOOD?45:0)+(drop?44:0)+(page?52:0)));const bw=Math.floor(Math.min(w,h*R));st.style.width=bw+"px";st.style.height=Math.round(bw/R)+"px";};
   /* the crop: cx, cy is its middle and z how far in; z 1 is the largest crop that fits the photo */
   const full=(W,H)=>HOOD?Math.min(W,H)*R:Math.min(W,H*R);
-  const rect=()=>{const [W,H]=turned(im,rot),bw=full(W,H)/z,w=bw/W,h=bw/R/H;if(round){cx=Math.max(0,Math.min(1,cx));cy=Math.max(0,Math.min(1,cy));return {x:cx-w/2,y:cy-h/2,w,h,rot,oval:true,tilt};}const mx=HOOD?bw/R/W/2:w/2;/* room to tilt */cx=Math.max(mx,Math.min(1-mx,cx));cy=Math.max(h/2,Math.min(1-h/2,cy));return Object.assign({x:cx-w/2,y:cy-h/2,w,h,rot},HOOD?{tilt,hood:true}:{});};
+  const rect=()=>{const [W,H]=turned(im,rot),bw=full(W,H)/z,w=bw/W,h=bw/R/H;const mx=HOOD?bw/R/W/2:w/2;/* room to tilt */cx=Math.max(mx,Math.min(1-mx,cx));cy=Math.max(h/2,Math.min(1-h/2,cy));return Object.assign({x:cx-w/2,y:cy-h/2,w,h,rot},HOOD?{tilt,hood:true}:{});};
   const lay=()=>{if(!im)return;const c=rect(),[W,H]=turned(im,rot),bw=st.clientWidth,k=bw/(c.w*W);
     pic.style.width=im.naturalWidth*k+"px";pic.style.height=im.naturalHeight*k+"px";
-    pic.style.transform=`${(round||HOOD)&&tilt?`translate(${bw/2}px,${bw/R/2}px) rotate(${tilt}deg) translate(${-bw/2}px,${-bw/R/2}px) `:""}translate(${-c.x*W*k}px,${-c.y*H*k}px) ${rot===90?`translate(${W*k}px,0)`:rot===180?`translate(${W*k}px,${H*k}px)`:rot===270?`translate(0,${H*k}px)`:""} rotate(${rot}deg)`;
+    pic.style.transform=`${HOOD&&tilt?`translate(${bw/2}px,${bw/R/2}px) rotate(${tilt}deg) translate(${-bw/2}px,${-bw/R/2}px) `:""}translate(${-c.x*W*k}px,${-c.y*H*k}px) ${rot===90?`translate(${W*k}px,0)`:rot===180?`translate(${W*k}px,${H*k}px)`:rot===270?`translate(0,${H*k}px)`:""} rotate(${rot}deg)`;
     zr.value=Math.round(100*Math.log(z/less)/Math.log(most/less));if(tr)tr.value=tilt;clearTimeout(tm);tm=setTimeout(judge,160);};
-  const judge=()=>{if(!im)return;const v=check(im,rect(),slot);if(HOOD&&aside&&v.level<2){v.level=1;v.text="This face looks to the side, so part of it would be missing. A photo from the front works better.";}if((HEAD||HOOD)&&v.level&&v.ppi<(slot.low||[0,200])[1])v.text=v.level>1?"The face is too small in this photo to print well. One taken closer will look better.":"This may print a little soft. A photo taken closer helps.";if(HEAD&&!v.level&&!made)v.text="";say.textContent=v.text;say.dataset.level=v.level;if(HEAD)show();};
-  /* a head for a cartoon player: what will stand on the shoulders, made by the same code as the page's. When it can't be cut out well, it turns into a round face the parent can fit */
-  const set=(r,why)=>{round=r;less=r?.7:1;z=Math.max(less,z);d.classList.toggle("round",r);d.querySelectorAll(".ph-head button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.a==="egg")===r)));
-    help.textContent=r?(why?`This one doesn't cut out cleanly${WHY[why]?": "+WHY[why]:""}. `:"")+(why?"Drag, zoom and tilt until the face fits the shape.":"Fit the face into the shape, chin at the bottom. Drag, zoom, and tilt it straight."):"One kid, with all of the hair in the picture. We cut out the head and set it straight.";};
+  const judge=()=>{if(!im)return;const v=check(im,rect(),slot);if(HOOD&&aside&&v.level<2){v.level=1;v.text="This face looks to the side, so part of it would be missing. A photo from the front works better.";}if((HEAD||HOOD)&&v.level&&v.ppi<(slot.low||[0,200])[1])v.text=v.level>1?"The face is too small in this photo to print well. One taken closer will look better.":"This may print a little soft. A photo taken closer helps.";if(HEAD&&!v.level&&!made)v.text="";say.textContent=v.text;say.dataset.level=v.level;if(made&&made.bad&&made.im===im&&made.key===JSON.stringify(rect()))flawed(made,made.bad);if(HEAD)show();};
+  /* a head for a cartoon player: what will stand on the shoulders, made by the same code as the page's */
+  if(HEAD)help.textContent="One person, looking at the camera, the whole head and cap in the picture. We cut out the head and set it straight.";
   const show=async()=>{if(P.size||!im)return;const c=rect(),key=JSON.stringify(c),t=++turn;if(made&&made.key===key&&made.im===im)return;const n=im,u=await cut(n,c);if(t!==turn||dlg!==d){URL.revokeObjectURL(u);return;}if(made&&!made.used)URL.revokeObjectURL(made.url);const m=made={key,im:n,url:u};
     now.parentNode.classList.add("wait");let h=null;try{await heads();h=await HHHeads.get(u);}catch(e){}if(dlg!==d||made!==m||t!==turn||P.size)return;now.parentNode.classList.remove("wait");if(!h)return;m.head=h;now.src=h.src;now.hidden=false;
-    if(!round&&h.egg&&h.egg!=="parent"&&h.fit){fitTo(h.fit,c);set(true,h.egg);lay();}};
-  const fitTo=(f,c)=>{const [W,H]=turned(im,rot);cx=c.x+f.x*c.w;cy=c.y+f.y*c.h;z=Math.max(.7,Math.min(most,Math.min(W,H)/(f.s*c.w*W)));let t=Math.round(-f.a*180/Math.PI);const q=((Math.round(t/90)%4)+4)%4;t-=90*Math.round(t/90);/* a sideways photo: whole quarter turns first */for(let i=0;i<q;i++){rot=(rot+90)%360;[cx,cy]=[1-cy,cx];}tilt=t;};
+    /* no round heads in the team books: when the head can't be cut out, the parent hears why and picks another photo */
+    const bad=h.egg&&h.egg!=="parent"?h.egg:h.weak&&h.weak!=="from the side"?h.weak:"";m.ok=!(h.egg&&h.egg!=="parent");okb.disabled=hereb.disabled=!m.ok;
+    if(bad)flawed(m,`${m.ok?"This one doesn’t cut out cleanly":"We can’t cut out this head"}${WHY[bad]?": "+WHY[bad]:""}. ${m.ok?"Another photo will look better.":"Please pick another photo."}`);};
+  const flawed=(m,t)=>{m.bad=t;say.dataset.level=m.ok?1:2;say.textContent=t;};
   /* from the screen into the tilted photo */
-  const un=(x,y)=>{const t=round||HOOD?-tilt*Math.PI/180:0;return [x*Math.cos(t)-y*Math.sin(t),x*Math.sin(t)+y*Math.cos(t)];};
+  const un=(x,y)=>{const t=HOOD?-tilt*Math.PI/180:0;return [x*Math.cos(t)-y*Math.sin(t),x*Math.sin(t)+y*Math.cos(t)];};
   const zoom=(nz,px,py)=>{if(!im)return;const a=rect();nz=Math.max(less,Math.min(most,nz));/* keep the spot under the fingers where it is */
     let fx=px===undefined?.5:px,fy=py===undefined?.5:py;[fx,fy]=un(fx-.5,fy-.5).map(v=>v+.5);const gx=a.x+a.w*fx,gy=a.y+a.h*fy,q=z/nz;z=nz;cx=gx+a.w*q*(.5-fx);cy=gy+a.h*q*(.5-fy);lay();};
   const move=(dx,dy)=>{const c=rect();[dx,dy]=un(dx,dy);cx-=dx/st.clientWidth*c.w;cy-=dy/st.clientHeight*c.h;lay();};
-  async function take(f,c){okb.disabled=hereb.disabled=true;say.textContent="";say.dataset.level=0;im=null;pic.removeAttribute("src");
-    try{const n=await load(f);if(dlg!==d)return;if(!c&&slot.aim){c=await(HEAD?aimHead(n):HOOD?aimHood(n,R):aimFace(n,R)).catch(()=>null);if(dlg!==d)return;}tilt=c&&c.tilt||0;aside=!!(c&&c.side);if(HEAD){if(now)now.hidden=true;set(!!(c&&c.oval));}im=n;mine=f;pic.src=n.src;rot=c?c.rot||0:0;z=1;cx=.5;
+  async function take(f,c){if(HEAD&&c&&c.oval)c=null;/* a round face from before is cut out now */okb.disabled=hereb.disabled=true;say.textContent="";say.dataset.level=0;im=null;pic.removeAttribute("src");
+    try{const n=await load(f);if(dlg!==d)return;if(!c&&slot.aim){c=await(HEAD?aimHead(n):HOOD?aimHood(n,R):aimFace(n,R)).catch(()=>null);if(dlg!==d)return;}tilt=c&&c.tilt||0;aside=!!(c&&c.side);if(HEAD&&now)now.hidden=true;im=n;mine=f;pic.src=n.src;rot=c?c.rot||0:0;z=1;cx=.5;
       const [W,H]=turned(im,rot);cy=H*R>W*1.15?.38:.5;/* in a tall photo the faces are usually above the middle */
       if(!c&&slot.air){const f=await aimFace(im,W/H>1?1:Math.min(1,R)).catch(()=>null);if(dlg!==d)return;/* some air above the hair, when the face is found */if(f){let w=Math.min(W,H*R)/W;/* side: where across the picture the face belongs, when something stands on the other side */if(slot.side){const fx=f.x+f.w/2,want=Math.min(w,fx/slot.side,(1-fx)/(1-slot.side));z=Math.max(1,Math.min(1.35,w/want));w/=z;cx=fx+(.5-slot.side)*w;}const h=w*W/R/H,top=f.y-.12*f.h;cy=Math.max(h/2,Math.min(cy,top+h/2));}}
       if(c){cx=c.x+c.w/2;cy=c.y+c.h/2;z=Math.max(less,Math.min(most,full(W,H)/W/c.w));}
@@ -152,7 +153,7 @@ async function open(slot,file,crop,done,drop,page){
   let was=null;const two=()=>{const [a,b]=[...P.values()],r=st.getBoundingClientRect();return {t:Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI,d:Math.hypot(a.x-b.x,a.y-b.y)||1,x:((a.x+b.x)/2-r.left)/r.width,y:((a.y+b.y)/2-r.top)/r.height};};
   st.addEventListener("pointerdown",e=>{if(e.button)return;e.preventDefault();st.focus({preventScroll:true});try{st.setPointerCapture(e.pointerId);}catch(x){}P.set(e.pointerId,{x:e.clientX,y:e.clientY});was=P.size===2?two():null;});
   st.addEventListener("pointermove",e=>{const p=P.get(e.pointerId);if(!p||!im)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
-    if(P.size===1)move(dx,dy);else if(P.size===2&&was){const n=two(),r=st.getBoundingClientRect();move((n.x-was.x)*r.width,(n.y-was.y)*r.height);zoom(z*n.d/was.d,n.x,n.y);if(round||HOOD){const q=((n.t-was.t+540)%360)-180;tilt=Math.max(-60,Math.min(60,tilt+q));lay();}was=n;}});
+    if(P.size===1)move(dx,dy);else if(P.size===2&&was){const n=two(),r=st.getBoundingClientRect();move((n.x-was.x)*r.width,(n.y-was.y)*r.height);zoom(z*n.d/was.d,n.x,n.y);if(HOOD){const q=((n.t-was.t+540)%360)-180;tilt=Math.max(-60,Math.min(60,tilt+q));lay();}was=n;}});
   ["pointerup","pointercancel","lostpointercapture"].forEach(t=>st.addEventListener(t,e=>{if(!P.delete(e.pointerId))return;was=P.size===2?two():null;if(HEAD&&!P.size)lay();}));
   st.addEventListener("wheel",e=>{e.preventDefault();const r=st.getBoundingClientRect();zoom(z*Math.exp(-e.deltaY*.0022),(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);},{passive:false});
   st.addEventListener("keydown",e=>{const m={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];if(!im)return;if(m){e.preventDefault();move(...m);}else if(e.key==="+"||e.key==="="){e.preventDefault();zoom(z*1.12);}else if(e.key==="-"){e.preventDefault();zoom(z/1.12);}});
@@ -163,8 +164,6 @@ async function open(slot,file,crop,done,drop,page){
     if(a==="close")shut();
     else if(a==="drop"){shut();drop();}
     else if(a==="turn"&&im){rot=(rot+90)%360;[cx,cy]=[1-cy,cx];lay();}
-    else if((a==="cut"||a==="egg")&&im){if((a==="egg")===round)return;const c=rect(),h=made&&made.im===im&&made.key===JSON.stringify(c)&&made.head;
-      if(a==="egg"){if(h&&h.fit)fitTo(h.fit,c);set(true);}else{const k=await aimHead(im).catch(()=>null);if(dlg!==d||!round)return;tilt=0;set(false);if(k&&!rot){const [W,H]=turned(im,rot);cx=k.x+k.w/2;cy=k.y+k.h/2;z=Math.max(1,Math.min(most,Math.min(W,H)/W/k.w));}else z=Math.max(1,z*.62);}lay();}
     else if(a==="other"){const i=document.createElement("input");i.type="file";i.accept="image/jpeg,image/png,image/webp";i.className="ph-file";d.append(i);i.onchange=()=>{const f=i.files[0];i.remove();if(f)take(f,null);};i.addEventListener("cancel",()=>i.remove());i.click();}
     else if((a==="ok"||a==="here")&&im&&!busy){busy=true;okb.disabled=hereb.disabled=true;const c=rect();try{const v=check(im,c,slot),ready=made&&made.im===im&&made.key===JSON.stringify(c)&&made.url,url=ready||await cut(im,c);if(ready)made.used=true;shut();done({file:mine,name:mine.name||"",crop:c,url,src:im.src,level:v.level,text:v.text},a==="here");}catch(x){busy=false;okb.disabled=hereb.disabled=false;say.dataset.level=2;say.textContent=L("That didn't work. Try another photo.","No funcionó. Prueba con otra foto.");}}});
   fit();await take(file,crop);
@@ -183,7 +182,10 @@ function write(slot,now,done){if(dlg)return;const d=dlg=document.createElement("
   d.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;if(b.dataset.a==="ok")ok();else{shut();if(b.dataset.a==="ours")done("");}});}
 /* ---- a book's spots ---- */
 const put=k=>p=>{const o=S.pics[k];if(o)URL.revokeObjectURL(o.url);S.pics[k]=p;save();tell();share(k);};
-window.HHPhotos={faces:see,borrow,egg,peek,bring,use,swap,stash,unstash,pick,cropCanvas,check,load,
+window.HHPhotos={
+  /* words and photos change places: [[from, to]], "" = gone */
+  move(pairs){const P={},W={};pairs.forEach(([a,b])=>{const p=S.pics[a];if(p){if(b)P[b]=p;else URL.revokeObjectURL(p.url);}if(b&&S.words[a])W[b]=S.words[a];});pairs.forEach(([a])=>{delete S.pics[a];delete S.words[a];});Object.assign(S.pics,P);Object.assign(S.words,W);save();tell();},
+  faces:see,borrow,egg,peek,bring,use,swap,stash,unstash,pick,cropCanvas,check,load,
   get:k=>S.pics[k],words:k=>S.words[k]||"",sealed:k=>!!S.sealed[k],
   seal(o){Object.assign(S.sealed,o);save();tell();},
   unseal(keys){keys.forEach(k=>{if(S.sealed[k]){S.words[k]=S.sealed[k];delete S.sealed[k];}});save();tell();},

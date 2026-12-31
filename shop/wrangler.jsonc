@@ -3,14 +3,14 @@
   "name": "chimney-books",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"], "not_found_handling": "404-page" },
   "d1_databases": [{ "binding": "DB", "database_name": "chimney-orders", "database_id": "8ba95616-578f-43ce-9f28-46513ec7b923", "migrations_dir": "migrations" }],
   "r2_buckets": [{ "binding": "FILES", "bucket_name": "chimney-order-files" }],
   "triggers": { "crons": ["17 9 * * *"] },
   // The test shop. SITE is its address; `npm run dev` sets its own. The preview addresses stay off, so there is one test address only.
   "workers_dev": true,
   "preview_urls": false,
-  // MODE demo: no Stripe, a pretend payment page. MODE live: real Stripe, and the service refuses to start an order without its keys.
-  // Secrets, never in this file: ORDER_KEY, ADMIN_KEY, STRIPE_KEY, STRIPE_HOOK, TURNSTILE_KEY, OWNER_MAIL (Jian's inbox is private, so it is a secret too)
+  // MODE demo: a pretend payment page, or Stripe's sandbox once STRIPE_KEY is a sandbox key; prints go to RPI's Sandbox only. MODE live: real Stripe, and the service refuses to start an order without its keys.
+  // Secrets, never in this file: ORDER_KEY, ADMIN_KEY, OWNER_KEY, STRIPE_KEY, STRIPE_HOOK, RPI_TEST_KEY, RPI_KEY, TURNSTILE_KEY, OWNER_MAIL (Jian's inbox is private, so it is a secret too)
   "vars": { "MODE": "demo", "SITE": "https://chimney-books.chimneybooks.workers.dev", "TAX": "off", "CODES": "on", "MAIL_FROM": "", "TURNSTILE_SITE": "", "CUSTOMER_MAIL": "off" }
 }

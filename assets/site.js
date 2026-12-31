@@ -6,7 +6,7 @@ const A=window.HHArt, G=window.HHGifts, C=window.HHChoose;
 const ES=!!window.HHEs&&(new URLSearchParams(location.search).get("lang")==="es"||document.documentElement.lang==="es");
 const L=(en,es)=>ES?es:en;
 /* The name a customer types stays for the whole visit, on every page and in new tabs (Jian, Dec 26, 2026: "can it stay persistent through the customer's session until browser is closed?").
-   The name itself stays on this device, in localStorage. The cookie hh-visit says only "this visit is still on": it goes away when the browser closes, and the next visit then wipes the name.
+   The name itself stays on this device, in localStorage. The cookie hh-visit says only "this visit is still on": it goes away when the browser closes, and the next visit then wipes the name. A book somebody started keeps its own names for 14 days, see assets/waiting.js.
    n = the name, from = the book whose form it was first typed in, b = names typed in one book's own form, which win for that book. */
 const NM=(()=>{const KEY="hh-name",on=()=>/(?:^|; )hh-visit=1/.test(document.cookie),box=()=>on()?localStorage:sessionStorage;
   try{if(!on())localStorage.removeItem(KEY);}catch(e){}
@@ -620,7 +620,7 @@ const SHELVES=[
 ];
 /* Birthdays by age (Jian, Dec 25: a dropdown with 0, 1 ... 10, and then 11...120, typed like that). age -> the books made for it, best first; a draft doesn't count.
    Every age has an address: index.html#age-1 to #age-10, and #age-11 for everybody older. The birthday shelf answers it.
-   0 is the baby shower (Jian, Dec 28: "make this a baby shower book instead of zero", then "We can still say 0 once we press it first to go in there. It should just show baby shower"). So every row of ages is numbers only, and the words come after the tap. index.html#baby-shower; the older #age-0 still opens it. Only books that suit a guest at a shower and have a drawing on nearly every spread go there: nobody pays $40 for a lot of words and one picture. */
+   0 is a new baby, already born (Jian, Dec 30: "don't put baby shower here, because how would you have a baby's photos during a baby shower?"). No book is offered for a shower anywhere. Every row of ages is numbers only, and the words come after the tap. index.html#age-0; the older #baby-shower still opens it. Only books with a drawing on nearly every spread go there: nobody pays $40 for a lot of words and one picture. */
 const AGE_BOOKS={0:["first-everything","stork","other-sock","everybodys-nose"],1:["coming-this-way","found-a-hand"],2:["do-it"],3:["but-why"],4:["kid-parade"],5:["knock-knock"],6:["youre-welcome"],7:["who-took-six"],8:["museum"],9:["crowd"],10:["true-kid"]},
  OLDEST=120; /* where the dial ends (Jian). The oldest age ever verified is 122: Jeanne Calment (Guinness World Records) */
 /* The four big categories (Jian, Dec 25: "there should be only 4 big categories, under which we can see more collections"). They make the menu, the four tiles on the home page and the filter buttons.
@@ -637,7 +637,7 @@ const homeShelf=g=>g.id==="from-all-of-us"?"thanks":(SHELVES.find(s=>s.sets&&s.s
 const onShelf=s=>{const l=s.lead.map(id=>G.find(g=>g.id===id)).filter(Boolean);return l.concat(G.filter(g=>homeShelf(g)===s.id&&!l.includes(g)));};
 /* the collections of a big category: {name, shelf, href}. On the home page the links stay on the page. */
 const homeUrl=h=>`${document.getElementById("shelves-a")?"":root+"index.html"}${h}`;
-const collections=c=>c.ages?[...Object.keys(AGE_BOOKS).map(n=>n==="0"?{name:"0",label:"0, books for a baby shower",shelf:"birthday",href:homeUrl("#baby-shower")}:{name:n,label:`Birthday books for age ${n}`,shelf:"birthday",href:homeUrl(`#age-${n}`)}),{name:`11...${OLDEST}`,label:`Birthdays from 11 to ${OLDEST}`,shelf:"birthday",href:homeUrl("#age-11")}]:c.parts?c.parts.map(([name,set])=>({name,shelf:c.in.includes(set)?set:c.in[c.in.length-1],href:homeUrl(`?for=${set}#gifts`)})):c.in.map(id=>SHELVES.find(s=>s.id===id)).filter(s=>s&&onShelf(s).length).map(s=>({name:s.nav||s.name,shelf:s.id,href:homeUrl("#"+s.id)}));
+const collections=c=>c.ages?[...Object.keys(AGE_BOOKS).map(n=>n==="0"?{name:"0",label:"0, books for a new baby",shelf:"birthday",href:homeUrl("#age-0")}:{name:n,label:`Birthday books for age ${n}`,shelf:"birthday",href:homeUrl(`#age-${n}`)}),{name:`11...${OLDEST}`,label:`Birthdays from 11 to ${OLDEST}`,shelf:"birthday",href:homeUrl("#age-11")}]:c.parts?c.parts.map(([name,set])=>({name,shelf:c.in.includes(set)?set:c.in[c.in.length-1],href:homeUrl(`?for=${set}#gifts`)})):c.in.map(id=>SHELVES.find(s=>s.id===id)).filter(s=>s&&onShelf(s).length).map(s=>({name:s.nav||s.name,shelf:s.id,href:homeUrl("#"+s.id)}));
 const menu=()=>GROUPS.map(c=>{const l=collections(c);return l.length<2?`<a href="${l[0].href}" data-shelf="${l[0].shelf}">${esc(c.name)}</a>`:
   `<div class="nav-g"><button type="button" aria-expanded="false" aria-controls="nav-${c.id}" data-shelf="${l[0].shelf}">${esc(c.name)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="nav-p" id="nav-${c.id}" hidden><div class="nav-l${c.ages?" ages":""}">${c.ages?"<span>How old are they turning?</span>":""}${l.map(x=>`<a href="${x.href}" data-shelf="${x.shelf}"${x.label?` aria-label="${x.label}"`:""}>${esc(x.name)}</a>`).join("")}<a class="nav-all" href="${homeUrl("#gifts")}">All books</a></div></div></div>`;}).join("")+`<a class="nav-all" href="${homeUrl("#gifts")}">All books</a>`;
 /* The menu button on the left, the cart and the account (Jian, Dec 30: "account icon and cart icon", "a hamburger menu ... on the left-hand side").
@@ -924,7 +924,7 @@ function book(el,g,given,opt){
   /* books whose finished layout has its pictures (assets/books/<id>/book.js, sampleSpreads set) show the first ~15 pages of it */
   const BKS=!ES&&window.HHBook&&window.HHBooks&&HHBooks[g.id],orig=(window.HHGifts||[]).find(x=>x.id===g.id),B=opt&&opt.base!=null?opt.base:`${root}assets/books/${g.id}/`,M=opt&&opt.map||(h=>h);
   if(!opt&&BKS&&BKS.sampleSpreads&&orig&&g.sample===orig.sample){let cur=given;el.classList.remove("bedtime","night-book");
-    const bk=HHBook.mount(el,{book:Object.assign({},BKS,{spreads:document.body.dataset.page==="start"&&(BKS.plan||BKS.trim)?BKS.spreads:BKS.spreads.slice(0,BKS.sampleSpreads)}),base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,cur),note:()=>artNote(g,vars(g,cur)),own:ownPages(g),style:LOOK,pick:BKS.pages&&BKS.styles?pickLook:null});
+    const bk=HHBook.mount(el,{book:Object.assign({},BKS,{spreads:document.body.dataset.page==="start"&&(BKS.plan||BKS.trim)?BKS.spreads:BKS.spreads.slice(0,BKS.sampleSpreads)}),base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,cur),note:()=>artNote(g,vars(g,cur)),own:ownPages(g),style:LOOK,pick:BKS.pages&&BKS.styles?pickLook:null,...pageChg(g,()=>cur)});
     return {get index(){return bk.index;},go:(k,q)=>bk.go(k,q),edit:f=>bk.edit(f),update(ng){cur=ng;bk.update();},title:()=>fill(BKS.title,vars(g,cur))};}
   let i=0,SP=wholeBook(g,V(g,given)),n=SP.length;
   el.innerHTML=`<div class="spread" aria-live="polite"></div><div class="pager"><button type="button" data-p="-1">${L("Back","Atrás")}</button><span></span><button type="button" data-p="1">${L("Next","Siguiente")}</button></div><p class="notice"></p>`;
@@ -940,21 +940,24 @@ function book(el,g,given,opt){
   const turns=document.body.dataset.page==="start"&&!opt&&isReady(g),lid=()=>SP[i][0].shut&&SP[i][0].shut!=="page",spun=()=>turns&&!!window.HHSize&&lid();let lidAt=null;
   new ResizeObserver(()=>{if(bare)real();if(fitNow)fitNow();}).observe(sp);let fitNow=null; /* a phone turned sideways: the words are measured again */
   if(bare||turns){if(!window.HHSize)withSize().then(()=>{if(sp.isConnected&&(turns?lid():!i))show();});}
+  const turns0=document.body.dataset.page==="start"; /* the order page: the way back to the earlier steps is always there */
   function show(){const s=SP[i],front=s[0].shut==="front",sole=s[0].shut==="page";el.dataset.at=i;(SP[i+1]||[]).filter(p=>!p.inside).forEach(p=>lays(p).forEach(u=>{new Image().src=u;}));if(g.parts){const m="bedtime night-book big-words day-book bleed-book pen-book paper-book ink-book chalk-book tile-book wall-book tissue-book".split(" ");el.classList.remove(...m,...[...el.classList].filter(c=>/^bk-/.test(c)));el.classList.add(...storyCls(g,s[1]||s[0]).split(" "));}sp.classList.toggle("one",one);sp.classList.toggle("shut",!!s[0].shut);sp.classList.toggle("spin",!!spun());sp.innerHTML=spun()?`<div class="sn"></div>`:s[0].shut?`<div class="shut-bk${front?" front":sole?" sole":""}">${front&&bare&&window.HHSize?`<div class="cv-real"><div>${M((cv=HHSize.cover(g,now,B)).html).replace("<h1 ",'<h1 role="heading" aria-level="3" ')}</div></div>`:page(s[0])}${front||sole?"":'<i class="cb-logo" role="img" aria-label="Chimney Books"></i>'}</div>`:one?page(s[q%2]||s[0]):s.map(page).join("");
-    if(spun()){const at=front?"front":"back",k=g.id+at,first=!SPUN.id;if(SPUN.id!==g.id)Object.assign(SPUN,{id:g.id,yaw:0,close:0});const sn=sp.firstChild;sn.addEventListener("sn-side",e=>{lab.textContent={front:L("Front cover","Portada"),spine:L("The spine","El lomo"),back:L("Back cover","Contraportada")}[e.detail];faceBtn(e.detail);});
+    if(spun()){const at=front?"front":"back",k=g.id+at,first=!SPUN.id;if(SPUN.id!==g.id)Object.assign(SPUN,{id:g.id,yaw:0,close:0});const sn=sp.firstChild;sn.addEventListener("sn-side",e=>{lab.textContent={front:L("Front cover","Portada"),spine:L("The spine","El lomo"),back:L("Back cover","Contraportada")}[e.detail];chg(e.detail);});
       /* drawn again for a new photo or name, it stays the way it was turned */
       HHSize.spin(sn,g,now,B,{at:lidAt===k||lidAt===null&&SPUN.at===k?null:at,st:SPUN,intro:first&&front,map:M,open:()=>turn(front?1:-1)});lidAt=SPUN.at=k;}else lidAt="";
     /* measured again once the story font is in: the stand-in font is wider and would shrink the words for nothing */
     const fit=()=>{if(g.sample.night)storyFit(sp);pageFit(sp);const c=sp.querySelector(".cv-real>div");if(c&&cv){cv.fit(c);real();}};fitNow=fit;fit();if(document.fonts)document.fonts.ready.then(fit);
     if(!spun())lab.textContent=front?L("Front cover","Portada"):sole?L("Page 1","Página 1"):s[0].shut?L("Back cover","Contraportada"):one?L(`Page ${q+1} of ${P}`,`Página ${q+1} de ${P}`):L(`Spread ${i-pre} of ${inner()}`,`Páginas ${i-pre} de ${inner()}`);
-    if(!spun())faceBtn();b.disabled=one?q===0:i===0;f.disabled=one?q===P-1:i===n-1;
+    if(!spun())chg();b.disabled=one?q===0:i===0;f.disabled=one?q===P-1:i===n-1;
     /* on a book's own page the names and choices sit under the sample, so "above" becomes a link down to them */
     const cap=fill(g.sample.caption,o);
     note.innerHTML=opt?"":spun()?front?L("Drag the book to see its spine and its back. Tap it to open.","Arrastra el libro para ver el lomo y la parte de atrás. Tócalo para abrirlo."):L("Drag the book to turn it around.","Arrastra el libro para girarlo."):g.mine?esc(g.mine):(document.getElementById("mine")?cap.replace(/\babove\b/,'<a href="#mine">below</a>'):cap)+(artNote(g,o)?" "+esc(artNote(g,o)):"")+(g.sample.link?` <a href="${root}${g.sample.link[1].replace("../","")}">${esc(g.sample.link[0])}</a>`:"");
     if(!opt&&g.sample.back&&!(spun()&&front))note.insertAdjacentHTML("beforeend",` <button type="button" class="linkish" data-cov>${s[0].shut&&!front&&!sole?L("See the front cover","Ver la portada"):L("See the back cover","Ver la contraportada")}</button>`);}
-  /* under the book, wherever the child is on the page: change the headshot here */
-  const fb=opt||!g.spots||!window.HHPhotos?null:document.createElement("button");if(fb){fb.type="button";fb.className="btn ghost face-btn";fb.innerHTML=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h4l1.6-2.5h4.8L16 7h4v12H4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12.8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg> ${L("Change the headshot","Cambiar la foto de la cara")}`;fb.hidden=true;el.querySelector(".pager").after(fb);fb.dataset.phx="face";fb.dataset.k="front";}
-  function faceBtn(side){if(!fb)return;/* a closed book has its front and its back in the page at once */const box=side?sp.querySelector(".sn-"+side)||sp:sp,h=box.querySelector(".kd-hd[data-on],.hd-op[data-on]"),at=h&&h.dataset.on;fb.hidden=!at||!headOn(at);fb.dataset.on=at||"";}
+  /* one small button beside Back and Next for everything that can be changed on the open pages, headshot and words (Jian, Dec 30: two big ones below pushed the book off the screen).
+     On a book's own page it keeps its place but only shows where there is something to change, so Next never moves under the thumb */
+  let editor=null,side="";const cb=document.createElement("button");cb.type="button";cb.className="hb-chg";cb.hidden=true;cb.innerHTML=CHG();cb.onclick=()=>editor&&editor(half());f.after(cb);
+  const half=()=>side&&sp.querySelector(".sn-"+side)||sp; /* a closed book has its front and its back in the page at once */
+  function chg(s){side=s||"";if(!editor)return;cb.hidden=false;cb.classList.toggle("off",!turns0&&!canChange(g,half()));cb.setAttribute("aria-label",CHG(1));}
   /* a click, tap or swipe turns the page over like paper, with a soft paper sound (keyboard arrows stay instant) */
   const cur=()=>[...sp.querySelectorAll(":scope > .page")];
   let rd=null; /* the voice that reads the sample aloud, for books that have one */
@@ -966,15 +969,16 @@ function book(el,g,given,opt){
   hhLater(()=>{if(window.HHMotion){HHMotion.turnGestures(sp,d=>turn(d));sp.style.cursor="pointer";if(HHMotion.soundButton&&!el.querySelector(".hb-sound"))el.querySelector(".pager").append(HHMotion.soundButton());if(HHMotion.fullButton&&!el.querySelector(".hb-full"))el.querySelector(".pager").append(HHMotion.fullButton(el));
     if(!opt&&!ES&&(document.body.dataset.gift||/^(listen|start)$/.test(document.body.dataset.page))&&HHMotion.reader&&(rd=HHMotion.reader(el,g.id,{base:`${root}assets/voices/`,titled:titled(g),at:()=>i,total:()=>n,cut:orig&&orig.end&&!g.end?1:0,go:d=>turn(d,Math.abs(d)>1),named:()=>{const v=V(g,{}),d=g.fields.filter(f=>f.def&&o[f.k]!==undefined&&String(o[f.k])!==String(v[f.k]));return d.some(f=>f.opts||f.tap||f.type)?"names and details":d.length?"names":"";}}))){sp.after(rd.bar);rd.bar.prepend(rd.btn);}}});
   el.onkeydown=e=>{if(e.key==="ArrowRight")turn(1,true);if(e.key==="ArrowLeft")turn(-1,true);};
+  if(!opt&&!turns0&&g.spots&&window.HHPhotos)editor=r=>pageEdit(g,now,r,[]);
   show();
   if(g.spots){const on=()=>{if(!sp.isConnected){document.removeEventListener("hh-photo",on);return;}show();};document.addEventListener("hh-photo",on);}
-  return {get index(){return i;},go(k){turn(one?k*2-q:k-i,true);},edit(f){const b=document.createElement("button");b.type="button";b.className="btn ghost page-edit";b.textContent=L("Change these pages","Cambiar estas páginas");b.onclick=()=>f(sp);(fb||el.querySelector(".pager")).after(b);},update(ng){now=ng;o=V(g,ng);SP=wholeBook(g,o);n=SP.length;P=n*2;if(i>=n){i=n-1;q=i*2;}show();if(rd)rd.draw();},title:()=>fill(g.sample.title,o)};
+  return {get index(){return i;},go(k){turn(one?k*2-q:k-i,true);},edit(f){editor=f;chg(side);},update(ng){now=ng;o=V(g,ng);SP=wholeBook(g,o);n=SP.length;P=n*2;if(i>=n){i=n-1;q=i*2;}show();if(rd)rd.draw();},title:()=>fill(g.sample.title,o)};
 }
 const img=(n,alt,cls,sm)=>`<img${cls?` class="${cls}"`:""} src="${root}assets/img/${n}${sm?"-sm":""}.webp" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 const pic=g=>g.photo?img(g.id,g.photo,"",true):fillSvg(art(g.card));
 /* Ready-made books are our own finished stories with the family's names and choices in them; the rest are made from the family's own words, drawings and photos.
    "Add your photos" shows by itself on any ready-made book that has photo spots, and on a made-for-you book with own:true. */
-const isReady=g=>!!(g.sample&&g.sample.night),takesPhotos=g=>isReady(g)?photoSpots(g).length>0:!!g.own,turning=g=>g.set==="birthday"&&g.fit&&g.fit.ages&&g.fit.ages[0]===g.fit.ages[1]?g.fit.ages[0]:0,turnTag=g=>`<span class="badge turn">${turning(g)?`Turning ${turning(g)}`:"Baby shower"}</span>`,
+const isReady=g=>!!(g.sample&&g.sample.night),takesPhotos=g=>isReady(g)?photoSpots(g).length>0:!!g.own,turning=g=>g.set==="birthday"&&g.fit&&g.fit.ages&&g.fit.ages[0]===g.fit.ages[1]?g.fit.ages[0]:0,turnTag=g=>`<span class="badge turn">${turning(g)?`Turning ${turning(g)}`:"New baby"}</span>`,
  /* `gift` in gifts.js = who gives it to whom, for the books made for Mother's Day and Father's Day (Jian, Dec 28). They sell all year, so the lines next to it name a birthday, too. */
  giftTag=`<span class="badge turn">Mother's & Father's Day</span>`,
  /* a birthday book is made for one age, and that is the first thing to know about it (Jian, Dec 28) */
@@ -1031,7 +1035,7 @@ const agesOf=g=>g.fit&&g.fit.ages&&g.fit.ages[1]<=18?g.fit.ages:null;
 function shelfCard(g,ages,tag,badge){const a=ages&&agesOf(g);
   return `<a class="s-card" href="${root}gifts/${g.id}.html"><div class="art">${badge||photoTag(g)}${pic(g)}</div>${a||tag||g.gift?`<span class="for">${tag||g.gift||`Ages ${a[0]} to ${a[1]}`}</span>`:""}<h3>${esc(g.name)}</h3><p>${esc(HOME_LINES[g.id]||g.pick||g.tagline)}</p><span class="price">${money(g.price)}</span></a>`;}
 /* The birthday shelf asks for the age: big buttons for 0 to 10, where our books are, and under them a dial for everybody older (Jian, Dec 25 and 28). It ends at OLDEST. The books are in AGE_BOOKS above. Lines: [from this age on, a warm line, books of ours that fit]. */
-const AGE_LINES=[[0,"For somebody who isn't here yet. Takes up less room than a stroller."],[1,"One whole year. Knows about forty places to put a spoon."],[2,"Does it alone. Has two shoes on, and one of them is yours."],[3,"Has one more question."],
+const AGE_LINES=[[0,"Just got here, and already runs the house."],[1,"One whole year. Knows about forty places to put a spoon."],[2,"Does it alone. Has two shoes on, and one of them is yours."],[3,"Has one more question."],
   [4,"Is a tiger until dinner."],[5,"Knows a joke. It isn't finished yet."],[6,"Has lost a tooth, or is working on it."],[7,"Knows the rules, and will explain them."],[8,"Has a collection. Please don't touch the collection."],[9,"Practicing for ten."],[10,"Two numbers. That's a big deal."],
   [11,"Knows everything. Ask before it wears off."],[13,"“Fine” is a whole conversation."],[16,"Can almost drive. Still needs a ride."],[18,"Officially grown up. Please act surprised.",["from-all-of-us"]],[21,"Old enough to know better. No plans to.",["from-all-of-us"]],[30,"Thirty-something. The something is the good part.",["in-my-words","from-all-of-us"]],
   [40,"Has a favorite pan, and an opinion about yours.",["in-my-words","from-all-of-us"]],[50,"Half a century. The second half has better snacks.",["from-all-of-us","call-back"]],[60,"Has stories. They're better the second time.",["grandpas-stories","from-all-of-us"]],[70,"Knows it will rain before the phone does.",["grandpas-stories","from-all-of-us"]],
@@ -1045,7 +1049,7 @@ const soonCard=n=>{const kid=n<=10,own=booksAt(n).filter(g=>!standIn(g,n)).lengt
   return `<div class="s-soon"><h3>${kid?`The book for ${n} is coming`:`No book for ${n} yet`}</h3><p>${kid?"Every birthday from 1 to 10 has its own story. Tell us which age you want next.":own?"Want one that's only about this birthday? Tell us.":"Tell us you want one, and what they're like."}</p><button type="button" class="h-link" data-ask-age>Request a book</button></div>`;};
 /* the book made for this birthday, large, and said in words */
 const turnCard=(g,n)=>`<a class="s-card s-turn" href="${root}gifts/${g.id}.html"><div class="art">${turnTag(g)}<img src="${root}assets/img/${g.id}-sm.webp" srcset="${root}assets/img/${g.id}-sm.webp 640w, ${root}assets/img/${g.id}.webp 1022w" sizes="(max-width:980px) 94vw, 620px" alt="${esc(g.photo||"")}" decoding="async"></div><h4>${esc(g.name)}</h4><p>${esc(g.pick||g.tagline)}</p><span class="s-go"><b class="btn">See the book</b><span class="price">${money(g.price)}</span></span></a>`;
-const turnHead=n=>n===0?"Baby shower books":booksAt(n).some(g=>turning(g)===n)?`The birthday book for turning ${n}`:booksAt(n).length?`Books that fit somebody turning ${n}`:"";
+const turnHead=n=>n===0?"Books for a new baby":booksAt(n).some(g=>turning(g)===n)?`The birthday book for turning ${n}`:booksAt(n).length?`Books that fit somebody turning ${n}`:"";
 /* no book for this: say so and take the request right there (Jian, Dec 26). It says "sent" only after the shop took it. about() = {subject, got} of the message. Used for a birthday and for a sport. */
 const noBook=n=>n!==null&&n>0&&!(n<=10&&booksAt(n).some(g=>!standIn(g,n)));
 function bookAsk(el,about){const box=el.querySelector(".age-ask"),line=box.querySelector(".aa-line"),open=box.querySelector(".aa-open"),f=box.querySelector("form"),done=box.querySelector(".aa-done"),top=f.querySelector(".aa-top"),sayEl=f.querySelector(".msg-say"),btn=f.querySelector("[type=submit]");let ready=null,check={token:()=>null,again(){}};
@@ -1073,13 +1077,13 @@ const requestBox=o=>`<div class="age-ask"${o.line?"":" hidden"}><p class="aa-lin
   <div class="aa-acts"><button type="submit" class="btn">Send request</button><button type="button" class="linkish aa-close">Close</button></div>
   <p class="msg-say" role="status" aria-live="polite"></p><p class="aa-small msg-keep">We use this only to answer you, and delete it after 90 days.</p></form>
   <p class="aa-done" tabindex="-1" hidden><b></b> <span></span></p></div>`;
-const agePicker=()=>`<div class="age-pick"><div class="chips s-ages ten" role="group" aria-label="How old are they turning?">${Array.from({length:11},(_,n)=>`<button type="button" data-turning="${n}"${n?"":' aria-label="0, for a baby shower"'} aria-pressed="false">${n}</button>`).join("")}</div>
+const agePicker=()=>`<div class="age-pick"><div class="chips s-ages ten" role="group" aria-label="How old are they turning?">${Array.from({length:11},(_,n)=>`<button type="button" data-turning="${n}"${n?"":' aria-label="0, for a new baby"'} aria-pressed="false">${n}</button>`).join("")}</div>
   <div class="age-dial"><button type="button" class="ad-step" data-step="-1" aria-label="One year younger">&minus;</button><div class="ad-face"><svg viewBox="0 0 200 125" aria-hidden="true"><path class="ad-arc" d="M18 100A82 82 0 0 1 182 100"/><g class="ad-ticks">${[0,1,2,3,4,5,6,7,8,9,10,20,30,40,50,60,70,80,90,100,110,120].map(n=>`<path d="M100 ${n%10||!n?24:22}V${n%50&&n!==10?28:32}" transform="rotate(${dialDeg(n).toFixed(1)} 100 100)"/>`).join("")}</g><g class="ad-ends"><text x="18" y="123">0</text><text x="49" y="13">10</text><text x="182" y="123">${OLDEST}</text></g><g class="ad-hand"><path d="M100 46V30"/><circle cx="100" cy="18" r="11"/></g></svg><output class="ad-n" for="age-range">?</output>
    <input type="range" id="age-range" min="0" max="${OLDEST}" value="0" aria-label="Their age, 0 to ${OLDEST}"></div><button type="button" class="ad-step" data-step="1" aria-label="One year older">+</button></div>
   ${requestBox({button:"Request a book",hint:"Who is it for, and what are they like?"})}</div>`;
 /* one place decides what an age shows; the dial can be dragged on its face, slid below it, or moved with the arrow keys */
 function agePick(el,row,mix){const bs=[...el.querySelectorAll("[data-turning]")],pick=el.querySelector(".age-pick"),dial=el.querySelector(".age-dial"),range=el.querySelector("#age-range"),face=el.querySelector(".ad-face"),out=el.querySelector(".ad-n"),head=el.querySelector(".turn-h"),line=el.querySelector(".ad-line"),ask=ageAsk(el);let now=null;
-  /* buttons, dial and number always say the same age, and the book under them is the one for it. 0 is the baby shower. */
+  /* buttons, dial and number always say the same age, and the book under them is the one for it. 0 is a new baby. */
   const show=(n,glide)=>{if(n===now&&n!==null)return;now=n;ask(n);bs.forEach(b=>b.setAttribute("aria-pressed",n!==null&&+b.dataset.turning===n));
     dial.classList.toggle("on",n!==null);dial.classList.toggle("glide",!!glide);out.textContent=n===null?"?":n;range.value=n||0;dial.style.setProperty("--turn",`${dialDeg(n||0)}deg`);
     const h=n===null?"":turnHead(n);head.textContent=h;head.hidden=!h;line.innerHTML=n===null?"":`${h?"":`<b>${n}.</b> `}${esc(ageJoke(n)[1])}`;if(n===0)line.innerHTML+=` <a href="#baby">See every book for a new baby</a>`;line.hidden=n===null;
@@ -1094,7 +1098,7 @@ function agePick(el,row,mix){const bs=[...el.querySelectorAll("[data-turning]")]
   const at=e=>{const r=face.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=r.width*.5-(e.clientY-r.top),d=Math.atan2(x,Math.max(y,0))*180/Math.PI;show(dialAge(Math.max(-90,Math.min(90,d))));};
   face.addEventListener("mousedown",e=>e.preventDefault());face.addEventListener("pointerdown",e=>{face.setPointerCapture(e.pointerId);at(e);range.focus({preventScroll:true});});face.addEventListener("pointermove",e=>{if(face.hasPointerCapture(e.pointerId))at(e);});face.addEventListener("pointerup",reveal);
   show(null);
-  /* #baby-shower and #age-1 to #age-120 (the Birthdays menu links here) */
+  /* #age-0 (once #baby-shower) to #age-120 (the Birthdays menu links here) */
   openAge=n=>{now=null;show(n);el.scrollIntoView();requestAnimationFrame(reveal);};}
 const ageHash=()=>{const m=location.hash==="#baby-shower"?[0,0]:/^#age-(\d{1,3})$/.exec(location.hash);if(m&&+m[1]<=OLDEST&&openAge)openAge(+m[1]);};
 function shelves(){
@@ -1129,7 +1133,8 @@ function tryIt(){
   given.Kid=NM.of(g);
   box.innerHTML=g.fields.filter(f=>(el.dataset.fields||"Kid").split(",").includes(f.k)).map((f,i)=>fieldHtml(f,given[f.k],"try"+i)).join("");
   const show=()=>{const o=V(g,given),S=previewSpreads(g,o),pair=[S.find(s=>s.some(p=>p.ph)),S.find(s=>s.some(p=>p.ded))].filter(Boolean);
-    el.innerHTML=pair.map(s=>`<div class="spread">${s.map(p=>storyPage(g,o,p,base)).join("")}</div>`).join("");
+    /* far down the page: its pictures wait until somebody comes near, so the covers at the top arrive first */
+    el.innerHTML=pair.map(s=>`<div class="spread">${s.map(p=>storyPage(g,o,p,base)).join("")}</div>`).join("").replace(/<img (?!loading)/g,'<img loading="lazy" ');
     storyFit(el);if(document.fonts)document.fonts.ready.then(()=>storyFit(el));
     go.href=startUrl(g,given);const n=String(given.Kid||"").trim();go.textContent=n?`See ${n}'s whole book`:"See the whole book";};
   box.addEventListener("input",e=>{const k=e.target.dataset.k;if(k){given[k]=e.target.value;show();if(k==="Kid")NM.set(given[k]);}});
@@ -1687,10 +1692,17 @@ const teamAsk=(o,g)=>{const w=HHTeam.ask(o,g)+(SPL.ask?"\n\n"+splitWords(g,o,spl
 const memQ=(o,g)=>g&&g.crowd?["What {Honoree} always got right","What we'd never have finished without {Honoree}","The day everybody still talks about","What {Honoree} would say about all this"]:L(["What {Loved} did for a living","How {Loved} fell in love","The trip everybody still talks about","What {Loved} cooked, and what {he} burned","Where {Loved} was happiest","What {Loved} would say about all this"],["En qué trabajaba {Loved}","Cómo se enamoró {Loved}","El viaje del que todos siguen hablando","Lo que cocinaba {Loved}, y lo que se le quemaba","Dónde era más feliz {Loved}","Qué diría {Loved} de todo esto"]);
 /* ---------- "Change these pages" (Jian, Dec 30: "Need a go back option to change photos and names etc on any page") ----------
    everything the family can change on the pages that are open now, in one window, and the way back to the earlier steps. root = the open pages, back = [[name of the step, what to do]] */
-function pageEdit(g,given,root,back){const keys=[],add=k=>{if(k&&!keys.includes(k))keys.push(k);},team=!!g.team,o=V(g,given),pair=k=>{const m=team&&/^([fa])([1-9]\d*)$/.exec(k);return m?(m[1]==="a"?"an":"n")+m[2]:"";};
-  root.querySelectorAll("[data-ph],[data-ws],[data-who]").forEach(e=>add(e.dataset.who||e.dataset.ph||e.dataset.ws));
+const CHG=t=>t?L("Change the photos and words on these pages","Cambiar las fotos y las palabras de estas páginas"):`<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4 20 7.5 8.5 19 4 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>${L("Change","Cambiar")}`;
+window.HHChg=CHG;
+/* the child's cut-out head on these pages: which page's photo it is */
+const headAt=(g,root)=>{const h=(g.spots||[]).some(s=>s.k==="front")&&root.querySelector(".kd-hd[data-on],.hd-op[data-on]");return h?h.dataset.on:null;};
+const canChange=(g,root)=>!!g.spots&&(headAt(g,root)!==null||[...root.querySelectorAll("[data-ph],[data-ws],[data-who]")].some(e=>{const k=e.dataset.who||e.dataset.ph||e.dataset.ws;return photoSpot(g,k)||wordSpot(g,k);}));
+/* the same button for the sample on a book's own page (HHBook.mount) */
+const pageChg=(g,given)=>document.body.dataset.page!=="start"&&g.spots&&window.HHPhotos?{edit:r=>pageEdit(g,given(),r,[]),canEdit:r=>canChange(g,r)}:{};
+function pageEdit(g,given,root,back){const hat=headAt(g,root);const keys=[],add=k=>{if(k&&!keys.includes(k))keys.push(k);},team=!!g.team,o=V(g,given),pair=k=>{const m=team&&/^([fa])([1-9]\d*)$/.exec(k);return m?(m[1]==="a"?"an":"n")+m[2]:"";};
+  if(hat!==null)add("front");root.querySelectorAll("[data-ph],[data-ws],[data-who]").forEach(e=>{const k=e.dataset.who||e.dataset.ph||e.dataset.ws;add(k);/* a line that is empty isn't on the page, but it can be written here */if(team&&/^t[1-9]\d*$/.test(k)&&wordSpot(g,"y"+k.slice(1)))add("y"+k.slice(1));});
   const word=(s,name)=>`<label class="fld"><span><b>${esc(name||spotName(s,o))}</b></span>${s.max>60?`<textarea data-wk="${s.k}" rows="${s.multi?6:2}" maxlength="${s.max}"></textarea>`:`<input type="text" data-wk="${s.k}"${team&&/^j\d/.test(s.k)?' data-digits inputmode="numeric"':""} maxlength="${s.max}" autocomplete="off">`}</label>`;
-  const done=new Set(),li=k=>{if(done.has(k))return "";done.add(k);const p=photoSpot(g,k),w=wordSpot(g,k);if(p){const n=pair(k)&&wordSpot(g,pair(k)),m=n&&k[0]==="f"?keys.filter(x=>!photoSpot(g,x)&&/^[a-z]+(\d+)$/.test(x)&&x!==n.k&&wordSpot(g,x)&&wordSpot(g,x).n===p.n):n&&wordSpot(g,"at"+k.slice(1))?["at"+k.slice(1)]:[];/* a player's own words stand with their photo */if(n)done.add(n.k);m.forEach(x=>done.add(x));return `<li><div class="pe-pic" data-pecard="${k}"></div>${n?word(n,k[0]==="a"?"What the team calls them":"First name"):""}${m.map(x=>word(wordSpot(g,x))).join("")}</li>`;}return w?`<li>${word(w)}</li>`:"";};
+  const done=new Set(),li=k=>{if(done.has(k))return "";done.add(k);const p=photoSpot(g,k),w=wordSpot(g,k);if(p){const n=pair(k)&&wordSpot(g,pair(k)),m=n&&k[0]==="f"?keys.filter(x=>!photoSpot(g,x)&&/^[a-z]+(\d+)$/.test(x)&&x!==n.k&&wordSpot(g,x)&&wordSpot(g,x).n===p.n):n&&wordSpot(g,"at"+k.slice(1))?["at"+k.slice(1)]:[];/* a player's own words stand with their photo */if(n)done.add(n.k);m.forEach(x=>done.add(x));return `<li><div class="pe-pic" data-pecard="${k}"></div>${n?word(n,k[0]==="a"?"What the team calls them":"First name"):""}${m.map(x=>word(wordSpot(g,x))).join("")}${document.body.dataset.page==="start"&&n&&k[0]==="f"&&k!=="f0"&&m.length&&HHPhotos.words("an1")!==undefined&&HHTeam.flaw&&g.spots.some(s=>s.k==="a1")?HHTeam.coBtn(p.n):""}</li>`;}return w?`<li>${word(w)}</li>`:"";};
   /* photos with their names first, so that a player's name isn't asked for twice */
   const list=[...keys.filter(k=>photoSpot(g,k)),...keys.filter(k=>!photoSpot(g,k))].map(li).join(""),d=document.createElement("dialog"),T=L("Change these pages","Cambiar estas páginas");d.className="ph-dlg pe-dlg";d.setAttribute("aria-label",T);
   d.innerHTML=`<form method="dialog" class="ph-in"><header><b>${T}</b><button type="button" class="ph-x" data-a="close" aria-label="${L("Close","Cerrar")}">×</button></header>
@@ -1698,7 +1710,7 @@ function pageEdit(g,given,root,back){const keys=[],add=k=>{if(k&&!keys.includes(
    ${back.length?`<div class="pe-back"><p>${L("Something else? Go back. Nothing you added gets lost.","¿Algo más? Regresa. No se pierde nada de lo que agregaste.")}</p><div>${back.map((b,i)=>`<button type="button" class="btn ghost" data-back="${i}">${esc(b[0])}</button>`).join("")}</div></div>`:""}
    <footer><button type="button" class="btn" data-a="close">${L("Done","Listo")}</button></footer></form>`;
   document.body.append(d);const ws=[...d.querySelectorAll("[data-wk]")],draw=()=>{if(!d.isConnected){document.removeEventListener("hh-photo",draw);return;}
-    d.querySelectorAll("[data-pecard]").forEach(c=>{const s=photoSpot(g,c.dataset.pecard),p=HHPhotos.get(s.k),name=pair(s.k)&&HHPhotos.words(pair(s.k)).trim()||spotName(s,o),h=`<button type="button" class="pe-im" data-ph="${s.k}" aria-label="${esc(`${p?L("Move or change the photo","Mover o cambiar la foto"):L("Add a photo","Agregar una foto")}: ${name}`)}" style="aspect-ratio:${s.ratio}">${p?`<img src="${esc(p.url)}" alt="">`:"<b>+</b>"}</button><div><b>${esc(name)}</b>${p&&p.level?`<small class="ph-say" data-level="${p.level}">${esc(p.level===1&&s.aim==="head"?L("A little soft in print","Un poco borrosa al imprimir"):p.text)}</small>`:""}<button type="button" class="btn ghost" data-phx="new" data-k="${s.k}">${p?L("Use another photo","Usar otra foto"):L("Add a photo","Agregar una foto")}</button></div>`;if(c._h!==h){c._h=h;c.innerHTML=h;}});
+    d.querySelectorAll("[data-pecard]").forEach(c=>{const s=photoSpot(g,c.dataset.pecard),hd=s.k==="front"&&hat!==null,p=hd?headOn(hat||undefined):HHPhotos.get(s.k),name=hd?L("The headshot","La foto de la cara"):pair(s.k)&&HHPhotos.words(pair(s.k)).trim()||spotName(s,o),h=`<button type="button" class="pe-im" data-ph="${s.k}"${hd&&p?` data-on="${hat}"`:""} aria-label="${esc(`${p?L("Move or change the photo","Mover o cambiar la foto"):L("Add a photo","Agregar una foto")}: ${name}`)}" style="aspect-ratio:${s.ratio}">${p?`<img src="${esc(p.url)}" alt="">`:"<b>+</b>"}</button><div><b>${esc(name)}</b>${p&&p.level?`<small class="ph-say" data-level="${p.level}">${esc(p.level===1&&s.aim==="head"?L("A little soft in print","Un poco borrosa al imprimir"):p.text)}</small>`:""}<button type="button" class="btn ghost" data-phx="${hd&&p?"face":"new"}"${hd&&p?` data-on="${hat}"`:""} data-k="${s.k}">${p?hd?L("Change the headshot","Cambiar la foto de la cara"):L("Use another photo","Usar otra foto"):L("Add a photo","Agregar una foto")}</button></div>`;if(c._h!==h){c._h=h;c.innerHTML=h;}});
     ws.forEach(w=>{if(document.activeElement!==w)w.value=HHPhotos.words(w.dataset.wk);const s=wordSpot(g,w.dataset.wk);w.placeholder=s.def?plain(fill(L(s.def,s.defEs||s.def),o)).slice(0,120):"";});};
   if(window.HHPhotos){draw();document.addEventListener("hh-photo",draw);}d.tabIndex=-1;d.showModal();d.focus({preventScroll:true});const shut=()=>{if(d.open)d.close();d.remove();};
   d.addEventListener("input",e=>{const w=e.target.dataset.wk;if(w)HHPhotos.setWords(wordSpot(g,w),e.target.value);});d.addEventListener("submit",e=>e.preventDefault());d.addEventListener("close",()=>d.remove());
@@ -1751,7 +1763,7 @@ function phoneSample(g,given,full){
   let el=full?null:document.getElementById("book"),home=el&&el.parentNode,next=el&&el.nextSibling;
   if(full){const BK=window.HHBooks&&HHBooks[g.id];if(!BK||!window.HHBook)return;
     const make=()=>{if(!mq.matches||el)return;el=document.createElement("div");el.className="book p-sample-top";el.setAttribute("aria-label","Sample book");
-      h1.after(el);HHBook.mount(el,{book:Object.assign({},BK,{spreads:BK.spreads.slice(0,BK.sampleSpreads||8)}),base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),own:ownPages(g)});};
+      h1.after(el);HHBook.mount(el,{book:Object.assign({},BK,{spreads:BK.spreads.slice(0,BK.sampleSpreads||8)}),base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),own:ownPages(g),...pageChg(g,()=>given)});};
     make();under();mq.addEventListener("change",()=>{make();under();});return;}
   if(!el)return;
   const place=()=>{if(el.classList.contains("hb-fs"))return;if(mq.matches){if(el.previousElementSibling!==h1){h1.after(el);el.classList.add("p-sample-top");}}
@@ -1904,7 +1916,7 @@ function fullBookHtml(g,given){
   </section>`;
 }
 function fullBook(g,given){
-  const bk=HHBook.mount(document.getElementById("hbook"),{book:HHBooks[g.id].sampleSpreads?Object.assign({},HHBooks[g.id],{spreads:HHBooks[g.id].spreads.slice(0,HHBooks[g.id].sampleSpreads)}):HHBooks[g.id],base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),note:()=>artNote(g,vars(g,given)),own:ownPages(g)});
+  const bk=HHBook.mount(document.getElementById("hbook"),{book:HHBooks[g.id].sampleSpreads?Object.assign({},HHBooks[g.id],{spreads:HHBooks[g.id].spreads.slice(0,HHBooks[g.id].sampleSpreads)}):HHBooks[g.id],base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),note:()=>artNote(g,vars(g,given)),own:ownPages(g),...pageChg(g,()=>given)});
   const mini=document.getElementById("fill-mini");
   const renderMini=()=>{if(!mini)return;const pg=HHBooks[g.id].spreads.flat().find(p=>p.t==="photo"&&p.slot===0);
     if(pg)mini.innerHTML=HHBook.pageHtml(pg,vars(g,given),{book:HHBooks[g.id],base:`${root}assets/books/${g.id}/`},"r");};renderMini();
@@ -1983,6 +1995,7 @@ function mapTo(g,ans){
 /* ---------- Sample order confirmation, with "Give $10, get $10" ---------- */
 function thanks(){
   if(document.body.dataset.page!=="thanks")return;
+  if(window.HHDraft)HHDraft.clear(new URLSearchParams(location.search).get("gift"));/* ordered: nothing waits any more */
   const qs=new URLSearchParams(location.search);
   const g=G.find(x=>x.id===qs.get("gift"))||G[0];const given={};g.fields.forEach(f=>{if(qs.has(f.k))given[f.k]=qs.get(f.k);});
   const to=REVEAL_TO[g.id](vars(g,given));
@@ -2848,7 +2861,7 @@ function acHtml(word,letters,lines){const sug=acSug(letters);
 /* The first step of a birthday book. Jian, Dec 27, 2026: one photo of the child who's standing in front of you has to be enough. More is an offer, folded away, with a list to keep for whoever wants to look for them. */
 /* a shouted name in the largest letters that keep its longest word, with both quotation marks, on one line. Widths are in em of the shout's own type; max holds how much fits at each size */
 function shoutFit(t,max){const W={I:.19,J:.27,L:.42,M:.77,W:.89,"-":.27,"\u2019":.15,"'":.15,"!":.2,".":.2,"?":.45},w=Math.max(...t.toUpperCase().replace(/-/g,"- ").split(/\s+/).map(x=>[...x].reduce((a,c)=>a+(W[c]||.6),0)))+.65,n=max.findIndex(m=>w<=m);return n<0?"s4":["","s1","s2","s3"][n];}
-function gatherStep(el,g,list,GL){const n=list.more.reduce((a,x)=>a+(x[2]||1),0),who=g.id==="coming-this-way"||g.unborn?"your baby":"your child",
+function gatherStep(el,g,list,GL){const n=list.more.reduce((a,x)=>a+(x[2]||1),0),who=g.id==="coming-this-way"||g.id==="first-everything"||g.unborn?"your baby":"your child",
     text=`Photos we could still add to "${g.name}". None of them are needed:\n\n${list.more.map(x=>`[ ] ${x[0]}. ${x[1]}`).join("\n")}\n\nThe book is here:`;
   el.innerHTML=`<div class="panel stack st-card gather"><h1>Start with one photo</h1>${GL&&GL.fill?`<p><b>${esc(GL.by||"Somebody")} is giving ${g.unborn?"you":esc(GL.kid())} this book, and it's paid for.</b></p>`:""}<p class="notice">One clear photo of ${who}'s face is enough for the whole book. Are they next to you? Take it now. ${esc(list.tip)}</p>
     <div class="ga-one" id="ga-one" aria-live="polite"></div>
@@ -2864,6 +2877,8 @@ function start(){
   if(document.body.dataset.page!=="start")return;
   const qs=new URLSearchParams(location.search);
   const g=esGift(G.find(x=>x.id===qs.get("gift"))||G[0]);const given={};g.fields.forEach(f=>{if(qs.has(f.k))given[f.k]=qs.get(f.k);});NM.fill(g,given,qs);
+  /* back to a book somebody left halfway (assets/waiting.js) */
+  const D0=window.HHDraft&&qs.get("back")==="1"?HHDraft.read():null,left=D0&&D0.gift===g.id?D0:null;if(left)g.fields.forEach(f=>{if(typeof left.given[f.k]==="string")given[f.k]=left.given[f.k];});
   const BK=ES?HHEs.books[g.id]:window.HHBooks&&HHBooks[g.id];
   const full=!!(g.book&&window.HHBook&&BK);
   const slots=full?BK.spreads.flat().filter(p=>p.t==="photo").length:0;
@@ -3177,6 +3192,13 @@ function start(){
     else if(t.dataset&&t.dataset.x){xo[t.dataset.x]=t.checked;checkout();}
     else if(t.name==="ed"){ed=t.value;checkout();}else if(t.id==="st-away"){away=t.checked;checkout();document.getElementById("st-away").focus();}else if(t.name==="two"){two=t.value;checkout();if(two==="hero"){const h=document.getElementById("st-hero2");if(h&&!h.value)h.focus();}}
     else if(t.dataset&&t.dataset.k&&t.closest("#st-names"))given[t.dataset.k]=t.value;});
+  /* keep the book for later: once they typed, picked or added something, never for a gift link, a client's book or an art book (its pictures aren't kept) */
+  if(window.HHDraft&&!ES&&!from&&!g.artUp&&!qs.has("hint")){const was=JSON.stringify(given),at0=step;let dt=0;if(left){const i=steps.indexOf(left.step==="Checkout"?"Your book":left.step);if(i>=0)step=i;}
+    const keep=()=>{if(GL&&(GL.fill||GL.asked||asks()))return;const photo=spots&&Object.keys(HHPhotos.order().photos).length>0;if(!left&&!photo&&JSON.stringify(given)===was&&step===at0)return;
+        const k=NM.star(g),who=k?String(given[k]||"").trim():"",told={};Object.keys(given).forEach(k=>{if(given[k]!==undefined&&given[k]!==null)told[k]=String(given[k]);});
+        HHDraft.save({gift:g.id,given:told,step:steps[step],who,title:lastTitle||g.name,photo});},
+      soon=()=>{clearTimeout(dt);dt=setTimeout(keep,300);};
+    ["input","change","click"].forEach(n=>document.addEventListener(n,soon));document.addEventListener("hh-photo",soon);document.addEventListener("hh-size",soon);addEventListener("pagehide",()=>{if(dt){clearTimeout(dt);keep();}});}
   render();
 }
 

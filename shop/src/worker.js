@@ -2,10 +2,12 @@
 // An order: draft -> (photos in, paid) paid -> proof -> approved -> printing -> shipped. "change" sends it back for a new proof.
 // Nothing is printed on a timer: only the customer's own yes moves an order to approved.
 import {price,sells} from './price.js';
-import {createSession,readSession,checkHook} from './stripe.js';
+import {createSession,readSession,readEvent,checkHook,testKey,listen} from './stripe.js';
+import {admin,ownerDoor,ownerDaily} from './owner.js';
+import {printer,printerHook,printerDaily} from './rpi.js';
 import {DAY,MB,now,json,Stop,stop,hmac,same,live,bearer,str,kind,file,wipe,takePhoto} from './lib.js';
 import {customerMail,letter,tellOwner} from './mail.js';
-import {readSend} from './send.js';
+import {readSend,place,boxes} from './send.js';
 import {gifts,giftView,readAsk,waiting} from './gifts.js';
 import {teams,teamsDaily} from './teams.js';
 import {account,accountsDaily,whoIs} from './account.js';
@@ -16,7 +18,8 @@ const linkToken=(env,id)=>hmac(env.ORDER_KEY,'order:'+id).then(h=>h.slice(0,40))
 export const orderLink=async(env,id)=>`${env.SITE}/order.html#${id}.${await linkToken(env,id)}`;
 const getOrder=async(env,id)=>/^CB-[A-Z0-9]{8}$/.test(id)?await env.DB.prepare('SELECT * FROM orders WHERE id=?').bind(id).first():null;
 async function customer(env,req,id){const o=await getOrder(env,id);if(!o||!await same(bearer(req),await linkToken(env,id)))stop(404,"We can't find that order.");return o;}
-async function admin(env,req){if(!env.ADMIN_KEY||!await same(bearer(req),env.ADMIN_KEY))stop(401,'Wrong key.');}
+/* real payments in the live shop, Stripe's pretend cards in the demo shop once its sandbox key is there */
+const stripeOn=env=>live(env)||testKey(env);
 const note=(env,id,what)=>env.DB.prepare('INSERT INTO log VALUES (?,?,?)').bind(id,now(),what);
 /* moves an order on only from the states it may come from, so two taps or two messages can't do it twice */
 async function move(env,id,from,to,more={}){const ks=Object.keys(more),r=await env.DB.prepare(`UPDATE orders SET status=?,updated=?${ks.map(k=>`,${k}=?`).join('')} WHERE id=? AND status IN (${from.map(()=>'?').join(',')})`).bind(to,now(),...ks.map(k=>more[k]),id,...from).run();
@@ -26,13 +29,22 @@ async function move(env,id,from,to,more={}){const ks=Object.keys(more),r=await e
 /* The printer fetches a book's files itself, so they need an address it can open without a password. This one can't be guessed, opens one file
    and stops working after a week, the time RPI asks for. The files are gone as soon as the book has shipped. */
 const PRINT=/^[1-9]\d?-(cover|interior)\.pdf$/,printKey=(env,id,f,until)=>hmac(env.ORDER_KEY,`print:${id}/${f}:${until}`);
+const printLink=async(env,id,f,until=now()+7*DAY)=>`${env.SITE}/api/print/${id}/${f}?until=${until}&key=${await printKey(env,id,f,until)}`;
 async function printIn(env,req,o,f){
   if(!PRINT.test(f||''))stop(400,'Print files are called 1-cover.pdf or 1-interior.pdf.');
-  if(!['approved','printing'].includes(o.status))stop(409,"The customer hasn't said yes to these pages, so the printer can't have them.");
-  const size=+req.headers.get('content-length');if(!size||size>95*MB)stop(413,'A print file can be 95 MB at most.');
-  await env.FILES.put(`${o.id}/print/${f}`,req.body,{httpMetadata:{contentType:'application/pdf'}});
+  const early=['paid','change'].includes(o.status),rev=o.proof_rev+(early?1:0),pages=+new URL(req.url).searchParams.get('pages')||0,at=`${o.id}/print/${f}`;
+  if(early?!pages:!['approved','printing'].includes(o.status))stop(409,"The customer hasn't said yes to these pages, so the printer can't have them.");
+  /* after the yes, the files that came with those pages stay as they are */
+  const q=new URL(req.url).searchParams,up=q.get('upload'),meta={httpMetadata:{contentType:'application/pdf'},customMetadata:{rev:String(pages?rev:0),pages:String(pages)}},had=early?null:await env.FILES.head(at),keep=+had?.customMetadata?.rev===rev;
+  /* a request can carry 100 MB, the pages of a book can be more: POST opens the file, PUT ?upload&part=1.. brings its pieces, POST ?upload with their list closes it */
+  if(req.method==='POST'&&!up)return json(keep?{have:true}:{upload:(await env.FILES.createMultipartUpload(at,meta)).uploadId});
+  if(up){if(keep)stop(409,'These files are settled.');const m=env.FILES.resumeMultipartUpload(at,up),part=+q.get('part');
+    if(req.method==='PUT'){if(!Number.isInteger(part)||part<1||part>60)stop(400,'Which piece?');return json(await m.uploadPart(part,req.body));}
+    const list=await req.json().catch(()=>null);if(!Array.isArray(list)||!list.length)stop(400,'Which pieces?');await m.complete(list);}
+  else if(!keep){const size=+req.headers.get('content-length');if(!size||size>95*MB)stop(413,'Bring a file over 95 MB in pieces.');await env.FILES.put(at,req.body,meta);}
+  if(early)return json({ok:true});
   const until=now()+7*DAY;await note(env,o.id,'printer link '+f).run();
-  return json({url:`${env.SITE}/api/print/${o.id}/${f}?until=${until}&key=${await printKey(env,o.id,f,until)}`,until});
+  return json({url:await printLink(env,o.id,f,until),until});
 }
 async function printOut(env,url,id,f,head){
   const until=+url.searchParams.get('until');
@@ -54,7 +66,7 @@ function readItem(it){
     ours:Array.isArray(it.ours)?it.ours.filter(x=>str(x,40)).slice(0,60):[],photos:it.photos&&typeof it.photos==='object'?it.photos:{},art:it.art&&typeof it.art==='object'?it.art:null};
 }
 async function create(env,req){
-  if(!env.ORDER_KEY||(live(env)&&!(env.STRIPE_KEY&&env.STRIPE_HOOK)))stop(503,"We can't take orders right now.");
+  if(!env.ORDER_KEY||(live(env)&&(!(env.STRIPE_KEY&&env.STRIPE_HOOK)||testKey(env))))stop(503,"We can't take orders right now.");
   if(+req.headers.get('content-length')>LIMIT.json)stop(413,'This order is too big.');
   const raw=await req.text();if(raw.length>LIMIT.json)stop(413,'This order is too big.');
   let b;try{b=JSON.parse(raw);}catch{stop(400,"We couldn't read that order.");}
@@ -82,7 +94,9 @@ async function upload(env,req,o,k){
 async function pay(env,o){
   if(o.status!=='draft')stop(409,'This order is already paid.');
   const left=await env.DB.prepare('SELECT count(*) n FROM files WHERE order_id=? AND done=0').bind(o.id).first();if(left.n)stop(409,`${left.n} photo${left.n>1?'s are':' is'} still missing. Please try again.`);
-  if(!live(env))return json({url:`${env.SITE}/order.html?pay=demo#${o.id}.${await linkToken(env,o.id)}`});
+  if(!stripeOn(env))return json({url:`${env.SITE}/order.html?pay=demo#${o.id}.${await linkToken(env,o.id)}`});
+  /* one payment page for each order, so two open tabs can't both charge */
+  if(o.session){const was=await readSession(env,o.session);if(was.payment_status==='paid'){await settle(env,was.id);stop(409,'This order is already paid.');}if(was.status==='open'&&was.url)return json({url:was.url});}
   const s=await createSession(env,o,price(JSON.parse(o.items)));
   await env.DB.prepare('UPDATE orders SET session=?,updated=? WHERE id=?').bind(s.id,now(),o.id).run();
   return json({url:s.url});
@@ -104,21 +118,37 @@ async function answer(env,req,o){
 }
 /* the parents sent a photo in. The giver hears about each one; the shop once all of them are there */
 async function photoIn(env,id){const o=await getOrder(env,id);await customerMail(env,o,'paid',await orderLink(env,id));if(!waiting(o).length)await tellOwner(env,`Photos are in: ${id}`,'Its pages can be laid out now.');}
+/* reads the payment from Stripe itself and marks the order paid. Harmless to do twice */
+async function settle(env,session){
+  const s=await readSession(env,session),no=s.client_reference_id||'',o=await getOrder(env,no);
+  if(s.payment_status!=='paid')return s.status;
+  /* money without an order, or twice for one: only a person can put that right */
+  if(!o){await tellOwner(env,`Paid, but the order is gone: ${no}`,`Stripe has a payment of $${(s.amount_total/100).toFixed(2)} for it. Refund it in Stripe or write to the customer.`);return 'paid';}
+  if(o.status!=='draft'&&o.session!==s.id){const what=`paid a second time, $${(s.amount_total/100).toFixed(2)}, ${s.payment_intent||s.id}`;
+    if(!await env.DB.prepare('SELECT 1 FROM log WHERE order_id=? AND what=?').bind(o.id,what).first()){await note(env,o.id,what).run();await tellOwner(env,`Paid twice: ${o.id}`,'Refund the second payment in Stripe.');}return 'paid';}
+  if(s.currency!=='usd'||s.amount_subtotal!==o.subtotal)stop(500,'The amounts do not match.');
+  const ship=(s.collected_information&&s.collected_information.shipping_details)||{},c=s.customer_details||{};
+  await markPaid(env,o.id,{paid:s.amount_total,tax:s.total_details?.amount_tax||0,email:c.email||'',name:ship.name||c.name||'',phone:c.phone||'',address:ship.address||null,payment:s.payment_intent||'',session:s.id});return 'paid';
+}
+/* somebody waits on the page while Stripe's message is late or lost: look for ourselves */
+async function caughtUp(env,o){if(o.status!=='draft'||!o.session||!stripeOn(env))return o;try{await settle(env,o.session);return getOrder(env,o.id);}catch(e){console.error('settle',o.id,e&&e.message);return o;}}
 /* ---------- Stripe tells us an order is paid ---------- */
 async function hook(env,req){
-  if(!env.STRIPE_HOOK)stop(404,'Not there.');
-  const raw=await req.text();if(!await checkHook(env.STRIPE_HOOK,req.headers.get('stripe-signature')||'',raw,hmac,same))stop(400,'Bad signature.');
-  const e=JSON.parse(raw),x=e.data&&e.data.object||{};
+  if(!env.STRIPE_HOOK&&!(stripeOn(env)&&env.STRIPE_KEY))stop(404,'Not there.');
+  const raw=await req.text();let e;
+  if(env.STRIPE_HOOK){if(!await checkHook(env.STRIPE_HOOK,req.headers.get('stripe-signature')||'',raw,hmac,same))stop(400,'Bad signature.');e=JSON.parse(raw);}
+  /* without that secret nothing in the message counts: we ask Stripe for the event with our own key */
+  else{let id;try{id=JSON.parse(raw).id;}catch{}if(!/^evt_\w+$/.test(id||''))stop(400,'Not from Stripe.');e=await readEvent(env,id).catch(()=>stop(400,'Stripe does not know this event.'));}
+  const x=e.data&&e.data.object||{};
   if(e.type==='checkout.session.completed'||e.type==='checkout.session.async_payment_succeeded'){
     /* read it again from Stripe in the version this code knows, so the address is always in the same place */
-    const s=await readSession(env,x.id),o=await getOrder(env,s.client_reference_id||'');
-    if(!o||s.payment_status!=='paid')return json({ok:true});
-    if(s.currency!=='usd'||s.amount_subtotal!==o.subtotal)stop(500,'The amounts do not match.');
-    const ship=(s.collected_information&&s.collected_information.shipping_details)||{},c=s.customer_details||{};
-    await markPaid(env,o.id,{paid:s.amount_total,tax:s.total_details?.amount_tax||0,email:c.email||'',name:ship.name||c.name||'',phone:c.phone||'',address:ship.address||null,payment:s.payment_intent||'',session:s.id});
+    await settle(env,x.id);
   }else if(e.type==='charge.refunded'&&x.refunded){
     const o=await env.DB.prepare('SELECT id FROM orders WHERE payment=?').bind(x.payment_intent||'-').first();
     if(o)await move(env,o.id,['paid','proof','change','approved','printing','shipped'],'refunded');
+  }else if(e.type==='charge.refunded'){
+    const o=await env.DB.prepare('SELECT id FROM orders WHERE payment=?').bind(x.payment_intent||'-').first();
+    if(o)await note(env,o.id,`part of it refunded, $${((x.amount_refunded||0)/100).toFixed(2)} so far`).run();
   }else if(e.type==='charge.dispute.created'){
     const o=await env.DB.prepare('SELECT id FROM orders WHERE payment=?').bind(x.payment_intent||'-').first();
     if(o){await note(env,o.id,'payment disputed').run();await tellOwner(env,`Payment disputed: ${o.id}`,'Answer it in Stripe before its deadline.');}
@@ -126,13 +156,29 @@ async function hook(env,req){
   return json({ok:true});
 }
 
+/* what the printer's side needs from here */
+const help=env=>({getOrder,link:(id,f)=>printLink(env,id,f),
+  printing:async o=>{if(await move(env,o.id,['approved'],'printing'))await customerMail(env,await getOrder(env,o.id),'printing',await orderLink(env,o.id));},
+  ship:async(o,tracking)=>{if(!await move(env,o.id,['printing'],'shipped',{tracking:tracking||null,shipped:now()}))return;await wipe(env,`${o.id}/print/`);await customerMail(env,await getOrder(env,o.id),'shipped',await orderLink(env,o.id));await tellOwner(env,`Shipped: ${o.id}`,tracking||'The printer gave no tracking link.');}});
 /* ---------- the shop's own side ---------- */
+/* the customer moved or made a typing mistake: {box, name, line1, line2, city, state, zip}, for the buyer's own box also email and phone */
+async function newAddress(env,req,o){
+  const sent=(await env.DB.prepare("SELECT 1 FROM prints WHERE order_id=? AND status NOT IN ('FAILED','REJECTED','CANCELLED')").bind(o.id).first());
+  if(o.cleaned||sent||!['paid','proof','change','approved'].includes(o.status))stop(409,"It's with the printer already, so the address can't be changed here.");
+  const b=await req.json().catch(()=>({})),all=boxes(o),box=all.find(x=>x.n===b.box);if(!box)stop(400,'Which box?');
+  const [to]=readSend([{...b,n:1}],2),items=JSON.parse(o.items),was=place(box.to);
+  if(b.box===1){const email=str(b.email,100)?b.email.trim():'';if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))stop(400,'Please check the email address.');const phone=str(b.phone,20)?b.phone.trim():'';
+    await env.DB.prepare('UPDATE orders SET name=?,email=?,phone=?,address=?,updated=? WHERE id=?').bind(to.name,email,phone,JSON.stringify({line1:to.line1,line2:to.line2||null,city:to.city,state:to.state,postal_code:to.zip,country:'US'}),now(),o.id).run();}
+  else{for(const it of items)for(const s of it.send||[])if(place(s)===was)Object.assign(s,{...to,n:s.n});await env.DB.prepare('UPDATE orders SET items=?,updated=? WHERE id=?').bind(JSON.stringify(items),now(),o.id).run();}
+  await note(env,o.id,`address of box ${b.box} changed`).run();return json({ok:true});}
 async function shopSide(env,req,p){
-  await admin(env,req);const m=req.method;
+  const role=await admin(env,req),m=req.method;
+  if(p[0]==='stripe'&&m==='POST'){if(!env.STRIPE_KEY)return json({connected:false,why:'STRIPE_KEY is missing'});if(live(env)===testKey(env))return json({connected:false,why:live(env)?'This is a sandbox key':"This isn't a sandbox key, so the demo shop doesn't use it"});return json({connected:true,test:testKey(env),reports:await listen(env)});}
   if(!p.length&&m==='GET')return json((await env.DB.prepare("SELECT id,status,created,updated,name,email,items,subtotal,shipping,paid,note,cleaned FROM orders WHERE status!='draft' ORDER BY created DESC LIMIT 300").all()).results.map(o=>({...o,waiting:waiting(o).length,items:JSON.parse(o.items).map(i=>({book:i.book,title:i.title,copies:i.copies,fam:i.fam}))})));
   if(p[0]==='messages'&&m==='GET')return messageList(env,p.slice(1));
   const o=await getOrder(env,p[0]||'');if(!o)stop(404,'No such order.');
-  if(p.length===1&&m==='GET')return json({...o,sends:env.CUSTOMER_MAIL==='on',mail:letter(o,o.status,await orderLink(env,o.id)),waiting:waiting(o).length,items:JSON.parse(o.items),address:o.address?JSON.parse(o.address):null,link:await orderLink(env,o.id),files:(await env.DB.prepare('SELECT k,size,type FROM files WHERE order_id=? AND done=1').bind(o.id).all()).results,log:(await env.DB.prepare('SELECT at,what FROM log WHERE order_id=? ORDER BY at').bind(o.id).all()).results});
+  if(p[1]==='printer')return printer(env,req,p.slice(2),o,role,help(env));
+  if(p.length===1&&m==='GET')return json({...o,sends:env.CUSTOMER_MAIL==='on',mail:letter(o,o.status,await orderLink(env,o.id)),waiting:waiting(o).length,items:JSON.parse(o.items),boxes:o.cleaned?[]:boxes(o).map(b=>({...b,names:[...b.names]})),address:o.address?JSON.parse(o.address):null,link:await orderLink(env,o.id),files:(await env.DB.prepare('SELECT k,size,type FROM files WHERE order_id=? AND done=1').bind(o.id).all()).results,log:(await env.DB.prepare('SELECT at,what FROM log WHERE order_id=? ORDER BY at').bind(o.id).all()).results});
   if(p[1]==='photos'&&m==='GET')return file(env,`${o.id}/photos/${p[2]}`);
   if(waiting(o).length&&(p[1]==='proof'||p[1]==='status'))stop(409,"The parents haven't sent the photo yet.");
   if(p[1]==='proof'&&m==='PUT'){ /* one page picture of the real print file, into the set the customer can't see yet */
@@ -143,6 +189,8 @@ async function shopSide(env,req,p){
     if(b.to==='proof'){const n=b.pages;if(!Number.isInteger(n)||n<1||n>400)stop(400,'How many pages?');
       const have=new Set();let cursor;do{const l=await env.FILES.list({prefix:`${o.id}/proof/${o.proof_rev+1}/`,cursor});l.objects.forEach(x=>have.add(+x.key.split('/').pop()));cursor=l.truncated?l.cursor:null;}while(cursor);
       for(let i=1;i<=n;i++)if(!have.has(i))stop(409,`Page ${i} is missing.`);
+      /* print files from an earlier round don't belong to these pages */
+      for(const x of (await env.FILES.list({prefix:`${o.id}/print/`,include:['customMetadata']})).objects)if(+x.customMetadata?.rev!==o.proof_rev+1)await env.FILES.delete(x.key);
       ok=await move(env,o.id,['paid','change'],'proof',{proof_n:n,proof_rev:o.proof_rev+1,note:null});if(ok)await wipe(env,`${o.id}/proof/${o.proof_rev}/`);}
     else if(b.to==='printing')ok=await move(env,o.id,['approved'],'printing');
     else if(b.to==='shipped'){const links=(str(b.tracking||'',4000)?b.tracking||'':'x').split(/\s+/).filter(Boolean); /* one for each box */
@@ -150,7 +198,8 @@ async function shopSide(env,req,p){
     else stop(400,'Not a step.');
     if(!ok)stop(409,b.to==='printing'?"The customer hasn't said yes to these pages, so it can't be printed.":`A ${o.status} order can't go to ${b.to}.`);
     const mail=await customerMail(env,await getOrder(env,o.id),b.to,await orderLink(env,o.id));return json({ok:true,mail});}
-  if(p[1]==='print'&&m==='PUT')return printIn(env,req,o,p[2]);
+  if(p[1]==='address'&&m==='POST')return newAddress(env,req,o);
+  if(p[1]==='print'&&(m==='PUT'||m==='POST'))return printIn(env,req,o,p[2]);
   if(p[1]==='files'&&m==='DELETE'){await clean(env,o.id);return json({ok:true});}
   stop(404,'Not there.');
 }
@@ -158,20 +207,27 @@ async function shopSide(env,req,p){
 /* ---------- cleaning up ---------- */
 async function clean(env,id){await wipe(env,id+'/');await env.DB.batch([env.DB.prepare('DELETE FROM files WHERE order_id=?').bind(id),env.DB.prepare("UPDATE orders SET cleaned=?,items=(SELECT json_group_array(json_object('book',json_extract(value,'$.book'),'title',json_extract(value,'$.title'),'copies',json_extract(value,'$.copies'),'fam',json_extract(value,'$.fam'))) FROM json_each(items)) WHERE id=?").bind(now(),id),note(env,id,'photos deleted')]);}
 export async function daily(env,t=now()){
+  const keep=new Set();
   /* started but never paid: everything goes after 3 days (a Stripe page lasts 1 day) */
-  const old=(await env.DB.prepare("SELECT id FROM orders WHERE status='draft' AND created<? LIMIT 40").bind(t-3*DAY).all()).results;
-  for(const {id} of old){await wipe(env,id+'/');await env.DB.batch(['files','log'].map(x=>env.DB.prepare(`DELETE FROM ${x} WHERE order_id=?`).bind(id)).concat(env.DB.prepare("DELETE FROM orders WHERE id=? AND status='draft'").bind(id)));}
+  if(stripeOn(env))for(const d of (await env.DB.prepare("SELECT id,session FROM orders WHERE status='draft' AND session IS NOT NULL AND updated<? LIMIT 100").bind(t-DAY/24).all()).results){
+    /* paid while Stripe's message got lost, or the payment page is still open: that order stays */
+    try{if(['open','paid'].includes(await settle(env,d.session)))keep.add(d.id);}catch(e){console.error('settle',d.id,e&&e.message);keep.add(d.id);}}
+  const old=(await env.DB.prepare("SELECT id FROM orders WHERE status='draft' AND created<? LIMIT 40").bind(t-3*DAY).all()).results.filter(x=>!keep.has(x.id));
+  for(const {id} of old){
+    await wipe(env,id+'/');await env.DB.batch(['files','log'].map(x=>env.DB.prepare(`DELETE FROM ${x} WHERE order_id=?`).bind(id)).concat(env.DB.prepare("DELETE FROM orders WHERE id=? AND status='draft'").bind(id)));}
   /* photos, words and pages: 60 days after it ships, so a damaged book can still be printed again inside the 14 days we give; refunded orders after 30 */
   const done=(await env.DB.prepare("SELECT id FROM orders WHERE cleaned IS NULL AND ((status='shipped' AND shipped<?) OR (status='refunded' AND updated<?)) LIMIT 20").bind(t-60*DAY,t-30*DAY).all()).results;
   for(const {id} of done)await clean(env,id);
-  return {drafts:old.length,cleaned:done.length,teams:await teamsDaily(env,t),messages:await messagesDaily(env,t),accounts:await accountsDaily(env,t)};
+  return {drafts:old.length,cleaned:done.length,teams:await teamsDaily(env,t),messages:await messagesDaily(env,t),accounts:await accountsDaily(env,t),printer:(await ownerDaily(env,t),await printerDaily(env,help(env)))};
 }
 
 async function route(req,env){
   const url=new URL(req.url),p=url.pathname.split('/').slice(2).map(decodeURIComponent),m=req.method;
-  if(m!=='GET'&&m!=='HEAD'&&p[0]!=='stripe'){const from=req.headers.get('origin');if(from&&from!==new URL(env.SITE).origin&&from!==url.origin)stop(403,'Not from here.');}
+  if(p[0]!=='rpi'&&m!=='GET'&&m!=='HEAD'&&p[0]!=='stripe'){const from=req.headers.get('origin');if(from&&from!==new URL(env.SITE).origin&&from!==url.origin)stop(403,'Not from here.');}
   if(p[0]==='stripe'&&p[1]==='hook'&&m==='POST')return hook(env,req);
   if(p[0]==='print'&&p.length===3&&(m==='GET'||m==='HEAD'))return printOut(env,url,p[1],p[2],m==='HEAD');
+  if(p[0]==='rpi'&&m==='POST')return printerHook(env,req,p.slice(1),help(env));
+  if(p[0]==='owner')return ownerDoor(env,req,p.slice(1));
   if(p[0]==='admin')return shopSide(env,req,p.slice(1));
   if(p[0]==='teams')return teams(env,req,p.slice(1));
   if(p[0]==='gifts')return gifts(env,req,p.slice(1),{getOrder,readItem,note,photoIn:id=>photoIn(env,id)});
@@ -180,13 +236,13 @@ async function route(req,env){
   if(p[0]==='orders'){
     if(p.length===1&&m==='POST')return create(env,req);
     const o=await customer(env,req,p[1]||'');
-    if(p.length===2&&m==='GET')return json(await view(env,o));
+    if(p.length===2&&m==='GET')return json(await view(env,await caughtUp(env,o)));
     if(p[2]==='photos'&&p.length===4&&m==='PUT')return upload(env,req,o,p[3]);
     if(p[2]==='pay'&&m==='POST')return pay(env,o);
     if(p[2]==='proof'&&m==='GET'){const n=+p[3];if(!o.proof_rev||!(n>=1&&n<=o.proof_n))stop(404,'Not there.');return file(env,`${o.id}/proof/${o.proof_rev}/${n}`,'image/jpeg');}
     if(p[2]==='answer'&&m==='POST')return answer(env,req,o);
     /* the pretend payment. It doesn't exist once MODE is live. */
-    if(p[2]==='demo-pay'&&m==='POST'&&!live(env)){await markPaid(env,o.id,{paid:o.subtotal+o.shipping,tax:0,email:'demo@example.com',name:'Demo Customer',phone:'',address:{line1:'1 Sample Street',city:'Springfield',state:'CA',postal_code:'90000',country:'US'},payment:'demo-'+o.id,session:'demo'});return json(await view(env,await getOrder(env,o.id)));}
+    if(p[2]==='demo-pay'&&m==='POST'&&!stripeOn(env)){await markPaid(env,o.id,{paid:o.subtotal+o.shipping,tax:0,email:'demo@example.com',name:'Demo Customer',phone:'',address:{line1:'1 Sample Street',city:'Springfield',state:'CA',postal_code:'90000',country:'US'},payment:'demo-'+o.id,session:'demo'});return json(await view(env,await getOrder(env,o.id)));}
   }
   stop(404,'Not there.');
 }

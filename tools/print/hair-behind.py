@@ -25,7 +25,9 @@ def region(b,img,kid,top,wide=False):
             if z.sum()<(1.6*e*s)**2*1.6: K|=z
     K|=(np.asarray(tp)>0)|ni.binary_opening(hole)
     r=max(1,round(.045*e*s)); K=ni.binary_closing(np.pad(K,20),iterations=r)[20:-20,20:-20]; K=ni.binary_fill_holes(K)
-    K=ni.binary_dilation(K,iterations=max(1,round((.075 if b=='youre-welcome' else .02)*e*s)))
+    if b in('do-it','but-why'):  # the arm lies on top of the hair (kidTop), so the region goes on under it: no gap along the sleeve
+        T=np.asarray(tp)>0; r2=max(1,round(.012*e*s)); K=ni.binary_dilation(ni.binary_opening(K&~ni.binary_dilation(T,iterations=r2+1),iterations=2),iterations=r2)&~T
+    else: K=ni.binary_dilation(K,iterations=max(1,round((.075 if b=='youre-welcome' else .02)*e*s)))
     out=[]
     for sd in(-1,1):
         q=[p for p in P if (p[0]-mid)*sd>.45*w]

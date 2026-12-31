@@ -2183,6 +2183,15 @@ button.h-link{background:none;border-width:0 0 1.5px;padding-inline:0;font-famil
 @media (max-height:350px) and (orientation:landscape),(max-width:350px) and (orientation:portrait){.hb-fs:has(.hb-readers:not([hidden])) .pager>span{display:none}}
 .hb-fs .hb-readers em{position:absolute;left:2px;top:100%;width:auto;margin-top:4px;font-size:11px;line-height:1.2;white-space:nowrap;color:#cfd8d4}
 .hb-fs .hb-readers .hb-read{height:36px;width:auto}
+/* a low, wide screen (the phone turned the page itself): the buttons stand beside the book, "Read to me" left, the others right under the X */
+.hb-fs.side .pager,.hb-fs.side .look-bar{position:absolute;left:100%;bottom:0;width:104px;margin:0 0 0 12px;flex-flow:column nowrap!important;justify-content:flex-end;align-items:stretch;gap:6px}
+.hb-fs.side .pager>*,.hb-fs.side .look-bar>*{justify-content:center;text-align:center;margin:0}
+.hb-fs.side .hb-look-note{display:none}
+.hb-fs.side .pager .hb-sound,.hb-fs.side .look-bar .hb-sound{align-self:center;margin:0}
+.hb-fs.side .hb-readers{left:auto;right:100%;margin:0 12px 0 0;width:108px}
+.hb-fs.side .hb-readers .hb-read{width:100%;padding:0 8px;font-size:13px;white-space:nowrap}.hb-fs.side .hb-readers .hb-read b{min-width:0}
+.hb-fs.side .hb-readers em{top:auto;bottom:100%;left:0;width:100%;margin:0 0 6px;white-space:normal}
+@media (max-height:239px){.hb-fs.side .pager,.hb-fs.side .look-bar{bottom:-14px;gap:3px}.hb-fs.side .pager button,.hb-fs.side .look-bar button{height:30px;padding-block:0}}
 /* Something That Starts with U: a guessing game in the car. No pictures, they'd give it away. The letters are highway signs. */
 .night-book .page.rd{position:relative;justify-content:center;background:#f4f3ee;color:#20302a}.night-book .page.rd p{font-size:1.45em;line-height:1.35;margin:0 0 .6em}
 .night-book .page.rd.gas{background:#f8ead0}.night-book .page.rd.eve{background:#b9c4d2;color:#1d2836}.night-book .page.rd.night{background:#1d2f4f;color:#eaf0fa}.night-book .page.rd.lamp{background:#ffe09a;color:#33260c}

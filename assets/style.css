@@ -2178,10 +2178,9 @@ button.h-link{background:none;border-width:0 0 1.5px;padding-inline:0;font-famil
 .hb-readers em[hidden],.hb-readers[hidden]{display:none}
 @media (max-width:640px){.hb-readers .hb-read{width:100%;justify-content:center}.hb-readers .hb-read b{min-width:0}.hb-readers em{width:100%;text-align:center}}
 .hb-fs .hb-readers{justify-content:center;margin:10px 0 0;position:absolute;left:0;bottom:0}
-/* "Change these pages" in full screen: a short button on the right of the pager, so the book stays centered and nothing slides off a phone */
-.book.hb-fs>.pager~.btn.page-edit{position:absolute;right:0;bottom:0;margin:0;height:36px;min-height:0;width:auto;padding:0 14px;border-radius:999px;font-size:0}
-.book.hb-fs>.pager~.btn.page-edit::after{content:"Change";font:600 13px/1 var(--body)}
-.book.hb-fs>.pager~.btn.page-edit:lang(es)::after{content:"Cambiar"}
+/* full screen: "Read to me" on the left, the page buttons on the right, so they never lie on each other; on the smallest phones the page number goes */
+.hb-fs:has(.hb-readers:not([hidden])) .pager{justify-content:flex-end;flex-wrap:nowrap}
+@media (max-height:350px) and (orientation:landscape),(max-width:350px) and (orientation:portrait){.hb-fs:has(.hb-readers:not([hidden])) .pager>span{display:none}}
 .hb-fs .hb-readers em{position:absolute;left:2px;top:100%;width:auto;margin-top:4px;font-size:11px;line-height:1.2;white-space:nowrap;color:#cfd8d4}
 .hb-fs .hb-readers .hb-read{height:36px;width:auto}
 /* Something That Starts with U: a guessing game in the car. No pictures, they'd give it away. The letters are highway signs. */

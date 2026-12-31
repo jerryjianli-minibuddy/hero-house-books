@@ -92,6 +92,20 @@ tune("beanstalk", bar=8, bpm=126, key=5, style="tick", lead="oboe", second="gloc
   Z="B2 A2 F2 D2 | C4 z4", cZ="G7 C",
   B="e2 z c e4 | d2 z B d4 | c2 z A c2 e2 | d8 | e2 z c e4 | g2 z e g4 | f2 e2 d2 c2 | B4 G4", cB="C G F G C C Dm G")
 
+# --- a team at the end of a good season (Jian, Dec 30, 2026: the coach books' music "can feel happy too") ---
+tune("home-run", bar=8, bpm=138, key=0, style="clap", lead="whistle", second="clarinet", oct=(0, 0), hold=.75, reps=2,
+  A="G E G c2 c B A | G2 E2 C4 | A A c A G2 E2 | D6 z2 | G E G c2 c B A | G2 c2 e4 | d d c A c2 A2 | B2 d2 G4", cA="C C F G C C D7 G",
+  Z="d d B G A2 B2 | c2 G2 c4", cZ="G7 C",
+  B="a2 z a g2 e2 | c2 e2 g4 | f2 z f e2 d2 | e6 z2 | a2 z a g2 e2 | c2 d2 e4 | d2 e2 ^f2 d2 | g2 d2 B4", cB="F C G C F C D7 G")
+tune("high-fives", bar=8, bpm=126, key=5, style="clap", chord="nylon", lead="marimba", second="flute", oct=(0, 0), hold=.7, reps=2,
+  A="c2 z c B A G2 | A2 z A G F E2 | F2 A2 c2 A2 | G6 z2 | c2 z c B A G2 | A2 c2 d4 | e2 d c A2 ^F2 | d4 G4", cA="C F F C C F D7 G",
+  Z="e2 d B G2 B2 | c4 z4", cZ="G7 C",
+  B="E G c G E G c2 | F A c A F A c2 | G B d B G B d2 | e6 z2 | F A c A F A c2 | E G c G e4 | d2 c2 A2 ^F2 | G4 G4", cB="C F G C F C D7 G")
+tune("victory-lap", bar=8, bpm=146, key=-2, style="swing", chord="piano", lead="trumpet", second="clarinet", oct=(0, 0), hold=.75, swing=True, reps=2,
+  A="C2 E G2 z c2 | A2 z G E4 | F2 A c2 z d2 | B2 z A G4 | C2 E G2 z c2 | e2 z d c4 | A2 c A ^F2 A2 | G4 z4", cA="C6 C6 F G7 C6 C6 D7 G7",
+  Z="A2 c B A2 B2 | c4 z c c2", cZ="Dm7,G7 C6",
+  B="e2 e d c2 A2 | c2 z A G4 | f2 f e d2 B2 | d2 z B G4 | e2 e d c2 A2 | c2 e2 g4 | ^f2 e d2 z A2 | B2 c2 d4", cB="F C6 G7 G7 F C6 D7 G7")
+
 # --- a story with a trip or a wolf in it ---
 tune("trail", bar=8, bpm=112, key=5, style="gallop", lead="horn", second="violin", oct=(-1, 0), hold=.95, pad=True,
   A="A4 E2 A2 | B2 c2 d4 | c2 B2 A2 G2 | E8 | A4 E2 A2 | B2 c2 e4 | d2 c2 B2 d2 | e8", cA="Am G Am,G Em Am Em,C G E",

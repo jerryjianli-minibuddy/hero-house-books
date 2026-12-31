@@ -108,8 +108,8 @@ const BODIES={
  vb9:{head:[.2737,-.0299,.7278,.2626],px:1217,shirt:[.5,.4152],r:.5087},
  /* the coach: c = with a net of baseballs, d = for every other sport (their heads are set a little smaller than drawn) */
  /* the coach on the covers: e = with a trophy (front), f = open arms (title page) */
- em:{head:[.3183,.2236,.7079,.4484],px:1926,shirt:[.5019,.5793],r:.4720,k:.86},
- ew:{head:[.2688,.2244,.6754,.4505],px:1905,shirt:[.4747,.5769],r:.4593,k:.86},
+ em:{head:[.3952,.2236,.7408,.4484],px:1926,shirt:[.5581,.5793],r:.5320,k:.86},
+ ew:{head:[.2377,.2244,.5974,.4505],px:1905,shirt:[.4199,.5769],r:.5193,k:.86},
  fm:{head:[.3224,.2241,.6919,.4482],px:1933,shirt:[.5000,.5789],r:.4960,k:.86},
  fw:{head:[.2961,.2256,.7001,.4509],px:1911,shirt:[.4987,.5783],r:.4607,k:.86},
  dm:{head:[.393,.085,.8,.3753],px:1492,shirt:[.6011,.5302],r:.5833,k:.86},

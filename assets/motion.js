@@ -109,7 +109,7 @@ function rustle(book){
   }catch(e){}
 }
 
-/* Music behind the book (Jian, Dec 21; many tunes instead of one, Dec 25), on top of the page sound. 24 tunes written for this
+/* Music behind the book (Jian, Dec 21; many tunes instead of one, Dec 25), on top of the page sound. 27 tunes written for this
    shop, so there's nothing to license: tools/music/README.md. Each book has the one that fits its story. It starts on a page
    turn and fades out about 14 seconds after the last one. While the voice reads it stays on, much softer. The speaker button mutes it.
    TUNES: tune -> [length of the loop in seconds, the books that use it] */
@@ -132,10 +132,13 @@ const TUNES={"first-star":[68.57143,"goodnight goodnight-warm big-bedtime hold-y
   "kitchen-polka":[80.0,"good-dad oldest-quits a-pear two-stars two-and-two how-we-got-coach"],
   "bear-in-a-scarf":[48.0,"other-sock illustrator sit-down bear-smaller own-room first-everything"],
   "beanstalk":[60.95238,"goat-reason uh-oh tell-you-something knock-knock but-why who-took-six museum crowd true-kid"],
-  "trail":[68.57143,"crumbs-home has-feet family-epic thank-you-coach"],
+  "trail":[68.57143,"crumbs-home has-feet family-epic"],
   "tango-for-a-wolf":[67.36841,"red-knew nervous-food except"],
   "palace-minuet":[68.57143,"terribly put-him-back our-bed"],
   "carousel":[51.42857,"disappear mitten-fits needs-something your-wish only-one again"],
+  "home-run":[83.47825,"thank-you-coach coach-softball coach-hockey"],
+  "high-fives":[91.42857,"coach-soccer coach-flag-football coach-volleyball"],
+  "victory-lap":[78.9041,"coach-basketball coach-football coach-cheer coach-lacrosse"],
   "city-taxi":[83.47825,"loudest-no spell-it starts-with-u stork lost-grown-ups not-lost-new-york"]};
 const TUNE={};for(const t in TUNES)TUNES[t][1].split(" ").forEach(b=>TUNE[b]=t);
 const MUSIC=new URL("music/",(document.currentScript&&document.currentScript.src)||location.href).href;

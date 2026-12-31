@@ -34,3 +34,4 @@ Cut by hand after `make.py`, so running it again undoes these: `disappear/00.mp3
 `kid-parade/08.mp3`, `09.mp3` and `17.mp3` come from a later recording (Dec 30, 2026, `fix-dec30.wav` next to the raw takes), because the book's words changed.
 `crowd`: the voice also read the title page in take 1, right before the message. That repeat of the cover was cut away by hand (the title page is quiet).
 `do-it/13.mp3`: the voice said "Then Mia did it", so the first sentence comes from `04.mp3` of the same take ("And Mia did it").
+`youre-welcome/18.mp3` and `kid-parade/17.mp3` (back covers): "Made for Sam." was cut off on Dec 31, 2026. The parade's last sentence ("Guess who's on it.") isn't recorded yet, the old one is cut off.

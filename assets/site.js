@@ -6,7 +6,7 @@ const A=window.HHArt, G=window.HHGifts, C=window.HHChoose;
 const ES=!!window.HHEs&&(new URLSearchParams(location.search).get("lang")==="es"||document.documentElement.lang==="es");
 const L=(en,es)=>ES?es:en;
 /* The name a customer types stays for the whole visit, on every page and in new tabs (Jian, Dec 26, 2026: "can it stay persistent through the customer's session until browser is closed?").
-   The name itself stays on this device, in localStorage. The cookie hh-visit says only "this visit is still on": it goes away when the browser closes, and the next visit then wipes the name.
+   The name itself stays on this device, in localStorage. The cookie hh-visit says only "this visit is still on": it goes away when the browser closes, and the next visit then wipes the name. A book somebody started keeps its own names for 14 days, see assets/waiting.js.
    n = the name, from = the book whose form it was first typed in, b = names typed in one book's own form, which win for that book. */
 const NM=(()=>{const KEY="hh-name",on=()=>/(?:^|; )hh-visit=1/.test(document.cookie),box=()=>on()?localStorage:sessionStorage;
   try{if(!on())localStorage.removeItem(KEY);}catch(e){}
@@ -1133,7 +1133,8 @@ function tryIt(){
   given.Kid=NM.of(g);
   box.innerHTML=g.fields.filter(f=>(el.dataset.fields||"Kid").split(",").includes(f.k)).map((f,i)=>fieldHtml(f,given[f.k],"try"+i)).join("");
   const show=()=>{const o=V(g,given),S=previewSpreads(g,o),pair=[S.find(s=>s.some(p=>p.ph)),S.find(s=>s.some(p=>p.ded))].filter(Boolean);
-    el.innerHTML=pair.map(s=>`<div class="spread">${s.map(p=>storyPage(g,o,p,base)).join("")}</div>`).join("");
+    /* far down the page: its pictures wait until somebody comes near, so the covers at the top arrive first */
+    el.innerHTML=pair.map(s=>`<div class="spread">${s.map(p=>storyPage(g,o,p,base)).join("")}</div>`).join("").replace(/<img (?!loading)/g,'<img loading="lazy" ');
     storyFit(el);if(document.fonts)document.fonts.ready.then(()=>storyFit(el));
     go.href=startUrl(g,given);const n=String(given.Kid||"").trim();go.textContent=n?`See ${n}'s whole book`:"See the whole book";};
   box.addEventListener("input",e=>{const k=e.target.dataset.k;if(k){given[k]=e.target.value;show();if(k==="Kid")NM.set(given[k]);}});
@@ -1994,6 +1995,7 @@ function mapTo(g,ans){
 /* ---------- Sample order confirmation, with "Give $10, get $10" ---------- */
 function thanks(){
   if(document.body.dataset.page!=="thanks")return;
+  if(window.HHDraft)HHDraft.clear(new URLSearchParams(location.search).get("gift"));/* ordered: nothing waits any more */
   const qs=new URLSearchParams(location.search);
   const g=G.find(x=>x.id===qs.get("gift"))||G[0];const given={};g.fields.forEach(f=>{if(qs.has(f.k))given[f.k]=qs.get(f.k);});
   const to=REVEAL_TO[g.id](vars(g,given));
@@ -2875,6 +2877,8 @@ function start(){
   if(document.body.dataset.page!=="start")return;
   const qs=new URLSearchParams(location.search);
   const g=esGift(G.find(x=>x.id===qs.get("gift"))||G[0]);const given={};g.fields.forEach(f=>{if(qs.has(f.k))given[f.k]=qs.get(f.k);});NM.fill(g,given,qs);
+  /* back to a book somebody left halfway (assets/waiting.js) */
+  const D0=window.HHDraft&&qs.get("back")==="1"?HHDraft.read():null,left=D0&&D0.gift===g.id?D0:null;if(left)g.fields.forEach(f=>{if(typeof left.given[f.k]==="string")given[f.k]=left.given[f.k];});
   const BK=ES?HHEs.books[g.id]:window.HHBooks&&HHBooks[g.id];
   const full=!!(g.book&&window.HHBook&&BK);
   const slots=full?BK.spreads.flat().filter(p=>p.t==="photo").length:0;
@@ -3188,6 +3192,13 @@ function start(){
     else if(t.dataset&&t.dataset.x){xo[t.dataset.x]=t.checked;checkout();}
     else if(t.name==="ed"){ed=t.value;checkout();}else if(t.id==="st-away"){away=t.checked;checkout();document.getElementById("st-away").focus();}else if(t.name==="two"){two=t.value;checkout();if(two==="hero"){const h=document.getElementById("st-hero2");if(h&&!h.value)h.focus();}}
     else if(t.dataset&&t.dataset.k&&t.closest("#st-names"))given[t.dataset.k]=t.value;});
+  /* keep the book for later: once they typed, picked or added something, never for a gift link, a client's book or an art book (its pictures aren't kept) */
+  if(window.HHDraft&&!ES&&!from&&!g.artUp&&!qs.has("hint")){const was=JSON.stringify(given),at0=step;let dt=0;if(left){const i=steps.indexOf(left.step==="Checkout"?"Your book":left.step);if(i>=0)step=i;}
+    const keep=()=>{if(GL&&(GL.fill||GL.asked||asks()))return;const photo=spots&&Object.keys(HHPhotos.order().photos).length>0;if(!left&&!photo&&JSON.stringify(given)===was&&step===at0)return;
+        const k=NM.star(g),who=k?String(given[k]||"").trim():"",told={};Object.keys(given).forEach(k=>{if(given[k]!==undefined&&given[k]!==null)told[k]=String(given[k]);});
+        HHDraft.save({gift:g.id,given:told,step:steps[step],who,title:lastTitle||g.name,photo});},
+      soon=()=>{clearTimeout(dt);dt=setTimeout(keep,300);};
+    ["input","change","click"].forEach(n=>document.addEventListener(n,soon));document.addEventListener("hh-photo",soon);document.addEventListener("hh-size",soon);addEventListener("pagehide",()=>{if(dt){clearTimeout(dt);keep();}});}
   render();
 }
 

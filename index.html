@@ -12,15 +12,17 @@
 <!-- /meta -->
 <!-- the front book of the ring: the first of CAST in assets/motion.js -->
 <link rel="preload" as="image" href="assets/covers/youre-welcome--cover-home.webp" fetchpriority="high">
-<script src="assets/season.js?v=12302005"></script><link rel="stylesheet" href="assets/style.css?v=12302005"><link rel="stylesheet" href="assets/inside.css?v=12302005">
+<script src="assets/season.js?v=1231042527"></script><link rel="stylesheet" href="assets/style.css?v=1231042527"><link rel="stylesheet" href="assets/inside.css?v=1231042527">
 </head>
 <body data-root="">
 <main id="app" class="home2">
+<div class="wt-bar" id="waiting" hidden></div><script src="assets/waiting.js?v=1231042527"></script>
 <section class="hs" aria-labelledby="h-title">
  <div class="hs-head">
   <h1 id="h-title" data-split>Personalized books that star the people <em>you love.</em></h1>
  </div>
- <div class="hs-stage" id="float-stage" role="group" aria-label="Some of our best books. Drag to move, tap a book to open it."></div>
+ <div class="io-name io-wait"></div>
+ <div class="hs-stage" id="float-stage" role="group" aria-label="Some of our best books. Drag to move, tap a book to open it."><!-- the front book, drawn before any script has arrived; assets/motion.js puts the moving books in its place. The same cover as the first of CAST and its FACE there: tools/qc/covers.mjs checks it --><div class="hs-first" aria-hidden="true"><div class="hs-book" style="--bk:#ff6b3d;--aw:1;--ah:1"><div class="hs-shadow"></div><div class="hs-b"><div class="f front real at-t sans" style="--ink:#fff8ea;--fs:.105;--tw:88%;--down:0%"><i style="background-image:url(assets/covers/youre-welcome--cover-home.webp)"></i><b>You're Welcome, Sam</b><s></s></div></div></div></div><script>(()=>{const f=((window.HHSeason||{}).first||[])[0];if(f&&f!=="birthday")document.querySelector(".hs-first").remove();})();</script></div>
  <div class="hs-ctas"><a class="btn lg" href="choose.html">Find their book</a><a class="hs-link" href="#try">Add your photo</a></div>
 </section>
 
@@ -125,6 +127,6 @@
  <form onsubmit="return false"><label class="sr-only" for="news-email">Email</label><input id="news-email" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" type="button" data-soon>Remind me</button></form>
 </div></section>
 </main>
-<script src="assets/art.js?v=12302005"></script><script src="assets/gifts.js?v=12302005"></script><script src="assets/photos.js?v=12302005"></script><script src="assets/site.js?v=12302005"></script><script src="assets/motion.js?v=12302005"></script><script defer src="assets/garland.js?v=12302005"></script><script defer src="assets/falling.js?v=12302005"></script>
-<script src="assets/inside.js?v=12302005"></script>
+<script src="assets/art.js?v=1231042527"></script><script src="assets/gifts.js?v=1231042527"></script><script src="assets/photos.js?v=1231042527"></script><script src="assets/site.js?v=1231042527"></script><script src="assets/motion.js?v=1231042527"></script><script defer src="assets/garland.js?v=1231042527"></script><script defer src="assets/falling.js?v=1231042527"></script>
+<script src="assets/inside.js?v=1231042527"></script>
 </body></html>

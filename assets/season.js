@@ -21,6 +21,10 @@ const FIRST=[
   [["birthday","hard-things"],"2027-07-12","2027-08-08"],  /* back to school */
   [["birthday","grandparents"],"2027-08-09","2027-09-12"]  /* until Grandparents Day */
 ];
+/* SWAP: another book stands for a category in the ring while its season ends (Jian, Dec 30, 2026: basketball for the coaches until mid-March). [category: [color of the spine, book]], first day, last day. The book needs its cover in motion.js (COVERS, HAVE, FACE, USES) and inside.js (COVER). */
+const SWAP=[
+  [{coach:["#c8500f","coach-basketball"]},"12-01","03-15"]  /* winter basketball leagues finish by mid-March */
+];
 /* the words in front of the offer, English and Spanish. A look without words shows the offer alone. */
 const HI={holidays:{hi:"Happy holidays",es:"Felices fiestas"},mothers:{hi:"Mother's Day is May 9",es:"El Día de la Madre es el 9 de mayo"}};
 const NAMES=new Set(LOOKS.map(l=>l[0]));
@@ -31,7 +35,7 @@ try{
   let pick=q.get("season");
   try{if(pick==="off")sessionStorage.removeItem("hh-season");else if(pick)sessionStorage.setItem("hh-season",pick);else if(!asked)pick=sessionStorage.getItem("hh-season");}catch(e){}
   const of=list=>(list.find(l=>fits(day,l[1],l[2]))||[])[0],id=pick==="off"?null:NAMES.has(pick)?pick:of(LOOKS);
-  window.HHSeason={id,first:of(FIRST)||[],...HI[id]};
+  window.HHSeason={id,first:of(FIRST)||[],swap:of(SWAP)||{},...HI[id]};
   if(id)document.documentElement.dataset.season=id;
 }catch(e){} /* an old browser simply keeps the regular look */
 })();

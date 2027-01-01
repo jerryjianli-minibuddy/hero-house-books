@@ -1557,7 +1557,7 @@ function valentines(){
   <section class="hero vday-hero"><div class="stack-lg"><div class="stack"><span class="eyebrow">Valentine's Day, Sunday, February 14</span>
    <h1>A Valentine they'll keep for twenty years.</h1>
    <p class="lede">Not a card that's gone by March. A hardcover with your names in it${kids?": your kids' real words about Mom or Dad, or a book for just the two of you":", for just the two of you"}.</p></div>
-   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#vday-gifts">Pick a Valentine</a><a class="btn ghost" href="choose.html?occ=valentines">Help me choose</a></div></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#vday-gifts">Pick a Valentine</a><a class="btn ghost" href="choose.html#couples">See books for couples</a></div></div>
    <figure class="p-photo" style="margin:0">${hasBook("two-sides")?img("two-sides","A couple on the sofa with tea, looking through a book with a photo of the two of them on a date"):img(gs[0].g.id,gs[0].g.photo)}</figure></section>
   <section class="stack-lg" id="vday-gifts"><div class="stack"><h2>${N} Valentines</h2><p class="notice">${kids?"One from the kids, and three for the two of you, once the kids are asleep.":"All of them for the two of you, once the kids are asleep."}</p></div>
    <div class="cards vday-grid">${gs.map(({g,who,line})=>`<a class="card" href="${giftUrl(g,null,null)}"><div class="art">${img(g.id,g.photo,"",true)}</div><div class="body"><span class="for">${who}</span><h3>${esc(g.name)}</h3><p>${esc(line)}</p><span class="price">${money(g.price)}${was(g)||" <small>$5 off a second book</small>"}</span></div></a>`).join("")}</div>
@@ -1611,7 +1611,7 @@ function party(){
    <div class="cards vday-grid">${gs.map(({g,age,line,ask})=>`<a class="card" href="${giftUrl(g,null,null)}"><div class="art">${img(g.id,g.photo,"",true)}</div><div class="body"><span class="for">${age}</span><h3>${esc(g.name)}</h3><p>${esc(line)}</p><p class="pg-ask">${esc(ask)}</p><span class="price">${money(g.price)}${was(g)||" <small>$5 off a second book</small>"}</span></div></a>`).join("")}</div></section>
   <section class="stack-lg"><div class="party-two"><div class="stack"><h2>Go in on it together</h2><p>Two or three families can share one gift. Every book's page splits the price and writes the message for the group chat. Look for "Split it with others".</p></div>
    <div class="stack"><h2>If the party comes first</h2><p>Every order comes with a free card to print at home. It says a book made just for them is on its way.</p><p><a class="h-link" href="${revealUrl(gs[0].g,{})}">See the card</a></p></div>
-   <div class="stack"><h2>Know them well?</h2><p>A niece, a godchild, a best friend's kid: tell us a little more and see every book that fits.</p><p><a class="h-link" href="choose.html">Help me choose</a></p></div></div></section></div>`;
+   <div class="stack"><h2>Know them well?</h2><p>A niece, a godchild, a best friend's kid: there are more books, for bedtime, for big feelings and for brothers and sisters.</p><p><a class="h-link" href="choose.html">See what there is</a></p></div></div></section></div>`;
 }
 /* ---------- "On its way" reveal card: free with every order, so nobody is empty-handed while the book prints ---------- */
 const REVEAL_TO=likes({"first-everything":o=>o.Kid,"who-took-six":o=>o.Kid,"but-why":o=>o.Kid,"crowd":o=>o.Kid,"ten-years":o=>o.Kid,"true-kid":o=>o.Kid,"museum":o=>o.Kid,"knock-knock":o=>o.Kid,"do-it":o=>o.Kid,"coming-this-way":o=>o.Kid,"kid-parade":o=>o.Kid,"youre-welcome":o=>o.Kid,"one-of-each":o=>o.Par,"half-of":o=>o.Par,"own-room":o=>o.Par,"two-against":o=>o.Par,"two-and-two":o=>o.Par,"only-one":o=>o.Par,"illustrator":o=>o.Kid,"your-room":o=>o.Kid,"older-than":o=>o.Name,"has-feet":o=>o.Kid,"older-now":o=>o.Elder,"peanut":o=>o.Kid,"not-a-rex":o=>o.Kid,"has-a-dragon":o=>o.Kid,"clover-happy":o=>o.Kid,"what-cat":o=>o.Kid,"picked-us":o=>o.Kid,"bottom-drawer":o=>o.Teacher,"not-monday":o=>o.Honoree,"our-bed":o=>o.B,"thank-you-coach":o=>o.Coach,"coach-rules":o=>o.Coach,"everybodys-here":o=>o.Coach,"tell-you-something":o=>o.Coach,"again":o=>o.Coach,"coach-at-home":o=>o.Coach,"how-we-got-coach":o=>o.Coach,"voted-to-keep":o=>o.VoteFor,"used-to-be-quiet":o=>o.Kids,"oldest-quits":o=>o.Kids,"cant-find-shoe":o=>o.Kids,"each-other":o=>o.Kids,"slowpoke":o=>o.Kids,"all-did-it":o=>o.Kids,"very-old":o=>o.Kids,"in-my-words":o=>o.Rel,"goodnight":o=>o.Kid,"other-sock":o=>o.Kid,"goodnight-goes":o=>o.Kid,"goes-first":o=>o.Kid,"goat-reason":o=>o.Kid,"big-bedtime":o=>o.Kid,"first-big-bedtime":o=>o.Kid,"everybodys-nose":o=>o.Kid,"wave":o=>o.Kid,"good-dad":o=>o.A,"disappear":o=>o.Kid,"carry":o=>o.Kid,"eight-oh-one":o=>o.Kid,"goodnight-warm":o=>o.Kid,"pretending":o=>o.Both,"keys-asleep":o=>o.Kid,"heard-half":o=>o.Kid,"one-question":o=>o.Kid,"just-a-minute":o=>o.Kid,"old-house":o=>o.Kid,"boring-day":o=>o.Kid,"loudest-no":o=>o.Kid,"night-shift":o=>o.Kid,"nervous-food":o=>o.Kid,"one-second-ouch":o=>o.Kid,"best-loser":o=>o.Kid,"not-a-hat":o=>o.Kid,"red-knew":o=>o.Kid,"in-the-hair":o=>o.Kid,"fairest":o=>o.Kid,"uh-oh":o=>o.Kid,"put-him-back":o=>o.Kid,"mitten-fits":o=>o.Kid,"sit-down":o=>o.Kid,"still-up":o=>o.Kid,"doctor-now":o=>o.Kid,"not-yet-hose":o=>o.Kid,"lost-grown-ups":o=>o.Kid,"needs-something":o=>o.Kid,"terribly":o=>o.Kid,"crumbs-home":o=>o.Kids,"three-houses":o=>o.Kids,"never-bremen":o=>o.Kids,"fridge-gallery":()=>"Grandma","two-sides":o=>o.B,"grandpas-stories":o=>o.Elder,"the-year-you-were":o=>o.Kid,"big-sibling":o=>o.Kid,"far-youve-come":o=>o.Kid,"in-loving-memory":o=>"the "+o.Family+" family","welcome-baby":o=>o.Baby,"our-pet":o=>/^Forever/.test(o.Ed||"")?o.Pet+"'s family":o.Pet,"from-all-of-us":o=>o.Honoree,"family-epic":o=>"the "+o.Family,"not-lost-new-york":o=>"the "+o.Family,"same-age":o=>o.Grown,"except":o=>o.Elder,"you-were-right":o=>o.B,"found-a-hand":o=>o.Baby,"step-over":o=>o.Pet+"'s family","two-mints":o=>o.Kid,"your-wish":o=>o.Kid,"two-stars":o=>o.Kid,"some-left":o=>o.Kid,"not-that-much":o=>o.Loved,"hold-you":o=>o.Baby,"spell-it":o=>o.Kid,"im-fine":o=>o.B,"stay-there":o=>o.Elder,"we-forgot":o=>o.Kid,"our-words":o=>o.Fam,"call-back":o=>o.Caller,"you-asleep":o=>o.B,"clang":o=>o.Baby,"a-pear":o=>o.Kid,"socks":o=>o.You,"shh":o=>o.Name,"starts-with-u":o=>o.Kid,"applause":o=>o.Grad,"nothing-to-see":o=>o.To,"stork":o=>o.Baby,"bear-smaller":o=>o.Baby});
@@ -1996,54 +1996,67 @@ function lookInside(g){
   go(0);
 }
 
-/* ---------- the book helper (choose.html) lives in assets/advisor.js ---------- */
-/* What a shopper told the helper, as one book's own fields. A new book with a name in it needs a line here. No delivery or arrive-by date anywhere in that flow (Jian, Nov 27). */
-function mapTo(g,ans){
-  const v={},r={mom:"Mom",dad:"Dad",grandma:"Grandma",grandpa:"Grandpa"}[ans.to],kidName=ans.to==="child"?ans.name:ans.kid,kidAge=ans.to==="child"?ans.age:ans.kidAge;
-  if(g.siblings)Object.assign(v,{Sib1:kidName},g.id==="voted-to-keep"?{VoteFor:r}:g.mix?{Par:r,Sib1:undefined}:{});
-  switch(g.id){
-    case"in-my-words":Object.assign(v,{Rel:r||"Mom",Kid:ans.kid,Age:ans.kidAge});break;
-    case"illustrator":case"fridge-gallery":case"the-year-you-were":case"big-sibling":case"goodnight":case"other-sock":case"goodnight-goes":case"goes-first":case"goat-reason":case"big-bedtime":case"first-big-bedtime":case"everybodys-nose":case"wave":case"good-dad":case"disappear":case"carry":case"eight-oh-one":case"goodnight-warm":case"pretending":case"keys-asleep":case"heard-half":case"one-question":case"just-a-minute":case"old-house":case"boring-day":case"loudest-no":case"night-shift":case"nervous-food":case"one-second-ouch":case"best-loser":case"not-a-hat":case"red-knew":case"same-age":case"except":case"two-mints":Object.assign(v,{Kid:kidName,Age:kidAge});break;
-    case"you-were-right":Object.assign(v,{A:ans.giver,B:ans.name,Years:ans.years});break;
-    case"found-a-hand":Object.assign(v,{Baby:kidName});break;
-    case"some-left":Object.assign(v,{Kid:kidName,Next:kidAge});break;
-    case"not-that-much":Object.assign(v,{Loved:ans.name});break;
-    case"hold-you":Object.assign(v,{Baby:kidName});break;
-    case"spell-it":Object.assign(v,{Kid:kidName});break;
-    case"who-took-six":case"but-why":case"crowd":case"ten-years":case"true-kid":case"museum":case"knock-knock":case"do-it":case"coming-this-way":case"youre-welcome":case"kid-parade":Object.assign(v,{Kid:kidName,Age:kidAge});break;
-    case"im-fine":Object.assign(v,{A:ans.name,B:ans.giver});break;
-    case"stay-there":Object.assign(v,{Elder:ans.name});break;
-    case"we-forgot":Object.assign(v,{Kid:kidName,Place:ans.place});break;
-    case"call-back":Object.assign(v,{Caller:ans.name});break;
-    case"you-asleep":Object.assign(v,{B:ans.name});break;
-    case"stork":case"bear-smaller":Object.assign(v,{Baby:kidName});break;
-    case"first-everything":Object.assign(v,{Kid:kidName});break;
-    case"nothing-to-see":Object.assign(v,{To:ans.to==="child"?undefined:ans.name});break;
-    case"clang":Object.assign(v,{Baby:ans.to==="child"?ans.name:undefined});break;
-    case"a-pear":Object.assign(v,ans.to==="child"?{Kid:ans.name}:{Grand:ans.name});break;
-    case"socks":Object.assign(v,{You:ans.name});break;
-    case"shh":Object.assign(v,{Name:ans.name});break;
-    case"starts-with-u":Object.assign(v,ans.to==="child"?{Kid:ans.name}:{});break;
-    case"applause":Object.assign(v,{Grad:ans.name});break;
-    case"our-words":Object.assign(v,{Fam:ans.to==="family"?ans.name:undefined});break;
-    case"your-wish":Object.assign(v,{Kid:kidName,Old:kidAge});break;
-    case"two-stars":Object.assign(v,{Kid:kidName,Place:ans.place});break;
-    case"your-room":case"has-feet":case"picked-us":case"what-cat":case"clover-happy":case"has-a-dragon":case"not-a-rex":case"peanut":Object.assign(v,{Kid:kidName});break;
-    case"older-than":Object.assign(v,{Name:ans.name});break;
-    case"older-now":Object.assign(v,{Giver:ans.giver});break;
-    case"our-bed":Object.assign(v,{A:ans.name,B:ans.giver,Years:ans.years});break;
-    case"bottom-drawer":Object.assign(v,{Teacher:ans.name});break;
-    case"not-monday":Object.assign(v,{Honoree:ans.name,Years:ans.years});break;
-    case"two-sides":Object.assign(v,{A:ans.giver,B:ans.name,Years:ans.years});break;
-    case"grandpas-stories":Object.assign(v,{Elder:ans.name||r,Role:(ans.to==="grandma"||ans.to==="mom")?"Grandma":"Grandpa",Grandkid:ans.kid});break;
-    case"far-youve-come":{const n=+kidAge;Object.assign(v,{Kid:kidName,Stage:kidAge===undefined||kidAge===""?undefined:n<=5?"Preschool":n<=7?"Kindergarten":n<=15?"8th grade":"High school"});break;}
-    case"everybodys-here":case"tell-you-something":case"again":Object.assign(v,{Coach:ans.name,Team:ans.org});break;
-    case"thank-you-coach":case g.like&&g.id:case"coach-rules":case"coach-at-home":case"how-we-got-coach":Object.assign(v,{Coach:/coach/i.test(ans.name||"")?ans.name:ans.name&&"Coach "+ans.name,Team:ans.org});break;
-    case"from-all-of-us":Object.assign(v,{Honoree:ans.name,Years:ans.years,Org:ans.org});break;
-    case"not-lost-new-york":Object.assign(v,{Family:ans.to==="family"?String(ans.name||"").replace(/^the\s+/i,""):undefined,Sib1:kidName});break;
-    case"family-epic":Object.assign(v,{Family:ans.to==="family"?String(ans.name||"").replace(/^the\s+/i,""):undefined,Kid:kidName,Age:kidAge,Place:ans.place});break;
-  }
-  Object.keys(v).forEach(k=>{if(v[k]===undefined||String(v[k]).trim()==="")delete v[k];});return v;
+/* ---------- the Start button: choose.html ----------
+   Jian, Jan 1, 2027: the questions are gone ("unstable and confusing"). "Keep the start button ... give people the option to choose the occasions ... a very smooth pathway".
+   First the occasion, then the books for it. Only a birthday (the age), a coach (the sport) and bedtime (the age) need one more tap, and the books are on that same page.
+   Every step has its own address, so the Back button of a phone works: choose.html#birthday, #age-6, #coach, #bedtime-3-4 ... id = a shelf in SHELVES; an empty shelf stays out by itself.
+   Line: [shelf, name, a few words under it, the heading of its page, its line there (else the shelf's own)]. */
+const PICK_DAYS=[
+ ["birthday","A birthday","One story for each age, 1 to 10","How old are they turning?","A funny story about the year they just had, with their name and face in it. One photo is enough."],
+ ["baby","A new baby","For the one who just got here","Books for a new baby"],
+ ["parents","Mother's Day or Father's Day","For Mom or Dad","Books for Mom or Dad"],
+ ["couples","An anniversary or Valentine's Day","For the two of you","Books for two people","For a husband, a wife or a partner."],
+ ["coach","The end of a season","For the coach, from the team","What does the team play?","A page for each kid on the team, from the whole team."],
+ ["thanks","The end of a school year","For a teacher or a graduate","Books for teachers and graduates"]],
+PICK_ANY=[
+ ["bedtime","Bedtime","","How old is yours?","Finished stories for kids up to 10 who say they're not tired."],
+ ["hard-things","Big feelings & firsts","","What's hard right now?"],
+ ["siblings","Siblings","","Which one sounds like yours?"],
+ ["grandparents","Grandparents","","Books for grandparents","For Grandma or Grandpa, or to read with the grandkids."],
+ ["pets","A pet","","Books about a pet"],
+ ["art","Art gallery","","A book of their own drawings"],
+ ["jobs","Dream jobs","","What do they want to be?"],
+ ["fairy-tales","Fairy tales","","Which fairy tale?"],
+ ["family","The whole family","","Books for the whole family"],
+ ["memory","Remembering somebody","","Remembering somebody"]];
+function pickBook(){
+  const box=document.getElementById("pick");if(!box)return;
+  const shelf=id=>SHELVES.find(s=>s.id===id),books=id=>onShelf(shelf(id)),has=p=>books(p[0]).length,all=[...PICK_DAYS,...PICK_ANY];
+  const first=(window.HHSeason||{}).first||[],rank=p=>{const i=first.indexOf(p[0]);return i<0?9:i;},days=PICK_DAYS.filter(has).sort((a,b)=>rank(a)-rank(b)),any=PICK_ANY.filter(has);
+  const face=id=>{const s=shelf(id),l=books(id);return (l.find(g=>g.id===s.pic)||l[0]).id;};
+  const tile=([id,name,small])=>`<a class="pk-tile" href="#${id}"><img src="${root}assets/img/${face(id)}-sm.webp" alt="" width="640" height="480"><b>${esc(name)}</b><small>${esc(small)}</small></a>`;
+  const line=([id,name])=>`<a class="pk-line" href="#${id}"><img src="${root}assets/img/${face(id)}-sm.webp" alt="" width="640" height="480" loading="lazy"><b>${esc(name)}</b></a>`;
+  const cardOf=(g,sh)=>{const a=agesOf(g),age=a?`Ages ${a[0]} to ${a[1]}`:"",say=HOME_LINES[g.id]||g.pick||g.tagline,tag=sh==="coach"?"":sh==="bedtime"?age:g.gift||(/^For /.test(say)?age:g.forLine);
+    return `<a class="s-card" href="${root}gifts/${g.id}.html"><div class="art">${pic(g)}</div>${tag?`<span class="for">${esc(tag)}</span>`:""}<h3>${esc(sh==="coach"?g.name.replace(/^Thank You, | Coach$/g,""):g.name)}</h3><p>${esc(say)}</p><span class="price">${money(g.price)}${was(g)}</span></a>`;};
+  const grid=(l,sh)=>l.map(g=>cardOf(g,sh)).join("")+(shelf(sh).extra||[]).map(x=>`<a class="s-card" href="${root}${x.href}"><div class="art">${img(x.pic,"","",true)}</div><h3>${esc(x.name)}</h3><p>${esc(x.line)}</p><span class="price">${x.price} <small>${esc(x.small)}</small></span></a>`).join("");
+  const top=(h,p)=>`<div class="pk-top"><a class="pk-back" href="#">All occasions</a><h1 tabindex="-1">${esc(h)}</h1>${p?`<p class="lede">${esc(p)}</p>`:""}</div>`;
+  const end=`<p class="pk-end">Not what you're looking for? <a href="#">Pick another occasion</a>, <a href="${root}index.html#gifts">see every book</a> or <a href="${root}contact.html">ask us</a>.</p>`;
+  const put=h=>history.replaceState(history.state,"",h);
+  /* links from before, and from other pages: choose.html?occ=... */
+  const OCC={birthday:"birthday",baby:"baby",graduation:"thanks",schoolyear:"thanks",teacher:"thanks",anniversary:"couples",valentines:"couples",mothers:"parents",fathers:"parents",grandparent:"grandparents",pet:"pets",memorial:"memory",holidays:"holidays"},occ=OCC[new URLSearchParams(location.search).get("occ")];
+  if(occ&&!location.hash)put(location.pathname+"#"+occ);
+  let fromStart=false;
+  function draw(move){
+    const m=/^#(?:age-(\d{1,3})|(.+?)(?:-(\d+)-(\d+))?)$/.exec(location.hash)||[],age=m[1]!==undefined&&+m[1]<=OLDEST?+m[1]:null,id=age!==null?"birthday":m[2],p=all.find(x=>x[0]===id&&has(x));
+    openAge=null;
+    if(id==="holidays")box.innerHTML=top("Who's on your list?","Take them one person at a time.")+`<div class="pk-lines">${[["for-kids","Kids"],["parents","Mom & Dad"],["couples","Your partner"],["grandparents","Grandparents"],["siblings","Brothers and sisters"],["baby","A new baby"],["family","The whole family"],["pets","A child with a pet"]].map(([k,n])=>k==="for-kids"?line(["bedtime","Kids"]):books(k).length?line([k,n]):"").join("")}</div>${end}`;
+    else if(!p)box.innerHTML=`<div class="pk-top"><h1 tabindex="-1">What's the book for?</h1><p class="lede">Pick one. The books for it come next.</p></div><nav class="pk-tiles" aria-label="Occasions">${days.map(tile).join("")}</nav>
+      <h2 class="pk-h">No special day? Also good.</h2><nav class="pk-lines" aria-label="Without an occasion">${any.map(line).join("")}</nav><p class="pk-end"><a href="${root}index.html#gifts">See every book</a></p>`;
+    else{const l=books(id),s=shelf(id),head=top(p[3],p[4]||s.line);
+      if(id==="birthday"){box.innerHTML=`${head}<div class="pk-turn"><div>${agePicker()}</div><div class="turn-out"><div aria-live="polite"><h2 class="turn-h" hidden></h2><p class="ad-line" hidden></p></div><div class="s-row"></div></div></div>${end}`;
+        const el=box.querySelector(".pk-turn"),on=()=>{const d=el.querySelector(".age-dial");put(d.classList.contains("on")?`#age-${el.querySelector("#age-range").value}`:"#birthday");};
+        /* before an age is tapped, the whole collection, youngest first */
+        agePick(el,el.querySelector(".s-row"),()=>l.filter(turning).sort((a,b)=>turning(a)-turning(b)).map(g=>shelfCard(g)).join(""));["click","input","pointerup"].forEach(e=>el.addEventListener(e,x=>{if(!x.target.closest("a"))on();}));if(age!==null)openAge(age);}
+      else if(s.ages){const now=s.ages.findIndex(a=>a[0]===+m[3]&&a[1]===+m[4]&&m[3]!==undefined);
+        box.innerHTML=`${head}<div class="chips s-ages pk-ages" role="group" aria-label="Age">${s.ages.map(([a,b],i)=>`<button type="button" data-band="${i}" aria-pressed="false">${a} to ${b}</button>`).join("")}</div><div class="pk-grid"></div>${end}`;
+        const bs=[...box.querySelectorAll("[data-band]")],show=i=>{bs.forEach((b,n)=>b.setAttribute("aria-pressed",n===i));box.querySelector(".pk-grid").innerHTML=grid(i<0?l:l.filter(g=>agesOf(g)&&agesOf(g)[0]<=s.ages[i][1]&&agesOf(g)[1]>=s.ages[i][0]),id);};
+        bs.forEach((b,i)=>b.addEventListener("click",()=>{const on=b.getAttribute("aria-pressed")!=="true";show(on?i:-1);put(on?`#${id}-${s.ages[i].join("-")}`:`#${id}`);}));show(now);}
+      else{box.innerHTML=`${head}<div class="pk-grid">${grid(l,id)}</div>${s.sport?`<div class="pk-ask">${requestBox({line:"Playing something else? Tell us which sport, and we’ll see what we can do.",button:"Request a sport",title:"A coach book for another sport",hint:"How many kids are on the team, and when is the season over?",first:`<label class="fld"><span>Which sport?</span><input type="text" name="sport" maxlength="40" autocomplete="off" placeholder="Water polo" required></label>`})}</div>`:""}${end}`;if(s.sport)sportAsk(box);}}
+    if(move){scrollTo(0,0);box.querySelector("h1").focus({preventScroll:true});}
+    const was0=fromStart;fromStart=!p&&id!=="holidays";
+    /* "All occasions" goes back one step when that is where they came from, so the Back button never runs in circles */
+    box.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();if(was0&&move)history.back();else{put(location.pathname);draw(true);}}));}
+  addEventListener("hashchange",()=>draw(true));draw(false);
 }
 /* ---------- Sample order confirmation, with "Give $10, get $10" ---------- */
 function thanks(){
@@ -3376,9 +3389,9 @@ function acPage(word,letters,lines){const sug=acSug(letters),n=Math.max(4,letter
   return `<div class="pr-ac" style="--n:${n}"><p class="pr-ac-h">${esc(word)}</p><ol>${letters.map((c,i)=>`<li><b>${esc(c)}</b><span>${esc((lines[i]||"").trim()||sug[i])}</span></li>`).join("")}</ol></div>`;}
 setTimeout(sibFields,0);
 window.HHName=NM;
-window.HHPrint={ready:isReady,backPage,kids:kidsDone,curly,title:(g,given)=>plain(fill(isReady(g)?g.sample.title:g.name,V(g,given))),last:given=>{LAST_GIVEN=given;},site:{open:(el,g,given)=>{const k=window.HHBook&&window.HHBooks&&HHBooks[g.id];return k&&!isReady(g)?HHBook.mount(el,{book:k.sampleSpreads?Object.assign({},k,{spreads:k.spreads.slice(0,k.sampleSpreads)}):k,base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),note:()=>artNote(g,vars(g,given)),own:ownPages(g)}):book(el,g,given);},G,root,esc,money,mapTo,giftUrl,startUrl,packTotal,shipLine},artNote,npOk,namePageHtml,curly,spotName,ownPages,ownSpots,lastYear,book,customGift,short,told,oursLeft,storyPage,stick,storyCls,endUsed,endKept,ageLine,storySpreads,storyFit,esGift,storyVars:V,curly,fill,cleanCanvas,calGrid,monthName,vars,gift:id=>G.find(x=>x.id===id),ES,L,lnyAnyCover,lnyWishHtml,rhPageHtml,rhWho,rhMany,o18Html,O18_HERO,o18Ok,patPage,PAT_DEF,PAT_PAL_DEF,acPage,acWord,acLetters,AC_KEY,wdBook,wdOk};
+window.HHPrint={ready:isReady,backPage,kids:kidsDone,curly,title:(g,given)=>plain(fill(isReady(g)?g.sample.title:g.name,V(g,given))),last:given=>{LAST_GIVEN=given;},site:{open:(el,g,given)=>{const k=window.HHBook&&window.HHBooks&&HHBooks[g.id];return k&&!isReady(g)?HHBook.mount(el,{book:k.sampleSpreads?Object.assign({},k,{spreads:k.spreads.slice(0,k.sampleSpreads)}):k,base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),note:()=>artNote(g,vars(g,given)),own:ownPages(g)}):book(el,g,given);},G,root,esc,money,giftUrl,startUrl,packTotal,shipLine},artNote,npOk,namePageHtml,curly,spotName,ownPages,ownSpots,lastYear,book,customGift,short,told,oursLeft,storyPage,stick,storyCls,endUsed,endKept,ageLine,storySpreads,storyFit,esGift,storyVars:V,curly,fill,cleanCanvas,calGrid,monthName,vars,gift:id=>G.find(x=>x.id===id),ES,L,lnyAnyCover,lnyWishHtml,rhPageHtml,rhWho,rhMany,o18Html,O18_HERO,o18Ok,patPage,PAT_DEF,PAT_PAL_DEF,acPage,acWord,acLetters,AC_KEY,wdBook,wdOk};
 
 /* what the birthday invitation needs from here (assets/invite.js): the child's head sits the same way as on the book covers */
 if(document.body.dataset.page==="invite")window.HHInvite={G,root,NM,giftUrl,ageBooks:AGE_BOOKS,face:kidFace,tone:kidTone,spot:kidSpot,fill:kidFill};
-chrome();if(!closedPage()){home();esHome();valentines();listen();party();mothers();lunar();artbox();helper();teacher();farewell();reaction();paper();clients();thanks();reveal();gift();start();calendar();emails();closedLinks();}
+chrome();if(!closedPage()){home();esHome();valentines();listen();party();mothers();lunar();artbox();helper();teacher();farewell();reaction();paper();clients();thanks();reveal();gift();start();pickBook();calendar();emails();closedLinks();}
 })();

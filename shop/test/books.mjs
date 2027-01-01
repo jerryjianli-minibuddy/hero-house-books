@@ -8,7 +8,7 @@ const {chromium,devices}=createRequire(import.meta.url)('playwright'),[out,...id
 const NAMES=['Sofia','Mateo','Ruby','Lincoln','Amara','Jonas','Priya','Owen','Lucia','Theo','Hazel','Kai'],done=fs.existsSync(out+'/orders.json')?JSON.parse(fs.readFileSync(out+'/orders.json')):{};
 const photo=n=>{const f=`${out}/photo-${n}.jpg`;if(!fs.existsSync(f))execFileSync('convert',['-size','3200x3200',`gradient:hsl(${n*47%360},70%,75%)-hsl(${(n*47+60)%360},60%,45%)`,'-gravity','center','-pointsize','1100','-fill','white','-stroke','black','-strokewidth','12','-annotate','0',String(n),'-quality','88',f]);return f;};
 /* a head spot takes only a photo with a face in it, so all heads are this one */
-const FACE=path.join(import.meta.dirname,'../../assets/photo-guide/good.webp');
+const FACE=out+'/face.jpg';if(!fs.existsSync(FACE))execFileSync('convert',[path.join(import.meta.dirname,'../../assets/photo-guide/good.webp'),'-resize','2400x2400','-unsharp','0x8+3+0','-attenuate','.35','+noise','Gaussian',FACE]);
 const TEAM=id=>/^(thank-you-coach|coach-)/.test(id);
 const b=await chromium.launch();let bad=0;
 async function order(id){

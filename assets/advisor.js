@@ -78,9 +78,11 @@ function brain(G){
   const by=id=>G.find(g=>g.id===id);
   /* an option is offered only while it leads to a book that exists and suits the age */
   const live=(a,opts,i)=>opts.filter(o=>{const b=o[i];return Object.keys(b).some(id=>{const g=by(id);return g&&b[id]>=(o[0]==="hard"?3:i===3?5:7)&&(a.who!=="child"||a.age===undefined||inAge(g,a.age));})||o[0]==="just"||o[0]==="fine";});
+  /* somebody we have no book for right now isn't offered */
+  const can=w=>G.some(g=>{const x=score(g,{who:w,done:{}});return x&&x.s>0;}),kinds=k=>KIND[k].filter(o=>can(o[0]));
   const Q=[
-    {id:"who",ask:()=>"Who is the book for?",opts:()=>WHO,cur:a=>a.kind0},
-    {id:"kind",when:a=>!!KIND[a.kind0],ask:a=>a.kind0==="teach"?"What do they teach?":"Which one?",opts:a=>KIND[a.kind0]},
+    {id:"who",ask:()=>"Who is the book for?",opts:()=>WHO.filter(o=>KIND[o[0]]?kinds(o[0]).length:can(o[0])).map(o=>KIND[o[0]]&&kinds(o[0]).length===1?[o[0],kinds(o[0])[0][1]]:o),cur:a=>a.kind0},
+    {id:"kind",when:a=>!!KIND[a.kind0]&&kinds(a.kind0).length>1,ask:a=>a.kind0==="teach"?"What do they teach?":"Which one?",opts:a=>kinds(a.kind0)},
     {id:"about",when:a=>a.who==="child",form:"about",ask:a=>a.name&&a.age!==undefined&&!a.bY?`When was ${a.name} born?`:"What's their name, and when were they born?",note:()=>"The year finds books for their age. The month tells me if a birthday is close."},
     {id:"sibs",when:a=>a.who==="sibs",form:"sibs",ask:()=>"How many of them, and what are their names?",note:()=>"Oldest first, as the oldest will tell you. Everybody's name goes in the book."},
     {id:"baby",when:a=>a.who==="baby",form:"name",ask:()=>"Does the baby have a name yet?",note:()=>"Skip it if nobody has agreed on one.",label:"Baby's name"},
@@ -96,14 +98,14 @@ function brain(G){
     {id:"hard",when:a=>a.need==="hard",ask:a=>`What is ${nm(a)} stuck on right now?`,opts:a=>live(a,HARD,2)},
     {id:"from",when:grown,ask:()=>"Who is it from?",opts:a=>FROM.filter(f=>f[0]!=="me"&&(f[0]!=="group"))},
     {id:"kids",when:a=>grown(a)&&a.from==="kids",form:"about",ask:()=>"What's the child's name, and when were they born?",note:()=>"If there are more of them, start with whoever talks the most."},
-    {id:"want",when:a=>!!wantSet(a),ask:a=>a.who==="partner"?"What sounds like the two of you?":a.who==="family"?"What should it be about?":"What would they love most?",opts:a=>WANT[wantSet(a)].filter(o=>o[0]!=="words"||a.from!=="grownkid").filter(o=>o[0]!=="couple"||a.who==="parents").filter(o=>o[0]!=="party"||!a.occ||a.occ==="birthday")},
+    {id:"want",when:a=>!!wantSet(a),ask:a=>a.who==="partner"?"What sounds like the two of you?":a.who==="family"?"What should it be about?":"What would they love most?",opts:a=>WANT[wantSet(a)].filter(o=>Object.keys(o[3]).some(by)).filter(o=>o[0]!=="words"||a.from!=="grownkid").filter(o=>o[0]!=="couple"||a.who==="parents").filter(o=>o[0]!=="party"||!a.occ||a.occ==="birthday")},
     {id:"occ",when:a=>!kidlike(a)&&a.who!=="pet"&&a.who!=="memory"&&a.who!=="family"&&a.who!=="arts"&&a.who!=="coach"&&a.want!=="party",ask:()=>"What's the occasion?",opts:occFor},
     {id:"tone",when:a=>a.who==="sibs"||a.who==="teacher"||(a.who==="child"&&(a.need==="just"||a.need==="birthday"||a.bed==="fine")),ask:()=>"How should it feel when you close it?",opts:a=>TONES.filter(t=>t[0]!=="calm"||a.who==="child")}];
   const asked=a=>Q.filter(q=>!q.when||q.when(a)),next=a=>asked(a).find(q=>!a.done[q.id]);
   /* an answer that no longer belongs (the age changed, say) is forgotten */
   function clean(a){for(const q of Q){if(a.done[q.id]&&q.when&&!q.when(a)){delete a.done[q.id];if(q.opts)delete a[q.id];}else if(q.opts&&q.id!=="who"&&q.id!=="kind"&&a[q.id]!==undefined&&!q.opts(a).some(o=>o[0]===a[q.id])){delete a[q.id];delete a.done[q.id];}}return a;}
   function set(a,id,v){
-    if(id==="who"){const f=a.photo;Object.keys(a).forEach(k=>{if(k!=="done")delete a[k];});a.done={};if(f)a.photo=f;a.kind0=v;if(!KIND[v])a.who=v;}
+    if(id==="who"){const f=a.photo;Object.keys(a).forEach(k=>{if(k!=="done")delete a[k];});a.done={};if(f)a.photo=f;a.kind0=v;if(!KIND[v])a.who=v;else if(kinds(v).length===1)a.who=kinds(v)[0][0];}
     else if(id==="kind"){a.who=v;["from","want","occ","tone","kids"].forEach(k=>{delete a[k];delete a.done[k];});a.kind=v;}
     else a[id]=v;
     a.done[id]=true;onDay(a,id);return clean(a);}
@@ -113,7 +115,7 @@ function brain(G){
   const picked=a=>[["need",NEED,3],["bed",BED,2],["hard",HARD,2],["want",WANT[wantSet(a)]||[],3]].map(([k,l,i])=>{const o=l.find(x=>x[0]===a[k]);return o&&o[0]!=="hard"&&{k,o,b:o[i],say:i===3?o[2]:o[1]};}).filter(Boolean);
   function score(g,a){
     let s=0;const why=[],warn=[],P=picked(a),hit=P.filter(p=>p.b[g.id]),n=a.who==="sibs"?a.count||3:0,sb=SIBS[g.id];
-    const only=a.who==="pet"?{"our-pet":12,"what-cat":a.kindOf==="Cat"&&!a.gone?14:0,socks:a.kindOf==="Cat"||a.gone?0:9,"step-over":!a.gone?0:a.kindOf==="Cat"?14:11}:a.who==="memory"?{"in-loving-memory":12,"two-mints":a.from==="kids"?0:9}:null;
+    const only=a.who==="pet"?{"our-pet":12,"what-cat":a.kindOf==="Cat"&&!a.gone?14:0,socks:a.kindOf==="Cat"||a.gone?0:9,"step-over":!a.gone?0:a.kindOf==="Cat"?14:11}:a.who==="memory"?{"in-loving-memory":12,"two-mints":a.from==="kids"&&by("in-loving-memory")?0:9}:null;
     if(only){if(!only[g.id])return null;s+=only[g.id];}
     else if(a.who&&!g.fit.to.some(t=>TO[a.who].includes(t)))return null;
     if(a.who&&!only)s+=4;
@@ -141,7 +143,7 @@ function brain(G){
     return {g,s,why:[...new Set(why)],warn,hit:hit.length};}
   const rank=a=>G.map(g=>score(g,a)).filter(x=>x&&x.s>0).sort((x,y)=>y.s-x.s);
   /* the books worth showing: the best one and what comes close to it */
-  function pick(a){const r=rank(a);if(!r.length)return [];const top=r[0].s;return r.filter((x,i)=>i<3||x.s>=Math.min(8,top*.45)).slice(0,9);}
+  function pick(a){let r=rank(a);if(!r.length&&a.from==="kids"&&a.kidAge!==undefined)r=rank(Object.assign({},a,{kidAge:undefined})); /* a gift for a grandparent still works when the grandkid is a baby or a teenager */if(!r.length)return [];const top=r[0].s;return r.filter((x,i)=>i<3||x.s>=Math.min(8,top*.45)).slice(0,9);}
 
   /* ---------- the answers as the book's own fields ---------- */
   function given(g,a,mapTo){
@@ -273,7 +275,7 @@ function echo(){if(heard)return heard;const n=B.rank(a).length;if(!a.who)return 
   if(a.who==="memory")return "I'm sorry. We'll keep this short.";
   return `${n} ${n===1?"book fits":"books fit"} so far.`;}
 function shelf(){const r=a.who?B.rank(a):[],n=r.length;
-  return `<aside class="ad-shelf"><p aria-live="polite"><b>${a.who?n:G.length}</b> ${a.who?(n===1?"book fits":"books fit"):"books to choose from"}</p><div>${(a.who?r.map(x=>x.g):["goat-reason","in-my-words","two-sides","best-loser"].map(id=>P.gift(id)).filter(Boolean)).slice(0,4).map(g=>`<img src="${root}assets/img/${g.id}-sm.webp" alt="${esc(g.name)}" width="640" height="480">`).join("")}</div>${a.who&&n&&Object.keys(a.done).length>1?`<button type="button" class="btn ghost" data-do="show">Show me the books now</button>`:""}</aside>`;}
+  return `<aside class="ad-shelf"><p aria-live="polite"><b>${a.who?n:G.length}</b> ${a.who?(n===1?"book fits":"books fit"):"books to choose from"}</p><div>${(a.who?r.map(x=>x.g):["goat-reason","in-my-words","two-sides","best-loser","youre-welcome","our-bed"].map(id=>P.gift(id)).filter(Boolean)).slice(0,4).map(g=>`<img src="${root}assets/img/${g.id}-sm.webp" alt="${esc(g.name)}" width="640" height="480">`).join("")}</div>${a.who&&n&&Object.keys(a.done).length>1?`<button type="button" class="btn ghost" data-do="show">Show me the books now</button>`:""}</aside>`;}
 function chips(){const s=B.said(a);return s.length?`<div class="ad-said" role="group" aria-label="Your answers. Tap one to change it.">${s.map(([q,t])=>`<button type="button" data-back="${q}" title="Change this">${esc(t)}</button>`).join("")}</div>`:"";}
 function render(focus){
   const q=back?B.Q.find(x=>x.id===back):B.next(a);if(!q){results();return;}

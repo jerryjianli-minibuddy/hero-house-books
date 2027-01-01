@@ -3,38 +3,6 @@
   "name": "My First Art Book",
   "price": 5499
  },
- "in-my-words": {
-  "name": "In My Words",
-  "price": 4799
- },
- "two-sides": {
-  "name": "Two Sides of Us",
-  "price": 4799
- },
- "grandpas-stories": {
-  "name": "Tell Me When You Were Little",
-  "price": 5499
- },
- "big-sibling": {
-  "name": "Big Sister, Big Brother",
-  "price": 4799
- },
- "our-pet": {
-  "name": "All About Our Pet",
-  "price": 4799
- },
- "far-youve-come": {
-  "name": "Look How Far You've Come",
-  "price": 4799
- },
- "in-loving-memory": {
-  "name": "In Loving Memory",
-  "price": 4799
- },
- "welcome-baby": {
-  "name": "Welcome to the World",
-  "price": 4799
- },
  "goodnight": {
   "name": "Goodnight, Little Hero",
   "price": 4799
@@ -117,10 +85,6 @@
  },
  "cant-find-shoe": {
   "name": "Nobody Can Find the Shoe",
-  "price": 4799
- },
- "each-other": {
-  "name": "According to Each Other",
   "price": 4799
  },
  "voted-to-keep": {
@@ -386,15 +350,6 @@
    ]
   ]
  },
- "from-all-of-us": {
-  "name": "From All of Us",
-  "price": 4799,
-  "team": true
- },
- "family-epic": {
-  "name": "The Family Epic",
-  "price": 4799
- },
  "boring-day": {
   "name": "The Most Boring Day in the World",
   "price": 4799
@@ -573,10 +528,6 @@
  },
  "stork": {
   "name": "The Stork Made a Few Stops",
-  "price": 4799
- },
- "bear-smaller": {
-  "name": "Bear Is Getting Smaller",
   "price": 4799
  },
  "one-of-each": {

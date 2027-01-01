@@ -16,7 +16,10 @@ The results match the originals on 99.5 to 99.9 percent of points. They run on t
 
 1. Finds the face, also when the photo lies on its side, or when the faces are small in a big photo.
 2. Turns the head upright and measures everything in face sizes.
-3. Keeps hair, face, ears and a hat. Neck, shoulders and hoods go.
-4. When that can't be done well (hood, side view, hand in front, two heads touching, head outside the photo, no face), the face goes into a plain egg shape instead, and the fitting window (`assets/photos.js`) says why and lets the parent move, zoom and tilt it.
+3. Keeps hair, face, ears, a hat, and a hood or headscarf down to the chin. Neck and shoulders go.
+4. Never a round head, in any book (Jian, Jan 1, 2027). What made the cut hard (hand in front, side view, two heads touching, head outside the photo) comes back as `weak`. The photo window (`assets/photos.js`, `WHY`) says what it is and what to do, and "Pick another" becomes the main button; "Use it anyway" stays. When there is no face to cut at all, `egg` says why, the page keeps the blank drawn head, and the photo can't go in.
+5. Before the first head photo the parent sees "What photo works" (`guide` in `photos.js`, pictures of made-up people in `assets/photo-guide/`). It comes back when the last photo didn't cut out well.
+
+After a change: `node tools/qc/head-photos.mjs <photos> <pictures dir>`.
 
 Before you change a number in `heads.js`, try it on at least twenty difficult pictures of made-up people. Never put a customer's photo in this repository.

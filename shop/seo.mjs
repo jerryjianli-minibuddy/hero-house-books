@@ -56,7 +56,9 @@ export function seo({out,books,cfg,live}){
   for(const g of books){
     const f=file(g),near=sale.filter(x=>x!==g),kin=x=>x.set===g.set;
     if(!has(f))throw new Error('No page for '+g.id);
-    write(f,swap(f,read(f),'<main id="app"></main>',`<main id="app">${body(g,cfg,[...near.filter(kin),...near.filter(x=>!kin(x))].slice(0,6),picOf(g))}</main>`));
+    /* the page may already hold the book's name (tools/meta/make-meta.mjs); the whole text takes its place */
+    const page=read(f),now=(/<main id="app">[\s\S]*?<\/main>/.exec(page)||['<main id="app">'])[0];
+    write(f,swap(f,page,now,`<main id="app">${body(g,cfg,[...near.filter(kin),...near.filter(x=>!kin(x))].slice(0,6),picOf(g))}</main>`));
   }
   /* the home page draws its shelves by script too: plain links to the books on sale, until it does */
   const shelf='<div class="h-shelves" id="shelves-a">';

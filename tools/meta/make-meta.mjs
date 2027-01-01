@@ -21,12 +21,17 @@ function put(file,m){const p=path.join(root,file);let s=fs.readFileSync(p,'utf8'
   const next=/<!-- meta:[\s\S]*?<!-- \/meta -->/.test(s)?s.replace(/<!-- meta:[\s\S]*?<!-- \/meta -->/,()=>b):s.replace(/<meta name="description"[^>]*>\n?/,'').replace(/<title>[\s\S]*?<\/title>/,()=>b);
   if(next!==s){stale.push(file);if(!check)fs.writeFileSync(p,next);}}
 const photo=id=>{for(const f of [`assets/img/${id}.webp`,`assets/books/${id}/cover.webp`])if(fs.existsSync(path.join(root,f)))return SITE+f;return SITE+'assets/img/share.jpg';};
+/* The book's name stands on the page from the first second, before any script has arrived. gift() in site.js draws the same lines in the same place, so nothing moves. Books that change their title with the children (mix) are left out. */
+function opening(file,g,age){const p=path.join(root,file),s=fs.readFileSync(p,'utf8');
+  const over=age?`<span class="turn-line">The birthday book for turning ${age}</span>`:g.gift?`<span class="turn-line">A Mother's Day or Father's Day gift</span><p class="gift-line">${esc(g.gift)}. Good for a birthday, too, or any other day.</p>`:`<span class="eyebrow">${esc(g.forLine)}</span>`;
+  const next=s.replace(/<main id="app">[\s\S]*?<\/main>/,()=>`<main id="app">${g.mix?'':`<div class="wrap"><section class="p-hero"><div class="stack-lg"><div class="stack">${over}<h1>${esc(g.name)}</h1></div></div></section></div>`}</main>`);
+  if(next!==s){if(!stale.includes(file))stale.push(file);if(!check)fs.writeFileSync(p,next);}}
 let n=0;
 for(const g of w.HHGifts){const f=`gifts/${g.id}.html`;if(!fs.existsSync(path.join(root,f)))continue;n++;
   const [a,z]=g.set==='birthday'&&g.fit.ages||[0,1];
   /* after the name, the words people type when they look for it: the age, the day, or a gift from the team. site.js leaves this title alone. */
   const kind=a===z?`Personalized ${a}${['th','st','nd','rd'][a]||'th'} birthday book`:g.gift?"A gift for Mother's Day or Father's Day":g.set==='coach'?'A gift book from the whole team':'A personalized book';
-  put(f,{title:`${g.name}${/[?!.]$/.test(g.name)?' ':': '}${kind} | ${SHOP}`,desc:cut(g.tagline),url:SITE+f,img:photo(g.id),product:true});}
+  put(f,{title:`${g.name}${/[?!.]$/.test(g.name)?' ':': '}${kind} | ${SHOP}`,desc:cut(g.tagline),url:SITE+f,img:photo(g.id),product:true});opening(f,g,g.set==='birthday'&&a===z?a:0);}
 put('index.html',{title:`Personalized hardcover books for the people you love | ${SHOP}`,share:'Personalized books starring your family',desc:'Finished stories with their name, your words and your own photos in them. For kids, parents, grandparents and couples. See every page before you pay.',url:SITE,img:SITE+'assets/img/share.jpg'});
 put('birthday-books.html',{title:`Personalized birthday books for ages 1 to 10 | ${SHOP}`,desc:'A different story for every birthday, about the year your child just had, with their name and face in it. One photo is enough. See every page before you pay.',url:SITE+'birthday-books.html',img:SITE+'assets/img/youre-welcome.webp'});
 put('help.html',{title:`Shipping, changes and your photos | ${SHOP}`,desc:"What shipping costs, what you can change, when you get your money back, and what happens to your family's photos.",url:SITE+'help.html',img:SITE+'assets/img/share.jpg'});

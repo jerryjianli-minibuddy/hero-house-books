@@ -1,5 +1,5 @@
 /* Coupons a month before the days that matter (Jian, Dec 23): the child's birthday, Mother's Day, Father's Day and the rest.
-   SWITCHED OFF. The site can't keep an email address or send an email yet, so nobody is offered a coupon. To see it: choose.html?coupons=preview, then finish the questions.
+   SWITCHED OFF. The site can't keep an email address or send an email yet, so nobody is offered a coupon. It used to stand under the book helper's answers; the helper is gone since Jan 1, 2027, so no page loads this file now. To use it, load it on a page and call HHCoupons.mount(box,"2022-03").
    To switch it on: 1. AMOUNT is $10 (Jian, Dec 23), 2. set SEND to a function that hands the signup to the store's email tool and returns a promise, 3. ON=true.
    Then update "Your photos and privacy" in help.html, and the birthday form on the thank-you page (site.js, #bday), which says it is the only email we send.
    A signup holds the parent's email, the days they picked, and the child's birth month and year. Never the child's name or photo. */

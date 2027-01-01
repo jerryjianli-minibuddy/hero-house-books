@@ -40,6 +40,6 @@ put('party-gift.html',{title:`Birthday party gifts | ${SHOP}`,desc:"Going to a c
 put('party-invitation.html',{title:`Free birthday invitation with their face in it | ${SHOP}`,desc:'Add one photo, a day and a place. Your child stands in a funny drawing, and you text the invitation or print it. Free.',url:SITE+'party-invitation.html',img:SITE+'assets/img/kid-parade.webp'});
 put('party-thanks.html',{title:`Free birthday thank-you card with their face in it | ${SHOP}`,desc:'Add one photo and a name. Your child stands in a funny drawing and thanks everybody who came. Text the card or print it. Free.',url:SITE+'party-thanks.html',img:SITE+'assets/img/kid-parade.webp'});
 put('contact.html',{title:`Message us | ${SHOP}`,desc:'Ask about a book, an order or a photo, or tell us what you would like us to make next.',url:SITE+'contact.html',img:SITE+'assets/img/share.jpg'});
-put('choose.html',{title:`Find the right book for them | ${SHOP}`,desc:"Answer a few quick questions, add a photo if you like, and see the books that fit, with their name in them.",url:SITE+'choose.html',img:SITE+'assets/img/chooser.webp'});
+put('choose.html',{title:`Pick a book by occasion | ${SHOP}`,desc:"A birthday, a new baby, Mother's Day, the end of a season, or no special day. Pick the occasion and see the books for it.",url:SITE+'choose.html',img:SITE+'assets/img/chooser.webp'});
 console.log(`${n} books checked, ${stale.length} page${stale.length===1?'':'s'} ${check?'out of date':'updated'}`);
 if(check&&stale.length){console.log(stale.join('\n'));process.exit(1);}

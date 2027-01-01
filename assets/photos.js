@@ -23,18 +23,9 @@ async function use(book,slots){S.book=book;if(slots&&slots.length)S.slots=slots;
   for(const k in v.pics){if(S.pics[k])continue;try{const p=v.pics[k],im=await load(p.file);if(p.crop&&p.crop.oval){/* round faces from before are cut out now */const c=await aimHead(im).catch(()=>null);if(c)p.crop=c;}const url=await cut(im,p.crop);if(S.book!==book)return;if(!S.pics[k])S.pics[k]={file:p.file,name:p.name,crop:p.crop,helper:p.helper,same:p.same,url,src:im.src};
       const s=(slots||[]).find(x=>x.k===k.replace(/^front-at-.*/,"front"));if(s){const v=check(im,p.crop,s);Object.assign(S.pics[k],{level:v.level,text:v.text});}}catch(e){}}
   if(moved)save();tell();for(const k of new Set(S.slots.map(s=>s.same).filter(Boolean)))if(S.pics[k]&&S.slots.some(s=>s.same===k&&!S.pics[s.k]))await share(k);}
-/* ---- the book helper (assets/advisor.js) shows many books on one page ---- */
-/* put this book's photos and words down and pick up another's */
-async function swap(book,slots){if(wait)await new Promise(r=>setTimeout(r,80));S.pics={};S.words={};S.sealed={};await use(book,slots);}
-/* the same photo in another book's spot, around the same middle. A photo the parent put there themselves stays. */
-async function stash(book,slot,p){const im=await load(p.file).catch(()=>null);if(!im)return;const [W,H]=turned(im,p.crop.rot||0),c=p.crop,px=Math.max(c.w*W,c.h*H*slot.ratio),bw=Math.min(px,W,H*slot.ratio),w=bw/W,h=bw/slot.ratio/H,mid=(m,s)=>Math.max(0,Math.min(1-s,m-s/2));
-  const old=await tx("readonly",s=>s.get(book))||{words:{},sealed:{},pics:{}};if(old.pics[slot.k]&&!old.pics[slot.k].helper)return;
-  old.pics[slot.k]={file:p.file,name:p.name,helper:true,crop:{x:mid(c.x+c.w/2,w),y:mid(c.y+c.h/2,h),w,h,rot:c.rot||0}};old.t=Date.now();await tx("readwrite",s=>s.put(old,book));}
 /* what a team's families sent, put into a book that isn't open here (assets/team-link.js). "" and null empty a spot */
 const peek=async book=>Object.assign({words:{},sealed:{},pics:{}},await tx("readonly",s=>s.get(book)));
 async function bring(book,words,pics){const v=await peek(book);for(const k in words)if(words[k])v.words[k]=words[k];else delete v.words[k];for(const k in pics)if(pics[k])v.pics[k]=pics[k];else delete v.pics[k];v.t=Date.now();return !!await tx("readwrite",s=>s.put(v,book));}
-/* take the helper's photo back out of every book */
-async function unstash(){S.pics={};await tx("readwrite",s=>{const c=s.openCursor();c.onsuccess=()=>{const x=c.result;if(!x)return;const v=x.value,k=v&&v.pics?Object.keys(v.pics).filter(k=>v.pics[k].helper):[];if(k.length){k.forEach(y=>delete v.pics[y]);if(Object.keys(v.pics).length||Object.keys(v.words||{}).length||Object.keys(v.sealed||{}).length)x.update(v);else x.delete();}x.continue();};});}
 /* ---- pictures ---- */
 const load=src=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>im.naturalWidth?ok(im):no(new Error("empty"));im.onerror=()=>no(new Error("unreadable"));im.src=typeof src==="string"?src:URL.createObjectURL(src);});
 const turned=(im,rot)=>rot%180?[im.naturalHeight,im.naturalWidth]:[im.naturalWidth,im.naturalHeight];
@@ -209,7 +200,7 @@ const put=k=>p=>{const o=S.pics[k];if(o)URL.revokeObjectURL(o.url);S.pics[k]=p;s
 window.HHPhotos={
   /* words and photos change places: [[from, to]], "" = gone */
   move(pairs){const P={},W={};pairs.forEach(([a,b])=>{const p=S.pics[a];if(p){if(b)P[b]=p;else URL.revokeObjectURL(p.url);}if(b&&S.words[a])W[b]=S.words[a];});pairs.forEach(([a])=>{delete S.pics[a];delete S.words[a];});Object.assign(S.pics,P);Object.assign(S.words,W);save();tell();},
-  faces:see,why,borrow,egg,peek,bring,use,swap,stash,unstash,pick,cropCanvas,check,load,
+  faces:see,why,borrow,egg,peek,bring,use,pick,cropCanvas,check,load,
   get:k=>S.pics[k],words:k=>S.words[k]||"",sealed:k=>!!S.sealed[k],
   seal(o){Object.assign(S.sealed,o);save();tell();},
   unseal(keys){keys.forEach(k=>{if(S.sealed[k]){S.words[k]=S.sealed[k];delete S.sealed[k];}});save();tell();},

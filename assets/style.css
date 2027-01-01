@@ -3278,3 +3278,8 @@ dialog.side a:focus-visible,dialog.side summary:focus-visible{outline:2px solid 
 .wt-in .btn{flex:none;padding:10px 18px;min-height:44px}
 .wt-x{flex:none;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--brand-deep);font:400 24px/1 var(--body);cursor:pointer}
 @media (max-width:600px){.wt-in{padding:9px 14px;gap:8px}.wt-in b{font-size:17px}.wt-in span{display:block;font-size:14px;line-height:1.3}.wt-in .btn{padding:8px 13px;font-size:15px}.wt-x{width:36px}}
+/* last birthday's face beside this year's (lastYear in site.js) */
+.ly{display:flex;gap:8%;width:68%;margin:.6em auto 0}.ly figure{margin:0;flex:1 1 0;min-width:0}.ly figure>:is(.ph-slot,.ly-now){display:block;position:relative;width:100%;aspect-ratio:1;overflow:hidden;border:3px solid #fff;box-sizing:border-box;background:#fff;box-shadow:0 1px 5px #0003;padding:0}
+.ly figure:first-child>.ph-slot{transform:rotate(-2deg)}.ly figure:last-child>.ly-now{transform:rotate(1.5deg)}.ly-now>img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.5);transform-origin:50% 46%}button.ly-now{color:#1d4f7c;font-size:1.6em;cursor:pointer}
+.ly figcaption{font:500 1.05em/1.3 var(--hand);color:#1d4f7c;margin-top:.15em;text-align:center}
+.ly-add{display:block;margin:.9em auto 0;padding:.45em 1em;min-height:32px;border:1px dashed currentColor;border-radius:99px;background:none;color:#1d4f7c;font:600 max(11px,.62em)/1.2 Inter,sans-serif;cursor:pointer}

@@ -12,14 +12,15 @@ fs.cpSync(path.join(here,'pages/assets'),path.join(out,'assets'),{recursive:true
 /* prices come from the same file the site shows them from */
 const w={};w.window=w;vm.runInNewContext(fs.readFileSync(path.join(root,'assets/gifts.js'),'utf8'),w);
 const cents=x=>Math.round(x*100),books={};
-for(const g of w.HHGifts)books[g.id]={name:g.name,price:cents(g.price),...(g.bulk?{bulk:g.bulk.map(([n,p])=>[n,cents(p)])}:{})};
+for(const g of w.HHGifts)books[g.id]={name:g.name,price:cents(g.price),...(g.team||g.crowd?{team:true}:{}),...(g.bulk?{bulk:g.bulk.map(([n,p])=>[n,cents(p)])}:{})};
 for(const id of cfg.sell)if(!books[id])throw new Error('config.json sells a book that does not exist: '+id);
 if(cents(w.HHChoose.EXTRA_OFF)!==cfg.extra_off)throw new Error('The extra-book discount on the site is not the one in config.json');
+const bun=w.HHChoose.BUNDLE;if(JSON.stringify({steps:bun.steps.map(([n,d])=>[n,cents(d)]),families:bun.families})!==JSON.stringify(cfg.bundle))throw new Error('The coach and teacher bundle on the site is not the one in config.json');
 const site=fs.readFileSync(path.join(root,'assets/site.js'),'utf8'),n=/const SHIP=([\d.]+),FREE_AT=([\d.]+)/.exec(site);
 if(cents(+n[1])!==cfg.ship||cents(+n[2])!==cfg.free_at)throw new Error('Shipping on the site is not the one in config.json');
 fs.writeFileSync(path.join(here,'src/books.json'),JSON.stringify(books,null,1)+'\n');
 const edit=(f,list)=>{const p=path.join(out,f);let s=fs.readFileSync(p,'utf8');for(const [a,b,many] of list){const c=typeof a==='string'?s.split(a).length-1:(s.match(a)||[]).length;if(!c||(!many&&c>1))throw new Error(`${f}: expected ${many?'some':'one'}, found ${c}: ${String(a).slice(0,90)}`);s=typeof a==='string'?s.split(a).join(b):s.replace(a,b);}fs.writeFileSync(p,s);};
-const flag=`window.HHShop=${JSON.stringify({mode,sell:cfg.sell,extras:cfg.extras,heirloom:cfg.heirloom,ship:cfg.ship,free_at:cfg.free_at,extra_off:cfg.extra_off,first_off:cfg.first_off,birthday_off:cfg.birthday_off,sale_from:cfg.sale_from,sales:cfg.sales})};\n`;
+const flag=`window.HHShop=${JSON.stringify({mode,sell:cfg.sell,extras:cfg.extras,heirloom:cfg.heirloom,ship:cfg.ship,free_at:cfg.free_at,extra_off:cfg.extra_off,bundle:cfg.bundle,first_off:cfg.first_off,birthday_off:cfg.birthday_off,sale_from:cfg.sale_from,sales:cfg.sales})};\n`;
 /* pages/assets/sale.js goes right behind the prices: on a sale day it lowers them before anything shows them */
 fs.writeFileSync(path.join(out,'assets/gifts.js'),flag+fs.readFileSync(path.join(out,'assets/gifts.js'),'utf8')+'\n'+fs.readFileSync(path.join(here,'pages/assets/sale.js'),'utf8'));fs.rmSync(path.join(out,'assets/sale.js'));
 for(const s of cfg.sales)if(![s.from,s.to].every(d=>new Date(d+'T12:00Z').toJSON().startsWith(d))||s.from>s.to||!(s.pct>0&&s.pct<50))throw new Error('config.json has a sale with wrong dates or a wrong percentage: '+s.name);

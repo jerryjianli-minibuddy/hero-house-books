@@ -22,12 +22,12 @@ const item=(book,more={})=>({book,title:'T',lang:'en',copies:1,answers:{Kid:'Nor
 /* ---- demo ---- */
 {const {mf,db,call}=await make({MODE:'demo'});const P=async(items)=>{await db.prepare("UPDATE orders SET who='x'").run();return (await call('POST','orders',{body:order(items)})).j;};
   let r=await P([item('keys-asleep')]);ok(r.subtotal===4799&&r.shipping===690,'one book '+JSON.stringify(r));
-  r=await P([item('keys-asleep',{copies:2})]);ok(r.subtotal===8598&&r.shipping===0,'two books');
-  r=await P([item('keys-asleep'),item('fridge-gallery')]);ok(r.subtotal===5499+3799&&r.shipping===0,'dearest first');
-  r=await P([item('keys-asleep',{copies:3})]);ok(r.subtotal===12397,'three books');
+  r=await P([item('keys-asleep',{copies:2})]);ok(r.subtotal===9098&&r.shipping===0,'two books');
+  r=await P([item('keys-asleep'),item('fridge-gallery')]);ok(r.subtotal===5499+4299&&r.shipping===0,'dearest first');
+  r=await P([item('keys-asleep',{copies:3})]);ok(r.subtotal===13397,'three books');
   /* an extra copy to another address: one more shipping each, also when the order ships free */
   const to=(more={})=>({n:1,name:'Grandma',line1:'2 Oak Ave',line2:'',city:'Reno',state:'NV',zip:'89501',...more}),two=(send,copies=2)=>item('keys-asleep',{copies,send});
-  r=await P([two([to()])]);ok(r.subtotal===8598&&r.shipping===690,'free shipping plus one address '+JSON.stringify(r));
+  r=await P([two([to()])]);ok(r.subtotal===9098&&r.shipping===690,'free shipping plus one address '+JSON.stringify(r));
   r=await P([two([to(),to({line1:'9 Elm St'})],3)]);ok(r.shipping===1380,'two addresses');
   r=await P([two([to()]),item('goat-reason',{copies:2,send:[to({line1:' 2  oak ave',zip:'89501-1234'})]})]);ok(r.shipping===690,'two books to one address are one box');
   for(const [send,copies,why] of [[[to()],1,'no extra copy'],[[to({n:2})],2,'every copy sent away'],[[to({n:0})],2,'zero copies'],[[to({name:' '})],2,'no name'],[[to({state:'ZZ'})],2,'odd state'],[[to({zip:'123'})],2,'short ZIP'],[[to({line1:'x'.repeat(81)})],2,'long street'],['x',2,'not a list'],[[null],2,'empty address']])
@@ -102,13 +102,13 @@ const item=(book,more={})=>({book,title:'T',lang:'en',copies:1,answers:{Kid:'Nor
   const hook=async(e,{secret='whsec_x',t=Math.floor(Date.now()/1000)}={})=>{const raw=JSON.stringify(e);return call('POST','stripe/hook',{body:raw,h:{'stripe-signature':`t=${t},v1=${crypto.createHmac('sha256',secret).update(t+'.'+raw).digest('hex')}`}});};
   const o=(await call('POST','orders',{body:order([item('keys-asleep',{copies:2,send:[{n:1,name:'Grandma',line1:'2 Oak Ave',city:'Reno',state:'NV',zip:'89501'}]}),item('fridge-gallery')])})).j,key=o.token,A='orders/'+o.id,p=await call('POST',A+'/pay',{key});
   ok(p.j.url.startsWith('https://checkout.stripe.com/'),'goes to Stripe');ok((await call('POST',A+'/demo-pay',{key})).s===404,'no pretend payment in the live shop');
-  const f=asked.f;ok(f.get('line_items[1][price_data][unit_amount]')==='5499'&&f.get('line_items[0][price_data][unit_amount]')==='3799'&&f.get('line_items[0][quantity]')==='2'&&f.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]')==='690'&&f.get('shipping_options[0][shipping_rate_data][display_name]')==='Shipping, with 1 extra address'&&f.get('payment_intent_data[shipping][address][city]')==='Fresno'&&!f.has('shipping_address_collection[allowed_countries][0]')&&!f.has('line_items[0][tax_rates][0]')&&f.get('payment_intent_data[metadata][order]')===o.id&&asked.h['stripe-version'].startsWith('2026'),'what Stripe is told '+f);
+  const f=asked.f;ok(f.get('line_items[1][price_data][unit_amount]')==='5499'&&f.get('line_items[0][price_data][unit_amount]')==='4299'&&f.get('line_items[0][quantity]')==='2'&&f.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]')==='690'&&f.get('shipping_options[0][shipping_rate_data][display_name]')==='Shipping, with 1 extra address'&&f.get('payment_intent_data[shipping][address][city]')==='Fresno'&&!f.has('shipping_address_collection[allowed_countries][0]')&&!f.has('line_items[0][tax_rates][0]')&&f.get('payment_intent_data[metadata][order]')===o.id&&asked.h['stripe-version'].startsWith('2026'),'what Stripe is told '+f);
   ok(![...f.values()].some(v=>v.includes(key)||v.includes('Nora')||v.includes('Oak')),"Stripe never sees the child's name or the private link");
   const id=Object.keys(sessions).pop(),ev={type:'checkout.session.completed',data:{object:{id}}};
   ok((await hook(ev,{secret:'wrong'})).s===400,'forged message');ok((await hook(ev,{t:Math.floor(Date.now()/1000)-900})).s===400,'old message');
   change=x=>({...x,payment_status:'unpaid'});await hook(ev);ok((await call('GET',A,{key})).j.status==='draft','unpaid stays unpaid');
   change=x=>({...x,amount_subtotal:100});ok((await hook(ev)).s===500&&(await call('GET',A,{key})).j.status==='draft','wrong amount stops');
-  change=x=>x;ok((await hook(ev)).s===200,'paid message');await hook(ev);const g=(await call('GET',A,{key})).j;ok(g.status==='paid'&&g.paid===9298+3799+690+300&&g.tax===300&&g.address.city==='Fresno','paid once: '+JSON.stringify(g));
+  change=x=>x;ok((await hook(ev)).s===200,'paid message');await hook(ev);const g=(await call('GET',A,{key})).j;ok(g.status==='paid'&&g.paid===9798+4299+690+300&&g.tax===300&&g.address.city==='Fresno','paid once: '+JSON.stringify(g));
   ok((await db.prepare("SELECT count(*) n FROM log WHERE order_id=? AND what='paid'").bind(o.id).first()).n===1,'the same message twice counts once');
   await hook({type:'charge.refunded',data:{object:{refunded:false,payment_intent:'pi_'+id}}});ok((await call('GET',A,{key})).j.status==='paid','part refund changes nothing');
   await hook({type:'charge.refunded',data:{object:{refunded:true,payment_intent:'pi_'+id}}});ok((await call('GET',A,{key})).j.status==='refunded','refund');

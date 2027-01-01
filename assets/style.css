@@ -2419,7 +2419,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .chips button{text-wrap:balance}
 .tapset button{text-wrap:balance}
 .st-sum dt.notice{text-transform:none;letter-spacing:0;font-size:13px}
-.fld textarea,#biz-line,#biz-msg{width:100%;box-sizing:border-box;font-family:var(--body);font-size:16px;line-height:1.4;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.fld textarea,#biz-line,#biz-msg{resize:vertical;max-width:100%;width:100%;box-sizing:border-box;font-family:var(--body);font-size:16px;line-height:1.4;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
 @media (min-width:861px){#biz-line,#biz-msg{font-size:15px}}
 /* Found a Hand: warm cream paper, the dark green of the drawings for the words */
 .bk-found-a-hand .spread,.bk-found-a-hand .spread .page,.book.bk-found-a-hand .spread .page.os-name{background:#f7ecd2;color:#17403c}
@@ -3293,3 +3293,5 @@ dialog.side a:focus-visible,dialog.side summary:focus-visible{outline:2px solid 
 .ly figure:first-child>.ph-slot{transform:rotate(-2deg)}.ly figure:last-child>.ly-now{transform:rotate(1.5deg)}.ly-now>img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.5);transform-origin:50% 46%}button.ly-now{color:#1d4f7c;font-size:1.6em;cursor:pointer}
 .ly figcaption{font:500 1.05em/1.3 var(--hand);color:#1d4f7c;margin-top:.15em;text-align:center}
 .ly-add{display:block;margin:.9em auto 0;padding:.45em 1em;min-height:32px;border:1px dashed currentColor;border-radius:99px;background:none;color:#1d4f7c;font:600 max(11px,.62em)/1.2 Inter,sans-serif;cursor:pointer}
+/* help with a player's title: what it is, what the kid is known for, ideas to tap (HHTeam.titleHelp) */
+.th{display:grid;gap:10px;margin:-2px 0 4px;min-width:0}.th-say{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}.th-k{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}.th-k span{color:var(--muted);margin-right:2px}.th-k button{font:600 14px/1 var(--body);min-height:40px;padding:0 11px;border:1.5px solid var(--line);border-radius:99px;background:none;color:var(--ink);cursor:pointer}.th-k button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}.th-i{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.th-i .btn{font-size:14px;padding:8px 12px;min-height:40px;text-align:left}.th-i .btn.on,.th-i .btn.on:hover{background:var(--accent);border-color:var(--accent);color:#fff}.tl-form .th-i .linkish,.th-i .linkish{margin:0;min-height:40px;padding:0 8px;font:600 14px var(--body);color:var(--accent);display:inline-block}.th-no{margin:0;font-size:14px;color:var(--muted)}

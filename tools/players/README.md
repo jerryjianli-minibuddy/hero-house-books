@@ -78,3 +78,7 @@ A player page shows "how they earned it" only when somebody wrote it. A player w
 ## Full screen reading
 
 - `openFull` in `assets/motion.js` fills the page and never calls `requestFullscreen`: Chrome would lay its own "exit full screen" message over the book, and a page can't switch that off (Jian, Dec 30). The phone's Back button closes the book.
+
+## Help with a title
+
+`titleHelp` in `team.js` stands under "Their title" on the order page, in "Change these pages", on team.html and on join.html (Jian, Jan 1: "Maybe we need to provide more guidance"). Ideas: `BY` = six for each sport, `KNOWN` = by what the kid is known for; a third part `1` = only outdoors. Kind ones only, never about being bad at the sport. A title another player already has isn't offered. A book can't go to print while a player has no title (`check`).

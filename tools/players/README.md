@@ -2,7 +2,7 @@
 
 `assets/players.js` puts a player together from a body (drawn per sport), a head (drawn once, fits every sport) and the team's name as real type on the chest. The head is the child's real one: `assets/heads.js` cuts it out of the photo on the family's own device (`assets/cutout.js`). Until then a blank head with a camera shows where it goes. A family without a photo picks a drawn head. A blank head never prints: `check()` in `assets/team.js` stops the file and names the child.
 
-Arms and legs have one middle tone for everybody (Jian, Dec 25: not too dark, not too light). With a photo the tone moves a little toward the face (`tone` in heads.js), never past a light or a deep tan.
+Arms, legs and neck have one middle tone until somebody picks another one of the six (see "Skin color" below).
 
 The heads in our example are made-up children (`assets/players/faces/`, sizes in `FACES`). Two players stay open there on purpose.
 
@@ -27,7 +27,7 @@ A sport that isn't in `SPORTS` keeps the older pages, with photos only. One page
 - The jersey number is optional: answer spot `j` + player number, one or two digits, `HHPlayers.digits` cleans it. `shirt()` puts it under the team name, which moves up and gets smaller. Families can type it on their own page too (`team-link.js`, `shop/src/teams.js`).
 - On the screen (`c.own.live`) every head can be tapped, also one with a photo: `.pl-re` with a small camera, opens the photo window with "Take this photo out". Nothing of that prints.
 - Player n has the same body in the team picture and on their own page: number n in `pose`, in every team size. The sixth is the catcher or goalie, because Zoe in our example talks about it.
-- One neutral skin color for every body, `SKIN` in `players.js` (Jian, Dec 30: "Make the skin color neutral so white, black and Asian can all fit, not too white not too dark"). It never follows the photo. Judge a change beside a very pale and a very dark face.
+- Skin color (Jian, Dec 31: "people should be able to choose skin color for their stars/characters"): six to choose from for every player, the coach and the assistant coaches, `TONES` in `players.js`. Optional. Nobody chose = the middle one, which never follows the photo (Jian, Dec 30: "Make the skin color neutral so white, black and Asian can all fit, not too white not too dark"). It colors arms, legs, neck and a cartoon head. Answer spots `s0` (coach), `s1`... (players), `sa1`... (assistants), value 1 to 6. To tap in four places: the short list "Skin colors for the coach and the team", each player's card, "Change these pages", and the families' own page (`team-link.js`, `shop/src/teams.js`). The made-up kids in our example have theirs in `FACES` (`skin`).
 - Very wide hair makes the head a little smaller (`WIDE`), and the head stands in the middle of its place, off the words and off the trimmed edge (`off` in `album()`). After a new pose, print a team of all wide heads (`g2`) and look.
 - The number of players stands under the open book (`HHTeam.count`) and on top of the players' cards (`HHTeam.many`). Both change the same answer, `Size`.
 

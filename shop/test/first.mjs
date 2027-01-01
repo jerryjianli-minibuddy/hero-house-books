@@ -19,8 +19,8 @@ let s=0;for(let i=0;i<7;i++)s=(await join(`p${i}@example.com`,'9.9.9.9')).s;ok(s
 /* the price */
 ok((await start('0'.repeat(24))).s===409,'a made-up code');
 let o=(await start(A.code)).j;ok(o.subtotal===3799&&o.shipping===690,'one book $37.99 '+JSON.stringify(o));
-o=(await start(A.code,[item({copies:2})])).j;ok(o.subtotal===3799+3799&&o.shipping===0,'two books: after the $10, and still shipped free '+JSON.stringify(o));
-o=(await start(A.code,[{...item(),book:'coach-soccer',fam:2}])).j;ok(o.subtotal===2990+2*2999&&o.shipping===0,'it comes off the coach\'s copy '+JSON.stringify(o));
+o=(await start(A.code,[item({copies:2})])).j;ok(o.subtotal===3799+4299&&o.shipping===0,'two books: after the $5, and still shipped free '+JSON.stringify(o));
+o=(await start(A.code,[{...item(),book:'coach-soccer',fam:2}])).j;ok(o.subtotal===3799+2*2999&&o.shipping===0,'it comes off the coach\'s copy '+JSON.stringify(o));
 /* the payment */
 o=(await start(A.code)).j;const late=(await start(A.code)).j;ok((await pay(o)).s===200,'pays');let f=line();
 ok(f.get('line_items[0][price_data][unit_amount]')==='3799'&&f.get('customer_email')==='annlee+books@gmail.com'&&f.get('allow_promotion_codes')==='false'&&f.get('line_items[0][price_data][product_data][name]').endsWith('$10 off your first order'),'what Stripe is told '+f);

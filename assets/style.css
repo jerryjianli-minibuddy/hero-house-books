@@ -2491,7 +2491,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 
 /* ---- cartoon players in the coach books (assets/players.js) ---- */
 .pl{position:relative;width:100%}.pl.flip{transform:scaleX(-1)}.pl.flip .pl-nm{transform:translate(-50%,-50%) scaleX(-1)}
-.pl .ly,.pl .ly>*{position:absolute;inset:0;width:100%;height:100%;display:block}.pl i,.pl-face i{-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.pl .ly,.pl .ly>*{position:absolute;inset:0;width:100%;height:100%;display:block;margin:0}.pl i,.pl-face i{-webkit-mask-size:100% 100%;mask-size:100% 100%}
 .pl .pl-hd{position:absolute;inset:auto}.pl .pl-hd>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border:0}
 .pl .pl-hd.wait>img{border-radius:50%;opacity:.55}
 .pl .pl-open{background:none;border:0;padding:0;margin:0;display:block}button.pl-open{cursor:pointer}.pl-open svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}.pl.flip .pl-open svg{transform:scaleX(-1)}.pl-open .e{fill:#fffdf7;stroke:#23242a;stroke-width:3.2;stroke-dasharray:7 5}.pl-open .c{fill:#1d4f7c}.pl-open text{font:700 15px var(--body);fill:#1d4f7c;text-anchor:middle}.pl-open .p{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round}button.pl-open:hover .e,button.pl-open:focus-visible .e,.ph-own:hover .pl-open .e{fill:#e6f0f8}

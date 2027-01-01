@@ -2045,7 +2045,8 @@ function pickBook(){
     else{const l=books(id),s=shelf(id),head=top(p[3],p[4]||s.line);
       if(id==="birthday"){box.innerHTML=`${head}<div class="pk-turn"><div>${agePicker()}</div><div class="turn-out"><div aria-live="polite"><h2 class="turn-h" hidden></h2><p class="ad-line" hidden></p></div><div class="s-row"></div></div></div>${end}`;
         const el=box.querySelector(".pk-turn"),on=()=>{const d=el.querySelector(".age-dial");put(d.classList.contains("on")?`#age-${el.querySelector("#age-range").value}`:"#birthday");};
-        agePick(el,el.querySelector(".s-row"),()=>"");["click","input","pointerup"].forEach(e=>el.addEventListener(e,x=>{if(!x.target.closest("a"))on();}));if(age!==null)openAge(age);}
+        /* before an age is tapped, the whole collection, youngest first */
+        agePick(el,el.querySelector(".s-row"),()=>l.filter(turning).sort((a,b)=>turning(a)-turning(b)).map(g=>shelfCard(g)).join(""));["click","input","pointerup"].forEach(e=>el.addEventListener(e,x=>{if(!x.target.closest("a"))on();}));if(age!==null)openAge(age);}
       else if(s.ages){const now=s.ages.findIndex(a=>a[0]===+m[3]&&a[1]===+m[4]&&m[3]!==undefined);
         box.innerHTML=`${head}<div class="chips s-ages pk-ages" role="group" aria-label="Age">${s.ages.map(([a,b],i)=>`<button type="button" data-band="${i}" aria-pressed="false">${a} to ${b}</button>`).join("")}</div><div class="pk-grid"></div>${end}`;
         const bs=[...box.querySelectorAll("[data-band]")],show=i=>{bs.forEach((b,n)=>b.setAttribute("aria-pressed",n===i));box.querySelector(".pk-grid").innerHTML=grid(i<0?l:l.filter(g=>agesOf(g)&&agesOf(g)[0]<=s.ages[i][1]&&agesOf(g)[1]>=s.ages[i][0]),id);};

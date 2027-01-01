@@ -16,7 +16,7 @@ def font(px, w=600):
 PATCH = {'zero': ('0', 0, .46, .3), 'one': ('1', .17, .36, .24), 'one-point': ('1', .17, .38, .24), 'one-sock': ('1', .15, .22, .2), 'two-bunny': ('2', .17, .84, .22), 'two-bear': ('2', .2, .84, .22), 'two-dog': ('2', .2, .84, .22), **{f'two-sit-{t}': ('2', .2, .32, .2) for t in ('bunny', 'bear', 'dog')},
  'three': ('3', 0, .42, .28), 'three-walk': ('3', 0, .42, .28), 'three-sit': ('3', 0, .42, .28), 'four': ('4', 0, .5, .28), 'four-sit': ('4', 0, .33, .22), 'four-pull': ('4', -.12, .42, .24), 'five': ('5', 0, .42, .28), 'five-sit': ('5', 0, .42, .28),
  'six': ('6', 0, .42, .28), 'six-sit': ('6', 0, .42, .28), 'seven': ('7', 0, .42, .28), 'seven-sit': ('7', .05, .42, .28), 'eight': ('8', .16, .31, .25), 'eight-sit': ('8', .2, .4, .27), 'zero-crawl': ('0', .62, .2, .2),
- 'hips': ('9', .24, .48, .27), 'stand': ('9', .24, .48, .27), 'kneel': ('9', .24, .48, .27), 'arms': ('10', .24, .48, .29), 'hips10': ('10', .24, .48, .29)}
+ 'hips': ('9', .24, .48, .27), 'stand': ('9', .24, .48, .27), 'kneel': ('9', .24, .48, .27), 'arms': ('10', .24, .48, .29), 'hips10': ('9', .24, .48, .29)}
 def sew(im, b, n, dx, dy, k):
     """a small cream patch with a stitched edge"""
     e = b[3] - b[1]; s = round(k * e); q = 4; c = Image.new('RGBA', (s * q + 40, s * q + 40)); d = ImageDraw.Draw(c); S = s * q; w = max(4, round(S * .045)); d.rounded_rectangle([20, 20, 20 + S, 20 + S], S * .2, fill=(255, 244, 218), outline=INK, width=w)
@@ -78,14 +78,14 @@ def tall(im):  # more wall above the closet, for the words
 def pic(n):
     if n == 'bedroom': save(tall(wide('room', 250)), n)
     elif n == 'bedroom-open':
-        a = np.asarray(tall(wide('roomopen2', 250))).astype(np.float32); y = np.arange(PX)[:, None, None] / PX; k = np.clip((.36 - y) / .2, 0, 1); k = (k * k * (3 - 2 * k)) * .8; save(Image.fromarray((a * (1 - k) + np.float32([42, 62, 88]) * k).astype(np.uint8)), n)  # a calm ground for the words above the closet
-    elif n == 'rug-wide': save(wide('rugwide', 290), n)
+        a = np.asarray(tall(wide('roomopen3', 250))).astype(np.float32); y = np.arange(PX)[:, None, None] / PX; k = np.clip((.36 - y) / .2, 0, 1); k = (k * k * (3 - 2 * k)) * .8; save(Image.fromarray((a * (1 - k) + np.float32([42, 62, 88]) * k).astype(np.uint8)), n)  # a calm ground for the words above the closet
+    elif n == 'rug-wide': save(wide('rugwide-nolamp', 290), n)
     elif n == 'floor-ten':  # one board without a seam behind the words
         a = np.asarray(wide('ten', 185)).copy(); k = PX / 750; m = np.zeros(a.shape[:2], np.uint8)
         for x0, y0, x1, y1 in [(18, 450, 312, 474), (203, 366, 229, 470)]: m[round(y0 * k):round(y1 * k), round(x0 * k):round(x1 * k)] = 255
         s = Image.fromarray(a).resize((1500, 750), Image.LANCZOS); f = cv2.inpaint(np.asarray(s), np.asarray(Image.fromarray(m).resize((1500, 750))), 4, cv2.INPAINT_TELEA); f = np.asarray(Image.fromarray(f).resize((2 * PX, PX), Image.LANCZOS)); w = cv2.GaussianBlur(m, (0, 0), 3 * k)[..., None] / 255.; save(Image.fromarray((a * (1 - w) + f * w).astype(np.uint8)), n)
     elif n == 'cover': save(sq(src('closet')), n)
-    elif n == 'rug': save(sq(src('rug')), n)
+    elif n == 'rug': save(sq(src('rug-nolamp')), n)
     elif n == 'wall': save(sq(src('wall')), n)
     elif n == 'wall-wide': a = np.asarray(src('wall').resize((2 * PX, PX), Image.LANCZOS)).astype(np.float32); y = np.arange(PX)[:, None, None] / PX; k = np.clip((.62 - y) / .15, 0, 1) * .6; save(Image.fromarray((a * (1 - k) + np.float32([52, 70, 104]) * k).astype(np.uint8)), n)
     elif n == 'label': save(sq(src('label2')), n)
@@ -95,7 +95,7 @@ def pic(n):
     elif n == 'morning':
         im = src('morning2'); im = im.crop((0, 474, im.width, im.height)).resize(im.size, Image.LANCZOS); S = Image.new('L', im.size)
         for i, f in enumerate(['zero', 'one', 'two-bunny', 'three', 'four', 'five', 'six', 'seven', 'eight', 'stand']):  # ten shadows, small to tall, on the sunny wall
-            p = Image.open(f'{FIG}/{f}.png').getchannel('A'); h = [440, 470, 560, 630, 700, 770, 840, 910, 980, 1050][i]; p = p.resize((round(p.width * h / p.height), h), Image.LANCZOS); x = [800, 1040, 1270, 1500, 1740, 1990, 2240, 2500, 2760, 3010][i]; S.paste(255, (x - p.width // 2, 2955 - h), p)
+            p = Image.open(f'{FIG}/{f}.png').getchannel('A'); h = [440, 470, 560, 630, 700, 770, 840, 910, 980, 1050][i]; p = p.resize((round(p.width * h / p.height), h), Image.LANCZOS); x = [720, 925, 1135, 1345, 1565, 1785, 2010, 2235, 2960, 3190][i]; S.paste(255, (x - p.width // 2, 2955 - h), p)
         S = np.asarray(S.filter(ImageFilter.GaussianBlur(12))).astype(np.float32) / 255 * .46; a = np.asarray(im).astype(np.float32); S[2945:] = 0; im = Image.fromarray((a * (1 - S[..., None]) + np.float32([70, 92, 150]) * S[..., None]).astype(np.uint8)); save(sq(im), n)
     elif n[:2] == 'p-': save(sq(src(n)), n)
     elif n[:2] == 'g-': Image.new('RGB', (PX, PX), {'g-cream': (252, 242, 220), 'g-red': (249, 207, 197), 'g-blue': (193, 217, 240), 'g-orange': (252, 214, 166)}[n]).save(f'{OUT}/{n}.webp', quality=80)

@@ -20,6 +20,8 @@ export const feeOf=async(env,pi)=>{const x=(await call(env,'GET',`payment_intent
 export const readSession=(env,id)=>{if(!/^cs_\w+$/.test(id||''))throw new Error('Not a session');return call(env,'GET','checkout/sessions/'+id);};
 /* the demo shop takes Stripe's sandbox keys only, the live shop anything but those */
 export const testKey=env=>/^(sk|rk)_test_/.test((env.STRIPE_KEY||'').trim());
+/* the name of the Stripe account behind the key, so a key of another business is noticed */
+export async function whose(env){try{const a=await call(env,'GET','account');return [a.settings?.dashboard?.display_name,a.business_profile?.name].filter(Boolean).join(' / ')||'no name yet';}catch(e){return 'unknown: '+(e&&e.message);}}
 export const readEvent=(env,id)=>{if(!/^evt_\w+$/.test(id||''))throw new Error('Not an event');return call(env,'GET','events/'+id);};
 export const HEARS=['checkout.session.completed','checkout.session.async_payment_succeeded','charge.refunded','charge.dispute.created','charge.dispute.closed','radar.early_fraud_warning.created'];
 /* tells Stripe once where to report payments */

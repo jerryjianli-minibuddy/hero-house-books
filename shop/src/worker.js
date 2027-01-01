@@ -2,9 +2,9 @@
 // An order: draft -> (photos in, paid) paid -> proof -> approved -> printing -> shipped. "change" sends it back for a new proof.
 // Nothing is printed on a timer: only the customer's own yes moves an order to approved.
 import {price,sells} from './price.js';
-import {createSession,readSession,readEvent,checkHook,testKey,listen} from './stripe.js';
+import {createSession,readSession,readEvent,checkHook,testKey,listen,whose} from './stripe.js';
 import {admin,ownerDoor,ownerDaily} from './owner.js';
-import {printer,printerHook,printerDaily} from './rpi.js';
+import {printer,printerKey,printerHook,printerDaily} from './rpi.js';
 import {DAY,MB,now,json,Stop,stop,hmac,same,live,bearer,str,kind,file,wipe,takePhoto} from './lib.js';
 import {customerMail,tellOwner,alarm,due,sentMail,mailDaily} from './mail.js';
 import {plan,stripeRate,taxDaily,taxReady} from './tax.js';
@@ -198,7 +198,8 @@ async function newAddress(env,req,o,own){
   return json({ok:true});}
 async function shopSide(env,req,p){
   const role=await admin(env,req),m=req.method;
-  if(p[0]==='stripe'&&m==='POST'){if(!env.STRIPE_KEY)return json({connected:false,why:'STRIPE_KEY is missing'});if(live(env)===testKey(env))return json({connected:false,why:live(env)?'This is a sandbox key':"This isn't a sandbox key, so the demo shop doesn't use it"});return json({connected:true,test:testKey(env),reports:await listen(env)});}
+  if(p[0]==='stripe'&&m==='POST'){if(!env.STRIPE_KEY)return json({connected:false,why:'STRIPE_KEY is missing'});if(live(env)===testKey(env))return json({connected:false,why:live(env)?'This is a sandbox key':"This isn't a sandbox key, so the demo shop doesn't use it"});return json({connected:true,test:testKey(env),account:await whose(env),reports:await listen(env)});}
+  if(p[0]==='keys'&&m==='GET')return json({password:!env.OWNER_KEY?'missing':String(env.OWNER_KEY).length<12?'too short':'set',stripe:!env.STRIPE_KEY?'missing':testKey(env)?'sandbox':'not a sandbox key',account:env.STRIPE_KEY?await whose(env):null,printer:await printerKey(env)});
   if(!p.length&&m==='GET')return json((await env.DB.prepare("SELECT id,status,created,updated,name,email,items,subtotal,shipping,paid,note,cleaned FROM orders WHERE status!='draft' ORDER BY created DESC LIMIT 300").all()).results.map(o=>({...o,waiting:waiting(o).length,items:JSON.parse(o.items).map(i=>({book:i.book,title:i.title,copies:i.copies,fam:i.fam}))})));
   if(p[0]==='desk')return desk(env,req,p.slice(1),{orderLink});
   if(p[0]==='report'&&m==='GET'){const q=new URL(req.url).searchParams;return report(env,+q.get('from'),+q.get('to'));}

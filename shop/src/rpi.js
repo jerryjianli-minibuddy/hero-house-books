@@ -15,6 +15,8 @@ export const printerOn=env=>!!keyOf(env);
 async function rpi(env,method,path,body){
   const k=keyOf(env).trim(),r=await fetch((env.RPI_API||'https://open.api.rpiprint.com')+path,{method,signal:AbortSignal.timeout(25e3),headers:{authorization:/^Basic /i.test(k)?k:'Basic '+k,accept:'application/json',...(body?{'content-type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
   const j=await r.json().catch(()=>({}));return {ok:r.ok,s:r.status,j,why:[j.errorDescription||j.message,j.errorDetails].filter(Boolean).join('. ')||'HTTP '+r.status};}
+/* does the printer take our key? It can't say whether it is a Sandbox key. An order number that can't exist, so nothing is made */
+export async function printerKey(env){if(!printerOn(env))return 'missing';const r=await rpi(env,'GET','/orders/CB-KEYCHECK');return r.s===401||r.s===403?'refused':r.s===404||r.ok?'accepted':'unclear: '+r.why;}
 const said=r=>r.s===401||r.s===403?"The printer doesn't accept our key.":`The printer says: ${r.why}`.slice(0,500);
 
 const list=async(env,id)=>(await env.DB.prepare('SELECT * FROM prints WHERE order_id=? ORDER BY box,attempt').bind(id).all()).results;

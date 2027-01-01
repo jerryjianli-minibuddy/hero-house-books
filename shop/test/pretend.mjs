@@ -11,6 +11,7 @@ export const server=http.createServer(async(q,r)=>{
   if(p==='/api/taxrate/GetRateByAddress'){if(state.lost)return send({},500);const c=u.searchParams.get('city').toUpperCase();return send({taxRateInfo:c==='FRESNO'?[{rate:.0835,jurisdiction:'FRESNO',city:'FRESNO',county:'FRESNO'}]:c==='CLOVIS'?[{rate:.0885,jurisdiction:'CLOVIS',city:'CLOVIS',county:'FRESNO'}]:[{rate:.095,jurisdiction:'LOS ANGELES',city:'LOS ANGELES',county:'LOS ANGELES'}]});}
   if(p.startsWith('/v1/')){
     if(!/^Bearer sk_test_/.test(q.headers.authorization||''))return send({error:{message:'bad key'}},401);const f=new URLSearchParams(s),[,,what,a,b]=p.split('/');
+    if(what==='account')return send({settings:{dashboard:{display_name:'Chimney Books'}}});
     if(what==='tax_rates'){const id='txr_'+(Object.keys(state.rates).length+1);return send(state.rates[id]={id,percentage:+f.get('percentage'),jurisdiction:f.get('jurisdiction')});}
     if(what==='refunds'){if(q.method==='POST'){const r={id:'re_'+(state.refunds.length+1),payment_intent:f.get('payment_intent'),amount:+f.get('amount'),status:'succeeded',created:Math.floor(Date.now()/1000),metadata:{tax:f.get('metadata[tax]')}};state.refunds.push(r);return send(r);}return send({data:state.refunds.filter(r=>r.payment_intent===u.searchParams.get('payment_intent'))});}
     if(what==='payment_intents')return send({id:a,latest_charge:{balance_transaction:{fee:175}}});

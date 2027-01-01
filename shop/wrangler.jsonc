@@ -12,5 +12,7 @@
   "preview_urls": false,
   // MODE demo: a pretend payment page, or Stripe's sandbox once STRIPE_KEY is a sandbox key; prints go to RPI's Sandbox only. MODE live: real Stripe, and the service refuses to start an order without its keys.
   // Secrets, never in this file: ORDER_KEY, ADMIN_KEY, OWNER_KEY, STRIPE_KEY, STRIPE_HOOK, RPI_TEST_KEY, RPI_KEY, TURNSTILE_KEY, OWNER_MAIL (Jian's inbox is private, so it is a secret too)
+  // a value Jian typed in Cloudflare as plain text instead of a secret survives the next build
+  "keep_vars": true,
   "vars": { "MODE": "demo", "SITE": "https://chimney-books.chimneybooks.workers.dev", "TAX": "on", "CODES": "on", "MAIL_FROM": "", "TURNSTILE_SITE": "", "CUSTOMER_MAIL": "off" }
 }

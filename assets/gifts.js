@@ -5132,6 +5132,11 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
   Object.assign(g,{id:x.id,like:B.id,name:`Thank You, ${x.name} Coach`,pick:x.pick,photo:`The book Thank You, Coach Dan with a cartoon ${x.a} coach on the cover, and a copy open to two players' pages`});if(x.draft)g.draft=true;
   /* the sport is the book, so nobody is asked for it */
   g.fields=g.fields.map(f=>f.k==="Sport"?{k:"Sport",label:"Sport",type:"select",opts:[x.sport],def:x.sport,opt:true,fixed:true}:d[f.k]?Object.assign(f,{def:d[f.k]}):f);return g;}));}
+/* HIDDEN FOR NOW (Jian, Jan 1, 2027: "We should hide made for you for now. Enough headache with ready made books. (Mia year of art should stay)").
+   The books made from a family's own answers, photos and stories. Coach and teacher books stay, and so does My First Art Book (fridge-gallery).
+   Take an id off this list and the book is back everywhere: shelves, menu, helper, its own holiday page (PAGE_BOOK in site.js). To sell it again, add it to `sell` in shop/config.json too. */
+window.HHHidden=["in-my-words","two-sides","grandpas-stories","big-sibling","our-pet","far-youve-come","in-loving-memory","welcome-baby","each-other","from-all-of-us","family-epic","bear-smaller"];
+window.HHGifts.forEach(g=>{if(window.HHHidden.includes(g.id))g.draft=g.drawn=true;});
 /* a book marked draft:true is still missing pictures: it stays off the site. Add ?draft=1 to look at it. The print tool always sees it. */
 if(!window.ORDER&&!(window.location&&/[?&]draft=1/.test(window.location.search)))window.HHGifts=window.HHGifts.filter(g=>!g.draft);
 

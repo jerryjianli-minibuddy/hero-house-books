@@ -22,7 +22,8 @@ await p.locator('#st-body [data-st=back]').first().click();await p.waitForTimeou
 await p.setInputFiles('#st-art',['00','02','04','10'].map(n=>path.join(root,`tools/artfix/samples/messy-${n}.jpg`)));await p.waitForFunction(()=>/^4 pieces/.test(document.getElementById('art-n').textContent),null,{timeout:60000});
 await next();await finish();await shot('2-two-books');say('total:',await p.locator('.ck .st-total dd').textContent());
 await p.goto(S+'/cart.html');await p.waitForSelector('.ck');await shot('3-cart');
-await p.goto(S+'/start.html?gift=in-my-words');await names({Kid:'Leo'});await next();await next();await finish().catch(()=>{});await p.waitForTimeout(400);await shot('4-missing');
+/* only while In My Words is on sale (config.json) */
+if(JSON.parse(fs.readFileSync(path.join(root,'shop/config.json'),'utf8')).sell.includes('in-my-words')){await p.goto(S+'/start.html?gift=in-my-words');await names({Kid:'Leo'});await next();await next();await finish().catch(()=>{});await p.waitForTimeout(400);await shot('4-missing');}
 /* pay with both */
 await p.goto(S+'/start.html?gift=fridge-gallery');await names({Kid:'Theodora',Age:'6'});await next();await p.setInputFiles('#st-art',['00','02','04','10'].map(n=>path.join(root,`tools/artfix/samples/messy-${n}.jpg`)));await p.waitForFunction(()=>/^4 pieces/.test(document.getElementById('art-n').textContent),null,{timeout:60000});await next();await finish();
 await fill(p);await p.locator('#ck-ok').check();await p.locator('[data-ck=pay]').click();await p.waitForSelector('#demo',{timeout:60000});await shot('5-pretend-payment');say('address bar keeps no secret:',!/[0-9a-f]{40}/.test(p.url()));

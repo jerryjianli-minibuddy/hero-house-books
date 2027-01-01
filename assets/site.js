@@ -636,7 +636,7 @@ const AGE_BOOKS={0:["first-everything","stork","other-sock","everybodys-nose"],1
 const GROUPS=[
  {id:"birthday",name:"Birthdays",pic:"youre-welcome",in:["birthday"],ages:true},
  {id:"for-kids",name:"Kids",pic:"goat-reason",in:["bedtime","art","siblings","hard-things","jobs","fairy-tales"]},
- {id:"for-family",name:"Family",pic:"grandpas-stories",in:["parents","couples","grandparents","baby","family","pets","memory"]},
+ {id:"for-family",name:"Family",pic:"stay-there",in:["parents","couples","grandparents","baby","family","pets","memory"]},
  {id:"thanks",name:"Coaches & teachers",pic:"thank-you-coach",in:["coach","thanks"],parts:[["Coaches","coach"],["Teachers","teacher"],["Graduates","graduation"]]}
 ];
 /* from-all-of-us shares a set with a family book, but it is for a coworker or a coach */
@@ -1018,6 +1018,18 @@ function setHtml(g,given){const l=g.set&&SETS[g.set]?G.filter(x=>x.set===g.set).
 const giftUrl=(g,given,need)=>{const q=new URLSearchParams();g.fields.forEach(f=>{if(given&&given[f.k]!==undefined&&String(given[f.k]).trim()!=="")q.set(f.k,given[f.k]);});if(need)q.set("need",iso(need));const s=q.toString();return `${root}gifts/${g.id}.html${s?"?"+s:""}`;};
 
 /* ---------- home ---------- */
+/* A page about one book, while that book is hidden (HHHidden in gifts.js): [the book, where a visitor goes instead, whether links to it stay]. Such a link leads to the other place, or goes away. */
+const PAGE_BOOK={paper:["two-sides","index.html#couples"],helper:["in-my-words","mothers-day.html"],farewell:["from-all-of-us","index.html"],clients:["in-my-words","index.html"],teacher:["from-all-of-us","index.html?for=teacher#gifts",true]},
+ PAGE_FILE={paper:"paper-anniversary",helper:"secret-helper"},hasBook=id=>G.some(g=>g.id===id);
+/* true = this page is closed, and the visitor is on the way to the other one */
+const closedPage=()=>{const p=PAGE_BOOK[document.body.dataset.page],id=new URLSearchParams(location.search).get("gift");
+  if(p&&!hasBook(p[0])){location.replace(root+p[1]);return true;}
+  if(document.body.dataset.page==="start"&&(window.HHHidden||[]).includes(id)&&!hasBook(id)){location.replace(root+"index.html#gifts");return true;}return false;};
+function closedLinks(){
+  for(const [k,[id,to,stay]] of Object.entries(PAGE_BOOK))if(!hasBook(id))document.querySelectorAll(`a[href*="${PAGE_FILE[k]||k}.html"]`).forEach(a=>{if(stay)a.href=root+to;else (a.closest("li,.cta-band")||a).remove();});
+  (window.HHHidden||[]).filter(id=>!hasBook(id)).forEach(id=>document.querySelectorAll(`a[href*="start.html?gift=${id}&"],a[href$="start.html?gift=${id}"]`).forEach(a=>(a.closest(".cta-band")||a).remove()));
+  /* a hidden book somebody left halfway: nothing is deleted, the line just isn't shown */
+  const w=document.getElementById("waiting"),d=w&&window.HHDraft&&HHDraft.read();if(d&&!hasBook(d.gift))w.hidden=true;}
 function home(){
   const grid=document.getElementById("grid");if(!grid)return;
   /* ready-made books first, the ones that take photos ahead of the rest, older kids before babies */
@@ -1033,7 +1045,7 @@ function home(){
   const shelved=Object.fromEntries(SHELVES.map(s=>[s.id,onShelf(s).map(g=>g.id)])),OLD={partner:"couples",coworkers:"thanks",kids:"for-kids"},cardId=k=>k.getAttribute("href").match(/([\w-]+)\.html/)[1],SUB={};
   GROUPS.forEach(c=>{SUB[c.id]=c.parts?c.parts.map(([n,t])=>[t,n]):c.in.filter(id=>shelved[id].length).map(id=>[id,SHELVES.find(s=>s.id===id).name]);if(!shelved[c.id]||c.in.length>1)shelved[c.id]=c.in.flatMap(id=>shelved[id]);(c.parts||[]).forEach(([,t])=>{shelved[t]=G.filter(g=>g.set===t).map(g=>g.id);});});
   const chip=([t,n])=>`<button type="button" data-tag="${t}" aria-pressed="false">${esc(n)}</button>`;
-  box.innerHTML=[["all","Everyone"],...GROUPS.map(c=>[c.id,c.name]),["ready","Ready-made"],["made","Made for you"]].map(chip).join("");
+  box.innerHTML=[["all","Everyone"],...GROUPS.map(c=>[c.id,c.name]),...((window.HHHidden||[]).every(hasBook)?[["ready","Ready-made"],["made","Made for you"]]:[])].map(chip).join("");
   GROUPS.forEach(c=>{if(SUB[c.id].length>1)box.insertAdjacentHTML("beforeend",`<div class="chips sub" data-of="${c.id}" role="group" aria-label="${esc(c.name)}" hidden>${SUB[c.id].map(chip).join("")}</div>`);});
   const chips=box.querySelectorAll("button"),subs=[...box.querySelectorAll(".sub")];
   const fits=(k,t)=>shelved[t]?shelved[t].includes(cardId(k)):k.dataset.tags.split(" ").includes(t);
@@ -1524,18 +1536,19 @@ function valentines(){
   const gs=[["in-my-words","From the kids","15 minutes at the kitchen table: your kids' real answers and drawings about Mom or Dad."],
     ["two-sides","For the two of you","You each answer the same 12 questions on your own. The book puts your answers side by side."],
     ["you-were-right","When you're wrong","A list of everything you got wrong, from the jacket to the french fries. It's funny, and then it's sweet."],
-    ["you-asleep","For late at night","The light is off, and one of you has a question about a potato. A funny book told entirely in the dark."]].map(([id,who,line])=>({g:G.find(x=>x.id===id),who,line}));
+    ["you-asleep","For late at night","The light is off, and one of you has a question about a potato. A funny book told entirely in the dark."],
+    ["our-bed","For people who share a blanket","In theory, anyway. In this book you can see who really has it."]].map(([id,who,line])=>({g:G.find(x=>x.id===id),who,line})).filter(x=>x.g).slice(0,4),kids=gs[0].g.id==="in-my-words",N=COUNTS[gs.length];
   document.getElementById("app").innerHTML=`<div class="wrap">
   <section class="hero vday-hero"><div class="stack-lg"><div class="stack"><span class="eyebrow">Valentine's Day, Sunday, February 14</span>
    <h1>A Valentine they'll keep for twenty years.</h1>
-   <p class="lede">Not a card that's gone by March. A hardcover with your names in it: your kids' real words about Mom or Dad, or a book for just the two of you.</p></div>
+   <p class="lede">Not a card that's gone by March. A hardcover with your names in it${kids?": your kids' real words about Mom or Dad, or a book for just the two of you":", for just the two of you"}.</p></div>
    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#vday-gifts">Pick a Valentine</a><a class="btn ghost" href="choose.html?occ=valentines">Help me choose</a></div></div>
-   <figure class="p-photo" style="margin:0">${img("two-sides","A couple on the sofa with tea, looking through a book with a photo of the two of them on a date")}</figure></section>
-  <section class="stack-lg" id="vday-gifts"><div class="stack"><h2>Four Valentines</h2><p class="notice">One from the kids, and three for the two of you, once the kids are asleep.</p></div>
+   <figure class="p-photo" style="margin:0">${hasBook("two-sides")?img("two-sides","A couple on the sofa with tea, looking through a book with a photo of the two of them on a date"):img(gs[0].g.id,gs[0].g.photo)}</figure></section>
+  <section class="stack-lg" id="vday-gifts"><div class="stack"><h2>${N} Valentines</h2><p class="notice">${kids?"One from the kids, and three for the two of you, once the kids are asleep.":"All of them for the two of you, once the kids are asleep."}</p></div>
    <div class="cards vday-grid">${gs.map(({g,who,line})=>`<a class="card" href="${giftUrl(g,null,null)}"><div class="art">${img(g.id,g.photo,"",true)}</div><div class="body"><span class="for">${who}</span><h3>${esc(g.name)}</h3><p>${esc(line)}</p><span class="price">${money(g.price)}${was(g)||" <small>$5 off a second book</small>"}</span></div></a>`).join("")}</div>
-   <div class="cta-band"><div class="stack"><h2>Any two: ${money(pairTotal(gs[0].g))}</h2><p>The kids' book for Mom or Dad, and one for the two of you. The second book is $5 off, and the pair ships free.</p></div><a class="btn" href="${giftUrl(gs[0].g,null,null)}">Start with the kids' book</a></div></section>
+   <div class="cta-band"><div class="stack"><h2>Any two: ${money(pairTotal(gs[0].g))}</h2><p>${kids?"The kids' book for Mom or Dad, and one for the two of you.":"One for each side of the bed."} The second book is $5 off, and the pair ships free.</p></div><a class="btn" href="${giftUrl(gs[0].g,null,null)}">${kids?"Start with the kids' book":`Start with ${esc(gs[0].g.name)}`}</a></div></section>
   ${shopHas("voice")?`<section class="stack-lg"><h2>Add their voice for $9</h2><div class="vday-voice"><figure class="voice-qr">${qrSvg(11)}</figure><p>A code printed inside the cover. Scan it with any phone and hear your child say "Happy Valentine's Day, Mom", or the two of you reading your answers out loud. Add it on the gift's page.</p></div></section>`:""}
-  <section class="stack"><h2>Start early</h2><p>Every book needs a few days for your answers, a few for us to make it, then printing and the mail. Flowers are faster, but you know how flowers end.</p></section></div>`;
+  <section class="stack"><h2>Start early</h2><p>Every book needs a few days for ${kids?"your answers, a few for us to make it, then printing":"printing"} and the mail. Flowers are faster, but you know how flowers end.</p></section></div>`;
 }
 /* ---------- Listen: every book with a recorded voice (VOICES in motion.js), in one place. Tap a cover and it starts reading. ---------- */
 function listen(){
@@ -1809,7 +1822,7 @@ const tableKind=(()=>{const n=navigator,u=n.userAgent,ios=/iPad|iPhone|iPod/.tes
   return /Android/.test(u)&&!/Firefox|OculusBrowser|; wv\)/.test(u)?"android":"";})();
 const onTable=g=>!!tableKind&&TABLE.includes(g.id);
 document.addEventListener("click",e=>{if(!e.target.closest("[data-table]"))return;const id=document.body.dataset.gift,g=G.find(x=>x.id===id);if(!g)return;
-  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=01011135`,location.href).href,a=document.createElement("a");
+  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=01011200`,location.href).href,a=document.createElement("a");
   if(tableKind==="ios"){/* the picture inside the link is what makes Safari open the viewer at once; the size stays the book's own */a.rel="ar";a.href=file("usdz")+"#allowsContentScaling=0";a.append(document.createElement("img"));}
   else a.href=`intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(file("glb"))}&mode=ar_preferred&resizable=false&title=${encodeURIComponent(g.name)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href.split("#")[0]+"#size")};end;`;
   a.style.display="none";document.body.append(a);a.click();setTimeout(()=>a.remove(),2000);});
@@ -1819,7 +1832,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=01011135`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=01011200`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }
@@ -2132,6 +2145,13 @@ const PARENT_PAGES={
 function mothers(){
   const P=PARENT_PAGES[document.body.dataset.page];if(!P)return;
   const g=G.find(x=>x.id==="in-my-words");
+  /* In My Words is hidden: the page shows our finished stories for Mom or Dad */
+  if(!g){const l=onShelf(SHELVES.find(s=>s.id==="parents"));
+    document.getElementById("app").innerHTML=`<div class="wrap"><section class="stack" style="padding-top:36px"><span class="eyebrow">${P.eyebrow}</span><h1>Books for ${P.who}</h1>
+     <p class="lede">Funny stories with ${P.who} in them, and the kids, by name. We wrote them. You only have to say who lives at your house.</p></section>
+    <section class="stack-lg" id="fam"></section>
+    <section class="stack-lg"><div class="stack"><h2>All our books for ${P.who}</h2><p class="notice">Any two are ${money(pairTotal(l[0]))} and ship free: ${P.two}.</p></div><div class="cards">${l.map(card).join("")}</div></section></div>`;
+    famPick(P.who);return;}
   const given={Rel:P.who,Kid:P.kid,Age:"6",Ttl:"All About"};const Q=P.Q();
   const bookObj={title:"All About {Rel}",spreads:[[],[{t:"qa",q:Q[0][0],a:Q[0][1]},{t:"qa",q:Q[1][0],a:Q[1][1]}],[{t:"qa",big:true,q:Q[2][0],a:Q[2][1]},{t:"qa",big:true,q:Q[3][0],a:Q[3][1]}],
     [{t:"qa",big:true,q:Q[4][0],a:Q[4][1]},{t:"qa",q:Q[5][0],a:Q[5][1]}],[{t:"qa",q:Q[6][0],a:Q[6][1]},{t:"qa",big:true,q:Q[7][0],a:Q[7][1]}]]};
@@ -2180,7 +2200,11 @@ function lnyEnvelope(o){return `<figure class="lny-env" aria-label="The red-enve
   <div class="lny-pocket"><span class="lny-seal" aria-hidden="true">福</span></div><figcaption>The last page: each child writes or draws one wish, and we print it tucked into a red envelope.</figcaption></figure>`;}
 function lunar(){
   if(document.body.dataset.page!=="lunar")return;
-  const g=G.find(x=>x.id==="in-my-words");
+  const g=G.find(x=>x.id==="in-my-words"),red=()=>`<div class="lny-grid">${G.filter(x=>x.id!=="in-my-words"&&lnyOk(x)).map(x=>`<a class="lny-tile" href="${startUrl(x,{},{cv:"lny"})}">${lnyAnyCover(x.short||x.name,"")}<b>${esc(x.name)}</b><small>${money(x.price)} · ${esc(x.forLine)}</small></a>`).join("")}</div>`;
+  /* In My Words, which has its own New Year edition, is hidden: the page shows the red and gold cover on all the others */
+  if(!g){document.getElementById("app").innerHTML=`<div class="wrap"><section class="stack" style="padding-top:36px"><span class="eyebrow">Lunar New Year, Saturday, Feb 6, 2027</span><h1>Our books in red and gold</h1>
+     <p class="lede">Any of these can have the Year of the Goat cover, free, with a lucky wishes page inside. Same book, same price. Tap a cover to start.</p></section>
+    <section class="stack-lg" id="lny-all">${red()}</section></div>`;return;}
   const given={Rel:"Grandma",Kid:"Mia",Age:"6",Call:"Nai Nai"};let lang="zh-Hans";
   const o=()=>{const v=vars(g,given);v.Call=String(given.Call||"").trim().slice(0,24)||v.Rel;v.zh=/^(mom|grandma)$/i.test(v.RelIs||v.Rel)?"她":"他";return v;};
   const Q=LNY_Q;
@@ -2200,7 +2224,7 @@ function lunar(){
     <label class="fld"><span>Child's name</span><input type="text" data-k="Kid" maxlength="40" autocomplete="off" value="Mia"></label>
     <label class="fld"><span>Child's age</span><input type="number" data-k="Age" min="2" max="14" value="6"></label></div></form></section>
   <section class="stack-lg" id="lny-all"><div class="stack"><h2>Red and gold for our other books</h2><p class="notice">Each of these can have the Lunar New Year cover, free, with a lucky wishes page inside. Same book, same price, and every extra book is still $5 off. Tap a cover to start.</p></div>
-   <div class="lny-grid">${G.filter(x=>x.id!=="in-my-words"&&lnyOk(x)).map(x=>`<a class="lny-tile" href="${startUrl(x,{},{cv:"lny"})}">${lnyAnyCover(x.short||x.name,"")}<b>${esc(x.name)}</b><small>${money(x.price)} · ${esc(x.forLine)}</small></a>`).join("")}</div></section>
+   ${red()}</section>
   <section class="stack-lg" id="md-q"><div class="stack"><h2>New Year questions</h2><p class="notice">Real pages from a sample. Mia and the answers are made up.</p></div>
    <div class="md-spreads" id="md-spreads"></div>
    <div class="lny-two"><div id="lny-env"></div><div class="stack" id="lny-bi"></div></div>
@@ -3341,5 +3365,5 @@ window.HHPrint={ready:isReady,backPage,kids:kidsDone,curly,title:(g,given)=>plai
 
 /* what the birthday invitation needs from here (assets/invite.js): the child's head sits the same way as on the book covers */
 if(document.body.dataset.page==="invite")window.HHInvite={G,root,NM,giftUrl,ageBooks:AGE_BOOKS,face:kidFace,tone:kidTone,spot:kidSpot,fill:kidFill};
-chrome();home();esHome();valentines();listen();party();mothers();lunar();artbox();helper();teacher();farewell();reaction();paper();clients();thanks();reveal();gift();start();calendar();emails();
+chrome();if(!closedPage()){home();esHome();valentines();listen();party();mothers();lunar();artbox();helper();teacher();farewell();reaction();paper();clients();thanks();reveal();gift();start();calendar();emails();closedLinks();}
 })();

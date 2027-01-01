@@ -20,8 +20,9 @@ for(const [view,how] of [['phone',devices['iPhone 13']],['computer',{viewport:{w
   await p.locator('#st-ok').check();ok(!(await rows()).length,'nothing left, no list');await shot('5-ready');await p.locator('#st-go').click();await p.waitForSelector('.ck');await p.waitForTimeout(400);
   const t=await p.locator('.ck .st-left li').allInnerTexts();console.log('     on the last step:',t.join(' | ').replace(/\n/g,' ')||'nothing');
   /* the last step of a book made of their own answers */
+  if(JSON.parse(fs.readFileSync(path.join(import.meta.dirname,'../config.json'),'utf8')).sell.includes('in-my-words')){ /* hidden since Jan 1, 2027 */
   await p.goto(S+'/start.html?gift=in-my-words');await p.waitForSelector('#st-names');await p.locator('#st-names [data-k=Kid]').fill('Leo');for(let i=0;i<4&&!await p.locator('#st-go').count();i++)await next();
   await p.locator('#st-ok').check();await p.locator('#st-go').click();await p.waitForSelector('.ck .st-left');const n=await p.locator('.ck .st-left li').count();await p.locator('.ck .st-left').scrollIntoViewIfNeeded();await shot('6-last-step');
-  await p.locator('.ck .st-left [data-ws]').first().click();await p.locator('dialog[open] textarea').first().fill('Bananas are just soft sticks.');await p.locator('dialog[open] [data-a=ok]').first().click();await p.waitForTimeout(900);const m=await p.locator('.ck .st-left li').count();ok(m===n-1,`filled in from the last step: ${n} left, then ${m}`);ok(await wide()<=0,'nothing slides sideways');
+  await p.locator('.ck .st-left [data-ws]').first().click();await p.locator('dialog[open] textarea').first().fill('Bananas are just soft sticks.');await p.locator('dialog[open] [data-a=ok]').first().click();await p.waitForTimeout(900);const m=await p.locator('.ck .st-left li').count();ok(m===n-1,`filled in from the last step: ${n} left, then ${m}`);ok(await wide()<=0,'nothing slides sideways');}
   ok(!errs.length,'no errors '+errs.join());await c.close();}
 await b.close();process.exit(bad?1:0);

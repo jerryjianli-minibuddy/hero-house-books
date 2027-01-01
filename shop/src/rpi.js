@@ -1,7 +1,7 @@
 // The printer, RPI Print. A book goes there only when three things are true: the customer said yes to its pages, the files are the ones made
 // with those pages, and Jian pressed "Approve" on orders.html (RPI's terms: a person approves every order a machine sends).
-// RPI has one address for its Sandbox and for real printing, and only the key tells them apart. So there are two names: RPI_TEST_KEY is the only
-// one the demo shop reads, RPI_KEY the only one the live shop reads. Docs: https://docs.api.rpiprint.com/OAS3/public-api-OAS3.yaml
+// RPI has one address for its Sandbox and for real printing, and only the credential tells them apart. So there are two pairs of names: the demo shop
+// reads only RPI_TEST_ID and RPI_TEST_SECRET, the live shop only RPI_ID and RPI_SECRET. How to sign in: https://docs.api.rpiprint.com/documentation/api-credentials Docs: https://docs.api.rpiprint.com/OAS3/public-api-OAS3.yaml
 import {now,json,stop,hmac,same,live} from './lib.js';
 import {boxes} from './send.js';
 import {alarm} from './mail.js';
@@ -10,13 +10,30 @@ import books from './books.json';
 /* every book we sell: 210 x 210 mm hardcover, gloss cover, 100# dull pages (Dec 30, 2026). tools/print/size.mjs has its sizes */
 const SKU='BKPH_HCIW_STD_210.00x210.00MM_200GSM_GL_40_170GSM_DUL_44';
 const DEAD=['FAILED','REJECTED','CANCELLED'],cents=x=>Math.round(+x*100);
-const keyOf=env=>(live(env)?env.RPI_KEY:env.RPI_TEST_KEY)||'';
+const names=env=>live(env)?['RPI_ID','RPI_SECRET']:['RPI_TEST_ID','RPI_TEST_SECRET'];
+/* the same credential under both names is a mistake: nobody could say whether it prints for real */
+const keyOf=env=>{const [id,secret]=names(env).map(n=>String(env[n]||'').trim());return id&&secret&&String(env.RPI_ID||'').trim()!==String(env.RPI_TEST_ID||'').trim()?[id,secret]:null;};
 export const printerOn=env=>!!keyOf(env);
-async function rpi(env,method,path,body){
-  const k=keyOf(env).trim(),r=await fetch((env.RPI_API||'https://open.api.rpiprint.com')+path,{method,signal:AbortSignal.timeout(25e3),headers:{authorization:/^Basic /i.test(k)?k:'Basic '+k,accept:'application/json',...(body?{'content-type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+/* a pass for one hour. It is kept in memory only, never in the database, and asked for anew a few minutes before it ends */
+let pass=null;
+async function enter(env,fresh){
+  const k=keyOf(env);if(!k)return {s:401};const who=k.join(':');
+  if(!fresh&&pass&&pass.who===who&&pass.until>now())return pass;
+  const r=await fetch((env.RPI_AUTH||'https://auth.api.rpiprint.com')+'/oauth2/token',{method:'POST',signal:AbortSignal.timeout(15e3),headers:{authorization:'Basic '+btoa(who),'content-type':'application/x-www-form-urlencoded',accept:'application/json'},body:'grant_type=client_credentials'});
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.access_token)return {s:r.status===429||r.status>=500?r.status:401};
+  return pass={who,token:j.access_token,until:now()+Math.max(60,(j.expires_in||3600)-240-Math.floor(Math.random()*60))*1000};}
+async function rpi(env,method,path,body,again){
+  const p=await enter(env,again);if(!p.token)return {ok:false,s:p.s,j:{},why:'HTTP '+p.s};
+  const r=await fetch((env.RPI_API||'https://open.api.rpiprint.com')+path,{method,signal:AbortSignal.timeout(25e3),headers:{authorization:'Bearer '+p.token,accept:'application/json',...(body?{'content-type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+  /* the pass ended early: nothing was done yet, so once more with a new one */
+  if(r.status===401&&!again)return rpi(env,method,path,body,true);
   const j=await r.json().catch(()=>({}));return {ok:r.ok,s:r.status,j,why:[j.errorDescription||j.message,j.errorDetails].filter(Boolean).join('. ')||'HTTP '+r.status};}
-/* does the printer take our key? It can't say whether it is a Sandbox key. An order number that can't exist, so nothing is made */
-export async function printerKey(env){if(!printerOn(env))return 'missing';const r=await rpi(env,'GET','/orders/CB-KEYCHECK');return r.s===401||r.s===403?'refused':r.s===404||r.ok?'accepted':'unclear: '+r.why;}
+/* does the printer take our credential, may it do what the shop needs, and are there orders? Our first Sandbox order was made by hand on Dec 30, 2026, so an account with no orders is the other mode */
+export async function printerKey(env){
+  const [id,secret]=names(env);if(!printerOn(env))return {state:env[id]&&env[secret]?'the same credential is under both names':`missing: ${[id,secret].filter(n=>!env[n]).join(', ')}`};
+  const p=await enter(env,true);if(!p.token)return {state:p.s===401?'refused':'HTTP '+p.s};
+  let may='';try{may=JSON.parse(atob(p.token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).scope||'';}catch{}
+  const r=await rpi(env,'GET','/orders'),l=Array.isArray(r.j)?r.j:r.j.orders||r.j.data||r.j.items;return {state:'accepted',may,orders:r.ok?(Array.isArray(l)?l.length:'answer: '+Object.keys(r.j).join(',')):r.why};}
 const said=r=>r.s===401||r.s===403?"The printer doesn't accept our key.":`The printer says: ${r.why}`.slice(0,500);
 
 const list=async(env,id)=>(await env.DB.prepare('SELECT * FROM prints WHERE order_id=? ORDER BY box,attempt').bind(id).all()).results;
@@ -67,7 +84,7 @@ export async function follow(env,o,{ship}){
 export async function printer(env,req,p,o,role,help){
   const m=req.method;
   if(!p[0]&&m==='GET')return json({on:printerOn(env),test:!live(env),approve:role==='owner',boxes:latest(await list(env,o.id))});
-  if(!printerOn(env))stop(503,`The printer isn't connected yet: ${live(env)?'RPI_KEY':'RPI_TEST_KEY'} is missing in Cloudflare.`);
+  if(!printerOn(env))stop(503,`The printer isn't connected yet: ${names(env).join(' and ')} must be in Cloudflare.`);
   if(p[0]==='ask'&&m==='POST'){await follow(env,o,help);return json({ok:true});}
   /* lost, damaged or wrong: the box goes to the printer once more, after Jian has seen the price like the first time */
   if(p[0]==='again'&&m==='POST'){if(role!=='owner')stop(403,'Only the owner can send a box again.');const b=await req.json().catch(()=>({})),row=latest(await list(env,o.id)).find(r=>r.box===b.box);

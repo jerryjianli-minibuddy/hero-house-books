@@ -95,7 +95,7 @@ def lay(page, pose, x, y, h, rim=0, flip=False, big=1.18, deep=.9, dx=0, reach=-
     if up: meta['kidTop'] = up[1]
     return Image.fromarray(im), meta, up and Image.fromarray(up[0])
 
-def piece(pose, H, big=1.18, flip=False, recolor=None):
+def piece(pose, H, big=1.18, flip=False, recolor=None, reach=-.1):
     """a pose as a loose layer, H pixels tall, for books whose pages are put together from layers: `on:["kid-wave 45 65 30"]` = the middle of the egg, the soles, how tall. Returns the picture, its numbers for gifts.js ({asp, kid, clip, kidTop}) and the layer with the raised hands, or None.
     clip = where the skin is, as CSS polygons with ; in between: the color lies only there, the rest of the box stays see-through"""
     import cv2
@@ -106,12 +106,12 @@ def piece(pose, H, big=1.18, flip=False, recolor=None):
     a = np.asarray(c).astype(int); lab, n = N.label((a[..., :3].min(2) > 236) & (np.ptp(a[..., :3], 2) < 14) & (a[..., 3] > 250)); egg = lab == 1 + int(np.argmax(N.sum(lab > 0, lab, range(1, n + 1)))); ys, xs = np.where(egg); seed = ((xs.min() + xs.max()) / 2 + m, (ys.min() + ys.max()) / 2 + m)
     withit = page.copy(); withit.alpha_composite(full); o, k = (np.asarray(v.convert('RGB')) for v in (page, withit)); im, b, _ = kid(o, k, (seed[0] / w, seed[1] / h)); f = np.asarray(full).astype(np.float32)
     gone = (np.abs(im[..., :3].astype(int) - o).max(2) < 3) & (im[..., 3] == 255); same = (np.abs(im[..., :3].astype(int) - k).max(2) < 2) & (im[..., 3] == 255); q = im.astype(np.float32).copy(); q[same, :3] = f[same, :3]; neck = ~same & ~gone & (f[..., 3] < 250) & (np.arange(h)[:, None] < b[3] * h + .05 * H); q[..., 3] *= np.where(gone, 0, np.where(neck, 1, f[..., 3] / 255)); q = q.astype(np.uint8)
-    skin = N.binary_opening((im[..., 3] < 235) & ~gone, iterations=1); skin = N.binary_dilation(skin, iterations=max(1, round(H / 900))); poly = []
+    skin = N.binary_opening((im[..., 3] < 235) & ~gone, iterations=1); skin = N.binary_dilation(skin, iterations=max(1, round(H / 400))); poly = []  # a little into the line around each finger, so that thin fingers join and none is left out
     for t in cv2.findContours(skin.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0]:
-        if cv2.contourArea(t) > H * H / 20000: poly.append(cv2.approxPolyDP(t, H / 900, True)[:, 0] + .5)
+        if cv2.contourArea(t) > H * H / 50000: poly.append(cv2.approxPolyDP(t, H / 900, True)[:, 0] + .5)
     poly = poly or [np.zeros((3, 2))]
     asp = w / h; meta = dict(asp=round(asp, 4), kid=[round(100 * b[0] * asp, 2), round(100 * b[1], 2), round(100 * b[2] * asp, 2), round(100 * b[3], 2), big], foot=round(100 * m / h, 2), clip=';'.join(','.join(f'{100 * x / w:.1f}% {100 * y / h:.1f}%' for x, y in t) for t in poly))
-    up = hands(q, o, k, b, np.asarray(full)[..., 3] < 8)
+    up = hands(q, o, k, b, np.asarray(full)[..., 3] < 8, reach=reach)
     if up: meta['kidTop'] = up[1]
     return Image.fromarray(q), meta, up and Image.fromarray(up[0])
 

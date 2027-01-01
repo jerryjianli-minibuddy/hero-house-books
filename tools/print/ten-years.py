@@ -13,7 +13,7 @@ INK = (66, 32, 44)
 def font(px, w=600):
     f = ImageFont.truetype(FONT, round(px)); f.set_variation_by_axes([w, 100] if f.get_variation_axes()[0]['name'] in (b'Weight', 'Weight') else [100, w]); return f
 # the number sewn on each pajama top: the middle of the patch from the chin of the egg, in egg heights (x, y), and how large
-PATCH = {'zero': ('0', 0, .46, .3), 'one': ('1', .17, .36, .24), 'one-point': ('1', .17, .38, .24), 'one-sock': ('1', .15, .22, .2), 'two-bunny': ('2', .17, .84, .22), 'two-bear': ('2', .2, .84, .22), 'two-dog': ('2', .2, .84, .22), **{f'two-sit-{t}': ('2', .2, .32, .2) for t in ('bunny', 'bear', 'dog')},
+PATCH = {'zero': ('0', -.68, .36, .28), 'one': ('1', .17, .36, .24), 'one-point': ('1', .17, .38, .24), 'one-moon': ('1', .16, .25, .19), 'two-bunny': ('2', .17, .84, .22), 'two-bear': ('2', .2, .84, .22), 'two-dog': ('2', .2, .84, .22), **{f'two-sit-{t}': ('2', .2, .32, .2) for t in ('bunny', 'bear', 'dog')},
  'three': ('3', 0, .42, .28), 'three-walk': ('3', 0, .42, .28), 'three-sit': ('3', 0, .42, .28), 'four': ('4', 0, .5, .28), 'four-sit': ('4', 0, .33, .22), 'four-pull': ('4', -.12, .42, .24), 'five': ('5', 0, .42, .28), 'five-sit': ('5', 0, .42, .28),
  'six': ('6', 0, .42, .28), 'six-sit': ('6', 0, .42, .28), 'seven': ('7', 0, .42, .28), 'seven-sit': ('7', .05, .42, .28), 'eight': ('8', .16, .31, .25), 'eight-sit': ('8', .2, .4, .27), 'zero-crawl': ('0', .62, .2, .2),
  'hips': ('9', .24, .48, .27), 'stand': ('9', .24, .48, .27), 'kneel': ('9', .24, .48, .27), 'arms': ('10', .24, .48, .29), 'hips10': ('9', .24, .48, .29)}
@@ -56,17 +56,43 @@ def warp(im, text, quad, cross=False):
     if cross: d.line([(30, 395), (300, 250), (600, 190), (880, 60)], fill=(214, 66, 40, 245), width=34, joint='curve'); d.line([(40, 80), (380, 210), (870, 400)], fill=(214, 66, 40, 245), width=34, joint='curve')
     M = cv2.getPerspectiveTransform(np.float32([[0, 0], [900, 0], [900, 460], [0, 460]]), np.float32([(x * im.width, y * im.height) for x, y in quad])); v = cv2.warpPerspective(np.asarray(t), M, im.size, flags=cv2.INTER_AREA, borderMode=cv2.BORDER_CONSTANT, borderValue=(62, 34, 30, 0)); im.alpha_composite(Image.fromarray(v))
 BOXT = ('TOO', 'LITTLE')
+FRONT = {'zero': 0, 'zero-crawl': 0}
 def undot(im):
     """the dots on Three's pajamas are nearly the color of skin: cream"""
     a = np.asarray(im).astype(np.float32).copy(); r, g, b = a[..., 0], a[..., 1], a[..., 2]; w = np.clip((g - 122) / 45, 0, 1) * (r > 200) * np.clip((27 - (g - b)) / 6, 0, 1) * (r - g > 8); a[..., :3] += w[..., None] * (np.float32([255, 244, 236]) - np.float32([250, 210, 203])); k = w > .6; a[k, :3] = np.maximum(a[k, :3], np.float32([250, 238, 229])); return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+def bite(im):
+    """Zero ate the corner of the big sheet, so the small one has it too"""
+    a = np.asarray(im).copy(); y, x = np.mgrid[:a.shape[0], :a.shape[1]]; sh = (a[..., 0] > 225) & (a[..., 2] > 170) & (a[..., 2] < 232) & (a[..., 3] > 250); l, k = N.label(sh); sh = N.binary_fill_holes(l == 1 + int(np.argmax(N.sum(sh, l, range(1, k + 1))))); ys, xs = np.where(sh & (y > a.shape[0] * .45)); i = int(np.argmax(xs + ys)); cx, cy = xs[i], ys[i]; r = 30
+    b = np.zeros(sh.shape, bool)
+    for dx, dy, q in [(-78, 2, 30), (-46, -34, 34), (2, -74, 32), (0, 0, 52)]: b |= np.hypot(x - cx - dx, y - cy - dy) < q
+    zone = N.binary_dilation(sh, iterations=9) & b; navy = np.median(a[(a[..., 2].astype(int) > a[..., 0].astype(int) + 40) & (a[..., 3] > 250)], 0); a[zone] = navy; rim = (N.distance_transform_edt(~zone) < 7) & sh & ~zone; a[rim] = (*INK, 255); return Image.fromarray(a)
+def front(q, b, clip, d=0, swaddle=False):
+    """small bodies under long hair: all of the body below the chin lies in front of the hair, the neck doesn't. The layer and where its skin is, for kidTop"""
+    w, h = q.size; a = np.asarray(q).copy(); asp = w / h; x0, y0, x1, y1 = b[0] / asp / 100 * w, b[1] / 100 * h, b[2] / asp / 100 * w, b[3] / 100 * h; Y, X = np.mgrid[:h, :w]; e = y1 - y0; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    far = ((X - cx) / (.56 * (x1 - x0))) ** 2 + ((Y - cy) / ((.6 + d) * e)) ** 2; a[..., 3] = (a[..., 3] * np.clip((far - 1) * .5 * e / 2, 0, 1) * (Y > y1 - .3 * e)).astype(np.uint8); path = []
+    for t in clip.split(';'):
+        P = [[float(v) for v in c.replace('%', '').split()] for c in t.split(',')]; mx, my = np.mean([c[0] for c in P]) / 100 * w, np.mean([c[1] for c in P]) / 100 * h
+        if abs(mx - cx) > .3 * (x1 - x0) or my > y1 + .3 * e: path.append('M' + 'L'.join(f'{c[0] * asp:.2f} {c[1]:.2f}' for c in P) + 'Z')
+    if swaddle:  # Zero lies in the basket: only the blanket is in front, the hair falls onto the lining
+        c = np.asarray(q).astype(int); k = (c[..., 0] > 205) & (c[..., 0] - c[..., 2] > 14) & (c[..., 0] - c[..., 1] < 26) & (c[..., 3] > 250) & (X < cx); k = N.binary_opening(k, iterations=2); l, n = N.label(N.binary_dilation(k, iterations=max(2, h // 180))); k = N.binary_fill_holes(l == 1 + int(np.argmax(N.sum(k, l, range(1, n + 1))))); a[..., 3] = np.asarray(q)[..., 3] * np.clip((far - .98) * .5 * e / 2, 0, 1) * k; path = []
+    return Image.fromarray(a), ''.join(path) or 'M0 0Z'
 def one(a):
     n, h = a; f, b, _ = dims(n); im = Image.open(f'{FIG}/{f}.png').convert('RGBA')
     if n == 'paper':  # the 10 she wrote
         e = b[3] - b[1]; c = crayon(round(.5 * e), round(.42 * e), TEN, round(.075 * e)); im.alpha_composite(c, (round((b[0] + b[2]) / 2 - c.width / 2), round(b[3] + .6 * e)))
+    if n == 'paper': im = bite(im)
     if n[:5] == 'three': im = undot(im)
-    if n == 'one-sock': warp(im, BOXT, [(.54, .845), (.83, .745), (.83, .865), (.54, .955)])
+    if n == 'one-moon':  # the tape on the box isn't skin
+        a = np.asarray(im).astype(np.float32).copy(); y, x = np.mgrid[:im.height, :im.width]; k = N.gaussian_filter(((x < .4 * im.width) & (x > .2 * im.width) & (y > .8 * im.height) & (a[..., 2] > 125)).astype(np.float32), 1.5)[..., None]; a[..., :3] = a[..., :3] * (1 - k) + np.float32([206, 156, 104]) * k; im = Image.fromarray(a.clip(0, 255).astype(np.uint8))
+    if n == 'one-moon': warp(im, BOXT, [(.575, .775), (.845, .68), (.845, .835), (.575, .935)])
     if n in PATCH: sew(im, b, *PATCH[n])
-    t = f'{OUT}/.{n}.png'; im.save(t, compress_level=1); q, m, up = piece(t, max(60, h * U), big=1.2); os.remove(t); q.save(f'{OUT}/kid-{n}.webp', quality=90, method=4)
+    t = f'{OUT}/.{n}.png'; im.save(t, compress_level=1); q, m, up = piece(t, max(60, h * U), big=1.2, reach=.3 if n == 'seven' else -.1); os.remove(t)
+    if n == 'zero':  # no skin shows but the face: the basket stays as it was drawn, with the lining where the egg was
+        g = Image.new('RGBA', q.size, (0, 0, 0, 0)); d = round(max(60, h * U) * .04); im = im.crop(im.getbbox()); im = im.resize((q.width - 2 * d, q.height - 2 * d), Image.LANCZOS); g.alpha_composite(im, (d, d)); a = np.asarray(g).copy(); z = q.height / 100; k = m['kid']; cx, cy, w, e = (k[0] + k[2]) / 2 * z, (k[1] + k[3]) / 2 * z, (k[2] - k[0]) * z, (k[3] - k[1]) * z; y, x = np.mgrid[:q.height, :q.width]; c = a.astype(int)
+        egg = (np.hypot((x - cx) / (.57 * w), (y - cy) / (.57 * e)) < 1) & (c[..., :3].min(2) > 228) & (np.ptp(c[..., :3], 2) < 14); l, t = N.label(egg); egg = N.binary_dilation(N.binary_fill_holes(l == 1 + int(np.argmax(N.sum(egg, l, range(1, t + 1))))), iterations=max(2, q.height // 110)); f = 300 / q.height; sm = Image.fromarray(a[..., :3]).resize((round(q.width * f), 300), Image.LANCZOS); hole = np.asarray(Image.fromarray(egg).resize(sm.size)).astype(np.uint8); warm = (np.asarray(sm)[..., 0] > np.asarray(sm)[..., 2].astype(int) - 8).astype(np.uint8); near = (N.distance_transform_edt(1 - hole) < 30).astype(np.uint8); w = N.gaussian_filter((near * (1 - hole) * (1 - warm)).astype(np.float32), 9) + 1e-4; t = np.dstack([N.gaussian_filter(np.asarray(sm)[..., i] * (near * (1 - hole) * (1 - warm)).astype(np.float32), 9) / w for i in range(3)]); w = np.clip(w * 60, 0, 1)[..., None]; t = t * w + np.float32([190, 216, 232]) * (1 - w); t = np.asarray(Image.fromarray(t.clip(0, 255).astype(np.uint8)).resize(q.size, Image.BICUBIC)); a[egg, :3] = t[egg]; a[egg, 3] = 255
+        neck = N.binary_dilation((c[..., 0] - c[..., 2] > 44) & (c[..., 0] > 190) & (np.hypot(x - cx, y - cy) < .75 * e) & (x < cx) & (y > cy), iterations=1); a[neck, :3] = (232, 217, 192); q = Image.fromarray(a); m['clip'] = '0% 0%,0% 0%,0% 0%'
+    if n in FRONT: up, m['kidTop'] = front(q, m['kid'], m['clip'], FRONT[n], n == 'zero')
+    q.save(f'{OUT}/kid-{n}.webp', quality=90, method=4)
     if up: up.save(f'{OUT}/kid-{n}-top.webp', quality=90, method=4)
     return n, m
 def src(n): return Image.open(f'{SRC}/{n}.png').convert('RGB')
@@ -85,25 +111,31 @@ def pic(n):
         for x0, y0, x1, y1 in [(18, 450, 312, 474), (203, 366, 229, 470)]: m[round(y0 * k):round(y1 * k), round(x0 * k):round(x1 * k)] = 255
         s = Image.fromarray(a).resize((1500, 750), Image.LANCZOS); f = cv2.inpaint(np.asarray(s), np.asarray(Image.fromarray(m).resize((1500, 750))), 4, cv2.INPAINT_TELEA); f = np.asarray(Image.fromarray(f).resize((2 * PX, PX), Image.LANCZOS)); w = cv2.GaussianBlur(m, (0, 0), 3 * k)[..., None] / 255.; save(Image.fromarray((a * (1 - w) + f * w).astype(np.uint8)), n)
     elif n == 'cover': save(sq(src('closet')), n)
+    elif n == 'front':  # the cover: the doors end a little higher, so that everybody has floor under their feet
+        im = sq(src('closet')); o = Image.new('RGB', im.size); a = [0, .27, .88, 1]; z = [0, .285, .815, 1]
+        for i in range(3): t, e = round(z[i] * PX), round(z[i + 1] * PX); o.paste(im.resize((PX, e - t), Image.LANCZOS, (0, a[i] * PX, PX, a[i + 1] * PX)), (0, t))
+        save(o, n)
     elif n == 'rug': save(sq(src('rug-nolamp')), n)
     elif n == 'wall': save(sq(src('wall')), n)
     elif n == 'wall-wide': a = np.asarray(src('wall').resize((2 * PX, PX), Image.LANCZOS)).astype(np.float32); y = np.arange(PX)[:, None, None] / PX; k = np.clip((.62 - y) / .15, 0, 1) * .6; save(Image.fromarray((a * (1 - k) + np.float32([52, 70, 104]) * k).astype(np.uint8)), n)
     elif n == 'label': save(sq(src('label2')), n)
     elif n == 'closet': im = src('roomopen'); save(sq(im.crop((im.width - im.height - 120, 0, im.width - 120, im.height))), n)
-    elif n == 'paper': im = src('paper').convert('RGBA'); im.alpha_composite(crayon(1750, 1330, TEN, 210), (1130, 1330)); save(sq(im.convert('RGB')), n)
+    elif n == 'paper': im = src('paper').convert('RGBA'); im.alpha_composite(crayon(1750, 1330, TEN, 210), (1260, 1330)); save(sq(im.convert('RGB')), n)
     elif n == 'back': im = src('back').convert('RGBA'); im.alpha_composite(Image.open(f'{FIG}/boots.png').resize((470, 397), Image.LANCZOS), (1400, 3260)); save(sq(im.convert('RGB')), n)
     elif n == 'morning':
         im = src('morning2'); im = im.crop((0, 474, im.width, im.height)).resize(im.size, Image.LANCZOS); S = Image.new('L', im.size)
         for i, f in enumerate(['zero', 'one', 'two-bunny', 'three', 'four', 'five', 'six', 'seven', 'eight', 'stand']):  # ten shadows, small to tall, on the sunny wall
             p = Image.open(f'{FIG}/{f}.png').getchannel('A'); h = [440, 470, 560, 630, 700, 770, 840, 910, 980, 1050][i]; p = p.resize((round(p.width * h / p.height), h), Image.LANCZOS); x = [720, 925, 1135, 1345, 1565, 1785, 2010, 2235, 2960, 3190][i]; S.paste(255, (x - p.width // 2, 2955 - h), p)
         S = np.asarray(S.filter(ImageFilter.GaussianBlur(12))).astype(np.float32) / 255 * .46; a = np.asarray(im).astype(np.float32); S[2945:] = 0; im = Image.fromarray((a * (1 - S[..., None]) + np.float32([70, 92, 150]) * S[..., None]).astype(np.uint8)); save(sq(im), n)
+    elif n == 'p-beach':  # she jumps here: her shadow lies on the sand
+        a = np.asarray(sq(src(n))).astype(np.float32); y, x = np.mgrid[:PX, :PX] / PX; k = np.clip(1.15 - np.hypot((x - .5) / .17, (y - .945) / .03), 0, 1)[..., None] * .42; save(Image.fromarray((a * (1 - k) + np.float32([92, 62, 60]) * k).astype(np.uint8)), n)
     elif n[:2] == 'p-': save(sq(src(n)), n)
     elif n[:2] == 'g-': Image.new('RGB', (PX, PX), {'g-cream': (252, 242, 220), 'g-red': (249, 207, 197), 'g-blue': (193, 217, 240), 'g-orange': (252, 214, 166)}[n]).save(f'{OUT}/{n}.webp', quality=80)
     elif n == 'shade': w = round(44 * U); y, x = np.mgrid[:w // 4, :w]; d = np.hypot((x - w / 2) / (w / 2), (y - w / 8) / (w / 8)); save(Image.fromarray(np.dstack([np.full((w // 4, w, 3), (44, 22, 24)), np.clip(1 - d, 0, 1) ** 1.1 * 165]).astype(np.uint8)), n)
     elif n in ('t-box', 't-box-x', 't-box-o'): im = Image.open(f'{FIG}/box.png'); n == 't-box-o' or warp(im, BOXT, [(.54, .70), (.84, .585), (.84, .775), (.54, .905)], n != 't-box'); save(im.resize((round(43 * U), round(im.height * 43 * U / im.width)), Image.LANCZOS), n, 90)
     else: k = {'t-boots': ('boots', 30), 't-moon': ('moon', 24)}.get(n) or (n.split('-')[1], 34); im = Image.open(f'{FIG}/{k[0]}.png'); im = im.crop(im.getbbox()); save(im.resize((round(k[1] * U), round(im.height * k[1] * U / im.width)), Image.LANCZOS), n, 90)
     return n
-PICS = 'bedroom bedroom-open rug-wide floor-ten cover rug wall wall-wide label closet paper back morning p-pool p-camp p-kitchen p-park p-stage p-yard g-cream g-red g-blue g-orange shade t-box t-box-x t-box-o t-boots t-moon toy-bunny toy-bear toy-dog'.split()
+PICS = 'front bedroom bedroom-open rug-wide floor-ten cover rug wall wall-wide label closet paper back morning p-pool p-camp p-kitchen p-park p-stage p-yard p-night p-goal p-library p-garage p-train p-hill p-beach g-cream g-red g-blue g-orange shade t-box t-box-x t-box-o t-boots t-moon toy-bunny toy-bear toy-dog'.split()
 if __name__ == '__main__':
     with ProcessPoolExecutor(4) as ex: list(ex.map(pic, [n for n in PICS if not ONLY or n in ONLY]))
     need = poses(); todo = [(n, h) for n, h in need.items() if not ONLY or n in ONLY]; old = json.load(open(f'{OUT}/kidp.json')) if os.path.exists(f'{OUT}/kidp.json') else {}

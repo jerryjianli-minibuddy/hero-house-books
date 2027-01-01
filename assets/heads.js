@@ -63,9 +63,9 @@ async function paper(X,on,w,h,f,b,egg,colors,long){const S=f.s;
   const bay=white&&(()=>{const f=far(big.map((v,i)=>v||out[i]<=3.2*E?0:1),W,H);return f.map(v=>v>2.2*E?1:0);})();
   /* in a hollow of the hair the line leaves a hair-thin gap to the hair: closed */
   if(ink){const z=Math.max(2,Math.round(I*.8)),full=room.map((v,i)=>v||big[i]?1:0);for(let y=z;y<H-z;y++)for(let x=z;x<W-z;x++){const i=y*W+x;if(full[i])continue;for(const q of [1,W,W+1,W-1]){let a=0,b=0;for(let k=1;k<=z;k++){a=a||full[i+q*k];b=b||full[i-q*k];}if(a&&b){room[i]=1;break;}}}}
-  /* between two long locks the chin meets the neck without a line, or a short dash is left there */
-  if(long===2&&ink)for(let y=Math.round(f.y+.3*S)+P;y<Math.min(H,f.y+.59*S+P);y++)for(let x=Math.max(0,Math.round(f.x-.2*S)+P);x<=Math.min(W-1,f.x+.2*S+P);x++)if(!big[y*W+x])room[y*W+x]=0;
-  const draw=(edge,plain)=>{const E=plain?I:E0,white=!plain&&white0,Q=sheet(W,H),D=Q.createImageData(W,H),o=D.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,d=big[i]?.5-inn[i]:out[i]-.5,e=room[i]?E*edge(x-P,y-P):0,a=white&&bay[i]&&edge(x-P,y-P)>.9?1:cl(e-d+.5,0,1);if(!a)continue;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
+  /* between two long locks the chin meets the neck without a line, and the line of the locks begins thin there: a sudden start looked like a step at the collar */
+  const thin=long===2&&ink?(x,y)=>y<f.y+.3*S?1:cl((Math.abs(x-f.x)/S-.17)/.2,0,1):()=>1;
+  const draw=(edge,plain)=>{const E=plain?I:E0,white=!plain&&white0,Q=sheet(W,H),D=Q.createImageData(W,H),o=D.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,d=big[i]?.5-inn[i]:out[i]-.5,e=room[i]?E*edge(x-P,y-P)*thin(x-P,y-P):0,a=white&&bay[i]&&edge(x-P,y-P)>.9?1:cl(e-d+.5,0,1);if(!a)continue;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
     let [r,g,l]=C;if(white&&!big[i]){const t=cl(d-I+.5,0,1);r+=(255-r)*t;g+=(255-g)*t;l+=(255-l)*t;}const px=x-P,py=y-P;if(px>=0&&py>=0&&px<w&&py<h){const j=(py*w+px)*4,t=cl(-2*e/E-d+.5,0,1)*src[j+3]/255;r+=(src[j]-r)*t;g+=(src[j+1]-g)*t;l+=(src[j+2]-l)*t;}
     o[i*4]=r;o[i*4+1]=g;o[i*4+2]=l;o[i*4+3]=a*255;}Q.putImageData(D,0,0);return Q.canvas;};
   const save=c=>{const F=sheet(x1-x0+1,y1-y0+1);F.drawImage(c,-x0,-y0);return new Promise(r=>F.canvas.toBlob(v=>r(URL.createObjectURL(v)),"image/png"));};
@@ -184,6 +184,8 @@ async function make(url){
     const r=Math.round(.012*T),q=box(Float32Array.from(on),N,N,r);on=flood(on.map((v,i)=>q[i]>.5?1:0),N,N,[Math.round(L[1][1])*N+Math.round(L[1][0])]);}
   /* between two locks the neck goes up to the chin itself: a strip of hair there ended in a straight dark line across the neck */
   const ng=window.HHNeck||.135;/* a book whose drawn neck is slim says so (slim:true) */if(long&&long[0]&&long[1])for(let y=Math.round(chin-.06*T);y<N;y++)for(let h=window.HHRound?Math.min(ng*T,neckHalf(y)):ng*T,x=Math.round(cx-h);x<=cx+h;x++){const i=y*N+x;if(on[i]&&!poly[i])on[i]=0;}
+  /* the corners left where fill, lock and neck meet: one soft line from the jaw to the end of the lock */
+  if(long&&(long[0]||long[1])){const r=Math.round(.035*T),q=box(box(Float32Array.from(on),N,N,r),N,N,r);for(let y=Math.round(chin-.05*T);y<Math.min(N-1,chin+.3*T);y++)for(let x=0;x<N;x++){const i=y*N+x,u=(x-cx)/T,a=Math.abs(u);if(poly[i]||!long[u<0?0:1]||a<.06||a>.6)continue;const v=q[i]>.5?1:0;if(v&&!on[i])nape[i]=i+Math.sign(u)*Math.round(.12*T);on[i]=v;}}
   /* long straight hair ends in uneven points, not in a round lobe like a helmet. Straight: the light changes from side to side far more than from top to bottom */
   if(long&&(long[0]||long[1])){const d=g.getImageData(0,0,N,N).data,m=Math.max(2,Math.round(.008*T)),lum=i=>d[i*4]+d[i*4+1]+d[i*4+2];const str=k=>{const s0=k?1:-1;let h=0,v=0;for(let y=Math.round(mouth-.2*T);y<chin+.02*T;y+=2)for(let u=Math.round(.44*T);u<.75*T;u+=2){const x=Math.round(cx+u*s0),i=y*N+x;if(x<m||x>=N-m||!on[i]||poly[i]||nape[i]||at(p[1],x,y)<.8)continue;h+=Math.abs(lum(i+m)-lum(i-m));v+=Math.abs(lum(i+m*N)-lum(i-m*N));}
     return h/(v+1);},sides=[0,1].filter(k=>long[k]),all=sides.map(str);if(all.reduce((a,b)=>a+b)>1.65*all.length)for(const k of sides){const s0=k?1:-1,E=[];for(let u=0;u<.95*T;u++){const x=Math.round(cx+u*s0);let y=N-2;if(x<1||x>N-2)break;while(y>chin&&!(on[y*N+x]&&!poly[y*N+x]))y--;if(y>chin+.06*T)E.push([x,y]);}

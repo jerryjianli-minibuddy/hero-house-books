@@ -81,6 +81,9 @@ function egg(X,w,h,x,y,k,why,colors){const on=new Uint8Array(w*h);for(let v=0;v<
 const N=window.HHPrintRun?1460:760;
 async function make(url){
   const im=new Image();im.src=url;await im.decode();const k=Math.min(1,1.45*N/Math.max(im.naturalWidth,im.naturalHeight)),A=sheet(Math.round(im.naturalWidth*k),Math.round(im.naturalHeight*k)),c=A.canvas,w=c.width,h=c.height;A.drawImage(im,0,0,w,h);
+  /* a photo from a dark room prints nearly black. Only when nothing at all in it is bright (the lightest hundredth, whoever is on it) the whole photo is lifted, so a dark face in good light stays as it is */
+  {const D=A.getImageData(0,0,w,h),d=D.data,H=new Uint32Array(256);let n=0,s=0,p=255;for(let i=0;i<d.length;i+=36)if(d[i+3]>200){H[Math.round(.3*d[i]+.59*d[i+1]+.11*d[i+2])]++;n++;}while(p>0&&s<n*.01)s+=H[p--];
+   if(n&&p<195){const q=Math.min(1.75,1+(195-p)/60),t=Uint8ClampedArray.from({length:256},(_,v)=>255*(1-Math.pow(1-v/255,q)));for(let i=0;i<d.length;i++)if(i%4<3)d[i]=t[d[i]];A.putImageData(D,0,0);}}
   /* the parent has fitted it already: nothing but paper outside the egg */
   {const d=A.getImageData(0,0,w,h).data;let bad=0,all=0;for(let y=2;y<h;y+=9)for(let x=2;x<w;x+=9){if(Math.abs(x/w-.5)<HHPhotos.egg(y/h)+.03)continue;all++;const i=(y*w+x)*4;if(Math.abs(d[i]-255)+Math.abs(d[i+1]-253)+Math.abs(d[i+2]-247)>18)bad++;}
    if(Math.abs(w-h)<3&&all>50&&bad<all*.02)return egg(A,w,h,w/2,h/2,h,"parent",tone(A,{x:w/2,y:h*.53,s:h*.6}));}

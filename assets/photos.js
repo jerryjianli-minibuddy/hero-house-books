@@ -47,10 +47,13 @@ function hoodTone(x){const w=x.canvas.width,h=x.canvas.height,D=x.getImageData(0
   for(let y=0;y<h;y++)for(let X=0;X<w;X++){const i=(y*w+X)*4,u=(X+.5)/w*2-1,v=(y+.5)/h*2-1,e=Math.min(1,Math.max(0,(Math.sqrt(u*u+v*v)-.82)/.18)),t=.4*e*e,c=[d[i],d[i+1],d[i+2]].map(q=>m+(q-m)*.94),g=.3*c[0]+.59*c[1]+.11*c[2];
     for(let k=0;k<3;k++){const q=T[k][Math.max(0,Math.min(255,Math.round(g+(c[k]-g)*1.1)))];d[i+k]=q+(R[k]-q)*t;}}
   x.putImageData(D,0,0);}
+/* a photo from a dark room prints darker still: when nothing in it is bright (the lightest hundredth), it gets a little light, about half of what the cut-out head gets in heads.js */
+function lift(x){const {width:w,height:h}=x.canvas,D=x.getImageData(0,0,w,h),d=D.data,H=new Uint32Array(256);let n=0,s=0,p=255;for(let i=0;i<d.length;i+=36){H[Math.round(.3*d[i]+.59*d[i+1]+.11*d[i+2])]++;n++;}while(p>0&&s<n*.01)s+=H[p--];
+  if(p>=195)return;const q=Math.min(1.4,1+(195-p)/120),t=Uint8ClampedArray.from({length:256},(_,v)=>255*(1-Math.pow(1-v/255,q)));for(let i=0;i<d.length;i++)if(i%4<3)d[i]=t[d[i]];x.putImageData(D,0,0);}
 function cropCanvas(im,c,most){const rot=((c.rot||0)%360+360)%360,[RW,RH]=turned(im,rot),pw=c.w*RW,ph=c.h*RH,k=Math.min(1,(most||1600)/Math.max(pw,ph)),cv=document.createElement("canvas");
   cv.width=Math.max(1,Math.round(pw*k));cv.height=Math.max(1,Math.round(ph*k));const x=cv.getContext("2d");x.fillStyle=c.oval?"rgb(255,253,247)":"#fff";x.fillRect(0,0,cv.width,cv.height);x.imageSmoothingQuality="high";
   if(c.oval){eggPath(x,cv.width,1.02);x.clip();}if(c.tilt){x.translate(cv.width/2,cv.height/2);x.rotate(c.tilt*Math.PI/180);x.translate(-cv.width/2,-cv.height/2);}
-  x.scale(k,k);x.translate(-c.x*RW,-c.y*RH);if(rot===90)x.translate(RW,0);if(rot===180)x.translate(RW,RH);if(rot===270)x.translate(0,RH);x.rotate(rot*Math.PI/180);x.drawImage(im,0,0);if(c.hood)hoodTone(x);return cv;}
+  x.scale(k,k);x.translate(-c.x*RW,-c.y*RH);if(rot===90)x.translate(RW,0);if(rot===180)x.translate(RW,RH);if(rot===270)x.translate(0,RH);x.rotate(rot*Math.PI/180);x.drawImage(im,0,0);if(!c.oval)lift(x);if(c.hood)hoodTone(x);return cv;}
 const cut=(im,c)=>new Promise((ok,no)=>cropCanvas(im,c,1600).toBlob(b=>b?ok(URL.createObjectURL(b)):no(new Error("crop")),"image/jpeg",.92));
 /* How blurry a crop is, 0 (sharp) to 1: blur it again and see how much detail there was to lose (Crete et al., 2007). */
 function blur(im,c){const a=cropCanvas(im,c,420),w=a.width,h=a.height,d=a.getContext("2d").getImageData(0,0,w,h).data,g=new Float32Array(w*h);for(let i=0;i<g.length;i++)g[i]=.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2];

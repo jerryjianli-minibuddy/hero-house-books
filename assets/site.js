@@ -39,6 +39,8 @@ const money=n=>"$"+(Math.round(n*100)%100?n.toFixed(2):String(Math.round(n)));
 /* every book after the first in an order is $10 off (Jian, Dec 24) */
 const addOn=g=>g.bulk?g.bulk[0][1]:g.price-C.EXTRA_OFF, pairTotal=g=>g.price+addOn(g);
 const OFFER="$10 off every extra book",HI=window.HHSeason&&HHSeason.hi?HHSeason:null; /* HI: the words of the holiday that is on, from season.js, or nothing */
+/* the sale of the day, only in the shop (shop/pages/assets/sale.js). g.price is the sale price then, and g.was the regular one. No crossed-out prices (Jian) */
+const SALE=SHOP&&SHOP.sale||null,was=g=>g.was?` <small>${L("regular","normal")} ${money(g.was)}</small>`:"";
 const label=(list,k)=>(list.find(x=>x[0]===k)||[,""])[1];
 
 /* ---------- names in samples ---------- */
@@ -693,10 +695,10 @@ function chrome(){
   const head=document.createElement("div");
   const enUrl=(()=>{if(document.body.dataset.page==="paper")return `${root}paper-anniversary.html`;if(document.body.dataset.page!=="start")return `${root}index.html`;const q=new URLSearchParams(location.search);q.delete("lang");return `${root}start.html?${q}`;})();
   head.innerHTML=ES?`<div class="testbar">Sitio de prueba. Todas las personas, frases, dibujos y fotos son inventados, y nada está a la venta todavía. <b lang="en">Spanish text not yet checked by a native speaker.</b></div>
-  <div class="offerbar">${HI?`<b>${HI.es}.</b> $10 menos en cada libro extra.`:"<b>$10 menos en cada libro extra.</b>"}<span class="ob-more"> Uno para mamá, otro para la abuela. Sin código.</span></div>
+  <div class="offerbar">${SALE?`<b>${SALE.es}: ${SALE.pct}% menos en casi todos los libros hasta el ${SALE.hasta}.</b>`:HI?`<b>${HI.es}.</b> $10 menos en cada libro extra.`:"<b>$10 menos en cada libro extra.</b>"}<span class="ob-more"> ${SALE?"Y $10 menos en cada libro extra":"Uno para mamá, otro para la abuela"}. Sin código.</span></div>
   <header class="site-head"><div class="wrap">${burger()}<a class="brand" href="${root}es.html">${logo}${logoWord}</a>
   <nav class="nav" aria-label="Menú"><a href="${root}es.html#libros">Todos los libros</a><a class="nav-hide" href="${root}es.html#como">Cómo funciona</a><a class="lang-sw" href="${enUrl}" lang="en" hreflang="en">English</a></nav><a class="nav-cta" href="${root}es.html#libros">Empieza<span class="cta-more"> tu libro</span></a>${icons()}</div></header>`:`<div class="testbar">Test site.<span class="ob-more"> Every person, quote, drawing and photo here is made up, and nothing is for sale yet.</span><span class="ob-short"> Nothing is for sale yet.</span></div>
-  <div class="offerbar">${HI?`<b>${HI.hi}.</b> ${OFFER}.`:`<b>${OFFER}.</b>`}<span class="ob-more"> One for Mom, one for Grandma, no hurt feelings. No code needed.</span></div>
+  <div class="offerbar">${SALE?`<b>${SALE.name}: ${SALE.pct}% off most books through ${SALE.until}.</b>`:HI?`<b>${HI.hi}.</b> ${OFFER}.`:`<b>${OFFER}.</b>`}<span class="ob-more"> ${SALE?`${OFFER}, too`:"One for Mom, one for Grandma, no hurt feelings"}. No code needed.</span></div>
   <header class="site-head"><div class="wrap">${burger()}<a class="brand" href="${root}index.html">${logo}${logoWord}</a>
   <nav class="nav" aria-label="Main">${menu()}</nav><a class="nav-cta" href="${root}choose.html">Start<span class="cta-more"> your book</span></a>${icons()}</div></header>`;
   head.insertAdjacentHTML("beforeend",side());document.body.prepend(...head.childNodes);menuWork();sideWork();
@@ -806,7 +808,7 @@ const oneIn=g=>!!(g&&g.mustPics&&window.HHPhotos&&!window.HHPrintRun&&HHPhotos.g
 const spotFull=(g,k,o)=>{const s=(g&&g.spots||[]).find(x=>x.k===k)||{};return !!(window.HHPhotos&&HHPhotos.get(k))||!window.HHPrintRun&&!oneIn(g)&&(!s.over||!!o&&egOn(g,s,o));};
 const layOn=(l,p,base,o,g)=>!l?"":l.map(t=>{const m=/^(\S+) (-?[\d.]+) ([\d.]+) ([\d.]+)(?: ([\d.]+))?(-)?(?:([?!])(\w+))?$/.exec(fill(t,o)),W=p.wide?2:1;if(!m)return "";const x=+m[2],w=+m[4];if(m[7]&&spotFull(g,m[8],o)!==(m[7]==="?"))return "";
   /* a loose child: "kid-wave 45 65 30" = the middle of the head, the soles, how tall. g.kidp = the numbers of each pose (piece() in tools/print/kid.py) */
-  if(/^kid-/.test(m[1])&&g&&g.kidp){const n=m[1].slice(4),k=g.kidp[n];if(!k)return "";const h=w/(1-2*k.foot/100),left=x-h*(k.kid[0]+k.kid[2])/200,wd=h*k.asp;if(p.wide&&(p.wide==="l"?left>=100:left+wd<=100))return "";const q=kidLay(g,{img:`kid-${n}`,kid:k.kid,kidTop:k.kidTop,asp:k.asp,hdAt:p.hdAt},base,o);
+  if(/^kid-/.test(m[1])&&g&&g.kidp){const n=m[1].slice(4),k=g.kidp[n];if(!k)return "";const h=w/(1-2*k.foot/100),left=x-h*(k.kid[0]+k.kid[2])/200,wd=h*k.asp;if(p.wide&&(p.wide==="l"?left>=100:left+wd<=100))return "";const q=kidLay(g,{img:`kid-${n}`,kid:[...k.kid,+(((p.kidMax||3.2)-(+m[3]+h*k.foot/100-h))/h*100).toFixed(2)],kidTop:k.kidTop,asp:k.asp,hdAt:p.hdAt},base,o);
     return `<div class="lay kd-pc" style="left:${(left/W).toFixed(2)}%;bottom:${(100-m[3]-h*k.foot/100).toFixed(2)}%;width:${(wd/W).toFixed(2)}%;height:${h.toFixed(2)}%">${k.back||k.noBk?"":k.kidBk&&q[3]?k.kidBk.split(";").map(c=>`<div class="kd-bkw" style="clip-path:polygon(${c})">${q[3]}</div>`).join(""):q[3]||""}${k.clip.split(";").map(c=>`<div class="kd-clip" style="clip-path:polygon(${c})">${q[0]}</div>`).join("")}<img class="kd-body" src="${base}kid-${n}.webp" alt="">${k.back?"":q[1]}${q[2]||""}</div>`;}/* back:true = seen from behind, no head is laid on */
   if(p.wide&&(p.wide==="l"?x>=100:x+w<=100))return "";if(m[1]==="t-paper"&&o.Kid&&longName(o.Kid)){const big=w===20,bw=big?62:52;return `<img class="lay lay-on" src="${base}t-pencil.webp" alt="" decoding="async" style="left:${x/W}%;bottom:${+(100-m[3]).toFixed(2)}%;width:${w/W}%;height:${m[5]}%;object-fit:contain;object-position:bottom">`+banner(o.Kid,x+(big?5:6),+m[3]+(big?14:11.5),bw,W,base);}
   return `<img class="lay lay-on" src="${base}${m[1]}.webp" alt="" decoding="async" style="left:${x/W}%;bottom:${+(100-m[3]).toFixed(2)}%;width:${w/W}%${m[5]?`;height:${m[5]}%;object-fit:contain;object-position:bottom`:""}${m[6]?";transform:scaleX(-1)":""}${/^win-.*-fr$/.test(m[1])?";z-index:1":""}">${m[1]==="t-paper"&&o.Kid?scroll(o.Kid,`left:${x/W}%;bottom:${+(100-m[3]).toFixed(2)}%;width:${w/W}%;height:${m[5]}%`):""}`;}).join("");
@@ -847,7 +849,7 @@ const kidTone=d=>{const own=d&&skinPick();if(own)return Object.assign({},d,{lit:
 const bare=()=>{const c=skinPick();return c?`rgb(${c.join()})`:"#e9bb95";};/* before there is a photo */
 const kidSkin=(d,b,W)=>{const t=d&&d.tone||bare();if(!d||!d.neck)return `background:${t}`;const n=k=>`rgb(${d.neck.map(v=>Math.round(v*k)).join()})`,w=b[2]-b[0],h=b[3]-b[1];return `background:radial-gradient(ellipse ${(w*.62/W).toFixed(2)}% ${(h*.3).toFixed(2)}% at ${((b[0]+b[2])/2/W).toFixed(2)}% ${(b[3]+h*.05).toFixed(2)}%,${n(.7)} 12%,${n(.88)} 48%,${t} 100%)`;};
 const kidSpot=(d,b,W)=>{const e=b[3]-b[1],mid=(b[0]+b[2])/2,k=b[4]||1.42;if(!d||!d.src){const h=e*k*1.02,w=h/1.26;return `left:${((mid-w/2)/W).toFixed(2)}%;top:${(b[3]+e*.05-h).toFixed(2)}%;width:${(w/W).toFixed(2)}%;height:${h.toFixed(2)}%`;}
-  const up=d.up||1;/* long hair hangs below the chin: only the head itself is measured */let h=e*k*Math.min(1.4,.88*d.tall*up)/up;h*=Math.min(1,e*k*1.24/(h*d.r));/* on a cover a tall head ends below the title or inside its frame: b[5], in hundredths of the page */if(b[5])h=Math.min(h,(b[3]+e*.07-b[5])/d.chin);const w=h*d.r;return `left:${((mid-w*d.mid)/W).toFixed(2)}%;top:${(b[3]+e*.07-h*d.chin).toFixed(2)}%;width:${(w/W).toFixed(2)}%;height:${h.toFixed(2)}%`;};
+  const up=d.up||1;/* long hair hangs below the chin: only the head itself is measured */let h=e*k*Math.min(1.4,.88*d.tall*up)/up;h*=Math.min(1,e*k*1.24/(h*d.r));/* a tall head ends below the title, the words or the page's edge: b[5], in hundredths of the page or the pose (kidLay, layOn) */if(b.length>5)h=Math.min(h,(b[3]+e*.07-b[5])/d.chin);const w=h*d.r;return `left:${((mid-w*d.mid)/W).toFixed(2)}%;top:${(b[3]+e*.07-h*d.chin).toFixed(2)}%;width:${(w/W).toFixed(2)}%;height:${h.toFixed(2)}%`;};
 /* arms that are up lie over long hair. A bit of hair that comes out below the sleeve and no longer hangs together with the head looked like a curl in the armpit: it is cut off. Gives a clip for the head */
 function kidTrim(d,b,W,path){if(!d||!d.map||!path)return "";const R=d.map.split("|"),h=R.length,w=R[0].length,n=w*h,on=new Uint8Array(n),up=new Uint8Array(n),[l,t,cw,ch]=kidSpot(d,b,W).match(/-?[\d.]+(?=%)/g).map(Number),
   loops=path.split("M").slice(1).map(q=>q.replace("Z","").split("L").map(v=>v.trim().split(/\s+/).map(Number)));
@@ -863,7 +865,8 @@ function kidTrim(d,b,W,path){if(!d||!d.map||!path)return "";const R=d.map.split(
   if(!fall&&!off.some(v=>v))return "";const cut=Uint8Array.from(off,(v,i)=>v||!(on[i]&&around(i,1,j=>head[j]))&&around(i,2,j=>off[j])?1:0),is=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&cut[y*w+x];
   /* one line around each piece, no squares side by side: their seams showed in print */
   const go={},add=(a,b)=>(go[a]=go[a]||[]).push(b);for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(is(x,y)){if(!is(x,y-1))add([x,y],[x+1,y]);if(!is(x+1,y))add([x+1,y],[x+1,y+1]);if(!is(x,y+1))add([x+1,y+1],[x,y+1]);if(!is(x-1,y))add([x,y+1],[x,y]);}
-  let o="M0 0H1V1H0Z";for(const k of Object.keys(go))while(go[k].length){let v=go[k].pop();o+=`M${k.split(",").map((q,i)=>(q/(i?h:w)).toFixed(4)).join(" ")}`;while(String(v)!==k){o+=`L${(v[0]/w).toFixed(4)} ${(v[1]/h).toFixed(4)}`;v=go[v].pop();}o+="Z";}
+  let o="M0 0H1V1H0Z";for(const k of Object.keys(go))while(go[k].length){let v=go[k].pop(),q=[k.split(",").map(Number)];while(String(v)!==k){q.push(v);v=go[v].pop();}
+    /* the little squares of the map looked like dark steps at the collar: the line is rounded off */for(let r=0;r<4&&q.length>8;r++)q=q.map((v,i)=>{const a=q[(i||q.length)-1],c=q[(i+1)%q.length];return [(a[0]+2*v[0]+c[0])/4,(a[1]+2*v[1]+c[1])/4];});o+=`M${q.map(v=>`${(v[0]/w).toFixed(4)} ${(v[1]/h).toFixed(4)}`).join("L")}Z`;}
   const id="kdt"+ ++kdN;return ` style="clip-path:url(#${id})"><svg class="kd-cut" width="0" height="0" aria-hidden="true">${fall?`<clipPath id="${id}b" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" d="M-1 -1H2V3H-1Z${fall}"/></clipPath>`:""}<clipPath id="${id}" clipPathUnits="objectBoundingBox"${fall?` clip-path="url(#${id}b)"`:""}><path clip-rule="evenodd" d="${o}"/></clipPath></svg`;}
 let kdN=0;
 /* a slim jaw leaves a gap between chin and collar where the wall showed: a bit of neck lies behind the head, in the lower end of the drawn egg */
@@ -874,7 +877,7 @@ const kidFill=(d,b,W,path)=>{const [l,t,cw,ch]=kidSpot(d,b,W).match(/-?[\d.]+(?=
 /* low:true: the lock behind the raised arm hangs a little lower, so it comes out below the sleeve and not only as a tip */
 const kidBack=(d,b,W,path,low)=>d&&d.rim?`<img src="${d.rim}" alt="">`:d&&d.src&&kidTrim(d,b,W,path)?`${low&&d.up?`<img src="${d.src}" alt="">`:""}<img src="${d.src}" alt=""${low&&d.up?` style="clip-path:inset(${(100*d.chin).toFixed(1)}% -20% -20% -20%);transform-origin:50% ${(100*d.chin).toFixed(1)}%;transform:scaleY(1.45)"`:""}>`:"";
 const KDEGG=`<svg viewBox="0 0 100 126" aria-hidden="true"><path class="e" d="M50 3C76 3 97 36 97 70c0 32-21 53-47 53S3 102 3 70C3 36 24 3 50 3Z"/><g class="c"><path d="M30 52h9l5-8h12l5 8h9a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V58a6 6 0 0 1 6-6Z"/><path class="p" d="M50 59v20M40 69h20"/></g></svg>`;
-function kidLay(g,p,base,o){if(!p.kid||p.kidFor&&(o||{})[p.kidFor[0]]!==p.kidFor[1])return ["",""];window.HHLine=g.sticker?"sticker":true;window.HHNeck=g.slim===true?.105:g.slim||0;window.HHRound=!!g.round;window.HHHigh=!!g.high;/* heads.js: an ink line around the head, like around everything drawn */const d=kidFace(g,base,p.hdAt),W=p.asp||(p.wide?2:1),b=p.kid,on=p.hdAt===undefined?"":p.hdAt,at=`data-kd="${b.join()}|${W}" data-on="${on}"`,pr=!!window.HHPrintRun;if(d&&d.wait)kidLater();
+function kidLay(g,p,base,o){if(!p.kid||p.kidFor&&(o||{})[p.kidFor[0]]!==p.kidFor[1])return ["",""];window.HHLine=g.sticker?"sticker":true;window.HHNeck=g.slim===true?.105:g.slim||0;window.HHRound=!!g.round;window.HHHigh=!!g.high;/* heads.js: an ink line around the head, like around everything drawn */const d=kidFace(g,base,p.hdAt),W=p.asp||(p.wide?2:1),b=p.kid.length>5?p.kid:[...p.kid.slice(0,4),p.kid[4]||1.42,p.kidMax||3.2],on=p.hdAt===undefined?"":p.hdAt,at=`data-kd="${b.join()}|${W}" data-on="${on}"`,pr=!!window.HHPrintRun;if(d&&d.wait)kidLater();
   const inn=d&&d.src?kidFill(d,b,W,p.kidTop):KDEGG,cls=`kd-hd${p.kidUnder?" kd-under":""}${d&&d.src?"":" kd-open"}${d&&d.wait?" wait":""}`,st=`style="${kidSpot(d,b,W)}"`;
   /* the other half of a wide picture: only the skin, the head is across the fold */
   if(p.wide&&(p.wide==="l"?b[0]>=100:b[2]<=100))return [`<i class="kd-skin" ${d&&d.wait?at:""} style="${kidSkin(d,b,W)}"></i>`,""];
@@ -999,7 +1002,7 @@ const isReady=g=>!!(g.sample&&g.sample.night),takesPhotos=g=>isReady(g)?photoSpo
  /* a birthday book is made for one age, and that is the first thing to know about it (Jian, Dec 28) */
  photoTag=g=>turning(g)?turnTag(g):g.gift?giftTag:takesPhotos(g)?`<span class="badge">Add your photos</span>`:"";
 window.HHReady={isReady,takesPhotos,shelfName:id=>(SHELVES.find(x=>x.id===id)||{}).name,shelf:id=>{const s=SHELVES.find(x=>x.id===id);return s?onShelf(s).map(g=>g.id):[];}};
-function card(g){return `<a class="card" href="${root}gifts/${g.id}.html" data-tags="${g.tags.join(" ")} ${isReady(g)?"ready":"made"}"><div class="art">${photoTag(g)}${pic(g)}</div><div class="body"><span class="for">${esc(g.gift||g.forLine)}</span><h3>${esc(g.name)}</h3><p>${esc(g.tagline)}</p><span class="price">${money(g.price)} <small>${GROUP(g)?splitCard(g):"$10 off a second book"}</small></span><span class="card-cta">Personalize</span></div></a>`;}
+function card(g){return `<a class="card" href="${root}gifts/${g.id}.html" data-tags="${g.tags.join(" ")} ${isReady(g)?"ready":"made"}"><div class="art">${photoTag(g)}${pic(g)}</div><div class="body"><span class="for">${esc(g.gift||g.forLine)}</span><h3>${esc(g.name)}</h3><p>${esc(g.tagline)}</p><span class="price">${money(g.price)}${was(g)||` <small>${GROUP(g)?splitCard(g):"$10 off a second book"}</small>`}</span><span class="card-cta">Personalize</span></div></a>`;}
 /* Different books for the same person or moment (Jian, Dec 23: "there needs to be a couple books for each product"). Books with the same set in gifts.js show each other on their pages,
    each with its cover photo and its pick line, which says how it differs. The names already typed go along. Add the heading here. */
 const SETS={coach:"books for a coach",teacher:"books for a teacher",parents:"gifts for Mom or Dad",grandparents:"books for a grandparent",couples:"books for two people",baby:"books for a new baby",pets:"books about a pet",memory:"books to remember somebody by",graduation:"books for a graduation",birthday:"birthday books",group:"books from a whole group",trip:"books about a family trip",siblings:"books with every sibling's name",jobs:"books where your child has the job"},COUNTS=["","","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"];
@@ -1048,7 +1051,7 @@ const HOME_LINES={"same-age":"They started on the same day, so they're exactly t
   "loudest-no":"Their No gets away, and they have to bring it home.","best-loser":"There's room under the table for Grandpa, too.","night-shift":"Somebody has to stay awake all night. It doesn't have to be your child.","fridge-gallery":"A year of their drawings in one hardcover. You get your refrigerator back."};
 const agesOf=g=>g.fit&&g.fit.ages&&g.fit.ages[1]<=18?g.fit.ages:null;
 function shelfCard(g,ages,tag,badge){const a=ages&&agesOf(g);
-  return `<a class="s-card" href="${root}gifts/${g.id}.html"><div class="art">${badge||photoTag(g)}${pic(g)}</div>${a||tag||g.gift?`<span class="for">${tag||g.gift||`Ages ${a[0]} to ${a[1]}`}</span>`:""}<h3>${esc(g.name)}</h3><p>${esc(HOME_LINES[g.id]||g.pick||g.tagline)}</p><span class="price">${money(g.price)}</span></a>`;}
+  return `<a class="s-card" href="${root}gifts/${g.id}.html"><div class="art">${badge||photoTag(g)}${pic(g)}</div>${a||tag||g.gift?`<span class="for">${tag||g.gift||`Ages ${a[0]} to ${a[1]}`}</span>`:""}<h3>${esc(g.name)}</h3><p>${esc(HOME_LINES[g.id]||g.pick||g.tagline)}</p><span class="price">${money(g.price)}${was(g)}</span></a>`;}
 /* The birthday shelf asks for the age: big buttons for 0 to 10, where our books are, and under them a dial for everybody older (Jian, Dec 25 and 28). It ends at OLDEST. The books are in AGE_BOOKS above. Lines: [from this age on, a warm line, books of ours that fit]. */
 const AGE_LINES=[[0,"Just got here, and already runs the house."],[1,"One whole year. Knows about forty places to put a spoon."],[2,"Does it alone. Has two shoes on, and one of them is yours."],[3,"Has one more question."],
   [4,"Is a tiger until dinner."],[5,"Knows a joke. It isn't finished yet."],[6,"Has lost a tooth, or is working on it."],[7,"Knows the rules, and will explain them."],[8,"Has a collection. Please don't touch the collection."],[9,"Practicing for ten."],[10,"Two numbers. That's a big deal."],
@@ -1063,7 +1066,7 @@ const standIn=(g,n)=>n<=10&&g.fit.near&&n!==g.fit.ages[0]?`Made for 6. Works for
 const soonCard=n=>{const kid=n<=10,own=booksAt(n).filter(g=>!standIn(g,n)).length;if(!n||kid&&own)return "";
   return `<div class="s-soon"><h3>${kid?`The book for ${n} is coming`:`No book for ${n} yet`}</h3><p>${kid?"Every birthday from 1 to 10 has its own story. Tell us which age you want next.":own?"Want one that's only about this birthday? Tell us.":"Tell us you want one, and what they're like."}</p><button type="button" class="h-link" data-ask-age>Request a book</button></div>`;};
 /* the book made for this birthday, large, and said in words */
-const turnCard=(g,n)=>`<a class="s-card s-turn" href="${root}gifts/${g.id}.html"><div class="art">${turnTag(g)}<img src="${root}assets/img/${g.id}-sm.webp" srcset="${root}assets/img/${g.id}-sm.webp 640w, ${root}assets/img/${g.id}.webp 1022w" sizes="(max-width:980px) 94vw, 620px" alt="${esc(g.photo||"")}" decoding="async"></div><h4>${esc(g.name)}</h4><p>${esc(g.pick||g.tagline)}</p><span class="s-go"><b class="btn">See the book</b><span class="price">${money(g.price)}</span></span></a>`;
+const turnCard=(g,n)=>`<a class="s-card s-turn" href="${root}gifts/${g.id}.html"><div class="art">${turnTag(g)}<img src="${root}assets/img/${g.id}-sm.webp" srcset="${root}assets/img/${g.id}-sm.webp 640w, ${root}assets/img/${g.id}.webp 1022w" sizes="(max-width:980px) 94vw, 620px" alt="${esc(g.photo||"")}" decoding="async"></div><h4>${esc(g.name)}</h4><p>${esc(g.pick||g.tagline)}</p><span class="s-go"><b class="btn">See the book</b><span class="price">${money(g.price)}${was(g)}</span></span></a>`;
 const turnHead=n=>n===0?"Books for a new baby":booksAt(n).some(g=>turning(g)===n)?`The birthday book for turning ${n}`:booksAt(n).length?`Books that fit somebody turning ${n}`:"";
 /* no book for this: say so and take the request right there (Jian, Dec 26). It says "sent" only after the shop took it. about() = {subject, got} of the message. Used for a birthday and for a sport. */
 const noBook=n=>n!==null&&n>0&&!(n<=10&&booksAt(n).some(g=>!standIn(g,n)));
@@ -1163,7 +1166,7 @@ function esHome(){
   if(document.body.dataset.page!=="es-home"||!ES)return;
   const grid=document.getElementById("grid");
   /* a book shows here once it has Spanish text */
-  grid.innerHTML=G.filter(g0=>HHEs.gifts[g0.id]).map(g0=>{const g=esGift(g0);return `<a class="card" href="${esStartUrl(g0)}" data-tags="${g0.tags.join(" ")}"><div class="art">${pic(g0)}</div><div class="body"><span class="for">${esc(g.forLine)}</span><h3>${esc(g.name)}</h3><p>${esc(g.tagline)}</p><span class="price">${money(g0.price)} <small>$10 menos en el 2.º libro</small>${bedOk(g0)?` <small class="bed-tag">Edición para dormir gratis</small>`:""}</span><span class="card-cta">Personalizar</span></div></a>`;}).join("");
+  grid.innerHTML=G.filter(g0=>HHEs.gifts[g0.id]).map(g0=>{const g=esGift(g0);return `<a class="card" href="${esStartUrl(g0)}" data-tags="${g0.tags.join(" ")}"><div class="art">${pic(g0)}</div><div class="body"><span class="for">${esc(g.forLine)}</span><h3>${esc(g.name)}</h3><p>${esc(g.tagline)}</p><span class="price">${money(g0.price)}${was(g0)||" <small>$10 menos en el 2.º libro</small>"}${bedOk(g0)?` <small class="bed-tag">Edición para dormir gratis</small>`:""}</span><span class="card-cta">Personalizar</span></div></a>`;}).join("");
   const q=document.getElementById("quote-art");if(q)q.innerHTML=img("fridge-gallery","Un refri lleno de dibujos de niños, con un libro de pasta dura abierto con los mismos dibujos en la mesa");
   const chips=document.querySelectorAll("#libros .chips button");
   chips.forEach(c=>c.addEventListener("click",()=>{chips.forEach(x=>x.setAttribute("aria-pressed",x===c));const t=c.dataset.tag;
@@ -1223,15 +1226,16 @@ function fieldHtml0(f,val,id){
 }
 /* Heirloom edition: navy linen hardcover, gold foil on the spine, printed dust jacket, 8.5 x 11 in. Lulu: $22.15 vs $17.85 standard (Nov 23). */
 const HEIR=54.99;
-const heirOk=g=>g.price===39.99&&(!SHOP||SHOP.heirloom);
-/* Shipping is $6.90 an order (Jian, Dec 26). Free from $69: any two books ($39.99 + $29.99 = $69.98) every $69.99 book, and a $39.90 team book with one family copy ($69.89) ship free. One $39.90, $39.99 or $54.99 book pays $6.90. */
+const heirOk=g=>(g.was||g.price)===47.99&&(!SHOP||SHOP.heirloom);
+/* Shipping is $6.90 an order (Jian, Dec 26). Free from $69: any two books ($47.99 + $37.99 = $85.98), every $69.99 book, and a $39.90 team book with one family copy ($69.89) ship free. One $39.90, $47.99 or $54.99 book pays $6.90. */
 const SHIP=6.90,FREE_AT=69;
 /* an extra copy to a second address: one more box, the same rate, also when the order ships free (Jian, Dec 26) */
 const SHIP2=SHIP;
-const shipFee=sub=>sub>=FREE_AT?0:SHIP;
+/* in a sale, free shipping still goes by the regular price */
+const freeAt=SALE?FREE_AT*(1-SALE.pct/100):FREE_AT,shipFee=sub=>sub>=freeAt?0:SHIP;
 /* under the big price on a book's page: only the free shipping offer (Jian, Dec 25). The shipping cost itself shows at checkout and on help.html. */
 const shipLine=sub=>shipFee(sub)?`Free shipping on orders of ${money(FREE_AT)} or more.`:"Shipping is free.";
-function shipBarHtml(sub,g){const left=+(FREE_AT-sub).toFixed(2),pct=Math.min(100,sub/FREE_AT*100);
+function shipBarHtml(sub,g){const left=+(freeAt-sub).toFixed(2),pct=Math.min(100,sub/freeAt*100);
   return `<div class="shipbar${left<=0?" done":""}" role="status"><div class="sb-track" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></div><p>${left<=0?`<b>Free shipping.</b> Your order is ${money(sub)}.`:`<b>You're ${money(left)} away from free shipping.</b> ${g&&addOn(g)>=left?`Add a second book for ${money(addOn(g))} and the whole order ships free.`:""}`}</p></div>`;}
 /* Add 8 more pages: Lulu charges about $1.72 more for 40 pages than 32 (premium color hardcover, 8.5 x 8.5), so most of the $9 is kept. */
 const MORE=9;
@@ -1357,7 +1361,7 @@ function editionHtml(g,ed){
    ${row("classic","Classic hardcover","8¼ × 8¼ in with a printed cover.",money(g.price))}
    ${row("heirloom","Heirloom edition","Navy linen cover with the title and their name in gold foil on the spine, and a dust jacket with their name on the front. Larger 8.5 × 11 in pages.",money(HEIR),`<span class="linen" aria-hidden="true"><i></i></span>`)}`;
 }
-/* Family Pack: any three books, the first at full price and the other two $10 off each. Three $39.99 books = $99.97, ships free. */
+/* Family Pack: any three books, the first at full price and the other two $10 off each. Three $47.99 books = $123.97, ships free. */
 const PACK_N=3;
 const packTotal=gs=>{const p=gs.map(g=>g.price).sort((a,b)=>b-a);return p.reduce((s,x,i)=>s+(i===0?x:x-C.EXTRA_OFF),0);};
 function packBanner(g){
@@ -1522,7 +1526,7 @@ function valentines(){
    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#vday-gifts">Pick a Valentine</a><a class="btn ghost" href="choose.html?occ=valentines">Help me choose</a></div></div>
    <figure class="p-photo" style="margin:0">${img("two-sides","A couple on the sofa with tea, looking through a book with a photo of the two of them on a date")}</figure></section>
   <section class="stack-lg" id="vday-gifts"><div class="stack"><h2>Four Valentines</h2><p class="notice">One from the kids, and three for the two of you, once the kids are asleep.</p></div>
-   <div class="cards vday-grid">${gs.map(({g,who,line})=>`<a class="card" href="${giftUrl(g,null,null)}"><div class="art">${img(g.id,g.photo,"",true)}</div><div class="body"><span class="for">${who}</span><h3>${esc(g.name)}</h3><p>${esc(line)}</p><span class="price">${money(g.price)} <small>$10 off a second book</small></span></div></a>`).join("")}</div>
+   <div class="cards vday-grid">${gs.map(({g,who,line})=>`<a class="card" href="${giftUrl(g,null,null)}"><div class="art">${img(g.id,g.photo,"",true)}</div><div class="body"><span class="for">${who}</span><h3>${esc(g.name)}</h3><p>${esc(line)}</p><span class="price">${money(g.price)}${was(g)||" <small>$10 off a second book</small>"}</span></div></a>`).join("")}</div>
    <div class="cta-band"><div class="stack"><h2>Any two: ${money(pairTotal(gs[0].g))}</h2><p>The kids' book for Mom or Dad, and one for the two of you. The second book is $10 off, and the pair ships free.</p></div><a class="btn" href="${giftUrl(gs[0].g,null,null)}">Start with the kids' book</a></div></section>
   ${shopHas("voice")?`<section class="stack-lg"><h2>Add their voice for $9</h2><div class="vday-voice"><figure class="voice-qr">${qrSvg(11)}</figure><p>A code printed inside the cover. Scan it with any phone and hear your child say "Happy Valentine's Day, Mom", or the two of you reading your answers out loud. Add it on the gift's page.</p></div></section>`:""}
   <section class="stack"><h2>Start early</h2><p>Every book needs a few days for your answers, a few for us to make it, then printing and the mail. Flowers are faster, but you know how flowers end.</p></section></div>`;
@@ -1570,7 +1574,7 @@ function party(){
    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#party-books">Pick a book</a></div></div>
    <figure class="p-photo" style="margin:0">${img("illustrator",(gs.find(x=>x.g.id==="illustrator")||gs[0]).g.photo)}</figure></section>
   <section class="stack-lg" id="party-books"><div class="stack"><h2>What you need to know is under each book</h2></div>
-   <div class="cards vday-grid">${gs.map(({g,age,line,ask})=>`<a class="card" href="${giftUrl(g,null,null)}"><div class="art">${img(g.id,g.photo,"",true)}</div><div class="body"><span class="for">${age}</span><h3>${esc(g.name)}</h3><p>${esc(line)}</p><p class="pg-ask">${esc(ask)}</p><span class="price">${money(g.price)} <small>$10 off a second book</small></span></div></a>`).join("")}</div></section>
+   <div class="cards vday-grid">${gs.map(({g,age,line,ask})=>`<a class="card" href="${giftUrl(g,null,null)}"><div class="art">${img(g.id,g.photo,"",true)}</div><div class="body"><span class="for">${age}</span><h3>${esc(g.name)}</h3><p>${esc(line)}</p><p class="pg-ask">${esc(ask)}</p><span class="price">${money(g.price)}${was(g)||" <small>$10 off a second book</small>"}</span></div></a>`).join("")}</div></section>
   <section class="stack-lg"><div class="party-two"><div class="stack"><h2>Go in on it together</h2><p>Two or three families can share one gift. Every book's page splits the price and writes the message for the group chat. Look for "Split it with others".</p></div>
    <div class="stack"><h2>If the party comes first</h2><p>Every order comes with a free card to print at home. It says a book made just for them is on its way.</p><p><a class="h-link" href="${revealUrl(gs[0].g,{})}">See the card</a></p></div>
    <div class="stack"><h2>Know them well?</h2><p>A niece, a godchild, a best friend's kid: tell us a little more and see every book that fits.</p><p><a class="h-link" href="choose.html">Help me choose</a></p></div></div></section></div>`;
@@ -1799,7 +1803,7 @@ const tableKind=(()=>{const n=navigator,u=n.userAgent,ios=/iPad|iPhone|iPod/.tes
   return /Android/.test(u)&&!/Firefox|OculusBrowser|; wv\)/.test(u)?"android":"";})();
 const onTable=g=>!!tableKind&&TABLE.includes(g.id);
 document.addEventListener("click",e=>{if(!e.target.closest("[data-table]"))return;const id=document.body.dataset.gift,g=G.find(x=>x.id===id);if(!g)return;
-  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=01010306`,location.href).href,a=document.createElement("a");
+  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=01010847`,location.href).href,a=document.createElement("a");
   if(tableKind==="ios"){/* the picture inside the link is what makes Safari open the viewer at once; the size stays the book's own */a.rel="ar";a.href=file("usdz")+"#allowsContentScaling=0";a.append(document.createElement("img"));}
   else a.href=`intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(file("glb"))}&mode=ar_preferred&resizable=false&title=${encodeURIComponent(g.name)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href.split("#")[0]+"#size")};end;`;
   a.style.display="none";document.body.append(a);a.click();setTimeout(()=>a.remove(),2000);});
@@ -1809,7 +1813,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=01010306`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=01010847`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }
@@ -1828,7 +1832,7 @@ function gift(){
   const main=document.getElementById("app");
   main.innerHTML=`<div class="wrap">
   <section class="p-hero"><div class="stack-lg">${qs.get("helper")==="1"?`<p class="hp-banner"><b>Secret helper:</b> every preview and email goes to you, never to ${esc(vars(g,given).Rel||"them")}.</p>`:""}${packBanner(g)}${qs.get("hint")==="1"?`<p class="hp-banner"><b>Someone dropped you a hint.</b> This is the book they'd love, with the names already in.</p>`:""}<div class="stack">${turning(g)?`<span class="turn-line">The birthday book for turning ${turning(g)}</span>`:g.gift?`<span class="turn-line">A Mother's Day or Father's Day gift</span><p class="gift-line">${esc(g.gift)}. Good for a birthday, too, or any other day.</p>`:`<span class="eyebrow">${esc(g.forLine)}</span>`}<h1>${esc(g.mix?plain(fill(g.sample.title,V(g,given))):g.name)}</h1><p class="lede">${esc(g.tagline)}</p></div>
-   <div><div class="price-big" id="price-big">${money(g.price)}</div><p class="notice" id="price-note">${esc(g.priceNote)}</p><p class="price-ship" id="price-ship">${shipLine(g.price)}</p></div>
+   <div><div class="price-big" id="price-big">${money(g.price)}</div><p class="notice" id="price-note">${esc(g.priceNote)}</p><p class="price-ship" id="price-ship">${shipLine(g.price)}</p>${g.was?`<p class="notice"><b>${SALE.name}, ${SALE.pct}% off through ${SALE.until}.</b> The regular price is ${money(g.was)}.</p>`:SHOP&&SHOP.first_off?`<p class="notice">$${SHOP.first_off/100} off your first order when you join our email list. You can join at checkout.</p>`:""}</div>
    ${GROUP(g)?`<a class="split-line" href="#chip"><span data-share="line">${splitLine(g,vars(g,given))}</span><em>Ask them to chip in</em></a>`:""}
    <ul class="p-benefits"><li class="one"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg><span>${g.bulk?`<b>Made for your ${g.set==="coach"?"team":"class"}</b> and nobody else`:"<b>One of a kind.</b> We don't print it until your names are in it"}</span></li>${PB_ICONS.map(([ic,t])=>`<li>${ic}<span>${t}</span></li>`).join("")}</ul>
    <div class="p-cta-row">${g.unborn?`<p class="p-early"><b>No photo needed yet.</b> You give a card at the shower. After the birth, the parents add the baby's name and photo, and we print the book.</p>`:""}<a class="btn lg block" id="start-btn" href="${startUrl(g,given,g.unborn?{ask:"1"}:null)}">${g.unborn?"Give it at the shower":"Personalize this book"}</a>

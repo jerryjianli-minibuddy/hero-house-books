@@ -57,6 +57,29 @@ Behind the icon in the header is `account.html`: sign in with Google, past order
 
 It is on once the Worker has two secrets, `GOOGLE_ID` and `GOOGLE_SECRET`. Until then the demo shop shows a pretend sign-in. In Google's console (Google Auth Platform > Clients > Web application) the redirect address is `<shop address>/api/account/back`, one line for the test shop and one for chimneybooks.com. The app asks only for `openid email profile`, which needs no review by Google. Google shows the support email to everybody who signs in, so it has to be hi@chimneybooks.com, never a private address. **Set both before `build.mjs live`**, or the icon leads to a page that says signing in isn't ready.
 
+## The email list and $10 off a first order
+
+Joining the email list takes `first_off` (config.json) off a first order: `src/first.js`, `pages/assets/first.js`, `migrations/0007_list.sql`. The box is on the home page (`build.mjs` puts it where the plain test site has its reminder box) and in the cart. Nobody types a code: the cart keeps one that is worked out from the email address, so joining works before the shop can send emails.
+
+- The order is paid under the address that joined: Stripe's page shows it and can't change it. An address that has paid for an order before is refused, also when it is written with dots or a +. Refunded orders don't count.
+- It comes off the dearest book, after the $10 for extra books. Free shipping goes by the price before it. Stripe's own code field is off for such an order.
+- `orders.html` > Email list has everybody who joined and a file with each person's own unsubscribe link (`leave.html`). By law every email to the list needs that link and the shop's postal address. Whoever unsubscribes is off the list at once and deleted after 30 days.
+
+## Sales and birthday codes
+
+The sales are `sales` in `config.json`, with first and last day, Pacific time. They start and end by themselves; to drop or move one, change its line. `sale_from` is the lowest price a sale touches, so coach, class and farewell books stay out. Next year's sales need new lines.
+
+- One offer for each order, the one that takes off the most: the sale of the day, $10 off a first order, or a birthday code (`src/offers.js`, the same in `HHFirst.offers`). A code that wasn't used stays good. The $10 off extra books always counts.
+- Free shipping goes by the regular price. An order keeps the offer it was started with.
+- `pages/assets/sale.js` lowers the prices in `HHGifts` once, and `was` keeps the regular one, so every page shows the sale. No crossed-out prices.
+- See a sale early, in the demo shop only: `index.html?day=2027-04-13`. It stays until the tab closes or `?day=off`.
+- Birthday codes: who joins the list can name up to four birthday months. The daily job makes a code for this month and the next, `birthday_off` percent, once, until that month ends. They wait under `orders.html` > Email list, with a link that puts the code in the cart, until somebody says they were sent. Nothing is emailed by itself yet.
+- Keep sale days few: California (B&P 17501) wants the regular price to be the usual one in the last three months. `test/sales.mjs` stops at more than 15 sale days in any 90.
+
+Tests: `node test/sales.mjs`, and `CODE=<a code> node test/sales-browser.mjs /tmp/s` while dev runs.
+
+Tests for the email list: `node test/first.mjs`, and `node test/first-browser.mjs /tmp/f` while dev runs.
+
 ## A copy for another address
 
 With two or more copies of a book, the customer can send some of them to other addresses (`send` on the book, checked in `src/send.js`). Each address is one more box and one more shipping (`ship` in `config.json`), also when the order ships free; two books for the same address count once. The address is typed in our own cart, because Stripe's page asks for only one. It shows on the customer's order page and on `orders.html`, and `orders.mjs pull` writes `boxes.txt`: which copies go in which box. Order one shipment per box, and give `shipped` one tracking link for each. Extra addresses are deleted with the photos. Stripe Tax works out the tax from the buyer's address only: ask whoever does the taxes before `TAX` goes on.

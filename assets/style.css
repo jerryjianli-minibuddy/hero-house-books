@@ -1916,7 +1916,15 @@ body[data-page="start"] .hb .ws.eg{opacity:.62}
 .st-names .ours dd{color:var(--muted)}
 .st-names .todo dd{color:#a03a1c}
 .st-names .todo dd small{color:#a03a1c;font-weight:600}
-#st-go.wait{opacity:.62}
+/* what is still missing, above the button (site.js, missing) */
+#st-pick{border:2px solid #a03a1c}#st-pick h2{font-size:1.25rem}#st-pick[hidden]{display:none}
+.st-left{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.st-left button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:48px;padding:10px 14px;text-align:left;font:15px/1.4 var(--body);border:1px solid var(--line,#cfc8b8);border-radius:10px;background:none;color:inherit;cursor:pointer}
+.st-left button:hover,.st-left button:focus-visible{border-color:var(--accent)}
+.st-left span{min-width:0;overflow-wrap:anywhere}.st-left b{font-weight:600}.st-left small{display:block;font-size:13px;color:var(--muted)}
+.st-left i{flex:none;font-style:normal;font-weight:600;color:#a03a1c;text-decoration:underline;text-underline-offset:3px}
+.fld.need>span:first-child::after{content:"Needed";display:inline-block;margin-left:8px;font-size:12px;font-weight:600;color:#a03a1c}html[lang=es] .fld.need>span:first-child::after{content:"Falta"}
+.st-here{animation:st-here 2.4s ease-out;border-radius:10px}@keyframes st-here{0%,60%{box-shadow:0 0 0 4px #fff,0 0 0 7px #a03a1c}100%{box-shadow:0 0 0 4px #fff0,0 0 0 7px #a03a1c00}}
 .st-miss{margin:0;color:#a03a1c;font-weight:600}
 .st-miss:empty{display:none}
 .linkish{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}

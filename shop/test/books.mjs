@@ -58,8 +58,8 @@ async function order(id){
       for(const m of await p.locator('#st-names .fld-many').all())for(let z=0;z<24&&await m.isVisible()&&!/^That's/.test(await m.locator('.many-say').innerText());z++){const t=m.locator('.tapset button[aria-pressed="false"]').first();if(!await t.count())break;await t.click();}
       if(await p.locator('.ck').count())break;
       if(await p.locator('#st-ok').count())await p.locator('#st-ok').check({timeout:2500}).catch(()=>{});
-      for(let z=0;z<60;z++){const t=p.locator('#st-pick:visible button:not([data-st])').first();if(!await t.count())break;if(await t.getAttribute('data-ph')!==null)await put(t);else{await t.click();await dialog();}}
-      if(await p.locator('main [data-wk]:visible').count()&&(TEAM(id)||!await p.locator('#st-pick').count()))await team();
+      const asked=await p.locator('#st-pick [data-ph],#st-pick [data-ws]').count();for(let z=0;z<60;z++){const t=p.locator('#st-pick:visible button:not([data-st])').first();if(!await t.count())break;if(await t.getAttribute('data-ph')!==null)await put(t);else{await t.click();await dialog();}}
+      if(await p.locator('main [data-wk]:visible').count()&&(TEAM(id)||!asked))await team();
       /* My First Art Book: enough drawings to fill it */
       if(await p.locator('#st-art').count()&&!art){art=true;await p.locator('#st-art').setInputFiles(Array.from({length:21},()=>photo(++n)));await p.waitForTimeout(6000);await dialog();}
       const miss=await p.locator('#st-miss').innerText().catch(()=>'');await next();if(await cur()===step&&!await p.locator('.ck').count()&&round>2&&miss)throw new Error(`stops at "${step}": ${miss}`);

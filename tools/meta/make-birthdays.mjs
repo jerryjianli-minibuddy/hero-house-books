@@ -24,7 +24,8 @@ const row=({g,n})=>`<article class="bb" id="turning-${n}"><a class="bb-pic" href
 const main=`<main id="app"><div class="wrap">
 <section class="bb-top stack"><h1>Personalized birthday books for ages ${lo} to ${hi}</h1>
 <p class="lede">A different story for every birthday, about the year your child just had, with their name and face in it. One photo is enough. Cake is not included.</p>
-<nav class="bb-ages" aria-label="How old are they turning?"><b>How old are they turning?</b>${books.map(({n})=>`<a href="#turning-${n}" aria-label="Turning ${n}">${n}</a>`).join('')}</nav></section>
+<nav class="bb-ages" aria-label="How old are they turning?"><b>How old are they turning?</b>${books.map(({n})=>`<a href="#turning-${n}" aria-label="Turning ${n}">${n}</a>`).join('')}</nav>
+<p>Having a party? <a class="h-link" href="party-invitation.html">Make a free invitation with their face in it</a>. Afterward, there's <a class="h-link" href="party-thanks.html">a thank-you card</a>, too.</p></section>
 ${books.map(row).join('\n')}
 <section class="stack bb-how"><h2>How it works</h2><ol class="how"><li><b>Pick the age</b><span>The one they're turning. Nobody wants last year's number.</span></li><li><b>Add a name and one photo</b><span>And a few things about their year, mostly taps.</span></li><li><b>See every page</b><span>Free, before you pay. Change anything once for free.</span></li><li><b>We print it</b><span>A hardcover, ${esc(books[0].g.priceNote.split(', ')[1])}, made to order.</span></li></ol></section>
 <section class="stack bb-faq"><h2>Questions</h2><div class="faq">${faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('\n')}</div></section>

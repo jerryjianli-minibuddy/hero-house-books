@@ -5179,3 +5179,7 @@ window.HHGather={
  "crowd":{tip:"Looking at the camera, with all of their hair in the picture. A loud face is best.",more:[["The two of you","Any day this year. It goes over your message."],["Three good moments","A goal, a show, a big trip, a very long book.",3],["One from this week","Arms up if you can get them."]]},
  "true-kid":{tip:"Looking at you, with some room around them.",more:[["The two of you","Any day this year. It goes over your message."],["Three things that really happened","The high board, the tent, the dinner they made. Hard things count, too.",3],["One from this week","It fills a movie screen."]]}
 };
+/* A spot for the face at the last birthday, in the books for ages 2 to 10 (Jian approved it Dec 31, 2026). Always optional. lastYear() in site.js draws it on the page with the name, beside this year's photo. */
+window.HHGifts.forEach(g=>{const a=g.set==="birthday"&&g.fit&&g.fit.ages,m=window.HHGather[g.id];if(!a||a[0]!==a[1]||a[0]<2||!m)return;
+  g.spots.splice(1+g.spots.findIndex(s=>s.k==="ded"&&s.max),0,{k:"last",ratio:1,aim:"face",inch:1.95,name:"Their face last birthday",nameEs:"Su cara en el \u00faltimo cumplea\u00f1os",note:"It stands beside this year\u2019s face, under their name.",noteEs:"Va junto a la cara de este a\u00f1o, abajo de su nombre."});
+  m.more.splice(1+m.more.findIndex(x=>x[0]==="The two of you"),0,["Their last birthday",`The face from when they turned ${a[0]-1}. It goes beside this year\u2019s, under their name.`]);});

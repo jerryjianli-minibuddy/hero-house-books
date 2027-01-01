@@ -4,6 +4,7 @@
 import cfg from '../config.json';
 import {DAY,now,hmac} from './lib.js';
 import {price} from './price.js';
+import {offerOf} from './offers.js';
 import {boxes} from './send.js';
 import {taxRate} from './stripe.js';
 
@@ -30,7 +31,7 @@ export async function rateFor(env,to){
 
 /* what goes to Stripe, one line for each book, price and rate, and what each box carries */
 export async function plan(env,o){
-  const items=JSON.parse(o.items),{lines,away}=price(items,o.off||0),left=items.map((_,i)=>lines.filter(l=>l.i===i).sort((a,b)=>b.unit-a.unit).map(l=>({...l}))),out=[],bx=[];
+  const items=JSON.parse(o.items),{lines,away}=price(items,offerOf(o)),left=items.map((_,i)=>lines.filter(l=>l.i===i).sort((a,b)=>b.unit-a.unit).map(l=>({...l}))),out=[],bx=[];
   for(const b of boxes(o)){const r=await rateFor(env,b.to);let sum=0;
     for(const x of b.books)for(let n=x.n;n>0;){const l=left[x.at-1][0],k=Math.min(n,l.n);l.n-=k;n-=k;sum+=k*l.unit;if(!l.n)left[x.at-1].shift();
       const had=out.find(y=>y.i===l.i&&y.unit===l.unit&&y.name===l.name&&y.rate===r.rate&&y.place===r.place);if(had)had.n+=k;else out.push({i:l.i,name:l.name,unit:l.unit,n:k,...r});}

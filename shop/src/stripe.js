@@ -10,7 +10,7 @@ export const createSession=(env,o,{lines,away,to,email})=>call(env,'POST','check
   line_items:lines.map(l=>({quantity:l.n,price_data:{currency:'usd',unit_amount:l.unit,tax_behavior:'exclusive',product_data:{name:l.name,tax_code:BOOK}},...(l.tax?{tax_rates:[l.tax]}:{})})),
   phone_number_collection:{enabled:true},
   shipping_options:[{shipping_rate_data:{type:'fixed_amount',display_name:away?`Shipping, with ${away} extra ${away>1?'addresses':'address'}`:'Shipping in the United States',fixed_amount:{amount:o.shipping,currency:'usd'},tax_behavior:'exclusive'}}],
-  /* no second code on top of the $10 off for a first order */
+  /* no second code on top of a sale, a birthday code or the $10 off a first order */
   allow_promotion_codes:env.CODES==='on'&&!o.off
 },`${o.id}-${Math.floor(Date.now()/36e5)}`);
 export const taxRate=(env,pct,place)=>call(env,'POST','tax_rates',{display_name:'Sales tax',percentage:pct,inclusive:false,country:'US',state:'CA',jurisdiction:place.slice(0,50)});

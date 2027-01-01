@@ -39,6 +39,8 @@ const money=n=>"$"+(Math.round(n*100)%100?n.toFixed(2):String(Math.round(n)));
 /* every book after the first in an order is $10 off (Jian, Dec 24) */
 const addOn=g=>g.bulk?g.bulk[0][1]:g.price-C.EXTRA_OFF, pairTotal=g=>g.price+addOn(g);
 const OFFER="$10 off every extra book",HI=window.HHSeason&&HHSeason.hi?HHSeason:null; /* HI: the words of the holiday that is on, from season.js, or nothing */
+/* the sale of the day, only in the shop (shop/pages/assets/sale.js). g.price is the sale price then, and g.was the regular one. No crossed-out prices (Jian) */
+const SALE=SHOP&&SHOP.sale||null,was=g=>g.was?` <small>${L("regular","normal")} ${money(g.was)}</small>`:"";
 const label=(list,k)=>(list.find(x=>x[0]===k)||[,""])[1];
 
 /* ---------- names in samples ---------- */
@@ -693,10 +695,10 @@ function chrome(){
   const head=document.createElement("div");
   const enUrl=(()=>{if(document.body.dataset.page==="paper")return `${root}paper-anniversary.html`;if(document.body.dataset.page!=="start")return `${root}index.html`;const q=new URLSearchParams(location.search);q.delete("lang");return `${root}start.html?${q}`;})();
   head.innerHTML=ES?`<div class="testbar">Sitio de prueba. Todas las personas, frases, dibujos y fotos son inventados, y nada está a la venta todavía. <b lang="en">Spanish text not yet checked by a native speaker.</b></div>
-  <div class="offerbar">${HI?`<b>${HI.es}.</b> $10 menos en cada libro extra.`:"<b>$10 menos en cada libro extra.</b>"}<span class="ob-more"> Uno para mamá, otro para la abuela. Sin código.</span></div>
+  <div class="offerbar">${SALE?`<b>${SALE.es}: ${SALE.pct}% menos en casi todos los libros hasta el ${SALE.hasta}.</b>`:HI?`<b>${HI.es}.</b> $10 menos en cada libro extra.`:"<b>$10 menos en cada libro extra.</b>"}<span class="ob-more"> ${SALE?"Y $10 menos en cada libro extra":"Uno para mamá, otro para la abuela"}. Sin código.</span></div>
   <header class="site-head"><div class="wrap">${burger()}<a class="brand" href="${root}es.html">${logo}${logoWord}</a>
   <nav class="nav" aria-label="Menú"><a href="${root}es.html#libros">Todos los libros</a><a class="nav-hide" href="${root}es.html#como">Cómo funciona</a><a class="lang-sw" href="${enUrl}" lang="en" hreflang="en">English</a></nav><a class="nav-cta" href="${root}es.html#libros">Empieza<span class="cta-more"> tu libro</span></a>${icons()}</div></header>`:`<div class="testbar">Test site.<span class="ob-more"> Every person, quote, drawing and photo here is made up, and nothing is for sale yet.</span><span class="ob-short"> Nothing is for sale yet.</span></div>
-  <div class="offerbar">${HI?`<b>${HI.hi}.</b> ${OFFER}.`:`<b>${OFFER}.</b>`}<span class="ob-more"> One for Mom, one for Grandma, no hurt feelings. No code needed.</span></div>
+  <div class="offerbar">${SALE?`<b>${SALE.name}: ${SALE.pct}% off most books through ${SALE.until}.</b>`:HI?`<b>${HI.hi}.</b> ${OFFER}.`:`<b>${OFFER}.</b>`}<span class="ob-more"> ${SALE?`${OFFER}, too`:"One for Mom, one for Grandma, no hurt feelings"}. No code needed.</span></div>
   <header class="site-head"><div class="wrap">${burger()}<a class="brand" href="${root}index.html">${logo}${logoWord}</a>
   <nav class="nav" aria-label="Main">${menu()}</nav><a class="nav-cta" href="${root}choose.html">Start<span class="cta-more"> your book</span></a>${icons()}</div></header>`;
   head.insertAdjacentHTML("beforeend",side());document.body.prepend(...head.childNodes);menuWork();sideWork();
@@ -997,7 +999,7 @@ const isReady=g=>!!(g.sample&&g.sample.night),takesPhotos=g=>isReady(g)?photoSpo
  /* a birthday book is made for one age, and that is the first thing to know about it (Jian, Dec 28) */
  photoTag=g=>turning(g)?turnTag(g):g.gift?giftTag:takesPhotos(g)?`<span class="badge">Add your photos</span>`:"";
 window.HHReady={isReady,takesPhotos,shelfName:id=>(SHELVES.find(x=>x.id===id)||{}).name,shelf:id=>{const s=SHELVES.find(x=>x.id===id);return s?onShelf(s).map(g=>g.id):[];}};
-function card(g){return `<a class="card" href="${root}gifts/${g.id}.html" data-tags="${g.tags.join(" ")} ${isReady(g)?"ready":"made"}"><div class="art">${photoTag(g)}${pic(g)}</div><div class="body"><span class="for">${esc(g.gift||g.forLine)}</span><h3>${esc(g.name)}</h3><p>${esc(g.tagline)}</p><span class="price">${money(g.price)} <small>${GROUP(g)?splitCard(g):"$10 off a second book"}</small></span><span class="card-cta">Personalize</span></div></a>`;}
+function card(g){return `<a class="card" href="${root}gifts/${g.id}.html" data-tags="${g.tags.join(" ")} ${isReady(g)?"ready":"made"}"><div class="art">${photoTag(g)}${pic(g)}</div><div class="body"><span class="for">${esc(g.gift||g.forLine)}</span><h3>${esc(g.name)}</h3><p>${esc(g.tagline)}</p><span class="price">${money(g.price)}${was(g)||` <small>${GROUP(g)?splitCard(g):"$10 off a second book"}</small>`}</span><span class="card-cta">Personalize</span></div></a>`;}
 /* Different books for the same person or moment (Jian, Dec 23: "there needs to be a couple books for each product"). Books with the same set in gifts.js show each other on their pages,
    each with its cover photo and its pick line, which says how it differs. The names already typed go along. Add the heading here. */
 const SETS={coach:"books for a coach",teacher:"books for a teacher",parents:"gifts for Mom or Dad",grandparents:"books for a grandparent",couples:"books for two people",baby:"books for a new baby",pets:"books about a pet",memory:"books to remember somebody by",graduation:"books for a graduation",birthday:"birthday books",group:"books from a whole group",trip:"books about a family trip",siblings:"books with every sibling's name",jobs:"books where your child has the job"},COUNTS=["","","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"];
@@ -1046,7 +1048,7 @@ const HOME_LINES={"same-age":"They started on the same day, so they're exactly t
   "loudest-no":"Their No gets away, and they have to bring it home.","best-loser":"There's room under the table for Grandpa, too.","night-shift":"Somebody has to stay awake all night. It doesn't have to be your child.","fridge-gallery":"A year of their drawings in one hardcover. You get your refrigerator back."};
 const agesOf=g=>g.fit&&g.fit.ages&&g.fit.ages[1]<=18?g.fit.ages:null;
 function shelfCard(g,ages,tag,badge){const a=ages&&agesOf(g);
-  return `<a class="s-card" href="${root}gifts/${g.id}.html"><div class="art">${badge||photoTag(g)}${pic(g)}</div>${a||tag||g.gift?`<span class="for">${tag||g.gift||`Ages ${a[0]} to ${a[1]}`}</span>`:""}<h3>${esc(g.name)}</h3><p>${esc(HOME_LINES[g.id]||g.pick||g.tagline)}</p><span class="price">${money(g.price)}</span></a>`;}
+  return `<a class="s-card" href="${root}gifts/${g.id}.html"><div class="art">${badge||photoTag(g)}${pic(g)}</div>${a||tag||g.gift?`<span class="for">${tag||g.gift||`Ages ${a[0]} to ${a[1]}`}</span>`:""}<h3>${esc(g.name)}</h3><p>${esc(HOME_LINES[g.id]||g.pick||g.tagline)}</p><span class="price">${money(g.price)}${was(g)}</span></a>`;}
 /* The birthday shelf asks for the age: big buttons for 0 to 10, where our books are, and under them a dial for everybody older (Jian, Dec 25 and 28). It ends at OLDEST. The books are in AGE_BOOKS above. Lines: [from this age on, a warm line, books of ours that fit]. */
 const AGE_LINES=[[0,"Just got here, and already runs the house."],[1,"One whole year. Knows about forty places to put a spoon."],[2,"Does it alone. Has two shoes on, and one of them is yours."],[3,"Has one more question."],
   [4,"Is a tiger until dinner."],[5,"Knows a joke. It isn't finished yet."],[6,"Has lost a tooth, or is working on it."],[7,"Knows the rules, and will explain them."],[8,"Has a collection. Please don't touch the collection."],[9,"Practicing for ten."],[10,"Two numbers. That's a big deal."],
@@ -1061,7 +1063,7 @@ const standIn=(g,n)=>n<=10&&g.fit.near&&n!==g.fit.ages[0]?`Made for 6. Works for
 const soonCard=n=>{const kid=n<=10,own=booksAt(n).filter(g=>!standIn(g,n)).length;if(!n||kid&&own)return "";
   return `<div class="s-soon"><h3>${kid?`The book for ${n} is coming`:`No book for ${n} yet`}</h3><p>${kid?"Every birthday from 1 to 10 has its own story. Tell us which age you want next.":own?"Want one that's only about this birthday? Tell us.":"Tell us you want one, and what they're like."}</p><button type="button" class="h-link" data-ask-age>Request a book</button></div>`;};
 /* the book made for this birthday, large, and said in words */
-const turnCard=(g,n)=>`<a class="s-card s-turn" href="${root}gifts/${g.id}.html"><div class="art">${turnTag(g)}<img src="${root}assets/img/${g.id}-sm.webp" srcset="${root}assets/img/${g.id}-sm.webp 640w, ${root}assets/img/${g.id}.webp 1022w" sizes="(max-width:980px) 94vw, 620px" alt="${esc(g.photo||"")}" decoding="async"></div><h4>${esc(g.name)}</h4><p>${esc(g.pick||g.tagline)}</p><span class="s-go"><b class="btn">See the book</b><span class="price">${money(g.price)}</span></span></a>`;
+const turnCard=(g,n)=>`<a class="s-card s-turn" href="${root}gifts/${g.id}.html"><div class="art">${turnTag(g)}<img src="${root}assets/img/${g.id}-sm.webp" srcset="${root}assets/img/${g.id}-sm.webp 640w, ${root}assets/img/${g.id}.webp 1022w" sizes="(max-width:980px) 94vw, 620px" alt="${esc(g.photo||"")}" decoding="async"></div><h4>${esc(g.name)}</h4><p>${esc(g.pick||g.tagline)}</p><span class="s-go"><b class="btn">See the book</b><span class="price">${money(g.price)}${was(g)}</span></span></a>`;
 const turnHead=n=>n===0?"Books for a new baby":booksAt(n).some(g=>turning(g)===n)?`The birthday book for turning ${n}`:booksAt(n).length?`Books that fit somebody turning ${n}`:"";
 /* no book for this: say so and take the request right there (Jian, Dec 26). It says "sent" only after the shop took it. about() = {subject, got} of the message. Used for a birthday and for a sport. */
 const noBook=n=>n!==null&&n>0&&!(n<=10&&booksAt(n).some(g=>!standIn(g,n)));
@@ -1161,7 +1163,7 @@ function esHome(){
   if(document.body.dataset.page!=="es-home"||!ES)return;
   const grid=document.getElementById("grid");
   /* a book shows here once it has Spanish text */
-  grid.innerHTML=G.filter(g0=>HHEs.gifts[g0.id]).map(g0=>{const g=esGift(g0);return `<a class="card" href="${esStartUrl(g0)}" data-tags="${g0.tags.join(" ")}"><div class="art">${pic(g0)}</div><div class="body"><span class="for">${esc(g.forLine)}</span><h3>${esc(g.name)}</h3><p>${esc(g.tagline)}</p><span class="price">${money(g0.price)} <small>$10 menos en el 2.º libro</small>${bedOk(g0)?` <small class="bed-tag">Edición para dormir gratis</small>`:""}</span><span class="card-cta">Personalizar</span></div></a>`;}).join("");
+  grid.innerHTML=G.filter(g0=>HHEs.gifts[g0.id]).map(g0=>{const g=esGift(g0);return `<a class="card" href="${esStartUrl(g0)}" data-tags="${g0.tags.join(" ")}"><div class="art">${pic(g0)}</div><div class="body"><span class="for">${esc(g.forLine)}</span><h3>${esc(g.name)}</h3><p>${esc(g.tagline)}</p><span class="price">${money(g0.price)}${was(g0)||" <small>$10 menos en el 2.º libro</small>"}${bedOk(g0)?` <small class="bed-tag">Edición para dormir gratis</small>`:""}</span><span class="card-cta">Personalizar</span></div></a>`;}).join("");
   const q=document.getElementById("quote-art");if(q)q.innerHTML=img("fridge-gallery","Un refri lleno de dibujos de niños, con un libro de pasta dura abierto con los mismos dibujos en la mesa");
   const chips=document.querySelectorAll("#libros .chips button");
   chips.forEach(c=>c.addEventListener("click",()=>{chips.forEach(x=>x.setAttribute("aria-pressed",x===c));const t=c.dataset.tag;
@@ -1221,15 +1223,16 @@ function fieldHtml0(f,val,id){
 }
 /* Heirloom edition: navy linen hardcover, gold foil on the spine, printed dust jacket, 8.5 x 11 in. Lulu: $22.15 vs $17.85 standard (Nov 23). */
 const HEIR=54.99;
-const heirOk=g=>g.price===47.99&&(!SHOP||SHOP.heirloom);
+const heirOk=g=>(g.was||g.price)===47.99&&(!SHOP||SHOP.heirloom);
 /* Shipping is $6.90 an order (Jian, Dec 26). Free from $69: any two books ($47.99 + $37.99 = $85.98), every $69.99 book, and a $39.90 team book with one family copy ($69.89) ship free. One $39.90, $47.99 or $54.99 book pays $6.90. */
 const SHIP=6.90,FREE_AT=69;
 /* an extra copy to a second address: one more box, the same rate, also when the order ships free (Jian, Dec 26) */
 const SHIP2=SHIP;
-const shipFee=sub=>sub>=FREE_AT?0:SHIP;
+/* in a sale, free shipping still goes by the regular price */
+const freeAt=SALE?FREE_AT*(1-SALE.pct/100):FREE_AT,shipFee=sub=>sub>=freeAt?0:SHIP;
 /* under the big price on a book's page: only the free shipping offer (Jian, Dec 25). The shipping cost itself shows at checkout and on help.html. */
 const shipLine=sub=>shipFee(sub)?`Free shipping on orders of ${money(FREE_AT)} or more.`:"Shipping is free.";
-function shipBarHtml(sub,g){const left=+(FREE_AT-sub).toFixed(2),pct=Math.min(100,sub/FREE_AT*100);
+function shipBarHtml(sub,g){const left=+(freeAt-sub).toFixed(2),pct=Math.min(100,sub/freeAt*100);
   return `<div class="shipbar${left<=0?" done":""}" role="status"><div class="sb-track" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></div><p>${left<=0?`<b>Free shipping.</b> Your order is ${money(sub)}.`:`<b>You're ${money(left)} away from free shipping.</b> ${g&&addOn(g)>=left?`Add a second book for ${money(addOn(g))} and the whole order ships free.`:""}`}</p></div>`;}
 /* Add 8 more pages: Lulu charges about $1.72 more for 40 pages than 32 (premium color hardcover, 8.5 x 8.5), so most of the $9 is kept. */
 const MORE=9;
@@ -1520,7 +1523,7 @@ function valentines(){
    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#vday-gifts">Pick a Valentine</a><a class="btn ghost" href="choose.html?occ=valentines">Help me choose</a></div></div>
    <figure class="p-photo" style="margin:0">${img("two-sides","A couple on the sofa with tea, looking through a book with a photo of the two of them on a date")}</figure></section>
   <section class="stack-lg" id="vday-gifts"><div class="stack"><h2>Four Valentines</h2><p class="notice">One from the kids, and three for the two of you, once the kids are asleep.</p></div>
-   <div class="cards vday-grid">${gs.map(({g,who,line})=>`<a class="card" href="${giftUrl(g,null,null)}"><div class="art">${img(g.id,g.photo,"",true)}</div><div class="body"><span class="for">${who}</span><h3>${esc(g.name)}</h3><p>${esc(line)}</p><span class="price">${money(g.price)} <small>$10 off a second book</small></span></div></a>`).join("")}</div>
+   <div class="cards vday-grid">${gs.map(({g,who,line})=>`<a class="card" href="${giftUrl(g,null,null)}"><div class="art">${img(g.id,g.photo,"",true)}</div><div class="body"><span class="for">${who}</span><h3>${esc(g.name)}</h3><p>${esc(line)}</p><span class="price">${money(g.price)}${was(g)||" <small>$10 off a second book</small>"}</span></div></a>`).join("")}</div>
    <div class="cta-band"><div class="stack"><h2>Any two: ${money(pairTotal(gs[0].g))}</h2><p>The kids' book for Mom or Dad, and one for the two of you. The second book is $10 off, and the pair ships free.</p></div><a class="btn" href="${giftUrl(gs[0].g,null,null)}">Start with the kids' book</a></div></section>
   ${shopHas("voice")?`<section class="stack-lg"><h2>Add their voice for $9</h2><div class="vday-voice"><figure class="voice-qr">${qrSvg(11)}</figure><p>A code printed inside the cover. Scan it with any phone and hear your child say "Happy Valentine's Day, Mom", or the two of you reading your answers out loud. Add it on the gift's page.</p></div></section>`:""}
   <section class="stack"><h2>Start early</h2><p>Every book needs a few days for your answers, a few for us to make it, then printing and the mail. Flowers are faster, but you know how flowers end.</p></section></div>`;
@@ -1568,7 +1571,7 @@ function party(){
    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#party-books">Pick a book</a></div></div>
    <figure class="p-photo" style="margin:0">${img("illustrator",(gs.find(x=>x.g.id==="illustrator")||gs[0]).g.photo)}</figure></section>
   <section class="stack-lg" id="party-books"><div class="stack"><h2>What you need to know is under each book</h2></div>
-   <div class="cards vday-grid">${gs.map(({g,age,line,ask})=>`<a class="card" href="${giftUrl(g,null,null)}"><div class="art">${img(g.id,g.photo,"",true)}</div><div class="body"><span class="for">${age}</span><h3>${esc(g.name)}</h3><p>${esc(line)}</p><p class="pg-ask">${esc(ask)}</p><span class="price">${money(g.price)} <small>$10 off a second book</small></span></div></a>`).join("")}</div></section>
+   <div class="cards vday-grid">${gs.map(({g,age,line,ask})=>`<a class="card" href="${giftUrl(g,null,null)}"><div class="art">${img(g.id,g.photo,"",true)}</div><div class="body"><span class="for">${age}</span><h3>${esc(g.name)}</h3><p>${esc(line)}</p><p class="pg-ask">${esc(ask)}</p><span class="price">${money(g.price)}${was(g)||" <small>$10 off a second book</small>"}</span></div></a>`).join("")}</div></section>
   <section class="stack-lg"><div class="party-two"><div class="stack"><h2>Go in on it together</h2><p>Two or three families can share one gift. Every book's page splits the price and writes the message for the group chat. Look for "Split it with others".</p></div>
    <div class="stack"><h2>If the party comes first</h2><p>Every order comes with a free card to print at home. It says a book made just for them is on its way.</p><p><a class="h-link" href="${revealUrl(gs[0].g,{})}">See the card</a></p></div>
    <div class="stack"><h2>Know them well?</h2><p>A niece, a godchild, a best friend's kid: tell us a little more and see every book that fits.</p><p><a class="h-link" href="choose.html">Help me choose</a></p></div></div></section></div>`;
@@ -1826,7 +1829,7 @@ function gift(){
   const main=document.getElementById("app");
   main.innerHTML=`<div class="wrap">
   <section class="p-hero"><div class="stack-lg">${qs.get("helper")==="1"?`<p class="hp-banner"><b>Secret helper:</b> every preview and email goes to you, never to ${esc(vars(g,given).Rel||"them")}.</p>`:""}${packBanner(g)}${qs.get("hint")==="1"?`<p class="hp-banner"><b>Someone dropped you a hint.</b> This is the book they'd love, with the names already in.</p>`:""}<div class="stack">${turning(g)?`<span class="turn-line">The birthday book for turning ${turning(g)}</span>`:g.gift?`<span class="turn-line">A Mother's Day or Father's Day gift</span><p class="gift-line">${esc(g.gift)}. Good for a birthday, too, or any other day.</p>`:`<span class="eyebrow">${esc(g.forLine)}</span>`}<h1>${esc(g.mix?plain(fill(g.sample.title,V(g,given))):g.name)}</h1><p class="lede">${esc(g.tagline)}</p></div>
-   <div><div class="price-big" id="price-big">${money(g.price)}</div><p class="notice" id="price-note">${esc(g.priceNote)}</p><p class="price-ship" id="price-ship">${shipLine(g.price)}</p>${SHOP&&SHOP.first_off?`<p class="notice">$${SHOP.first_off/100} off your first order when you join our email list. You can join at checkout.</p>`:""}</div>
+   <div><div class="price-big" id="price-big">${money(g.price)}</div><p class="notice" id="price-note">${esc(g.priceNote)}</p><p class="price-ship" id="price-ship">${shipLine(g.price)}</p>${g.was?`<p class="notice"><b>${SALE.name}, ${SALE.pct}% off through ${SALE.until}.</b> The regular price is ${money(g.was)}.</p>`:SHOP&&SHOP.first_off?`<p class="notice">$${SHOP.first_off/100} off your first order when you join our email list. You can join at checkout.</p>`:""}</div>
    ${GROUP(g)?`<a class="split-line" href="#chip"><span data-share="line">${splitLine(g,vars(g,given))}</span><em>Ask them to chip in</em></a>`:""}
    <ul class="p-benefits"><li class="one"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg><span>${g.bulk?`<b>Made for your ${g.set==="coach"?"team":"class"}</b> and nobody else`:"<b>One of a kind.</b> We don't print it until your names are in it"}</span></li>${PB_ICONS.map(([ic,t])=>`<li>${ic}<span>${t}</span></li>`).join("")}</ul>
    <div class="p-cta-row">${g.unborn?`<p class="p-early"><b>No photo needed yet.</b> You give a card at the shower. After the birth, the parents add the baby's name and photo, and we print the book.</p>`:""}<a class="btn lg block" id="start-btn" href="${startUrl(g,given,g.unborn?{ask:"1"}:null)}">${g.unborn?"Give it at the shower":"Personalize this book"}</a>

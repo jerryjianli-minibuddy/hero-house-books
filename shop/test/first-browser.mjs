@@ -9,7 +9,7 @@ for(const [name,o] of [['phone',devices['iPhone 13']],['computer',{viewport:{wid
   await p.locator('#st-ok').check();await p.locator('#st-go').click();await p.waitForSelector('.ck');
   if(!await p.locator('.st-total').count()){await p.screenshot({path:`${out}/${name}-odd.png`,fullPage:true});throw new Error('no total');}
   const total=()=>p.locator('.st-total dd').textContent();ok(await total()==='$54.89','the normal price: '+await total());
-  await p.locator('#ck-ok').check();await p.locator('#fo-email').fill('nope');await p.locator('[data-first]').click();await p.waitForFunction(()=>document.querySelector('.fo-say').textContent);ok(/doesn't look right/.test(await p.locator('.fo-say').textContent()),'a wrong address says so');
+  await p.locator('#ck-ok').check();await p.locator('#fo-email').fill('nope');await p.locator('[data-first]').click();await p.waitForFunction(()=>document.querySelector('.ck-first > .fo-say').textContent);ok(/doesn't look right/.test(await p.locator('.ck-first > .fo-say').textContent()),'a wrong address says so');
   await p.locator('.ck').screenshot({path:`${out}/${name}-before.png`});
   await p.locator('#fo-email').fill(mail);await p.locator('#fo-email').press('Enter');await p.waitForSelector('[data-first-off]');ok(await total()==='$44.89'&&await p.locator('#ck-ok').isChecked(),'$10 off, the tick stays: '+await total());
   await p.locator('.ck').screenshot({path:`${out}/${name}-after.png`});ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'nothing sticks out');

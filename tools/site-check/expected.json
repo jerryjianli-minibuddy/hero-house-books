@@ -3,10 +3,10 @@
   "shopName": "Chimney Books",
   "oldNames": ["Hero House Books", "Hero House"],
   "domain": "https://chimneybooks.com",
-  "bookPrices": [39.9, 47.99, 54.99, 69.99],
+  "bookPrices": [47.99, 54.99, 69.99],
   "shipping": 6.9,
   "freeShippingFrom": 69,
-  "extraBookOff": 10,
+  "extraBookOff": 5,
   "hiddenFromSearch": true,
   "outsideHosts": ["fonts.googleapis.com", "fonts.gstatic.com"]
 }

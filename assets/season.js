@@ -39,3 +39,17 @@ try{
   if(id)document.documentElement.dataset.season=id;
 }catch(e){} /* an old browser simply keeps the regular look */
 })();
+
+/* FRESH STYLES: a browser once showed Jian's page with a stylesheet four days old, and the age dial fell apart (Jan 1, 2027).
+   The ?v= number can't rule that out: while an update goes live, the host can answer a new number with the old file.
+   So after the page has loaded, ask the host which file is current; if the browser used another one, load the current one and keep it. One tiny request per page. */
+addEventListener("load",async()=>{
+  const tag=r=>r.ok&&(r.headers.get("etag")||r.headers.get("last-modified"));
+  for(const old of document.querySelectorAll('link[rel="stylesheet"][href*="assets/style.css"]'))try{
+    const url=old.href,[used,now]=(await Promise.all([fetch(url,{cache:"force-cache"}),fetch(url,{method:"HEAD",cache:"no-store"})])).map(tag);
+    if(!used||!now||used===now)continue;
+    await (await fetch(url,{cache:"reload"})).text();
+    const neu=old.cloneNode();neu.href=url+(url.includes("?")?"&":"?")+"now="+Date.now();
+    neu.onload=()=>old.remove();neu.onerror=()=>neu.remove();old.after(neu);
+  }catch(e){} /* offline or no answer: the page stays as it is */
+});

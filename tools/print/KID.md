@@ -34,3 +34,5 @@ A drawn child without a head stops the print file. Look at every page in print a
 - `piece()` in kid.py makes one see-through figure per pose. On a scene: `"kid-wave 63 67 55!f1"` = the middle of the head, the soles, how tall, only without the photo `f1`. The numbers of every pose are `kidp` on the book (`lines(KP, 'kidp')` prints them), the files `kid-<pose>.webp` and, for raised hands, `kid-<pose>-top.webp`.
 - `kid-{Q1}` takes the pose from the answer (site.js, K and Q of the parade).
 - Another shirt color: `recolor=` in piece() (`red()` in parade.py).
+
+Skin color: the drawn arms and hands follow the photo (`kidTone` in `assets/site.js`) until the family picks one of six (Jian, Dec 31). The pick is the answer spot `skin`, 1 to 6, added to every book with the child's head by itself; it wins over the photo on the pages, the cover, the invitation and in print. To tap under the photo on the first step and in "Change these pages".

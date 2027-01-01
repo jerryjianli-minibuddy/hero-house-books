@@ -18,12 +18,12 @@ let f=(await call('GET',A,t.join)).j;ok(f.players.length===3&&f.due==='2026-06-0
 ok(!('join' in f)&&!JSON.stringify(f).includes(t.owner),'no keys in it');
 for(const [m,p,k] of [['GET',A,null],['GET',A,'x'],['GET',A+'/all',t.join],['PUT',A,t.join],['DELETE',A,t.join],['POST',A+'/link',t.join],['GET',A+'/players/1',t.join],['DELETE',A+'/players/1',t.join],['PUT',A+'/players/1',t.join],['GET','/'+'0'.repeat(20),t.join]])ok((await call(m,p,k,m==='PUT'?{name:'X'}:undefined)).s===404,`${m} ${p.slice(21)} with the wrong key`);
 ok((await call('POST',A+'/players',t.join,{n:1,words:{q:'Hi'}})).s===400,'without the tick');
-const ana=(await call('POST',A+'/players',t.join,{n:1,adult:true,words:{q:'Thank\nyou  for <b>waiting</b>.',z:'no',t:'x'.repeat(900)},look:'g3b'})).j;ok(ana.n===1&&/^[0-9a-f]{40}$/.test(ana.key),'Ana is in');
+const ana=(await call('POST',A+'/players',t.join,{n:1,adult:true,words:{q:'Thank\nyou  for <b>waiting</b>.',z:'no',s:'5',t:'x'.repeat(900)},look:'g3b'})).j;ok(ana.n===1&&/^[0-9a-f]{40}$/.test(ana.key),'Ana is in');
 ok((await call('POST',A+'/players',t.join,{n:1,adult:true})).s===409,'nobody else can take her page');ok((await call('POST',A+'/players',t.join,{name:'ana',adult:true})).s===409,'nor by typing the name');
-const ben=(await call('POST',A+'/players',t.join,{name:'ben',adult:true,look:'<x>'})).j;ok(ben.n===2,'a typed name finds its place on the list');
+const ben=(await call('POST',A+'/players',t.join,{name:'ben',adult:true,look:'<x>',words:{s:'9'}})).j;ok(ben.n===2,'a typed name finds its place on the list');ok(!(await call('GET',A+'/players/2',ben.key)).j.words.s,'only the six skin colors');
 const dee=(await call('POST',A+'/players',t.join,{name:'Dee',adult:true})).j;ok(dee.n===4,'a name that was not on the list');
 ok((await call('POST',A+'/players',t.join,{name:'  ',adult:true})).s===400,'no name');
-const P=A+'/players/1';let x=(await call('GET',P,ana.key)).j;ok(x.words.q==='Thank you for <b>waiting</b>.'&&x.words.t.length===200&&!x.words.z&&x.look==='g3b','words are tidied: '+JSON.stringify(x.words.q));
+const P=A+'/players/1';let x=(await call('GET',P,ana.key)).j;ok(x.words.q==='Thank you for <b>waiting</b>.'&&x.words.t.length===200&&!x.words.z&&x.words.s==='5'&&x.look==='g3b','words are tidied: '+JSON.stringify(x.words.q));
 for(const m of ['GET','PUT','DELETE'])ok((await call(m,P,ben.key,m==='PUT'?{name:'X'}:undefined)).s===404,`another family's key: ${m}`);
 ok((await call('PUT',P+'/photo',ben.key,jpg())).s===404,'nor the photo');
 /* photos */

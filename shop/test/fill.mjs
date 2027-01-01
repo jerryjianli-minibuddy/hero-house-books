@@ -1,2 +1,4 @@
 /* the buyer's own address in the cart, for the browser tests */
 export const fill=async p=>{const f=k=>p.locator(`[data-to=me] [data-f=${k}]`);for(const [k,v] of [['name','Ann Lee'],['line1','1 Main St'],['city','Fresno'],['zip','93650']])await f(k).fill(v);await f('state').selectOption('CA');};
+/* a tap on a photo button. For a head, "What photo works" comes first (guide in assets/photos.js) and its button opens the file list. file can depend on that: head => path. */
+export const pick=async(p,btn,file)=>{const w=p.waitForEvent('filechooser',{timeout:6000});w.catch(()=>{});await btn.click();const go=p.locator('.pg-dlg[open] [data-a=go]'),head=!!await go.count();if(head)await go.click();const c=await w;await c.setFiles(typeof file==='function'?file(head||!!await p.locator('.ph-dlg.hd').count()):file);};

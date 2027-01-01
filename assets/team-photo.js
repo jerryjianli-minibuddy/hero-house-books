@@ -67,7 +67,7 @@ function show(q){
   $(".tp-names").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;const w=b.dataset.w;set(w==="no"?null:/^\d+$/.test(w)?+w:w);});
   $(".tp-role").addEventListener("click",e=>{const b=e.target.closest("[data-role]"),f=st.faces&&st.faces[st.at];if(!b||!f)return;const co=b.dataset.role==="1";if(co===!!f.co&&f.who!==null)return;f.co=co;f.who=undefined;draw();});
   /* one head that isn't clear: a photo of its own, fitted in the usual window */
-  const better=()=>{const f=st.faces[st.at];choose(file=>HHPhotos.fit(q.slots(f.co?"f0":1),file,p=>{f.alt={file:p.file,crop:p.crop,level:p.level};f.pic=p.url;if(here())draw();}));};
+  const better=()=>{const f=st.faces[st.at];HHPhotos.pick(q.slots(f.co?"f0":1),p=>{f.alt={file:p.file,crop:p.crop,level:p.level};f.pic=p.url;if(here())draw();});};
   inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();type();}});if(own)own.addEventListener("change",()=>{st.own=own.checked;});
   d.addEventListener("submit",e=>e.preventDefault());d.addEventListener("close",()=>d.remove());
   d.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b||busy)return;const a=b.dataset.a;if(a==="close")shut();else if(a==="type")type();else if(a==="new")better();

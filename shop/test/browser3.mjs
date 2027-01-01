@@ -1,6 +1,6 @@
 // A gift without a photo, in a real browser against `npm run dev`: the giver on a phone, the parents on another phone. node test/browser3.mjs <pictures dir> [book] [desktop]
 import {createRequire} from 'module';import fs from 'fs';import path from 'path';
-import {fill} from './fill.mjs';
+import {fill,pick} from './fill.mjs';
 const {chromium,devices}=createRequire(import.meta.url)('playwright'),out=process.argv[2]||'/tmp/shop-gift',G=process.argv[3]||'knock-knock',S=process.env.SHOP||'http://localhost:8787',root=path.join(import.meta.dirname,'../..');fs.mkdirSync(out,{recursive:true});
 import {execFileSync} from 'child_process';const big=out+'/face.jpg';execFileSync('convert',[path.join(root,'assets/img/home-grandma.webp'),'-resize','3000x3000','-quality','90',big]);
 let bad=0;const ok=(c,t)=>{console.log(c?'ok  ':'FAIL',t);if(!c)bad++;},how=process.argv[4]==='desktop'?{viewport:{width:1280,height:860}}:{...devices['iPhone 13']};
@@ -17,7 +17,7 @@ const link=await p.locator('.side-acts').getAttribute('data-url');ok(/gift\.html
 /* the parents, on their own phone */
 const q=await person(),here=link.replace(/^https?:\/\/[^/]+/,S);await q.goto(here);await q.waitForSelector('#gl-start');await q.shot('6-parents');ok(!/\$\d/.test(await q.locator('body').innerText()),'no price on it');
 await q.locator('#gl-start').click();await q.waitForSelector('.gather');ok(!await q.locator('[data-st=ask]').count(),'they are not sent on to somebody else');await q.shot('7-parents-photo');
-const [ch]=await Promise.all([q.waitForEvent('filechooser'),q.locator('.gather [data-ph]').first().click()]);await ch.setFiles(big);await q.locator('.ph-dlg [data-a=ok]').click();await q.waitForSelector('.gather .ga-said');await q.waitForTimeout(500);await q.locator('.gather [data-st=next]').first().click();
+await pick(q,q.locator('.gather [data-ph]').first(),big);await q.waitForSelector('.ph-dlg.hd [data-a=ok]:enabled',{timeout:40000});await q.locator('.ph-dlg [data-a=ok]').click();await q.waitForSelector('.gather .ga-said');await q.waitForTimeout(500);await q.locator('.gather [data-st=next]').first().click();
 ok(await q.locator('#st-names [data-k=Kid]').inputValue()==='Leo','the name is in already');await q.shot('8-parents-names');
 for(const f of await q.locator('#st-names input[type=text][data-k]').all())if(!await f.inputValue())await f.fill('Sam');
 for(const f of await q.locator('#st-names .fld-many').all())for(let i=0;i<9&&!/That's/.test(await f.locator('.many-say').textContent());i++)await f.locator('.tapset button').nth(i).click();

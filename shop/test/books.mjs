@@ -3,16 +3,18 @@
 // PLAYERS=24 sets the size of a team. LINK=1 has every family fill in its own page through the shared link; their photos are numbered from 101.
 // Every photo is a numbered picture, so the printed pages show at once whether each one landed in its own place.
 import {createRequire} from 'module';import fs from 'fs';import path from 'path';import {execFileSync} from 'child_process';
-import {fill} from './fill.mjs';
+import {fill,pick} from './fill.mjs';
 const {chromium,devices}=createRequire(import.meta.url)('playwright'),[out,...ids]=process.argv.slice(2),S=process.env.SHOP||'http://localhost:8787';fs.mkdirSync(out,{recursive:true});
 const NAMES=['Sofia','Mateo','Ruby','Lincoln','Amara','Jonas','Priya','Owen','Lucia','Theo','Hazel','Kai'],done=fs.existsSync(out+'/orders.json')?JSON.parse(fs.readFileSync(out+'/orders.json')):{};
 const photo=n=>{const f=`${out}/photo-${n}.jpg`;if(!fs.existsSync(f))execFileSync('convert',['-size','3200x3200',`gradient:hsl(${n*47%360},70%,75%)-hsl(${(n*47+60)%360},60%,45%)`,'-gravity','center','-pointsize','1100','-fill','white','-stroke','black','-strokewidth','12','-annotate','0',String(n),'-quality','88',f]);return f;};
+/* a head spot takes only a photo with a face in it, so all heads are this one */
+const FACE=path.join(import.meta.dirname,'../../assets/photo-guide/good.webp');
 const TEAM=id=>/^(thank-you-coach|coach-)/.test(id);
 const b=await chromium.launch();let bad=0;
 async function order(id){
   const c=await b.newContext({...devices['iPhone 13'],deviceScaleFactor:1}),p=await c.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));p.setDefaultTimeout(9000);await c.route(/fonts\.g/,r=>r.abort());
   let n=0,k=0,picked=false;const cur=()=>p.locator('#st-steps li[aria-current]').innerText().then(t=>t.replace(/\s+/g,' ')).catch(()=>''),next=async()=>{await p.locator('[data-st=next]').first().click();await p.waitForTimeout(350);};
-  const put=async btn=>{const [fc]=await Promise.all([p.waitForEvent('filechooser',{timeout:4000}),btn.click()]);await fc.setFiles(photo(++n));await dialog();};
+  const put=async btn=>{const at=await btn.getAttribute('data-ph');n++;await pick(p,btn,head=>head||/^(front|[fa]\d+)$/.test(at||'')?FACE:photo(n));if(await p.waitForSelector('.ph-dlg.hd',{timeout:900}).catch(()=>0))await p.waitForSelector('.ph-dlg.hd [data-a=ok]:enabled',{timeout:40000});await dialog();};
   const dialog=async()=>{await p.waitForTimeout(700);const box=p.locator('dialog[open] textarea').first();if(await box.count()&&await box.isVisible()&&!await box.inputValue())await box.fill('We laughed until dinner.');const go=p.locator('dialog[open] [data-a=ok]').first();if(await go.count())await go.click();await p.waitForTimeout(400);};
   /* LINK=1: the team parent makes the link, and every family opens it on its own phone and fills in its page */
   const families=async open=>{
@@ -21,7 +23,7 @@ async function order(id){
     await p.locator('[data-team-link]:visible').first().click();await p.waitForURL(/\/team(\.html)?#/);await p.waitForSelector('.ask-msg');const link=/https?:\S+join\.html#\S+/.exec(await p.locator('.ask-msg').innerText())[0];
     for(let i=1;i<=N;i++){const cc=await b.newContext({...devices[i%3?'iPhone 13':'Pixel 7'],deviceScaleFactor:1}),f=await cc.newPage();f.setDefaultTimeout(9000);f.on('pageerror',e=>errs.push('family: '+e.message));await cc.route(/fonts\.g/,r=>r.abort());await f.goto(link);
       await f.locator('[data-pick]').filter({hasText:new RegExp(`^${names[i-1].replace('.','\\.')}$`)}).click();
-      if(i%2){const [fc]=await Promise.all([f.waitForEvent('filechooser'),f.locator('[data-photo]').click()]);await fc.setFiles(photo(100+i));await f.waitForTimeout(700);await f.locator('dialog[open] [data-a=ok]').first().click();await f.waitForSelector('[data-nophoto]');}
+      if(i%2){await pick(f,f.locator('[data-photo]'),FACE);await f.waitForSelector('.ph-dlg.hd [data-a=ok]:enabled',{timeout:40000});await f.locator('dialog[open] [data-a=ok]').first().click();await f.waitForSelector('[data-nophoto]');}
       else{await f.locator('[data-look] summary').click();await f.locator('[data-look] [data-head]').nth(i%6).click();}
       for(const [k,v] of [['j',String(i+20)],['t',`Title from family ${i}`],['q',`Family ${i} says thank you, Coach.`]])if(await f.locator(`[name=${k}]`).count())await f.locator(`[name=${k}]`).fill(v);
       await f.locator('[name=ok]').check();await f.locator('.tl-go').click();await f.waitForSelector('.tl-done');await cc.close();}

@@ -1,6 +1,6 @@
 // One order through every step in a real browser: book, payment, print files, the customer's yes, Jian's approval, the printer, shipped.
-// In three other windows: node test/pretend.mjs 8790, then npm run dev with .dev.vars that also has OWNER_KEY, STRIPE_KEY=sk_test_x, RPI_TEST_KEY="Basic dGVzdA==",
-// STRIPE_API and RPI_API=http://localhost:8790. Then: node test/whole.mjs <pictures dir>, with SHOP_KEY and OWNER_KEY in the environment
+// In three other windows: node test/pretend.mjs 8790, then npm run dev with .dev.vars that also has OWNER_KEY, STRIPE_KEY=sk_test_x, RPI_TEST_ID=test-id, RPI_TEST_SECRET=test-secret,
+// STRIPE_API and RPI_API and RPI_AUTH=http://localhost:8790. Then: node test/whole.mjs <pictures dir>, with SHOP_KEY and OWNER_KEY in the environment
 import {createRequire} from 'module';import fs from 'fs';import path from 'path';import {spawnSync} from 'child_process';
 import {fill} from './fill.mjs';
 const {chromium,devices}=createRequire(import.meta.url)('playwright'),out=process.argv[2]||'/tmp/whole',S='http://localhost:8787',M='http://localhost:8790',root=path.join(import.meta.dirname,'../..');fs.mkdirSync(out,{recursive:true});

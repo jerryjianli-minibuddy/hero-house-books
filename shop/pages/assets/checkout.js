@@ -48,9 +48,9 @@ async function send(books,say){
 /* cur: the book on screen, or null on cart.html */
 async function draw(el,cur){
   const kept=await all().catch(()=>[]),sold=!cur||SHOP.sell.includes(cur.g.id);
-  let now=null;let why=cur&&cur.g.artUp&&!cur.make().item.art?"Add their drawings first, so there's something to print.":"";
-  let todo=[];if(cur){const m=cur.make();todo=m.todo||[];now=m.item;cur.copies=cur.copies||(new URLSearchParams(location.search).get("two")==="copy"&&!cur.g.bulk?2:1);now.copies=cur.copies;now.send=cur.send=cur.send||[];trim(now);cur.send=now.send;}
-  if(todo.length&&!why)why=`<b>${todo.length===1?"One thing is":todo.length+" things are"} still missing before this book can print:</b></p><ul>${todo.slice(0,8).map(t=>`<li>${esc(t)}</li>`).join("")}${todo.length>8?`<li>and ${todo.length-8} more</li>`:""}</ul><p class="notice">Go back to the book and tap those spots to fill them in. What you've done so far stays on this device for 14 days.`;
+  let now=null;let why=cur&&cur.g.artUp&&!cur.make().item.art?`Add their drawings first, so there's something to print.</p><button type="button" class="btn ghost" data-st="art">Add their drawings</button><p hidden>`:"";
+  let todo=[],fix=[];if(cur){const m=cur.make();todo=m.todo||[];fix=m.fix||[];now=m.item;cur.copies=cur.copies||(new URLSearchParams(location.search).get("two")==="copy"&&!cur.g.bulk?2:1);now.copies=cur.copies;now.send=cur.send=cur.send||[];trim(now);cur.send=now.send;}
+  if(todo.length&&!why)why=`<b>${todo.length===1?"One thing is":todo.length+" things are"} still missing before this book can print.</b> Tap one to fill it in. What you've done so far stays on this device for 14 days.</p><ul class="st-left">${fix.join("")}</ul><p hidden>`;
   if(!sold&&!kept.length){el.innerHTML=`<div class="ck"><p class="notice"><b>This book isn't on sale yet.</b> You can look through it, and we'll open it for orders when its print pictures are ready.</p></div>`;return;}
   const list=[...kept.map(b=>({b,it:b.item})),...(cur&&sold&&!why?[{it:now}]:[])],p=list.length?price(list.map(x=>x.it)):null;
   if(!cur&&!list.length){el.innerHTML=`<div class="ck"><h1>Your cart is empty</h1><p>Very tidy, but nobody gets a book.</p><a class="btn" href="index.html#gifts">Pick a book</a></div>`;return;}

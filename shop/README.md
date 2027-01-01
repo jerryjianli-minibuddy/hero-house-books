@@ -95,6 +95,7 @@ These numbers are also written in `help.html` by `build.mjs`. Change both togeth
     npm run dev                       # http://localhost:8787
     npm test                          # the service, with a pretend Stripe
     node test/browser.mjs /tmp/t      # a whole order on a phone, while dev runs
+    node test/left.mjs /tmp/l         # what is still missing is listed above the button, and every line leads to its spot
     node test/address.mjs /tmp/a      # a copy for another address, phone and computer
     SHOP=https://chimney-books.chimneybooks.workers.dev node test/browser.mjs /tmp/t   # the same on the test shop
     node test/browser3.mjs /tmp/g knock-knock   # a gift without a photo, the giver and the parents; add `desktop` for a computer

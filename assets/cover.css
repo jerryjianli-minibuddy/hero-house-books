@@ -61,7 +61,7 @@
 .cv .back p{margin:0;max-width:5.6in;font:400 .27in/1.5 var(--story)}.cv .back p.m{width:1.5in}
 .cv .sp{display:flex;align-items:center;justify-content:center}
 /* the age on the spine of a birthday book (Jian, Dec 30, 2026): at least 0.02 in stays free on both sides, because a spine can sit a little off when the cover is folded */
-.cv .sp .yr{position:absolute;top:1.02in;left:0;right:0;text-align:center;font:700 .3in/1 "Bricolage Grotesque",sans-serif;font-variation-settings:"wdth" 100}.cv .sp .yr.two{font-size:.155in;letter-spacing:-.03em;text-indent:0;padding-left:.03em;margin:.07in .007in 0 -.007in;font-variation-settings:"wdth" 75}
+.cv .sp .yr{position:absolute;top:1.06in;left:0;right:0;text-align:center;font:700 .215in/1 "Bricolage Grotesque",sans-serif;font-variation-settings:"wdth" 100}.cv .sp .yr.two{font-size:.135in;letter-spacing:-.03em;text-indent:0;padding-left:.03em;margin:.04in .007in 0 -.007in;font-variation-settings:"wdth" 75}
 .cv .sp span{writing-mode:vertical-rl;text-orientation:sideways;font:600 .13in/1 var(--display);white-space:nowrap}
 /* white tile, blue brush */
 .cv.tile .back,.cv.tile .sp{background:#f1f1ec;color:#1f3157}.cv.tile .front h1{color:#1f4a9a}

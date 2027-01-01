@@ -197,12 +197,14 @@ function openFull(el){
   /* once the book is closed nothing may be sized any more, or it stays wider than its page (Dec 28) */
   const fit=()=>{if(!back.isConnected)return;const W=innerWidth,H=innerHeight,rot=H>W*1.15;back.classList.toggle("rot",rot);el.classList.toggle("rot",rot);
     const lw=rot?H:W,lh=rot?W:H; /* the long and short sides as the reader sees them */
-    const w=Math.max(260,Math.min(lw-96,(lh-92)*2,1400));el.style.width=w+"px";
+    /* a phone that turns the page itself leaves a wide, very low screen: there the buttons stand beside the book, which gets the whole height (Dec 31) */
+    const under=Math.min(lw-96,(lh-92)*2,1400),beside=Math.min(lw-244,(lh-12)*2),side=!rot&&lh<480&&beside>under;el.classList.toggle("side",side);
+    const w=Math.max(260,side?beside:under);el.style.width=w+"px";
     /* whatever stands under the book, all of it stays on the screen: the book gives way */
     const over=el.offsetHeight-(lh-12);if(over>0)el.style.width=Math.max(260,w-over*2)+"px";};
   fit();addEventListener("resize",fit);
   const close=()=>{if(!fsOpen)return;fsOpen=null;removeEventListener("resize",fit);document.removeEventListener("keydown",key);removeEventListener("popstate",pop);
-    el.classList.remove("hb-fs","rot");el.style.width="";ph.replaceWith(el);back.remove();el.dispatchEvent(new Event("hb-fs-close"));document.documentElement.classList.remove("hb-fs-on");
+    el.classList.remove("hb-fs","rot","side");el.style.width="";ph.replaceWith(el);back.remove();el.dispatchEvent(new Event("hb-fs-close"));document.documentElement.classList.remove("hb-fs-on");
     if(history.state&&history.state.hbFull)history.back();};
   const key=e=>{if(e.key==="Escape")close();};
   /* the phone's Back button closes the book instead of leaving the page */
@@ -275,6 +277,13 @@ const VOICES={"keys-asleep":{n:19,quiet:[11],nonote:true},
   "you-were-right":{n:17,quiet:[13]},
   "kid-parade":{n:18,quiet:[10]},
   "crowd":{n:19,quiet:[1]},
+  "museum":{n:19,quiet:[1]},
+  "knock-knock":{n:18,quiet:[1]},
+  "coming-this-way":{n:18,quiet:[1]},
+  "do-it":{n:18,quiet:[1,10]},
+  "but-why":{n:19,quiet:[1,13]},
+  "who-took-six":{n:19,quiet:[1]},
+  "true-kid":{n:19,quiet:[1]},
   "needs-something":{n:21,quiet:[14]},
   "applause":{n:26,quiet:[]},
   "step-over":{n:20,quiet:[]},

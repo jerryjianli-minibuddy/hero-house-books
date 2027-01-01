@@ -3,6 +3,7 @@
 // PLAYERS=24 sets the size of a team. LINK=1 has every family fill in its own page through the shared link; their photos are numbered from 101.
 // Every photo is a numbered picture, so the printed pages show at once whether each one landed in its own place.
 import {createRequire} from 'module';import fs from 'fs';import path from 'path';import {execFileSync} from 'child_process';
+import {fill} from './fill.mjs';
 const {chromium,devices}=createRequire(import.meta.url)('playwright'),[out,...ids]=process.argv.slice(2),S=process.env.SHOP||'http://localhost:8787';fs.mkdirSync(out,{recursive:true});
 const NAMES=['Sofia','Mateo','Ruby','Lincoln','Amara','Jonas','Priya','Owen','Lucia','Theo','Hazel','Kai'],done=fs.existsSync(out+'/orders.json')?JSON.parse(fs.readFileSync(out+'/orders.json')):{};
 const photo=n=>{const f=`${out}/photo-${n}.jpg`;if(!fs.existsSync(f))execFileSync('convert',['-size','3200x3200',`gradient:hsl(${n*47%360},70%,75%)-hsl(${(n*47+60)%360},60%,45%)`,'-gravity','center','-pointsize','1100','-fill','white','-stroke','black','-strokewidth','12','-annotate','0',String(n),'-quality','88',f]);return f;};
@@ -57,13 +58,13 @@ async function order(id){
       for(const m of await p.locator('#st-names .fld-many').all())for(let z=0;z<24&&await m.isVisible()&&!/^That's/.test(await m.locator('.many-say').innerText());z++){const t=m.locator('.tapset button[aria-pressed="false"]').first();if(!await t.count())break;await t.click();}
       if(await p.locator('.ck').count())break;
       if(await p.locator('#st-ok').count())await p.locator('#st-ok').check({timeout:2500}).catch(()=>{});
-      for(let z=0;z<60;z++){const t=p.locator('#st-pick:visible button:not([data-st])').first();if(!await t.count())break;if(await t.getAttribute('data-ph')!==null)await put(t);else{await t.click();await dialog();}}
-      if(await p.locator('main [data-wk]:visible').count()&&(TEAM(id)||!await p.locator('#st-pick').count()))await team();
+      const asked=await p.locator('#st-pick [data-ph],#st-pick [data-ws]').count();for(let z=0;z<60;z++){const t=p.locator('#st-pick:visible button:not([data-st])').first();if(!await t.count())break;if(await t.getAttribute('data-ph')!==null)await put(t);else{await t.click();await dialog();}}
+      if(await p.locator('main [data-wk]:visible').count()&&(TEAM(id)||!asked))await team();
       /* My First Art Book: enough drawings to fill it */
       if(await p.locator('#st-art').count()&&!art){art=true;await p.locator('#st-art').setInputFiles(Array.from({length:21},()=>photo(++n)));await p.waitForTimeout(6000);await dialog();}
       const miss=await p.locator('#st-miss').innerText().catch(()=>'');await next();if(await cur()===step&&!await p.locator('.ck').count()&&round>2&&miss)throw new Error(`stops at "${step}": ${miss}`);
     }
-    await p.waitForSelector('.ck');const todo=await p.locator('.ck-say').allInnerTexts();if(todo.join('').includes('missing'))throw new Error('not ready to order');const sum=(await p.locator('.ck .st-sum').innerText()).replace(/\s+/g,' ');await p.locator('#ck-ok').check();await p.locator('[data-ck=pay]').click();await p.waitForSelector('#demo',{timeout:60000});await p.locator('#demo').click();await p.waitForSelector('.od-steps');
+    await p.waitForSelector('.ck');const todo=await p.locator('.ck-say').allInnerTexts();if(todo.join('').includes('missing'))throw new Error('not ready to order');const sum=(await p.locator('.ck .st-sum').innerText()).replace(/\s+/g,' ');await fill(p);await p.locator('#ck-ok').check();await p.locator('[data-ck=pay]').click();await p.waitForSelector('#demo',{timeout:60000});await p.locator('#demo').click();await p.waitForSelector('.od-steps');
     done[id]=/CB-\w{8}/.exec(p.url())[0];console.log('ok  ',id,done[id],`${n} photos |`,sum,errs.length?'| ERRORS '+errs:'');if(errs.length)bad++;
   }catch(e){bad++;console.log('FAIL',id,e.message.split('\n')[0],'| step:',await cur(),'|',await p.locator('.ck-say,#st-miss').allInnerTexts().catch(()=>''),errs.join());await p.screenshot({path:`${out}/stopped-${id}.png`,fullPage:true}).catch(()=>{});}
   await c.close();

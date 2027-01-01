@@ -1,6 +1,7 @@
 // Claude's side of an order: fetch it, make the printer's files, put every page up for the customer.
 // SHOP_URL and SHOP_KEY come from the environment, never from a file in the repository.
 //   node shop/orders.mjs list
+//   node shop/orders.mjs keys                       are Jian's password and the keys of Stripe and the printer in, and do they work? Shows no values
 //   node shop/orders.mjs stripe                     is Stripe connected? Also tells Stripe where to report payments
 //   node shop/orders.mjs pull  CB-XXXXXXXX [dir]     the order and its photos (default dir /mnt/project-files/orders)
 //   node shop/orders.mjs make  CB-XXXXXXXX [dir]     the print files; stops where a person has to look
@@ -16,7 +17,7 @@ process.on('uncaughtException',e=>{console.error(e.message);process.exit(1);});
 import fs from 'fs';import path from 'path';import {execFileSync,spawnSync} from 'child_process';import vm from 'vm';import {boxes as boxesOf} from './src/send.js';
 const looked=process.argv.includes('--looked'),[cmd,id,arg,...more]=process.argv.slice(2).filter(x=>x!=='--looked'),URL_=process.env.SHOP_URL,KEY=process.env.SHOP_KEY,PF=process.env.PROJECT_FILES||'/mnt/project-files',here=import.meta.dirname,tools=path.join(here,'../tools/print');
 if(!cmd||!URL_||!KEY){console.error('Set SHOP_URL and SHOP_KEY. Commands: list, pull, make, proof, links, printing, shipped');process.exit(1);}
-if(!['list','stripe'].includes(cmd)&&!/^CB-[A-Z0-9]{8}$/.test(id||'')){console.error('Which order? CB-XXXXXXXX');process.exit(1);}
+if(!['list','stripe','keys'].includes(cmd)&&!/^CB-[A-Z0-9]{8}$/.test(id||'')){console.error('Which order? CB-XXXXXXXX');process.exit(1);}
 const call=async(p,o={})=>{const r=await fetch(`${URL_}/api/admin${p}`,{...o,headers:{authorization:'Bearer '+KEY}});if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'HTTP '+r.status);return r;};
 const dir=path.join(cmd==='shipped'||!arg?PF+'/orders':arg,id||''),status=async b=>{const r=await (await call(`/${id}/status`,{method:'POST',body:JSON.stringify(b)})).json();if(r.mail)console.log(r.mail.sent?`Emailed ${r.mail.to}`:`Not emailed. To send by hand:\nTo: ${r.mail.to}\nSubject: ${r.mail.subject}\n\n${r.mail.text}`);};
 /* books made of the family's own answers print big type by themselves; for the drawn stories somebody still has to do it */
@@ -30,6 +31,7 @@ async function putPrint(name,f){const at=`/${id}/print/${name}`,body=fs.readFile
 const save=(f,o)=>fs.writeFileSync(f,JSON.stringify(o,null,1));
 
 if(cmd==='list')for(const o of await (await call('')).json())console.log(o.id,o.status.padEnd(9),new Date(o.created).toISOString().slice(0,10),(o.paid/100).toFixed(2),o.items.map(i=>`${i.book} x${i.copies+i.fam}`).join(', '),o.note?`| asks: ${o.note}`:'',o.waiting?'| waiting for the parents\' photo':'');
+if(cmd==='keys')console.log(await (await call('/keys')).json());
 if(cmd==='stripe')console.log(await (await call('/stripe',{method:'POST'})).json());
 if(cmd==='pull'){
   const o=await (await call('/'+id)).json();if(o.cleaned)throw new Error('This family\'s photos and words were already deleted.');

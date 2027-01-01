@@ -16,7 +16,7 @@ const faq=[
  ['Can we do one every year?',`Yes. It's a new story each time, with new characters and new jokes, and all of them are the same size on the shelf.`],
  ['What does it cost?',`Each birthday book is ${usd(prices[0])}. Shipping in the United States is ${usd(ship)}, and orders of ${usd(free)} or more ship free. Every extra book in the same order is ${usd(w.HHChoose.EXTRA_OFF)} off.`],
  ['When should I order?','As early as you can. We print each book after you say yes to its pages, and then it ships. Every order also comes with a card to print at home, so you have something to hand over if the birthday comes first.'],
- ['Who writes the stories?','We plan every story ourselves and edit every line. AI tools help us draft and draw. The year in it is yours.'],
+ ['Do you check the book before it prints?','Yes. We plan every story, edit every line, and check the pages before they print. The year in it is yours.'],
  [`What if they're older than ${hi}?`,`We don't have a birthday book for that yet. <a href="contact.html">Tell us the age</a>, and we'll see what we can do.`]];
 const row=({g,n})=>`<article class="bb" id="turning-${n}"><a class="bb-pic" href="gifts/${g.id}.html" tabindex="-1" aria-hidden="true"><img src="assets/img/${g.id}-sm.webp" alt="" width="640" height="480"${n>lo+1?' loading="lazy"':''}></a>
 <div class="stack"><span class="turn-line">Turning ${n}</span><h2>${esc(g.name)}</h2><p>${esc(g.tagline)}</p><p class="notice"><b>What we need from you:</b> ${esc(g.time.needs[0].toLowerCase()+g.time.needs.slice(1))}.</p>
@@ -24,7 +24,8 @@ const row=({g,n})=>`<article class="bb" id="turning-${n}"><a class="bb-pic" href
 const main=`<main id="app"><div class="wrap">
 <section class="bb-top stack"><h1>Personalized birthday books for ages ${lo} to ${hi}</h1>
 <p class="lede">A different story for every birthday, about the year your child just had, with their name and face in it. One photo is enough. Cake is not included.</p>
-<nav class="bb-ages" aria-label="How old are they turning?"><b>How old are they turning?</b>${books.map(({n})=>`<a href="#turning-${n}" aria-label="Turning ${n}">${n}</a>`).join('')}</nav></section>
+<nav class="bb-ages" aria-label="How old are they turning?"><b>How old are they turning?</b>${books.map(({n})=>`<a href="#turning-${n}" aria-label="Turning ${n}">${n}</a>`).join('')}</nav>
+<p>Having a party? <a class="h-link" href="party-invitation.html">Make a free invitation with their face in it</a>. Afterward, there's <a class="h-link" href="party-thanks.html">a thank-you card</a>, too.</p></section>
 ${books.map(row).join('\n')}
 <section class="stack bb-how"><h2>How it works</h2><ol class="how"><li><b>Pick the age</b><span>The one they're turning. Nobody wants last year's number.</span></li><li><b>Add a name and one photo</b><span>And a few things about their year, mostly taps.</span></li><li><b>See every page</b><span>Free, before you pay. Change anything once for free.</span></li><li><b>We print it</b><span>A hardcover, ${esc(books[0].g.priceNote.split(', ')[1])}, made to order.</span></li></ol></section>
 <section class="stack bb-faq"><h2>Questions</h2><div class="faq">${faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('\n')}</div></section>

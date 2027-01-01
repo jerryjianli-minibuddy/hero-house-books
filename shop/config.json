@@ -5,7 +5,22 @@
   "find": ["index.html", "birthday-books.html", "choose.html", "help.html", "contact.html"],
   "extras": [],
   "heirloom": false,
+  "tax": { "states": { "CA": 0.0725 }, "districts": "home", "home": null },
   "ship": 690,
   "free_at": 6900,
-  "extra_off": 1000
+  "extra_off": 1000,
+  "first_off": 1000,
+  "birthday_off": 20,
+  "sale_from": 4799,
+  "sales": [
+    { "name": "Spring sale", "es": "Ofertas de primavera", "pct": 20, "from": "2027-03-11", "to": "2027-03-14" },
+    { "name": "Mother's Day sale", "es": "Ofertas del Día de la Madre", "pct": 25, "from": "2027-04-12", "to": "2027-04-18" },
+    { "name": "Memorial Day sale", "es": "Ofertas de Memorial Day", "pct": 20, "from": "2027-05-28", "to": "2027-05-31" },
+    { "name": "Fourth of July sale", "es": "Ofertas del 4 de julio", "pct": 20, "from": "2027-07-02", "to": "2027-07-05" },
+    { "name": "Back to school sale", "es": "Ofertas de regreso a clases", "pct": 20, "from": "2027-07-29", "to": "2027-08-01" },
+    { "name": "Labor Day sale", "es": "Ofertas de Labor Day", "pct": 20, "from": "2027-09-03", "to": "2027-09-06" },
+    { "name": "October sale", "es": "Ofertas de octubre", "pct": 20, "from": "2027-10-08", "to": "2027-10-11" },
+    { "name": "Black Friday sale", "es": "Ofertas de Black Friday", "pct": 25, "from": "2027-11-26", "to": "2027-11-29" },
+    { "name": "After Christmas sale", "es": "Ofertas después de Navidad", "pct": 20, "from": "2027-12-26", "to": "2027-12-29" }
+  ]
 }

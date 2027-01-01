@@ -1,0 +1,22 @@
+-- sales tax, refunds, the "needs you" list and the shop's switches
+ALTER TABLE orders ADD COLUMN paidat INTEGER;
+ALTER TABLE orders ADD COLUMN discount INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE orders ADD COLUMN taxes TEXT;
+ALTER TABLE orders ADD COLUMN fee INTEGER;
+ALTER TABLE orders ADD COLUMN mailed TEXT;
+ALTER TABLE orders ADD COLUMN proofed INTEGER;
+ALTER TABLE orders ADD COLUMN late INTEGER;
+ALTER TABLE orders ADD COLUMN hold TEXT;
+ALTER TABLE orders ADD COLUMN went TEXT;
+ALTER TABLE prints ADD COLUMN ship INTEGER;
+ALTER TABLE prints ADD COLUMN tax INTEGER;
+ALTER TABLE prints ADD COLUMN again TEXT;
+CREATE TABLE refunds (id TEXT PRIMARY KEY, order_id TEXT NOT NULL, at INTEGER NOT NULL, cents INTEGER NOT NULL, tax INTEGER NOT NULL, why TEXT);
+CREATE INDEX refunds_order ON refunds(order_id);
+CREATE INDEX refunds_at ON refunds(at);
+CREATE TABLE alerts (id INTEGER PRIMARY KEY, at INTEGER NOT NULL, subject TEXT NOT NULL, text TEXT NOT NULL, times INTEGER NOT NULL DEFAULT 1, done INTEGER);
+CREATE TABLE settings (k TEXT PRIMARY KEY, v TEXT NOT NULL, at INTEGER NOT NULL);
+CREATE TABLE rates (k TEXT PRIMARY KEY, rate REAL NOT NULL, place TEXT NOT NULL, county TEXT NOT NULL, at INTEGER NOT NULL);
+CREATE TABLE stripe_rates (k TEXT PRIMARY KEY, id TEXT NOT NULL);
+UPDATE orders SET paidat=(SELECT min(at) FROM log WHERE log.order_id=orders.id AND log.what='paid') WHERE status<>'draft';
+UPDATE orders SET proofed=(SELECT max(at) FROM log WHERE log.order_id=orders.id AND log.what='proof') WHERE status='proof';

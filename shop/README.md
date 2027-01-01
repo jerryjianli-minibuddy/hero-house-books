@@ -19,7 +19,7 @@ The site stays the plain files in this repository. This folder adds the part tha
 | `config.json` | the books on sale, which extras, shipping and the extra-book discount. The build stops if they differ from the site's. |
 | `build.mjs demo` / `live` | makes `dist/` and `src/books.json` (prices, from `assets/gifts.js`). `live` refuses to build while any page still talks about a test site. |
 | `seo.mjs` | what search engines and AI assistants read: the words of every book in the page itself, and in the live shop the sitemap, product data and product list. Only books in `sell` and pages in `find` (config.json) can be found; everything else stays hidden. Check: `node test/seo.mjs`. |
-| `src/` | the service. `price.js`, `stripe.js`, `rpi.js`, `owner.js`, `mail.js`, `worker.js` |
+| `src/` | the service. `price.js`, `tax.js`, `money.js`, `desk.js`, `stripe.js`, `rpi.js`, `owner.js`, `mail.js`, `worker.js` |
 | `pages/` | the cart, the customer's order page and `orders.html` |
 | `orders.mjs` | Claude's side of an order. Needs `SHOP_URL` and `SHOP_KEY` in the environment |
 
@@ -28,7 +28,7 @@ The site stays the plain files in this repository. This folder adds the part tha
 `orders.html` is for Jian: every order with its next step, addresses, the price at the printer, emails to send, messages. The password is the secret `OWNER_KEY` (12 letters or more, made up by Jian). It stays signed in for 30 days on that device; changing the secret signs every device out. `ADMIN_KEY` is for `orders.mjs`. It opens the same data, but **only the password can approve or cancel a print**, because RPI's terms ask for a person's approval of every order a machine sends.
 
 - `src/rpi.js` sends only an order whose customer said yes, with the files that came with exactly those pages, at the price Jian saw. Each box and try has its own number (`CB-XXXXXXXX-box-try`, with a `t` in the demo shop) that RPI takes once, so two taps print once.
-- RPI has one address for tests and real printing; the key decides. The demo shop reads only `RPI_TEST_KEY`, the live shop only `RPI_KEY`. The names keep a real print out of the demo shop, so never put the Production key under `RPI_TEST_KEY`.
+- RPI has one address for tests and real printing; the credential decides. It is made in RPI's dashboard (Developer Tools > API Keys, switch on Sandbox or Production, permissions Orders read and write) and has two parts. The demo shop reads only `RPI_TEST_ID` and `RPI_TEST_SECRET`, the live shop only `RPI_ID` and `RPI_SECRET`. The names keep a real print out of the demo shop, so never put the Production credential under the test names. `orders.mjs keys` checks it.
 - RPI's messages are not believed: they only make the shop ask RPI. The daily job asks too.
 - RPI gets our own email address, and the order number instead of the title, which has the child's name.
 - An address can be changed there until the order is at the printer.
@@ -36,11 +36,49 @@ The site stays the plain files in this repository. This folder adds the part tha
 
 Tests: `node test/printer.mjs`, and `node test/whole.mjs` for one order through every step in a browser (its first lines say how).
 
+## Sales tax, refunds, and what needs a person
+
+The buyer's address is asked in the cart, not on Stripe's page, because the tax depends on it. `src/tax.js` works out the tax of each box from where that box goes and hands Stripe one rate for each line, so Stripe Tax (0.5% of every sale) isn't used.
+
+- On when `TAX` is `on`. Only states in `tax.states` of `config.json` are charged: California, 7.25%. Below $500,000 a year a California seller adds district tax only in the districts where the business sits: put the city and county with their full rates in `tax.home` or the variable `TAX_HOME`, like `{"city":"Fresno","city_rate":0.0835,"county":"Fresno","county_rate":0.07975}`. A live shop with `TAX` on and no home takes no orders. `"districts":"all"` charges the full rate of every address. A tax adviser should confirm this once.
+- The rate comes from the state's own lookup (CDTFA), which gets street, city and ZIP, no name. If it is down, the state rate is charged and the sale goes on.
+- Shipping isn't taxed as long as it is its own line and not above what the printer charges for it. What is above shows in the report. Never call it "handling".
+- `src/money.js`: refunds (only the owner's sign-in, the button shows the exact amount first; refunds made in Stripe are picked up too) and the report by month, quarter or year with the lines of the California return, and a spreadsheet file. The tax of each box stays with the order after the family's things are deleted.
+- `src/desk.js`: the "Needs you" list: alerts (a dispute with its deadline, a failed print, a server error), orders that wait too long, emails to send by hand with reminders, photo storage, and the pause switch.
+- A disputed payment, or one Stripe warns about, puts the order on hold: nothing prints until the owner releases it.
+- "Send this box again" on a shipped order makes a new print of that box for free, after the price is approved like any other.
+- `order.html` without a link asks for the order number and email (`POST /api/find`, ten tries an hour). An order whose parents add the photo can't be opened that way.
+
+Tests: `node test/money.mjs`.
+
 ## The account
 
 Behind the icon in the header is `account.html`: sign in with Google, past orders, log out, delete the account (`src/account.js`, `migrations/0004_accounts.sql`, `node test/account.mjs`). Nobody needs one to buy. It holds Google's number for the person, their email and first name; books that aren't ordered stay on the device, and nothing about a child is copied into it. An order belongs to an account when it was made while signed in, was paid with the same email, or was added from the device it was made on. Unused accounts go after two years.
 
 It is on once the Worker has two secrets, `GOOGLE_ID` and `GOOGLE_SECRET`. Until then the demo shop shows a pretend sign-in. In Google's console (Google Auth Platform > Clients > Web application) the redirect address is `<shop address>/api/account/back`, one line for the test shop and one for chimneybooks.com. The app asks only for `openid email profile`, which needs no review by Google. Google shows the support email to everybody who signs in, so it has to be hi@chimneybooks.com, never a private address. **Set both before `build.mjs live`**, or the icon leads to a page that says signing in isn't ready.
+
+## The email list and $10 off a first order
+
+Joining the email list takes `first_off` (config.json) off a first order: `src/first.js`, `pages/assets/first.js`, `migrations/0007_list.sql`. The box is on the home page (`build.mjs` puts it where the plain test site has its reminder box) and in the cart. Nobody types a code: the cart keeps one that is worked out from the email address, so joining works before the shop can send emails.
+
+- The order is paid under the address that joined: Stripe's page shows it and can't change it. An address that has paid for an order before is refused, also when it is written with dots or a +. Refunded orders don't count.
+- It comes off the dearest book, after the $10 for extra books. Free shipping goes by the price before it. Stripe's own code field is off for such an order.
+- `orders.html` > Email list has everybody who joined and a file with each person's own unsubscribe link (`leave.html`). By law every email to the list needs that link and the shop's postal address. Whoever unsubscribes is off the list at once and deleted after 30 days.
+
+## Sales and birthday codes
+
+The sales are `sales` in `config.json`, with first and last day, Pacific time. They start and end by themselves; to drop or move one, change its line. `sale_from` is the lowest price a sale touches, so coach, class and farewell books stay out. Next year's sales need new lines.
+
+- One offer for each order, the one that takes off the most: the sale of the day, $10 off a first order, or a birthday code (`src/offers.js`, the same in `HHFirst.offers`). A code that wasn't used stays good. The $10 off extra books always counts.
+- Free shipping goes by the regular price. An order keeps the offer it was started with.
+- `pages/assets/sale.js` lowers the prices in `HHGifts` once, and `was` keeps the regular one, so every page shows the sale. No crossed-out prices.
+- See a sale early, in the demo shop only: `index.html?day=2027-04-13`. It stays until the tab closes or `?day=off`.
+- Birthday codes: who joins the list can name up to four birthday months. The daily job makes a code for this month and the next, `birthday_off` percent, once, until that month ends. They wait under `orders.html` > Email list, with a link that puts the code in the cart, until somebody says they were sent. Nothing is emailed by itself yet.
+- Keep sale days few: California (B&P 17501) wants the regular price to be the usual one in the last three months. `test/sales.mjs` stops at more than 15 sale days in any 90.
+
+Tests: `node test/sales.mjs`, and `CODE=<a code> node test/sales-browser.mjs /tmp/s` while dev runs.
+
+Tests for the email list: `node test/first.mjs`, and `node test/first-browser.mjs /tmp/f` while dev runs.
 
 ## A copy for another address
 
@@ -68,7 +106,7 @@ The coach and class books can be filled in by many families. `src/teams.js` keep
 
 ## Photos and privacy
 
-Private storage, readable only through the service: the customer's own link opens their pages, the shop key opens photos. The link's secret sits after `#`. A daily job deletes unpaid orders with their photos after 3 days (later only while a payment page is still open), and photos, words and pages 60 days after shipping (30 after a refund). The sale itself (name, address, amount) stays for the books. `orders.html` can delete a family's photos at once when they ask. Copies pulled to `/mnt/project-files/orders/` are not covered by that job: delete the order's folder when it ships.
+Private storage, readable only through the service: the customer's own link opens their pages, the shop key opens photos. The link's secret sits after `#`. A daily job deletes unpaid orders with their photos after a day (later only while a payment page is still open), and photos, words and pages 60 days after shipping (30 after a refund). Print files go 30 days after shipping, or 7 when more than half of the free storage is used. The addresses of extra copies stay until 180 days after the payment, to answer a dispute. The sale itself (name, address, amount, tax) stays for the books. New orders with photos are refused before the free 10 GB are full. `orders.html` can delete a family's photos at once when they ask. Copies pulled to `/mnt/project-files/orders/` are not covered by that job: delete the order's folder when it ships.
 
 These numbers are also written in `help.html` by `build.mjs`. Change both together.
 
@@ -80,6 +118,7 @@ These numbers are also written in `help.html` by `build.mjs`. Change both togeth
     npm run dev                       # http://localhost:8787
     npm test                          # the service, with a pretend Stripe
     node test/browser.mjs /tmp/t      # a whole order on a phone, while dev runs
+    node test/left.mjs /tmp/l         # what is still missing is listed above the button, and every line leads to its spot
     node test/address.mjs /tmp/a      # a copy for another address, phone and computer
     SHOP=https://chimney-books.chimneybooks.workers.dev node test/browser.mjs /tmp/t   # the same on the test shop
     node test/browser3.mjs /tmp/g knock-knock   # a gift without a photo, the giver and the parents; add `desktop` for a computer
@@ -88,9 +127,9 @@ These numbers are also written in `help.html` by `build.mjs`. Change both togeth
 ## Opening for real (each line needs Jian's yes)
 
 1. Done Dec 27, 2026, in demo mode: Cloudflare account, database `chimney-orders`, private storage `chimney-order-files`, and the test shop at https://chimney-books.chimneybooks.workers.dev. Cloudflare builds it from this repository when something in `shop/` changes; start a build by hand after other changes (folder `shop`, build `node build.mjs demo`, deploy `npx wrangler deploy`). New files in `migrations/` are not applied by that build: run them on the database first.
-2. Secrets with `wrangler secret put`: `ORDER_KEY` and `ADMIN_KEY` (long and random), `OWNER_KEY`, `RPI_KEY`, `STRIPE_KEY`, `STRIPE_HOOK`, `TURNSTILE_KEY`, `OWNER_MAIL`. Never in a file. Changing `ORDER_KEY` breaks every customer's link.
-3. Stripe in test mode first, with `MODE` still pointing at a test address. The webhook goes to `/api/stripe/hook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `charge.refunded` and `charge.dispute.created`.
-4. `TAX` to `on` once there is a seller's permit and the state is registered in Stripe Tax.
+2. Secrets with `wrangler secret put`: `ORDER_KEY` and `ADMIN_KEY` (long and random), `OWNER_KEY`, `RPI_ID`, `RPI_SECRET`, `STRIPE_KEY`, `STRIPE_HOOK`, `TURNSTILE_KEY`, `OWNER_MAIL`. Never in a file. Changing `ORDER_KEY` breaks every customer's link.
+3. Stripe in test mode first, with `MODE` still pointing at a test address. The webhook goes to `/api/stripe/hook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `charge.refunded`, `charge.dispute.created`, `charge.dispute.closed` and `radar.early_fraud_warning.created`.
+4. `TAX` to `on` and the home address in `tax.home` once there is a seller's permit. Not before: tax may only be collected with a permit.
 5. Emails: `EMAIL` binding (`send_email` in `wrangler.jsonc`), `MAIL_FROM` (an address at chimneybooks.com), and the secret `OWNER_MAIL`, verified in Cloudflare as a destination address. `CUSTOMER_MAIL` to `on` needs Cloudflare's $5 plan; without it `orders.html` shows each email to send by hand.
 6. "Message us" (`contact.html`, `src/messages.js`): needs step 5, or the live shop refuses messages. Make a free Turnstile widget for the check that a person is writing, with `TURNSTILE_SITE` in `vars` and `TURNSTILE_KEY` as a secret. Messages also show at the end of `orders.html`; unsent ones are emailed again daily and all are deleted after 90 days (the number is also in `contact.html`).
 7. `MODE` to `live`, `SITE` to `https://chimneybooks.com`, `node build.mjs live`, deploy, then move the address.

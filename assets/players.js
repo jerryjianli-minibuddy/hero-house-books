@@ -131,26 +131,28 @@ const BALL={pose:["bb1","bb2","bb3","bb6","bb5","bb4","bb8","bb9","bb10","bb3","
  Lacrosse:{pose:["lx1","lx2","lx3","lx4","lx6","lx5","lx7","lx8","lx9","lx3","lx6","lx4"],place:"lacrosse-field"}};
 /* all bodies are drawn at one scale; a ball over the head makes the picture taller, not the player smaller */
 const tall=t=>t.px/1321*(t.k||1);
-/* arms, legs and neck: one middle tone for everybody, with any face (Jian, Dec 30: "Make the skin color neutral so white, black and Asian can all fit, not too white not too dark"). They don't follow the photo: light and shade in it made arms that didn't belong to the face */
-const SKIN="#cd9a72",TONE=[205,154,114];
+/* arms, legs and neck. Nobody has to choose: then it's one middle tone for everybody, with any face (Jian, Dec 30: "Make the skin color neutral so white, black and Asian can all fit, not too white not too dark"). It never follows the photo: light and shade in it made arms that didn't belong to the face.
+   Who wants to can pick one of six for every player and coach (Jian, Dec 31: "people should be able to choose skin color for their stars/characters"). p.tone = "1" to "6", kept in the answer spots s1, s2 ... (players), s0 (the coach), sa1 ... (assistant coaches) */
+const TONES=[["Very light",[246,211,181]],["Light",[229,178,139]],["Medium",[205,154,114]],["Tan",[172,118,79]],["Brown",[129,83,54]],["Deep brown",[99,64,46]]],MID=3;
+const toneOf=v=>/^[1-6]$/.test(v||"")?+v:0,skin=v=>TONES[(toneOf(v)||MID)-1][1],css=c=>`rgb(${c.join()})`;
 /* a drawn head somebody picked, or "" (the letter at the end was a skin color once, orders may still have it) */
 const has=s=>!!SPORTS[s],look=v=>/^([gb][1-6]|m1|w1)[a-e]?$/.test(v||"")?v.slice(0,2):"";
 const grown=v=>/^[mw]/.test(v),kids=Object.keys(HEADS).filter(k=>!grown(k));
-/* the made-up people in our example, already cut out: faces/<name>.webp */
+/* the made-up people in our example, already cut out: faces/<name>.webp. skin = the skin color we chose for them, like a family would */
 const FACES={
  dan:{r:.723,chin:.982,mid:.502,tall:1.298},
- zoe:{r:1.058,chin:.991,mid:.495,tall:1.281},
- mateo:{r:.936,chin:.992,mid:.495,tall:1.421},
- owen:{r:.813,chin:.991,mid:.486,tall:1.425},
- priya:{r:.967,chin:.986,mid:.502,tall:1.362},
- theo:{r:.797,chin:.994,mid:.496,tall:1.51},
- sam:{r:.808,chin:.992,mid:.497,tall:1.347},
- lily:{r:.879,chin:.985,mid:.502,tall:1.343},
- jamal:{r:.727,chin:.989,mid:.495,tall:1.362},
- nora:{r:1.211,chin:.978,mid:.497,tall:1.372},
- ava:{r:1.01,chin:.985,mid:.5,tall:1.334}};
+ zoe:{skin:3,r:1.058,chin:.991,mid:.495,tall:1.281},
+ mateo:{skin:3,r:.936,chin:.992,mid:.495,tall:1.421},
+ owen:{skin:2,r:.813,chin:.991,mid:.486,tall:1.425},
+ priya:{skin:4,r:.967,chin:.986,mid:.502,tall:1.362},
+ theo:{skin:1,r:.797,chin:.994,mid:.496,tall:1.51},
+ sam:{skin:2,r:.808,chin:.992,mid:.497,tall:1.347},
+ lily:{skin:2,r:.879,chin:.985,mid:.502,tall:1.343},
+ jamal:{skin:5,r:.727,chin:.989,mid:.495,tall:1.362},
+ nora:{skin:2,r:1.211,chin:.978,mid:.497,tall:1.372},
+ ava:{skin:3,r:1.01,chin:.985,mid:.5,tall:1.334}};
 const lay=(f,k,c,nk)=>`<i${nk?` data-neck="${nk}"`:""} style="background:${nk?shade(nk):c};-webkit-mask-image:url('${HERE}${f}-${k}.webp');mask-image:url('${HERE}${f}-${k}.webp')"></i>`;
-const head=v=>`${lay(v,"s",SKIN)}<img src="${HERE}${v.slice(0,2)}.webp" alt="">`;
+const head=(v,k)=>`${lay(v,"s",css(skin(k)))}<img src="${HERE}${v.slice(0,2)}.webp" alt="">`;
 /* the name fills the chest: one line, or two when it is long and has a space. A number (Jian, Dec 26: optional) stands under it, and the name moves up and gets a little smaller */
 function shirt(team,t,num){const w=String(team).trim().toUpperCase().split(/\s+/),one=w.join(" ");let L=[one];if(one.length>8&&w.length>1){let best=1e9;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(" "),b=w.slice(i).join(" "),m=Math.max(a.length,b.length);if(m<best){best=m;L=[a,b];}}}
   const two=L.length>1,mid=num?(two?21:27):50,fs=Math.min(num?(two?22:31):two?30:36,150/Math.max(...L.map(x=>[...x].reduce((s,c)=>s+(/[MW]/.test(c)?1.25:/[IJ1.' ]/.test(c)?.5:1),0))));
@@ -167,7 +169,7 @@ const real=(t,h)=>spot(t,BIG()*(t.head[3]-t.head[1])*Math.min(1.75,.925*h.tall*(
 const hands=t=>{const [a,,b,y]=t.head,m=(a+b)/2,at=l=>l.map(([x,h])=>`${(x*100).toFixed(1)}% ${(h*100).toFixed(1)}%`).join();return `clip-path:polygon(${at([[-.2,-.2],[a,-.2],[a,y-.03],[m-.09,y+LOW],[m-.09,y+.04],[a,y+.04],[a,y+.08],[b,y+.08],[b,y+.04],[m+.09,y+.04],[m+.09,y+LOW],[b,y-.03],[b,-.2],[1.2,-.2],[1.2,y+.08],[-.2,y+.08]])})`;};
 /* a real chin overlaps the neck, which is in the shade of the chin and turns into the color of the arms further down */
 const LOW=.022,dim=(c,k)=>`rgb(${c.map(v=>Math.round(v*k)).join()})`;
-const neck=t=>{const [x0,,x1,y1]=t.head,w=x1-x0;return [(x0+x1)/2,y1+LOW,w*.62,.075/(t.px/1321),dim(TONE,.68),dim(TONE,.88),SKIN].join("|");};
+const neck=(t,c)=>{const [x0,,x1,y1]=t.head,w=x1-x0;return [(x0+x1)/2,y1+LOW,w*.62,.075/(t.px/1321),dim(c,.68),dim(c,.88),css(c)].join("|");};
 const shade=s=>{const [x,y,a,b,p,q,r]=s.split("|"),c=v=>(v*100).toFixed(2)+"%";return `radial-gradient(ellipse ${c(a)} ${c(b)} at ${c(x)} ${c(y)},${p} 12%,${q} 48%,${r} 100%)`;};
 /* where the real head goes. The camera never stands on its head or reads backwards; n = tapping it adds that player's photo */
 const open=(t,p)=>{const g0=p.only?1:BIG(),[a0,b0,a1,y1]=t.head,X0=(a0+a1)/2-g0*(a1-a0)/2,X1=a0+a1-X0,Y0=y1-g0*(y1-b0),k=p.only?0:.09,x0=X0-k*(X1-X0),x1=X1+k*(X1-X0),y0=Y0-2*k*(y1-Y0),at=`left:${x0*100}%;top:${(y0+(p.only?0:LOW))*100}%;width:${(x1-x0)*100}%;height:${(y1-y0)*100}%`,g=`<svg viewBox="0 0 100 126" aria-hidden="true"><path class="e" d="M50 3C76 3 97 36 97 70c0 32-21 53-47 53S3 102 3 70C3 36 24 3 50 3Z"/><g class="c"><path d="M30 52h9l5-8h12l5 8h9a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V58a6 6 0 0 1 6-6Z"/><path class="p" d="M50 59v20M40 69h20"/></g>${p.word?`<text x="50" y="107">Face</text>`:""}</svg>`;
@@ -179,12 +181,12 @@ const above=d=>`;clip-path:inset(-5% -5% ${((1-d.chin)*100-.9).toFixed(2)}% -5%)
 /* p = {body, look, team, number, color, photo: url, flip, tap: the photo spot}. Fills the width of the box it's put in. */
 /* whose head it is, so that a page can list everybody on it ("Change these pages") */
 const mark=p=>p.aide||p.n!==undefined?` data-who="${p.aide?"a"+p.aide:"f"+p.n}"`:"";
-function player(p){const t=BODIES[p.body],v=look(p.look);let back="",front,nk="";
-  if(p.photo){const f=FACES[p.photo],d=f?Object.assign({src:`${HERE}faces/${p.photo}.webp`},f):window.HHHeads&&HHHeads.now(p.photo);nk=neck(t);const long=d&&d.up<1;if(long)back=`<div class="pl-hd" style="${real(t,d)}"><img src="${d.back}" alt=""></div>`;front=d?`<div class="pl-hd" style="${real(t,d)}${long?above(d):""}"><img src="${d.src}" alt=""></div>`:`<div class="pl-hd wait" data-pl-head="${esc(p.photo)}" data-pl-body="${p.body}" style="${spot(t,BIG()*(t.head[3]-t.head[1])*1.2,{r:.8,mid:.5,chin:.97})}"><img src="${esc(p.photo)}" alt=""></div>`;if(!d)later();}
+function player(p){const t=BODIES[p.body],v=look(p.look),K=p.tone||(FACES[p.photo]||{}).skin,c=skin(K);let back="",front,nk="";
+  if(p.photo){const f=FACES[p.photo],d=f?Object.assign({src:`${HERE}faces/${p.photo}.webp`},f):window.HHHeads&&HHHeads.now(p.photo);nk=neck(t,c);const long=d&&d.up<1;if(long)back=`<div class="pl-hd" style="${real(t,d)}"><img src="${d.back}" alt=""></div>`;front=d?`<div class="pl-hd" style="${real(t,d)}${long?above(d):""}"><img src="${d.src}" alt=""></div>`:`<div class="pl-hd wait" data-pl-head="${esc(p.photo)}" data-pl-body="${p.body}" style="${spot(t,BIG()*(t.head[3]-t.head[1])*1.2,{r:.8,mid:.5,chin:.97})}"><img src="${esc(p.photo)}" alt=""></div>`;if(!d)later();}
   else if(!v)front=open(t,p);
   else{/* hair longer than the chin falls behind the shoulders */
-    const h=HEADS[v],at=spot(t,BIG()*h.px/t.px*.95,h),cut=((1-h.chin)*100-.9).toFixed(2);back=`<div class="pl-hd ly" style="${at}">${head(v)}</div>`;front=`<div class="pl-hd ly" style="${at};clip-path:inset(-5% -5% ${cut}% -5%)">${head(v)}</div>`;}
-  const g=BIG(),body=`${lay(p.body,"s",SKIN,nk)}${lay(p.body,"c",p.color)}<img src="${HERE}${p.body}.webp" alt="">`,size=g>1?`;scale:${(1.03/(1+(g-1)*1.25*(t.head[3]-t.head[1]))).toFixed(3)};transform-origin:50% 100%`:"";
+    const h=HEADS[v],at=spot(t,BIG()*h.px/t.px*.95,h),cut=((1-h.chin)*100-.9).toFixed(2);back=`<div class="pl-hd ly" style="${at}">${head(v,K)}</div>`;front=`<div class="pl-hd ly" style="${at};clip-path:inset(-5% -5% ${cut}% -5%)">${head(v,K)}</div>`;}
+  const g=BIG(),body=`${lay(p.body,"s",css(c),nk)}${lay(p.body,"c",p.color)}<img src="${HERE}${p.body}.webp" alt="">`,size=g>1?`;scale:${(1.03/(1+(g-1)*1.25*(t.head[3]-t.head[1]))).toFixed(3)};transform-origin:50% 100%`:"";
   return `<div class="pl${p.flip?" flip":""}"${mark(p)} style="aspect-ratio:${t.r}${size}">${back}<div class="ly">${body}</div>${p.team?shirt(p.team,t,digits(p.number)):""}${front}${g>1&&!t.behind?`<div class="ly" style="${hands(t)};pointer-events:none">${body}</div>`:""}${p.tap&&(p.photo||v)?again(t,p):""}</div>`;}
 /* the body of one player, by their place on the list */
 const boss=(p,S)=>{const g=p.build||look(p.look)[0]||"m";return S["coach"+g]||(S.coach||"d")+g;};
@@ -229,17 +231,19 @@ async function ready(){for(let i=0;i<600&&(due||busy);i++)await new Promise(r=>s
     c.forEach(x=>x.remove());im.src=kept[key];await im.decode();}
   return left;}
 /* the row of drawn heads on a card, for a family without a photo */
-const picker=(n,v)=>`<details class="pl-pick" data-pick="${n}"${v?" open":""}><summary>No photo? Pick a cartoon head</summary><div class="pl-heads" role="group" aria-label="Cartoon head">${(+n?kids:["m1","w1"]).map(k=>`<button type="button" data-head="${k}" aria-pressed="${v===k}" aria-label="${HEADS[k].say}"><span class="pl-face" style="aspect-ratio:${HEADS[k].r}">${head(k)}</span></button>`).join("")}</div></details>`;
+const picker=(n,v,k)=>`<details class="pl-pick" data-pick="${n}"${v?" open":""}><summary>No photo? Pick a cartoon head</summary><div class="pl-heads" role="group" aria-label="Cartoon head">${(+n?kids:["m1","w1"]).map(h=>`<button type="button" data-head="${h}" aria-pressed="${v===h}" aria-label="${HEADS[h].say}"><span class="pl-face" style="aspect-ratio:${HEADS[h].r}">${head(h,k)}</span></button>`).join("")}</div></details>`;
+/* six skin colors to tap, for the answer spot k. Nothing tapped = the middle one, which shows as chosen */
+const tones=(k,v,who)=>`<div class="pl-tones" role="group" aria-label="${esc(`Skin color${who?`, ${who}`:""}`)}">${TONES.map(([n,c],i)=>`<button type="button" data-skin="${i+1}" data-sk="${k}" aria-pressed="${(toneOf(v)||MID)===i+1}" aria-label="${n}" title="${n}"><i style="background:${css(c)}"></i></button>`).join("")}</div>`;
 /* only the head, for a page where everybody's words stand together */
 const only=d=>`aspect-ratio:${d.r}`;
 function face(p){const v=look(p.look),f=FACES[p.photo],d=p.photo&&(f?Object.assign({src:`${HERE}faces/${p.photo}.webp`},f):window.HHHeads&&HHHeads.now(p.photo));
   if(d)return `<span class="pl-face"${mark(p)} style="${only(d)}"><img src="${d.src}" alt=""></span>`;
   if(p.photo){later();return `<span class="pl-face wait"${mark(p)} data-pl-head="${esc(p.photo)}" style="aspect-ratio:.9"><img src="${esc(p.photo)}" alt=""></span>`;}
-  return v?`<span class="pl-face"${mark(p)} style="${only(HEADS[v])}">${head(v)}</span>`:`<span class="pl-face"${mark(p)} style="aspect-ratio:.8">${open({head:[.06,0,.94,1]},{only:true})}</span>`;}
+  return v?`<span class="pl-face"${mark(p)} style="${only(HEADS[v])}">${head(v,p.tone)}</span>`:`<span class="pl-face"${mark(p)} style="aspect-ratio:.8">${open({head:[.06,0,.94,1]},{only:true})}</span>`;}
 /* a trading card: head and chest of one player, all heads in the same place and about the same size (Jian, Dec 30: a page of loose heads "feels barren" and "very disorganized") */
 function card(p,sport,i,name){const b=own(p,i,SPORTS[sport]),t=BODIES[b],[x0,y0,x1,y1]=t.head,g=BIG(),s=1.03/(1+(g-1)*1.25*(y1-y0)),w=58/(g*(x1-x0)*s),h=w/t.r,m=.5+((x0+x1)/2-.5)*s,chin=h-(1-y1)*h*s;
   return `<div class="pl-card"><div class="pl-cp"><div class="pl-at" style="left:${(50-w*m).toFixed(1)}cqw;top:${(77-chin).toFixed(1)}cqw;width:${w.toFixed(1)}cqw">${player(Object.assign({},p,{body:b,flip:false,number:""}))}</div></div><p style="--l:${Math.min(1,8/Math.max(1,String(name).length)).toFixed(2)}">${esc(name)}</p></div>`;}
 /* cut these photos now, one after the other; "hh-heads" says when they are done */
 async function cutAll(urls){try{await lib();for(const u of urls)await HHHeads.get(u).catch(()=>{});document.dispatchEvent(new Event("hh-heads"));}catch(e){}}
-window.HHPlayers={rough,cutAll,card,party:c=>lay2("confetti",c),mid:b=>(BODIES[b].head[0]+BODIES[b].head[2])/2,digits,mix:n=>kids[(n*5)%kids.length],face,has,look,player,squad,scene,front,solo,picker,ready,poses:s=>SPORTS[s].pose,ratio:b=>BODIES[b].r*tall(BODIES[b])};
+window.HHPlayers={tones,toneOf,rough,cutAll,card,party:c=>lay2("confetti",c),mid:b=>(BODIES[b].head[0]+BODIES[b].head[2])/2,digits,mix:n=>kids[(n*5)%kids.length],face,has,look,player,squad,scene,front,solo,picker,ready,poses:s=>SPORTS[s].pose,ratio:b=>BODIES[b].r*tall(BODIES[b])};
 })();

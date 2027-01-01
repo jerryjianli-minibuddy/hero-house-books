@@ -1,7 +1,8 @@
 // Chimney Books order service. Runs only for /api/*; every other address is a plain file.
 // An order: draft -> (photos in, paid) paid -> proof -> approved -> printing -> shipped. "change" sends it back for a new proof.
 // Nothing is printed on a timer: only the customer's own yes moves an order to approved.
-import {price,sells} from './price.js';
+import {sells} from './price.js';
+import {best,saleOn,today} from './offers.js';
 import {createSession,readSession,readEvent,checkHook,testKey,listen,whose} from './stripe.js';
 import {admin,ownerDoor,ownerDaily} from './owner.js';
 import {printer,printerKey,printerHook,printerDaily} from './rpi.js';
@@ -14,7 +15,7 @@ import {readSend,place,boxes} from './send.js';
 import {gifts,giftView,readAsk,waiting} from './gifts.js';
 import {teams,teamsDaily} from './teams.js';
 import {account,accountsDaily,whoIs} from './account.js';
-import {list,listRows,listDaily,firstOrder,OFF} from './first.js';
+import {list,listRows,listDaily,listSent,firstOrder,birthday,codeOk,OFF} from './first.js';
 import {messages,messageList,messagesDaily} from './messages.js';
 
 const LIMIT={items:10,copies:20,files:140,file:25*MB,order:600*MB,json:400000,perVisitor:12,visitor:1200*MB,perDay:300,unpaid:4096*MB};
@@ -92,8 +93,9 @@ async function create(env,req){
     env.DB.prepare("SELECT coalesce(sum(f.size),0) n FROM files f JOIN orders o ON o.id=f.order_id WHERE o.status='draft' AND o.who=?").bind(who)]);
   if(mine.results[0].n>=LIMIT.perVisitor||all.results[0].n>=LIMIT.perDay||held.results[0].n+bytes>LIMIT.unpaid||own.results[0].n+bytes>LIMIT.visitor)stop(429,'Too many orders were started just now. Please try again later.');
   if(bytes&&await used(env)+bytes>ROOM){await alarm(env,'No room for new photos','An order was turned away because the free storage is full.');stop(503,"We can't take in more photos right now. Please try again tomorrow.");}
-  const first=b.first?await firstOrder(env,b.first):null,p=price(items,first?OFF:0),abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789',me=await whoIs(env,req),id='CB-'+[...crypto.getRandomValues(new Uint8Array(8))].map(x=>abc[x%abc.length]).join(''),t=now();
-  await env.DB.batch([env.DB.prepare('INSERT INTO orders (id,status,created,updated,who,items,subtotal,shipping,account,name,address,code,off) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)').bind(id,'draft',t,t,who,JSON.stringify(items),p.subtotal,p.shipping,me&&me.id,to.name,addressOf(to),first&&first.code,first?OFF:0),
+  const first=b.first?await firstOrder(env,b.first):null,day=today(env,b.day),bday=b.code?await birthday(env,b.code,'',day):null,
+    won=best(items,[saleOn(day),first&&{off:OFF,code:first.code},bday]),p=won.p,abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789',me=await whoIs(env,req),id='CB-'+[...crypto.getRandomValues(new Uint8Array(8))].map(x=>abc[x%abc.length]).join(''),t=now();
+  await env.DB.batch([env.DB.prepare('INSERT INTO orders (id,status,created,updated,who,items,subtotal,shipping,account,name,address,code,off,pct,offer) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)').bind(id,'draft',t,t,who,JSON.stringify(items),p.subtotal,p.shipping,me&&me.id,to.name,addressOf(to),won.code||null,p.saved,won.pct||0,won.label||null),
     ...files.map(f=>env.DB.prepare('INSERT INTO files (order_id,k,size) VALUES (?,?,?)').bind(id,f.k,f.size)),note(env,id,'started')]);
   return json({id,token:await linkToken(env,id),subtotal:p.subtotal,shipping:p.shipping,total:p.total});
 }
@@ -104,7 +106,7 @@ async function upload(env,req,o,k){
 async function pay(env,o){
   if(o.status!=='draft')stop(409,'This order is already paid.');
   const left=await env.DB.prepare('SELECT count(*) n FROM files WHERE order_id=? AND done=0').bind(o.id).first();if(left.n)stop(409,`${left.n} photo${left.n>1?'s are':' is'} still missing. Please try again.`);
-  const first=o.code?await firstOrder(env,o.code,o.id):null,tax=await plan(env,o),save=()=>env.DB.prepare('UPDATE orders SET taxes=? WHERE id=?').bind(JSON.stringify(tax.boxes),o.id).run();
+  const first=await codeOk(env,o),tax=await plan(env,o),save=()=>env.DB.prepare('UPDATE orders SET taxes=? WHERE id=?').bind(JSON.stringify(tax.boxes),o.id).run();
   if(!stripeOn(env)){await save();return json({url:`${env.SITE}/order.html?pay=demo#${o.id}.${await linkToken(env,o.id)}`});}
   /* one payment page for each order, so two open tabs can't both charge */
   if(o.session){const was=await readSession(env,o.session);if(was.payment_status==='paid'){await settle(env,was.id);stop(409,'This order is already paid.');}if(was.status==='open'&&was.url)return json({url:was.url});}
@@ -117,7 +119,7 @@ async function markPaid(env,id,d){
   const ok=await move(env,id,['draft'],'paid',{paid:d.paid,tax:d.tax,email:d.email,name:d.name,phone:d.phone,address:JSON.stringify(d.address),payment:d.payment,session:d.session,who:'',paidat:now(),discount:d.discount||0});
   if(!ok)return false;const o=await getOrder(env,id);
   /* two payment pages were open at once */
-  if(o.code&&await env.DB.prepare("SELECT 1 FROM orders WHERE id<>? AND code=? AND status NOT IN ('draft','refunded')").bind(id,o.code).first())await alarm(env,`First-order discount used twice: ${id}`,'The same email address paid two orders with $10 off. Nothing has to be done, unless it happens often.');
+  if(o.code&&await env.DB.prepare("SELECT 1 FROM orders WHERE id<>? AND code=? AND status NOT IN ('draft','refunded')").bind(id,o.code).first())await alarm(env,`A discount was used twice: ${id}`,'Two orders were paid with the same $10 off or the same birthday code. Nothing has to be done, unless it happens often.');
   await customerMail(env,o,'paid',await orderLink(env,id));await tellOwner(env,`New order ${id}`,`${d.name} paid ${(d.paid/100).toFixed(2)}. Books: ${JSON.parse(o.items).map(i=>i.book).join(', ')}.`);return true;
 }
 const view=async(env,o)=>({id:o.id,status:o.status,items:await Promise.all(JSON.parse(o.items).map(async(i,n)=>({book:i.book,title:i.title,copies:i.copies,fam:i.fam,send:i.send||[],gift:await giftView(env,o,i,n)}))),subtotal:o.subtotal,off:o.off,shipping:o.shipping,paid:o.paid,tax:o.tax,name:o.name,address:o.address?JSON.parse(o.address):null,proof:o.proof_n,rev:o.proof_rev,note:o.note,tracking:o.tracking});
@@ -207,6 +209,7 @@ async function shopSide(env,req,p){
   if(p[0]==='desk')return desk(env,req,p.slice(1),{orderLink});
   if(p[0]==='report'&&m==='GET'){const q=new URL(req.url).searchParams;return report(env,+q.get('from'),+q.get('to'));}
   if(p[0]==='list'&&m==='GET')return listRows(env);
+  if(p[0]==='list'&&p[1]==='sent'&&m==='POST')return listSent(env,req);
   if(p[0]==='messages'&&m==='GET')return messageList(env,p.slice(1));
   const o=await getOrder(env,p[0]||'');if(!o)stop(404,'No such order.');
   if(p[1]==='refund'&&m==='POST'){if(role!=='owner')stop(403,'Only the owner can refund, signed in on the orders page.');return giveBack(env,req,o,{refunded:o=>refunded(env,o)});}
@@ -286,7 +289,7 @@ async function route(req,env){
     if(p[2]==='address'&&m==='POST')return newAddress(env,req,o,true);
     if(p[2]==='answer'&&m==='POST')return answer(env,req,o);
     /* the pretend payment. It doesn't exist once MODE is live. */
-    if(p[2]==='demo-pay'&&m==='POST'&&!stripeOn(env)){const {tax}=await plan(env,o),first=o.code?await firstOrder(env,o.code,o.id):null;await markPaid(env,o.id,{paid:o.subtotal+o.shipping+tax,tax,email:first?first.email:'demo@example.com',name:o.name,phone:'',address:JSON.parse(o.address),payment:'demo-'+o.id,session:'demo'});return json(await view(env,await getOrder(env,o.id)));}
+    if(p[2]==='demo-pay'&&m==='POST'&&!stripeOn(env)){const {tax}=await plan(env,o),first=await codeOk(env,o);await markPaid(env,o.id,{paid:o.subtotal+o.shipping+tax,tax,email:first?first.email:'demo@example.com',name:o.name,phone:'',address:JSON.parse(o.address),payment:'demo-'+o.id,session:'demo'});return json(await view(env,await getOrder(env,o.id)));}
   }
   stop(404,'Not there.');
 }

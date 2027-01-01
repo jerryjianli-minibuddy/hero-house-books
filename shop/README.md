@@ -65,7 +65,20 @@ Joining the email list takes `first_off` (config.json) off a first order: `src/f
 - It comes off the dearest book, after the $10 for extra books. Free shipping goes by the price before it. Stripe's own code field is off for such an order.
 - `orders.html` > Email list has everybody who joined and a file with each person's own unsubscribe link (`leave.html`). By law every email to the list needs that link and the shop's postal address. Whoever unsubscribes is off the list at once and deleted after 30 days.
 
-Tests: `node test/first.mjs`, and `node test/first-browser.mjs /tmp/f` while dev runs.
+## Sales and birthday codes
+
+The sales are `sales` in `config.json`, with first and last day, Pacific time. They start and end by themselves; to drop or move one, change its line. `sale_from` is the lowest price a sale touches, so coach, class and farewell books stay out. Next year's sales need new lines.
+
+- One offer for each order, the one that takes off the most: the sale of the day, $10 off a first order, or a birthday code (`src/offers.js`, the same in `HHFirst.offers`). A code that wasn't used stays good. The $10 off extra books always counts.
+- Free shipping goes by the regular price. An order keeps the offer it was started with.
+- `pages/assets/sale.js` lowers the prices in `HHGifts` once, and `was` keeps the regular one, so every page shows the sale. No crossed-out prices.
+- See a sale early, in the demo shop only: `index.html?day=2027-04-13`. It stays until the tab closes or `?day=off`.
+- Birthday codes: who joins the list can name up to four birthday months. The daily job makes a code for this month and the next, `birthday_off` percent, once, until that month ends. They wait under `orders.html` > Email list, with a link that puts the code in the cart, until somebody says they were sent. Nothing is emailed by itself yet.
+- Keep sale days few: California (B&P 17501) wants the regular price to be the usual one in the last three months. `test/sales.mjs` stops at more than 15 sale days in any 90.
+
+Tests: `node test/sales.mjs`, and `CODE=<a code> node test/sales-browser.mjs /tmp/s` while dev runs.
+
+Tests for the email list: `node test/first.mjs`, and `node test/first-browser.mjs /tmp/f` while dev runs.
 
 ## A copy for another address
 

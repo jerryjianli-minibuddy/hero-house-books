@@ -62,14 +62,18 @@ It is on once the Worker has two secrets, `GOOGLE_ID` and `GOOGLE_SECRET`. Until
 Joining the email list takes `first_off` (config.json) off a first order: `src/first.js`, `pages/assets/first.js`, `migrations/0007_list.sql`. The box is on the home page (`build.mjs` puts it where the plain test site has its reminder box) and in the cart. Nobody types a code: the cart keeps one that is worked out from the email address, so joining works before the shop can send emails.
 
 - The order is paid under the address that joined: Stripe's page shows it and can't change it. An address that has paid for an order before is refused, also when it is written with dots or a +. Refunded orders don't count.
-- It comes off the dearest book, after the $10 for extra books. Free shipping goes by the price before it. Stripe's own code field is off for such an order.
+- It comes off the dearest book, after the $5 for extra books. Free shipping goes by the price before it. Stripe's own code field is off for such an order.
 - `orders.html` > Email list has everybody who joined and a file with each person's own unsubscribe link (`leave.html`). By law every email to the list needs that link and the shop's postal address. Whoever unsubscribes is off the list at once and deleted after 30 days.
+
+## Extra books, and the coach and teacher bundle
+
+Every book after the first is `extra_off` less. Coach, class and farewell books have `bundle` instead once there are 5 in one order: $6 off each, from 10 books $7 off each, the first one too (Jian, Jan 1, 2027). Both stand in `assets/gifts.js` (`EXTRA_OFF`, `BUNDLE`) and in `config.json`, and the build stops if they differ. `families` says whether family copies count as books of the bundle; while it is false they keep their own prices (`bulk` in gifts.js).
 
 ## Sales and birthday codes
 
-The sales are `sales` in `config.json`, with first and last day, Pacific time. They start and end by themselves; to drop or move one, change its line. `sale_from` is the lowest price a sale touches, so coach, class and farewell books stay out. Next year's sales need new lines.
+The sales are `sales` in `config.json`, with first and last day, Pacific time. They start and end by themselves; to drop or move one, change its line. `sale_from` is the lowest price a sale touches. Coach, class and farewell books stay out (`team` or `crowd` in gifts.js). Next year's sales need new lines.
 
-- One offer for each order, the one that takes off the most: the sale of the day, $10 off a first order, or a birthday code (`src/offers.js`, the same in `HHFirst.offers`). A code that wasn't used stays good. The $10 off extra books always counts.
+- One offer for each order, the one that takes off the most: the sale of the day, $10 off a first order, or a birthday code (`src/offers.js`, the same in `HHFirst.offers`). A code that wasn't used stays good. The $5 off extra books and the coach and teacher bundle always count.
 - Free shipping goes by the regular price. An order keeps the offer it was started with.
 - `pages/assets/sale.js` lowers the prices in `HHGifts` once, and `was` keeps the regular one, so every page shows the sale. No crossed-out prices.
 - See a sale early, in the demo shop only: `index.html?day=2027-04-13`. It stays until the tab closes or `?day=off`.

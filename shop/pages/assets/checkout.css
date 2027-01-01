@@ -26,3 +26,8 @@
 #cart>.ck{border-top:0;padding-top:0}#cart>.ck>.btn{justify-self:start}
 .ac-n{font-weight:400}
 #orders .panel{padding-block:20px}#orders li+li{margin-top:0}#orders .ck-to .btn{grid-column:1/-1;justify-self:start}#orders details p{margin-block:12px}
+/* joining the email list for $10 off the first order */
+.ck-first{padding:14px;border:1px solid var(--line);border-radius:10px;display:grid;gap:10px}.ck-first p{margin:0;overflow-wrap:anywhere}
+.fo-row{display:flex;flex-wrap:wrap;gap:10px}.fo-row input[type=email]{flex:1 1 220px;min-width:0;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}.fo-no{position:absolute;left:-9999px;width:1px;height:1px}
+.fo-say{margin:0;font-weight:600;overflow-wrap:anywhere}.fo-say:empty{display:none}
+.h-news .fo-row{justify-content:center;margin-top:18px}.h-news .fo-row input[type=email]{flex:0 1 320px}

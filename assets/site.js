@@ -1220,8 +1220,8 @@ function fieldHtml0(f,val,id){
 }
 /* Heirloom edition: navy linen hardcover, gold foil on the spine, printed dust jacket, 8.5 x 11 in. Lulu: $22.15 vs $17.85 standard (Nov 23). */
 const HEIR=54.99;
-const heirOk=g=>g.price===39.99&&(!SHOP||SHOP.heirloom);
-/* Shipping is $6.90 an order (Jian, Dec 26). Free from $69: any two books ($39.99 + $29.99 = $69.98) every $69.99 book, and a $39.90 team book with one family copy ($69.89) ship free. One $39.90, $39.99 or $54.99 book pays $6.90. */
+const heirOk=g=>g.price===47.99&&(!SHOP||SHOP.heirloom);
+/* Shipping is $6.90 an order (Jian, Dec 26). Free from $69: any two books ($47.99 + $37.99 = $85.98), every $69.99 book, and a $39.90 team book with one family copy ($69.89) ship free. One $39.90, $47.99 or $54.99 book pays $6.90. */
 const SHIP=6.90,FREE_AT=69;
 /* an extra copy to a second address: one more box, the same rate, also when the order ships free (Jian, Dec 26) */
 const SHIP2=SHIP;
@@ -1354,7 +1354,7 @@ function editionHtml(g,ed){
    ${row("classic","Classic hardcover","8¼ × 8¼ in with a printed cover.",money(g.price))}
    ${row("heirloom","Heirloom edition","Navy linen cover with the title and their name in gold foil on the spine, and a dust jacket with their name on the front. Larger 8.5 × 11 in pages.",money(HEIR),`<span class="linen" aria-hidden="true"><i></i></span>`)}`;
 }
-/* Family Pack: any three books, the first at full price and the other two $10 off each. Three $39.99 books = $99.97, ships free. */
+/* Family Pack: any three books, the first at full price and the other two $10 off each. Three $47.99 books = $123.97, ships free. */
 const PACK_N=3;
 const packTotal=gs=>{const p=gs.map(g=>g.price).sort((a,b)=>b-a);return p.reduce((s,x,i)=>s+(i===0?x:x-C.EXTRA_OFF),0);};
 function packBanner(g){
@@ -1825,7 +1825,7 @@ function gift(){
   const main=document.getElementById("app");
   main.innerHTML=`<div class="wrap">
   <section class="p-hero"><div class="stack-lg">${qs.get("helper")==="1"?`<p class="hp-banner"><b>Secret helper:</b> every preview and email goes to you, never to ${esc(vars(g,given).Rel||"them")}.</p>`:""}${packBanner(g)}${qs.get("hint")==="1"?`<p class="hp-banner"><b>Someone dropped you a hint.</b> This is the book they'd love, with the names already in.</p>`:""}<div class="stack">${turning(g)?`<span class="turn-line">The birthday book for turning ${turning(g)}</span>`:g.gift?`<span class="turn-line">A Mother's Day or Father's Day gift</span><p class="gift-line">${esc(g.gift)}. Good for a birthday, too, or any other day.</p>`:`<span class="eyebrow">${esc(g.forLine)}</span>`}<h1>${esc(g.mix?plain(fill(g.sample.title,V(g,given))):g.name)}</h1><p class="lede">${esc(g.tagline)}</p></div>
-   <div><div class="price-big" id="price-big">${money(g.price)}</div><p class="notice" id="price-note">${esc(g.priceNote)}</p><p class="price-ship" id="price-ship">${shipLine(g.price)}</p></div>
+   <div><div class="price-big" id="price-big">${money(g.price)}</div><p class="notice" id="price-note">${esc(g.priceNote)}</p><p class="price-ship" id="price-ship">${shipLine(g.price)}</p>${SHOP&&SHOP.first_off?`<p class="notice">$${SHOP.first_off/100} off your first order when you join our email list. You can join at checkout.</p>`:""}</div>
    ${GROUP(g)?`<a class="split-line" href="#chip"><span data-share="line">${splitLine(g,vars(g,given))}</span><em>Ask them to chip in</em></a>`:""}
    <ul class="p-benefits"><li class="one"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg><span>${g.bulk?`<b>Made for your ${g.set==="coach"?"team":"class"}</b> and nobody else`:"<b>One of a kind.</b> We don't print it until your names are in it"}</span></li>${PB_ICONS.map(([ic,t])=>`<li>${ic}<span>${t}</span></li>`).join("")}</ul>
    <div class="p-cta-row">${g.unborn?`<p class="p-early"><b>No photo needed yet.</b> You give a card at the shower. After the birth, the parents add the baby's name and photo, and we print the book.</p>`:""}<a class="btn lg block" id="start-btn" href="${startUrl(g,given,g.unborn?{ask:"1"}:null)}">${g.unborn?"Give it at the shower":"Personalize this book"}</a>

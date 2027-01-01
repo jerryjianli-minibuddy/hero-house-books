@@ -131,7 +131,7 @@ const TUNES={"first-star":[68.57143,"goodnight goodnight-warm big-bedtime hold-y
   "rag-tag":[72.91138,"all-did-it best-loser clang we-forgot fridge-gallery"],
   "kitchen-polka":[80.0,"good-dad oldest-quits a-pear two-stars two-and-two how-we-got-coach"],
   "bear-in-a-scarf":[48.0,"other-sock illustrator sit-down bear-smaller own-room first-everything"],
-  "beanstalk":[60.95238,"goat-reason uh-oh tell-you-something knock-knock but-why who-took-six museum crowd true-kid"],
+  "beanstalk":[60.95238,"goat-reason uh-oh tell-you-something knock-knock but-why who-took-six museum crowd ten-years true-kid"],
   "trail":[68.57143,"crumbs-home has-feet family-epic"],
   "tango-for-a-wolf":[67.36841,"red-knew nervous-food except"],
   "palace-minuet":[68.57143,"terribly put-him-back our-bed"],

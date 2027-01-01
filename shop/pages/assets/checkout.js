@@ -23,9 +23,9 @@ const printed=it=>it.copies+(it.fam||0),sent=it=>(it.send||[]).reduce((s,a)=>s+a
 const trim=it=>{let room=printed(it)-1;it.send=(it.send||[]).filter(a=>{a.n=Math.min(a.n,room);room-=a.n;return a.n>0;});return it;};
 const missing=it=>{for(const [i,a] of (it.send||[]).entries())for(const [k,label,need] of FIELDS){const v=tidy(a[k]);if(need&&!v||k==="zip"&&!/^\d{5}(-\d{4})?$/.test(v))return {i,k,label};}return null;};
 /* ---- the same sums as shop/src/price.js ---- */
-function price(items){const gift=it=>G.find(g=>g.id===it.book),main=[];let sub=0;
+function price(items,off=0){const gift=it=>G.find(g=>g.id===it.book),main=[];let sub=0;
   items.forEach(it=>{const g=gift(it);for(let c=0;c<(g.bulk?1:it.copies);c++)main.push(cents(g.price));if(g.bulk&&it.fam)sub+=it.fam*cents(g.bulk.reduce((p,t)=>it.fam>=t[0]?t[1]:p,g.bulk[0][1]));});
-  main.sort((a,b)=>b-a).forEach((p,k)=>{sub+=k?p-SHOP.extra_off:p;});const ship=sub>=SHOP.free_at?0:SHOP.ship,away=places(items);return {sub,ship,away,total:sub+ship+away*SHOP.ship,off:Math.max(0,main.length-1)*SHOP.extra_off};}
+  main.sort((a,b)=>b-a).forEach((p,k)=>{sub+=k?p-SHOP.extra_off:p;});const ship=sub>=SHOP.free_at?0:SHOP.ship,away=places(items);return {sub,saved:off,ship,away,total:sub-off+ship+away*SHOP.ship,off:Math.max(0,main.length-1)*SHOP.extra_off};}
 /* ---- photos: straightened, turned into a plain JPEG and stripped of where and when they were taken ---- */
 const read=src=>new Promise((ok,no)=>{const im=new Image(),u=typeof src==="string"?src:URL.createObjectURL(src);im.onload=()=>ok(im);im.onerror=()=>no(new Error("One photo couldn't be read. Please pick it again."));im.src=u;});
 async function pack(f){const im=await read(f.file),W=im.naturalWidth,H=im.naturalHeight,k=Math.min(1,Math.sqrt(16e6/(W*H))),cv=document.createElement("canvas");cv.width=Math.round(W*k);cv.height=Math.round(H*k);
@@ -36,8 +36,8 @@ async function finish(m){const files=[];for(const f of m.files){const p=await pa
 async function api(path,o={}){let r;try{r=await fetch("/api/"+path,o);}catch(e){throw new Error("The connection dropped. Nothing was charged. Please try again.");}
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Something went wrong. Nothing was charged. Please try again.");return j;}
 async function send(books,say){
-  const items=books.map(b=>b.item),files=books.flatMap((b,i)=>b.files.map(f=>({k:i+"-"+f.k,size:f.blob.size,blob:f.blob}))),mine=price(items);
-  say("Starting your order…");const o=await api("orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({adult:true,to:me,items,files:files.map(({k,size})=>({k,size}))})});
+  const items=books.map(b=>b.item),files=books.flatMap((b,i)=>b.files.map(f=>({k:i+"-"+f.k,size:f.blob.size,blob:f.blob}))),first=HHFirst.get(),mine=price(items,HHFirst.off());
+  say("Starting your order…");const o=await api("orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({adult:true,to:me,first:first?first.code:undefined,items,files:files.map(({k,size})=>({k,size}))})});
   if(o.total!==mine.total)throw new Error(`The price is ${$(o.total)}, not ${$(mine.total)}. Please reload the page to see the new price.`);
   const auth={authorization:"Bearer "+o.token};let done=0;const q=files.slice();
   const one=async()=>{for(let f;f=q.shift();){for(let n=0;;n++){try{await api(`orders/${o.id}/photos/${f.k}`,{method:"PUT",headers:auth,body:f.blob});break;}catch(e){if(n>=2)throw e;await new Promise(r=>setTimeout(r,800*(n+1)));}}say(`Sending your photos, ${++done} of ${files.length}…`);}};
@@ -58,17 +58,21 @@ async function draw(el,cur){
   const input=(a,k,own)=>k==="state"?`<select data-f="state"${own?` autocomplete="${AUTO[k]}"`:""}><option value="">Pick</option>${STATES.map(s=>`<option${s===a.state?" selected":""}>${s}</option>`).join("")}</select>`:`<input type="text" data-f="${k}" maxlength="${k==="zip"?10:k==="name"?80:50}"${k==="zip"?' inputmode="numeric"':""} autocomplete="${own?AUTO[k]:"off"}" value="${esc(a[k])}">`;
   const form=(id,it,a,i)=>`<fieldset class="ck-to" data-to="${id}" data-i="${i}"><legend>${it.send.length>1?`Extra address ${i+1}`:"Where should it go?"}</legend>${printed(it)-1-sent(it)+a.n>1?`<label class="fld"><span>Copies for this address</span><select data-f="n">${Array.from({length:printed(it)-1-sent(it)+a.n},(_,k)=>`<option${k+1===a.n?" selected":""}>${k+1}</option>`).join("")}</select></label>`:""}${FIELDS.map(([k,label])=>`<label class="fld ck-${k}"><span>${label}</span>${input(a,k)}</label>`).join("")}${it.send.length>1?`<button type="button" class="linkish" data-away="${id}" data-less="${i}">Remove this address</button>`:""}</fieldset>`;
   const away=(id,it)=>printed(it)<2?"":`<div class="ck-away"><label class="st-ok"><input type="checkbox" data-tick="${id}"${it.send&&it.send.length?" checked":""}> <span>Send ${printed(it)>2?"extra copies":"one copy"} to another address, ${$(SHOP.ship)} shipping${printed(it)>2?" for each address":""}</span></label>${(it.send||[]).map((a,i)=>form(id,it,a,i)).join("")}${it.send&&it.send.length&&sent(it)<printed(it)-1?`<button type="button" class="linkish" data-away="${id}">Add another address, ${$(SHOP.ship)}</button>`:""}</div>`;
-  const sums=()=>{const p=price(list.map(x=>x.it));return `<div><dt>${n} ${n===1?"book":"books"}${p.off?`, with ${$(p.off)} off for the extra ${p.off/SHOP.extra_off===1?"book":"books"}`:""}</dt><dd>${$(p.sub)}</dd></div><div><dt>Shipping in the United States</dt><dd>${p.ship?$(p.ship):"Free"}</dd></div>${p.away?`<div><dt>${p.away} extra ${p.away===1?"address":"addresses"}</dt><dd>${$(p.away*SHOP.ship)}</dd></div>`:""}<div class="st-total"><dt>Total before sales tax</dt><dd>${$(p.total)}</dd></div>`;};
+  const sums=()=>{const p=price(list.map(x=>x.it),HHFirst.off());return `<div><dt>${n} ${n===1?"book":"books"}${p.off?`, with ${$(p.off)} off for the extra ${p.off/SHOP.extra_off===1?"book":"books"}`:""}</dt><dd>${$(p.sub)}</dd></div>${p.saved?`<div><dt>First order, $${SHOP.first_off/100} off</dt><dd>−${$(p.saved)}</dd></div>`:""}<div><dt>Shipping in the United States</dt><dd>${p.ship?$(p.ship):"Free"}</dd></div>${p.away?`<div><dt>${p.away} extra ${p.away===1?"address":"addresses"}</dt><dd>${$(p.away*SHOP.ship)}</dd></div>`:""}<div class="st-total"><dt>Total before sales tax</dt><dd>${$(p.total)}</dd></div>`;};
+  const first=()=>{const f=HHFirst.get();return f?`<p><b>$${SHOP.first_off/100} off your first order is on.</b> Your receipt and everything about this order go to ${esc(f.email)}. <button type="button" class="linkish" data-first-off>Take it off</button></p>`:`<p><b>First order? Take $${SHOP.first_off/100} off.</b> Join our email list. We write now and then, mostly before birthdays and holidays, and you can unsubscribe anytime.</p>${HHFirst.box(1)}`;};
   const row=({b,it})=>`<li class="ck-row"><div><b>${esc(it.title)}</b><small>${esc(g(it).name)}${b?"":", the book on this page"}${it.fam?`, with ${it.fam} family ${it.fam===1?"copy":"copies"}`:""}${it.ask?". The parents add the photo":""}</small></div>${g(it).bulk?"":`<label class="ck-n"><span>Copies</span><select data-copies="${b?b.id:"now"}">${Array.from({length:20},(_,i)=>`<option${i+1===it.copies?" selected":""}>${i+1}</option>`).join("")}</select></label>`}${b?`<button type="button" class="linkish" data-drop="${b.id}">Remove</button>`:""}${away(b?b.id:"now",it)}</li>`;
   el.innerHTML=`<section class="ck" aria-labelledby="ck-h">${cur?`<h2 id="ck-h">Your order</h2>`:`<h1 id="ck-h">Your cart</h1>`}${why?`<p class="notice">${why}</p>`:!sold?`<p class="notice"><b>This book isn't on sale yet</b>, so it isn't in your order.</p>`:""}
     <ul class="ck-list">${list.map(row).join("")}</ul>
-    ${p?`<dl class="facts st-sum">${sums()}</dl>
+    ${p?`<div class="ck-first">${first()}</div><dl class="facts st-sum">${sums()}</dl>
     <fieldset class="ck-to" data-to="me"><legend>${list.some(x=>x.it.send&&x.it.send.length)?"Your own address":"Where should we ship it?"}</legend>${FIELDS.map(([k,label])=>`<label class="fld ck-${k}"><span>${k==="name"?"Name":label}</span>${input(me,k,1)}</label>`).join("")}</fieldset>
     <label class="st-ok"><input type="checkbox" id="ck-ok"> <span>I'm an adult, and I may use these photos and words. Chimney Books can use them to make this order, and for nothing else. <a href="help.html#photos">How we keep them</a></span></label>
     <div class="ck-go"><button type="button" class="btn" data-ck="pay">Continue to payment</button>${cur&&sold&&!why?`<button type="button" class="btn ghost" data-ck="more">Add another book, $${SHOP.extra_off/100} off</button>`:cur?"":`<a class="btn ghost" href="index.html#gifts">Add another book, $${SHOP.extra_off/100} off</a>`}</div>
     <p class="ck-say" role="status" aria-live="polite"></p>
     <p class="notice">You pay now, and nothing prints until you've seen every finished page and said yes. Each book is made for one family, so no returns or refunds once it prints. If we get it wrong, we fix it free. <a href="help.html#changes">Read the policy</a>. Sales tax, if there is any, shows on the payment page before you pay.</p>`:""}</section>`;
   if(p)api("shop").then(s=>{const b=el.querySelector("[data-ck=pay]");if(s.paused&&b){b.disabled=true;say(s.paused);}}).catch(()=>{});
+  /* joining and taking it off draw the box again, without losing the tick */
+  const redo=async f=>{const ok=el.querySelector("#ck-ok").checked;await draw(el,cur);const o=el.querySelector("#ck-ok"),x=el.querySelector(f);if(o)o.checked=ok;if(x)x.focus();};
+  if(p)HHFirst.wire(el.querySelector(".ck-first"),()=>redo("[data-first-off]"));
   const say=(t,bad)=>{const s=el.querySelector(".ck-say");if(s){s.textContent=t;s.classList.toggle("bad",!!bad);}};
   /* the book a control belongs to, and keeping what was changed */
   const of=id=>id==="now"?now:kept.find(x=>x.id===+id).item,keepIt=async id=>{if(id==="now"){cur.copies=now.copies;cur.send=now.send;if(cur.hold)cur.hold({copies:now.copies,send:now.send});}else await add(kept.find(x=>x.id===+id));};
@@ -79,7 +83,7 @@ async function draw(el,cur){
     const box=t.closest(".ck-to");if(!box||!d.f)return;if(box.dataset.to==="me"){me[d.f]=t.value;try{sessionStorage.setItem("hh-to",JSON.stringify(me));}catch(x){}return;}const id=box.dataset.to,a=of(id).send[+box.dataset.i];
     if(d.f==="n"){a.n=+t.value;return again(id,`[data-to="${id}"][data-i="${box.dataset.i}"] [data-f=n]`);}
     a[d.f]=t.value;await keepIt(id);el.querySelector(".st-sum").innerHTML=sums();};
-  el.onclick=async e=>{const d=e.target.closest("[data-drop]");if(d){await drop(+d.dataset.drop);await all();draw(el,cur);return;}
+  el.onclick=async e=>{if(e.target.closest("[data-first-off]")){HHFirst.set(null);return redo("#fo-email");}const d=e.target.closest("[data-drop]");if(d){await drop(+d.dataset.drop);await all();draw(el,cur);return;}
     const w=e.target.closest("[data-away]");if(w){const id=w.dataset.away,it=of(id);if(w.dataset.less)it.send.splice(+w.dataset.less,1);else it.send.push(fresh());return again(id,`[data-to="${id}"][data-i="${w.dataset.less?0:it.send.length-1}"] [data-f=name]`);}
     const b=e.target.closest("[data-ck]");if(!b||el.dataset.busy)return;
     if(b.dataset.ck==="pay")for(const x of list){const m=missing(x.it);if(m){say(m.k==="zip"?"The extra address needs a ZIP code with 5 numbers.":`The extra address still needs this: ${m.label}.`,true);el.querySelector(`[data-to="${x.b?x.b.id:"now"}"][data-i="${m.i}"] [data-f=${m.k}]`).focus();return;}}
@@ -90,7 +94,9 @@ async function draw(el,cur){
         if(b.dataset.ck==="more"){await add(f);await all();location.href="index.html#gifts";return;}
         books.push(f);}
       await send(books,say);}
-    catch(x){say(x.message||"Something went wrong. Please try again.",true);}
+    catch(x){/* the $10 off can't be used: the normal price is shown before anything else happens */
+      if(/for a first order/.test(x.message||"")){HHFirst.set(null);delete el.dataset.busy;await redo("#fo-email");const s=el.querySelector(".ck-say");s.textContent=x.message;s.classList.add("bad");return;}
+      say(x.message||"Something went wrong. Please try again.",true);}
     delete el.dataset.busy;b.disabled=false;};
 }
 /* copies and addresses survive a step back to the book, which builds this box again */

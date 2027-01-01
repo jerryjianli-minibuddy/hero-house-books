@@ -99,13 +99,15 @@ def every_finger(q, im, f, gone, b, only=None):
     """test each figure on flat brown: every finger and toe must turn brown, nothing in the clothes may. q, im: the layer and what kid() gave, f: the figure as drawn. A finger behind its own ink line joins the hand beside it. only = where skin may be at all, boxes (x0, y0, x1, y1) or outlines in hundredths of the layer, for clothes, toys and wood in the color of skin; the neck always counts"""
     h, w = gone.shape; Y, X = np.mgrid[:h, :w]; c = f[..., :3]; r = lambda v: max(1, round(v * h / 1408)); x0, y0, x1, y1 = b[0] * w, b[1] * h, b[2] * w, b[3] * h; e = y1 - y0
     head = (X > x0 - .12 * (x1 - x0)) & (X < x1 + .12 * (x1 - x0)) & (Y < y1 + .06 * e); neck = (np.abs(X - (x0 + x1) / 2) < .34 * (x1 - x0)) & (Y < y1 + .5 * e); ok = np.ones((h, w), bool)
+    sure = np.zeros((h, w), bool)
     if only:
         neck = (np.abs(X - (x0 + x1) / 2) < .21 * (x1 - x0)) & (Y < y1 + .1 * e); ok = neck.copy(); head = ((X - (x0 + x1) / 2) / (.53 * (x1 - x0))) ** 2 + ((Y - (y0 + y1) / 2) / (.53 * e)) ** 2 < 1
         from PIL import ImageDraw
         m = Image.new('L', (w, h)); d = ImageDraw.Draw(m)
         if isinstance(only, dict):  # {"neck": [...], "skin": [...]}: the neck has its own outline
             if 'neck' in only: ok[:] = False
-            only = only.get('neck', []) + only['skin']
+            all_skin = only.get('all', []); only = only.get('neck', []) + only['skin'] + all_skin  # "all": skin whatever its light: the lit fingertip, a hand in the beam
+            n = Image.new('L', (w, h)); [ImageDraw.Draw(n).polygon([(x * w / 100, y * h / 100) for x, y in a], fill=255) for a in all_skin]; sure = np.asarray(n) > 0
         for a in only: d.polygon([(x * w / 100, y * h / 100) for x, y in (a if isinstance(a[0], (list, tuple)) else [(a[0], a[1]), (a[2], a[1]), (a[2], a[3]), (a[0], a[3])])], fill=255)
         ok |= np.asarray(m) > 0
         pale = (c.sum(2) > 330) & (f[..., 3] > 250); lab, n = N.label(ok & pale & ~neck & ~head); out = N.binary_dilation(~ok & pale, iterations=2); size = N.sum(lab > 0, lab, range(n + 1)); hit = N.sum(out, lab, range(n + 1))
@@ -113,12 +115,12 @@ def every_finger(q, im, f, gone, b, only=None):
         back = ~ok & ~head & ~gone; q[back] = f[back].astype(np.uint8); im[back, 3] = 255
     skin = (im[..., 3] < 235) & ~gone; tone = np.median(c[skin & (f[..., 3] > 250) & (c[..., 0] > 215)], 0) if (skin & (f[..., 3] > 250) & (c[..., 0] > 215)).any() else None
     if tone is None: return q, im
-    ink = np.array([58, 30, 48], np.float32); rg, gb = c[..., 0] - c[..., 1], c[..., 1] - c[..., 2]; left = ok & ~head & ~skin & (f[..., 3] > 250) & (c[..., 0] > 172) & (rg > 12) & (rg < 92) & (gb > -4) & (gb < 50) & (gb < rg * 1.15 + 6)
+    ink = np.array([58, 30, 48], np.float32); sure = sure & (f[..., 3] > 250) & ~skin; rg, gb = c[..., 0] - c[..., 1], c[..., 1] - c[..., 2]; left = ok & ~head & ~skin & (f[..., 3] > 250) & (c[..., 0] > 172) & (rg > 12) & (rg < 92) & (gb > -4) & (gb < 50) & (gb < rg * 1.15 + 6)
     left = N.binary_opening(left, iterations=1); more = np.zeros((h, w), bool)
     for _ in range(3):  # from finger to finger
         lab, n = N.label(left & ~more); by = N.binary_dilation(skin | more, iterations=r(10)); size = N.sum(lab > 0, lab, range(n + 1)); hit = N.sum(by, lab, range(n + 1)); more |= np.isin(lab, [i for i in range(1, n + 1) if hit[i] > 0 and size[i] < .012 * h * h])
     near = N.binary_dilation(more, iterations=r(4)) & ~skin & (f[..., 3] > 250) & ok & ~head; near &= (rg < 110) & (gb < 50) & (gb > -30) | more; dark = ((tone.sum() - c.sum(2)) / (tone.sum() - ink.sum())).clip(0, 1); dark = np.where(dark < .05, 0, dark)
-    q[near, :3] = ink; q[near, 3] = (dark[near] * 255).astype(np.uint8); im[near, 3] = q[near, 3]; return q, im
+    near |= sure & ((rg > 12) & (gb < 62) | (c.sum(2) < 300)); q[near, :3] = ink; q[near, 3] = (dark[near] * 255).astype(np.uint8); im[near, 3] = q[near, 3]; return q, im
 
 def piece(pose, H, big=1.18, flip=False, recolor=None, reach=-.1, only=None, fingers=False):
     """a pose as a loose layer, H pixels tall, for books whose pages are put together from layers: `on:["kid-wave 45 65 30"]` = the middle of the egg, the soles, how tall. Returns the picture, its numbers for gifts.js ({asp, kid, clip, kidTop}) and the layer with the raised hands, or None.

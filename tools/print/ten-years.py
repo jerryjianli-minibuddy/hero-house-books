@@ -56,6 +56,8 @@ def warp(im, text, quad, cross=False):
     if cross: d.line([(30, 395), (300, 250), (600, 190), (880, 60)], fill=(214, 66, 40, 245), width=34, joint='curve'); d.line([(40, 80), (380, 210), (870, 400)], fill=(214, 66, 40, 245), width=34, joint='curve')
     M = cv2.getPerspectiveTransform(np.float32([[0, 0], [900, 0], [900, 460], [0, 460]]), np.float32([(x * im.width, y * im.height) for x, y in quad])); v = cv2.warpPerspective(np.asarray(t), M, im.size, flags=cv2.INTER_AREA, borderMode=cv2.BORDER_CONSTANT, borderValue=(62, 34, 30, 0)); im.alpha_composite(Image.fromarray(v))
 BOXT = ('TOO', 'LITTLE')
+# where skin may be at all, when clothes or toys have its color: boxes or outlines in hundredths of the layer, made with the drawing under a grid
+ONLY_SKIN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ten-years-skin.json')))
 FRONT = {'zero': 0, 'zero-crawl': 0}
 def undot(im):
     """the dots on Three's pajamas are nearly the color of skin: cream"""
@@ -86,7 +88,7 @@ def one(a):
         a = np.asarray(im).astype(np.float32).copy(); y, x = np.mgrid[:im.height, :im.width]; k = N.gaussian_filter(((x < .4 * im.width) & (x > .2 * im.width) & (y > .8 * im.height) & (a[..., 2] > 125)).astype(np.float32), 1.5)[..., None]; a[..., :3] = a[..., :3] * (1 - k) + np.float32([206, 156, 104]) * k; im = Image.fromarray(a.clip(0, 255).astype(np.uint8))
     if n == 'one-moon': warp(im, BOXT, [(.575, .775), (.845, .68), (.845, .835), (.575, .935)])
     if n in PATCH: sew(im, b, *PATCH[n])
-    t = f'{OUT}/.{n}.png'; im.save(t, compress_level=1); q, m, up = piece(t, max(60, h * U), big=1.2, reach=.3 if n == 'seven' else -.1); os.remove(t)
+    t = f'{OUT}/.{n}.png'; im.save(t, compress_level=1); q, m, up = piece(t, max(60, h * U), big=1.2, reach=.3 if n == 'seven' else -.1, fingers=True, only=ONLY_SKIN.get(n)); os.remove(t)
     if n == 'zero':  # no skin shows but the face: the basket stays as it was drawn, with the lining where the egg was
         g = Image.new('RGBA', q.size, (0, 0, 0, 0)); d = round(max(60, h * U) * .04); im = im.crop(im.getbbox()); im = im.resize((q.width - 2 * d, q.height - 2 * d), Image.LANCZOS); g.alpha_composite(im, (d, d)); a = np.asarray(g).copy(); z = q.height / 100; k = m['kid']; cx, cy, w, e = (k[0] + k[2]) / 2 * z, (k[1] + k[3]) / 2 * z, (k[2] - k[0]) * z, (k[3] - k[1]) * z; y, x = np.mgrid[:q.height, :q.width]; c = a.astype(int)
         egg = (np.hypot((x - cx) / (.57 * w), (y - cy) / (.57 * e)) < 1) & (c[..., :3].min(2) > 228) & (np.ptp(c[..., :3], 2) < 14); l, t = N.label(egg); egg = N.binary_dilation(N.binary_fill_holes(l == 1 + int(np.argmax(N.sum(egg, l, range(1, t + 1))))), iterations=max(2, q.height // 110)); f = 300 / q.height; sm = Image.fromarray(a[..., :3]).resize((round(q.width * f), 300), Image.LANCZOS); hole = np.asarray(Image.fromarray(egg).resize(sm.size)).astype(np.uint8); warm = (np.asarray(sm)[..., 0] > np.asarray(sm)[..., 2].astype(int) - 8).astype(np.uint8); near = (N.distance_transform_edt(1 - hole) < 30).astype(np.uint8); w = N.gaussian_filter((near * (1 - hole) * (1 - warm)).astype(np.float32), 9) + 1e-4; t = np.dstack([N.gaussian_filter(np.asarray(sm)[..., i] * (near * (1 - hole) * (1 - warm)).astype(np.float32), 9) / w for i in range(3)]); w = np.clip(w * 60, 0, 1)[..., None]; t = t * w + np.float32([190, 216, 232]) * (1 - w); t = np.asarray(Image.fromarray(t.clip(0, 255).astype(np.uint8)).resize(q.size, Image.BICUBIC)); a[egg, :3] = t[egg]; a[egg, 3] = 255

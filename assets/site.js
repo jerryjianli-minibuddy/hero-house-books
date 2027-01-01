@@ -847,7 +847,7 @@ const kidTone=d=>{const own=d&&skinPick();if(own)return Object.assign({},d,{lit:
 const bare=()=>{const c=skinPick();return c?`rgb(${c.join()})`:"#e9bb95";};/* before there is a photo */
 const kidSkin=(d,b,W)=>{const t=d&&d.tone||bare();if(!d||!d.neck)return `background:${t}`;const n=k=>`rgb(${d.neck.map(v=>Math.round(v*k)).join()})`,w=b[2]-b[0],h=b[3]-b[1];return `background:radial-gradient(ellipse ${(w*.62/W).toFixed(2)}% ${(h*.3).toFixed(2)}% at ${((b[0]+b[2])/2/W).toFixed(2)}% ${(b[3]+h*.05).toFixed(2)}%,${n(.7)} 12%,${n(.88)} 48%,${t} 100%)`;};
 const kidSpot=(d,b,W)=>{const e=b[3]-b[1],mid=(b[0]+b[2])/2,k=b[4]||1.42;if(!d||!d.src){const h=e*k*1.02,w=h/1.26;return `left:${((mid-w/2)/W).toFixed(2)}%;top:${(b[3]+e*.05-h).toFixed(2)}%;width:${(w/W).toFixed(2)}%;height:${h.toFixed(2)}%`;}
-  const up=d.up||1;/* long hair hangs below the chin: only the head itself is measured */let h=e*k*Math.min(1.75,.88*d.tall*up)/up;h*=Math.min(1,e*k*1.24/(h*d.r));const w=h*d.r;return `left:${((mid-w*d.mid)/W).toFixed(2)}%;top:${(b[3]+e*.07-h*d.chin).toFixed(2)}%;width:${(w/W).toFixed(2)}%;height:${h.toFixed(2)}%`;};
+  const up=d.up||1;/* long hair hangs below the chin: only the head itself is measured */let h=e*k*Math.min(1.4,.88*d.tall*up)/up;h*=Math.min(1,e*k*1.24/(h*d.r));/* on a cover a tall head ends below the title or inside its frame: b[5], in hundredths of the page */if(b[5])h=Math.min(h,(b[3]+e*.07-b[5])/d.chin);const w=h*d.r;return `left:${((mid-w*d.mid)/W).toFixed(2)}%;top:${(b[3]+e*.07-h*d.chin).toFixed(2)}%;width:${(w/W).toFixed(2)}%;height:${h.toFixed(2)}%`;};
 /* arms that are up lie over long hair. A bit of hair that comes out below the sleeve and no longer hangs together with the head looked like a curl in the armpit: it is cut off. Gives a clip for the head */
 function kidTrim(d,b,W,path){if(!d||!d.map||!path)return "";const R=d.map.split("|"),h=R.length,w=R[0].length,n=w*h,on=new Uint8Array(n),up=new Uint8Array(n),[l,t,cw,ch]=kidSpot(d,b,W).match(/-?[\d.]+(?=%)/g).map(Number),
   loops=path.split("M").slice(1).map(q=>q.replace("Z","").split("L").map(v=>v.trim().split(/\s+/).map(Number)));
@@ -1796,7 +1796,7 @@ const tableKind=(()=>{const n=navigator,u=n.userAgent,ios=/iPad|iPhone|iPod/.tes
   return /Android/.test(u)&&!/Firefox|OculusBrowser|; wv\)/.test(u)?"android":"";})();
 const onTable=g=>!!tableKind&&TABLE.includes(g.id);
 document.addEventListener("click",e=>{if(!e.target.closest("[data-table]"))return;const id=document.body.dataset.gift,g=G.find(x=>x.id===id);if(!g)return;
-  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=01010302`,location.href).href,a=document.createElement("a");
+  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=01010306`,location.href).href,a=document.createElement("a");
   if(tableKind==="ios"){/* the picture inside the link is what makes Safari open the viewer at once; the size stays the book's own */a.rel="ar";a.href=file("usdz")+"#allowsContentScaling=0";a.append(document.createElement("img"));}
   else a.href=`intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(file("glb"))}&mode=ar_preferred&resizable=false&title=${encodeURIComponent(g.name)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href.split("#")[0]+"#size")};end;`;
   a.style.display="none";document.body.append(a);a.click();setTimeout(()=>a.remove(),2000);});
@@ -1806,7 +1806,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=01010302`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=01010306`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

@@ -61,7 +61,7 @@ def hands(im, o, k, b, air=None, deep=.9, reach=-.1):
     for i in range(1, n + 1):
         c = lab == i; ys = np.where(c)[0]
         if not (c & lift).any(): continue
-        keep |= c; t = N.binary_erosion(c, iterations=r(2)); l, m2 = N.label(t); t = l == 1 + int(np.argmax(N.sum(t, l, range(1, m2 + 1)))); part, tree = cv2.findContours(t.astype(np.uint8), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)  # a hole runs the other way round, so it stays open
+        keep |= c; t = N.binary_erosion(c, iterations=r(2)) & ~N.binary_dilation(d & ~c & ~face & (Y > y1), iterations=r(9)); t = t if t.any() else N.binary_erosion(c, iterations=r(2)); l, m2 = N.label(t); t = l == 1 + int(np.argmax(N.sum(t, l, range(1, m2 + 1)))); part, tree = cv2.findContours(t.astype(np.uint8), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)  # a hole runs the other way round, so it stays open
         for v, w4 in zip(part, tree[0]):
             if w4[3] >= 0 and cv2.contourArea(v) < 100 * u * u: continue
             q = cv2.approxPolyDP(v, 1.5 * u, True)[:, 0]; path.append('M' + 'L'.join(f'{x / H * 100:.2f} {y / H * 100:.2f}' for x, y in q) + 'Z')

@@ -83,3 +83,7 @@ A player page shows "how they earned it" only when somebody wrote it. A player w
 ## Help with a title
 
 `titleHelp` in `team.js` stands under "Their title" on the order page, in "Change these pages", on team.html and on join.html (Jian, Jan 1: "Maybe we need to provide more guidance"). Ideas: `BY` = six for each sport, `KNOWN` = by what the kid is known for; a third part `1` = only outdoors. Kind ones only, never about being bad at the sport. A title another player already has isn't offered. A book can't go to print while a player has no title (`check`).
+
+## Lines for "What they want to tell Coach"
+
+`sayHelp` in `team.js` stands under that box in the same four places (Jian, Jan 2: "let people choose ideas too, this one you need lots, funny ones, emotional ones, etc"). About 210 lines: `LINES` by kind, `SPORTLY` for each sport, `[line,1]` = only outdoors. Rules for new lines are in the comment above `LINES` (a kid's own voice, 130 letters with the coach's name, never one that is in `READY`). A line another player has isn't offered; families can't see each other's, so the check before print warns when two players say the same words. Typed words are kept: "Put my own words back".

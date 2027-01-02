@@ -10,8 +10,8 @@ for(const [name,o] of [['phone',devices['iPhone 13']],['computer',{viewport:{wid
   await p.goto(S+'/cart.html');await p.waitForSelector('.ck');
   await p.evaluate(()=>new Promise((yes,no)=>{const r=indexedDB.open('hh-cart',1);r.onsuccess=()=>{const t=r.result.transaction('b','readwrite');t.objectStore('b').put({item:{book:'keys-asleep',title:'The Keys Are Asleep, Nora',lang:'en',copies:1,fam:0,answers:{Kid:'Nora'}},files:[]});t.oncomplete=yes;t.onerror=no;};}));
   await p.reload();await p.waitForSelector('.ck-row');ok(!await p.locator('[data-tick]').count()&&/\$6\.90.*\$54\.89/.test(await sum()),name+': one copy has no second address, $54.89');
-  await p.locator('[data-copies]').selectOption('2');await p.waitForSelector('[data-tick]');ok(/Free.*\$85\.98/.test(await sum()),name+': two copies ship free');
-  await p.locator('[data-tick]').check();await f('name').waitFor();ok(/1 extra address \$6\.90.*\$92\.88/i.test(await sum()),name+': plus $6.90 is $92.88');
+  await p.locator('[data-copies]').selectOption('2');await p.waitForSelector('[data-tick]');ok(/Free.*\$90\.98/.test(await sum()),name+': two copies ship free');
+  await p.locator('[data-tick]').check();await f('name').waitFor();ok(/1 extra address \$6\.90.*\$97.88/i.test(await sum()),name+': plus $6.90 is $97.88');
   await fill(p);
   await p.locator('#ck-ok').check();await p.locator('[data-ck=pay]').click();ok(/Their name/.test(await p.locator('.ck-say').innerText()),name+': an empty address stops the order');
   await f('name').fill('Grandma Rose');await f('line1').fill('2 Oak Ave');await f('city').fill('Reno');await f('state').selectOption('NV');await f('zip').fill('895');await p.locator('[data-ck=pay]').click();ok(/ZIP/.test(await p.locator('.ck-say').innerText()),name+': a short ZIP stops it');
@@ -21,7 +21,7 @@ for(const [name,o] of [['phone',devices['iPhone 13']],['computer',{viewport:{wid
   await f('n').selectOption('2');await f('name',1).fill('Aunt Bea');await shot('2-two');ok(!await p.locator('[data-away]:not([data-less])').count(),name+': one copy stays with the buyer');
   await p.locator('[data-less="1"]').click();await p.waitForFunction(()=>document.querySelectorAll('.ck-to[data-i]').length===1);await p.locator('[data-copies]').selectOption('2');await p.waitForFunction(()=>!document.querySelector('.ck-to[data-i] [data-f=n]'));
   await p.reload();await p.waitForSelector('.ck-to[data-i]');ok(await f('line1').inputValue()==='2 Oak Ave',name+': the address is still there after a reload');
-  await p.locator('#ck-ok').check();await p.locator('[data-ck=pay]').click();await p.waitForSelector('#demo');ok(/\$92\.88/.test(await p.locator('h1').innerText()),name+': the payment page says $92.88');
+  await p.locator('#ck-ok').check();await p.locator('[data-ck=pay]').click();await p.waitForSelector('#demo');ok(/\$97.88/.test(await p.locator('h1').innerText()),name+': the payment page says $97.88');
   await p.locator('#demo').click();await p.waitForSelector('.od-steps');const t=(await p.locator('#order').innerText()).replace(/\s+/g,' ');ok(/1 to Grandma Rose, 2 Oak Ave, Reno, NV 89501/.test(t)&&/The rest ships to/i.test(t),name+': the order page shows both addresses');await p.screenshot({path:`${out}/${name}-3-order.png`,fullPage:true});
   console.log(name,'order',/CB-\w{8}/.exec(p.url())[0]);ok(!errs.length,name+': no errors '+errs);await c.close();}
 await b.close();process.exit(bad?1:0);

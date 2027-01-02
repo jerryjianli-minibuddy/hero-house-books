@@ -4,7 +4,7 @@
    From the repo root, with a local server on it:  node tools/mockup/home-covers.mjs [--server=http://localhost:8123]     (needs playwright and python3 with Pillow) */
 import {createRequire} from "node:module";import {execFileSync} from "node:child_process";import fs from "node:fs";import os from "node:os";import path from "node:path";import {pathToFileURL} from "node:url";
 export const HOME={"thank-you-coach":"assets/books/thank-you-coach/cover-team.webp","coach-basketball":"assets/books/coach-basketball/cover-team.webp","youre-welcome":"assets/books/youre-welcome/cover-home.webp","same-age":"assets/books/same-age/cover-home.webp"};
-export async function shoot(b,server,id,png){const p=await b.newPage({viewport:{width:1300,height:1500},deviceScaleFactor:id==="youre-welcome"?4:2});
+export async function shoot(b,server,id,png){const p=await b.newPage({viewport:{width:1300,height:1500},deviceScaleFactor:/^(youre-welcome|same-age)$/.test(id)?4:2});
   await p.goto(`${server}/gifts/${id}.html`);const s=".hb-spread.alone .hb-pg.t-cover,.shut-bk.front";await p.waitForSelector(s);
   await p.addStyleTag({content:".tm-cvt,.ph-chip,.kd-chip,.shut-bk .wt,.hb-edge,.bk-same-age .front h1,.hb-stage>button{display:none!important}.shut-bk::after{content:none!important}.shut-bk,.hb-spread,.hb-pg{box-shadow:none!important;border-radius:0!important}*{animation:none!important;transition:none!important}"});
   await p.waitForTimeout(1500);await p.evaluate(s=>Promise.all([...document.querySelector(s).querySelectorAll("img")].map(i=>i.decode().catch(()=>{}))),s);const e=p.locator(s).first();await e.scrollIntoViewIfNeeded();await e.screenshot({path:png});await p.close();}

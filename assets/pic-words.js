@@ -2,6 +2,27 @@
    One list per book: [picture, words]. picture = the file name without its ending ("g1" also fits "g1-girl" and "g1b"). The first line that fits the open pages is used, so a picture that
    stands on several pages comes last. {Kid} is the child's name. A new book needs its list here: node tools/site-check/access.mjs says which pages have no words. */
 window.HHPicWords={
+"old-house":[
+["cover", "{Kid}, in a big old nightcap and striped pajamas, leans out of a lit window of an old green house at night."],
+["back", "An orange cat walks along a wooden fence at night."],
+["hush", "The old house at night from outside, dark and quiet, with one lit window. An orange cat on the fence has stopped to look."],
+["h10", "{Kid} sits up in bed with both arms in the air. Warm air rises from a grate in the floor and the curtains blow. A mitten straightens the quilt."],
+["h11", "{Kid} lies in bed in the nightcap, seen from above, tucked in under a patchwork quilt. A mitten smooths the blanket."],
+["h12", "{Kid}, close up, holds a fist against the rose wallpaper, right beside a sticker of a little horse, ready to knock."],
+["tok", "{Kid} leans both hands on the wallpaper. Rings of light spread out from the wall, like a sound."],
+["h13", "The grandparent, in a quilted robe and a red wool hat, seen from behind, stands at the stairs. On a step sits a child in a nightcap, drawn only in white lines, like a memory."],
+["h14", "The front hall in the morning. {Kid} jumps with both arms up, and everything else jumps, too: coats, umbrellas, boots and picture frames. A grown-up with an orange bag comes in at the red front door."],
+["h15", "The old green house in the sun, smoke coming out of the chimney and curtains waving at every window. {Kid} stands at the front door and waves, too."],
+["h1", "{Kid}, in a big old nightcap, kneels on an old wooden bed and touches a sticker of a horse on the rose wallpaper. On the floor are a red backpack and a tag with {Kid}'s name."],
+["h2", "{Kid} in the dark, in the nightcap, holding the quilt up to the chin with both hands."],
+["h3", "{Kid} crawls on the dark stairs to look at a step that glows. Beside {Kid} stand the grandparent's yellow socks."],
+["h4", "An old blue bathtub with a rubber duck in it. The pipes above it shake and ring."],
+["h5", "{Kid} stands at a red refrigerator, and light falls out of it into the dark kitchen. A mitten holds the door. A drawing of a horse hangs on it."],
+["h6", "The whole house at night, cut open like a dollhouse. {Kid} sits in the lit bed. In the other rooms is another child, drawn only in lines of light: on a rocking horse, in the bathtub, on the stairs and at the refrigerator."],
+["h7", "{Kid}, very small, wrapped in the quilt, at the start of a very long, dark hallway."],
+["h8", "{Kid}, in the quilt like a cape, stands in the dark hall with one hand on the wall."],
+["h9", "{Kid} stands up straight against a closet door full of pencil lines. A mitten draws a new line over the nightcap. A paper on the door says {Kid}."],
+],
 "best-loser":[
 ["cover", "{Kid}, in floppy ears on a headband, and Grandpa, in a gray cardigan, stand side by side. Each wears a big red ribbon with their own name on it, like a prize."],
 ["back", "An empty space under a table, with a red checked cloth hanging down all around it and one small lamp."],

@@ -48,3 +48,7 @@ Something worn on the real hair (The Best Loser in the World): `hat:"ears-{Fav}"
 A second, optional photo of the same person: `U:{s:"u"}` in `cast` and a spot `front-u` with its own note. Pages with `who:"U"` show it, and show `front` when the family gives none. It isn't asked for in "one photo of everybody", and it uses the skin answer of `front`.
 
 Full-page sheets on a spread: in print the paper is a little narrower than two squares, so the base picture and the sheets must be stretched the same way (`object-fit:fill`, see `.bk-best-loser` in `assets/style.css`).
+
+A whole cap over the real hair (Grandma's House Thinks I'm Mom): `hat:"cap-{Cap}"` puts a nightcap on top of the head (`HATS.cap`, `isCap`, the cap part of `hatOn` in `assets/site.js`). Hair above the cap's edge is cut away by `capOn`, so nothing sticks out of the knitting; long hair still hangs out below it. Six colors, one picture each, all the same size. Hands or a blanket in front of the face: `kidOver` with `kid-<page>k-top.webp`.
+
+A story that also stands in a treasury without photos (The Big Bedtime Book): the new book keeps its id, the old drawn pictures move to `assets/books/<id>-drawn/`, and the new entry says `drawn:{id,plain,fields,looks}`. `drawnBook()` in `assets/site.js` builds the old drawn version from that for the treasury, with the words of the new one. Its short start goes to `g.drawnQuick`.

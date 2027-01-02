@@ -23,7 +23,7 @@ async function one(id){const ctx=await visit();try{await order(ctx,id);}finally{
 async function order(ctx,id){const p=await open(ctx,'/start.html?gift='+id),say=[];
   const F=await p.evaluate(id=>{const g=HHGifts.find(x=>x.id===id);return g.fields.map(f=>({k:f.k,def:String(f.def),type:f.type||'',ask:g.quick.ask.includes(f.k),who:!!g.quick.who[f.k]}));},id);
   /* what stands in for a name that was left alone */
-  const B=[...new Set(await p.evaluate(id=>[id,...(HHGifts.find(x=>x.id===id).parts||[]).map(x=>x.id)].map(i=>HHGifts.find(x=>x.id===i)).flatMap(g=>Object.values(g.quick.bare).flat().filter(r=>/^\{\w+\}$/.test(r[0])&&/^[a-z]/.test(r[1])&&r[1].includes(' ')).map(r=>r[1].replace(/@\w+/,'(dog|cat|teddy bear)').replace(/\{\w+\}/,'\\w+'))),id))];
+  const B=[...new Set(await p.evaluate(id=>[id,...(HHGifts.find(x=>x.id===id).parts||[]).map(x=>x.id)].map(i=>HHGifts.find(x=>x.id===i)).flatMap(g=>Object.values((g.drawnQuick||g.quick).bare).flat().filter(r=>/^\{\w+\}$/.test(r[0])&&/^[a-z]/.test(r[1])&&r[1].includes(' ')).map(r=>r[1].replace(/@\w+/,'(dog|cat|teddy bear)').replace(/\{\w+\}/,'\\w+'))),id))];
   await p.click('[data-st=next]');if(!await p.textContent('#st-miss'))say.push('goes on without a name');
   let n=0;for(const i of await p.$$('#st-names input[type=text]'))if(await i.isVisible())await i.fill(NAMES[n++%7]);
   for(const i of await p.$$('#st-names input[type=number]'))if(await i.isVisible())await i.fill('4');

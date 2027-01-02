@@ -48,6 +48,9 @@ async function send(books,say){
   if(files.length)say(`Sending your photos, 0 of ${files.length}…`);await Promise.all([one(),one(),one()]);
   try{const m=JSON.parse(localStorage.getItem("hh-orders")||"{}");m[o.id]=o.token;localStorage.setItem("hh-orders",JSON.stringify(m));}catch(e){}
   say("Opening the payment page…");const p=await api(`orders/${o.id}/pay`,{method:"POST",headers:auth});location.href=p.url;}
+/* ---- after a birthday book: the next child's (Jian, Jan 1, 2027). One book for each age from 1 to 10 ---- */
+const BDAY=G.filter(g=>g.set==="birthday"&&g.fit&&g.fit.ages&&g.fit.ages[0]===g.fit.ages[1]&&SHOP.sell.includes(g.id)).sort((a,b)=>a.fit.ages[0]-b.fit.ages[0]);let nextAge=0;
+const nextHtml=here=>{const g=BDAY.find(x=>x.fit.ages[0]===nextAge),full=g&&cents(g.was||g.price),go=here?' data-ck="go"':"";return `<p id="ck-next-h"><b>Who's next?</b> A birthday book for another child is $${SHOP.extra_off/100} off. How old will they be?</p><div class="ck-ages" role="group" aria-labelledby="ck-next-h">${BDAY.map(x=>`<button type="button" data-age="${x.fit.ages[0]}" aria-pressed="${x===g}" aria-label="Turning ${x.fit.ages[0]}">${x.fit.ages[0]}</button>`).join("")}</div>${g?`<div class="ck-nb"><img src="assets/img/${g.id}-sm.webp" alt="" width="96" height="96"><div><b>${esc(g.name)}</b><small>For turning ${nextAge}. ${$(full-SHOP.extra_off)} in this order, instead of ${$(full)}.</small><a href="gifts/${g.id}.html"${go}>Look inside</a></div><a class="btn" href="start.html?gift=${g.id}"${go}>Make this one</a></div>${here?`<p class="notice">The book on this page goes into your cart first.</p>`:""}`:""}`;};
 /* ---- on the page ---- */
 /* cur: the book on screen, or null on cart.html */
 async function draw(el,cur){
@@ -69,6 +72,7 @@ async function draw(el,cur){
   const row=({b,it})=>`<li class="ck-row"><div><b>${esc(it.title)}</b><small>${esc(g(it).name)}${b?"":", the book on this page"}${it.fam?`, with ${it.fam} family ${it.fam===1?"copy":"copies"}`:""}${it.ask?". The parents add the photo":""}</small></div>${g(it).bulk?"":`<label class="ck-n"><span>Copies</span><select data-copies="${b?b.id:"now"}">${Array.from({length:20},(_,i)=>`<option${i+1===it.copies?" selected":""}>${i+1}</option>`).join("")}</select></label>`}${b?`<button type="button" class="linkish" data-drop="${b.id}">Remove</button>`:""}${away(b?b.id:"now",it)}</li>`;
   el.innerHTML=`<section class="ck" aria-labelledby="ck-h">${cur?`<h2 id="ck-h">Your order</h2>`:`<h1 id="ck-h">Your cart</h1>`}${why?`<p class="notice">${why}</p>`:!sold?`<p class="notice"><b>This book isn't on sale yet</b>, so it isn't in your order.</p>`:""}
     <ul class="ck-list">${list.map(row).join("")}</ul>
+    ${BDAY.length&&list.some(x=>BDAY.includes(g(x.it)))?`<div class="ck-next" aria-live="polite">${nextHtml(!!(cur&&sold&&!why))}</div>`:""}
     ${p?`<div class="ck-first">${first()}${bday()}</div><dl class="facts st-sum">${sums()}</dl>
     <fieldset class="ck-to" data-to="me"><legend>${list.some(x=>x.it.send&&x.it.send.length)?"Your own address":"Where should we ship it?"}</legend>${FIELDS.map(([k,label])=>`<label class="fld ck-${k}"><span>${k==="name"?"Name":label}</span>${input(me,k,1)}</label>`).join("")}</fieldset>
     <label class="st-ok"><input type="checkbox" id="ck-ok"> <span>I'm an adult, and I may use these photos and words. Chimney Books can use them to make this order, and for nothing else. <a href="help.html#photos">How we keep them</a></span></label>
@@ -91,13 +95,14 @@ async function draw(el,cur){
     a[d.f]=t.value;await keepIt(id);el.querySelector(".st-sum").innerHTML=sums();};
   el.onclick=async e=>{if(e.target.closest("[data-first-off]")){HHFirst.set(null);return redo("#fo-email");}if(e.target.closest("[data-code-off]")){HHFirst.setCode(null);return redo(".fo-code summary");}const d=e.target.closest("[data-drop]");if(d){await drop(+d.dataset.drop);await all();draw(el,cur);return;}
     const w=e.target.closest("[data-away]");if(w){const id=w.dataset.away,it=of(id);if(w.dataset.less)it.send.splice(+w.dataset.less,1);else it.send.push(fresh());return again(id,`[data-to="${id}"][data-i="${w.dataset.less?0:it.send.length-1}"] [data-f=name]`);}
-    const b=e.target.closest("[data-ck]");if(!b||el.dataset.busy)return;
+    const ag=e.target.closest("[data-age]");if(ag){nextAge=+ag.dataset.age===nextAge?0:+ag.dataset.age;const x=el.querySelector(".ck-next");x.innerHTML=nextHtml(!!(cur&&sold&&!why));x.querySelector(`[data-age="${ag.dataset.age}"]`).focus({preventScroll:true});return;}
+    const b=e.target.closest("[data-ck]");if(b&&b.dataset.ck==="go")e.preventDefault();if(!b||el.dataset.busy)return;
     if(b.dataset.ck==="pay")for(const x of list){const m=missing(x.it);if(m){say(m.k==="zip"?"The extra address needs a ZIP code with 5 numbers.":`The extra address still needs this: ${m.label}.`,true);el.querySelector(`[data-to="${x.b?x.b.id:"now"}"][data-i="${m.i}"] [data-f=${m.k}]`).focus();return;}}
     if(b.dataset.ck==="pay"){el.querySelectorAll("[data-to=me] [data-f]").forEach(f=>{me[f.dataset.f]=f.value;});const m=missing({send:[me]});if(m){say(m.k==="zip"?"Your address needs a ZIP code with 5 numbers.":`Your address still needs this: ${m.k==="name"?"Name":m.label}.`,true);el.querySelector(`[data-to=me] [data-f=${m.k}]`).focus();return;}}
     if(b.dataset.ck==="pay"&&!el.querySelector("#ck-ok").checked){say("Please tick the box about the photos first.",true);el.querySelector("#ck-ok").focus();return;}
     el.dataset.busy="1";b.disabled=true;
     try{const books=kept.slice();if(cur&&sold&&!why){if(cur.g.team)await (await HHTeam.link()).close(cur.g.id);say("Getting your photos ready…");const f=await finish(cur.make());f.item.copies=cur.copies;f.item.send=cur.send;
-        if(b.dataset.ck==="more"){await add(f);await all();location.href="index.html#gifts";return;}
+        if(b.dataset.ck!=="pay"){await add(f);await all();location.href=b.dataset.ck==="go"?b.getAttribute("href"):"index.html#gifts";return;}
         books.push(f);}
       await send(books,say);}
     catch(x){/* the $10 off can't be used: the normal price is shown before anything else happens */

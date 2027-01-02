@@ -1827,7 +1827,7 @@ function phoneSample(g,given,full){
   let el=full?null:document.getElementById("book"),home=el&&el.parentNode,next=el&&el.nextSibling;
   if(full){const BK=window.HHBooks&&HHBooks[g.id];if(!BK||!window.HHBook)return;
     const make=()=>{if(!mq.matches||el)return;el=document.createElement("div");el.className="book p-sample-top";el.setAttribute("aria-label","Sample book");
-      h1.after(el);HHBook.mount(el,{book:Object.assign({},BK,{spreads:BK.spreads.slice(0,BK.sampleSpreads||8)}),base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),own:ownPages(g),...pageChg(g,()=>given)});};
+      h1.after(el);el.hb=HHBook.mount(el,{book:Object.assign({},BK,{spreads:BK.spreads.slice(0,BK.sampleSpreads||8)}),base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),own:ownPages(g),...pageChg(g,()=>given)});};
     make();under();mq.addEventListener("change",()=>{make();under();});return;}
   if(!el)return;
   const place=()=>{if(el.classList.contains("hb-fs"))return;if(mq.matches){if(el.previousElementSibling!==h1){h1.after(el);el.classList.add("p-sample-top");}}
@@ -1912,7 +1912,7 @@ function gift(){
   const unfold=h=>{const t=/^#[\w-]+$/.test(h||"")&&document.querySelector(h),d=t&&t.closest("details.p-fold");if(d&&!d.open)d.open=true;return t;};
   main.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a)unfold(a.getAttribute("href"));},true);{const t=unfold(location.hash);if(t)setTimeout(()=>t.scrollIntoView(),60);}
   const bk=full?fullBook(g,given):book(document.getElementById("book"),g,given);
-  phoneSample(g,given,full);const size=sizeUp(g,given);
+  phoneSample(g,given,full);if(full&&g.team&&window.HHTeam&&window.HHPhotos&&!ES)teamTry(g,given);const size=sizeUp(g,given);
   /* phones: once the first button has scrolled away, the price and the button stay at the bottom of the screen */
   {const cta=document.getElementById("start-btn"),foot=document.querySelector(".site-foot"),bar=document.createElement("div");bar.className="p-bar";bar.innerHTML=`<span><b>${esc(g.name)}</b><small></small></span><a class="btn" data-start2 href="${startUrl(g,given,g.unborn?{ask:"1"}:null)}">${g.unborn?"Give it":"Personalize"}</a>`;main.append(bar);
    const see=new Map(),io=new IntersectionObserver(es=>{es.forEach(e=>see.set(e.target,e.isIntersecting||e.target===cta&&e.boundingClientRect.top>0));const on=![...see.values()].some(Boolean);bar.classList.toggle("on",on);bar.inert=!on;const p=document.getElementById("price-big");if(p)bar.querySelector("small").textContent=p.textContent;});
@@ -1956,9 +1956,15 @@ function gift(){
   const serEl=document.getElementById("series");const showSeries=()=>{if(serEl)serEl.innerHTML=seriesHtml(vars(g,given));};showSeries();
   if(g.mix)setTimeout(()=>famSwitch(g,given),0);
   document.getElementById("app").addEventListener("input",e=>{if(!e.target.closest("#mine,#mine-book"))return;
-    const k=e.target.dataset.k;if(k){given[k]=e.target.value;bk.update(given);size.update();showPair();showSeries();document.getElementById("rv-link").href=revealUrl(g,given);document.getElementById("start-btn").href=sUrl();document.querySelectorAll("[data-start2]").forEach(a=>a.href=sUrl());dedSample(g,given);if(hintSync)hintSync();}
+    const k=e.target.dataset.k;if(k){given[k]=e.target.value;bk.update(given);{/* the sample at the top of a phone */const t=document.querySelector(".p-sample-top");if(t&&t.hb)t.hb.update();}size.update();showPair();showSeries();document.getElementById("rv-link").href=revealUrl(g,given);document.getElementById("start-btn").href=sUrl();document.querySelectorAll("[data-start2]").forEach(a=>a.href=sUrl());dedSample(g,given);if(hintSync)hintSync();}
   });
 }
+
+/* "See your own team in it": under the sample and its button on phones, under the shop photo on computers. There the big sample is farther down, so the page goes to it with the box on top */
+function teamTry(g,given){const mq=matchMedia("(max-width:860px)"),box=document.createElement("div"),hb=()=>{const t=mq.matches&&document.querySelector(".p-sample-top");return t||document.getElementById("hbook");};let seen=false;
+  const place=()=>{const s=mq.matches?document.getElementById("start-btn"):seen?null:document.querySelector(".p-photo");if(s){if(s.nextElementSibling!==box)s.after(box);}else if(hb().previousElementSibling!==box)hb().before(box);};
+  place();const turn=what=>{seen=true;place();const el=hb();if(el.hb)what==="cover"?el.hb.go(0):el.hb.seek(p=>p&&(p.t==="player"||p.t==="pair"));(mq.matches?el:box).scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});};
+  if(!HHTeam.tryIt(box,g,()=>V(g,given),turn)){box.remove();return;}mq.addEventListener("change",place);}
 
 /* ---------- the whole finished book (assets/book.js) ---------- */
 const UPLOAD={coverWhat:"one drawing",coverBtn:"Add a drawing",coverDone:"Your drawing is on the cover. In a real book we clean it up but never redraw it.",doneAlt:"The same photo with crayon doodles drawn on it",doneSub:"Doodles drawn to fit your picture.",pageSub:"Right next to your child's own words."};
@@ -1981,7 +1987,7 @@ function fullBookHtml(g,given){
 }
 function fullBook(g,given){
   const bk=HHBook.mount(document.getElementById("hbook"),{book:HHBooks[g.id].sampleSpreads?Object.assign({},HHBooks[g.id],{spreads:HHBooks[g.id].spreads.slice(0,HHBooks[g.id].sampleSpreads)}):HHBooks[g.id],base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),note:()=>artNote(g,vars(g,given)),own:ownPages(g),...pageChg(g,()=>given)});
-  const mini=document.getElementById("fill-mini");
+  document.getElementById("hbook").hb=bk;const mini=document.getElementById("fill-mini");
   const renderMini=()=>{if(!mini)return;const pg=HHBooks[g.id].spreads.flat().find(p=>p.t==="photo"&&p.slot===0);
     if(pg)mini.innerHTML=HHBook.pageHtml(pg,vars(g,given),{book:HHBooks[g.id],base:`${root}assets/books/${g.id}/`},"r");};renderMini();
   const seg=[...document.querySelectorAll("[data-style]")];

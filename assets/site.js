@@ -152,7 +152,7 @@ function vars(g,given){
       "Who started it":[a("Then there was the crooked tree, where {Sib2} started it.")+b("<i>{Sib1}</i> started it.")+a("Well, I finished it."),"Where {Sib1} started it."],
       "Breathing too loudly":[a("Then there was the crooked tree, where {Sib2} was breathing at me.")+b("I was just breathing, {Sib1}.")+a("<i>At</i> me."),"Where I was just breathing."]}[o.Fight]||[a("Then there was the crooked tree, where I went first.")+b("<i>I</i> went first, {Sib1}.")+a("We can't both go first, {Sib2}.")+b("We did, though."),"Where I went first."];
     Object.assign(o,{sweet:o.Sweet.charAt(0).toLowerCase()+o.Sweet.slice(1),FightText:F[0],BackText:a("And then I saw the crooked tree.")+b(F[1])+a("{Sib2}! We'd <i>been</i> there!")+b("Birds can't eat that.")});}
-  if(g.id==="red-knew"||g.id==="crumbs-home"||g.id==="old-house-drawn"||g.id==="night-shift"||g.id==="boring-day"||g.id==="goat-reason-drawn")o.SkinKey={Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"";
+  if(g.id==="red-knew"||g.id==="crumbs-home"||g.id==="old-house-drawn"||g.id==="night-shift"||g.id==="goat-reason-drawn")o.SkinKey={Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"";
   /* one-child tales told by a bystander (tale:true in gifts.js) */
   if(g.set==="jobs"){o.KID=o.Kid.toUpperCase();if(o.Band)o.Bands=String(o.Band).toLowerCase();}
   if(g.tale)Object.assign(o,{KID:o.Kid.toUpperCase(),pie:(o.Pie||"").toLowerCase(),apie:(/^[aeiou]/i.test(o.Pie||"")?"an ":"a ")+(o.Pie||"").toLowerCase(),breakfast:(o.Breakfast||"").toLowerCase(),where:(o.Where||"").toLowerCase(),cold:(o.Cold||"").toLowerCase(),bother:(o.Bother||"").toLowerCase(),SkinKey:{Tan:"tan",Brown:"brown","Deep brown":"deep"}[o.Skin]||"",Copy:/^Grand/.test(o.Grown)?"Mom and Dad":"Grandma and Grandpa",CopyShort:/^Grand/.test(o.Grown)?"Mom & Dad":"Grandma & Grandpa"});
@@ -415,6 +415,7 @@ function vars(g,given){
     if(g.id==="has-feet")Object.assign(o,{KG:o.Sex==="Boy"?"":"g",EP:m?"p":""});   /* p16gp is the girl with Grandpa */
     if(g.id==="stay-there")Object.assign(o,{KG:o.Sex==="Boy"?"":"g",HW:man(o.Help,o.HelpIs)?"":"w"});   /* k14gw is the girl with a woman helping */
   }
+  if(g.id==="boring-day")o.eg={front:"K","front-u":"U","front-g":/^(Dad|Papa|Grandpa)$/.test(o.Grown)?"D":"M"};
   if(g.id==="same-age")o.eg={front:"K","front-g":man(o.Grown,"A man")?"D":"M"};   /* whose example face */
   if(g.id==="best-loser")o.eg={front:"K","front-u":"U","front-p":"P","front-g":"G"};
   if(g.id==="has-feet")Object.assign(o,{elder:/^grand(ma|pa|mother|father)$/i.test(o.Elder)?o.Elder.toLowerCase():o.Elder,Copy:o.Elder,CopyShort:o.Elder});
@@ -1028,7 +1029,6 @@ function artNote(g,o){
   if(g.id==="our-pet"&&o.Kind==="Cat")return "You picked a cat. The words are right, but these pictures still show a dog. The cat pictures aren't ready, so we can't print this one yet.";
   if(g.id==="big-sibling"&&document.body.dataset.page!=="start"&&(o.Sib==="Brother"||o.Stage!=="3 to 4"||o.SkinKey!=="brown"))return "The playground photo is only our example. Your own photo of your child goes there.";
   if(g.id==="far-youve-come"&&o.Stage!=="High school")return document.body.dataset.page==="start"?"":`This sample is the high school book. ${o.Stage==="8th grade"?"An 8th grade book goes from kindergarten to 8th grade, 28 pages":`A ${String(o.Stage).toLowerCase()} book has a page for each year since they were one, 24 pages`}. You see yours in the next steps.`;
-  if(g.id==="boring-day"&&/^(Dad|Papa|Grandpa)$/.test(o.Grown))return `The words say ${o.Grown}. The grown-up in these pictures wears a hat and a big coat and has brown hair to the shoulders.`;
   return "";}
 /* assets/size.js and assets/cover.css: the printed cover, as the size picture and the closed front cover of a sample show it. Loaded once, with the page's own version number. */
 let sizeKit;const withSize=()=>sizeKit||(sizeKit=new Promise(ok=>{const me=[...document.scripts].find(x=>/assets\/site\.js/.test(x.src)),v=me?new URL(me.src).search:"",c=document.createElement("link"),s=document.createElement("script"),both=()=>{if(c.sheet&&window.HHSize)ok(window.HHSize);};
@@ -1950,7 +1950,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=01021245`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=01021250`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

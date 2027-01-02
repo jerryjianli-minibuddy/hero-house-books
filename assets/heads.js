@@ -80,7 +80,7 @@ const BLANK="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.
 const blank=(why,colors)=>({src:BLANK,r:.8,chin:.98,mid:.5,tall:1.55,egg:why,weak:"",...colors});
 /* the printed page gets more detail than the screen */
 const N=window.HHPrintRun?1460:760;
-async function make(url){
+async function make(url,twin){
   const im=new Image();im.src=url;await im.decode();const k=Math.min(1,1.45*N/Math.max(im.naturalWidth,im.naturalHeight)),A=sheet(Math.round(im.naturalWidth*k),Math.round(im.naturalHeight*k)),c=A.canvas,w=c.width,h=c.height;A.drawImage(im,0,0,w,h);
   /* a photo from a dark room prints nearly black. Only when nothing at all in it is bright (the lightest hundredth, whoever is on it) the whole photo is lifted, so a dark face in good light stays as it is */
   {const D=A.getImageData(0,0,w,h),d=D.data,H=new Uint32Array(256);let n=0,s=0,p=255;for(let i=0;i<d.length;i+=36)if(d[i+3]>200){H[Math.round(.3*d[i]+.59*d[i+1]+.11*d[i+2])]++;n++;}while(p>0&&s<n*.01)s+=H[p--];
@@ -91,7 +91,7 @@ async function make(url){
   if(F.length)try{m=await mesh(c,F[0]);}catch(e){off=true;}
   if(!m||m.sure<.4)return blank(off?"no model":F.length?"face not clear":"no face",{});
   /* upright, with the face in the middle and room for hair; M = the whole face from the hairline to the chin */
-  const mp=(i,j)=>[(m.P[i][0]+m.P[j][0])/2,(m.P[i][1]+m.P[j][1])/2],M=Math.hypot(m.P[10][0]-m.P[152][0],m.P[10][1]-m.P[152][1]),ca=mp(10,152),up=.12*M,X0=ca[0]+up*Math.sin(m.a),Y0=ca[1]-up*Math.cos(m.a),size=2.7*M,g=square(c,X0,Y0,size,m.a,N),z=N/size;
+  const mp=(i,j)=>[(m.P[i][0]+m.P[j][0])/2,(m.P[i][1]+m.P[j][1])/2],M=Math.hypot(m.P[10][0]-m.P[152][0],m.P[10][1]-m.P[152][1]),ca=mp(10,152),up=.12*M,X0=ca[0]+up*Math.sin(m.a),Y0=ca[1]-up*Math.cos(m.a),size=2.7*M,g=square(c,X0,Y0,size,m.a,N),z=N/size;if(twin)twin(g);
   const L=m.P.map(([x,y])=>{const p=x-X0,q=y-Y0,C=Math.cos(-m.a),S=Math.sin(-m.a);return [(p*C-q*S)*z+N/2,(p*S+q*C)*z+N/2];}),T=M*z,chin=L[152][1],cx=(L[234][0]+L[454][0])/2*.4+L[152][0]*.6,S=T*SIZE,f={x:cx,y:chin-.52*S,s:S},b=.39*S,eye=(L[33][1]+L[263][1])/2,brow=Math.min(L[105][1],L[334][1]),mouth=L[13][1],xl=L[234][0],xr=L[454][0];
   const colors=tone(g,f),px=g.getImageData(0,0,N,N).data;
   let weak="",cloth=false;/* cloth: a hood or a headscarf. It stays on, down to the chin, or it would be cut into a cap */const hard=why=>{weak=weak||why;if(why==="hood")cloth=true;};
@@ -113,6 +113,8 @@ async function make(url){
   const top=part(cx-.3*T,cx+.3*T,L[10][1]-.3*T,L[10][1]-.05*T,4,5),side=Math.max(part(xl-.2*T,xl-.04*T,eye,L[1][1],4,5),part(xr+.04*T,xr+.2*T,eye,L[1][1],4,5));if(top>.35&&side>.45)hard("hood");
   /* a cap shades the face, and a small face has little skin between eyes, mouth and beard: the arms got far too dark (team photo, Dec 30). Then only the cheeks and the nose count */
   if(top>.35){const l=[50,280,101,330,117,346,205,425,6,197].map(i=>{const r=Math.max(2,Math.round(.03*S)),a=g.getImageData(Math.round(L[i][0])-r,Math.round(L[i][1])-r,2*r,2*r).data,t=[0,0,0];for(let j=0;j<a.length;j+=4)for(let q=0;q<3;q++)t[q]+=a[j+q]*4/a.length;return t;}).sort((a,b)=>.3*(a[0]-b[0])+.59*(a[1]-b[1])+.11*(a[2]-b[2])).slice(3,9),c=[0,1,2].map(i=>Math.round(l.reduce((v,t)=>v+t[i],0)/6));Object.assign(colors,arms(c));}
+  /* the brim's shadow over the eyes prints as a dark band. Eyes and upper cheeks against the cheeks beside the mouth of the same face, so the color of the skin doesn't matter */
+  if(top>.35){const lm=l=>{const v=l.map(i=>{const r=Math.max(2,Math.round(.025*S)),a=g.getImageData(Math.round(L[i][0])-r,Math.round(L[i][1])-r,2*r,2*r).data;let t=0;for(let j=0;j<a.length;j+=4)t+=(.3*a[j]+.59*a[j+1]+.11*a[j+2])*4/a.length;return t;}).sort((p,q)=>p-q);return v[v.length>>1];},q=lm([6,197,118,347,117,346,101,330])/lm([205,425,187,411,36,266]);if(q<.75)hard("cap shade");}
   {let wide=0;for(let y=Math.round(brow-.5*T);y<brow-.05*T;y+=6){let a=N,b=0;/* only cloth that touches the head: arms that are up beside it, with a bit of the room between, are no hood */if(y>0)for(const d of [-4,4])for(let x=cx,gap=0;x>=0&&x<N&&gap<.07*T;x+=d){if(at(p[0],x,y)>.5){gap+=4;continue;}gap=0;if(at(p[4],x,y)+at(p[5],x,y)>.5){a=Math.min(a,x);b=Math.max(b,x);}}wide=Math.max(wide,b-a);}wide/=xr-xl;/* hair shows in front of a hood, never in front of a cap */if(wide>1.75||wide>1.1&&top<.2||side>.75||Math.min(part(xl-.12*T,xl,eye,mouth,4,5),part(xr,xr+.12*T,eye,mouth,4,5))>.42)hard("hood");}/* the last one: a headscarf, never cut into a cap */
   /* the face itself: a hand or a sleeve in front of it can't be cut away */
   const poly=new Uint8Array(N*N);{const q=sheet(N);q.beginPath();OVAL.forEach((i,k)=>q[k?"lineTo":"moveTo"](...L[i]));q.fill();const d=q.getImageData(0,0,N,N).data;for(let i=0;i<poly.length;i++)poly[i]=d[i*4+3]>127?1:0;}
@@ -127,6 +129,18 @@ async function make(url){
   const mass=d=>part(cx+Math.min(d*.3,d*.85)*T,cx+Math.max(d*.3,d*.85)*T,chin+.06*T,Math.min(N,chin+.36*T),1),long=!bd&&[mass(-1)>.22,mass(1)>.22],/* a ponytail that comes forward, loose hair beside the cheek, pigtails: all of it stays, or a girl reads as a boy with short hair. How much hair there is outside the face from the eyes down, in face sizes, and how wide it is at once */
     beside=d=>{const c=d<0?cx-xl:xr-cx;let n=0,w=0,o=0;for(let y=Math.round(eye+.1*T);y<Math.min(N,chin+.3*T);y+=3){let run=0,gap=0;for(let u=Math.round(c+.03*T);u<1.02*T;u+=3){const h=at(p[1],cx+u*d,y)>.45;if(at(p[0],cx+u*d,y)>.6)gap++;if(h){if(gap&&y<mouth)o+=gap;gap=0;n++;run++;if(y<mouth&&u>c+.2*T)w=Math.max(w,run*3/T);}else run=0;}}return [n*9/T/T,w,o*9/T/T];},
     sides=[beside(-1),beside(1)],/* hair that lies on the cheek is loose hair, even when the wall shows between two curls: taken for a pigtail it lost a square piece (Jan 1, 2027) */loose=[part(xl-.13*T,xl-.03*T,eye+.1*T,mouth,1),part(xr+.03*T,xr+.13*T,eye+.1*T,mouth,1)],pig=[0,1].map(k=>!bd&&!long[k]&&loose[k]<.6&&sides[k][1]>.15&&sides[k][0]>.05&&sides[k][2]>.004),/* a few wisps under a bun, more room than hair, are no lock */lock=[0,1].map(k=>!bd&&!long[k]&&!pig[k]&&sides[k][0]>.012&&!(sides[k][0]<.08&&sides[k][2]>.3*sides[k][0]&&loose[k]<.6));lock.forEach((v,k)=>{if(v)long[k]=true;});const end=u=>{const v=Math.abs(u)/T;return chin+(.34-1.5*Math.max(0,v-.5)**2-1.1*Math.max(0,.42-v)**2)*T;};
+  /* loose hair in front of one shoulder and behind the other: cut out, one side was long and the other chopped (Jian, Jan 2, 2027). The long side is the same hair, so it goes on the other side too, seen in a mirror, and everything runs once more.
+     Not a ponytail (the cheek is free), not from the side, not with a second head there */
+  const down=[0,1].map(k=>{let yB=0;for(let y=Math.round(mouth);y<Math.min(N-2,chin+.34*T);y+=3){let n=0;for(let u=.25*T;u<T;u+=4)if(at(p[1],cx+(k?u:-u),y)>.5)n+=4;if(n>.08*T)yB=y;}return Math.max(yB,mouth);}),
+    /* hair over the ear hangs loose, a ponytail leaves the ear free */over=[part(xl-.07*T,xl,eye,mouth-.05*T,1),part(xr,xr+.07*T,eye,mouth-.05*T,1)];
+  {const k=down[0]>down[1]?0:1,d=k?-1:1;if(long&&long[k]&&!pig[0]&&!pig[1]&&down[k]-down[1-k]>.2*T&&loose[k]>.55&&(!lock[k]||over[k]>.55||loose[1-k]>.55)){
+    if(ya>.24&&ya<.76&&!them.length&&!cloth){if(!twin){const from=new Int32Array(N*N),A=new Float32Array(N*N),own=d>0?xr-cx:cx-xl,oth=d>0?cx-xl:xr-cx,q=u=>Math.round(cx-(u-own+oth)*d),top=brow-.15*T;
+      for(let y=Math.round(Math.max(0,top));y<N;y++){let uh=-1,n=0;for(let u=Math.round(own*(y>chin?.35:.85));u<1.05*T;u++){const x=q(u);if(x<0||x>=N||px[(y*N+x)*4+3]<128)break;n=at(p[1],x,y)>.6?n+1:0;if(n>.03*T){uh=u-n+1;break;}}if(uh<0)continue;
+        for(let u=Math.round(own*(y>chin?.35:.5));u<1.05*T;u++){const x=Math.round(cx+u*d),i=y*N+x;if(x<0||x>=N||poly[i])continue;/* between the ear and the lock the hair goes on */const v=u<uh?uh+Math.min(uh-u,.12*T)+2:u,z=q(Math.round(v));if(z<0||z>=N||u<uh&&(y>chin||uh-u>.25*T))continue;
+          from[i]=y*N+z;A[i]=cl((at(p[1],z,y)-.35)/.3,0,1)*cl((y-top)/(.3*T),0,1)*cl(1-2*(at(p[3],x,y)+ear(x,y)),0,1);}}
+      const B=box(A,N,N,Math.max(1,Math.round(.005*T)));
+      return Object.assign(await make(url,g=>{const I=g.getImageData(0,0,N,N),o=I.data,s=o.slice();for(let i=0;i<N*N;i++){const j=from[i];if(!B[i]||!j)continue;for(let t=0;t<3;t++)o[i*4+t]+=(s[j*4+t]-o[i*4+t])*B[i];if(B[i]>.5)o[i*4+3]=255;}g.putImageData(I,0,0);}),{twin:true});}}
+    else hard("one side long");}}
   /* the end of a ponytail that looks out under an ear, but not beside the cheek, would be a lump */
   const cheek=(a,b)=>part(a,b,eye+.12*T,mouth-.04*T,1),stub=!bd&&!cloth&&[!long[0]&&!pig[0]&&cheek(xl-.16*T,xl-.02*T)<.5,!long[1]&&!pig[1]&&cheek(xr+.02*T,xr+.16*T)<.5];
   const low=chin+.045*T;wl=Math.min(wl+2,.95*T);wr=Math.min(wr+2,.95*T);

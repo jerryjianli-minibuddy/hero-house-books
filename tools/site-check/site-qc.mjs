@@ -244,7 +244,16 @@ async function pick() {
       if (await h1() === start) { bad('an occasion does nothing', id); continue; }
       if (await p.evaluate(() => scrollY) > 5) bad('an occasion opens halfway down the page', id);
       if (id === '#birthday') for (let n = 0; n <= 10; n++) { await p.locator(`#pick [data-turning="${n}"]`).click(); if (!await p.locator('#pick .s-row a.s-card').count()) bad('an age without a book', String(n)); if (await p.evaluate(() => location.hash) !== `#age-${n}`) bad('the address does not keep the age', String(n)); }
-      else for (const b of await p.locator('#pick [data-band]').count() ? [0, 1, 2, 3] : [-1]) { if (b >= 0) await p.locator(`#pick [data-band="${b}"]`).click(); if (!await p.locator('#pick .pk-grid a.s-card').count()) bad('an occasion without books', `${id} ${b}`); }
+      else {
+        const cards = () => p.locator('#pick .pk-grid a.s-card').evaluateAll(l => l.map(a => a.pathname)), all = await cards(); if (!all.length) bad('an occasion without books', id);
+        // the filter: every button leaves some books, a second tap brings them all back, and every book is behind a button in each row
+        for (const row of await p.locator('#pick .pk-row .chips').all()) {
+          const seen = new Set(), some = await row.getAttribute('data-some') !== null;
+          for (const b of await row.locator('button').all()) { if (await b.isHidden()) continue; const name = `${id} ${await b.innerText()}`; await b.click(); const now = await cards(); now.forEach(x => seen.add(x)); if (!now.length) bad('a filter button without books', name); /* a number of kids opens the boys and girls: each shows books, or says that there are none */ for (const c of await p.locator('#pick .pk-row:last-of-type button').all()) if (await row.locator('button').count() > 2 && !some && id === '#parents' && await c.isVisible() && await c.getAttribute('data-f') === '2') { const kid = `${name} ${await c.innerText()}`; await c.click(); if (!(await cards()).length) bad('no book for these kids', kid); await c.click(); } if (!await p.evaluate(h => location.hash.startsWith(h + '/'), id)) bad('the address does not keep the filter', name); await b.click(); if ((await cards()).length !== all.length) bad('a second tap does not clear the filter', name); }
+          if (!some) for (const x of all) if (!seen.has(x)) bad('a book no filter button shows', `${id} ${x}`);
+        }
+      }
+      if (!await p.locator('#pick .age-ask .aa-open:visible').count()) bad('no way to request a book', id);
       await p.waitForTimeout(100); await look(id);
       if (steps % 2) await p.locator('#pick .pk-back').click(); else await p.goBack();
       await p.waitForTimeout(150); if (await h1() !== start) { bad('Back does not go to the occasions', id); await p.goto(p.url().split('#')[0]); }

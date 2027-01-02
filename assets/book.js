@@ -274,7 +274,7 @@ function pageHtml(p,o,ctx,side){if(ctx.book.team)return HHTeam.pageHtml(p,o,ctx,
   return `<div class="hb-pg ${side} t-${p.t}">${f(p,o,ctx)}</div>`;}
 function spreadHtml(book,i,o,ctx){const s=book.spreads[i];return `<div class="hb-spread${i===0||s.shut?" is-cover":""}${s.shut?" is-back":""}${book.shut&&(i===0||s.shut)?" alone":""}">${pageHtml(s[0],o,ctx,"l")}${pageHtml(s[1],o,ctx,"r")}</div>`;}
 /* face: page 1 sits alone on the right, as in the printed book (the art book from a family's own pieces) */
-const label=(i,book)=>book&&book.spreads[i]&&book.spreads[i].shut?(es()?"Contraportada":"Back cover"):i===0?(es()?"Portada":book&&book.shut?"Front cover":"Cover"):book&&book.face?i===1||i===book.spreads.length-1-(book.shut||0)&&book.count%2===0?`${es()?"Página":"Page"} ${i===1?1:book.count}`:es()?`Páginas ${i*2-2} y ${i*2-1}`:`Pages ${i*2-2} and ${i*2-1}`:es()?`Páginas ${i*2-1} y ${i*2}`:`Pages ${i*2-1} and ${i*2}`;
+const label=(i,book)=>book&&book.spreads[i]&&book.spreads[i].shut?(es()?"Contraportada":"Back cover"):i===0?(es()?"Portada":book&&book.shut?"Front cover":"Cover"):book&&book.face?i===1||i===book.spreads.length-1-(book.shut||0)&&book.count%2===0?`${es()?"Página":"Page"} ${i===1?1:book.count}`:es()?`Páginas ${i*2-2} y ${i*2-1}`:`Pages ${i*2-2} and ${i*2-1}`:es()?`Páginas ${i*2} y ${i*2+1}`:`Pages ${i*2} and ${i*2+1}`;/* page 1 is the short "For" page that tools/print/print.html puts first */
 
 /* ---------- viewer ---------- */
 function mount(el,opt){
@@ -284,7 +284,7 @@ function mount(el,opt){
   let book=shape(opt.book,opt.vars(),opt.own),n=book.spreads.length;
   const ctx={book,base:opt.base,photos:[],drawing:null,ded:null,own:opt.own||null};
   const styles=book.styles||STYLES;let i=0,o=opt.vars(),style=styles.some(s=>s[0]===opt.style)?opt.style:styles[0][0];ctx.style=style;
-  const jumps=()=>book.spreads.map((_,k)=>`<button type="button" data-i="${k}">${k===0?(es()?"Portada":"Cover"):book.spreads[k].shut?(es()?"Contraportada":"Back"):book.face?Math.max(1,k*2-2):k*2-1}</button>`).join("");
+  const jumps=()=>book.spreads.map((_,k)=>`<button type="button" data-i="${k}">${k===0?(es()?"Portada":"Cover"):book.spreads[k].shut?(es()?"Contraportada":"Back"):book.face?Math.max(1,k*2-2):k*2}</button>`).join("");
   el.classList.add("hb");
   el.innerHTML=`<div class="hb-stage" tabindex="0" aria-roledescription="book" aria-label="Sample book, use the arrow keys to turn pages"><div class="hb-book hb-${style}"></div>
     <button type="button" class="look-nav prev" aria-label="Previous pages">&#8249;</button><button type="button" class="look-nav next" aria-label="Next pages">&#8250;</button></div>
@@ -294,6 +294,8 @@ function mount(el,opt){
      p counts single pages: 0 = cover, then 2k-1 and 2k are the left and right pages of spread k. */
   /* Dec 21 (Jian): phones keep the open two-page book too, with a Full screen button; single-page mode stays off */
   let one=false,p=0,P=1+2*(n-1),jump=[...jumpBox.children];
+  /* the whole printed book, also where only its first pages are shown: opt.book.whole = all its pairs of pages and the cover */
+  const count=()=>2*(opt.book.whole&&n===opt.book.spreads.length?opt.book.whole:n);
   const sp2p=k=>k===0?0:2*k-1,p2sp=q=>Math.ceil(q/2);
   /* opt.note: one line under the book when a choice (a cat, a brother) has words but no pictures yet */
   const noteEl=document.createElement("p");noteEl.className="hb-artnote";noteEl.setAttribute("role","status");el.append(noteEl);
@@ -306,7 +308,7 @@ function mount(el,opt){
   function show(){setNote();pg.className=`hb-book hb-${style}`;
     if(one){const s=book.spreads[i],side=p===0?"r":(p%2?"l":"r");pg.innerHTML=`<div class="hb-spread one${p===0?" is-cover":""}">${pageHtml(p===0?s[1]:s[p%2?0:1],o,ctx,side)}</div>`;
       cnt.textContent=p===0?label(0):(es()?`Página ${p} de ${P-1}`:`Page ${p} of ${P-1}`);}
-    else{pg.innerHTML=spreadHtml(book,i,o,ctx);fit(pg);cnt.textContent=i===0||book.spreads[i].shut?label(i,book):`${label(i,book)} ${es()?"de":"of"} ${book.face?book.count:n*2-2}`;}
+    else{pg.innerHTML=spreadHtml(book,i,o,ctx);fit(pg);cnt.textContent=i===0||book.spreads[i].shut?label(i,book):`${label(i,book)} ${es()?"de":"of"} ${book.face?book.count:count()}`;}
     jump.forEach((b,k)=>b.setAttribute("aria-current",k===i?"true":"false"));if(eb)ebText();if(window.HHPics&&/books\/([^/]+)\//.test(opt.base||""))HHPics(pg,RegExp.$1,o.Kid,!!book.team);if(opt.onShow)opt.onShow(i);}
   const pages=()=>{const sp=pg.querySelector(".hb-spread");return sp?[...sp.querySelectorAll(":scope > .hb-pg")]:[];};
   const anim=(old,fwd,instant)=>{if(instant||!window.HHMotion)return;const sp=pg.querySelector(".hb-spread");if(!sp)return;

@@ -38,7 +38,7 @@ function player(B){
   if(B.sample)$("by").hidden=true;if(B.sample)$("tip").textContent="This is the sample, with our sample names. Your book is read with your own names in it. The paper sound says when to turn the page.";
   a.src=URL.createObjectURL(B.sound);
   const len=()=>isFinite(a.duration)?a.duration:0,here=()=>{let i=0;M.forEach((m,k)=>{if(a.currentTime>=m[1]-.05)i=k;});return i;};
-  const draw=()=>{const i=here(),p=M[i][0];$("pg").textContent=B.sample?`${i+1} of ${M.length}`:i===0?"Title page":`Pages ${p} and ${p+1}`;
+  const draw=()=>{const i=here(),p=M[i][0];$("pg").textContent=B.sample?`Part ${i+1} of ${M.length}`:i===0?"Title page":`Pages ${p} and ${p+1}`;
     $("now").textContent=mmss(a.currentTime);$("all").textContent=len()?mmss(len()):"";if(!held&&len())$("seek").value=a.currentTime/len()*1000;
     $("seek").setAttribute("aria-valuetext",`${$("pg").textContent}, ${mmss(a.currentTime)}`);
     $("play").setAttribute("aria-label",a.paused?"Play":"Pause");};

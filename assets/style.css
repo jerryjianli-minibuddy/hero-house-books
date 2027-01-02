@@ -2496,7 +2496,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .tm-num{white-space:nowrap;color:var(--td)}.tm-num .hb-tap{font-weight:700}.ph-drop{display:block;margin:2px auto 0;min-height:40px}
 .tm-count{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--cream)}.tm-count label{display:flex;align-items:center;gap:10px;font-weight:600}.tm-count select{min-height:44px;min-width:76px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:600 16px/1.2 var(--body);color:var(--ink)}.tm-count small{color:var(--muted)}.hb-fs .tm-count{display:none}.pl-face.wait{opacity:.5;overflow:hidden;border-radius:50%}
 /* one photo of the whole team (assets/team-photo.js) */
-.tm-one{border:1.5px solid var(--ink);border-radius:10px;padding:14px;margin:0 0 16px;display:grid;gap:10px;justify-items:start}.tm-one[hidden]{display:none}.tm-one p{margin:0}.tm-one .notice:empty{display:none}
+.tm-one{border:1.5px solid var(--ink);border-radius:10px;padding:14px;margin:0 0 16px;display:grid;gap:10px;justify-items:start}.tm-one[hidden]{display:none}.tm-one p{margin:0}.tm-one .notice:empty{display:none}.tp-type[hidden]{display:none}
 .tp-dlg:focus{outline:none}.tp-dlg{width:min(860px,calc(100vw - 24px))}.tp-pic{position:relative;margin:0 auto;width:min(100%,calc(var(--r,1.5)*46dvh));background:#e9e4d6;border-radius:6px}.tp-pic img{display:block;width:100%;height:100%;border-radius:6px}.tp-pic img:not([src]),.tp-pic img[src=""]{visibility:hidden}
 .tp-marks{position:absolute;inset:0;cursor:crosshair}.tp-marks button{position:absolute;transform:translate(-50%,-54%);aspect-ratio:1;min-width:26px;padding:0;border:2.5px dashed #fff;border-radius:50%;background:none;box-shadow:0 0 0 1.5px rgba(20,30,30,.55);cursor:pointer}
 .tp-marks button.yes{border-style:solid;border-color:#bfe3c4}.tp-marks button.no{opacity:.55;border-style:dotted}.tp-marks button.on{border-color:#ffd34d;border-style:solid;box-shadow:0 0 0 2px #1b2a2a,0 0 0 6px rgba(255,211,77,.45);z-index:1}
@@ -3346,3 +3346,8 @@ dialog.side a:focus-visible,dialog.side summary:focus-visible{outline:2px solid 
 .bk-mom-in-trouble .spread .page .wt.at-s14l3{left:11.47%;top:9.87%;right:24.53%;--z:2.667;--g:0.35;--room:0.153}
 .bk-mom-in-trouble .spread .page .wt.at-s14r3{left:10.67%;top:6.93%;right:42.67%;--z:2.533;--g:0.28;--room:0.257}
 /* end mom-in-trouble */
+/* a photo dragged in from the computer (assets/drop.js) */
+.drop-hint{display:none}@media (hover:hover) and (pointer:fine){.drop-hint{display:block}}
+.dropping :where([data-ph]:not(.ph-acts *),[data-tm-photo],[data-one-photo],#iv-photo,label:has(>input[type=file])){outline:2px dashed var(--brand);outline-offset:3px}
+.dropping .drop-on.drop-on{outline:4px solid #e0a92e;outline-offset:3px}
+.drop-say{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);margin:0;padding:12px 20px;border-radius:24px;background:#1b2a2a;color:#fff;font:600 16px/1.3 var(--body);z-index:999;pointer-events:none;max-width:calc(100vw - 32px)}.drop-say.bad{background:#8f2a1c}

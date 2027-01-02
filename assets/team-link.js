@@ -133,7 +133,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dis
   if(d.pick){const p=T.players.find(x=>x.n===+d.pick);E={n:p.n,key:"",name:p.name,words:{},look:"",url:""};form();}
   else if(d.open)go(b,()=>openPage(+d.open,mine()[d.open]));
   else if("home" in d)go(b,families);
-  else if("photo" in d)HHPhotos.pick(Object.assign({k:"f1"},K.photo),p=>{const c=p.crop;HHPhotos.load(p.file).then(im=>new Promise(r=>HHPhotos.cropCanvas(im,c,2400).toBlob(r,"image/jpeg",.92))).then(x=>{E.blob=x;E.gone=false;E.url=URL.createObjectURL(x);form();});});
+  else if("photo" in d)HHPhotos.pick(Object.assign({k:"f1"},K.photo,{plain:true}),p=>{const c=p.crop;HHPhotos.load(p.file).then(im=>new Promise(r=>HHPhotos.cropCanvas(im,c,2400).toBlob(r,"image/jpeg",.92))).then(x=>{E.blob=x;E.gone=false;E.url=URL.createObjectURL(x);form();});});
   else if("nophoto" in d){E.blob=null;E.url="";E.gone=true;form();}
   else if("out" in d){if(sure(b,`Tap again to take ${E.name} out, with the photo and the words`))go(b,async()=>{await call("DELETE",`/${ID}/players/${E.n}`,E.key);mem("hh-join",m=>{if(m[ID])delete m[ID].pages[E.n];});show(`<h1>${esc(E.name)}'s page is empty again</h1><p>The photo and the words are deleted.</p>${H.length===2?`<button type="button" class="btn" data-home>Back to the names</button>`:""}`);});}
   else if(d.copy)navigator.clipboard.writeText(d.copy).then(()=>say("Copied."),()=>say("Your browser didn't let us copy. Press and hold the text to copy it.",true));

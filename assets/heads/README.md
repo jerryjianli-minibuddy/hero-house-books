@@ -29,3 +29,13 @@ Long hair: loose hair, a lock (`lock`), a pigtail (`pig`, one clean gap between 
 Long hair in front of one shoulder only (`twin`): the shorter side gets the long side's hair, mirrored, and the cut runs a second time on that picture. Only from the front, never with a hood, a second head, a pigtail or a side ponytail. Where that isn't possible the cut comes back as `one side long`. The photo window says when a side was filled in.
 
 Caps stay on (Jian, Jan 2, 2027: "for players with caps i think it's better to show their real caps"). `cap shade`: the eyes and upper cheeks are much darker than the cheeks beside the mouth of the same face, so skin color plays no part. Test photos: project files, `coach/players/hard-photos/caps-and-uneven-hair`.
+
+## Cartoon hair, as a choice
+
+Jian, Jan 2, 2027, on a card: "Real hair, cartoon hair as a choice", for all books. The real hair is always the start. The photo window (`.ph-hair` in `assets/photos.js`) has a button for it, and opens the styles by itself when the hair didn't cut out well. Nothing is offered under a cap, hood or headscarf.
+
+- Twelve styles in `heads/hair/`, maps without colors made by `tools/players/hair.py` from the drawn coach-book heads. Seven hair colors (`HUES`), the nearest one is guessed from the photo (`hue`).
+- `dress` in `heads.js` keeps the real face (ear to ear, hairline to chin, glasses and beard included) and draws hair, ears and an ink line around it. Everything after that (edge, chin, long hair behind the shoulders) is the same as for a real head.
+- The choice is `crop.hair`, like `g5-1` (style, color). It rides on the photo's address as `#hair=g5-1`, so every page, the cart and the print file (`tools/print/order.js`) get it without knowing about it.
+- Not in the page where a team's families send their own photo (`plain:true`); the coach can choose it afterward.
+- Test: `node tools/qc/cartoon-hair.mjs <photos> <pictures dir>`.

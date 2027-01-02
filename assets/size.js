@@ -18,7 +18,7 @@ const back=(P,g,o,base,at)=>!g.sample.back?"":`<div class="back drawn" style="wi
 /* the front of the cover sheet; at = {wrap, width} in inches: the paper that folds over the board, and the width with it */
 function front(P,g,g0,o,base,at){const f0=g.sample.spreads[0][0],f=Object.assign({},f0,g.kids&&g.kids[P.fill(f0.img||"",o)]),s=g0.sample,t=s.coverTitle?title(P,{sample:{title:s.coverTitle}},o):title(P,g,o);/* coverTitle: a name set large, with the rest of the title (coverBy) small below it */
   /* a cover with the child drawn in: everything on the page, in its order */
-  const art=f.kid||g.hoods?boxOf(P,g,o,f,base)+P.stick(g,o,base):`${f.img?`<img src="${base}${P.fill(f.img,o)}.webp" alt="">`:""}${g.sample.coverHtml?P.curly(P.fill(g.sample.coverHtml,o)):""}${f.lay||f.tags||f.ph?[...new DOMParser().parseFromString(P.storyPage(g,o,f,base),"text/html").querySelectorAll(".lay,.ph-slot")].map(i=>i.outerHTML).join(""):""}${P.stick(g,o,base)}`,pd=s.coverPad;/* [width, top] in inches: a cover drawn right up to its edges is set smaller, and its mirror image fills the paper that folds over */
+  const art=f.kid||f.on&&g.kidp||g.hoods?boxOf(P,g,o,f,base)+P.stick(g,o,base):`${f.img?`<img src="${base}${P.fill(f.img,o)}.webp" alt="">`:""}${g.sample.coverHtml?P.curly(P.fill(g.sample.coverHtml,o)):""}${f.lay||f.tags||f.ph?[...new DOMParser().parseFromString(P.storyPage(g,o,f,base),"text/html").querySelectorAll(".lay,.ph-slot")].map(i=>i.outerHTML).join(""):""}${P.stick(g,o,base)}`,pd=s.coverPad;/* [width, top] in inches: a cover drawn right up to its edges is set smaller, and its mirror image fills the paper that folds over */
   const tile=(x,y)=>`<div style="position:absolute;left:${x*pd[0]}in;top:${pd[1]+y*pd[0]}in;width:${pd[0]+.05}in;height:${pd[0]+.05}in;transform:scale(${x?-1:1},${y?-1:1})">${art}</div>`;
   return `<div class="front" style="width:${at.width}in">${pd?[[1,-1],[0,-1],[1,1],[0,1],[1,0],[0,0]].map(t=>tile(...t)).join(""):art}<h1 style="left:.5in;right:${at.wrap+.5}in;top:${at.wrap+(s.coverBy?.38:.55)}in">${g.sample.dim?t.replace(g.sample.dim,`<span class="dim">${g.sample.dim}</span>`):t}${s.coverBy?`<small>${P.fill(s.coverBy,o)}</small>`:""}</h1></div>`;}
 /* the pictures keep the top of the cover clear for two full-size lines, so a longer title gets smaller letters instead of running over the art. True when the title is so long that somebody should look. */
@@ -42,7 +42,7 @@ function cover(g,given,from){const P=window.HHPrint,base=from!=null?from:`${P.si
 const sheetOf=(g,o)=>{const n=(g.pagesBy&&g.pagesBy[o.nn])||+(/(\d+) pages/.exec(g.priceNote)||[,24])[1];return {fw:9.482,sp:n<=54?.2722:n<=118?.4533:n<=182?.6344:.8155,wrap:.75,h:10.25};};
 /* the spine and the back of the cover sheet, as they print */
 const spineHtml=(P,g,g0,o,fw,sp)=>{const bday=/* the ten birthday books stand on the shelf as a set: a big age on every spine, all at the same height */g0.set==="birthday"&&P.storySpreads(g,o)[0].some(p=>p.bday)?+o.Age||g0.fit.ages[0]:0;
-  return `<div class="sp" style="left:${fw}in;width:${sp}in">${bday?`<b class="yr${bday>9?" two":""}">${bday}</b>`:""}<span>${title(P,g,o)}</span></div>`;};
+  return `<div class="sp" style="left:${fw}in;width:${sp}in">${bday?`<b class="yr${bday>9?" two":""}">${bday}</b>`:""}<span>${title(P,g,o)}</span>${/* the family's own line with the year, at the foot (spineBox in site.js) */(t=>t?`<em class="sl">${t.replace(/[<>&]/g,"").replace(/'/g,"\u2019")}</em>`:"")(String(window.HHPhotos&&HHPhotos.words&&HHPhotos.words("spine")||"").trim())}</div>`;};
 const backHtml=(P,g,g0,o,base,at)=>back(P,g,o,base,at)||`<div class="back" style="width:${at.width}in;padding:0 ${at.wrap+.3}in;box-sizing:border-box"><p>${/* a name with a hyphen stays on one line */(t=>/-/.test(o.Kid||"")&&o.Kid.length<19?t.split(o.Kid).join(`<span style="white-space:nowrap">${o.Kid}</span>`):t)(P.curly(P.fill((P.ES?g0.backEs:g.back)||g.sample.title,o)))}</p><p class="m cb-logo">Chimney Books</p></div>`;
 
 const FRONT=28,SPINE=81,BACK=152,mod=a=>(a%360+360)%360; /* degrees the book is turned: the spine shows a little beside both covers */
@@ -89,7 +89,7 @@ function spin(el,g,given,base,{at,st,intro,open,map}){
   box.addEventListener("pointerup",up);box.addEventListener("pointercancel",up);box.addEventListener("dragstart",e=>e.preventDefault());
   const measure=()=>{const w=el.clientWidth,H=el.clientHeight;if(!w||!H)return;k=Math.min(w/2,H)*.95/bh;
     /* the whole spine if its words are large enough that way, or the age and the title */
-    const yr=q("spine").querySelector(".yr"),tx=q("spine").querySelector(".sp span"),half=tx.offsetHeight/96/2,top=yr?.75-wrap+.12:bh/2-half-.45,end=Math.min(bh,bh/2+half+.45),all=(w-16)/bh;
+    const yr=q("spine").querySelector(".yr"),tx=q("spine").querySelector(".sp span"),half=tx.offsetHeight/96/2,top=yr?.75-wrap+.12:bh/2-half-.45,end=q("spine").querySelector(".sl")?bh:Math.min(bh,bh/2+half+.45),all=(w-16)/bh;
     if(all>=60||end-top>bh*.92){near=all;mid=0;}else{near=Math.min(92,(w-8)/(end-top));mid=(top+end)/2-bh/2;}
     low=Math.min(0,H/2-46-sp*near/2-bw/2*Math.cos(SPINE*Math.PI/180)*near);/* clear of the button *//* the ends that run off fade out */const a=bh/2+mid-w/2/near;el.classList.toggle("cut-r",a+w/near<bh-.05);el.classList.toggle("cut-l",a>.3);
     eye=Math.max(700,Math.round(H*4.5));draw();};

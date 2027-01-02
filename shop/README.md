@@ -62,14 +62,18 @@ It is on once the Worker has two secrets, `GOOGLE_ID` and `GOOGLE_SECRET`. Until
 Joining the email list takes `first_off` (config.json) off a first order: `src/first.js`, `pages/assets/first.js`, `migrations/0007_list.sql`. The box is on the home page (`build.mjs` puts it where the plain test site has its reminder box) and in the cart. Nobody types a code: the cart keeps one that is worked out from the email address, so joining works before the shop can send emails.
 
 - The order is paid under the address that joined: Stripe's page shows it and can't change it. An address that has paid for an order before is refused, also when it is written with dots or a +. Refunded orders don't count.
-- It comes off the dearest book, after the $10 for extra books. Free shipping goes by the price before it. Stripe's own code field is off for such an order.
+- It comes off the dearest book, after the $5 for extra books. Free shipping goes by the price before it. Stripe's own code field is off for such an order.
 - `orders.html` > Email list has everybody who joined and a file with each person's own unsubscribe link (`leave.html`). By law every email to the list needs that link and the shop's postal address. Whoever unsubscribes is off the list at once and deleted after 30 days.
+
+## Extra books, and the coach and teacher bundle
+
+Every book after the first is `extra_off` less. Coach, class and farewell books have `bundle` instead once there are 5 in one order: $6 off each, from 10 books $7 off each, the first one too (Jian, Jan 1, 2027). Both stand in `assets/gifts.js` (`EXTRA_OFF`, `BUNDLE`) and in `config.json`, and the build stops if they differ. `families` says whether family copies count as books of the bundle; while it is false they keep their own prices (`bulk` in gifts.js).
 
 ## Sales and birthday codes
 
-The sales are `sales` in `config.json`, with first and last day, Pacific time. They start and end by themselves; to drop or move one, change its line. `sale_from` is the lowest price a sale touches, so coach, class and farewell books stay out. Next year's sales need new lines.
+The sales are `sales` in `config.json`, with first and last day, Pacific time. They start and end by themselves; to drop or move one, change its line. `sale_from` is the lowest price a sale touches. Coach, class and farewell books stay out (`team` or `crowd` in gifts.js). Next year's sales need new lines.
 
-- One offer for each order, the one that takes off the most: the sale of the day, $10 off a first order, or a birthday code (`src/offers.js`, the same in `HHFirst.offers`). A code that wasn't used stays good. The $10 off extra books always counts.
+- One offer for each order, the one that takes off the most: the sale of the day, $10 off a first order, or a birthday code (`src/offers.js`, the same in `HHFirst.offers`). A code that wasn't used stays good. The $5 off extra books and the coach and teacher bundle always count.
 - Free shipping goes by the regular price. An order keeps the offer it was started with.
 - `pages/assets/sale.js` lowers the prices in `HHGifts` once, and `was` keeps the regular one, so every page shows the sale. No crossed-out prices.
 - See a sale early, in the demo shop only: `index.html?day=2027-04-13`. It stays until the tab closes or `?day=off`.
@@ -106,9 +110,11 @@ The coach and class books can be filled in by many families. `src/teams.js` keep
 
 ## Photos and privacy
 
-Private storage, readable only through the service: the customer's own link opens their pages, the shop key opens photos. The link's secret sits after `#`. A daily job deletes unpaid orders with their photos after a day (later only while a payment page is still open), and photos, words and pages 60 days after shipping (30 after a refund). Print files go 30 days after shipping, or 7 when more than half of the free storage is used. The addresses of extra copies stay until 180 days after the payment, to answer a dispute. The sale itself (name, address, amount, tax) stays for the books. New orders with photos are refused before the free 10 GB are full. `orders.html` can delete a family's photos at once when they ask. Copies pulled to `/mnt/project-files/orders/` are not covered by that job: delete the order's folder when it ships.
+Private storage, readable only through the service: the customer's own link opens their pages, the shop key opens photos. The link's secret sits after `#`. A daily job deletes unpaid orders with their photos after a day (later only while a payment page is still open), and photos, words and pages 60 days after shipping (30 after a refund). Print files go 30 days after shipping, or 7 when more than half of the free storage is used. The addresses of extra copies stay until 180 days after the payment, to answer a dispute. The sale itself (name, address, amount, tax) stays for the books. New orders with photos are refused before the free 10 GB are full. `orders.html` can delete a family's photos at once when they ask. Copies pulled to `/mnt/project-files/orders/` are not covered by that job: `orders.mjs list` deletes the folders of shipped and refunded orders, so run it after each order ships.
 
-These numbers are also written in `help.html` by `build.mjs`. Change both together.
+These numbers are also written in `help.html` by `build.mjs` and in the privacy policy, `pages/privacy.html` (approved by Jian, Jan 1, 2027). Change all of them together, with the date at the top of the policy. The policy also names everybody who gets customers' data: a new service goes in there first. `build.mjs live` needs the legal name and address of the business in `legal` (config.json).
+
+It says photos are used for nothing but the book. Claude opens them while laying out the pages, so "Help improve our AI models" has to be off in the privacy settings of the Claude account that does it.
 
 ## Try it
 
@@ -119,6 +125,7 @@ These numbers are also written in `help.html` by `build.mjs`. Change both togeth
     npm test                          # the service, with a pretend Stripe
     node test/browser.mjs /tmp/t      # a whole order on a phone, while dev runs
     node test/left.mjs /tmp/l         # what is still missing is listed above the button, and every line leads to its spot
+    node test/next.mjs /tmp/n         # "Who's next?": after a birthday book, the next child's by age, $5 off
     node test/address.mjs /tmp/a      # a copy for another address, phone and computer
     SHOP=https://chimney-books.chimneybooks.workers.dev node test/browser.mjs /tmp/t   # the same on the test shop
     node test/browser3.mjs /tmp/g knock-knock   # a gift without a photo, the giver and the parents; add `desktop` for a computer

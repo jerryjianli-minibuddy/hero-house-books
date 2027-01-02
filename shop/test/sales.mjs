@@ -17,15 +17,15 @@ ok(new Set(days).size===days.length,'no two sales on one day');ok(days.every(t=>
 /* the price of the day, and the edges */
 const on=async(day,items,more)=>(await start(items,{day,...more})).j;
 for(const [day,want] of [['2027-04-11',4799],['2027-04-12',3599],['2027-04-18',3599],['2027-04-19',4799],['2027-05-28',3839],['2027-11-29',3599],['2027-12-29',3839],['2027-12-30',4799]]){const o=await on(day);ok(o.subtotal===want&&o.shipping===690,`${day} ${JSON.stringify(o)}`);}
-let o=await on('2027-04-13',[item({copies:2})]);ok(o.subtotal===3599+2599&&o.shipping===0,'two books: $10 off the second too, still shipped free '+JSON.stringify(o));
-o=await on('2027-04-13',[item({book:'coach-soccer'})]);ok(o.subtotal===3990,'coach books stay out');
-o=await on('2027-04-13',[item({book:'coach-soccer'}),item()]);ok(o.subtotal===3599+2990&&o.shipping===0,'a mixed order '+JSON.stringify(o));
+let o=await on('2027-04-13',[item({copies:2})]);ok(o.subtotal===3599+3099&&o.shipping===0,'two books: $5 off the second too, still shipped free '+JSON.stringify(o));
+o=await on('2027-04-13',[item({book:'coach-soccer'})]);ok(o.subtotal===4799,'coach books stay out');
+o=await on('2027-04-13',[item({book:'coach-soccer'}),item()]);ok(o.subtotal===4799+3099&&o.shipping===0,'a mixed order '+JSON.stringify(o));
 /* what Stripe is told, and the tax */
 o=await on('2027-04-13');ok((await pay(o)).s===200,'pays');let f=line();ok(f.get('line_items[0][price_data][unit_amount]')==='3599'&&/Mother's Day sale, 25% off$/.test(f.get('line_items[0][price_data][product_data][name]'))&&f.get('allow_promotion_codes')==='false'&&!f.has('customer_email'),'Stripe '+f);
 let v=await settle(o,'x@example.com');ok(v.status==='paid'&&v.paid===3599+690+Math.round(3599*.0835),'paid '+JSON.stringify(v));
 /* with the $10 for a first order: the bigger one wins, and the other isn't used up */
 const A=(await join('ann@example.com',[3,3,99,'x',1])).j;
-o=await on('2027-05-29',undefined,{first:A.code});ok(o.subtotal===3799,'20% is less than $10 on one book');o=await on('2027-05-29',[item({copies:2})],{first:A.code});ok(o.subtotal===3839+2839,'but more on two');
+o=await on('2027-05-29',undefined,{first:A.code});ok(o.subtotal===3799,'20% is less than $10 on one book');o=await on('2027-05-29',[item({copies:2})],{first:A.code});ok(o.subtotal===3839+3339,'but more on two');
 o=await on('2027-04-13',undefined,{first:A.code});ok(o.subtotal===3599&&(await db.prepare('SELECT code FROM orders WHERE id=?').bind(o.id).first()).code===null,'25% is more, and her code stays free');
 /* birthday codes */
 const rows=async()=>(await call('GET','admin/list',{key:'admin-key'})).j,w=await mf.getWorker(),makeDay=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date()),m0=+makeDay.slice(5,7),m1=m0%12+1,far=(m0+5)%12+1;
@@ -40,7 +40,7 @@ const good=c1,day=bo.codes[0].until;
 const sale=cfg.sales.find(s=>s.from<=day&&day<=s.to);
 if(!sale){o=await on(day,undefined,{code:good});const o2=await on(day,undefined,{code:good});ok(o.subtotal===3839,'20% off '+JSON.stringify(o));ok((await pay(o)).s===200&&/birthday code, 20% off/.test(line().get('line_items[0][price_data][product_data][name]')),'Stripe');await settle(o,'bo@example.com');
   ok((await start(undefined,{day,code:good})).s===409&&(await pay(o2)).s===409,'works once');await db.prepare("UPDATE orders SET status='refunded' WHERE id=?").bind(o.id).run();ok((await start(undefined,{day,code:good})).s===200,'a refund gives it back');
-  o=await on(day,[item({book:'coach-soccer'})],{code:good});ok(o.subtotal===3990&&(await db.prepare('SELECT code FROM orders WHERE id=?').bind(o.id).first()).code===null,'not for coach books, and not used up');}
+  o=await on(day,[item({book:'coach-soccer'})],{code:good});ok(o.subtotal===4799&&(await db.prepare('SELECT code FROM orders WHERE id=?').bind(o.id).first()).code===null,'not for coach books, and not used up');}
 ok((await call('POST','admin/list/sent',{key:'admin-key',body:{codes:[c1,c2,'x']}})).s===200,'marked as sent');bo=(await rows()).find(x=>x.email==='bo@example.com');ok(!bo.codes.length,'no longer on the list to send');ok((await call('POST','admin/list/sent',{body:{codes:[c1]}})).s===401,'locked');
 /* the live shop has its own clock */
 const src=await build({stdin:{contents:"export * from './src/offers.js'",resolveDir:here},bundle:true,format:'esm',write:false,loader:{'.json':'json'}}),off=await import('data:text/javascript,'+encodeURIComponent(src.outputFiles[0].text));

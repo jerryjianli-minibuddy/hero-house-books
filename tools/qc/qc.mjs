@@ -20,7 +20,7 @@ const REVIEWS=opt.reviews||'/mnt/project-files/qc/reviews';
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex').slice(0,16),bookDir=id=>path.join(ROOT,'assets/books',id);
 
 /* ---------- the books, read the way the site reads them ---------- */
-function gifts(){const win={ORDER:{}};new Function('window','document',fs.readFileSync(path.join(ROOT,'assets/gifts.js'),'utf8'))(win,{});return win.HHGifts;}
+function gifts(){const win={ORDER:{}};for(const f of ['gifts-hidden','gifts'])new Function('window','document',fs.readFileSync(path.join(ROOT,`assets/${f}.js`),'utf8'))(win,{});return win.HHGifts;}
 function wordsOf(g){const f=path.join(bookDir(g.id),'book.js');return JSON.stringify([g.sample&&g.sample.title,g.sample&&g.sample.spreads,fs.existsSync(f)?fs.readFileSync(f,'utf8'):''].concat(g.parts?g.parts.map(x=>wordsOf(gifts().find(y=>y.id===x.id))):[]));}
 /* a thick book (parts) keeps only its cover in its own folder, the stories stay in theirs */
 let shelf;const picHash=(id,n)=>{const g=(shelf=shelf||gifts()).find(x=>x.id===id),dirs=[id,...((g&&g.parts)||[]).map(x=>x.id)],f=dirs.map(d=>path.join(bookDir(d),n)).find(x=>fs.existsSync(x))||'';return fs.existsSync(f)?sha(fs.readFileSync(f)):'missing';};
@@ -84,7 +84,7 @@ function overlaps(q){
     pg.querySelectorAll('img').forEach(m=>{const wide=/wide-(l|r)/.exec(pg.className);if(!wide||m.closest('.ph-slot,.wt,.kd-hd,.kd-pc,.hd-op')||m.classList.contains('lay-on'))return;const b=m.getBoundingClientRect(),want=wide[1]==='l'?P.left:P.left-P.width;if(Math.abs(b.left-want)>P.width*.03||Math.abs(b.width-2*P.width)>P.width*.06)bad.push('a wide picture isn\u2019t on its two pages');});});
   const tol=Math.max(1.5,innerWidth*.0015);
   R.forEach((a,i)=>{const out=Math.max(a.P.left-a.l,a.r-a.P.right,a.P.top-a.y,a.b-a.P.bottom);if(out>tol)bad.push(`"${a.t}" leaves its page by ${Math.round(out/a.P.width*100)}% of the page`);
-    for(let j=i+1;j<R.length;j++){const c=R[j];if(c.block===a.block)continue;const x=Math.min(a.r,c.r)-Math.max(a.l,c.l),y=Math.min(a.b,c.b)-Math.max(a.y,c.y);if(x>tol&&y>tol)bad.push(`"${a.t}" and "${c.t}" are printed over each other`);}});
+    for(let j=i+1;j<R.length;j++){const c=R[j];if(c.block===a.block)continue;/* two lines of one slanted name tag: their upright boxes cross, the lines don't (Who Took the Six, gift tag, Jan 1) */const ta=a.block.getAttribute('transform');if(/^rotate/.test(ta||'')&&ta===c.block.getAttribute('transform')&&a.block.parentNode===c.block.parentNode)continue;const x=Math.min(a.r,c.r)-Math.max(a.l,c.l),y=Math.min(a.b,c.b)-Math.max(a.y,c.y);if(x>tol&&y>tol)bad.push(`"${a.t}" and "${c.t}" are printed over each other`);}});
   return {bad:[...new Set(bad)],lines:R.length};}
 const ACCEPTED=JSON.parse(fs.readFileSync(new URL('./words-on-art.json',import.meta.url),'utf8'));
 /* words on the drawing: take a photo of the open pages without their words and see what was behind them */

@@ -18,7 +18,7 @@ if(order.img)order.img=pathToFileURL(path.resolve(path.dirname(path.resolve(orde
 for(const v of Object.values(order.photos||{})){const f=path.resolve(path.dirname(path.resolve(orderPath)),v.src),t={'.png':'png','.webp':'webp'}[path.extname(f).toLowerCase()]||'jpeg';v.data=`data:image/${t};base64,${fs.readFileSync(f).toString('base64')}`;}
 // a gift with own:true (Two Sides of Us) is made of the customer's answers and has its own page layouts
 // (read from the finished list: nine of the ten coach books are copies the page makes of the first one, so no line in the file has their id)
-const shelf={document:{}};shelf.window=shelf;vm.runInNewContext(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)),'../../assets/gifts.js'),'utf8'),shelf);
+const shelf={document:{},ORDER:{}};shelf.window=shelf;vm.createContext(shelf);for(const f of ['gifts-hidden','gifts'])vm.runInContext(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)),`../../assets/${f}.js`),'utf8'),shelf);
 const gift=shelf.HHGifts.find(g=>g.id===order.book);if(!gift){console.log(`NEEDS A PERSON:\n- There is no book "${order.book}"`);process.exit(2);}
 const OWN=!!gift.own;
 const tool=pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)),OWN?'print.html':'story-book.html')).href;

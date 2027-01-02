@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The weekly check of the whole website. What is inside the books (pictures, story, print) is tools/qc/qc.mjs. See README.md in this folder.
 //
-//   node tools/site-check/site-qc.mjs --out /tmp/qc [--only pages,helper,books,orders,speed,files] [--ids a,b] [--axe path/to/axe.min.js] [--previous last/report.json]
+//   node tools/site-check/site-qc.mjs --out /tmp/qc [--only pages,pick,books,orders,speed,files] [--ids a,b] [--axe path/to/axe.min.js] [--previous last/report.json]
 //
 // It serves this checkout on this machine, so it checks what is about to be live. Exit code 1 when anything is found.
 import http from 'node:http';
@@ -15,7 +15,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../..');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i < 0 ? d : process.argv[i + 1]; };
-const OUT = path.resolve(arg('out', '/tmp/qc')), ONLY = arg('only', 'files,pages,helper,books,orders,speed').split(','), IDS = arg('ids', '') ? arg('ids', '').split(',') : null, WORKERS = +arg('workers', 4);
+const OUT = path.resolve(arg('out', '/tmp/qc')), ONLY = arg('only', 'files,pages,pick,books,orders,speed').split(','), IDS = arg('ids', '') ? arg('ids', '').split(',') : null, WORKERS = +arg('workers', 4);
 const AXE = arg('axe', ''), axeSrc = AXE ? fs.readFileSync(AXE, 'utf8') : '';
 const EXP = JSON.parse(fs.readFileSync(path.join(HERE, 'expected.json'))), OK = JSON.parse(fs.readFileSync(path.join(HERE, 'accepted.json'))).accepted;
 const IN_PAGE = fs.readFileSync(path.join(HERE, 'in-page.js'), 'utf8');
@@ -84,7 +84,7 @@ async function open(ctx, url, area, page, view) {
   p.on('pageerror', e => add(area, page, view, 'script error', e.message));
   p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::ERR/.test(m.text())) add(area, page, view, 'error in the browser console', m.text()); });
   p.on('response', r => { if (r.url().startsWith(ORIGIN) && r.status() >= 400 && !hiddenPic(r.url())) add(area, page, view, 'missing file', r.url().slice(ORIGIN.length)); });
-  p.on('request', r => { const h = new URL(r.url()); if (/^http/.test(h.protocol) && !r.url().startsWith(ORIGIN) && !EXP.outsideHosts.includes(h.host)) add(area, page, view, 'talks to an outside site', h.host); if (r.method() !== 'GET') add(area, page, view, 'sends data somewhere', `${r.method()} ${h.host}${h.pathname}`); });
+  p.on('request', r => { const h = new URL(r.url()); if (/^http/.test(h.protocol) && !r.url().startsWith(ORIGIN) && !EXP.outsideHosts.includes(h.host)) add(area, page, view, 'talks to an outside site', h.host); if (r.method() !== 'GET' && !(r.method() === 'HEAD' && r.url().startsWith(ORIGIN)/* season.js asks whether the style file is current */)) add(area, page, view, 'sends data somewhere', `${r.method()} ${h.host}${h.pathname}`); });
   p.on('dialog', d => { add(area, page, view, 'pop-up box from the browser', d.message()); d.dismiss().catch(() => {}); });
   const res = await p.goto(ORIGIN + '/' + url, { waitUntil: 'load', timeout: 45000 }); if (!res.ok()) add(area, page, view, 'page did not load', res.status());
   await p.evaluate(() => Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 6000))])); await p.waitForTimeout(350); return p;
@@ -112,7 +112,7 @@ async function pages() {
       const big = await p.evaluate(() => { const e = document.querySelector('.price-big'); return e ? parseFloat(e.textContent.replace(/[^\d.]/g, '')) : 0; }); if (big && big < EXP.freeShippingFrom && /shipping is free\b/i.test(f.text)) add('page', rel, view, 'says shipping is free, but it is not', `$${big}`);
       // the menu's #age-3 links have no spot of their own: the birthday shelf answers them, so press one of each kind and look
       if (rel === 'index.html') for (const n of [3, 40]) { const ok = await p.evaluate(async n => { location.hash = '#age-' + n; await new Promise(r => setTimeout(r, 300)); const b = document.querySelector(`[data-turning="${n}"][aria-pressed="true"]`), d = document.querySelector('.age-dial.on .ad-n'); return n > 10 ? !!d && d.textContent == n : !!b; }, n); if (!ok) add('page', rel, view, 'birthday link in the menu does nothing', `#age-${n}`); }
-      f.broken.filter(s => !hiddenPic(s)).forEach(s => add('page', rel, view, 'broken picture', s)); f.anchors.filter(s => !/^#(age-|baby-shower\b)/.test(s)).forEach(s => add('page', rel, view, 'link to a part of the page that is not there', s)); f.dup.forEach(s => add('page', rel, view, 'same id used twice', s));
+      f.broken.filter(s => !hiddenPic(s)).forEach(s => add('page', rel, view, 'broken picture', s)); (rel === 'choose.html' ? []/* its # addresses are steps, and pick taps each one */ : f.anchors.filter(s => !/^#(age-|baby-shower\b)/.test(s))).forEach(s => add('page', rel, view, 'link to a part of the page that is not there', s)); f.dup.forEach(s => add('page', rel, view, 'same id used twice', s));
       words('page', rel, view, f.text);
       for (const l of f.links) if (l.seen && !/^(javascript|mailto|sms|tel):/.test(l.raw)) {
         if (l.raw === '#') { if (!l.text) add('page', rel, view, 'link that goes nowhere', '(no text)'); continue; }
@@ -176,7 +176,7 @@ async function orders() {
     const answer = async () => { for (let z = 0; z < 45; z++) { const b = p.locator('#st-pick:visible button:not([data-st])').first(); if (!await b.count()) { const n = p.locator('#st-pick:visible button[data-st=names]').first(); if (!await n.count()) return; // a choice on the first step that has to be made, not left as it was
         const to = await n.getAttribute('data-to'); await n.click(); await p.waitForTimeout(200); const f = p.locator('#st-names .fld').filter({ has: p.locator(`[data-k="${to}"]`) }).first(); if (await f.locator('select').count()) await f.locator('select').selectOption({ index: 1 }); else if (await f.locator('.tapset button').count()) await f.locator('.tapset button').nth(1).click(); else if (await f.locator('input').count()) await f.locator('input').first().fill('soup');
         for (let k = 0; k < 4 && !/Your book/.test(await cur()); k++) { await p.locator('[data-st=next]').first().click(); await p.waitForTimeout(250); } await p.locator('#st-ok').check({ timeout: 1500 }).catch(() => {}); continue; }
-      if (await b.getAttribute('data-ph')) { const [fc] = await Promise.all([p.waitForEvent('filechooser', { timeout: 3000 }).catch(() => null), b.click()]); if (!fc) { say('photo button does nothing', await b.innerText()); return; } await fc.setFiles(path.join(ROOT, 'assets/books/youre-welcome/eg-face.webp')); await p.waitForTimeout(900); } else await b.click();
+      if (await b.getAttribute('data-ph')) { const w = p.waitForEvent('filechooser', { timeout: 4000 }).catch(() => null); await b.click(); const go = p.locator('.pg-dlg[open] [data-a=go]'); if (await go.count()) await go.click(); const fc = await w; if (!fc) { say('photo button does nothing', await b.innerText()); return; } await fc.setFiles(path.join(ROOT, 'assets/books/youre-welcome/eg-face.webp')); await p.waitForTimeout(900); } else await b.click();
       await p.waitForTimeout(120); const box = p.locator('dialog[open] textarea').first(); if (await box.count()) await box.fill('We laughed until dinner.'); const go = p.locator('dialog[open] [data-a=ok]').first(); if (await go.count()) await go.click(); await p.waitForTimeout(200); } };
     // first, no names at all: the site must not let that reach payment
     const walk = async () => { for (let k = 0; k < 8; k++) { const c = await cur(); if (/Checkout/.test(c)) return true; if (/Your book/.test(c)) { await p.locator('#st-ok').check({ timeout: 2000 }).catch(() => {});  }
@@ -231,27 +231,38 @@ async function teamSizes() {
   });
 }
 
-/* ---------- the book helper: Go always answers where the visitor can see it (Jian, Dec 25, 2026: "nothing happens when i hit go") ---------- */
-async function helper() {
-  // what is typed, and whether the helper should understand it
-  const SAY = [['', 0], ['   ', 0], ['asdf', 0], ['hello', 0], ['Leo', 0], ['mi hijo tiene 4 a\u00f1os', 0], ['boy', 1], ['4', 1], ['my mom', 1], ['scared of the dark', 1], ['Leo, 4, not tired', 1], ['My son Leo is 4 and scared of the dark', 1]];
-  const jobs = [['phone', PHONE], ['computer', DESK]].flatMap(([view, o]) => ['click', 'Enter'].flatMap(how => [...SAY.map(([x, ok]) => [view, o, how, x, ok, false]), ['', 0], ['asdf', 0], ['potty', 1]].map(j => j.length > 2 ? j : [view, o, how, ...j, true])));
-  await pool(jobs, async ([view, o, how, text, ok, later]) => {
-    const ctx = await browser.newContext(o), p = await open(ctx, 'choose.html', 'helper', 'choose.html', view), name = `"${text}", ${how}${later ? ', at "What\'s the book for?"' : ''}`, bad = (k, d = '') => add('helper', 'choose.html', view, k, `${name} ${d}`);
-    if (later) { await p.locator('[data-opt=child]').click(); for (let i = 0; i < 5 && !await p.locator('#ad-text').count(); i++) await p.locator('[data-do=next]').first().click(); }
-    const box = p.locator('#ad-text'); if (!await box.count()) { bad('book helper has no box to type in'); return ctx.close(); }
-    const ask = () => p.evaluate(() => (document.getElementById('ad-q') || {}).innerText), q = await ask(); await box.fill(text);
-    for (const again of ok ? [0] : [0, 1]) {
-      if (how === 'click') await p.locator('[data-say] button').click(); else await box.press('Enter');
-      await p.waitForTimeout(900);
-      const s = await p.evaluate(() => { const e = document.querySelector('.ad-miss') || document.querySelector('.ad-echo') || document.getElementById('ad-h'); /* ad-h: straight to the books */ if (!e) return null; const r = e.getBoundingClientRect(), t = document.elementFromPoint(r.left + 5, r.top + r.height / 2); return { miss: e.matches('.ad-miss'), seen: r.top >= 0 && r.bottom <= innerHeight && !!t && e.contains(t) }; });
-      if (!s) bad('Go does nothing in the book helper'); else if (!s.seen) bad('the answer to Go is out of sight');
-      if (ok ? !s || s.miss || await ask() === q : s && !s.miss) bad(ok ? 'book helper does not understand a plain sentence' : 'book helper says it understood when it did not');
-      if (!ok && await box.inputValue() !== text) bad('book helper loses what was typed');
+/* ---------- the Start button: every occasion leads to books, on a phone and a computer, and Back goes one step back (Jian, Jan 1, 2027) ---------- */
+async function pick() {
+  let steps = 0;
+  await pool([['phone', PHONE], ['computer', DESK]], async ([view, o]) => {
+    const ctx = await browser.newContext(o), p = await open(ctx, 'choose.html', 'pick', 'choose.html', view), bad = (k, d = '') => add('pick', 'choose.html', view, k, d), h1 = () => p.locator('#pick h1').innerText(), start = await h1();
+    const look = async at => { for (const [k, d] of await p.evaluate(w => HHQC.layout(w), o.viewport.width)) add('pick', 'choose.html', view, k, `${at} ${d}`); };
+    const ids = await p.locator('#pick nav a').evaluateAll(l => l.map(a => a.hash)); if (ids.length < 8) bad('the Start page shows too few occasions', String(ids.length));
+    await look('start');
+    for (const id of ids) {
+      steps++; await p.locator(`#pick nav a[href="${id}"]`).click(); await p.waitForTimeout(150);
+      if (await h1() === start) { bad('an occasion does nothing', id); continue; }
+      if (await p.evaluate(() => scrollY) > 5) bad('an occasion opens halfway down the page', id);
+      if (id === '#birthday') for (let n = 0; n <= 10; n++) { await p.locator(`#pick [data-turning="${n}"]`).click(); if (!await p.locator('#pick .s-row a.s-card').count()) bad('an age without a book', String(n)); if (await p.evaluate(() => location.hash) !== `#age-${n}`) bad('the address does not keep the age', String(n)); }
+      else {
+        const cards = () => p.locator('#pick .pk-grid a.s-card').evaluateAll(l => l.map(a => a.pathname)), all = await cards(); if (!all.length) bad('an occasion without books', id);
+        // the filter: every button leaves some books, a second tap brings them all back, and every book is behind a button in each row
+        for (const row of await p.locator('#pick .pk-row .chips').all()) {
+          const seen = new Set(), some = await row.getAttribute('data-some') !== null;
+          for (const b of await row.locator('button').all()) { if (await b.isHidden()) continue; const name = `${id} ${await b.innerText()}`; await b.click(); const now = await cards(); now.forEach(x => seen.add(x)); if (!now.length) bad('a filter button without books', name); /* a number of kids opens the boys and girls: each shows books, or says that there are none */ for (const c of await p.locator('#pick .pk-row:last-of-type button').all()) if (await row.locator('button').count() > 2 && !some && id === '#parents' && await c.isVisible() && await c.getAttribute('data-f') === '2') { const kid = `${name} ${await c.innerText()}`; await c.click(); if (!(await cards()).length) bad('no book for these kids', kid); await c.click(); } if (!await p.evaluate(h => location.hash.startsWith(h + '/'), id)) bad('the address does not keep the filter', name); await b.click(); if ((await cards()).length !== all.length) bad('a second tap does not clear the filter', name); }
+          if (!some) for (const x of all) if (!seen.has(x)) bad('a book no filter button shows', `${id} ${x}`);
+        }
+      }
+      /* books with the family's real heads stand before the drawn ones (Jian, Jan 1, 2027) */
+      const late = await p.locator('#pick .s-card').evaluateAll(l => { let drawn = false; for (const a of l) { const id = (a.getAttribute('href').match(/gifts\/([\w-]+)\.html/) || [])[1]; if (!id) continue; if (!HHReady.realHeads(id)) drawn = true; else if (drawn) return id; } return ''; });
+      if (late) bad('a book with real heads after a drawn one', `${id} ${late}`);
+      if (!await p.locator('#pick .age-ask .aa-open:visible').count()) bad('no way to request a book', id);
+      await p.waitForTimeout(100); await look(id);
+      if (steps % 2) await p.locator('#pick .pk-back').click(); else await p.goBack();
+      await p.waitForTimeout(150); if (await h1() !== start) { bad('Back does not go to the occasions', id); await p.goto(p.url().split('#')[0]); }
     }
-    for (const [k, d] of await p.evaluate(w => HHQC.layout(w), o.viewport.width)) add('helper', 'choose.html', view, k, d);
     await ctx.close();
-  }); stats.helperTries = jobs.length;
+  }); stats.pickSteps = steps;
 }
 
 /* ---------- 4. speed on an ordinary phone connection ---------- */
@@ -291,7 +302,7 @@ async function files() {
   const rb = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8'); if (/Disallow: \/\s*$/m.test(rb) !== EXP.hiddenFromSearch) add('files', 'robots.txt', 'file', 'search setting does not match the plan');
 }
 
-const T = Date.now(); for (const [k, f] of Object.entries({ files, pages, helper, books, orders, speed })) if (ONLY.includes(k)) { const t = Date.now(); await f(); console.error(`${k}: ${((Date.now() - t) / 1000).toFixed(0)}s, ${found.size} findings so far`); }
+const T = Date.now(); for (const [k, f] of Object.entries({ files, pages, pick, books, orders, speed })) if (ONLY.includes(k)) { const t = Date.now(); await f(); console.error(`${k}: ${((Date.now() - t) / 1000).toFixed(0)}s, ${found.size} findings so far`); }
 if (!axeSrc && ONLY.includes('pages')) skipped.push('accessibility (no --axe file given)');
 await browser.close(); server.close();
 const list = [...found.values()], prevF = arg('previous', ''), keyOf = x => `${x.kind}|${x.page}|${x.detail.replace(/\d+(\.\d+)?/g, '#')}`;

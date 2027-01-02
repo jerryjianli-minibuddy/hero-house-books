@@ -9,7 +9,7 @@ mkdir -p "$OUT" "$DEPS"
 test -f "$DEPS/node_modules/axe-core/axe.min.js" || npm install --silent --prefix "$DEPS" axe-core@4
 export NODE_PATH="$(npm root -g)"
 AXE="$DEPS/node_modules/axe-core/axe.min.js"
-node tools/site-check/site-qc.mjs --only files,pages,helper --workers 3 --axe "$AXE" --out "$OUT/pages" --previous "$LAST/pages/report.json" > "$OUT/pages.log" 2>&1 &
+node tools/site-check/site-qc.mjs --only files,pages,pick --workers 3 --axe "$AXE" --out "$OUT/pages" --previous "$LAST/pages/report.json" > "$OUT/pages.log" 2>&1 &
 A=$!
 node tools/site-check/site-qc.mjs --only books,orders --workers 4 --out "$OUT/books" --previous "$LAST/books/report.json" > "$OUT/books.log" 2>&1 &
 B=$!
@@ -20,4 +20,6 @@ node tools/qc/qc.mjs words --live --shots "$OUT/words" > "$OUT/words.log" 2>&1
 # the big book at the top of the home page: words over a drawing, leftover labels, covers that no longer match the book
 node tools/qc/covers.mjs --shots "$OUT/covers" > "$OUT/covers.log" 2>&1
 node tools/site-check/site-qc.mjs --only speed --out "$OUT/speed" --previous "$LAST/speed/report.json" > "$OUT/speed.log" 2>&1
-cat "$OUT/pages.log" "$OUT/books.log" "$OUT/words.log" "$OUT/covers.log" "$OUT/speed.log"
+# words for the pictures, and orders with the keyboard only
+node tools/site-check/access.mjs > "$OUT/access.log" 2>&1
+cat "$OUT/pages.log" "$OUT/access.log" "$OUT/books.log" "$OUT/words.log" "$OUT/covers.log" "$OUT/speed.log"

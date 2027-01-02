@@ -21,20 +21,11 @@ async function use(book,slots){S.book=book;if(slots&&slots.length)S.slots=slots;
   let moved=false;for(const s of slots||[])if(s.was&&v.pics[s.was]&&!(slots||[]).some(x=>x.k===s.was)){moved=true;const p=v.pics[s.was];delete v.pics[s.was];if(v.pics[s.k]||S.pics[s.k])continue;
       try{const c=s.aim==="head"&&await aimHead(await load(p.file)).catch(()=>null);v.pics[s.k]=Object.assign({},p,c?{crop:c}:{});}catch(e){}if(S.book!==book)return;}
   for(const k in v.pics){if(S.pics[k])continue;try{const p=v.pics[k],im=await load(p.file);if(p.crop&&p.crop.oval){/* round faces from before are cut out now */const c=await aimHead(im).catch(()=>null);if(c)p.crop=c;}const url=await cut(im,p.crop);if(S.book!==book)return;if(!S.pics[k])S.pics[k]={file:p.file,name:p.name,crop:p.crop,helper:p.helper,same:p.same,url,src:im.src};
-      const s=(slots||[]).find(x=>x.k===k.replace(/^front-at-.*/,"front"));if(s){const v=check(im,p.crop,s);Object.assign(S.pics[k],{level:v.level,text:v.text});}}catch(e){}}
+      const s=(slots||[]).find(x=>x.k===k.replace(/-at-.*/,""));if(s){const v=check(im,p.crop,s);Object.assign(S.pics[k],{level:v.level,text:v.text});}}catch(e){}}
   if(moved)save();tell();for(const k of new Set(S.slots.map(s=>s.same).filter(Boolean)))if(S.pics[k]&&S.slots.some(s=>s.same===k&&!S.pics[s.k]))await share(k);}
-/* ---- the book helper (assets/advisor.js) shows many books on one page ---- */
-/* put this book's photos and words down and pick up another's */
-async function swap(book,slots){if(wait)await new Promise(r=>setTimeout(r,80));S.pics={};S.words={};S.sealed={};await use(book,slots);}
-/* the same photo in another book's spot, around the same middle. A photo the parent put there themselves stays. */
-async function stash(book,slot,p){const im=await load(p.file).catch(()=>null);if(!im)return;const [W,H]=turned(im,p.crop.rot||0),c=p.crop,px=Math.max(c.w*W,c.h*H*slot.ratio),bw=Math.min(px,W,H*slot.ratio),w=bw/W,h=bw/slot.ratio/H,mid=(m,s)=>Math.max(0,Math.min(1-s,m-s/2));
-  const old=await tx("readonly",s=>s.get(book))||{words:{},sealed:{},pics:{}};if(old.pics[slot.k]&&!old.pics[slot.k].helper)return;
-  old.pics[slot.k]={file:p.file,name:p.name,helper:true,crop:{x:mid(c.x+c.w/2,w),y:mid(c.y+c.h/2,h),w,h,rot:c.rot||0}};old.t=Date.now();await tx("readwrite",s=>s.put(old,book));}
 /* what a team's families sent, put into a book that isn't open here (assets/team-link.js). "" and null empty a spot */
 const peek=async book=>Object.assign({words:{},sealed:{},pics:{}},await tx("readonly",s=>s.get(book)));
 async function bring(book,words,pics){const v=await peek(book);for(const k in words)if(words[k])v.words[k]=words[k];else delete v.words[k];for(const k in pics)if(pics[k])v.pics[k]=pics[k];else delete v.pics[k];v.t=Date.now();return !!await tx("readwrite",s=>s.put(v,book));}
-/* take the helper's photo back out of every book */
-async function unstash(){S.pics={};await tx("readwrite",s=>{const c=s.openCursor();c.onsuccess=()=>{const x=c.result;if(!x)return;const v=x.value,k=v&&v.pics?Object.keys(v.pics).filter(k=>v.pics[k].helper):[];if(k.length){k.forEach(y=>delete v.pics[y]);if(Object.keys(v.pics).length||Object.keys(v.words||{}).length||Object.keys(v.sealed||{}).length)x.update(v);else x.delete();}x.continue();};});}
 /* ---- pictures ---- */
 const load=src=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>im.naturalWidth?ok(im):no(new Error("empty"));im.onerror=()=>no(new Error("unreadable"));im.src=typeof src==="string"?src:URL.createObjectURL(src);});
 const turned=(im,rot)=>rot%180?[im.naturalHeight,im.naturalWidth]:[im.naturalWidth,im.naturalHeight];
@@ -85,7 +76,16 @@ const heads=()=>window.HHHeads?Promise.resolve():new Promise((ok,no)=>{const e=d
 async function aimHood(im,R){await heads();const f=await HHHeads.front(im);if(!f)return null;let W=im.naturalWidth,H=im.naturalHeight,x=f.x,y=f.y,t=Math.round(-f.a*180/Math.PI);const q=((Math.round(t/90)%4)+4)%4;t-=90*Math.round(t/90);for(let i=0;i<q;i++){[x,y]=[H-y,x];[W,H]=[H,W];}
   const h=Math.min(.95*f.t,W,H),w=h*R,mid=(m,n)=>Math.max(h/2,Math.min(n-h/2,m));return {x:(mid(x,W)-w/2)/W,y:(mid(y,H)-h/2)/H,w:w/W,h:h/H,rot:q*90,tilt:t,side:f.side};}
 async function aimHead(im){await heads();const f=await HHHeads.find(im);if(!f)return null;const W=im.naturalWidth,H=im.naturalHeight,s=Math.min(2.9*f.s,W,H),mid=(m,n)=>Math.max(0,Math.min(n-s,m-s/2));return {x:mid(f.x,W)/W,y:mid(f.y-.12*f.s,H)/H,w:s/W,h:s/H,rot:0};}
-const WHY={"no face":"we can't find a face in it","face not clear":"the face is hard to make out","from the side":"the face looks to the side","two faces":"two heads are very close","hood":"there's something around the face","something in front":"something is in front of the face","not all in the photo":"part of the head or the cap is outside the photo","somebody behind":"somebody is right behind"};
+/* why a head doesn't cut out well, and what to do about it. The reasons come from heads.js */
+const WHY={"no face":["We can’t find a face in this photo.","Pick one where they look at the camera.","No encontramos una cara en esta foto.","Escoge una donde mire a la cámara."],
+  "face not clear":["We can’t see the whole face.","Pick one from the front, in good light.","No se ve toda la cara.","Escoge una de frente y con buena luz."],
+  "from the side":["They’re looking to the side.","One where they look at the camera will fit the body better.","Está mirando de lado.","Una donde mire a la cámara queda mejor en el cuerpo."],
+  "two faces":["Another head is too close, and they can’t be cut apart cleanly.","Pick one with just one person in it.","Hay otra cabeza muy cerca y no se pueden separar bien.","Escoge una donde salga una sola persona."],
+  "something in front":["Something covers part of the face, like a hand.","It would stay in the book. Pick one with nothing in front.","Algo tapa parte de la cara, como una mano.","Se quedaría en el libro. Escoge una sin nada delante."],
+  "not all in the photo":["The top or side of the head is cut off.","Pick one with the whole head in it, and some room above.","La cabeza sale cortada.","Escoge una con toda la cabeza y un poco de espacio arriba."],
+  "somebody behind":["Somebody right behind got into the cut.","Pick one with nobody close behind them.","Alguien detrás se metió en el recorte.","Escoge una sin nadie justo detrás."],
+  "no model":["The cutting didn’t load.","Check your connection, close this, and try again.","El recorte no cargó.","Revisa tu conexión, cierra esto y prueba otra vez."]};
+const why=k=>WHY[k]?L(WHY[k][0]+" "+WHY[k][1],WHY[k][2]+" "+WHY[k][3]):"";
 /* ---- one photo is enough ---- */
 /* a spot with same:"front" borrows the cover's photo until the parent picks another for it. The largest crop that fits, with the face where the spot wants it. The borrowed one is kept and ordered like any other photo, marked same. */
 async function borrow(im,slot,c){const R=slot.ratio,rot=c.rot||0,[W,H]=turned(im,rot),mid=(m,s)=>Math.max(0,Math.min(1-s,m-s/2)),f=rot?null:await aimFace(im,1).catch(()=>null);
@@ -103,17 +103,29 @@ async function share(k){const book=S.book,t=++lent,p=S.pics[k],to=S.slots.filter
     if(S.book!==book||t!==lent)return;const o=S.pics[s.k];if(o&&!o.same)continue;if(o)URL.revokeObjectURL(o.url);if(n)S.pics[s.k]=n;else delete S.pics[s.k];}
   save();tell();}
 /* ---- the cropper ---- */
-function pick(slot,done){const i=document.createElement("input");i.type="file";i.accept="image/jpeg,image/png,image/webp";i.className="ph-file";i.setAttribute("aria-hidden","true");document.body.append(i);
-  i.onchange=()=>{const f=i.files[0];i.remove();if(f)open(slot,f,null,done);};i.addEventListener("cancel",()=>i.remove());i.click();}
+/* a photo dropped on a spot (assets/drop.js): used once, instead of asking for a file */
+const dropped=()=>{const f=window.HHDropped;if(!f)return null;window.HHDropped=null;if(window.HHDrop)HHDrop.taken();return f;};
+const choose=(to,got)=>{const was=dropped();if(was)return got(was);const i=document.createElement("input");i.type="file";i.accept="image/jpeg,image/png,image/webp";i.className="ph-file";i.setAttribute("aria-hidden","true");to.append(i);
+  i.onchange=()=>{const f=i.files[0];i.remove();if(f)got(f);};i.addEventListener("cancel",()=>i.remove());i.click();};
+/* what photo works, shown before the first head is picked and again when the last one didn't cut out well (Jian, Jan 1, 2027: "provide guidance on uploading pictures ... no hands on face"). The people in assets/photo-guide are made up */
+let told=false;const headSlot=s=>s.aim==="head"||s.aim==="hood";
+function guide(slot,got){const d=document.createElement("dialog"),baby=slot.aim==="hood",pic=(n,t)=>`<img src="${HERE}photo-guide/${n}.webp${VER}" alt="" width="300" height="300">${t?`<figcaption>${t}</figcaption>`:""}`;d.className="ph-dlg pg-dlg";d.setAttribute("aria-labelledby","pg-t");
+  const no=baby?[["hand",L("Hand on the face","Mano en la cara")],["side",L("From the side","De lado")],["dark",L("Dark or blurry","Oscura o borrosa")]]:[["hand",L("Hand on face","Mano en la cara")],["side",L("Looking away","Mirando a otro lado")],["two",L("Two heads","Dos cabezas")],["cut-off",L("Head cut off","Cabeza cortada")],["hood",L("Hood up","Con capucha")],["dark",L("Dark or blurry","Oscura o borrosa")]];
+  d.innerHTML=`<div class="ph-in"><header><b id="pg-t">${L("What photo works","Qué foto funciona")}</b><button type="button" class="ph-x" data-a="close" aria-label="${L("Close","Cerrar")}">×</button></header>
+   <div class="pg-yes"><figure>${pic(baby?"good-baby":"good")}</figure>${baby?"":`<span aria-hidden="true">→</span><figure class="cut">${pic("good-head").replace(/ width="300" height="300"/,"")}</figure>`}</div>
+   <ul class="pg-do">${(baby?[L("The face from the front. Asleep is fine.","La cara de frente. Dormido está bien."),L("Nothing in front: no hand, no pacifier, no blanket","Nada delante: ni mano, ni chupón, ni cobija"),L("Close up, in good light","De cerca y con buena luz")]:[L("One person, looking at the camera","Una sola persona, mirando a la cámara"),L("The whole head, hair and cap included","Toda la cabeza, con pelo y gorra"),L("Nothing in front of the face. Glasses are fine, sunglasses aren’t.","Nada delante de la cara. Los lentes sí, los de sol no.")]).map(t=>`<li>${t}</li>`).join("")}</ul>
+   <p class="pg-h">${L("These don’t cut out well","Estas no se recortan bien")}</p><div class="pg-no">${no.map(x=>`<figure>${pic(...x)}</figure>`).join("")}</div>
+   <footer><button type="button" class="btn" data-a="go">${L("Take or pick a photo","Tomar o escoger una foto")}</button></footer><p class="ph-help drop-hint">${L("Or drop one here.","O suelta una aquí.")}</p></div>`;
+  document.body.append(d);d.showModal();d.scrollTop=0;const shut=()=>{if(d.open)d.close();d.remove();};d.addEventListener("close",()=>d.remove());
+  d.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;if(b.dataset.a==="close")return shut();choose(d,f=>{told=true;shut();got(f);});});}
+function pick(slot,done){const got=f=>open(slot,f,null,done),f0=dropped(),p=S.pics[slot.k],h=p&&window.HHHeads&&HHHeads.now(p.url);if(f0)return got(f0);if(headSlot(slot)&&(!told||h&&(h.egg||h.weak)))guide(slot,got);else choose(document.body,got);}
 let dlg=null;
-/* the outline of the egg, 100 wide */
-const eggLine=(()=>{const l=[];for(const m of [1,-1])for(let i=0;i<=40;i++){const v=.02+.96*(m>0?i/40:1-i/40);l.push(`${(50+m*100*egg(v)).toFixed(1)} ${(100*v).toFixed(1)}`);}return `M${l.join("L")}Z`;})();
 /* page: a head that is already in the book, opened from one of its pages. {own: this page has a photo of its own}. done(photo, true) = for this page only */
 async function open(slot,file,crop,done,drop,page){
   if(dlg)return;const d=dlg=document.createElement("dialog");const HEAD=slot.aim==="head",HOOD=slot.aim==="hood";d.className="ph-dlg"+(slot.oval?" oval":"")+(HEAD?" hd":"");d.setAttribute("aria-label",L("Fit your photo","Acomoda tu foto"));
   d.innerHTML=`<form method="dialog" class="ph-in"><header><b>${page?L("Change the headshot","Cambiar la foto de la cara"):L("Fit your photo","Acomoda tu foto")}</b><button type="button" class="ph-x" data-a="close" aria-label="${L("Cancel","Cancelar")}">×</button></header>
-   <div class="ph-stage" tabindex="0" role="application" aria-label="${L("Drag to move the photo. Arrow keys move it, plus and minus zoom.","Arrastra para mover la foto. Las flechas la mueven, más y menos la acercan.")}"><img alt="" draggable="false"><i></i>${HEAD?`<svg viewBox="0 0 100 100" aria-hidden="true"><path class="o" d="M0 0H100V100H0Z${eggLine}"/><path class="l" d="${eggLine}"/></svg>`:""}</div>
-   ${HEAD?`<div class="ph-head"><span class="ph-now" aria-hidden="true"><img alt="" hidden></span><p>The head, cut out. Whole head and cap in the picture, nothing in front of the face, nobody right behind.</p></div>`:""}
+   <div class="ph-stage" tabindex="0" role="application" aria-label="${L("Drag to move the photo. Arrow keys move it, plus and minus zoom.","Arrastra para mover la foto. Las flechas la mueven, más y menos la acercan.")}"><img alt="" draggable="false"><i></i></div>
+   ${HEAD?`<div class="ph-head"><span class="ph-now" aria-hidden="true"><img alt="" hidden></span><p><span>${L("This is the head, cut out.","Así queda la cabeza, recortada.")} </span><button type="button" class="linkish" data-a="guide">${L("What photo works?","¿Qué foto funciona?")}</button></p></div>`:""}
    <p class="ph-help">${HEAD?"":slot.oval?L("Fill the oval with the face, chin to hairline. Drag to move, pinch or slide to zoom.","Llena el óvalo con la cara, de la barbilla al pelo. Arrastra para mover, pellizca o desliza para acercar."):L("Drag to move it. Pinch or slide to zoom.","Arrastra para moverla. Pellizca o desliza para acercar.")}</p>
    <div class="ph-tools"><span aria-hidden="true">−</span><input type="range" min="0" max="100" value="0" aria-label="Zoom"><span aria-hidden="true">+</span><button type="button" class="btn ghost" data-a="turn">${L("Turn","Girar")}</button></div>
    ${HOOD?`<label class="ph-tools ph-tilt"><small>Tilt</small><input type="range" min="-60" max="60" value="0" step="1" aria-label="Tilt the face"></label>`:""}
@@ -122,7 +134,7 @@ async function open(slot,file,crop,done,drop,page){
    ${page?`<footer class="ph-each"><button type="button" class="btn ghost" data-a="here">${L("Only on this page","Solo en esta página")}</button><button type="button" class="btn" data-a="ok">${L("Use it on every page","Usarla en todas")}</button></footer>`:`<footer><button type="button" class="btn ghost" data-a="other">${L("Pick another","Escoger otra")}</button><button type="button" class="btn" data-a="ok">${L("Use this photo","Usar esta foto")}</button></footer>`}</form>`;if(page)d.querySelector(".ph-stage").insertAdjacentHTML("beforebegin",`<button type="button" class="btn ghost ph-new" data-a="other">${L("Pick a new photo","Escoger otra foto")}</button>`);
   document.body.append(d);d.showModal();
   const st=d.querySelector(".ph-stage"),pic=st.querySelector("img"),zr=d.querySelector("input[type=range]"),say=d.querySelector(".ph-say"),hereb=d.querySelector('[data-a="here"]')||{},okb=d.querySelector('[data-a="ok"]'),R=slot.ratio;
-  const P=new Map();let im=null,rot=0,z=1,cx=.5,cy=.5,most=slot.aim?14:5,tm=null,busy=false,mine=file,aside=false,tilt=0,less=1,made=null,turn=0;
+  const P=new Map();let soft=null,im=null,rot=0,z=1,cx=.5,cy=.5,most=slot.aim?14:5,tm=null,busy=false,mine=file,aside=false,tilt=0,less=1,made=null,turn=0;
   const tr=d.querySelector(".ph-tilt input"),help=d.querySelector(".ph-help"),now=d.querySelector(".ph-now img");
   const fit=()=>{const m=getComputedStyle(d.querySelector(".ph-in")),w=d.clientWidth-parseFloat(m.paddingLeft)-parseFloat(m.paddingRight),h=Math.max(150,innerHeight-((innerWidth<560?330:380)+(HEAD?125:HOOD?45:0)+(drop?44:0)+(page?52:0)));const bw=Math.floor(Math.min(w,h*R));st.style.width=bw+"px";st.style.height=Math.round(bw/R)+"px";};
   /* the crop: cx, cy is its middle and z how far in; z 1 is the largest crop that fits the photo */
@@ -132,15 +144,16 @@ async function open(slot,file,crop,done,drop,page){
     pic.style.width=im.naturalWidth*k+"px";pic.style.height=im.naturalHeight*k+"px";
     pic.style.transform=`${HOOD&&tilt?`translate(${bw/2}px,${bw/R/2}px) rotate(${tilt}deg) translate(${-bw/2}px,${-bw/R/2}px) `:""}translate(${-c.x*W*k}px,${-c.y*H*k}px) ${rot===90?`translate(${W*k}px,0)`:rot===180?`translate(${W*k}px,${H*k}px)`:rot===270?`translate(0,${H*k}px)`:""} rotate(${rot}deg)`;
     zr.value=Math.round(100*Math.log(z/less)/Math.log(most/less));if(tr)tr.value=tilt;clearTimeout(tm);tm=setTimeout(judge,160);};
-  const judge=()=>{if(!im)return;const v=check(im,rect(),slot);if(HOOD&&aside&&v.level<2){v.level=1;v.text="This face looks to the side, so part of it would be missing. A photo from the front works better.";}if((HEAD||HOOD)&&v.level&&v.ppi<(slot.low||[0,200])[1])v.text=v.level>1?"The face is too small in this photo to print well. One taken closer will look better.":"This may print a little soft. A photo taken closer helps.";if(HEAD&&!v.level&&!made)v.text="";say.textContent=v.text;say.dataset.level=v.level;if(made&&made.bad&&made.im===im&&made.key===JSON.stringify(rect()))flawed(made,made.bad);if(HEAD)show();};
+  const judge=()=>{if(!im)return;const v=check(im,rect(),slot);if(HOOD&&aside&&v.level<2){v.level=1;v.text="This face looks to the side, so part of it would be missing. A photo from the front works better.";}if((HEAD||HOOD)&&v.level&&v.ppi<(slot.low||[0,200])[1])v.text=v.level>1?"The face is too small in this photo to print well. One taken closer will look better.":"This may print a little soft. A photo taken closer helps.";soft=v;say.textContent=v.text;say.dataset.level=v.level;if(HEAD){if(made&&made.head&&made.im===im&&made.key===JSON.stringify(rect()))verdict(made);show();}};
   /* a head for a cartoon player: what will stand on the shoulders, made by the same code as the page's */
-  if(HEAD)help.textContent="One person, looking at the camera, the whole head and cap in the picture. We cut out the head and set it straight.";
-  const show=async()=>{if(P.size||!im)return;const c=rect(),key=JSON.stringify(c),t=++turn;if(made&&made.key===key&&made.im===im)return;const n=im,u=await cut(n,c);if(t!==turn||dlg!==d){URL.revokeObjectURL(u);return;}if(made&&!made.used)URL.revokeObjectURL(made.url);const m=made={key,im:n,url:u};
-    now.parentNode.classList.add("wait");let h=null;try{await heads();h=await HHHeads.get(u);}catch(e){}if(dlg!==d||made!==m||t!==turn||P.size)return;now.parentNode.classList.remove("wait");if(!h)return;m.head=h;now.src=h.src;now.hidden=false;
-    /* no round heads in the team books: when the head can't be cut out, the parent hears why and picks another photo */
-    const bad=h.egg&&h.egg!=="parent"?h.egg:h.weak&&h.weak!=="from the side"?h.weak:"";m.ok=!(h.egg&&h.egg!=="parent");okb.disabled=hereb.disabled=!m.ok;
-    if(bad)flawed(m,`${m.ok?"This one doesn’t cut out cleanly":"We can’t cut out this head"}${WHY[bad]?": "+WHY[bad]:""}. ${m.ok?"Another photo will look better.":"Please pick another photo."}`);};
-  const flawed=(m,t)=>{m.bad=t;say.dataset.level=m.ok?1:2;say.textContent=t;};
+  if(HEAD)help.textContent=L("Drag or zoom if it picked the wrong person.","Arrastra o acerca si escogió a otra persona.");
+  const show=async()=>{if(P.size||!im)return;const c=rect(),key=JSON.stringify(c),t=++turn;if(made&&made.key===key&&made.im===im)return;/* nothing goes into the book before we have seen the cut */okb.disabled=hereb.disabled=true;say.dataset.level=0;say.textContent=L("Cutting out the head…","Recortando la cabeza…");const n=im,u=await cut(n,c);if(t!==turn||dlg!==d){URL.revokeObjectURL(u);return;}if(made&&!made.used)URL.revokeObjectURL(made.url);const m=made={key,im:n,url:u};
+    now.parentNode.classList.add("wait");let h=null;try{await heads();h=await HHHeads.get(u);}catch(e){}if(dlg!==d||made!==m||t!==turn)return;if(P.size){m.key="";return;}now.parentNode.classList.remove("wait");if(!h)h={egg:"no model"};m.head=h;now.hidden=!h.src||!!h.egg;now.closest(".ph-head").classList.toggle("none",!!h.egg);if(h.src)now.src=h.src;verdict(m);};
+  /* never a round head: no cut, no photo in the book. A cut with something wrong can still go in, but another photo is the easier button */
+  const verdict=m=>{const h=m.head,bad=h.egg||(h.weak==="hood"?"":h.weak);okb.disabled=hereb.disabled=!!h.egg;
+    if(bad){say.dataset.level=h.egg?2:1;say.textContent=why(bad);}else if(h.weak==="hood"&&!soft.level){say.dataset.level=1;say.textContent=L("The hood comes along. Hood down looks better. A headscarf is fine as it is.","La capucha también sale. Sin capucha queda mejor. Un velo está bien así.");}
+    else{say.dataset.level=soft.level;say.textContent=soft.level?soft.text:L("A clean cut. Good photo.","Recorte limpio. Buena foto.");}
+    const again=!!bad||soft.level>1,ob=d.querySelector('[data-a="other"]');ob.classList.toggle("ghost",!again);okb.classList.toggle("ghost",again);if(!page)okb.textContent=bad&&!h.egg?L("Use it anyway","Usarla de todos modos"):L("Use this photo","Usar esta foto");};
   /* from the screen into the tilted photo */
   const un=(x,y)=>{const t=HOOD?-tilt*Math.PI/180:0;return [x*Math.cos(t)-y*Math.sin(t),x*Math.sin(t)+y*Math.cos(t)];};
   const zoom=(nz,px,py)=>{if(!im)return;const a=rect();nz=Math.max(less,Math.min(most,nz));/* keep the spot under the fingers where it is */
@@ -151,7 +164,7 @@ async function open(slot,file,crop,done,drop,page){
       const [W,H]=turned(im,rot);cy=H*R>W*1.15?.38:.5;/* in a tall photo the faces are usually above the middle */
       if(!c&&slot.air){const f=await aimFace(im,W/H>1?1:Math.min(1,R)).catch(()=>null);if(dlg!==d)return;/* some air above the hair, when the face is found */if(f){let w=Math.min(W,H*R)/W;/* side: where across the picture the face belongs, when something stands on the other side */if(slot.side){const fx=f.x+f.w/2,want=Math.min(w,fx/slot.side,(1-fx)/(1-slot.side));z=Math.max(1,Math.min(1.35,w/want));w/=z;cx=fx+(.5-slot.side)*w;}const h=w*W/R/H,top=f.y-.12*f.h;cy=Math.max(h/2,Math.min(cy,top+h/2));}}
       if(c){cx=c.x+c.w/2;cy=c.y+c.h/2;z=Math.max(less,Math.min(most,full(W,H)/W/c.w));}
-      okb.disabled=hereb.disabled=false;fit();lay();}
+      okb.disabled=hereb.disabled=HEAD;fit();lay();}
     catch(e){say.dataset.level=2;say.textContent=L("We couldn't open that file. Try a JPEG or PNG photo.","No pudimos abrir ese archivo. Prueba con una foto JPEG o PNG.");}}
   let was=null;const two=()=>{const [a,b]=[...P.values()],r=st.getBoundingClientRect();return {t:Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI,d:Math.hypot(a.x-b.x,a.y-b.y)||1,x:((a.x+b.x)/2-r.left)/r.width,y:((a.y+b.y)/2-r.top)/r.height};};
   st.addEventListener("pointerdown",e=>{if(e.button)return;e.preventDefault();st.focus({preventScroll:true});try{st.setPointerCapture(e.pointerId);}catch(x){}P.set(e.pointerId,{x:e.clientX,y:e.clientY});was=P.size===2?two():null;});
@@ -167,7 +180,8 @@ async function open(slot,file,crop,done,drop,page){
     if(a==="close")shut();
     else if(a==="drop"){shut();drop();}
     else if(a==="turn"&&im){rot=(rot+90)%360;[cx,cy]=[1-cy,cx];lay();}
-    else if(a==="other"){const i=document.createElement("input");i.type="file";i.accept="image/jpeg,image/png,image/webp";i.className="ph-file";d.append(i);i.onchange=()=>{const f=i.files[0];i.remove();if(f)take(f,null);};i.addEventListener("cancel",()=>i.remove());i.click();}
+    else if(a==="other")choose(d,f=>take(f,null));
+    else if(a==="guide")guide(slot,f=>take(f,null));
     else if((a==="ok"||a==="here")&&im&&!busy){busy=true;okb.disabled=hereb.disabled=true;const c=rect();try{const v=check(im,c,slot),ready=made&&made.im===im&&made.key===JSON.stringify(c)&&made.url,url=ready||await cut(im,c);if(ready)made.used=true;shut();done({file:mine,name:mine.name||"",crop:c,url,src:im.src,level:v.level,text:v.text},a==="here");}catch(x){busy=false;okb.disabled=hereb.disabled=false;say.dataset.level=2;say.textContent=L("That didn't work. Try another photo.","No funcionó. Prueba con otra foto.");}}});
   fit();await take(file,crop);
 }
@@ -188,7 +202,7 @@ const put=k=>p=>{const o=S.pics[k];if(o)URL.revokeObjectURL(o.url);S.pics[k]=p;s
 window.HHPhotos={
   /* words and photos change places: [[from, to]], "" = gone */
   move(pairs){const P={},W={};pairs.forEach(([a,b])=>{const p=S.pics[a];if(p){if(b)P[b]=p;else URL.revokeObjectURL(p.url);}if(b&&S.words[a])W[b]=S.words[a];});pairs.forEach(([a])=>{delete S.pics[a];delete S.words[a];});Object.assign(S.pics,P);Object.assign(S.words,W);save();tell();},
-  faces:see,borrow,egg,peek,bring,use,swap,stash,unstash,pick,cropCanvas,check,load,
+  faces:see,why,borrow,egg,peek,bring,use,pick,cropCanvas,check,load,
   get:k=>S.pics[k],words:k=>S.words[k]||"",sealed:k=>!!S.sealed[k],
   seal(o){Object.assign(S.sealed,o);save();tell();},
   unseal(keys){keys.forEach(k=>{if(S.sealed[k]){S.words[k]=S.sealed[k];delete S.sealed[k];}});save();tell();},
@@ -196,10 +210,10 @@ window.HHPhotos={
   /* now: the words the page shows when the parent hasn't written any */
   write(slot,now){write(slot,now,t=>this.setWords(slot,t));},
   /* tap on a spot: a new photo, or the same one opened again to move it */
-  tap(slot){const p=S.pics[slot.k];p?open(slot,p.file,p.crop,put(slot.k),()=>this.remove(slot.k)):pick(slot,put(slot.k));},
+  tap(slot){const p=S.pics[slot.k],f=p&&dropped();p?open(slot,f||p.file,f?null:p.crop,put(slot.k),()=>this.remove(slot.k)):pick(slot,put(slot.k));},
   /* the head on page `at`: move it, or take another photo, for the whole book or for this page alone */
-  head(slot,at){const k="front-at-"+at,own=S.pics[k],p=own||S.pics.front;if(!p)return this.tap(slot);
-    open(slot,p.file,p.crop,(n,here)=>{if(here)return put(k)(n);for(const q in S.pics)if(/^front-at-/.test(q)){if(S.pics[q].url!==n.url)URL.revokeObjectURL(S.pics[q].url);delete S.pics[q];}put("front")(n);},own?()=>this.remove(k):null,{own:!!own});},
+  head(slot,at){/* "m:7": the head of person m (site.js, whoOn) */const w=/^([a-z]):(.*)$/.exec(at),b=w?"front-"+w[1]:"front",k=`${b}-at-${w?w[2]:at}`,own=S.pics[k],p=own||S.pics[b];if(!p)return this.tap(slot);const f=dropped();
+    open(slot,f||p.file,f?null:p.crop,(n,here)=>{if(here)return put(k)(n);for(const q in S.pics)if(q.startsWith(b+"-at-")){if(S.pics[q].url!==n.url)URL.revokeObjectURL(S.pics[q].url);delete S.pics[q];}put(b)(n);},own?()=>this.remove(k):null,{own:!!own});},
   change(slot){pick(slot,put(slot.k));},
   /* several photos picked at once (assets/quick.js): no cropper opens, the largest crop goes in and a tap on the photo moves it */
   async place(slot,file){const im=await load(file),R=slot.ratio,W=im.naturalWidth,H=im.naturalHeight,bw=Math.min(W,H*R),w=bw/W,h=bw/R/H,cy=H*R>W*1.15?.38:.5,crop={x:(1-w)/2,y:Math.max(0,Math.min(1-h,cy-h/2)),w,h,rot:0},v=check(im,crop,slot);

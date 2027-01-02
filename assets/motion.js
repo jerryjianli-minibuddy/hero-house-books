@@ -118,7 +118,7 @@ const TUNES={"first-star":[68.57143,"goodnight goodnight-warm big-bedtime hold-y
   "sleepy-house":[103.78379,"keys-asleep heard-half im-fine"],
   "wave-goodbye":[91.42857,"wave first-big-bedtime found-a-hand"],
   "snow-window":[73.84615,"goes-first your-room step-over in-loving-memory"],
-  "old-photographs":[106.66667,"old-house very-old you-were-right two-mints older-than grandpas-stories"],
+  "old-photographs":[106.66667,"you-were-there old-house very-old you-were-right two-mints older-than grandpas-stories"],
   "porch-light":[81.70213,"just-a-minute call-back some-left older-now half-of far-youve-come everybodys-here"],
   "kitchen-bossa":[94.42624,"one-question boring-day our-words two-sides"],
   "soft-shoe":[66.20689,"eight-oh-one pretending you-asleep not-that-much nothing-to-see from-all-of-us"],

@@ -25,3 +25,7 @@ After a change: `node tools/qc/head-photos.mjs <photos> <pictures dir>`.
 Before you change a number in `heads.js`, try it on at least twenty difficult pictures of made-up people. Never put a customer's photo in this repository.
 
 Long hair: loose hair, a lock (`lock`), a pigtail (`pig`, one clean gap between it and the head) and a braid (`braid`, the neck shows beside it) are told apart by how much hair lies on the cheek (`loose`). Loose waves with the wall showing between two curls were once taken for a pigtail and lost a square piece (Jan 1, 2027). Compare before and after a change: `node tools/qc/head-diff.mjs <photos> out.png 0`, then `1` and `sticker`.
+
+Long hair in front of one shoulder only (`twin`): the shorter side gets the long side's hair, mirrored, and the cut runs a second time on that picture. Only from the front, never with a hood, a second head, a pigtail or a side ponytail. Where that isn't possible the cut comes back as `one side long`. The photo window says when a side was filled in.
+
+Caps stay on (Jian, Jan 2, 2027: "for players with caps i think it's better to show their real caps"). `cap shade`: the eyes and upper cheeks are much darker than the cheeks beside the mouth of the same face, so skin color plays no part. Test photos: project files, `coach/players/hard-photos/caps-and-uneven-hair`.

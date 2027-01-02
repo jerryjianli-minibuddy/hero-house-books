@@ -23,3 +23,5 @@ The results match the originals on 99.5 to 99.9 percent of points. They run on t
 After a change: `node tools/qc/head-photos.mjs <photos> <pictures dir>`.
 
 Before you change a number in `heads.js`, try it on at least twenty difficult pictures of made-up people. Never put a customer's photo in this repository.
+
+Long hair: loose hair, a lock (`lock`), a pigtail (`pig`, one clean gap between it and the head) and a braid (`braid`, the neck shows beside it) are told apart by how much hair lies on the cheek (`loose`). Loose waves with the wall showing between two curls were once taken for a pigtail and lost a square piece (Jan 1, 2027). Compare before and after a change: `node tools/qc/head-diff.mjs <photos> out.png 0`, then `1` and `sticker`.

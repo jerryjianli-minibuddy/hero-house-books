@@ -37,7 +37,7 @@ async function start(q,file){last={id:q.id,file,faces:null,at:0,own:false};show(
 function show(q){
   const KD=!!q.kids,st=last;/* somebody was taken out of the family since */if(KD&&st.faces)st.faces.forEach(f=>{if(f.who&&!q.names()[f.who-1])f.who=undefined;});
   /* what the page knows already from the quick way: the coach who was tapped, and players whose names were typed since */
-  if(!KD&&st.faces)Array.from({length:q.max+1},(_,n)=>n).forEach(n=>{const f=st.faces[tried("f"+n)-1];if(f&&f.who===undefined&&(n===0||!spare(n))){f.who=n;f.co=n===0;}});if(!KD&&st.faces&&st.faces[st.at]&&st.faces[st.at].who!==undefined){const i=st.faces.findIndex(f=>f.who===undefined);if(i>=0)st.at=i;}d.className="ph-dlg tp-dlg";d.setAttribute("aria-label","Who is who in the team photo");
+  if(!KD&&st.faces)Array.from({length:q.max+1},(_,n)=>n).forEach(n=>{const f=st.faces[tried("f"+n)-1];if(f&&f.who===undefined&&(n===0||!spare(n))){f.who=n;f.co=n===0;}});if(!KD&&st.faces&&st.faces[st.at]&&st.faces[st.at].who!==undefined){const i=st.faces.findIndex(f=>f.who===undefined);if(i>=0)st.at=i;}
   const d=document.createElement("dialog");d.className="ph-dlg tp-dlg";d.setAttribute("aria-label",KD?L("Who is who in the photo","Quién es quién en la foto"):"Who is who in the team photo");
   d.innerHTML=`<form method="dialog" class="ph-in"><header><b>${L("Who’s who?","¿Quién es quién?")}</b><button type="button" class="ph-x" data-a="close" aria-label="${L("Close","Cerrar")}">×</button></header>
    <div class="tp-pic"><img alt="${KD?L("Your photo","Tu foto"):"Your team photo"}"><div class="tp-marks"></div></div><p class="ph-help tp-help" aria-live="polite"></p>

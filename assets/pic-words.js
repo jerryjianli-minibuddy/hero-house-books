@@ -2,6 +2,27 @@
    One list per book: [picture, words]. picture = the file name without its ending ("g1" also fits "g1-girl" and "g1b"). The first line that fits the open pages is used, so a picture that
    stands on several pages comes last. {Kid} is the child's name. A new book needs its list here: node tools/site-check/access.mjs says which pages have no words. */
 window.HHPicWords={
+"same-age":[
+["cover", "{Kid} in a yellow sweater and the grown-up in a blue coat that is much too big stand side by side, exactly the same height. Their shadows are not: one is a child, the other a full-grown person."],
+["back", "The grown-up's blue hat lies on the floor."],
+["a10", "{Kid} stands in a big puddle of spilled milk. A very tall shadow with its hands on its hips falls across it."],
+["a11", "{Kid} sits on the floor of a dark closet under the hanging coats, arms crossed."],
+["a12", "Seen from inside the closet: two black shoes and the end of a red scarf show in the light under the door. {Kid}'s legs, in gray socks, stretch across the floor."],
+["a13", "{Kid} lies on the closet floor and looks out through the light under the door."],
+["a14", "The closet door is open a little, and {Kid} looks out. At the edge of the page, the hem of a long blue coat waits."],
+["a15", "{Kid} and the grown-up sit next to each other on the closet floor, knees up, under the coats. Light comes in at the door."],
+["a16", "{Kid} and the grown-up hold the same mop and clean up the milk together."],
+["a17", "{Kid} and the grown-up sit at a cake. All the candles are blown out but one, and it is the one in front of the grown-up."],
+["a18", "{Kid} and the grown-up, in the coat that is too big, stand hand in hand on a hill above the houses."],
+["a2", "The grown-up, tiny in a huge blue coat, sits on the floor among the pieces of a crib, holding up one screw. The instructions lie open. A baby's yellow pajamas still have the price tag on."],
+["a3", "{Kid} marches in a circle of footprints with both shoes on the wrong feet. The grown-up waves, holding a coffee."],
+["a4", "In the store, {Kid} lies flat on the floor with both arms out. The grown-up stands there with an empty basket."],
+["a5", "{Kid}, hands on hips, looks up at the grown-up, who leans down with a handbag on one arm."],
+["a6", "Night. {Kid} lies on the floor and holds on to the grown-up's shoe. The rest of the grown-up is under the bed with a flashlight. One slipper lies ready."],
+["a7", "At the red school door, {Kid}, with a backpack, hands a tissue to the grown-up, who holds a coffee."],
+["a8", "{Kid} stands alone under the grown-up's enormous blue hat, one finger up."],
+["a9", "{Kid} carries a jug of milk as big as the whole child toward a red table. A few drops fly."],
+["a1", "{Kid} points a finger up. The grown-up, just as small, tries to open a jar. Behind them are their shadows: a child, and a tall grown-up with the same jar."]],
 "keys-asleep":[
 ["cover","{Kid}, a toddler in yellow pajamas with a towel wrapped around the head, lies on the floor with a finger to the lips. A bunch of keys sleeps in a brown shoe, under a striped sock."],
 ["k1","{Kid} stands still in yellow pajamas while a grown-up rushes past, feeling the coats on the rack. Only the legs fit in the picture. A brown shoe lies on the floor."],

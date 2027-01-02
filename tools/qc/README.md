@@ -45,3 +45,5 @@ It orders the book with only that first screen filled in, and checks that none o
 One photo is enough for every birthday book (Jian, Dec 27, 2026); everything else is an extra. `node tools/qc/gather.mjs` checks that only the front photo is asked for, and that the "Have more photos?" list (`HHGather` at the end of assets/gifts.js) names as many as the book has room for. Run it after changing a spot, or for a new birthday book, which needs its own list there.
 
 `node tools/qc/one-photo.mjs <pictures dir> [kids]`: one photo of all the kids in a family book, every head named with a tap. Run it after a change to `assets/team-photo.js`, `assets/heads.js` or `oneForAll` in `assets/site.js`.
+
+`node tools/qc/drop-photo.mjs <pictures dir>`: photos dropped from the computer onto their spots, in every kind of book (`assets/drop.js`). Run it after a change to `assets/drop.js`, `assets/photos.js` or a new kind of photo button.

@@ -8,7 +8,7 @@ const heads=()=>window.HHHeads?Promise.resolve():new Promise((ok,no)=>{const e=d
 /* what was tapped so far, so a window closed by accident loses nothing */
 let last=null;
 const ES=()=>new URLSearchParams(location.search).get("lang")==="es"||document.documentElement.lang==="es",L=(a,b)=>ES()?b:a;
-function choose(done){const i=document.createElement("input");i.type="file";i.accept="image/jpeg,image/png,image/webp";i.className="ph-file";i.setAttribute("aria-hidden","true");document.body.append(i);i.onchange=()=>{const f=i.files[0];i.remove();if(f)done(f);};i.addEventListener("cancel",()=>i.remove());i.click();}
+function choose(done){const was=window.HHDropped;if(was){window.HHDropped=null;if(window.HHDrop)HHDrop.taken();return done(was);}const i=document.createElement("input");i.type="file";i.accept="image/jpeg,image/png,image/webp";i.className="ph-file";i.setAttribute("aria-hidden","true");document.body.append(i);i.onchange=()=>{const f=i.files[0];i.remove();if(f)done(f);};i.addEventListener("cancel",()=>i.remove());i.click();}
 /* a square of the photo around one head, turned upright, for the window */
 function thumb(im,f){const c=document.createElement("canvas"),n=c.width=c.height=192,x=c.getContext("2d"),z=2.3*f.s;x.fillStyle="#e9e4d6";x.fillRect(0,0,n,n);x.imageSmoothingQuality="high";x.translate(n/2,n/2);x.scale(n/z,n/z);x.rotate(-f.a);x.translate(-f.x-.12*f.s*Math.sin(f.a),-f.y+.12*f.s*Math.cos(f.a));
   const r=1.7*z,X=Math.max(0,f.x-r/2),Y=Math.max(0,f.y-r/2),w=Math.min(im.naturalWidth-X,r),h=Math.min(im.naturalHeight-Y,r);x.drawImage(im,X,Y,w,h,X,Y,w,h);return c.toDataURL("image/jpeg",.85);}
@@ -21,7 +21,7 @@ const level=(im,f,slot)=>{if(f.alt)return f.alt.level||0;if(f.lv===undefined){co
 /* f.who: 1, 2, 3 = a player on the list, 0 = the coach the book is for, "Name" = a new player, "@Name" = another coach, null = left out. f.co = this is a coach (Jian, Dec 30: "we need a differentiator between players and coaches") */
 const other=w=>typeof w==="string"&&w[0]==="@";
 
-async function open(q){if(last&&last.id===q.id)return show(q);choose(f=>start(q,f));}
+async function open(q){if(window.HHDropped)return choose(f=>start(q,f));if(last&&last.id===q.id)return show(q);choose(f=>start(q,f));}
 async function start(q,file){last={id:q.id,file,faces:null,at:0,own:false};show(q);}
 function show(q){
   const KD=!!q.kids,st=last;/* somebody was taken out of the family since */if(KD&&st.faces)st.faces.forEach(f=>{if(f.who&&!q.names()[f.who-1])f.who=undefined;});

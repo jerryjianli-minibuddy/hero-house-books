@@ -789,10 +789,18 @@ if(window.HHPhotos)document.addEventListener("hh-photo",()=>{const g=G.find(x=>x
 const whoOn=at=>{const m=/^([a-z]):(.*)$/.exec(at);return m?{k:"front-"+m[1],s:"-"+m[1],at:m[2]}:{k:"front",s:"",at:at===undefined?"":at};},castOn=(g,o,who,at)=>{const c=g.cast&&who&&g.cast[who],s=c&&(c[o.nn]||c.s).trim();return s?`${s}:${at===undefined?"":at}`:at;};
 const headOn=at=>{const P=window.HHPhotos,w=whoOn(at);return P&&(/^age\d$/.test(at)&&P.get(at)||w.at!==""&&P.get(w.k+"-at-"+w.at)||P.get(w.k));};
 function photoSpot(g,k){const own=/^(front(?:-[a-z])?)-at-/.exec(k),s=(g.spots||[]).find(x=>x.k===(own?own[1]:k)&&x.ratio);return own&&s?Object.assign({},s,{k}):s;}
-const wordSpot=(g,k)=>(g.spots||[]).find(x=>x.k===k&&x.max),photoSpots=g=>(g.spots||[]).filter(x=>x.ratio),wordSpots=g=>(g.spots||[]).filter(x=>x.max&&!/^skin/.test(x.k));
+const wordSpot=(g,k)=>(g.spots||[]).find(x=>x.k===k&&x.max),photoSpots=g=>(g.spots||[]).filter(x=>x.ratio),wordSpots=g=>(g.spots||[]).filter(x=>x.max&&!/^(skin|spine$)/.test(x.k));
 /* books with the child's own head on a drawn body: the skin color the family picked, "" = like the photo */
 if(G)G.forEach(g=>{if(photoSpots(g).some(s=>s.k==="front"&&s.aim==="head")&&g.sample)g.spots.push({k:"skin",max:1,opt:true,hide:true,name:"Skin color",nameEs:"Color de piel",note:"",def:""});});
 if(G)G.forEach(g=>{if(g.cast&&g.sample)photoSpots(g).filter(s=>/^front-/.test(s.k)).forEach(s=>g.spots.push({k:"skin"+s.k.slice(5),nn:s.nn,max:1,opt:true,hide:true,name:"Skin color",nameEs:"Color de piel",note:"",def:""}));});
+/* a line for the spine of a Mother's or Father's Day book, with the year (Jian, Jan 1, 2027: "Happy Mother's Day 2026 something like that. optional for people to check and pick"). Off until it is ticked; printed by spineHtml in size.js */
+const SPINE_DAYS=[["mothers","Mother\u2019s Day","Happy Mother\u2019s Day","Feliz D\u00eda de la Madre",4,2],["fathers","Father\u2019s Day","Happy Father\u2019s Day","Feliz D\u00eda del Padre",5,3]],spineDays=g=>{const occ=(g.fit||{}).occ||[];return SPINE_DAYS.filter(d=>occ.includes(d[0]));};
+if(G)G.forEach(g=>{if(g.spots&&spineDays(g).length)g.spots.push({k:"spine",max:40,opt:true,hide:true,name:"A line on the spine",nameEs:"Una l\u00ednea en el lomo",note:"",def:""});});
+const spineNext=d=>{const t=new Date(),on=y=>{const f=new Date(y,d[4],1).getDay();return new Date(y,d[4],1+(7-f)%7+7*(d[5]-1)+1);};return t<on(t.getFullYear())?t.getFullYear():t.getFullYear()+1;};
+function spineBox(g){const D=spineDays(g);if(!D.length||!wordSpot(g,"spine")||!window.HHPhotos)return "";const now=String(HHPhotos.words("spine")||""),next=D.slice().sort((a,b)=>spineNext(a)-spineNext(b)||a[4]-b[4])[0],d=D.find(x=>now.startsWith(ES?x[3]:x[2]))||next,Y=spineNext(d),y=+(/\d{4}$/.exec(now)||[Y])[0],years=[...new Set([Y,Y+1,Y-1,y])].sort();
+  return `<div class="panel stack spine-box" id="spine-box"><label class="st-ok"><input type="checkbox" id="spine-on"${now?" checked":""}> <span><b>${L("A line on the spine, free.","Una l\u00ednea en el lomo, gratis.")}</b> ${L("So you still know which year it was when it's been on the shelf for ten.","Para saber de qu\u00e9 a\u00f1o es cuando lleve diez en el estante.")}</span></label><div class="spine-pick"${now?"":" hidden"}>${D.length>1?`<label class="fld"><span>${L("The day","El d\u00eda")}</span><select id="spine-day">${D.map(x=>`<option value="${x[0]}"${x===d?" selected":""}>${ES?x[3]:x[2]}</option>`).join("")}</select></label>`:""}<label class="fld"><span>${L("The year","El a\u00f1o")}</span><select id="spine-year">${years.map(v=>`<option${v===y?" selected":""}>${v}</option>`).join("")}</select></label><p class="notice">${L("It will say:","Va a decir:")} <b>${esc(now||`${ES?d[3]:d[2]} ${y}`)}</b></p></div></div>`;}
+document.addEventListener("change",e=>{const box=e.target.closest&&e.target.closest("#spine-box");if(!box)return;const g=window.HHSpineBook,D=spineDays(g),on=box.querySelector("#spine-on").checked,id=e.target.id,sel=box.querySelector("#spine-day"),d=D.find(x=>sel&&x[0]===sel.value)||(D.length<2?D[0]:D[0]);
+  HHPhotos.setWords(wordSpot(g,"spine"),on?`${ES?d[3]:d[2]} ${box.querySelector("#spine-year").value}`:"");const t=document.createElement("div");t.innerHTML=spineBox(g);box.replaceWith(t.firstChild);const f=document.getElementById(id);if(f)f.focus({preventScroll:true});if(on&&window.HHSpineShow)HHSpineShow();});
 if(G)G.forEach(g=>{if(photoSpots(g).some(s=>s.k==="front"&&s.aim)&&g.sample)(g.sample.spreads||[]).forEach((s,i)=>s.forEach(p=>{p.hdAt=i;}));});
 /* eg: our example photo, shown in the sample until the parent adds one; never on the order page and never in print. egFor:["P1","Riding a bike"]: only while the words beside it are the ones it shows. as: the same photo a second time, in another frame. */
 const egOn=(g,s,o)=>!!s.eg&&(!s.egFor||(o&&o[s.egFor[0]]!=null?o:V(g,LAST_GIVEN))[s.egFor[0]]===s.egFor[1]);
@@ -966,7 +974,7 @@ function artNote(g,o){
 let sizeKit;const withSize=()=>sizeKit||(sizeKit=new Promise(ok=>{const me=[...document.scripts].find(x=>/assets\/site\.js/.test(x.src)),v=me?new URL(me.src).search:"",c=document.createElement("link"),s=document.createElement("script"),both=()=>{if(c.sheet&&window.HHSize)ok(window.HHSize);};
   c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;c.onload=both;s.src=`${root}assets/size.js${v}`;s.onload=both;document.head.append(c,s);}));
 /* how the finished book was last turned */
-const SPUN={};
+const SPUN={};window.HHSpineShow=()=>{const b=document.querySelector(".sn-go"),e=b&&b.closest(".sn");if(e&&e.dataset.side==="front")b.click();};
 /* a drawn cover whose page carries no words: its title is set only on the printed cover */
 const coverBare=(g,p)=>!!(p&&p.img&&!p.html);
 /* opt (the private preview of one custom order, assets/preview.js): base = where the pictures are, map = turns each page's html (sets the order's own pictures) */
@@ -1848,7 +1856,7 @@ const tableKind=(()=>{const n=navigator,u=n.userAgent,ios=/iPad|iPhone|iPod/.tes
   return /Android/.test(u)&&!/Firefox|OculusBrowser|; wv\)/.test(u)?"android":"";})();
 const onTable=g=>!!tableKind&&TABLE.includes(g.id);
 document.addEventListener("click",e=>{if(!e.target.closest("[data-table]"))return;const id=document.body.dataset.gift,g=G.find(x=>x.id===id);if(!g)return;
-  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=01020616`,location.href).href,a=document.createElement("a");
+  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=01020633`,location.href).href,a=document.createElement("a");
   if(tableKind==="ios"){/* the picture inside the link is what makes Safari open the viewer at once; the size stays the book's own */a.rel="ar";a.href=file("usdz")+"#allowsContentScaling=0";a.append(document.createElement("img"));}
   else a.href=`intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(file("glb"))}&mode=ar_preferred&resizable=false&title=${encodeURIComponent(g.name)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href.split("#")[0]+"#size")};end;`;
   a.style.display="none";document.body.append(a);a.click();setTimeout(()=>a.remove(),2000);});
@@ -1858,7 +1866,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=01020616`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=01020633`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }
@@ -3207,6 +3215,7 @@ function start(){
     body.innerHTML=`<div class="stack-lg"><div class="stack"><h1 class="st-h">Here it is: <i id="st-title"></i></h1><p class="lede">Every page, finished. This is the book we print. You see it again before it goes to print, and one round of changes is free.</p></div>
       ${from?`<div class="panel stack"><h2>Your first page</h2><p class="notice">Your book is a gift from ${esc(from)}, so their thank-you goes on the first page.</p>${bizDedHtml(from,bded,"")}</div>`:""}
       <div id="st-book" class="book" tabindex="0" aria-label="Your book"></div>
+      ${(window.HHSpineBook=g,spineBox(g))}
       <div class="panel stack st-spell"><h2>Check the spelling</h2><p class="notice">A name can't be fixed once the book is printed. Read each one out loud.</p><dl class="st-names" id="st-names-list"></dl>
       <label class="st-ok"><input type="checkbox" id="st-ok"${spell?" checked":""}> Every name is spelled the way they spell it</label><p class="notice" id="qk-ours"></p></div>
       ${g.story?`<p class="notice st-story">${esc(plain(fill(g.story,V(g,given))))}</p>`:""}<div class="panel stack" id="st-pick" hidden></div>
@@ -3251,6 +3260,7 @@ function start(){
       ${bedOk(g)?bedBox():""}
       ${from?`<div class="panel stack"><h2>${L("Your first page","Tu primera página")}</h2><p class="notice">${L(`Your book is a gift from ${esc(from)}, so their thank-you goes on the first page.`,`Tu libro es un regalo de ${esc(from)}, así que su agradecimiento va en la primera página.`)}</p>${bizDedHtml(from,bded,"")}</div>`:""}
       <div id="st-book"${full?"":` class="book" tabindex="0" aria-label="${L("Your book","Tu libro")}"`}></div>
+      ${asks()?"":(window.HHSpineBook=g,spineBox(g))}
       ${list&&!asks()?`<details class="xtra ga-more"><summary><b>Add more photos, or your own words</b><small>Only if you like. The book is complete without them.</small></summary><div class="stack xtra-in" id="ph-panel"></div></details>`:""}${GL&&(GL.fill||GL.ask)?"":freeBox()}
       <div class="panel stack st-spell"><h2>${L("Check the spelling","Revisa la ortografía")}</h2><p class="notice">${L("A name can't be fixed once the book is printed. Read each one out loud."+J(g," Then ask the person who picked it.",""),"Un nombre no se puede corregir una vez impreso el libro. Lee cada uno en voz alta.")}</p>
       <dl class="st-names">${g.fields.filter(f=>(!asks()||!g.unborn&&heroKeys(g,o()).includes(f.k))&&f.type!=="select"&&(SHOP||f.type!=="number")&&!(f.min&&f.sibling&&+f.min>+(o().SibCount||3))).map(f=>`<div${String(given[f.k]||"").trim()?"":` class="${heroKeys(g,o()).includes(f.k)?"todo":"ours"}"`}><dt>${esc(f.label)}</dt><dd>${String(given[f.k]||"").trim()?esc(String(given[f.k]).trim()):`${esc(f.def)}<small>${heroKeys(g,o()).includes(f.k)?L("our sample name","nombre de muestra"):L("ours, not changed","el nuestro, sin cambios")}</small>`}</dd></div>`).join("")}${asks()?`<div${GL.by?"":` class="todo"`}><dt>From</dt><dd>${GL.by?esc(GL.by):"<small>your name is missing</small>"}</dd></div>`:""}</dl>${g.team?`<div id="st-team"></div>`:""}

@@ -3361,3 +3361,6 @@ dialog.side a:focus-visible,dialog.side summary:focus-visible{outline:2px solid 
 .bk-mom-in-trouble .spread .page .wt.at-s14l34{left:11.47%;top:9.87%;right:24.53%;--z:2.667;--g:0.35;--room:0.153}
 .bk-mom-in-trouble .spread .page .wt.at-s14r34{left:10.67%;top:6.93%;right:42.67%;--z:2.533;--g:0.28;--room:0.257}
 /* end mom-in-trouble */
+/* a line with the year on the spine of a Mother's or Father's Day book (spineBox in site.js) */
+.spine-box .st-ok{font-weight:400;align-items:flex-start}.spine-box .st-ok input{margin-top:4px}
+.spine-pick{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end}.spine-pick[hidden]{display:none}.spine-pick .notice{flex:1 1 220px;margin:0}

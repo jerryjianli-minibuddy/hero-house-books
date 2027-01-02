@@ -809,7 +809,7 @@ function photoFrame(g,k,base,style,o,as){const s=Object.assign({},photoSpot(g,k)
 const FLOATS={big:[[16.5,65,20,30],[63,67,52],53,30,50],f4:[[16,69.5,28,38],[60,71,37],48,27,44],f4b:[[139.5,69.5,14.5,24],[172,71,33],168,150,35],f5:[[17.5,69.5,21,27],[57,71,27.5],50,33,31],f6:[[106,69.5,21,27],[146,71,27.5],138.5,121,31]};
 const paradeFloat=(o,i,k)=>{const put=(l,tag)=>{const [t,c,mid,sx,sh]=FLOATS[l],no="!f"+i,yes="?f"+i,at=v=>v.map(n=>+n.toFixed(1)).join(" "),kid=n=>`kid-${n} `;let A=`t-${k} ${at(t)}`,B=kid(o["Q"+i])+at(c)+no,C="";
     if(k==="shoes"){A+=yes;B=kid("shoes")+at([mid,c[1]+.16*c[2],c[2]])+no;/* seat and hands on the boards, the legs over the edge */}
-    if(k==="slide"){A+=yes;C=kid("slide")+at([sx+.31*sh,t[1]+2-.13*sh,.7*sh])+no;B=`t-slide ${at([sx,t[1]+3,.914*sh,sh])}-${no}`;}
+    if(k==="slide"){const s=.94*sh,x=sx+.03*sh,y=t[1]+1.7;/* all four feet on the boards */A+=yes;C=kid("slide")+at([x+.31*s,y-1-.13*s,.7*s])+no;B=`t-slide ${at([x,y,.914*s,s])}-${no}`;}
     if(k==="hands")C=`frog ${at([c[0]-.44*c[2],c[1]+1,.27*c[2]])}${no}`;
     Object.assign(o,{["A"+tag]:A,["B"+tag]:B,["C"+tag]:C});};
   put(i===4?"f4":i===5?"f5":i===6?"f6":"big",i);if(i===4)put("f4b","4b");};
@@ -1848,7 +1848,7 @@ const tableKind=(()=>{const n=navigator,u=n.userAgent,ios=/iPad|iPhone|iPod/.tes
   return /Android/.test(u)&&!/Firefox|OculusBrowser|; wv\)/.test(u)?"android":"";})();
 const onTable=g=>!!tableKind&&TABLE.includes(g.id);
 document.addEventListener("click",e=>{if(!e.target.closest("[data-table]"))return;const id=document.body.dataset.gift,g=G.find(x=>x.id===id);if(!g)return;
-  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=01020327`,location.href).href,a=document.createElement("a");
+  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=01020504`,location.href).href,a=document.createElement("a");
   if(tableKind==="ios"){/* the picture inside the link is what makes Safari open the viewer at once; the size stays the book's own */a.rel="ar";a.href=file("usdz")+"#allowsContentScaling=0";a.append(document.createElement("img"));}
   else a.href=`intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(file("glb"))}&mode=ar_preferred&resizable=false&title=${encodeURIComponent(g.name)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href.split("#")[0]+"#size")};end;`;
   a.style.display="none";document.body.append(a);a.click();setTimeout(()=>a.remove(),2000);});
@@ -1858,7 +1858,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=01020327`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=01020504`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }

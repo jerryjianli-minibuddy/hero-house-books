@@ -498,7 +498,7 @@ function mixVars(g,o,given){const kids=mixOf(g,o.Are),names=mixNames(kids,kids.m
   Object.assign(o,{Par:P,PP:P.toUpperCase(),pp:d?"dad":"mom",pg:GRANDS.test(P)?d?"grandpa":"grandma":d?"dad":"mom",phe:d?"he":"she",phis:d?"his":"her",phim:d?"him":"her",kk:kids[0]==="g"?"girl":"boy",one:kids[0]==="g"?"sister":"brother",many:kids[1]==="g"?"sister":"brother",Owner:P});}
 /* "Mom, You're in Trouble!": the story has one version each for one, two and three kids (n:[2] on a spread). The sentences a family picks are made to fit into ours */
 function castVars(g,o){o.nn=String(o.kidPics.length);const S=o.kidPics.map(p=>p[1]),used={g:0,b:0},clean=(t,d)=>{t=String(t||"").trim()||d;t=t.replace(/["\u201c\u201d]/g,"'").replace(/(^|[\s(])'/g,"$1\u2018").replace(/'/g,"\u2019").replace(/[.\s]+$/,"");return t.charAt(0).toUpperCase()+t.slice(1)+(/[!?\u2026]\u2019?$|[.]\u2019$/.test(t)?"":".");};
-  /* whose example face: a girl's for a girl, a boy's for a boy */o.eg={"front-m":"M"};S.forEach((s,i)=>{o.eg[["front","front-b","front-c","front-d"][i]]=i===2?"J":(s==="g"?"NGW":"SLT")[used[s]++];o["bro"+(i+1)]=s==="g"?"sister":"brother";});
+  /* whose example face: a girl's for a girl, a boy's for a boy */o.eg={"front-m":"M"};S.forEach((s,i)=>{o.eg[["front","front-b","front-c","front-d"][i]]=i===2?"J":(s==="g"?"NGW":"SLT")[used[s]++];o["bro"+(i+1)]=s==="g"?"sister":"brother";});/* the photo spots of kids this family doesn't have are hidden, but their labels still need words */["second","third","fourth"].forEach((w,i)=>{if(!o["K"+(i+2)])o["K"+(i+2)]=`the ${w} child`;});
   o.PAR=o.Par.toUpperCase();o.TitleK=Math.min(1,11.5/(o.Par.length+8)).toFixed(3);const own=manyOf(o.Does),def=manyOf(g.fields.find(f=>f.k==="Does").def);o.C1=clean(own[0],def[0]);o.C2=clean(own[1],def.find(x=>x!==own[0]));
   o.Night="when "+String(o.Night||"").trim().replace(/^when\s+/i,"");o.Fall=String(o.Fall||"The swing").toLowerCase();o.fk=/bar/.test(o.Fall)?"bars":/slide/.test(o.Fall)?"slide":"swing";o.Sub=o.nn==="1"?`${o.K1} asks the questions. ${o.K1} also has the spoon.`:`${o.K1} asks the questions. ${o.K2} has the spoon.${+o.nn>2?` ${o.K3} has the flashlight.`:""}${+o.nn>3?` ${o.K4} has the animals.`:""}`;}
 /* The Family Epic trips: one to three children (four in "Mom, You're in Trouble!"), any mix, oldest first. A, B and C are three jobs in the story; with fewer children one child has more than one. kidPics and a, b, c name their drawings. */
@@ -648,7 +648,9 @@ const GROUPS=[
 ];
 /* from-all-of-us shares a set with a family book, but it is for a coworker or a coach */
 const homeShelf=g=>g.id==="from-all-of-us"?"thanks":(SHELVES.find(s=>s.sets&&s.sets.includes(g.set))||SHELVES.find(s=>s.has&&s.has(g))||SHELVES.find(s=>s.id==="family")).id;
-const onShelf=s=>{const l=s.lead.map(id=>G.find(g=>g.id===id)).filter(Boolean);return l.concat(G.filter(g=>homeShelf(g)===s.id&&!l.includes(g)));};
+/* books with the family's own heads, cut out of their photos, come first in every collection (Jian, Jan 1, 2027: they "feel much more personalized"). Nothing to fill in: a book counts as soon as it has a photo spot for a head, and a coach book always has the team's. */
+const realHeads=g=>g.set==="coach"||photoSpots(g).some(s=>s.aim==="head"||s.aim==="hood"),headsFirst=l=>[...l].sort((a,b)=>realHeads(b)-realHeads(a));
+const onShelf=s=>{const l=s.lead.map(id=>G.find(g=>g.id===id)).filter(Boolean);return headsFirst(l.concat(G.filter(g=>homeShelf(g)===s.id&&!l.includes(g))));};
 /* the collections of a big category: {name, shelf, href}. On the home page the links stay on the page. */
 const homeUrl=h=>`${document.getElementById("shelves-a")?"":root+"index.html"}${h}`;
 const collections=c=>c.ages?[...Object.keys(AGE_BOOKS).map(n=>n==="0"?{name:"0",label:"0, books for a new baby",shelf:"birthday",href:homeUrl("#age-0")}:{name:n,label:`Birthday books for age ${n}`,shelf:"birthday",href:homeUrl(`#age-${n}`)}),{name:`11...${OLDEST}`,label:`11...${OLDEST}, birthday books`,shelf:"birthday",href:homeUrl("#age-11")}]:c.parts?c.parts.map(([name,set])=>({name,shelf:c.in.includes(set)?set:c.in[c.in.length-1],href:homeUrl(`?for=${set}#gifts`)})):c.in.map(id=>SHELVES.find(s=>s.id===id)).filter(s=>s&&onShelf(s).length).map(s=>({name:s.nav||s.name,shelf:s.id,href:homeUrl("#"+s.id)}));
@@ -1062,12 +1064,12 @@ const isReady=g=>!!(g.sample&&g.sample.night),takesPhotos=g=>isReady(g)?photoSpo
  dayOf=g=>((g.fit||{}).occ||[]).includes("fathers")?"Mother's Day or Father's Day":"Mother's Day"/* a book with only Mom in it */,giftTag=g=>`<span class="badge turn">${dayOf(g).replace("Day or","&")}</span>`,
  /* a birthday book is made for one age, and that is the first thing to know about it (Jian, Dec 28) */
  photoTag=g=>turning(g)?turnTag(g):g.gift?giftTag(g):takesPhotos(g)?`<span class="badge">Add your photos</span>`:"";
-window.HHReady={isReady,takesPhotos,shelfName:id=>(SHELVES.find(x=>x.id===id)||{}).name,shelf:id=>{const s=SHELVES.find(x=>x.id===id);return s?onShelf(s).map(g=>g.id):[];}};
+window.HHReady={isReady,realHeads:id=>realHeads(G.find(g=>g.id===id)),takesPhotos,shelfName:id=>(SHELVES.find(x=>x.id===id)||{}).name,shelf:id=>{const s=SHELVES.find(x=>x.id===id);return s?onShelf(s).map(g=>g.id):[];}};
 function card(g){return `<a class="card" href="${root}gifts/${g.id}.html" data-tags="${g.tags.join(" ")} ${isReady(g)?"ready":"made"}"><div class="art">${photoTag(g)}${pic(g)}</div><div class="body"><span class="for">${esc(g.gift||g.forLine)}</span><h3>${esc(g.name)}</h3><p>${esc(g.tagline)}</p><span class="price">${money(g.price)}${was(g)||` <small>${GROUP(g)?splitCard(g):"$5 off a second book"}</small>`}</span><span class="card-cta">Personalize</span></div></a>`;}
 /* Different books for the same person or moment (Jian, Dec 23: "there needs to be a couple books for each product"). Books with the same set in gifts.js show each other on their pages,
    each with its cover photo and its pick line, which says how it differs. The names already typed go along. Add the heading here. */
 const SETS={coach:"books for a coach",teacher:"books for a teacher",parents:"gifts for Mom or Dad",grandparents:"books for a grandparent",couples:"books for two people",baby:"books for a new baby",pets:"books about a pet",memory:"books to remember somebody by",graduation:"books for a graduation",birthday:"birthday books",group:"books from a whole group",trip:"books about a family trip",siblings:"books with every sibling's name",jobs:"books where your child has the job"},COUNTS=["","","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"];
-function setHtml(g,given){const l=g.set&&SETS[g.set]?G.filter(x=>x.set===g.set).sort((a,b)=>turning(a)-turning(b)):[];if(l.length<2)return "";
+function setHtml(g,given){const l=g.set&&SETS[g.set]?headsFirst(G.filter(x=>x.set===g.set).sort((a,b)=>turning(a)-turning(b))):[];if(l.length<2)return "";
   if(g.set==="coach")return `<nav class="g-set g-sports" aria-label="Pick your sport"><h2>What does the team play?</h2><ul>${onShelf(SHELVES.find(s=>s.id==="coach")).map(x=>`<li><a href="${giftUrl(x,Object.fromEntries(Object.entries(given||{}).filter(([k])=>k!=="Sport")))}"${x===g?' aria-current="page"':""}>${esc(x.name.replace(/^Thank You, | Coach$/g,""))}</a></li>`).join("")}<li><a href="${root}index.html#coach">Something else?</a></li></ul></nav>`;
   return `<nav class="g-set" aria-label="${COUNTS[l.length]||l.length} ${SETS[g.set]}"><h2>${COUNTS[l.length]||l.length} ${SETS[g.set]}</h2><ul>${l.map(x=>`<li${x===g?' class="on"':""}><a href="${giftUrl(x,given)}"${x===g?' aria-current="page"':""}><img src="${root}assets/img/${x.id}-sm.webp" alt="" width="640" height="480" loading="lazy">${turning(x)?turnTag(x):""}<span><b>${esc(x.name)}</b><small>${esc(x.pick||x.tagline)}</small><em>${money(x.price)}</em></span></a></li>`).join("")}</ul></nav>`;}
 const giftUrl=(g,given,need)=>{const q=new URLSearchParams();g.fields.forEach(f=>{if(given&&given[f.k]!==undefined&&String(given[f.k]).trim()!=="")q.set(f.k,given[f.k]);});if(need)q.set("need",iso(need));const s=q.toString();return `${root}gifts/${g.id}.html${s?"?"+s:""}`;};
@@ -1089,8 +1091,8 @@ function home(){
   const grid=document.getElementById("grid");if(!grid)return;
   /* ready-made books first, the ones that take photos ahead of the rest, older kids before babies */
   const rank=g=>isReady(g)?(takesPhotos(g)?0:1):2;
-  /* the first dozen shows the whole range (Jian: not too babyish), then the rest in order */
-  const TOP=["goat-reason","in-my-words","two-sides","very-old","best-loser","grandpas-stories","old-house","fridge-gallery","far-youve-come","one-second-ouch","our-pet","thank-you-coach"],top=g=>{const i=TOP.indexOf(g.id);return i<0?99:i;};
+  /* the first dozen shows the whole range (Jian: not too babyish), one book of each kind with real heads at the front, then the rest in order */
+  const TOP=["mom-in-trouble","youre-welcome","thank-you-coach","first-everything","goat-reason","in-my-words","two-sides","very-old","best-loser","grandpas-stories","old-house","fridge-gallery","far-youve-come","one-second-ouch","our-pet"],top=g=>{const i=TOP.indexOf(g.id);return i<0?99:i;};
   grid.innerHTML=[...G].sort((a,b)=>top(a)-top(b)||rank(a)-rank(b)||(isReady(a)?(b.fit.ages||[0,99])[1]-(a.fit.ages||[0,99])[1]:0)).map(card).join("");
   shelves();
   const q=document.getElementById("quote-art");if(q)q.innerHTML=img("fridge-gallery","A fridge covered in children's drawings, with an open hardcover book of the same drawings on the counter below");
@@ -1105,8 +1107,8 @@ function home(){
   const chips=box.querySelectorAll("button"),subs=[...box.querySelectorAll(".sub")];
   const fits=(k,t)=>shelved[t]?shelved[t].includes(cardId(k)):k.dataset.tags.split(" ").includes(t);
   /* the first dozen, with the rest one tap away; a filter always shows everything that fits it */
-  const FIRST=12,moreBtn=document.getElementById("grid-more");let allShown=false,tag="all";
-  const filter=t=>{tag=t;const of=subs.find(x=>x.dataset.of===t||x.querySelector(`[data-tag="${t}"]`));subs.forEach(x=>x.hidden=x!==of);chips.forEach(x=>x.setAttribute("aria-pressed",x.dataset.tag===t||!!of&&x.dataset.tag===of.dataset.of));const cards=[...grid.querySelectorAll(".card")];cards.forEach((k,i)=>k.hidden=t==="all"?!allShown&&i>=FIRST:!fits(k,t));
+  const asBuilt=[...grid.querySelectorAll(".card")],real=new Set(G.filter(realHeads).map(g=>g.id)),FIRST=12,moreBtn=document.getElementById("grid-more");let allShown=false,tag="all";
+  const filter=t=>{tag=t;const of=subs.find(x=>x.dataset.of===t||x.querySelector(`[data-tag="${t}"]`));subs.forEach(x=>x.hidden=x!==of);chips.forEach(x=>x.setAttribute("aria-pressed",x.dataset.tag===t||!!of&&x.dataset.tag===of.dataset.of));const cards=t==="all"?asBuilt:[...asBuilt.filter(k=>real.has(cardId(k))),...asBuilt.filter(k=>!real.has(cardId(k)))];grid.append(...cards);cards.forEach((k,i)=>k.hidden=t==="all"?!allShown&&i>=FIRST:!fits(k,t));
     if(moreBtn){moreBtn.hidden=t!=="all"||allShown||cards.length<=FIRST;moreBtn.textContent=`Show all ${cards.length} books`;}};
   if(moreBtn)moreBtn.addEventListener("click",()=>{allShown=true;filter(tag);const c=grid.querySelectorAll(".card")[FIRST];if(c)c.focus({preventScroll:true});});
   filter("all");

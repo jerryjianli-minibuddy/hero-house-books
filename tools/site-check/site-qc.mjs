@@ -253,6 +253,9 @@ async function pick() {
           if (!some) for (const x of all) if (!seen.has(x)) bad('a book no filter button shows', `${id} ${x}`);
         }
       }
+      /* books with the family's real heads stand before the drawn ones (Jian, Jan 1, 2027) */
+      const late = await p.locator('#pick .s-card').evaluateAll(l => { let drawn = false; for (const a of l) { const id = (a.getAttribute('href').match(/gifts\/([\w-]+)\.html/) || [])[1]; if (!id) continue; if (!HHReady.realHeads(id)) drawn = true; else if (drawn) return id; } return ''; });
+      if (late) bad('a book with real heads after a drawn one', `${id} ${late}`);
       if (!await p.locator('#pick .age-ask .aa-open:visible').count()) bad('no way to request a book', id);
       await p.waitForTimeout(100); await look(id);
       if (steps % 2) await p.locator('#pick .pk-back').click(); else await p.goBack();

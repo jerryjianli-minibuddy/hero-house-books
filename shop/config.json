@@ -4,6 +4,7 @@
     "mom-in-trouble",
     "thank-you-coach", "coach-basketball", "coach-soccer", "coach-flag-football", "coach-football", "coach-softball", "coach-cheer", "coach-volleyball", "coach-hockey", "coach-lacrosse"],
   "find": ["index.html", "birthday-books.html", "choose.html", "help.html", "contact.html"],
+  "legal": null,
   "extras": [],
   "heirloom": false,
   "tax": { "states": { "CA": 0.0725 }, "districts": "home", "home": null },

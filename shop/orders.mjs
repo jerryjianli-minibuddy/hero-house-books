@@ -30,7 +30,8 @@ async function putPrint(name,f){const at=`/${id}/print/${name}`,body=fs.readFile
   return (await call(at+q+(upload?'&upload='+encodeURIComponent(upload):''),upload?{method:'POST',body:JSON.stringify(list)}:{method:'PUT',body:'-'})).json();}
 const save=(f,o)=>fs.writeFileSync(f,JSON.stringify(o,null,1));
 
-if(cmd==='list')for(const o of await (await call('')).json())console.log(o.id,o.status.padEnd(9),new Date(o.created).toISOString().slice(0,10),(o.paid/100).toFixed(2),o.items.map(i=>`${i.book} x${i.copies+i.fam}`).join(', '),o.note?`| asks: ${o.note}`:'',o.waiting?'| waiting for the parents\' photo':'');
+/* the privacy policy promises that a family's photos go: copies pulled here are deleted once the order has shipped or was refunded (the print files stay on the shop for a second copy) */
+if(cmd==='list')for(const o of await (await call('')).json()){const had=path.join(PF,'orders',o.id);if(/^CB-[A-Z0-9]{8}$/.test(o.id)&&['shipped','refunded'].includes(o.status)&&fs.existsSync(path.join(had,'shop.json'))){fs.rmSync(had,{recursive:true,force:true});console.log(`${o.id}: deleted the copies of its photos here`);}console.log(o.id,o.status.padEnd(9),new Date(o.created).toISOString().slice(0,10),(o.paid/100).toFixed(2),o.items.map(i=>`${i.book} x${i.copies+i.fam}`).join(', '),o.note?`| asks: ${o.note}`:'',o.waiting?'| waiting for the parents\' photo':'');}
 if(cmd==='keys')console.log(await (await call('/keys')).json());
 if(cmd==='stripe')console.log(await (await call('/stripe',{method:'POST'})).json());
 if(cmd==='pull'){

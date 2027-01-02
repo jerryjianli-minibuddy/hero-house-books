@@ -87,3 +87,7 @@ A player page shows "how they earned it" only when somebody wrote it. A player w
 ## Lines for "What they want to tell Coach"
 
 `sayHelp` in `team.js` stands under that box in the same four places (Jian, Jan 2: "let people choose ideas too, this one you need lots, funny ones, emotional ones, etc"). About 210 lines: `LINES` by kind, `SPORTLY` for each sport, `[line,1]` = only outdoors. Rules for new lines are in the comment above `LINES` (a kid's own voice, 130 letters with the coach's name, never one that is in `READY`). A line another player has isn't offered; families can't see each other's, so the check before print warns when two players say the same words. Typed words are kept: "Put my own words back".
+
+## The coach's head under words
+
+`solo(..., up)` in `players.js`: on a page with words above the coach, `up` says how high the figure may stand (hundredths of the page), and a tall head gets a little smaller (Jian, Jan 2: the head covered "There was one left."). `tools/qc/covers.mjs` tries a very tall head on the title page, "always said" and the page before the coach's title. "Draw {Coach}" speaks to the artist on the team (Jian, Jan 2: "ask artist on the team to draw").

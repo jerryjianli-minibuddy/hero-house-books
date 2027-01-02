@@ -8,7 +8,7 @@ const heads=()=>window.HHHeads?Promise.resolve():new Promise((ok,no)=>{const e=d
 /* what was tapped so far, so a window closed by accident loses nothing */
 let last=null;
 const ES=()=>new URLSearchParams(location.search).get("lang")==="es"||document.documentElement.lang==="es",L=(a,b)=>ES()?b:a;
-function choose(done){const was=window.HHDropped;if(was){window.HHDropped=null;if(window.HHDrop)HHDrop.taken();return done(was);}const i=document.createElement("input");i.type="file";i.accept="image/jpeg,image/png,image/webp";i.className="ph-file";i.setAttribute("aria-hidden","true");document.body.append(i);i.onchange=()=>{const f=i.files[0];i.remove();if(f)done(f);};i.addEventListener("cancel",()=>i.remove());i.click();}
+function choose(done,none){const was=window.HHDropped;if(was){window.HHDropped=null;if(window.HHDrop)HHDrop.taken();return done(was);}const i=document.createElement("input");i.type="file";i.accept="image/jpeg,image/png,image/webp";i.className="ph-file";i.setAttribute("aria-hidden","true");document.body.append(i);i.onchange=()=>{const f=i.files[0];i.remove();if(f)done(f);};i.addEventListener("cancel",()=>{i.remove();if(none)none();});i.click();}
 /* a square of the photo around one head, turned upright, for the window */
 function thumb(im,f){const c=document.createElement("canvas"),n=c.width=c.height=192,x=c.getContext("2d"),z=2.3*f.s;x.fillStyle="#e9e4d6";x.fillRect(0,0,n,n);x.imageSmoothingQuality="high";x.translate(n/2,n/2);x.scale(n/z,n/z);x.rotate(-f.a);x.translate(-f.x-.12*f.s*Math.sin(f.a),-f.y+.12*f.s*Math.cos(f.a));
   const r=1.7*z,X=Math.max(0,f.x-r/2),Y=Math.max(0,f.y-r/2),w=Math.min(im.naturalWidth-X,r),h=Math.min(im.naturalHeight-Y,r);x.drawImage(im,X,Y,w,h,X,Y,w,h);return c.toDataURL("image/jpeg",.85);}
@@ -21,10 +21,23 @@ const level=(im,f,slot)=>{if(f.alt)return f.alt.level||0;if(f.lv===undefined){co
 /* f.who: 1, 2, 3 = a player on the list, 0 = the coach the book is for, "Name" = a new player, "@Name" = another coach, null = left out. f.co = this is a coach (Jian, Dec 30: "we need a differentiator between players and coaches") */
 const other=w=>typeof w==="string"&&w[0]==="@";
 
+/* heads put in before anybody was named (quick, below) carry this file name, so they can be told apart from heads a parent has named, also after a reload */
+const TRY=/^team-try-(\d+)/,tried=k=>{const p=HHPhotos.get(k),m=p&&TRY.exec(p.name||"");return m?+m[1]:0;},spare=n=>tried("f"+n)&&!HHPhotos.words("n"+n).trim();
+/* the coach book's page (Jian, Jan 1, 2027: one team photo shows your own team in the sample, before a name is typed): every head goes on a player, in the order they stand. Who is who comes later. Returns {n, all, soft}, or null when the file picker was closed */
+function quick(q,say){return new Promise((ok,no)=>choose(async file=>{try{
+  say("Opening your photo…");let im;try{im=await HHPhotos.load(file);}catch(e){throw new Error("We couldn’t open that file. Try a JPEG or PNG photo.");}
+  say("Looking for faces…");let all;try{await heads();all=await HHHeads.team(im,null,v=>say(`Looking for faces… ${Math.round(v*100)}%`));}catch(e){throw new Error("That didn’t work on this device. You can still add a photo for each player.");}
+  if(!all.length)throw new Error("We couldn’t find a face in this one. Try a photo where everybody faces the camera.");
+  const l=all.slice(0,q.max);HHPhotos.move(Array.from({length:q.max+1},(_,n)=>"f"+n).filter(tried).map(k=>[k,""]));q.size(l.length);q.start();last={id:q.id,file,faces:all,at:0,own:false};
+  let n=0,soft=0;for(const f of l){say(`Cutting out heads… ${n+1} of ${l.length}`);const s=q.slots(n+1),p=await piece(im,f,`team-try-${n+1}.jpg`);await HHPhotos.lay(s,p.file,p.crop);const got=HHPhotos.get(s.k)||{};await HHHeads.get(got.url).catch(()=>{});if(got.level>1||HHTeam.flaw(s.k))soft++;n++;}
+  ok({n,all:all.length,soft});}catch(e){no(e);}},()=>ok(null)));}
+
 async function open(q){if(window.HHDropped)return choose(f=>start(q,f));if(last&&last.id===q.id)return show(q);choose(f=>start(q,f));}
 async function start(q,file){last={id:q.id,file,faces:null,at:0,own:false};show(q);}
 function show(q){
   const KD=!!q.kids,st=last;/* somebody was taken out of the family since */if(KD&&st.faces)st.faces.forEach(f=>{if(f.who&&!q.names()[f.who-1])f.who=undefined;});
+  /* what the page knows already from the quick way: the coach who was tapped, and players whose names were typed since */
+  if(!KD&&st.faces)Array.from({length:q.max+1},(_,n)=>n).forEach(n=>{const f=st.faces[tried("f"+n)-1];if(f&&f.who===undefined&&(n===0||!spare(n))){f.who=n;f.co=n===0;}});if(!KD&&st.faces&&st.faces[st.at]&&st.faces[st.at].who!==undefined){const i=st.faces.findIndex(f=>f.who===undefined);if(i>=0)st.at=i;}
   const d=document.createElement("dialog");d.className="ph-dlg tp-dlg";d.setAttribute("aria-label",KD?L("Who is who in the photo","Quién es quién en la foto"):"Who is who in the team photo");
   d.innerHTML=`<form method="dialog" class="ph-in"><header><b>${L("Who’s who?","¿Quién es quién?")}</b><button type="button" class="ph-x" data-a="close" aria-label="${L("Close","Cerrar")}">×</button></header>
    <div class="tp-pic"><img alt="${KD?L("Your photo","Tu foto"):"Your team photo"}"><div class="tp-marks"></div></div><p class="ph-help tp-help" aria-live="polite"></p>
@@ -75,7 +88,7 @@ function show(q){
   d.addEventListener("submit",e=>e.preventDefault());d.addEventListener("close",()=>d.remove());
   d.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b||busy)return;const a=b.dataset.a;if(a==="close")shut();else if(a==="type")type();else if(a==="new")better();
     else if(a==="other")choose(f=>{shut();start(q,f);});
-    else if(a==="ok"){busy=true;okb.disabled=true;help.textContent=L("Cutting out heads…","Recortando las cabezas…");let bad=0,n=0;const soft=[],out=[];
+    else if(a==="ok"){busy=true;okb.disabled=true;help.textContent=L("Cutting out heads…","Recortando las cabezas…");let bad=0,n=0;const soft=[],out=[];if(!KD)HHPhotos.move(Array.from({length:q.max},(_,i)=>i+1).filter(spare).map(i=>["f"+i,""]));
       for(const f of st.faces){if(f.who==null)continue;let w=f.who;if(other(w)){w=q.aide(w.slice(1));if(!w)continue;}else if(typeof w==="string"){const t=w;w=q.place(t);if(!w)continue;f.who=w;}
         try{n++;const p=f.alt||await piece(im,f,`team-photo-head-${n}.jpg`);help.textContent=`${L("Cutting out heads…","Recortando las cabezas…")} ${n} ${L("of","de")} ${st.faces.filter(x=>x.who!=null).length}`;const sl=q.slots(w),was=KD&&HHPhotos.get(sl.k),old=was&&{file:was.file,crop:was.crop};await HHPhotos.lay(sl,p.file,p.crop);const got=HHPhotos.get(sl.k)||{},hd=await HHHeads.get(got.url).catch(()=>null);
           /* a family's list is short, so it says what is wrong with each head. One with no cut never goes in, and what was there before comes back */
@@ -83,5 +96,5 @@ function show(q){
       if(st.own&&q.pic&&own&&own.checked)try{await HHPhotos.place(q.pic,st.file);}catch(x){}
       shut();q.done(n-bad,KD?out:soft);}});
   look();}
-window.HHTeamPhoto={open,started:id=>!!(last&&last.id===id&&last.faces)};
+window.HHTeamPhoto={open,quick,tried,started:id=>!!(last&&last.id===id&&last.faces)};
 })();

@@ -3,7 +3,7 @@
    Loaded by site.js on devices with a mouse. */
 (function(){
 const ES=()=>new URLSearchParams(location.search).get("lang")==="es"||document.documentElement.lang==="es",L=(a,b)=>ES()?b:a;
-const BTN='[data-ph],[data-phx="new"],[data-phx="face"],[data-tm-photo],[data-one-photo],#iv-photo,.tl-form [data-photo],dialog [data-a="other"],dialog [data-a="go"]',BOX='input[type="file"]:not([disabled])';
+const BTN='[data-ph],[data-phx="new"],[data-phx="face"],[data-tm-photo],[data-one-photo],[data-try="photo"],#iv-photo,.tl-form [data-photo],dialog [data-a="other"],dialog [data-a="go"]',BOX='input[type="file"]:not([disabled])';
 const seen=e=>!!e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden",shown=i=>seen(i)?i:i.closest("label")&&seen(i.closest("label"))?i.closest("label"):null;
 const keyOf=e=>e.dataset.ph||e.dataset.k||e.id||e.dataset.a||"button",picture=f=>/^image\//.test(f.type)||!f.type&&/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)||/\.(heic|heif)$/i.test(f.name);
 const room=()=>{const l=[...document.querySelectorAll("dialog[open]")];return l[l.length-1]||document.body;};

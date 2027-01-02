@@ -331,7 +331,7 @@ function mount(el,opt){
   if((book.pages||pickBox)&&document.fonts)document.fonts.ready.then(()=>{if(!pg.isConnected)return;fit(pg);if(pickBox)HHArtBook.fit(pickBox);});
   if(opt.own){const on=()=>{if(!pg.isConnected){document.removeEventListener("hh-photo",on);return;}resize();show();};document.addEventListener("hh-photo",on);}
   return {
-    go,edit,get index(){return i;},count:n,slots:slots.length,
+    go,edit,seek(f){const k=book.spreads.findIndex(s=>s.some(f));if(k>=0)go(k);},get index(){return i;},count:n,slots:slots.length,
     update(){o=opt.vars();resize();show();covers();},
     style(s){style=ctx.style=s;show();looks();},get look(){return style;},
     photos(files){ctx.photos.forEach(u=>u&&URL.revokeObjectURL(u));ctx.photos=[];[...files].slice(0,slots.length).forEach((f,k)=>ctx.photos[k]=URL.createObjectURL(f));go(firstSpread(0));return ctx.photos.length;},

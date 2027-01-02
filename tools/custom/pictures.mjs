@@ -3,7 +3,7 @@
 import fs from 'fs';import vm from 'vm';import path from 'path';import {fileURLToPath} from 'url';
 const id=process.argv[2],root=path.join(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const window={location:{search:''}};window.ORDER={};// ORDER keeps draft books in the list, as the print tool does
-vm.runInNewContext(fs.readFileSync(path.join(root,'assets/gifts.js'),'utf8'),{window,document:{documentElement:{lang:'en'}},console});
+const box=vm.createContext({window,document:{documentElement:{lang:'en'}},console});for(const f of ['gifts-hidden','gifts'])vm.runInContext(fs.readFileSync(path.join(root,`assets/${f}.js`),'utf8'),box);
 const g=(window.HHGifts||[]).find(x=>x.id===id);
 if(!g||!g.sample||!g.sample.spreads){console.error(`No story book "${id}"`);process.exit(1);}
 const pics=new Map();

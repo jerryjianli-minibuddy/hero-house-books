@@ -107,6 +107,19 @@ for (const b of files.filter(f => /^assets\/books\/[^/]+\/book\.js$/.test(f))) {
   for (const p of ['start.html', ...(team ? ['join.html', 'team.html'] : [])]) if (known.has(p) && !(text(p) ?? '').includes(`src="${b}`)) stop(p, `doesn't load ${b}, so that book can't be filled in`);
 }
 
+// Hidden books (draft:true) live in gifts-hidden.js, which visitors don't load. One left there without draft:true would never show; one in both files would show twice; a finished merge can bring one back into gifts.js.
+if (known.has('assets/gifts-hidden.js')) {
+  const list = (f, w = {}) => { const c = vm.createContext({ window: w, document: {} }); vm.runInContext(text(f), c); return w; };
+  try {
+    const more = list('assets/gifts-hidden.js').HHMore.map(g => ({ id: g.id, draft: g.draft }));
+    const here = list('assets/gifts.js', { ORDER: {} }).HHGifts;
+    for (const g of more) {
+      if (!g.draft) stop('assets/gifts-hidden.js', `the book "${g.id}" is no draft any more: move its entry to assets/gifts.js, or nobody sees it`);
+      if (here.some(x => x.id === g.id)) stop('assets/gifts.js', `the book "${g.id}" is in gifts-hidden.js, too: keep one of them`);
+    }
+  } catch (e) { stop('assets/gifts-hidden.js', `the books can't be read (${e.message})`); }
+}
+
 // 4. Changed scripts, data and styles can be read at all
 for (const f of changed) {
   const s = text(f);

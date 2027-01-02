@@ -5,7 +5,7 @@ A sandbox for trying gift-book ideas. Every person, quote and drawing on it is m
 - `index.html`: home page and gift finder
 - `gifts/`: one page per gift idea, each with a sample book you can page through
 - `gallery/maya.html`: a sample kids' art gallery
-- `assets/`: styles, sample drawings (`art.js`), gift texts (`gifts.js`) and page rendering (`site.js`)
+- `assets/`: styles, sample drawings (`art.js`), gift texts (`gifts.js`; books not on the site yet wait in `gifts-hidden.js`, see the note at the top of each) and page rendering (`site.js`)
 
 ## After adding or changing a book
 

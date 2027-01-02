@@ -2,6 +2,27 @@
    One list per book: [picture, words]. picture = the file name without its ending ("g1" also fits "g1-girl" and "g1b"). The first line that fits the open pages is used, so a picture that
    stands on several pages comes last. {Kid} is the child's name. A new book needs its list here: node tools/site-check/access.mjs says which pages have no words. */
 window.HHPicWords={
+"best-loser":[
+["cover", "{Kid}, in floppy ears on a headband, and Grandpa, in a gray cardigan, stand side by side. Each wears a big red ribbon with their own name on it, like a prize."],
+["back", "An empty space under a table, with a red checked cloth hanging down all around it and one small lamp."],
+["p10", "{Kid} sits alone under the table, legs crossed, one hand on the stomach."],
+["p11", "A long table. On top, the winner sits in the paper crown with the cards. Underneath, {Kid} lifts the edge of the cloth, beside a folded-up Grandpa. A chicken looks in at the window."],
+["p13", "Only a hand comes up over the edge of the table, held out to be shaken."],
+["p14", "{Kid} and the winner, in the paper crown, shake hands across the table."],
+["p15", "{Kid} leans over the board and moves a piece. Across the table, seen from behind, sits a purple hood with a big paper crown on it."],
+["p16", "A huge, empty white room with two very small children in it: the winner at the table, {Kid} standing beside it with a long shadow. The chicken looks in at the door."],
+["p17", "{Kid} stands on a chair and throws both arms up. So does Grandpa. The winner laughs, and the crown flies off. A sheet on the wall keeps count: Grandpa 912, {Kid} 1."],
+["p18", "All three sit around the board in a warm kitchen. The chicken has a chair, too. The sheet on the cupboard says {Kid} 2."],
+["p1", "The winner throws both arms up and the paper crown flies into the air. {Kid}, in the floppy lucky ears, stands on the other side of the board and looks on."],
+["p2", "{Kid}, very large and close, in the floppy ears, right after losing."],
+["p3", "An empty room with one table. {Kid}'s head and two sneakers stick out from under the checked cloth."],
+["p4", "Under the table: Grandpa, folded up until his knees are at his ears, and {Kid}, arms crossed, beside a small lamp."],
+["p5", "Grandpa runs as fast as he can, slippers flying. A white chicken steps over the finish line ahead of him."],
+["p6", "A dark room at night. Grandpa's head looks out between two long curtains, and his red slippers show underneath."],
+["p7", "Grandpa and a big potato, face to face at the edge of a table."],
+["p8", "{Kid} and Grandpa sit under the table by the light of one bulb, each with a hand on the stomach."],
+["p9", "A sandwich on a plate. {Kid} bites into one, Grandpa bites into one, they eat together, and at the end a chicken picks up the crumbs."],
+],
 "same-age":[
 ["cover", "{Kid} in a yellow sweater and the grown-up in a blue coat that is much too big stand side by side, exactly the same height. Their shadows are not: one is a child, the other a full-grown person."],
 ["back", "The grown-up's blue hat lies on the floor."],

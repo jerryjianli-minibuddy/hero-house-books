@@ -1,0 +1,21 @@
+// Cartoon hair in the photo window: offered, chosen, kept after a reload, never under a cap.
+// node tools/qc/cartoon-hair.mjs <folder with u1.jpg, 15.jpg, c1.jpg, 19.jpg> <pictures dir>      photos: project files, coach/players/hard-photos
+import {createRequire} from 'module';import fs from 'fs';import path from 'path';import http from 'http';
+const {chromium,devices}=createRequire(import.meta.url)('playwright'),[dir,out]=process.argv.slice(2),ROOT=path.join(import.meta.dirname,'../..');fs.mkdirSync(out,{recursive:true});
+const T={'.js':'text/javascript','.mjs':'text/javascript','.html':'text/html','.css':'text/css','.wasm':'application/wasm','.svg':'image/svg+xml','.webp':'image/webp'};
+const sv=http.createServer((q,r)=>{fs.readFile(path.join(ROOT,decodeURIComponent(q.url.split('?')[0])),(e,b)=>{r.statusCode=e?404:200;r.setHeader('content-type',T[path.extname(q.url.split('?')[0])]||'application/octet-stream');r.end(b);});}).listen(0),S='http://localhost:'+sv.address().port;
+let bad=0;const ok=(c,t)=>{console.log(c?'ok  ':'FAIL',t);if(!c)bad++;},b=await chromium.launch();
+async function run(tag,how,id){const c=await b.newContext(how),p=await c.newPage(),errs=[];p.setDefaultTimeout(20000);p.on('pageerror',e=>errs.push(e.message));await c.route(/fonts\.g/,r=>r.abort());
+  const coach=id.startsWith('coach'),go=async()=>{await p.goto(`${S}/start.html?gift=${id}`);if(coach)for(let i=0;i<4&&!await p.locator('[data-ph=f0]:visible').count();i++){await p.locator('[data-st=next]:visible').first().click();await p.waitForTimeout(500);}},
+    pick=async(btn,n)=>{const [f]=await Promise.all([p.waitForEvent('filechooser'),btn.click()]);await f.setFiles(path.join(dir,n+'.jpg'));await done();},done=async()=>{await p.waitForTimeout(250);await p.waitForFunction(()=>{const s=document.querySelector('.ph-dlg .ph-say');return s&&s.textContent&&!/Cutting/.test(s.textContent)&&!document.querySelector('.ph-head .wait');});return p.locator('.ph-dlg .ph-say').textContent();},shot=n=>p.screenshot({path:`${out}/${tag}-${n}.png`});
+  await go();await p.locator('main [data-ph]:visible').first().click();await pick(p.locator('.pg-dlg [data-a=go]'),'c1');
+  ok(!await p.locator('.ph-hair').isVisible(),tag+': nothing about hair under a real cap');
+  await pick(p.locator('.ph-dlg [data-a=other]'),'15');ok(await p.locator('.hr-s').isVisible(),tag+': offered at once when the head did not cut out well');ok(/cartoon hair/.test(await p.locator('.ph-say').textContent()),tag+': and the words say so');await shot('offer');
+  await pick(p.locator('.ph-dlg [data-a=other]'),'u1');ok(!await p.locator('.hr-s').isVisible()||coach,tag+': a good cut shows only a button');if(await p.locator('[data-a=hair]').isVisible())await p.locator('[data-a=hair]').click();
+  ok(await p.locator('.hr-s [aria-pressed=true]').textContent()==='Real hair',tag+': real hair is the start');
+  const t0=Date.now();await p.locator('[data-hs=g5]').click();const say=await done();ok(/real face with cartoon hair|little soft/.test(say),`${tag}: ${say} (${Date.now()-t0} ms)`);ok(await p.locator('.hr-c [aria-pressed=true]').getAttribute('aria-label')==='Black',tag+': black hair, as in the photo');
+  await p.locator('[data-hc="5"]').click();await done();await p.waitForTimeout(300);await shot('red');await p.evaluate(()=>{const d=document.querySelector('.ph-dlg');d.scrollTop=1e4;});await shot('red-end');ok(await p.evaluate(()=>{const d=document.querySelector('.ph-dlg');return d.scrollWidth<=d.clientWidth;}),tag+': fits the width');
+  await p.locator('.ph-dlg [data-a=ok]').click();await p.waitForTimeout(1200);const k=coach?'f0':'front',has=()=>p.evaluate(k=>{const q=HHPhotos.get(k);return q&&q.crop.hair+' '+/#hair=g5-5$/.test(q.url)+' '+JSON.stringify(HHPhotos.order().photos[k].crop.hair);},k);
+  ok(await has()==='g5-5 true "g5-5"',tag+': in the book and in the order');await shot('page');await go();await p.waitForFunction(k=>window.HHPhotos&&HHPhotos.get(k),k).catch(()=>{});ok(await has()==='g5-5 true "g5-5"',tag+': still there after a reload');ok(!errs.length,tag+': no errors '+errs.join());await c.close();}
+await Promise.all([run('phone',{...devices['iPhone 13']},'youre-welcome'),run('computer',{viewport:{width:1280,height:800}},'coach-soccer')]);
+await b.close();sv.close();process.exit(bad?1:0);

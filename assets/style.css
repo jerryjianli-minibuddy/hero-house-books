@@ -1345,6 +1345,9 @@ html.motion-full [data-split].split-ready .w>span{animation:wordUp .9s var(--eas
 .hb-fs-x{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:28px;line-height:1;cursor:pointer;z-index:2}
 .hb-full span{color:inherit!important;min-width:0!important;font-size:inherit!important}
 .pager span{white-space:nowrap}
+/* "Pages 26 and 27 of 36" takes two lines beside a phone held sideways and on the smallest phones */
+.hb-fs.side .pager>span{white-space:normal;text-wrap:balance;line-height:1.25}
+@media (max-width:350px){.pager>span{white-space:normal;text-wrap:balance;text-align:center;line-height:1.25;max-width:94px}}
 @media (max-width:1000px){.pager{flex-wrap:wrap;gap:8px}.pager .hb-full{margin-left:auto}}
 @media (max-width:640px){.pager+.notice{margin-top:10px}}
 .pager .hb-full{background:var(--brand);color:#fff;border-color:var(--brand)}

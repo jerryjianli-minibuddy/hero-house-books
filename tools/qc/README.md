@@ -47,3 +47,9 @@ One photo is enough for every birthday book (Jian, Dec 27, 2026); everything els
 `node tools/qc/one-photo.mjs <pictures dir> [kids]`: one photo of all the kids in a family book, every head named with a tap. Run it after a change to `assets/team-photo.js`, `assets/heads.js` or `oneForAll` in `assets/site.js`.
 
 `node tools/qc/drop-photo.mjs <pictures dir>`: photos dropped from the computer onto their spots, in every kind of book (`assets/drop.js`). Run it after a change to `assets/drop.js`, `assets/photos.js` or a new kind of photo button.
+
+## Page numbers under a sample: page-numbers.mjs
+
+    node tools/qc/page-numbers.mjs [--ids knock-knock,museum]
+
+The line under a book says "Pages 26 and 27 of 36", with the numbers of the printed book (Jian, January 2, 2027: "Spread 13 of 16" read like a book of 16 pages). This opens every book on sale and compares each numbered page with the print page of the same number. Run it after adding a book or changing its length. About 90 seconds.

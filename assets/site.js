@@ -545,6 +545,10 @@ const titled=g=>!!(g.spots&&g.sample.titled);
 const previewSpreads=(g,o)=>{const S=storySpreads(g,o),name={cls:"os-name",html:`<p>${g.id==="step-over"?L("In memory of","En memoria de"):L("This book belongs to","Este libro es de")}</p><p class="nm">${o.Owner?"{Owner}":"{Kid}"}</p>${ageLine(o)}`,last:1};return !g.spots?S:g.sample.photoLast?[...S,[{ded:1},{html:""}],...(g.sample.back?[[Object.assign({shut:true},backPage(g))]]:[])]:[...(titled(g)?[S[0],[{ded:1},name]]:[[S[0][0],name],[{ded:1},S[0][1]]]),...S.slice(1),...(g.end?[[{end:"photo"},{end:"words"}]]:[]),...(g.sample.back?[[Object.assign({shut:true},backPage(g))]]:[])];};
 /* the book as it lies on the table (Jian, Dec 28: "This left page is the cover right? Then what's actually on the left page?"): closed, front cover up;
    then the inside of the cover, which the printer leaves white (help.lulu.com, "Hardcover endsheets"), across from page 1 */
+/* the page count we sell (priceNote, or pagesBy for 2 to 5 children), two more when the family's closing photo or words don't fit in it. The same sum as `want` in tools/print/story-book.html */
+const soldPages=(g,o)=>{const g0=G.find(x=>x.id===g.id)||g,want=(g0.pagesBy&&g0.pagesBy[o.nn])||+(/(\d+) (?:pages|páginas)/.exec(g0.priceNote)||[,24])[1],add=endUsed(g)?2:endKept(g)?1:0,told=(g.sample.photoLast?1:3)+2*(storySpreads(g,o).length-1)+add;return add&&told>=want?told+1:want;};
+/* a book shown by assets/book.js as a sample: pairs of pages in the whole printed book, from the page count we sell where it is fixed */
+const wholeOf=(g,b)=>{const m=/(\d+)[ -]p(?:age|ágina)/.exec((G.find(x=>x.id===g.id)||g).priceNote);return m&&!g.team?m[1]/2:b.spreads.length;};
 const wholeBook=(g,o)=>{const [first,...rest]=previewSpreads(g,o);return [[Object.assign({},first[0],{shut:"front"})],/* nothing can be printed on the inside of the cover, so page 1 is shown alone */titled(g)?[Object.assign({},first[1],{shut:"page"})]:[{inside:true},first[1]],...rest];};
 /* the drawn back cover (Jian, Dec 28: "don't we need to design cover too? Front and back"): sample.back = a page with a picture, the words are g.back.
    In the sample it comes last and alone, as the closed book (Jian, Dec 28: "Can we see the back cover too?"): next to another page it read as one more inside page */
@@ -1006,14 +1010,22 @@ function book(el,g,given,opt){
   /* books whose finished layout has its pictures (assets/books/<id>/book.js, sampleSpreads set) show the first ~15 pages of it */
   const BKS=!ES&&window.HHBook&&window.HHBooks&&HHBooks[g.id],orig=(window.HHGifts||[]).find(x=>x.id===g.id),B=opt&&opt.base!=null?opt.base:`${root}assets/books/${g.id}/`,M=opt&&opt.map||(h=>h);
   if(!opt&&BKS&&BKS.sampleSpreads&&orig&&g.sample===orig.sample){let cur=given;el.classList.remove("bedtime","night-book");
-    const bk=HHBook.mount(el,{book:Object.assign({},BKS,{spreads:document.body.dataset.page==="start"&&(BKS.plan||BKS.trim)?BKS.spreads:BKS.spreads.slice(0,BKS.sampleSpreads)}),base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,cur),note:()=>artNote(g,vars(g,cur)),own:ownPages(g),style:LOOK,pick:BKS.pages&&BKS.styles?pickLook:null,...pageChg(g,()=>cur)});
+    const bk=HHBook.mount(el,{book:Object.assign({},BKS,{whole:wholeOf(g,BKS),spreads:document.body.dataset.page==="start"&&(BKS.plan||BKS.trim)?BKS.spreads:BKS.spreads.slice(0,BKS.sampleSpreads)}),base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,cur),note:()=>artNote(g,vars(g,cur)),own:ownPages(g),style:LOOK,pick:BKS.pages&&BKS.styles?pickLook:null,...pageChg(g,()=>cur)});
     return {get index(){return bk.index;},go:(k,q)=>bk.go(k,q),edit:f=>bk.edit(f),update(ng){cur=ng;bk.update();},title:()=>fill(BKS.title,vars(g,cur))};}
   let i=0,SP=wholeBook(g,V(g,given)),n=SP.length;
   el.innerHTML=`<div class="spread"></div><div class="pager"><button type="button" data-p="-1">${L("Back","Atrás")}</button><span></span><button type="button" data-p="1">${L("Next","Siguiente")}</button></div><p class="notice"></p>`;
   const sp=el.querySelector(".spread"),lab=el.querySelector(".pager span"),[b,f]=el.querySelectorAll(".pager button"),note=el.querySelector(".notice");
   let o=V(g,given);
-  const lays=p=>storyLays(g,o,p,B),page=p=>p.inside?`<div class="page in-cov"><p>${L("Inside of the cover. Blank in the printed book.","Interior de la tapa. En blanco en el libro impreso.")}</p></div>`:M(storyPage(g,o,p,B)),pre=titled(g)?1:0,inner=()=>n-1-pre-(g.sample.back?1:0); /* the open pairs of pages, without the two covers */
+  const lays=p=>storyLays(g,o,p,B),page=p=>p.inside?`<div class="page in-cov"><p>${L("Inside of the cover. Blank in the printed book.","Interior de la tapa. En blanco en el libro impreso.")}</p></div>`:M(storyPage(g,o,p,B));
   if(g.sample.night)el.classList.add("bedtime","night-book");el.classList.toggle("big-words",!!g.sample.big);el.classList.toggle("day-book",!!g.sample.day);(g.bed||g.tale||g.set==="jobs"||g.sibSize||g.sample.paper)&&el.classList.add("bk-"+g.id);["chalk","ink","tile","wall","tissue"].forEach(k=>el.classList.toggle(k+"-book",g.sample.look===k));el.classList.toggle("bleed-book",!!g.sample.bleed);el.classList.toggle("pen-book",g.sample.look==="pen");el.classList.toggle("paper-book",g.sample.look==="paper");
+  /* real page numbers, as in the printed book and its page count (Jian, Jan 2, 2027: "Spread 13 of 16" read like a book of 16 pages). Page 1 is alone on the right, so pair i holds pages 2i-2 and 2i-1;
+     a book without photo spots prints a name page and a blank one before its title. late = the last pair is the very last page beside the white inside of the back. tools/qc/page-numbers.mjs compares this with the print pages */
+  const late=()=>!!g.sample.photoLast&&!SP[i][0].shut&&!SP[i+1+(g.sample.back?1:0)],sold=()=>soldPages(g,o),
+    pageOf=()=>{const a=2*i-2+(g.spots?0:2),T=sold();if(i===1)return g.spots?L(`Page 1 of ${T}`,`Página 1 de ${T}`):L("Title page","Portadilla");return late()?L(`Page ${T} of ${T}`,`Página ${T} de ${T}`):L(`Pages ${a} and ${a+1} of ${T}`,`Páginas ${a} y ${a+1} de ${T}`);},
+    /* the closing photo and words of a book that has no room for them are two pages more, only once somebody adds them */
+    extra=()=>{const s=SP[i][0];return s.end&&!endUsed(g)&&!endKept(g)&&2*i-1>=sold();},
+    /* what the printed book has after the last pair shown here */
+    after=()=>{const nx=SP[i+1];if(i<2||late()||nx&&!nx[0].shut||extra())return "";const T=sold(),a=2*i+(g.spots?0:2),k=T-a+1;return k===1?L(`Then comes page ${T}, with our logo.`,`Después viene la página ${T}, con nuestro logotipo.`):k>1?L(`Then come pages ${a} to ${T}: room to write, and our logo.`,`Después vienen las páginas ${a} a ${T}: espacio para escribir y nuestro logotipo.`):"";};
   /* phones show one page at a time (q counts single pages), and the page turns over from its left edge */
   let one=false,q=0,P=n*2;
   /* a drawn cover gets its title from the printed cover (assets/size.js), as soon as that is here */
@@ -1029,11 +1041,12 @@ function book(el,g,given,opt){
       HHSize.spin(sn,g,now,B,{at:lidAt===k||lidAt===null&&SPUN.at===k?null:at,st:SPUN,intro:first&&front,map:M,open:()=>turn(front?1:-1)});lidAt=SPUN.at=k;}else lidAt="";
     /* measured again once the story font is in: the stand-in font is wider and would shrink the words for nothing */
     const fit=()=>{if(g.sample.night)storyFit(sp);pageFit(sp);const c=sp.querySelector(".cv-real>div");if(c&&cv){cv.fit(c);real();}};fitNow=fit;fit();if(document.fonts)document.fonts.ready.then(fit);HHPics(sp,g.id,o.Kid);
-    if(!spun())lab.textContent=front?L("Front cover","Portada"):sole?L("Page 1","Página 1"):s[0].shut?L("Back cover","Contraportada"):one?L(`Page ${q+1} of ${P}`,`Página ${q+1} de ${P}`):L(`Spread ${i-pre} of ${inner()}`,`Páginas ${i-pre} de ${inner()}`);
+    if(!spun())lab.textContent=front?L("Front cover","Portada"):s[0].shut&&!sole?L("Back cover","Contraportada"):one?L(`Page ${q+1} of ${P}`,`Página ${q+1} de ${P}`):extra()?L("Two optional pages","Dos páginas opcionales"):pageOf();
     if(!spun())chg();b.disabled=one?q===0:i===0;f.disabled=one?q===P-1:i===n-1;
     /* on a book's own page the names and choices sit under the sample, so "above" becomes a link down to them */
     const cap=fill(g.sample.caption,o);
     note.innerHTML=opt?"":spun()?front?L("Drag the book to see its spine and its back. Tap it to open.","Arrastra el libro para ver el lomo y la parte de atrás. Tócalo para abrirlo."):L("Drag the book to turn it around.","Arrastra el libro para girarlo."):g.mine?esc(g.mine):(document.getElementById("mine")?cap.replace(/\babove\b/,'<a href="#mine">below</a>'):cap)+(artNote(g,o)?" "+esc(artNote(g,o)):"")+(g.sample.link?` <a href="${root}${g.sample.link[1].replace("../","")}">${esc(g.sample.link[0])}</a>`:"");
+    const then=opt||g.mine?"":after();if(then)note.append(` ${then}`);
     if(!opt&&g.sample.back&&!(spun()&&front))note.insertAdjacentHTML("beforeend",` <button type="button" class="linkish" data-cov>${s[0].shut&&!front&&!sole?L("See the front cover","Ver la portada"):L("See the back cover","Ver la contraportada")}</button>`);}
   /* one small button beside Back and Next for everything that can be changed on the open pages, headshot and words (Jian, Dec 30: two big ones below pushed the book off the screen).
      On a book's own page it keeps its place but only shows where there is something to change, so Next never moves under the thumb */
@@ -1868,7 +1881,7 @@ function phoneSample(g,given,full){
   let el=full?null:document.getElementById("book"),home=el&&el.parentNode,next=el&&el.nextSibling;
   if(full){const BK=window.HHBooks&&HHBooks[g.id];if(!BK||!window.HHBook)return;
     const make=()=>{if(!mq.matches||el)return;el=document.createElement("div");el.className="book p-sample-top";el.setAttribute("aria-label","Sample book");
-      h1.after(el);el.hb=HHBook.mount(el,{book:Object.assign({},BK,{spreads:BK.spreads.slice(0,BK.sampleSpreads||8)}),base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),own:ownPages(g),...pageChg(g,()=>given)});};
+      h1.after(el);el.hb=HHBook.mount(el,{book:Object.assign({},BK,{whole:wholeOf(g,BK),spreads:BK.spreads.slice(0,BK.sampleSpreads||8)}),base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),own:ownPages(g),...pageChg(g,()=>given)});};
     make();under();mq.addEventListener("change",()=>{make();under();});return;}
   if(!el)return;
   const place=()=>{if(el.classList.contains("hb-fs"))return;if(mq.matches){if(el.previousElementSibling!==h1){h1.after(el);el.classList.add("p-sample-top");}}
@@ -1889,7 +1902,7 @@ const tableKind=(()=>{const n=navigator,u=n.userAgent,ios=/iPad|iPhone|iPod/.tes
   return /Android/.test(u)&&!/Firefox|OculusBrowser|; wv\)/.test(u)?"android":"";})();
 const onTable=g=>!!tableKind&&TABLE.includes(g.id);
 document.addEventListener("click",e=>{if(!e.target.closest("[data-table]"))return;const id=document.body.dataset.gift,g=G.find(x=>x.id===id);if(!g)return;
-  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=01020856`,location.href).href,a=document.createElement("a");
+  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=01020109`,location.href).href,a=document.createElement("a");
   if(tableKind==="ios"){/* the picture inside the link is what makes Safari open the viewer at once; the size stays the book's own */a.rel="ar";a.href=file("usdz")+"#allowsContentScaling=0";a.append(document.createElement("img"));}
   else a.href=`intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(file("glb"))}&mode=ar_preferred&resizable=false&title=${encodeURIComponent(g.name)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href.split("#")[0]+"#size")};end;`;
   a.style.display="none";document.body.append(a);a.click();setTimeout(()=>a.remove(),2000);});
@@ -1899,7 +1912,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=01020856`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=01020109`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }
@@ -2027,7 +2040,7 @@ function fullBookHtml(g,given){
   </section>`;
 }
 function fullBook(g,given){
-  const bk=HHBook.mount(document.getElementById("hbook"),{book:HHBooks[g.id].sampleSpreads?Object.assign({},HHBooks[g.id],{spreads:HHBooks[g.id].spreads.slice(0,HHBooks[g.id].sampleSpreads)}):HHBooks[g.id],base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),note:()=>artNote(g,vars(g,given)),own:ownPages(g),...pageChg(g,()=>given)});
+  const bk=HHBook.mount(document.getElementById("hbook"),{book:HHBooks[g.id].sampleSpreads?Object.assign({},HHBooks[g.id],{whole:wholeOf(g,HHBooks[g.id]),spreads:HHBooks[g.id].spreads.slice(0,HHBooks[g.id].sampleSpreads)}):HHBooks[g.id],base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),note:()=>artNote(g,vars(g,given)),own:ownPages(g),...pageChg(g,()=>given)});
   document.getElementById("hbook").hb=bk;const mini=document.getElementById("fill-mini");
   const renderMini=()=>{if(!mini)return;const pg=HHBooks[g.id].spreads.flat().find(p=>p.t==="photo"&&p.slot===0);
     if(pg)mini.innerHTML=HHBook.pageHtml(pg,vars(g,given),{book:HHBooks[g.id],base:`${root}assets/books/${g.id}/`},"r");};renderMini();
@@ -2045,7 +2058,7 @@ function fullBook(g,given){
 /* ---------- look inside ---------- */
 function lookInside(g){
   const im=document.getElementById("look-img"),cnt=document.getElementById("look-count"),th=[...document.querySelectorAll(".look-thumbs button")];
-  let i=0;const go=n=>{i=(n+g.look)%g.look;im.src=`${root}assets/look/${g.id}-${i+1}.webp`;im.alt=`${g.name} sample, spread ${i+1} of ${g.look}`;cnt.textContent=`Spread ${i+1} of ${g.look}`;th.forEach((b,k)=>b.setAttribute("aria-current",k===i?"true":"false"));};
+  let i=0;const go=n=>{i=(n+g.look)%g.look;im.src=`${root}assets/look/${g.id}-${i+1}.webp`;im.alt=`${g.name} sample, picture ${i+1} of ${g.look}`;cnt.textContent=`Picture ${i+1} of ${g.look}`;th.forEach((b,k)=>b.setAttribute("aria-current",k===i?"true":"false"));};
   document.getElementById("look-prev").onclick=()=>go(i-1);document.getElementById("look-next").onclick=()=>go(i+1);
   th.forEach(b=>b.onclick=()=>go(+b.dataset.i));
   const st=im.parentElement;st.tabIndex=0;st.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")go(i-1);if(e.key==="ArrowRight")go(i+1);});
@@ -3496,7 +3509,7 @@ function acPage(word,letters,lines){const sug=acSug(letters),n=Math.max(4,letter
   return `<div class="pr-ac" style="--n:${n}"><p class="pr-ac-h">${esc(word)}</p><ol>${letters.map((c,i)=>`<li><b>${esc(c)}</b><span>${esc((lines[i]||"").trim()||sug[i])}</span></li>`).join("")}</ol></div>`;}
 setTimeout(sibFields,0);
 window.HHName=NM;
-window.HHPrint={ready:isReady,backPage,kids:kidsDone,curly,title:(g,given)=>plain(fill(isReady(g)?g.sample.title:g.name,V(g,given))),last:given=>{LAST_GIVEN=given;},site:{open:(el,g,given)=>{const k=window.HHBook&&window.HHBooks&&HHBooks[g.id];return k&&!isReady(g)?HHBook.mount(el,{book:k.sampleSpreads?Object.assign({},k,{spreads:k.spreads.slice(0,k.sampleSpreads)}):k,base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),note:()=>artNote(g,vars(g,given)),own:ownPages(g)}):book(el,g,given);},G,root,esc,money,giftUrl,startUrl,packTotal,shipLine},artNote,npOk,namePageHtml,curly,spotName,ownPages,ownSpots,lastYear,book,customGift,short,told,oursLeft,storyPage,stick,storyCls,endUsed,endKept,ageLine,storySpreads,storyFit,esGift,storyVars:V,curly,fill,cleanCanvas,calGrid,monthName,vars,gift:id=>G.find(x=>x.id===id),ES,L,lnyAnyCover,lnyWishHtml,rhPageHtml,rhWho,rhMany,o18Html,O18_HERO,o18Ok,patPage,PAT_DEF,PAT_PAL_DEF,acPage,acWord,acLetters,AC_KEY,wdBook,wdOk};
+window.HHPrint={ready:isReady,backPage,kids:kidsDone,curly,title:(g,given)=>plain(fill(isReady(g)?g.sample.title:g.name,V(g,given))),last:given=>{LAST_GIVEN=given;},site:{open:(el,g,given)=>{const k=window.HHBook&&window.HHBooks&&HHBooks[g.id];return k&&!isReady(g)?HHBook.mount(el,{book:k.sampleSpreads?Object.assign({},k,{whole:wholeOf(g,k),spreads:k.spreads.slice(0,k.sampleSpreads)}):k,base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,given),note:()=>artNote(g,vars(g,given)),own:ownPages(g)}):book(el,g,given);},G,root,esc,money,giftUrl,startUrl,packTotal,shipLine},artNote,npOk,namePageHtml,curly,spotName,ownPages,ownSpots,lastYear,book,customGift,short,told,oursLeft,storyPage,stick,storyCls,endUsed,endKept,ageLine,storySpreads,storyFit,esGift,storyVars:V,curly,fill,cleanCanvas,calGrid,monthName,vars,gift:id=>G.find(x=>x.id===id),ES,L,lnyAnyCover,lnyWishHtml,rhPageHtml,rhWho,rhMany,o18Html,O18_HERO,o18Ok,patPage,PAT_DEF,PAT_PAL_DEF,acPage,acWord,acLetters,AC_KEY,wdBook,wdOk};
 
 /* what the birthday invitation needs from here (assets/invite.js): the child's head sits the same way as on the book covers */
 if(document.body.dataset.page==="invite")window.HHInvite={G,root,NM,giftUrl,ageBooks:AGE_BOOKS,face:kidFace,tone:kidTone,spot:kidSpot,fill:kidFill};

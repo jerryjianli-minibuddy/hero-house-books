@@ -6180,5 +6180,60 @@
     }
    ]
   }
+ },
+ {
+  "handle": "you-were-there-mom",
+  "input": {
+   "title": "You Were There, Mom",
+   "handle": "you-were-there-mom",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "mothers day",
+    "mom",
+    "birthday",
+    "book"
+   ],
+   "descriptionHtml": "<p>Your child makes a macaroni frame for Mother's Day and needs one picture of Mom to go in it. There are four thousand pictures in the house, and she isn't in any of them. So she must have missed everything. Then there's a shadow on the sand, and a blurry thumb, and your child works out who was holding the camera.</p><p><strong>Hardcover, 8¼ × 8¼ in, 34 pages, ages 4 to 10</strong></p><h3>How it works</h3><ol><li><strong>Add one photo of your child.</strong> We cut out the head. It goes into every picture in the story, from the first birthday to the lobster.</li><li><strong>Add one photo of Mom.</strong> It's the last picture in the book, in the macaroni frame, with a thumb over one corner.</li><li><strong>Tell us what they call her.</strong> Mom, Mama, Mommy. Add the teacher's name if you like.</li><li><strong>We print it.</strong> A hardcover, made to order, with one free round of changes.</li></ol><h3>Inside the book</h3><ul><li>One story, about five minutes read aloud</li><li>Your child in every photo in the house: on the beach, in the bath, as a lobster</li><li>Mom's shadow, Mom's thumb and Mom's elbow, for children who look closely</li><li>A page where every picture looks straight at her</li><li>Her own photo on the last page of the story</li><li>Four prints for the next pictures of her, filled by you or left open</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $5 off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>We really have no good photo of her.</strong><br>Then you know why we made this book. Take one today. A little blurry is fine, and so is soup.</p><p><strong>How many photos do we need?</strong><br>Two. One of your child's face and one of Mom. There's room for four more of her at the end, and you can leave those empty and glue them in later.</p><p><strong>We have more than one child.</strong><br>This one is about one child and Mom. For two to four, take a look at “Mom, You're in Trouble!”, where all of them have a part.</p><p><strong>Is it a sad book?</strong><br>For about four pages. Then there's a thumb.</p><p><strong>Can it say Mama or Mommy?</strong><br>Yes. Whatever you type is in the story and on the cover.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "You Were There, Mom | Chimney Books",
+    "description": "A personalized Mother's Day book for the mom who took all the photos and is in none of them. Your child's face in every picture, and hers on the last page. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/you-were-there.webp",
+     "alt": "The book You Were There, Mom on a wooden nightstand under a lamp, with a copy open to the last page of the story: a child holds up a phone, and across from her is a real photo of Mom, laughing, in a macaroni frame",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "47.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

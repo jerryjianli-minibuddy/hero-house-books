@@ -35,6 +35,11 @@
    "kind": "text smaller than 11px",
    "match": "span.ph-chip",
    "why": "The little \"+ Photo\" label on a small picture of the cover; the page says beside it that you can tap a photo, and there is an \"Add a photo\" button (Dec 27, 2026)."
+  },
+  {
+   "kind": "hard to use for some people: All touch targets must be 24px large, or leave sufficient space",
+   "match": "gifts/ten-years.html",
+   "why": "Ten small heads on one cover, all opening the same single photo; the big photo button below does it too (Jan 1, 2027)."
   }
  ]
 }

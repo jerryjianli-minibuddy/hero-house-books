@@ -2764,9 +2764,9 @@ window.HHGifts=[
   {k:"ded", ratio:1, up:true, inch:4.7, name:"A photo on the first page", note:"The two of you, any day this year."},
   {k:"ded", max:120, keep:true, name:"Your words on the first page", note:"They go under the photo.", def:"For {Kid}, because."},
   {k:"now", ratio:1, over:true, air:true, inch:8.75, eg:"eg-today", name:"{Kid} is three", note:"A new photo, from this week. Close, looking at you. It fills the page. Leave it empty, and the drawn {Kid} is there."},
-  {k:"p1", ratio:.9963, air:true, inch:4.9, frame:"frame", win:[12.06,11.89,75.93,76.22], over:true, src:"frame-empty", name:"{P1}", note:"No such photo? Leave it empty. The drawn {Kid} does it, or Hedgehog writes in the frame what we should imagine."},
-  {k:"p2", ratio:.997, air:true, inch:4.4, frame:"frame-behind", win:[12.19,38.93,75.62,52.75], over:true, src:"frame-behind-empty", name:"{P2}", note:"Blurry is fine. That happens with this one."},
-  {k:"p3", ratio:.997, air:true, inch:5, frame:"frame-over-head", win:[12.19,7.2,75.85,44.93], over:true, src:"frame-over-head-empty", eg:"eg-friend", egFor:["Friend","Ben"], name:"{Kid} and {Friend}", note:"Close together, so both faces fit in the frame. Leave it empty, and {Friend} hid."},
+  {k:"p1", ratio:.9963, air:true, inch:4.9, frame:"frame", win:[11.56,11.39,76.93,77.22], over:true, src:"frame-empty", name:"{P1}", note:"No such photo? Leave it empty. The drawn {Kid} does it, or Hedgehog writes in the frame what we should imagine."},
+  {k:"p2", ratio:.997, air:true, inch:4.4, frame:"frame-behind", win:[11.64,38.53,76.72,53.5], over:true, src:"frame-behind-empty", name:"{P2}", note:"Blurry is fine. That happens with this one."},
+  {k:"p3", ratio:.997, air:true, inch:5, frame:"frame-over-head", win:[11.64,6.8,76.95,45.65], over:true, src:"frame-over-head-empty", eg:"eg-friend", egFor:["Friend","Ben"], name:"{Kid} and {Friend}", note:"Close together, so both faces fit in the frame. Leave it empty, and {Friend} hid."},
   {k:"think", ratio:1, over:true, air:true, inch:8.75, name:"Thinking", note:"A serious face, or one that's looking at something. This is the page where Hedgehog asks {Kid}, and the photo fills it. Leave it empty, and the drawn {Kid} thinks."},
   {k:"last", max:120, name:"Your words on the last page", note:"In your own handwriting style, under the birthday line.", def:"We love you, {Kid}. Ask us anything."}],
  story:"The hedgehog is ours. The question is {Kid}'s, and we don't know the answer either.",
@@ -2791,7 +2791,7 @@ window.HHGifts=[
   last:{img:"g-last",on:["sweep 161 94 34-"],tags:[{t:"BECA",f:"hand",x:50,y:38.5,w:80.5,h:47,sy:1.97,ink:"#2f559b"},{t:"USE!",f:"hand",x:142.9,y:38.5,w:85,h:47,sy:1.85,ink:"#2f559b"}]},
   now:{img:"g-cream",on:["kid-more 50 91 76!now","asking 159 97 33"],ph:[{k:"now",x:0,y:0,w:100,h:100}]}},
  sample:{
-  back:{img:"back", kid:[31.09,28,38.73,37.55,1.12]},
+  back:{img:"back", kid:[31.09,28,38.73,37.55,1.12], noLow:true, kidBk:"22% 28%,32% 28%,32% 44%,22% 44%;37.8% 28%,48% 28%,48% 44%,37.8% 44%", kidTop:"M27.31 46.59L27.35 46.82L42.44 46.82L42.44 46.55L41.68 43.62L40.30 39.96L39.92 39.16L39.35 38.29L38.97 37.94L38.25 37.56L37.90 37.18L37.75 37.18L37.07 37.83L36.53 38.17L35.39 38.55L34.44 38.55L33.52 38.29L32.76 37.83L32.08 37.18L31.92 37.18L31.58 37.56L30.70 38.02L30.32 38.40L29.68 39.35L29.14 40.80L28.91 41.10L28.91 41.41L28.08 43.62Z"},
   title:"But Why, {Kid}?", caption:"Sample book. {Kid} and the photos are made up. Change a name above, or tap a photo to try your own.", coverSize:1.5, coverMax:1.5, night:true, big:true, day:true, bleed:true, paper:true, spreads:[
   [{img:"cover", bday:[18.5,42.8,9.9,"#a3262c","#fff3dc","#ffd27a"], at:"t", html:"<h4>But Why, {Kid}?</h4>"}, {cls:"bw-red", html:"<h4 class=\"{TtlFit}\">But Why, {Kid}?</h4>"}],
   [{scene:"house",wide:"l",at:"t",html:"<p class=\"lead\">Hedgehog knew everything.</p><p class=\"lead\">It was all in the book.</p>"}, {scene:"house",wide:"r"}],
@@ -3147,7 +3147,7 @@ window.HHGifts=[
   clap:{img:"g-lilac",on:["clap 108 95.5 84"]},
   today:{img:"k-today",bare:"today g-mint",on:["close-book 126 95.5 49"],ph:[{k:"today",x:23,y:4,w:54,h:54}]}},
  sample:{title:"{Kid} Do It!", caption:"Sample book. {Kid} and the photos are made up. Change a name above, or tap a photo to try your own.", coverSize:1.6, coverMax:1.35, night:true, big:true, day:true, bleed:true, paper:true,
-  back:{img:"back", kid:[63.85,32.38,76.15,47.47,1.25]},
+  back:{img:"back", kid:[63.85,32.38,76.15,47.47,1.25], noLow:true, kidBk:"54% 32%,65.2% 32%,65.2% 56%,54% 56%;74.8% 32%,84% 32%,84% 55%,74.8% 55%", kidTop:"M84.00 53.83L80.80 51.66L78.40 48.91L77.14 47.66L76.38 47.12L76.50 47.28L76.23 47.54L75.96 47.28L76.00 47.09L75.62 46.67L75.28 46.44L74.90 46.40L73.94 47.39L73.03 48.08L72.15 48.53L71.05 48.88L69.45 48.95L68.50 48.76L67.43 48.34L66.17 47.47L65.87 47.50L64.76 48.11L62.90 49.56L61.79 50.63L60.57 52.00L59.01 54.40L58.25 55.89L58.13 56.42L58.17 56.50L58.32 56.42L58.86 56.95L59.50 57.41L60.61 57.83L61.03 58.25L61.37 58.25L63.62 55.24L65.18 54.02L65.41 54.25L65.41 55.54L65.30 55.89L65.49 56.08L65.22 56.34L65.03 56.19L64.99 56.30L65.07 56.23L65.30 56.46L65.07 56.69L64.91 56.53L64.91 57.94L64.69 59.20L78.36 59.20L78.48 58.02L78.36 55.66L78.59 55.43L80.34 56.46L81.94 57.10L82.59 57.26L82.93 56.95L82.40 56.30L82.59 55.50L83.09 54.70Z"},
   spreads:[
   [{img:"cover", bday:[16.8,33.5,8.9,"#c93a1e","#fff6e0","#ffd84a"], at:"t", html:"<h4>{Kid} Do It!</h4>"}, {cls:"di-pink", html:"<h4 class=\"{TitleFit}\">{Kid} Do\u00a0It!</h4>"}],
   [{scene:"arms",wide:"l",at:"t",html:"<p>Octopus had eight arms.</p><p>Octopus wanted to help somebody.</p>"}, {scene:"arms",wide:"r"}],

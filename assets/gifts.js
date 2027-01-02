@@ -3638,7 +3638,7 @@ spots:[{k:"ded",ratio:1,inch:4.7,frame:"frame-square",win:[6.79,6.79,86.43,86.43
    [{img:"h18-{kk}-{pg}",wide:"l",html:p(`{Par} got the middle.`),at:"t",ink:"dark"},{img:"h18-{kk}-{pg}",wide:"r",html:p(`Nobody measured.`),at:"t",ink:"dark"}],
    [{cls:"doing",html:`<h4>For {Par},</h4><p class="small">from {K1} and {K2}. Draw on this page together.</p>`},{cls:"doing",html:`<p class="small">Nobody measures it.</p>`}]
   ]}}),
- book({id:"own-room", gift:"For Mom or Dad, from three kids aged 4 to 8",draft:false,photo:"The book Nora Gets Her Own Room on a nightstand under a lamp, a house cut open on its cover with a girl alone in a big plum room and two boys listening at the wall, and a copy open to a page inside",mix:[["g","b","b"],["b","g","g"]],ages:"4 to 8",pick:"For a mom or dad of two boys and a girl, or two girls and a boy",name:"Nora Gets Her Own Room",short:"Nora Gets Her Own Room",
+ book({id:"own-room", gift:"For Mom or Dad, from two brothers and a sister, or two sisters and a brother, aged 4 to 8",draft:false,photo:"The book Nora Gets Her Own Room on a nightstand under a lamp, a house cut open on its cover with a girl alone in a big plum room and two boys listening at the wall, and a copy open to a page inside",mix:[["g","b","b"],["b","g","g"]],ages:"4 to 8",pick:"For a mom or dad of two boys and a girl, or two girls and a boy",name:"Nora Gets Her Own Room",short:"Nora Gets Her Own Room",
   back:"Two bedrooms. Three kids. One wall, and a lot of knocking.",
   forLine:"From three kids, one of them the only girl or the only boy",
   tagline:"Two of them share a room. The third one gets a door, a whole floor, and nobody to laugh with in the dark. And somebody has been sleeping on the couch all this time.",

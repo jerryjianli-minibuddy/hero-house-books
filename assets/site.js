@@ -498,11 +498,11 @@ function mixVars(g,o,given){const kids=mixOf(g,o.Are),names=mixNames(kids,kids.m
   Object.assign(o,{Par:P,PP:P.toUpperCase(),pp:d?"dad":"mom",pg:GRANDS.test(P)?d?"grandpa":"grandma":d?"dad":"mom",phe:d?"he":"she",phis:d?"his":"her",phim:d?"him":"her",kk:kids[0]==="g"?"girl":"boy",one:kids[0]==="g"?"sister":"brother",many:kids[1]==="g"?"sister":"brother",Owner:P});}
 /* "Mom, You're in Trouble!": the story has one version each for one, two and three kids (n:[2] on a spread). The sentences a family picks are made to fit into ours */
 function castVars(g,o){o.nn=String(o.kidPics.length);const S=o.kidPics.map(p=>p[1]),used={g:0,b:0},clean=(t,d)=>{t=String(t||"").trim()||d;t=t.replace(/["\u201c\u201d]/g,"'").replace(/(^|[\s(])'/g,"$1\u2018").replace(/'/g,"\u2019").replace(/[.\s]+$/,"");return t.charAt(0).toUpperCase()+t.slice(1)+(/[!?\u2026]\u2019?$|[.]\u2019$/.test(t)?"":".");};
-  /* whose example face: a girl's for a girl, a boy's for a boy */o.eg={"front-m":"M"};S.forEach((s,i)=>{o.eg[["front","front-b","front-c"][i]]=s==="g"?i===2&&used.g<2?"J":"N":i===2&&used.b<2?"J":"S";used[s]++;o["bro"+(i+1)]=s==="g"?"sister":"brother";});
+  /* whose example face: a girl's for a girl, a boy's for a boy */o.eg={"front-m":"M"};S.forEach((s,i)=>{o.eg[["front","front-b","front-c","front-d"][i]]=i===2?"J":(s==="g"?"NGW":"SLT")[used[s]++];o["bro"+(i+1)]=s==="g"?"sister":"brother";});
   o.PAR=o.Par.toUpperCase();o.TitleK=Math.min(1,11.5/(o.Par.length+8)).toFixed(3);const own=manyOf(o.Does),def=manyOf(g.fields.find(f=>f.k==="Does").def);o.C1=clean(own[0],def[0]);o.C2=clean(own[1],def.find(x=>x!==own[0]));
-  o.Night="when "+String(o.Night||"").trim().replace(/^when\s+/i,"");o.Fall=String(o.Fall||"The swing").toLowerCase();o.fk=/bar/.test(o.Fall)?"bars":/slide/.test(o.Fall)?"slide":"swing";o.Sub=o.nn==="1"?`${o.K1} asks the questions. ${o.K1} also has the spoon.`:`${o.K1} asks the questions. ${o.K2} has the spoon.${o.nn==="3"?` ${o.K3} has the flashlight.`:""}`;}
-/* The Family Epic trips: one to three children, any mix, oldest first. A, B and C are three jobs in the story; with fewer children one child has more than one. kidPics and a, b, c name their drawings. */
-function trioVars(g,o){const kids=mixOf(g,o.Are),n=kids.length,N=kids.map((_,i)=>o["K"+(i+1)]),P=kids.map((s,i)=>`${i+1}${s}`),at=[[0,0,0],[0,1,1],[0,1,2]][n-1];
+  o.Night="when "+String(o.Night||"").trim().replace(/^when\s+/i,"");o.Fall=String(o.Fall||"The swing").toLowerCase();o.fk=/bar/.test(o.Fall)?"bars":/slide/.test(o.Fall)?"slide":"swing";o.Sub=o.nn==="1"?`${o.K1} asks the questions. ${o.K1} also has the spoon.`:`${o.K1} asks the questions. ${o.K2} has the spoon.${+o.nn>2?` ${o.K3} has the flashlight.`:""}${+o.nn>3?` ${o.K4} has the animals.`:""}`;}
+/* The Family Epic trips: one to three children (four in "Mom, You're in Trouble!"), any mix, oldest first. A, B and C are three jobs in the story; with fewer children one child has more than one. kidPics and a, b, c name their drawings. */
+function trioVars(g,o){const kids=mixOf(g,o.Are),n=kids.length,N=kids.map((_,i)=>o["K"+(i+1)]),P=kids.map((s,i)=>`${i+1}${s}`),at=[[0,0,0],[0,1,1],[0,1,2],[0,1,2]][n-1];
   o.SibCount=String(n);o.Kids=N.length<2?N[0]:N.slice(0,-1).join(", ")+" and "+N[n-1];o.kidPics=P;P.forEach((p,i)=>{o["s"+(i+1)]=p[1];});
   ["A","B","C"].forEach((k,i)=>{o[k]=N[at[i]];o[k.toLowerCase()]=P[at[i]];});o.sk=o.SkinKey?"-"+o.SkinKey:"";}
 /* Sibling books: two to five children, oldest first. Sib2 and KL are the same child in a family of two, so in the stories those two never talk to each other. */
@@ -787,14 +787,22 @@ if(window.HHPhotos)document.addEventListener("hh-photo",()=>{const g=G.find(x=>x
   if(to!==now){HHPhotos.setWords(m,to);document.querySelectorAll(`[data-wk="${m.k}"]`).forEach(x=>{x.value=to;});}});});
 /* one head for the whole book, and another one on a single page if the parent wants (Jian, Dec 30: "Need option to change headshot on any page"): its photo is kept as "front-at-7", 7 = the pair of pages it stands on (0 the front cover, "back" the back) */
 /* "age3" = the photo from when they were three, on everybody who is three (ages:true, the book for ten) */
-/* a book where several people have their own photo (g.cast, "Mom, You're in Trouble!"): "m:7" = the head of person m on pages 7. Kid 1 is "front" as always, the others "front-b", "front-c", "front-m" */
+/* a book where several people have their own photo (g.cast, "Mom, You're in Trouble!"): "m:7" = the head of person m on pages 7. Kid 1 is "front" as always, the others "front-b", "front-c", "front-d", "front-m" */
 const whoOn=at=>{const m=/^([a-z]):(.*)$/.exec(at);return m?{k:"front-"+m[1],s:"-"+m[1],at:m[2]}:{k:"front",s:"",at:at===undefined?"":at};},castOn=(g,o,who,at)=>{const c=g.cast&&who&&g.cast[who],s=c&&(c[o.nn]||c.s).trim();return s?`${s}:${at===undefined?"":at}`:at;};
 const headOn=at=>{const P=window.HHPhotos,w=whoOn(at);return P&&(/^age\d$/.test(at)&&P.get(at)||w.at!==""&&P.get(w.k+"-at-"+w.at)||P.get(w.k));};
 function photoSpot(g,k){const own=/^(front(?:-[a-z])?)-at-/.exec(k),s=(g.spots||[]).find(x=>x.k===(own?own[1]:k)&&x.ratio);return own&&s?Object.assign({},s,{k}):s;}
-const wordSpot=(g,k)=>(g.spots||[]).find(x=>x.k===k&&x.max),photoSpots=g=>(g.spots||[]).filter(x=>x.ratio),wordSpots=g=>(g.spots||[]).filter(x=>x.max&&!/^skin/.test(x.k));
+const wordSpot=(g,k)=>(g.spots||[]).find(x=>x.k===k&&x.max),photoSpots=g=>(g.spots||[]).filter(x=>x.ratio),wordSpots=g=>(g.spots||[]).filter(x=>x.max&&!/^(skin|spine$)/.test(x.k));
 /* books with the child's own head on a drawn body: the skin color the family picked, "" = like the photo */
 if(G)G.forEach(g=>{if(photoSpots(g).some(s=>s.k==="front"&&s.aim==="head")&&g.sample)g.spots.push({k:"skin",max:1,opt:true,hide:true,name:"Skin color",nameEs:"Color de piel",note:"",def:""});});
 if(G)G.forEach(g=>{if(g.cast&&g.sample)photoSpots(g).filter(s=>/^front-/.test(s.k)).forEach(s=>g.spots.push({k:"skin"+s.k.slice(5),nn:s.nn,max:1,opt:true,hide:true,name:"Skin color",nameEs:"Color de piel",note:"",def:""}));});
+/* a line for the spine of a Mother's or Father's Day book, with the year (Jian, Jan 1, 2027: "Happy Mother's Day 2026 something like that. optional for people to check and pick"). Off until it is ticked; printed by spineHtml in size.js */
+const SPINE_DAYS=[["mothers","Mother\u2019s Day","Happy Mother\u2019s Day","Feliz D\u00eda de la Madre",4,2],["fathers","Father\u2019s Day","Happy Father\u2019s Day","Feliz D\u00eda del Padre",5,3]],spineDays=g=>{const occ=(g.fit||{}).occ||[];return SPINE_DAYS.filter(d=>occ.includes(d[0]));};
+if(G)G.forEach(g=>{if(g.spots&&spineDays(g).length)g.spots.push({k:"spine",max:40,opt:true,hide:true,name:"A line on the spine",nameEs:"Una l\u00ednea en el lomo",note:"",def:""});});
+const spineNext=d=>{const t=new Date(),on=y=>{const f=new Date(y,d[4],1).getDay();return new Date(y,d[4],1+(7-f)%7+7*(d[5]-1)+1);};return t<on(t.getFullYear())?t.getFullYear():t.getFullYear()+1;};
+function spineBox(g){const D=spineDays(g);if(!D.length||!wordSpot(g,"spine")||!window.HHPhotos)return "";const now=String(HHPhotos.words("spine")||""),next=D.slice().sort((a,b)=>spineNext(a)-spineNext(b)||a[4]-b[4])[0],d=D.find(x=>now.startsWith(ES?x[3]:x[2]))||next,Y=spineNext(d),y=+(/\d{4}$/.exec(now)||[Y])[0],years=[...new Set([Y,Y+1,Y-1,y])].sort();
+  return `<div class="panel stack spine-box" id="spine-box"><label class="st-ok"><input type="checkbox" id="spine-on"${now?" checked":""}> <span><b>${L("A line on the spine, free.","Una l\u00ednea en el lomo, gratis.")}</b> ${L("So you still know which year it was when it's been on the shelf for ten.","Para saber de qu\u00e9 a\u00f1o es cuando lleve diez en el estante.")}</span></label><div class="spine-pick"${now?"":" hidden"}>${D.length>1?`<label class="fld"><span>${L("The day","El d\u00eda")}</span><select id="spine-day">${D.map(x=>`<option value="${x[0]}"${x===d?" selected":""}>${ES?x[3]:x[2]}</option>`).join("")}</select></label>`:""}<label class="fld"><span>${L("The year","El a\u00f1o")}</span><select id="spine-year">${years.map(v=>`<option${v===y?" selected":""}>${v}</option>`).join("")}</select></label><p class="notice">${L("It will say:","Va a decir:")} <b>${esc(now||`${ES?d[3]:d[2]} ${y}`)}</b></p></div></div>`;}
+document.addEventListener("change",e=>{const box=e.target.closest&&e.target.closest("#spine-box");if(!box)return;const g=window.HHSpineBook,D=spineDays(g),on=box.querySelector("#spine-on").checked,id=e.target.id,sel=box.querySelector("#spine-day"),d=D.find(x=>sel&&x[0]===sel.value)||(D.length<2?D[0]:D[0]);
+  HHPhotos.setWords(wordSpot(g,"spine"),on?`${ES?d[3]:d[2]} ${box.querySelector("#spine-year").value}`:"");const t=document.createElement("div");t.innerHTML=spineBox(g);box.replaceWith(t.firstChild);const f=document.getElementById(id);if(f)f.focus({preventScroll:true});if(on&&window.HHSpineShow)HHSpineShow();});
 if(G)G.forEach(g=>{if(photoSpots(g).some(s=>s.k==="front"&&s.aim)&&g.sample)(g.sample.spreads||[]).forEach((s,i)=>s.forEach(p=>{p.hdAt=i;}));});
 /* eg: our example photo, shown in the sample until the parent adds one; never on the order page and never in print. egFor:["P1","Riding a bike"]: only while the words beside it are the ones it shows. as: the same photo a second time, in another frame. */
 const egOn=(g,s,o)=>!!s.eg&&(!s.egFor||(o&&o[s.egFor[0]]!=null?o:V(g,LAST_GIVEN))[s.egFor[0]]===s.egFor[1]);
@@ -968,7 +976,7 @@ function artNote(g,o){
 let sizeKit;const withSize=()=>sizeKit||(sizeKit=new Promise(ok=>{const me=[...document.scripts].find(x=>/assets\/site\.js/.test(x.src)),v=me?new URL(me.src).search:"",c=document.createElement("link"),s=document.createElement("script"),both=()=>{if(c.sheet&&window.HHSize)ok(window.HHSize);};
   c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;c.onload=both;s.src=`${root}assets/size.js${v}`;s.onload=both;document.head.append(c,s);}));
 /* how the finished book was last turned */
-const SPUN={};
+const SPUN={};window.HHSpineShow=()=>{const b=document.querySelector(".sn-go"),e=b&&b.closest(".sn");if(e&&e.dataset.side==="front")b.click();};
 /* a drawn cover whose page carries no words: its title is set only on the printed cover */
 const coverBare=(g,p)=>!!(p&&p.img&&!p.html);
 /* opt (the private preview of one custom order, assets/preview.js): base = where the pictures are, map = turns each page's html (sets the order's own pictures) */
@@ -1859,7 +1867,7 @@ const tableKind=(()=>{const n=navigator,u=n.userAgent,ios=/iPad|iPhone|iPod/.tes
   return /Android/.test(u)&&!/Firefox|OculusBrowser|; wv\)/.test(u)?"android":"";})();
 const onTable=g=>!!tableKind&&TABLE.includes(g.id);
 document.addEventListener("click",e=>{if(!e.target.closest("[data-table]"))return;const id=document.body.dataset.gift,g=G.find(x=>x.id===id);if(!g)return;
-  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=01020637`,location.href).href,a=document.createElement("a");
+  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=01020645`,location.href).href,a=document.createElement("a");
   if(tableKind==="ios"){/* the picture inside the link is what makes Safari open the viewer at once; the size stays the book's own */a.rel="ar";a.href=file("usdz")+"#allowsContentScaling=0";a.append(document.createElement("img"));}
   else a.href=`intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(file("glb"))}&mode=ar_preferred&resizable=false&title=${encodeURIComponent(g.name)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href.split("#")[0]+"#size")};end;`;
   a.style.display="none";document.body.append(a);a.click();setTimeout(()=>a.remove(),2000);});
@@ -1869,7 +1877,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=01020637`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=01020645`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }
@@ -2160,11 +2168,12 @@ function famPick(who){const box=document.getElementById("fam");if(!box)return;
   box.innerHTML=`<div class="stack"><h2>How many boys? How many girls?</h2><p class="notice">Tell us who the kids are, and we'll show you the book for your family, with ${who} in it.</p></div><div class="fam-row"></div><div class="fam-out"></div>`;
   famCount(box,1,1,(k,l)=>famHtml(who,k,l));}
 /* on the page of a family book: another number of kids leads to that family's book */
-/* the same counter for a Family Epic trip: up to three children, and then who is the oldest */
+/* the same counter for a Family Epic trip: as many children as the book is drawn for, and then who is the oldest */
 function trioSwitch(g,given,box,form){const F=g.fields.find(f=>f.k==="Are"),a=form.querySelector('[data-k="Are"]'),m=mixOf(g,given.Are||F.def),n=c=>m.filter(x=>x===c).length;
+  const most=Math.max(...g.mix.map(x=>x.length)),full=k=>k.length<most?"":`<p class="notice">This book is drawn for up to ${WORDS[most].toLowerCase()} kids. Have more? <a href="${root}contact.html">Write to us</a>.</p>`;
   const set=v=>{if(a.value!==v){a.value=v;a.dispatchEvent(new Event("input",{bubbles:true}));}};
   famCount(box,n("b"),n("g"),k=>{const l=F.opts.filter((_,i)=>famKey(g.mix[i])===k);if(!l.includes(a.value))set(l[0]);
-    return l.length<2?"":`<div class="fam-ord" role="group" aria-label="Who is the oldest?"><span>Oldest first</span>${l.map(x=>`<button type="button" data-are="${esc(x)}" aria-pressed="${x===a.value}">${esc(x)}</button>`).join("")}</div>`;},3);
+    return (l.length<2?"":`<div class="fam-ord" role="group" aria-label="Who is the oldest?"><span>Oldest first</span>${l.map(x=>`<button type="button" data-are="${esc(x)}" aria-pressed="${x===a.value}">${esc(x)}</button>`).join("")}</div>`)+full(k);},most);
   box.addEventListener("click",e=>{const t=e.target.closest("[data-are]");if(!t)return;set(t.dataset.are);box.querySelectorAll("[data-are]").forEach(x=>x.setAttribute("aria-pressed",x===t));});sibFields();}
 function famSwitch(g,given){const box=document.getElementById("fam-sw");if(!box)return;if(g.trio)return trioSwitch(g,given,box,document.getElementById("mine"));const mine=()=>famKey(mixOf(g,given.Are)),m=mine(),n=c=>m.split(c).length-1;
   famCount(box,n("b"),n("g"),(k,l)=>{const i=g.mix.findIndex(x=>famKey(x)===k),a=document.querySelector('#mine [data-k="Are"]');
@@ -3217,6 +3226,7 @@ function start(){
     body.innerHTML=`<div class="stack-lg"><div class="stack"><h1 class="st-h">Here it is: <i id="st-title"></i></h1><p class="lede">Every page, finished. This is the book we print. You see it again before it goes to print, and one round of changes is free.</p></div>
       ${from?`<div class="panel stack"><h2>Your first page</h2><p class="notice">Your book is a gift from ${esc(from)}, so their thank-you goes on the first page.</p>${bizDedHtml(from,bded,"")}</div>`:""}
       <div id="st-book" class="book" tabindex="0" aria-label="Your book"></div>
+      ${(window.HHSpineBook=g,spineBox(g))}
       <div class="panel stack st-spell"><h2>Check the spelling</h2><p class="notice">A name can't be fixed once the book is printed. Read each one out loud.</p><dl class="st-names" id="st-names-list"></dl>
       <label class="st-ok"><input type="checkbox" id="st-ok"${spell?" checked":""}> Every name is spelled the way they spell it</label><p class="notice" id="qk-ours"></p></div>
       ${g.story?`<p class="notice st-story">${esc(plain(fill(g.story,V(g,given))))}</p>`:""}<div class="panel stack" id="st-pick" hidden></div>
@@ -3261,6 +3271,7 @@ function start(){
       ${bedOk(g)?bedBox():""}
       ${from?`<div class="panel stack"><h2>${L("Your first page","Tu primera página")}</h2><p class="notice">${L(`Your book is a gift from ${esc(from)}, so their thank-you goes on the first page.`,`Tu libro es un regalo de ${esc(from)}, así que su agradecimiento va en la primera página.`)}</p>${bizDedHtml(from,bded,"")}</div>`:""}
       <div id="st-book"${full?"":` class="book" tabindex="0" aria-label="${L("Your book","Tu libro")}"`}></div>
+      ${asks()?"":(window.HHSpineBook=g,spineBox(g))}
       ${list&&!asks()?`<details class="xtra ga-more"><summary><b>Add more photos, or your own words</b><small>Only if you like. The book is complete without them.</small></summary><div class="stack xtra-in" id="ph-panel"></div></details>`:""}${GL&&(GL.fill||GL.ask)?"":freeBox()}
       <div class="panel stack st-spell"><h2>${L("Check the spelling","Revisa la ortografía")}</h2><p class="notice">${L("A name can't be fixed once the book is printed. Read each one out loud."+J(g," Then ask the person who picked it.",""),"Un nombre no se puede corregir una vez impreso el libro. Lee cada uno en voz alta.")}</p>
       <dl class="st-names">${g.fields.filter(f=>(!asks()||!g.unborn&&heroKeys(g,o()).includes(f.k))&&f.type!=="select"&&(SHOP||f.type!=="number")&&!(f.min&&f.sibling&&+f.min>+(o().SibCount||3))).map(f=>`<div${String(given[f.k]||"").trim()?"":` class="${heroKeys(g,o()).includes(f.k)?"todo":"ours"}"`}><dt>${esc(f.label)}</dt><dd>${String(given[f.k]||"").trim()?esc(String(given[f.k]).trim()):`${esc(f.def)}<small>${heroKeys(g,o()).includes(f.k)?L("our sample name","nombre de muestra"):L("ours, not changed","el nuestro, sin cambios")}</small>`}</dd></div>`).join("")}${asks()?`<div${GL.by?"":` class="todo"`}><dt>From</dt><dd>${GL.by?esc(GL.by):"<small>your name is missing</small>"}</dd></div>`:""}</dl>${g.team?`<div id="st-team"></div>`:""}

@@ -62,6 +62,7 @@
 .cv .sp{display:flex;align-items:center;justify-content:center}
 /* the age on the spine of a birthday book (Jian, Dec 30, 2026): at least 0.02 in stays free on both sides, because a spine can sit a little off when the cover is folded */
 .cv .sp .yr{position:absolute;top:1.06in;left:0;right:0;text-align:center;font:700 .215in/1 "Bricolage Grotesque",sans-serif;font-variation-settings:"wdth" 100}.cv .sp .yr.two{font-size:.135in;letter-spacing:-.03em;text-indent:0;padding-left:.03em;margin:.04in .007in 0 -.007in;font-variation-settings:"wdth" 75}
+.cv .sp .sl{position:absolute;bottom:1.12in;left:0;right:0;margin:auto;width:1em;writing-mode:vertical-rl;text-orientation:sideways;font:500 .1in/1 var(--display);letter-spacing:.01em;white-space:nowrap}.cv.bk-mom-in-trouble .sp .sl{font-family:"Andika",sans-serif;font-weight:400}
 .cv .sp span{writing-mode:vertical-rl;text-orientation:sideways;font:600 .13in/1 var(--display);white-space:nowrap}
 /* white tile, blue brush */
 .cv.tile .back,.cv.tile .sp{background:#f1f1ec;color:#1f3157}.cv.tile .front h1{color:#1f4a9a}

@@ -1592,6 +1592,8 @@ button.ph-slot:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #ph-panel{display:grid;gap:16px}
 .ph-cards{list-style:none;margin:0;padding:0;display:grid;gap:18px}
 .ph-cards li{display:grid;grid-template-columns:minmax(96px,132px) 1fr;gap:16px;align-items:center}
+/* a photo spot of somebody this family does not have (spotOn in site.js) */
+.ph-cards li[hidden]{display:none}
 .ph-cards small{display:block;color:var(--muted,#5c5668);line-height:1.4;margin-top:2px}
 .ph-card-pic{width:100%}.ph-card-pic .ph-slot{width:100%;height:100%}
 .ph-acts{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}@media (min-width:561px){.ph-cards li{gap:8px 16px}.ph-card-pic{grid-row:1/3}.ph-cards .ph-acts{grid-column:2}}

@@ -2,7 +2,7 @@
 
 The page "This book belongs to" (page 1, or page 3 where the title page comes first) has a code (Jian, Dec 23, 2026: "every book should have a QR code, upon scanning which, someone will read the book out loud"). A phone's camera opens `l/`, which plays that family's own book: their names, their words, and the sound of paper when it's time to turn.
 
-This is not the "Read to me" button on the site's samples (`tools/voices`): those recordings say our sample names.
+This is not the Play button on the site's samples (`tools/voices`): those recordings say our sample names.
 
 ## One order
 

@@ -227,7 +227,7 @@ function turnGestures(el,go){
     if(Math.abs(ax)>40&&Math.abs(ax)>Math.abs(ay)){go(ax<0?1:-1);return;}
     if(Math.abs(dx)<6&&Math.abs(dy)<6){const r=el.getBoundingClientRect();go(rot?(e.clientY>r.top+r.height/2?1:-1):(e.clientX>r.left+r.width/2?1:-1));}});
 }
-/* Read to me (Jian, Dec 23): a recorded voice reads the sample and the pages turn by themselves. The reader picks who reads.
+/* the Play button, "Read to me" until Jan 2, 2027 (Jian: "Just say play, not read to me to save space") (Jian, Dec 23): a recorded voice reads the sample and the pages turn by themselves. The reader picks who reads.
    Recordings: assets/voices/<book>/<voice>/NN.mp3, 00 = the closed cover, then one file for each open pair of pages from the title page on. They say the sample's own names.
    VOICES: n = number of recordings and quiet pairs, quiet = pairs with a picture and no words. How to record another book: tools/voices/README.md */
 const VOICES={"keys-asleep":{n:19,quiet:[11],nonote:true},
@@ -309,7 +309,7 @@ function reader(el,id,o){
   const bar=document.createElement("div");bar.className="hb-readers";
   const say=bar.appendChild(document.createElement("em"));
   const draw=()=>{btn.setAttribute("aria-pressed",on?"true":"false");
-    btn.innerHTML=`<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="${on?"M6 5h4v14H6zM14 5h4v14h-4z":"M7 4.5v15l12-7.5z"}" fill="currentColor"/></svg><b>${on?"Pause":"Read to me"}</b>`;
+    btn.innerHTML=`<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="${on?"M6 5h4v14H6zM14 5h4v14h-4z":"M7 4.5v15l12-7.5z"}" fill="currentColor"/></svg><b>${on?"Pause":"Play"}</b>`;btn.setAttribute("aria-label",on?"Pause the reading":"Play, read the book aloud");
     const w=o.named();say.textContent=w?`It reads the sample's ${w}.`:"";say.hidden=!say.textContent;
     /* a choice that adds or drops a page: the recording no longer fits, so the button steps aside */
     bar.hidden=o.total()!==end+1;if(bar.hidden&&on)stop();};

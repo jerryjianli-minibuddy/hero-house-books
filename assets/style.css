@@ -2171,17 +2171,20 @@ button.h-link{background:none;border-width:0 0 1.5px;padding-inline:0;font-famil
 /* Read to me (Dec 23): the sample reads itself aloud */
 .hb-readers{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:14px 0 10px;color:var(--muted)}
 .hb-readers .hb-read{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 18px 0 14px;font:600 14px/1 var(--body);border-radius:999px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
-.hb-readers .hb-read b{font:inherit;color:inherit;min-width:5.4em;text-align:left}
+.hb-readers .hb-read b{font:inherit;color:inherit;min-width:3em;text-align:left}/* wide enough for "Pause", so nothing moves when it is tapped */
 .hb-readers em{font-style:normal;font-size:13px}
 .hb-readers em[hidden],.hb-readers[hidden]{display:none}
 @media (max-width:640px){.hb-readers .hb-read{width:100%;justify-content:center}.hb-readers .hb-read b{min-width:0}.hb-readers em{width:100%;text-align:center}}
 .hb-fs .hb-readers{justify-content:center;margin:10px 0 0;position:absolute;left:0;bottom:0}
-/* full screen: "Read to me" on the left, the page buttons on the right, so they never lie on each other; on the smallest phones the page number goes */
+/* full screen: Play on the left, the page buttons on the right, so they never lie on each other; on the smallest phones the page number goes */
 .hb-fs:has(.hb-readers:not([hidden])) .pager{justify-content:flex-end;flex-wrap:nowrap}
+/* Play keeps its own place at the left. The line with the page numbers gives way: it takes two lines when the row is short (Jian, Jan 2, 2027: the button covered Back) */
+.hb-fs:not(.side):has(.hb-readers:not([hidden])) .pager{padding-left:100px}.hb-fs:not(.side) .pager>button{flex:none}.hb-fs:not(.side) .pager>span{flex:0 1 auto;min-width:0;white-space:normal;text-wrap:balance;text-align:center;line-height:1.2}
+@media (max-height:640px) and (orientation:portrait){.hb-fs:not(.side):has(.hb-readers:not([hidden])) .pager{gap:5px;padding-left:88px}.hb-fs:not(.side) .pager>button:not(.hb-sound){padding-inline:10px}.hb-fs .pager>span{font-size:13px}.hb-fs .pager .hb-sound{margin-left:0}.hb-fs .hb-readers .hb-read.hb-read{padding:0 9px 0 8px;gap:5px}}
 @media (max-height:350px) and (orientation:landscape),(max-width:350px) and (orientation:portrait){.hb-fs:has(.hb-readers:not([hidden])) .pager>span{display:none}}
 .hb-fs .hb-readers em{position:absolute;left:2px;top:100%;width:auto;margin-top:4px;font-size:11px;line-height:1.2;white-space:nowrap;color:#cfd8d4}
-.hb-fs .hb-readers .hb-read{height:36px;width:auto}
-/* a low, wide screen (the phone turned the page itself): the buttons stand beside the book, "Read to me" left, the others right under the X */
+.hb-fs .hb-readers .hb-read{height:36px;width:auto;padding:0 13px 0 12px}.hb-fs .hb-readers .hb-read b{min-width:3em}
+/* a low, wide screen (the phone turned the page itself): the buttons stand beside the book, Play left, the others right under the X */
 .hb-fs.side .pager,.hb-fs.side .look-bar{position:absolute;left:100%;bottom:0;width:104px;margin:0 0 0 12px;flex-flow:column nowrap!important;justify-content:flex-end;align-items:stretch;gap:6px}
 .hb-fs.side .pager>*,.hb-fs.side .look-bar>*{justify-content:center;text-align:center;margin:0}
 .hb-fs.side .hb-look-note{display:none}

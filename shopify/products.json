@@ -6124,5 +6124,61 @@
     }
    ]
   }
+ },
+ {
+  "handle": "mom-youre-in-trouble",
+  "input": {
+   "title": "Mom, You’re in Trouble!",
+   "handle": "mom-youre-in-trouble",
+   "status": "ACTIVE",
+   "vendor": "Chimney Books",
+   "productType": "Personalized book",
+   "tags": [
+    "mothers day",
+    "mom",
+    "birthday",
+    "siblings",
+    "book"
+   ],
+   "descriptionHtml": "<p>Mom said five minutes. It took an hour. So your kids put her on trial in the living room, with a bathrobe, a wooden spoon and a jury of stuffed animals. She pleads guilty to everything. Then somebody remembers what she does when they call her name.</p><p><strong>Hardcover, 8¼ × 8¼ in, 32 pages, ages 3 to 10</strong></p><h3>How it works</h3><ol><li><strong>Tell us who the kids are.</strong> One, two, three or four of them. The oldest asks the questions.</li><li><strong>Name her crimes.</strong> Tap two from a list, or write down what your child said.</li><li><strong>Add one photo of each of you.</strong> We cut out the heads. They go on the drawn people on every page.</li><li><strong>We print it.</strong> A hardcover, made to order, with one free round of changes.</li></ol><h3>Inside the book</h3><ul><li>One story, about seven minutes read aloud</li><li>Your kids and their mom all through it, with their own faces</li><li>A judge in a bathrobe</li><li>A jury of stuffed animals, one of them upside down</li><li>Two crimes your family knows</li><li>A last page that may make her cry a little</li></ul><h3>See it before we print</h3><p>You see every page with your names in it before anything prints, and you get one free round of changes. Every extra book in the same order is $5 off. Orders of $69 or more ship free.</p><h3>Questions</h3><p><strong>Do we need a lot of photos?</strong><br>No. One clear photo of each child and one of Mom. Each head is used through the whole book.</p><p><strong>Is it mean to her?</strong><br>No. She's found guilty of one thing in the end: she always comes running.</p><p><strong>We have five kids, or more.</strong><br>This one is drawn for one to four. Write to us if you have more, and we'll tell you honestly what we can do.</p><p><strong>Can we change what she's accused of?</strong><br>Yes. Two of the crimes are yours. The licked thumb stays, because the story needs it on page 26.</p><p><strong>Is this right for every family?</strong><br>If your family has been to a real court lately, pick another book. This one plays court for fun.</p><p><strong>Can I change the words?</strong><br>Yes. You see every page before we print and get one free round of changes.</p>",
+   "seo": {
+    "title": "Mom, You’re in Trouble! | Chimney Books",
+    "description": "A funny personalized Mother's Day book: your kids put Mom on trial in the living room, with their own faces and hers. For one to four kids. See the whole book free."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/jerryjianli-minibuddy/hero-house-books/main/assets/img/mom-in-trouble.webp",
+     "alt": "The book Mom, You’re in Trouble! on a wooden nightstand under a lamp, with a copy open to the trial: Mom on a stool, the kids in front of her, and a sofa full of stuffed animals",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Edition",
+     "values": [
+      {
+       "name": "Classic hardcover"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "optionValues": [
+      {
+       "optionName": "Edition",
+       "name": "Classic hardcover"
+      }
+     ],
+     "price": "47.99",
+     "inventoryPolicy": "CONTINUE",
+     "taxable": true,
+     "inventoryItem": {
+      "tracked": false,
+      "requiresShipping": true
+     }
+    }
+   ]
+  }
  }
 ]

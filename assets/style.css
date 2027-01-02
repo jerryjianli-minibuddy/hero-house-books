@@ -3366,3 +3366,6 @@ dialog.side a:focus-visible,dialog.side summary:focus-visible{outline:2px solid 
 .dropping :where([data-ph]:not(.ph-acts *),[data-tm-photo],[data-one-photo],#iv-photo,label:has(>input[type=file])){outline:2px dashed var(--brand);outline-offset:3px}
 .dropping .drop-on.drop-on{outline:4px solid #e0a92e;outline-offset:3px}
 .drop-say{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);margin:0;padding:12px 20px;border-radius:24px;background:#1b2a2a;color:#fff;font:600 16px/1.3 var(--body);z-index:999;pointer-events:none;max-width:calc(100vw - 32px)}.drop-say.bad{background:#8f2a1c}
+/* a line with the year on the spine of a Mother's or Father's Day book (spineBox in site.js) */
+.spine-box .st-ok{font-weight:400;align-items:flex-start}.spine-box .st-ok input{margin-top:4px}
+.spine-pick{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end}.spine-pick[hidden]{display:none}.spine-pick .notice{flex:1 1 220px;margin:0}

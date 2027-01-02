@@ -59,7 +59,7 @@ const NUM=/\b(one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|tw
 
 /* the same answers in three sizes of name: ours, long ones, short ones */
 function nameSets(g){const def={};(g.fields||[]).forEach(f=>{if(f.def!=null)def[f.k]=String(f.def);});
-  const text=f=>!f.opts&&f.type!=='select',mk=v=>{const a={...def};(g.fields||[]).filter(text).forEach((f,i)=>{if(/^(Kid|Sib\d?|A|B|C|D|Name|Baby|Pet|Coach|Honoree|Elder|Teacher|Cook|Grown|Tuck|Grandkid|Loved|Family|Far|Neighbor|Friend|Cat|Dog|Parent|Small|Toy|Animal|Visitor|Host|VoteFor|First|Over|Sings|Teach|PalName|FurName|Nurse|Sneezer|Pal|Bud|P1|P2|K1|K2|Caller|Near|Loud|Grand|You|G1|G2|Grad|Full)$/.test(f.k))a[f.k]=v[i%v.length];});return a;};
+  const text=f=>!f.opts&&f.type!=='select',mk=v=>{const a={...def};(g.fields||[]).filter(text).forEach((f,i)=>{if(/^(Kid|Sib\d?|A|B|C|D|Name|Baby|Pet|Coach|Honoree|Elder|Teacher|Cook|Grown|Tuck|Grandkid|Loved|Family|Far|Neighbor|Friend|Cat|Dog|Parent|Small|Toy|Animal|Visitor|Host|VoteFor|First|Over|Sings|Teach|PalName|FurName|Nurse|Sneezer|Pal|Bud|P1|P2|K1|K2|Caller|Near|Loud|Grand|You|G1|G2|Grad|Full)$/.test(f.k))a[f.k]=[v[i%v.length],...v].find(n=>n.length<=(f.max||99))||v[0].slice(0,f.max);});return a;};
   return {default:def,long:mk(['Maximiliana-Rose','Great-Grandma Henrietta','Christopher-James']),short:mk(['Al','Jo','Bo'])};}
 
 /* ---------- words over words ---------- */

@@ -21,7 +21,7 @@ async function use(book,slots){S.book=book;if(slots&&slots.length)S.slots=slots;
   let moved=false;for(const s of slots||[])if(s.was&&v.pics[s.was]&&!(slots||[]).some(x=>x.k===s.was)){moved=true;const p=v.pics[s.was];delete v.pics[s.was];if(v.pics[s.k]||S.pics[s.k])continue;
       try{const c=s.aim==="head"&&await aimHead(await load(p.file)).catch(()=>null);v.pics[s.k]=Object.assign({},p,c?{crop:c}:{});}catch(e){}if(S.book!==book)return;}
   for(const k in v.pics){if(S.pics[k])continue;try{const p=v.pics[k],im=await load(p.file);if(p.crop&&p.crop.oval){/* round faces from before are cut out now */const c=await aimHead(im).catch(()=>null);if(c)p.crop=c;}const url=await cut(im,p.crop);if(S.book!==book)return;if(!S.pics[k])S.pics[k]={file:p.file,name:p.name,crop:p.crop,helper:p.helper,same:p.same,url,src:im.src};
-      const s=(slots||[]).find(x=>x.k===k.replace(/^front-at-.*/,"front"));if(s){const v=check(im,p.crop,s);Object.assign(S.pics[k],{level:v.level,text:v.text});}}catch(e){}}
+      const s=(slots||[]).find(x=>x.k===k.replace(/-at-.*/,""));if(s){const v=check(im,p.crop,s);Object.assign(S.pics[k],{level:v.level,text:v.text});}}catch(e){}}
   if(moved)save();tell();for(const k of new Set(S.slots.map(s=>s.same).filter(Boolean)))if(S.pics[k]&&S.slots.some(s=>s.same===k&&!S.pics[s.k]))await share(k);}
 /* what a team's families sent, put into a book that isn't open here (assets/team-link.js). "" and null empty a spot */
 const peek=async book=>Object.assign({words:{},sealed:{},pics:{}},await tx("readonly",s=>s.get(book)));
@@ -210,8 +210,8 @@ window.HHPhotos={
   /* tap on a spot: a new photo, or the same one opened again to move it */
   tap(slot){const p=S.pics[slot.k];p?open(slot,p.file,p.crop,put(slot.k),()=>this.remove(slot.k)):pick(slot,put(slot.k));},
   /* the head on page `at`: move it, or take another photo, for the whole book or for this page alone */
-  head(slot,at){const k="front-at-"+at,own=S.pics[k],p=own||S.pics.front;if(!p)return this.tap(slot);
-    open(slot,p.file,p.crop,(n,here)=>{if(here)return put(k)(n);for(const q in S.pics)if(/^front-at-/.test(q)){if(S.pics[q].url!==n.url)URL.revokeObjectURL(S.pics[q].url);delete S.pics[q];}put("front")(n);},own?()=>this.remove(k):null,{own:!!own});},
+  head(slot,at){/* "m:7": the head of person m (site.js, whoOn) */const w=/^([a-z]):(.*)$/.exec(at),b=w?"front-"+w[1]:"front",k=`${b}-at-${w?w[2]:at}`,own=S.pics[k],p=own||S.pics[b];if(!p)return this.tap(slot);
+    open(slot,p.file,p.crop,(n,here)=>{if(here)return put(k)(n);for(const q in S.pics)if(q.startsWith(b+"-at-")){if(S.pics[q].url!==n.url)URL.revokeObjectURL(S.pics[q].url);delete S.pics[q];}put(b)(n);},own?()=>this.remove(k):null,{own:!!own});},
   change(slot){pick(slot,put(slot.k));},
   /* several photos picked at once (assets/quick.js): no cropper opens, the largest crop goes in and a tap on the photo moves it */
   async place(slot,file){const im=await load(file),R=slot.ratio,W=im.naturalWidth,H=im.naturalHeight,bw=Math.min(W,H*R),w=bw/W,h=bw/R/H,cy=H*R>W*1.15?.38:.5,crop={x:(1-w)/2,y:Math.max(0,Math.min(1-h,cy-h/2)),w,h,rot:0},v=check(im,crop,slot);

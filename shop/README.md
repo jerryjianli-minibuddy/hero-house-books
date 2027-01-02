@@ -110,9 +110,11 @@ The coach and class books can be filled in by many families. `src/teams.js` keep
 
 ## Photos and privacy
 
-Private storage, readable only through the service: the customer's own link opens their pages, the shop key opens photos. The link's secret sits after `#`. A daily job deletes unpaid orders with their photos after a day (later only while a payment page is still open), and photos, words and pages 60 days after shipping (30 after a refund). Print files go 30 days after shipping, or 7 when more than half of the free storage is used. The addresses of extra copies stay until 180 days after the payment, to answer a dispute. The sale itself (name, address, amount, tax) stays for the books. New orders with photos are refused before the free 10 GB are full. `orders.html` can delete a family's photos at once when they ask. Copies pulled to `/mnt/project-files/orders/` are not covered by that job: delete the order's folder when it ships.
+Private storage, readable only through the service: the customer's own link opens their pages, the shop key opens photos. The link's secret sits after `#`. A daily job deletes unpaid orders with their photos after a day (later only while a payment page is still open), and photos, words and pages 60 days after shipping (30 after a refund). Print files go 30 days after shipping, or 7 when more than half of the free storage is used. The addresses of extra copies stay until 180 days after the payment, to answer a dispute. The sale itself (name, address, amount, tax) stays for the books. New orders with photos are refused before the free 10 GB are full. `orders.html` can delete a family's photos at once when they ask. Copies pulled to `/mnt/project-files/orders/` are not covered by that job: `orders.mjs list` deletes the folders of shipped and refunded orders, so run it after each order ships.
 
-These numbers are also written in `help.html` by `build.mjs`. Change both together.
+These numbers are also written in `help.html` by `build.mjs` and in the privacy policy, `pages/privacy.html` (approved by Jian, Jan 1, 2027). Change all of them together, with the date at the top of the policy. The policy also names everybody who gets customers' data: a new service goes in there first. `build.mjs live` needs the legal name and address of the business in `legal` (config.json).
+
+It says photos are used for nothing but the book. Claude opens them while laying out the pages, so "Help improve our AI models" has to be off in the privacy settings of the Claude account that does it.
 
 ## Try it
 

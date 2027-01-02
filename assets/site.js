@@ -496,11 +496,11 @@ function mixVars(g,o,given){const kids=mixOf(g,o.Are),names=mixNames(kids,kids.m
   Object.assign(o,{Par:P,PP:P.toUpperCase(),pp:d?"dad":"mom",pg:GRANDS.test(P)?d?"grandpa":"grandma":d?"dad":"mom",phe:d?"he":"she",phis:d?"his":"her",phim:d?"him":"her",kk:kids[0]==="g"?"girl":"boy",one:kids[0]==="g"?"sister":"brother",many:kids[1]==="g"?"sister":"brother",Owner:P});}
 /* "Mom, You're in Trouble!": the story has one version each for one, two and three kids (n:[2] on a spread). The sentences a family picks are made to fit into ours */
 function castVars(g,o){o.nn=String(o.kidPics.length);const S=o.kidPics.map(p=>p[1]),used={g:0,b:0},clean=(t,d)=>{t=String(t||"").trim()||d;t=t.replace(/["\u201c\u201d]/g,"'").replace(/(^|[\s(])'/g,"$1\u2018").replace(/'/g,"\u2019").replace(/[.\s]+$/,"");return t.charAt(0).toUpperCase()+t.slice(1)+(/[!?\u2026]\u2019?$|[.]\u2019$/.test(t)?"":".");};
-  /* whose example face: a girl's for a girl, a boy's for a boy */o.eg={"front-m":"M"};S.forEach((s,i)=>{o.eg[["front","front-b","front-c"][i]]=s==="g"?i===2&&used.g<2?"J":"N":i===2&&used.b<2?"J":"S";used[s]++;o["bro"+(i+1)]=s==="g"?"sister":"brother";});
+  /* whose example face: a girl's for a girl, a boy's for a boy */o.eg={"front-m":"M"};S.forEach((s,i)=>{o.eg[["front","front-b","front-c","front-d"][i]]=i===2?"J":(s==="g"?"NGW":"SLT")[used[s]++];o["bro"+(i+1)]=s==="g"?"sister":"brother";});
   o.PAR=o.Par.toUpperCase();o.TitleK=Math.min(1,11.5/(o.Par.length+8)).toFixed(3);const own=manyOf(o.Does),def=manyOf(g.fields.find(f=>f.k==="Does").def);o.C1=clean(own[0],def[0]);o.C2=clean(own[1],def.find(x=>x!==own[0]));
-  o.Night="when "+String(o.Night||"").trim().replace(/^when\s+/i,"");o.Fall=String(o.Fall||"The swing").toLowerCase();o.fk=/bar/.test(o.Fall)?"bars":/slide/.test(o.Fall)?"slide":"swing";o.Sub=o.nn==="1"?`${o.K1} asks the questions. ${o.K1} also has the spoon.`:`${o.K1} asks the questions. ${o.K2} has the spoon.${o.nn==="3"?` ${o.K3} has the flashlight.`:""}`;}
-/* The Family Epic trips: one to three children, any mix, oldest first. A, B and C are three jobs in the story; with fewer children one child has more than one. kidPics and a, b, c name their drawings. */
-function trioVars(g,o){const kids=mixOf(g,o.Are),n=kids.length,N=kids.map((_,i)=>o["K"+(i+1)]),P=kids.map((s,i)=>`${i+1}${s}`),at=[[0,0,0],[0,1,1],[0,1,2]][n-1];
+  o.Night="when "+String(o.Night||"").trim().replace(/^when\s+/i,"");o.Fall=String(o.Fall||"The swing").toLowerCase();o.fk=/bar/.test(o.Fall)?"bars":/slide/.test(o.Fall)?"slide":"swing";o.Sub=o.nn==="1"?`${o.K1} asks the questions. ${o.K1} also has the spoon.`:`${o.K1} asks the questions. ${o.K2} has the spoon.${+o.nn>2?` ${o.K3} has the flashlight.`:""}${+o.nn>3?` ${o.K4} has the animals.`:""}`;}
+/* The Family Epic trips: one to three children (four in "Mom, You're in Trouble!"), any mix, oldest first. A, B and C are three jobs in the story; with fewer children one child has more than one. kidPics and a, b, c name their drawings. */
+function trioVars(g,o){const kids=mixOf(g,o.Are),n=kids.length,N=kids.map((_,i)=>o["K"+(i+1)]),P=kids.map((s,i)=>`${i+1}${s}`),at=[[0,0,0],[0,1,1],[0,1,2],[0,1,2]][n-1];
   o.SibCount=String(n);o.Kids=N.length<2?N[0]:N.slice(0,-1).join(", ")+" and "+N[n-1];o.kidPics=P;P.forEach((p,i)=>{o["s"+(i+1)]=p[1];});
   ["A","B","C"].forEach((k,i)=>{o[k]=N[at[i]];o[k.toLowerCase()]=P[at[i]];});o.sk=o.SkinKey?"-"+o.SkinKey:"";}
 /* Sibling books: two to five children, oldest first. Sib2 and KL are the same child in a family of two, so in the stories those two never talk to each other. */
@@ -785,7 +785,7 @@ if(window.HHPhotos)document.addEventListener("hh-photo",()=>{const g=G.find(x=>x
   if(to!==now){HHPhotos.setWords(m,to);document.querySelectorAll(`[data-wk="${m.k}"]`).forEach(x=>{x.value=to;});}});});
 /* one head for the whole book, and another one on a single page if the parent wants (Jian, Dec 30: "Need option to change headshot on any page"): its photo is kept as "front-at-7", 7 = the pair of pages it stands on (0 the front cover, "back" the back) */
 /* "age3" = the photo from when they were three, on everybody who is three (ages:true, the book for ten) */
-/* a book where several people have their own photo (g.cast, "Mom, You're in Trouble!"): "m:7" = the head of person m on pages 7. Kid 1 is "front" as always, the others "front-b", "front-c", "front-m" */
+/* a book where several people have their own photo (g.cast, "Mom, You're in Trouble!"): "m:7" = the head of person m on pages 7. Kid 1 is "front" as always, the others "front-b", "front-c", "front-d", "front-m" */
 const whoOn=at=>{const m=/^([a-z]):(.*)$/.exec(at);return m?{k:"front-"+m[1],s:"-"+m[1],at:m[2]}:{k:"front",s:"",at:at===undefined?"":at};},castOn=(g,o,who,at)=>{const c=g.cast&&who&&g.cast[who],s=c&&(c[o.nn]||c.s).trim();return s?`${s}:${at===undefined?"":at}`:at;};
 const headOn=at=>{const P=window.HHPhotos,w=whoOn(at);return P&&(/^age\d$/.test(at)&&P.get(at)||w.at!==""&&P.get(w.k+"-at-"+w.at)||P.get(w.k));};
 function photoSpot(g,k){const own=/^(front(?:-[a-z])?)-at-/.exec(k),s=(g.spots||[]).find(x=>x.k===(own?own[1]:k)&&x.ratio);return own&&s?Object.assign({},s,{k}):s;}
@@ -1848,7 +1848,7 @@ const tableKind=(()=>{const n=navigator,u=n.userAgent,ios=/iPad|iPhone|iPod/.tes
   return /Android/.test(u)&&!/Firefox|OculusBrowser|; wv\)/.test(u)?"android":"";})();
 const onTable=g=>!!tableKind&&TABLE.includes(g.id);
 document.addEventListener("click",e=>{if(!e.target.closest("[data-table]"))return;const id=document.body.dataset.gift,g=G.find(x=>x.id===id);if(!g)return;
-  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=01020504`,location.href).href,a=document.createElement("a");
+  const file=x=>new URL(`${root}assets/ar/${id}.${x}?v=01020616`,location.href).href,a=document.createElement("a");
   if(tableKind==="ios"){/* the picture inside the link is what makes Safari open the viewer at once; the size stays the book's own */a.rel="ar";a.href=file("usdz")+"#allowsContentScaling=0";a.append(document.createElement("img"));}
   else a.href=`intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(file("glb"))}&mode=ar_preferred&resizable=false&title=${encodeURIComponent(g.name)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href.split("#")[0]+"#size")};end;`;
   a.style.display="none";document.body.append(a);a.click();setTimeout(()=>a.remove(),2000);});
@@ -1858,7 +1858,7 @@ function hearTry(g){
     const u=`${new URL(root+"l/",location.href)}?s=${g.id}&n=${v.n}${v.quiet&&v.quiet.length?`&q=${v.quiet.join(".")}`:""}`;
     el.hidden=false;el.innerHTML=`<a class="btn ghost" href="${esc(u)}">Hear the sample</a>`;
     if(!matchMedia("(min-width:861px)").matches)return;
-    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=01020504`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+    const s=document.createElement("script");s.src=`${root}assets/qr.js?v=01020616`;s.onload=()=>{const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
       document.getElementById("hear").insertAdjacentHTML("afterbegin",`<figure><svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Code that plays the sample"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#111"/></svg><figcaption>Scan to hear the sample</figcaption></figure>`);};document.head.appendChild(s);};
   if(document.readyState==="complete")go();else addEventListener("load",go);
 }
@@ -2149,11 +2149,12 @@ function famPick(who){const box=document.getElementById("fam");if(!box)return;
   box.innerHTML=`<div class="stack"><h2>How many boys? How many girls?</h2><p class="notice">Tell us who the kids are, and we'll show you the book for your family, with ${who} in it.</p></div><div class="fam-row"></div><div class="fam-out"></div>`;
   famCount(box,1,1,(k,l)=>famHtml(who,k,l));}
 /* on the page of a family book: another number of kids leads to that family's book */
-/* the same counter for a Family Epic trip: up to three children, and then who is the oldest */
+/* the same counter for a Family Epic trip: as many children as the book is drawn for, and then who is the oldest */
 function trioSwitch(g,given,box,form){const F=g.fields.find(f=>f.k==="Are"),a=form.querySelector('[data-k="Are"]'),m=mixOf(g,given.Are||F.def),n=c=>m.filter(x=>x===c).length;
+  const most=Math.max(...g.mix.map(x=>x.length)),full=k=>k.length<most?"":`<p class="notice">This book is drawn for up to ${WORDS[most].toLowerCase()} kids. Have more? <a href="${root}contact.html">Write to us</a>.</p>`;
   const set=v=>{if(a.value!==v){a.value=v;a.dispatchEvent(new Event("input",{bubbles:true}));}};
   famCount(box,n("b"),n("g"),k=>{const l=F.opts.filter((_,i)=>famKey(g.mix[i])===k);if(!l.includes(a.value))set(l[0]);
-    return l.length<2?"":`<div class="fam-ord" role="group" aria-label="Who is the oldest?"><span>Oldest first</span>${l.map(x=>`<button type="button" data-are="${esc(x)}" aria-pressed="${x===a.value}">${esc(x)}</button>`).join("")}</div>`;},3);
+    return (l.length<2?"":`<div class="fam-ord" role="group" aria-label="Who is the oldest?"><span>Oldest first</span>${l.map(x=>`<button type="button" data-are="${esc(x)}" aria-pressed="${x===a.value}">${esc(x)}</button>`).join("")}</div>`)+full(k);},most);
   box.addEventListener("click",e=>{const t=e.target.closest("[data-are]");if(!t)return;set(t.dataset.are);box.querySelectorAll("[data-are]").forEach(x=>x.setAttribute("aria-pressed",x===t));});sibFields();}
 function famSwitch(g,given){const box=document.getElementById("fam-sw");if(!box)return;if(g.trio)return trioSwitch(g,given,box,document.getElementById("mine"));const mine=()=>famKey(mixOf(g,given.Are)),m=mine(),n=c=>m.split(c).length-1;
   famCount(box,n("b"),n("g"),(k,l)=>{const i=g.mix.findIndex(x=>famKey(x)===k),a=document.querySelector('#mine [data-k="Are"]');

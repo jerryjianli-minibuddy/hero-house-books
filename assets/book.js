@@ -286,7 +286,7 @@ function mount(el,opt){
   const styles=book.styles||STYLES;let i=0,o=opt.vars(),style=styles.some(s=>s[0]===opt.style)?opt.style:styles[0][0];ctx.style=style;
   const jumps=()=>book.spreads.map((_,k)=>`<button type="button" data-i="${k}">${k===0?(es()?"Portada":"Cover"):book.spreads[k].shut?(es()?"Contraportada":"Back"):book.face?Math.max(1,k*2-2):k*2-1}</button>`).join("");
   el.classList.add("hb");
-  el.innerHTML=`<div class="hb-stage" tabindex="0" aria-roledescription="book" aria-label="Sample book, use the arrow keys to turn pages"><div class="hb-book hb-${style}" aria-live="polite"></div>
+  el.innerHTML=`<div class="hb-stage" tabindex="0" aria-roledescription="book" aria-label="Sample book, use the arrow keys to turn pages"><div class="hb-book hb-${style}"></div>
     <button type="button" class="look-nav prev" aria-label="Previous pages">&#8249;</button><button type="button" class="look-nav next" aria-label="Next pages">&#8250;</button></div>
    <div class="look-bar"><span class="hb-count"></span><div class="hb-jump" role="group" aria-label="Go to pages">${jumps()}</div>${book.lookNote?`<p class="hb-look-note">${book.lookNote}</p>`:""}</div>`;
   const pg=el.querySelector(".hb-book"),cnt=el.querySelector(".hb-count"),jumpBox=el.querySelector(".hb-jump"),stage=el.querySelector(".hb-stage");
@@ -307,13 +307,13 @@ function mount(el,opt){
     if(one){const s=book.spreads[i],side=p===0?"r":(p%2?"l":"r");pg.innerHTML=`<div class="hb-spread one${p===0?" is-cover":""}">${pageHtml(p===0?s[1]:s[p%2?0:1],o,ctx,side)}</div>`;
       cnt.textContent=p===0?label(0):(es()?`Página ${p} de ${P-1}`:`Page ${p} of ${P-1}`);}
     else{pg.innerHTML=spreadHtml(book,i,o,ctx);fit(pg);cnt.textContent=i===0||book.spreads[i].shut?label(i,book):`${label(i,book)} ${es()?"de":"of"} ${book.face?book.count:n*2-2}`;}
-    jump.forEach((b,k)=>b.setAttribute("aria-current",k===i?"true":"false"));if(eb)ebText();if(opt.onShow)opt.onShow(i);}
+    jump.forEach((b,k)=>b.setAttribute("aria-current",k===i?"true":"false"));if(eb)ebText();if(window.HHPics&&/books\/([^/]+)\//.test(opt.base||""))HHPics(pg,RegExp.$1,o.Kid,!!book.team);if(opt.onShow)opt.onShow(i);}
   const pages=()=>{const sp=pg.querySelector(".hb-spread");return sp?[...sp.querySelectorAll(":scope > .hb-pg")]:[];};
   const anim=(old,fwd,instant)=>{if(instant||!window.HHMotion)return;const sp=pg.querySelector(".hb-spread");if(!sp)return;
     const ok=one?HHMotion.flip1(sp,old[0],pages()[0],fwd):HHMotion.flip(sp,old,pages(),fwd);if(!ok)HHMotion.turn(pg,fwd);else if(HHMotion.rustle)HHMotion.rustle(opt.mood||((/books\/([^/]+)\//.exec(opt.base||"")||[])[1]));};
   /* go(k): to spread k (cover = 0). step(d): one page on phones, one spread elsewhere */
-  const go=(k,instant)=>{k=Math.max(0,Math.min(n-1,k));if(k===i&&(!one||p===sp2p(k)))return;const fwd=one?sp2p(k)>p:k>i,old=pages().map(x=>x.cloneNode(true));i=k;p=sp2p(k);show();anim(old,fwd,instant);};
-  const step=(d,instant)=>{if(!one)return go(i+d,instant);const q=Math.max(0,Math.min(P-1,p+d));if(q===p)return;const old=pages().map(x=>x.cloneNode(true));p=q;i=p2sp(q);show();anim(old,d>0,instant);};
+  const go=(k,instant)=>{k=Math.max(0,Math.min(n-1,k));if(k===i&&(!one||p===sp2p(k)))return;const fwd=one?sp2p(k)>p:k>i,old=pages().map(x=>x.cloneNode(true));i=k;p=sp2p(k);pg.setAttribute("aria-live","polite");show();anim(old,fwd,instant);};
+  const step=(d,instant)=>{if(!one)return go(i+d,instant);const q=Math.max(0,Math.min(P-1,p+d));if(q===p)return;const old=pages().map(x=>x.cloneNode(true));p=q;i=p2sp(q);pg.setAttribute("aria-live","polite");show();anim(old,d>0,instant);};
   el.querySelector(".prev").onclick=()=>step(-1);el.querySelector(".next").onclick=()=>step(1);
   jumpBox.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)go(+b.dataset.i);});
   const resize=()=>{const b=shape(opt.book,o,opt.own);if(b===book)return;const same=b.spreads.length===n;if(same&&!b.versions)return;book=ctx.book=b;if(same)return;n=b.spreads.length;P=1+2*(n-1);if(i>n-1){i=n-1;p=sp2p(i);}jumpBox.innerHTML=jumps();jump=[...jumpBox.children];};

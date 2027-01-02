@@ -651,7 +651,7 @@ const homeShelf=g=>g.id==="from-all-of-us"?"thanks":(SHELVES.find(s=>s.sets&&s.s
 const onShelf=s=>{const l=s.lead.map(id=>G.find(g=>g.id===id)).filter(Boolean);return l.concat(G.filter(g=>homeShelf(g)===s.id&&!l.includes(g)));};
 /* the collections of a big category: {name, shelf, href}. On the home page the links stay on the page. */
 const homeUrl=h=>`${document.getElementById("shelves-a")?"":root+"index.html"}${h}`;
-const collections=c=>c.ages?[...Object.keys(AGE_BOOKS).map(n=>n==="0"?{name:"0",label:"0, books for a new baby",shelf:"birthday",href:homeUrl("#age-0")}:{name:n,label:`Birthday books for age ${n}`,shelf:"birthday",href:homeUrl(`#age-${n}`)}),{name:`11...${OLDEST}`,label:`Birthdays from 11 to ${OLDEST}`,shelf:"birthday",href:homeUrl("#age-11")}]:c.parts?c.parts.map(([name,set])=>({name,shelf:c.in.includes(set)?set:c.in[c.in.length-1],href:homeUrl(`?for=${set}#gifts`)})):c.in.map(id=>SHELVES.find(s=>s.id===id)).filter(s=>s&&onShelf(s).length).map(s=>({name:s.nav||s.name,shelf:s.id,href:homeUrl("#"+s.id)}));
+const collections=c=>c.ages?[...Object.keys(AGE_BOOKS).map(n=>n==="0"?{name:"0",label:"0, books for a new baby",shelf:"birthday",href:homeUrl("#age-0")}:{name:n,label:`Birthday books for age ${n}`,shelf:"birthday",href:homeUrl(`#age-${n}`)}),{name:`11...${OLDEST}`,label:`11...${OLDEST}, birthday books`,shelf:"birthday",href:homeUrl("#age-11")}]:c.parts?c.parts.map(([name,set])=>({name,shelf:c.in.includes(set)?set:c.in[c.in.length-1],href:homeUrl(`?for=${set}#gifts`)})):c.in.map(id=>SHELVES.find(s=>s.id===id)).filter(s=>s&&onShelf(s).length).map(s=>({name:s.nav||s.name,shelf:s.id,href:homeUrl("#"+s.id)}));
 const menu=()=>GROUPS.map(c=>{const l=collections(c);return l.length<2?`<a href="${l[0].href}" data-shelf="${l[0].shelf}">${esc(c.name)}</a>`:
   `<div class="nav-g"><button type="button" aria-expanded="false" aria-controls="nav-${c.id}" data-shelf="${l[0].shelf}">${esc(c.name)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="nav-p" id="nav-${c.id}" hidden><div class="nav-l${c.ages?" ages":""}">${c.ages?"<span>How old are they turning?</span>":""}${l.map(x=>`<a href="${x.href}" data-shelf="${x.shelf}"${x.label?` aria-label="${x.label}"`:""}>${esc(x.name)}</a>`).join("")}<a class="nav-all" href="${homeUrl("#gifts")}">All books</a></div></div></div>`;}).join("")+`<a class="nav-all" href="${homeUrl("#gifts")}">All books</a>`;
 /* The menu button on the left, the cart and the account (Jian, Dec 30: "account icon and cart icon", "a hamburger menu ... on the left-hand side").
@@ -684,6 +684,21 @@ function sideWork(){
     if(x||e.target===d||e.target.closest("a"))d.close();});
   document.addEventListener("hh-cart",()=>{const c=document.querySelector(".hd-cart"),n=inCart();c.setAttribute("aria-label",cartSays(n));c.lastElementChild.textContent=n;c.lastElementChild.hidden=!n;});
 }
+/* ---- for people who use a keyboard, or hear the page instead of seeing it ---- */
+/* a new step starts at its heading, so a screen reader reads on from there and Tab goes to the first field */
+const toHeading=el=>{const h=[...el.querySelectorAll("h1")].find(x=>x.getClientRects().length);if(!h)return;h.tabIndex=-1;h.focus({preventScroll:true});};
+/* many parts of a page are drawn again after a tap, and the button that was tapped is gone with the old drawing. Then the place on the page would be lost and Tab would start at the top.
+   This gives the place back to the same button in the new drawing. Nothing moves on the screen. Text boxes only when the keyboard was used, so a phone never opens its keys by itself. */
+{let last=null,sig=null,path=[],keys=false;const MARK=["id","name","value","href","aria-label"],same=(a,b)=>a.tagName===b.tagName&&a.type===b.type&&MARK.every(k=>a.getAttribute(k)===b.getAttribute(k))&&Object.keys(a.dataset).every(k=>a.dataset[k]===b.dataset[k]),
+  seen=e=>e.getClientRects().length&&!e.disabled;
+ const note=e=>{if(!e||e===document.body||e===document.documentElement)return;last=e;sig=e.cloneNode(false);path=[];for(let x=e.parentElement;x&&x!==document.body;x=x.parentElement)path.push(x);};
+ const back=()=>{const now=document.activeElement;if(now&&now!==document.body||!last||last.isConnected&&seen(last)||document.querySelector("dialog[open]"))return;
+   const root=path.find(x=>x.isConnected&&x.getClientRects().length)||document.getElementById("app");if(!root)return;
+   const to=[...root.querySelectorAll(sig.tagName)].find(x=>seen(x)&&same(sig,x));
+   if(to){if(!keys&&to.matches("textarea,input:not([type=checkbox]):not([type=radio]),select"))return;to.focus({preventScroll:true});}
+   else if(root!==document.getElementById("app")){if(!root.hasAttribute("tabindex"))root.tabIndex=-1;root.focus({preventScroll:true});}};
+ addEventListener("focusin",e=>note(e.target),true);addEventListener("pointerdown",()=>{keys=false;},true);addEventListener("keydown",()=>{keys=true;},true);
+ const soon=()=>[60,400,1200].forEach(t=>setTimeout(back,t));["click","change","close"].forEach(t=>addEventListener(t,soon,true));}
 /* the row of collections under a big category: opens with a tap, a click, Enter, or by resting the mouse on it. Escape, a tap elsewhere or leaving it closes it. */
 function menuWork(){
   const head=document.querySelector(".site-head"),gs=[...head.querySelectorAll(".nav-g")];if(!gs.length)return;
@@ -714,14 +729,15 @@ function chrome(){
   <header class="site-head"><div class="wrap">${burger()}<a class="brand" href="${root}index.html">${logo}${logoWord}</a>
   <nav class="nav" aria-label="Main">${menu()}</nav><a class="nav-cta" href="${root}choose.html">Start<span class="cta-more"> your book</span></a>${icons()}</div></header>`;
   head.insertAdjacentHTML("beforeend",side());document.body.prepend(...head.childNodes);menuWork();sideWork();
+  {const m=document.getElementById("app"),s=document.createElement("a");if(m){s.className="skip";s.href="#app";s.textContent=L("Skip to the page","Ir al contenido");s.onclick=e=>{e.preventDefault();m.tabIndex=-1;m.focus();};document.body.prepend(s);}}
   const foot=document.createElement("footer");foot.className="site-foot";
   foot.innerHTML=ES?`<div class="wrap"><div class="foot-grid"><div class="foot-brand"><span class="brand">${logo}${logoWord}</span><p>Libros que tienen de protagonista a quien más quieres.</p></div>
-   <div><h4>Libros</h4><ul><li><a href="${root}es.html#libros">Todos los libros</a></li><li><a href="${root}es.html#como">Cómo funciona</a></li><li><a href="${root}index.html">English</a></li></ul></div>
-   <div><h4>Ayuda</h4><ul><li><a href="${root}contact.html" lang="en" hreflang="en">Message us</a></li><li><a href="${root}emails.html">Los correos que recibes</a></li><li><a href="${root}thanks.html">Después de pedir</a></li></ul></div><div></div></div>
+   <div><h4 role="heading" aria-level="2">Libros</h4><ul><li><a href="${root}es.html#libros">Todos los libros</a></li><li><a href="${root}es.html#como">Cómo funciona</a></li><li><a href="${root}index.html">English</a></li></ul></div>
+   <div><h4 role="heading" aria-level="2">Ayuda</h4><ul><li><a href="${root}contact.html" lang="en" hreflang="en">Message us</a></li><li><a href="${root}emails.html">Los correos que recibes</a></li><li><a href="${root}thanks.html">Después de pedir</a></li></ul></div><div></div></div>
    <div class="foot-bottom"><span>© ${new Date().getFullYear()} Chimney Books</span><span>Un sitio de prueba: sin pedidos, sin archivos subidos, nada se guarda.</span></div></div>`:`<div class="wrap"><div class="foot-grid"><div class="foot-brand"><span class="brand">${logo}${logoWord}</span><p>Books that star the people you love, in their own words and drawings.</p></div>
-   <div><h4>Books</h4><ul><li><a href="${root}index.html#gifts">All books</a></li><li><a href="${root}listen.html">Listen to our books</a></li><li><a href="${root}index.html#art">Art gallery</a></li><li><a href="${root}gifts/fridge-gallery.html">My First Art Book</a></li><li><a href="${root}gifts/goodnight.html">Goodnight, Little Hero</a></li><li><a href="${root}calendar.html">Art calendar</a></li><li><a href="${root}clients.html">Client gifts</a></li></ul></div>
-   <div><h4>Occasions</h4><ul><li><a href="${root}birthday-books.html">Birthdays, 1 to 10</a></li><li><a href="${root}party-gift.html">Birthday parties</a></li><li><a href="${root}party-invitation.html">Free birthday invitation</a></li><li><a href="${root}party-thanks.html">Free thank-you card</a></li><li><a href="${root}valentines.html">Valentine's Day</a></li><li><a href="${root}lunar-new-year.html">Lunar New Year</a></li><li><a href="${root}mothers-day.html">Mother's Day</a></li><li><a href="${root}fathers-day.html">Father's Day</a></li><li><a href="${root}teacher.html">Teacher thank-you</a></li></ul></div>
-   <div><h4>Help</h4><ul><li><a href="${root}contact.html">Message us</a></li><li><a href="${root}index.html#how">How it works</a></li><li><a href="${root}index.html#faq">Questions</a></li><li><a href="${root}emails.html">The emails you get</a></li><li><a href="${root}help.html#shipping">Shipping</a></li><li><a href="${root}help.html#changes">Changes and refunds</a></li><li><a href="${root}help.html#photos">Your photos and privacy</a></li><li><a href="${root}art-box.html">Free Art Box</a></li></ul></div></div>
+   <div><h4 role="heading" aria-level="2">Books</h4><ul><li><a href="${root}index.html#gifts">All books</a></li><li><a href="${root}listen.html">Listen to our books</a></li><li><a href="${root}index.html#art">Art gallery</a></li><li><a href="${root}gifts/fridge-gallery.html">My First Art Book</a></li><li><a href="${root}gifts/goodnight.html">Goodnight, Little Hero</a></li><li><a href="${root}calendar.html">Art calendar</a></li><li><a href="${root}clients.html">Client gifts</a></li></ul></div>
+   <div><h4 role="heading" aria-level="2">Occasions</h4><ul><li><a href="${root}birthday-books.html">Birthdays, 1 to 10</a></li><li><a href="${root}party-gift.html">Birthday parties</a></li><li><a href="${root}party-invitation.html">Free birthday invitation</a></li><li><a href="${root}party-thanks.html">Free thank-you card</a></li><li><a href="${root}valentines.html">Valentine's Day</a></li><li><a href="${root}lunar-new-year.html">Lunar New Year</a></li><li><a href="${root}mothers-day.html">Mother's Day</a></li><li><a href="${root}fathers-day.html">Father's Day</a></li><li><a href="${root}teacher.html">Teacher thank-you</a></li></ul></div>
+   <div><h4 role="heading" aria-level="2">Help</h4><ul><li><a href="${root}contact.html">Message us</a></li><li><a href="${root}index.html#how">How it works</a></li><li><a href="${root}index.html#faq">Questions</a></li><li><a href="${root}emails.html">The emails you get</a></li><li><a href="${root}help.html#shipping">Shipping</a></li><li><a href="${root}help.html#changes">Changes and refunds</a></li><li><a href="${root}help.html#photos">Your photos and privacy</a></li><li><a href="${root}art-box.html">Free Art Box</a></li><li><a href="${root}accessibility.html">Accessibility</a></li></ul></div></div>
    <div class="foot-bottom"><span>© ${new Date().getFullYear()} Chimney Books</span><span>A test site: no orders, no uploads, nothing saved.</span></div></div>`;
   /* a way to reach us at the end of every page */
   if(!ES&&!document.getElementById("msg")){const a=document.createElement("aside");a.className="ask-band";a.innerHTML=`<div class="wrap"><p><b>Can't find it, or have a question?</b></p><a class="btn ghost" href="${root}contact.html${document.body.dataset.gift?`?about=book&book=${encodeURIComponent(document.body.dataset.gift)}`:""}">Message us</a></div>`;document.body.append(a);}
@@ -975,6 +991,9 @@ function artNote(g,o){
 /* assets/size.js and assets/cover.css: the printed cover, as the size picture and the closed front cover of a sample show it. Loaded once, with the page's own version number. */
 let sizeKit;const withSize=()=>sizeKit||(sizeKit=new Promise(ok=>{const me=[...document.scripts].find(x=>/assets\/site\.js/.test(x.src)),v=me?new URL(me.src).search:"",c=document.createElement("link"),s=document.createElement("script"),both=()=>{if(c.sheet&&window.HHSize)ok(window.HHSize);};
   c.rel="stylesheet";c.href=`${root}assets/cover.css${v}`;c.onload=both;s.src=`${root}assets/size.js${v}`;s.onload=both;document.head.append(c,s);}));
+/* assets/pic-words.js: what the pictures in a book show, for people who hear the page. Loaded once, when a book is on the page. */
+let picKit;const withPics=()=>picKit||(picKit=new Promise(ok=>{const me=[...document.scripts].find(x=>/assets\/site\.js/.test(x.src)),s=document.createElement("script");s.onload=ok;s.src=`${root}assets/pic-words.js${me?new URL(me.src).search:""}`;document.head.append(s);}));
+window.HHPics=(el,id,name,team)=>{if(ES)return;withPics().then(()=>{if(el.isConnected)HHPicSay(el,id,name,team);});};
 /* how the finished book was last turned */
 const SPUN={};window.HHSpineShow=()=>{const b=document.querySelector(".sn-go"),e=b&&b.closest(".sn");if(e&&e.dataset.side==="front")b.click();};
 /* a drawn cover whose page carries no words: its title is set only on the printed cover */
@@ -987,7 +1006,7 @@ function book(el,g,given,opt){
     const bk=HHBook.mount(el,{book:Object.assign({},BKS,{spreads:document.body.dataset.page==="start"&&(BKS.plan||BKS.trim)?BKS.spreads:BKS.spreads.slice(0,BKS.sampleSpreads)}),base:`${root}assets/books/${g.id}/`,vars:()=>vars(g,cur),note:()=>artNote(g,vars(g,cur)),own:ownPages(g),style:LOOK,pick:BKS.pages&&BKS.styles?pickLook:null,...pageChg(g,()=>cur)});
     return {get index(){return bk.index;},go:(k,q)=>bk.go(k,q),edit:f=>bk.edit(f),update(ng){cur=ng;bk.update();},title:()=>fill(BKS.title,vars(g,cur))};}
   let i=0,SP=wholeBook(g,V(g,given)),n=SP.length;
-  el.innerHTML=`<div class="spread" aria-live="polite"></div><div class="pager"><button type="button" data-p="-1">${L("Back","Atrás")}</button><span></span><button type="button" data-p="1">${L("Next","Siguiente")}</button></div><p class="notice"></p>`;
+  el.innerHTML=`<div class="spread"></div><div class="pager"><button type="button" data-p="-1">${L("Back","Atrás")}</button><span></span><button type="button" data-p="1">${L("Next","Siguiente")}</button></div><p class="notice"></p>`;
   const sp=el.querySelector(".spread"),lab=el.querySelector(".pager span"),[b,f]=el.querySelectorAll(".pager button"),note=el.querySelector(".notice");
   let o=V(g,given);
   const lays=p=>storyLays(g,o,p,B),page=p=>p.inside?`<div class="page in-cov"><p>${L("Inside of the cover. Blank in the printed book.","Interior de la tapa. En blanco en el libro impreso.")}</p></div>`:M(storyPage(g,o,p,B)),pre=titled(g)?1:0,inner=()=>n-1-pre-(g.sample.back?1:0); /* the open pairs of pages, without the two covers */
@@ -1006,7 +1025,7 @@ function book(el,g,given,opt){
       /* drawn again for a new photo or name, it stays the way it was turned */
       HHSize.spin(sn,g,now,B,{at:lidAt===k||lidAt===null&&SPUN.at===k?null:at,st:SPUN,intro:first&&front,map:M,open:()=>turn(front?1:-1)});lidAt=SPUN.at=k;}else lidAt="";
     /* measured again once the story font is in: the stand-in font is wider and would shrink the words for nothing */
-    const fit=()=>{if(g.sample.night)storyFit(sp);pageFit(sp);const c=sp.querySelector(".cv-real>div");if(c&&cv){cv.fit(c);real();}};fitNow=fit;fit();if(document.fonts)document.fonts.ready.then(fit);
+    const fit=()=>{if(g.sample.night)storyFit(sp);pageFit(sp);const c=sp.querySelector(".cv-real>div");if(c&&cv){cv.fit(c);real();}};fitNow=fit;fit();if(document.fonts)document.fonts.ready.then(fit);HHPics(sp,g.id,o.Kid);
     if(!spun())lab.textContent=front?L("Front cover","Portada"):sole?L("Page 1","Página 1"):s[0].shut?L("Back cover","Contraportada"):one?L(`Page ${q+1} of ${P}`,`Página ${q+1} de ${P}`):L(`Spread ${i-pre} of ${inner()}`,`Páginas ${i-pre} de ${inner()}`);
     if(!spun())chg();b.disabled=one?q===0:i===0;f.disabled=one?q===P-1:i===n-1;
     /* on a book's own page the names and choices sit under the sample, so "above" becomes a link down to them */
@@ -1023,7 +1042,7 @@ function book(el,g,given,opt){
   let rd=null; /* the voice that reads the sample aloud, for books that have one */
   const turn=(d,instant)=>{let fwd=d>0;const old=cur().map(x=>x.cloneNode(true));
     if(one){const r=Math.max(0,Math.min(P-1,q+d));if(r===q)return;q=r;i=q>>1;}else{const j=Math.max(0,Math.min(n-1,i+d));if(j===i)return;i=j;q=i*2;}
-    show();if(rd)rd.turned();if(instant||!window.HHMotion)return;
+    sp.setAttribute("aria-live","polite");show();if(rd)rd.turned();if(instant||!window.HHMotion)return;
     const ok=one?HHMotion.flip1(sp,old[0],cur()[0],fwd):HHMotion.flip(sp,old,cur(),fwd);if(!ok)HHMotion.turn(sp,fwd);else HHMotion.rustle&&HHMotion.rustle(rd&&rd.reading()?"":g.id);};
   el.onclick=e=>{const p=e.target.closest("[data-p]");if(p)turn(+p.dataset.p);if(e.target.closest("[data-cov]"))turn(i===n-1?-n:n);};
   hhLater(()=>{if(window.HHMotion){HHMotion.turnGestures(sp,d=>turn(d));sp.style.cursor="pointer";if(HHMotion.soundButton&&!el.querySelector(".hb-sound"))el.querySelector(".pager").append(HHMotion.soundButton());if(HHMotion.fullButton&&!el.querySelector(".hb-full"))el.querySelector(".pager").append(HHMotion.fullButton(el));
@@ -1032,7 +1051,7 @@ function book(el,g,given,opt){
   if(!opt&&!turns0&&g.spots&&window.HHPhotos)editor=r=>pageEdit(g,now,r,[]);
   show();
   if(g.spots){const on=()=>{if(!sp.isConnected){document.removeEventListener("hh-photo",on);return;}show();};document.addEventListener("hh-photo",on);}
-  return {get index(){return i;},go(k){turn(one?k*2-q:k-i,true);},edit(f){editor=f;chg(side);},update(ng){now=ng;o=V(g,ng);SP=wholeBook(g,o);n=SP.length;P=n*2;if(i>=n){i=n-1;q=i*2;}show();if(rd)rd.draw();},title:()=>fill(g.sample.title,o)};
+  return {get index(){return i;},go(k){turn(one?k*2-q:k-i,true);},edit(f){editor=f;chg(side);},update(ng){sp.removeAttribute("aria-live");/* a turned page is read out, a letter typed in the name box is not */now=ng;o=V(g,ng);SP=wholeBook(g,o);n=SP.length;P=n*2;if(i>=n){i=n-1;q=i*2;}show();if(rd)rd.draw();},title:()=>fill(g.sample.title,o)};
 }
 const img=(n,alt,cls,sm)=>`<img${cls?` class="${cls}"`:""} src="${root}assets/img/${n}${sm?"-sm":""}.webp" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 const pic=g=>g.photo?img(g.id,g.photo,"",true):fillSvg(art(g.card));
@@ -3078,7 +3097,7 @@ function start(){
   const p1=()=>(ed==="heirloom"?HEIR:g.price)-(from?g.price:0),ext=()=>g.bulk?HHTeam.extra(g,fam):two==="none"?0:addOn(g);
   const row=(name,v,title,sub,add,cur)=>`<label class="pair-opt${cur===v?" on":""}"><input type="radio" name="${name}" value="${v}"${cur===v?" checked":""}><span><b>${title}</b>${sub?`<small>${sub}</small>`:""}</span><em>${add}</em></label>`;
   const payLink=()=>{const a=document.querySelector('#soon a[href*="thanks.html"]');if(a)a.href=`${root}thanks.html?`+new URLSearchParams(Object.assign({gift:g.id},Object.fromEntries(Object.entries(given).filter(([,v])=>String(v).trim()!=="")),ed==="heirloom"?{ed}:{},two!=="none"?{two}:{},awayFee()?{ship:"1"}:{},two==="hero"&&hero2.trim()?{hero2:hero2.trim()}:{},lunar?{edn:"lunar"}:{},lnyc?{cv:"lny"}:{},o18?{o18:"1"}:{},pat?{fav:pfav.join(","),pal:ppal}:{pp:"0"},wd?{wd}:{},AC_KEY[g.id]&&!ac?{ac:"0"}:{},ac&&acl.some(x=>x.trim())?{acl:acl.slice(0,acLetters(acWord(o()[AC_KEY[g.id]])).length).map(x=>x.replace(/\|/g," ").trim()).join("|")}:{},o18&&o18f.trim()?{o18f:o18f.trim()}:{},lnyc&&lwish.trim()?{lw:lwish.trim()}:{},rh?{}:{rh:"0"},ES?{lang:"es"}:{},bed?{bed:"1"}:{},bed&&gnames.trim()?{gn:gnames.trim()}:{},bed&&gpet.trim()?{gp:gpet.trim()}:{},from?{from}:{},from&&bded?{bded}:{},npOk(g)&&!np?{np:"0"}:{},np&&why.trim()?{why:why.trim()}:{},g.bulk&&fam?{fam:String(fam)}:{},xo.voice?{voice:"1"}:{},xo.bi?{bi:xlang}:{},xo.more?{more:"1"}:{},xo.wall?{wall:"1"}:{},xo.puzzle?{puzzle:"1"}:{},xo.cal?{cal:"1"}:{},bigOn()?{big:"1"}:{},g.artUp&&LOOK?{style:LOOK}:{}));};
-  const go=k=>{step=Math.max(0,Math.min(steps.length-1,k));render();window.scrollTo(0,0);};
+  const go=k=>{step=Math.max(0,Math.min(steps.length-1,k));render();window.scrollTo(0,0);toHeading(body);};
   /* tap an earlier step to go back to it. Everything typed and every photo is still there */
   bar.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(+b.dataset.go);});
   const edit=root=>pageEdit(g,given,root,steps.slice(0,step).map((s,i)=>[ES?SN[s]:s,()=>go(i)]));

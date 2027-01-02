@@ -402,7 +402,7 @@ ready(()=>{
     /* covers load as they come near the middle, from the small copies (tools/covers); the full picture stands in if there isn't one */
     const dress=b=>{const i=b.querySelector("[data-bg]");if(!i)return;const full=i.dataset.bg,sm=full.replace(/^assets\/books\/([\w-]+)\/([\w-]+)\.webp$/,"assets/covers/$1--$2.webp"),im=new Image();im.fetchPriority=b===books[at(pos)]?"high":"auto";i.removeAttribute("data-bg"); /* before the small pictures further down the page */
       im.onload=()=>{i.style.backgroundImage=`url(${im.src})`;};im.onerror=()=>{im.onerror=null;i.style.backgroundImage=`url(${full})`;};im.src=sm;};
-    const info=document.createElement("div");info.className="hs-info";info.setAttribute("aria-live","polite");
+    const info=document.createElement("div");info.className="hs-info";/* read out only after a press on an arrow, not while the books move by themselves */
     info.innerHTML=`<button type="button" class="hs-arrow" data-d="-1" aria-label="Previous book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><a class="hs-text"><small></small><b></b><span></span></a><button type="button" class="hs-arrow" data-d="1" aria-label="Next book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>`;
     stage.after(info);
     const txt=info.querySelector(".hs-text"),[tK,tB,tS]=txt.children;
@@ -436,10 +436,15 @@ ready(()=>{
       if(still){pos=target;intro=1;}paint();if(still){raf=0;last=0;tell("hs-still");}else raf=requestAnimationFrame(loop);};
     const kick=()=>{if(reduce){pos=target;vel=0;grow=lit?.12:0;paint();tell("hs-still");return;}if(!raf&&inView){last=0;raf=requestAnimationFrame(loop);}};
     const go=(d,k=70)=>{soft=k;target=Math.round(target)+d;kick();},show=i=>go(Math.round(wrap(i-target)),46);
+    /* one small button stops everything that moves by itself up here: the books and the garland. It goes once the books stand still anyway */
+    const stop=document.createElement("button"),quiet=()=>{auto=false;if(!document.querySelector("[data-season],.gl"))stop.remove();};
+    if(!reduce){stop.type="button";stop.className="hs-stop";const face=()=>{const on=!document.documentElement.classList.contains("hs-calm");stop.setAttribute("aria-label",on?"Stop the moving pictures":"Let the pictures move");stop.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${on?"M9 7v10M15 7v10":"M9 6.5v11l8.5-5.5z"}"/></svg>`;};
+      stop.onclick=()=>{auto=!document.documentElement.classList.toggle("hs-calm");face();};face();stage.parentNode.append(stop);}
+    info.addEventListener("focusin",()=>{over=true;});info.addEventListener("focusout",()=>{over=false;});
     /* moves on by itself, slowly, until someone uses it */
     setInterval(()=>{if(auto&&!held&&!over&&!lit&&!drag&&!document.hidden&&inView)go(1,16);},5200);
     new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;if(inView)kick();else{cancelAnimationFrame(raf);raf=0;}})).observe(stage);
-    info.querySelectorAll(".hs-arrow").forEach(b=>b.addEventListener("click",()=>{auto=false;go(+b.dataset.d);}));
+    info.querySelectorAll(".hs-arrow").forEach(b=>b.addEventListener("click",()=>{info.setAttribute("aria-live","polite");quiet();go(+b.dataset.d);}));
     /* the book in the middle leans toward the mouse and opens its cover a little (style.css) */
     const front=e=>{const b=e.target.closest(".hs-book");return b&&books.indexOf(b)===cur;};
     stage.addEventListener("pointermove",e=>{
@@ -447,7 +452,7 @@ ready(()=>{
       if(e.pointerType!=="mouse"||reduce)return;const r=stage.getBoundingClientRect();ty=((e.clientX-r.left)/r.width-.5)*22;tx=-((e.clientY-r.top)/r.height-.5)*9;stage.classList.toggle("peek",!!front(e));kick();});
     stage.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")over=true;});
     stage.addEventListener("pointerleave",()=>{over=false;tx=ty=0;stage.classList.remove("peek");kick();});
-    stage.addEventListener("pointerdown",e=>{if(e.button||drag)return;drag={x:e.clientX,t:performance.now(),el:e.target.closest(".hs-book")};moved=0;vel=0;auto=false;stage.classList.remove("peek");stage.setPointerCapture(e.pointerId);});
+    stage.addEventListener("pointerdown",e=>{if(e.button||drag)return;drag={x:e.clientX,t:performance.now(),el:e.target.closest(".hs-book")};moved=0;vel=0;quiet();stage.classList.remove("peek");stage.setPointerCapture(e.pointerId);});
     const end=ok=>{if(!drag)return;const el=drag.el,idle=performance.now()-drag.t>90;drag=null;if(idle)vel=0;
       if(ok&&moved<6){const i=books.indexOf(el);if(i===cur&&i>=0){location.href=items[i].href;return;}if(i>=0){show(i);return;}}
       vel=Math.max(-9,Math.min(9,vel));soft=70;target=Math.round(pos+vel*.16);kick();};

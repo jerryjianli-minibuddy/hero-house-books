@@ -20,7 +20,7 @@ const faq=[
  [`What if they're older than ${hi}?`,`We don't have a birthday book for that yet. <a href="contact.html">Tell us the age</a>, and we'll see what we can do.`]];
 const row=({g,n})=>`<article class="bb" id="turning-${n}"><a class="bb-pic" href="gifts/${g.id}.html" tabindex="-1" aria-hidden="true"><img src="assets/img/${g.id}-sm.webp" alt="" width="640" height="480"${n>lo+1?' loading="lazy"':''}></a>
 <div class="stack"><span class="turn-line">Turning ${n}</span><h2>${esc(g.name)}</h2><p>${esc(g.tagline)}</p><p class="notice"><b>What we need from you:</b> ${esc(g.time.needs[0].toLowerCase()+g.time.needs.slice(1))}.</p>
-<a class="btn" href="gifts/${g.id}.html" aria-label="See ${esc(g.name)}, the book for turning ${n}">See the book</a></div></article>`;
+<a class="btn" href="gifts/${g.id}.html" aria-label="See the book ${esc(g.name)}, for turning ${n}">See the book</a></div></article>`;
 const main=`<main id="app"><div class="wrap">
 <section class="bb-top stack"><h1>Personalized birthday books for ages ${lo} to ${hi}</h1>
 <p class="lede">A different story for every birthday, about the year your child just had, with their name and face in it. One photo is enough. Cake is not included.</p>

@@ -3376,3 +3376,16 @@ dialog.side a:focus-visible,dialog.side summary:focus-visible{outline:2px solid 
 /* a line with the year on the spine of a Mother's or Father's Day book (spineBox in site.js) */
 .spine-box .st-ok{font-weight:400;align-items:flex-start}.spine-box .st-ok input{margin-top:4px}
 .spine-pick{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end}.spine-pick[hidden]{display:none}.spine-pick .notice{flex:1 1 220px;margin:0}
+
+/* ---- keyboard and screen reader (January 2027) ----
+   The marker around what the keyboard is on: dark green with a white line inside it, so it shows on white, sage, photos and the dark green footer. */
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible,[role=button]:focus-visible,input[type=checkbox]:focus-visible,input[type=radio]:focus-visible{outline:3px solid var(--brand-deep,#163f3b);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.site-foot a:focus-visible,.site-foot button:focus-visible{outline-color:#ffe25a;box-shadow:none}
+label:has(>input[type=file]:focus-visible){outline:3px solid var(--brand-deep,#163f3b);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.fld input:focus-visible,.fld select:focus-visible,.fld textarea:focus-visible,.gship textarea:focus-visible,.msg textarea:focus-visible{box-shadow:0 0 0 1.5px var(--accent)}
+h1[tabindex="-1"]:focus,main[tabindex="-1"]:focus,:is(div,section,ul,form,figure,fieldset)[tabindex="-1"]:focus{outline:none}
+.skip{position:absolute;left:12px;top:-80px;z-index:1000;background:#fff;color:var(--brand-deep,#163f3b);font:600 16px/1.2 var(--body);padding:13px 20px;border-radius:999px;text-decoration:none}.skip:focus{top:10px}
+@media print{.skip{display:none}}
+.home2 .hs{position:relative}.hs-stop{position:absolute;right:clamp(8px,2vw,24px);bottom:10px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--brand,#1d5550);cursor:pointer;display:grid;place-items:center;opacity:.75}.hs-stop:hover,.hs-stop:focus-visible{opacity:1}
+.hs-stop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hs-calm .gl *,.hs-calm .gl ::before,.hs-calm .gl ::after{animation-play-state:paused!important}.hs-calm .hs-fall{display:none}

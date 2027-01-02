@@ -29,6 +29,12 @@ Look at `shots/` yourself, every page, phone first. Things found only by eye so 
 
     node tools/site-check/site-qc.mjs --only orders --ids keys-asleep,our-pet --out /tmp/x
 
+## Blind and keyboard customers: access.mjs
+
+    node tools/site-check/access.mjs [--ids museum,coach-soccer]
+
+Checks that every page of every book on sale has words for its pictures, and orders a few books with the keyboard only. A new story book needs its own list in `assets/pic-words.js`. Without it a screen reader hears nothing about the pictures. run.sh runs it too.
+
 ## Before every merge: guard.mjs
 
     git fetch origin main && node tools/site-check/guard.mjs

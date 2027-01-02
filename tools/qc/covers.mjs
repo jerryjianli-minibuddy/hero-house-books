@@ -16,7 +16,7 @@ const LABELS={'grandpas-stories':['Your photo']};
 /* names on a drawn badge, looked at: they belong on the drawing */
 const BADGES={'best-loser':2};
 /* covers a person has looked at. right = how far the title may reach, in parts of the cover (the ladder starts there) */
-const SEEN={'goat-reason':{right:.465,why:'grain of the night picture, nothing drawn there'},'youre-welcome':{low:true,why:'cream on orange, the same as on the printed book, large and bold'}};
+const SEEN={'youre-welcome':{low:true,why:'cream on orange, the same as on the printed book, large and bold'}};
 const TYPES={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2'};
 const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(new URL(q.url,'http://x').pathname));if(!f.startsWith(ROOT+path.sep)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':TYPES[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);});
 await new Promise(ok=>srv.listen(0,'127.0.0.1',ok));const U=`http://127.0.0.1:${srv.address().port}`,{chromium}=createRequire(import.meta.url)('playwright'),b=await chromium.launch(),stops=new Set();let seen=0;if(shots)fs.mkdirSync(shots,{recursive:true});

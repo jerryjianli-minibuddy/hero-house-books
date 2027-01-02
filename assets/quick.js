@@ -9,14 +9,14 @@ const P=window.HHPrint,{esc}=P.site;
    bare = what the pages say when a field was left alone: [as written, said without the name]. drop = fields with no default at all.
    more = the extras, in the order of the story, with the page (sample spread, side) each one changes. */
 const QUICK={"goat-reason":{
-  look:["Skin","Fav"],who:{k:"Tuck",is:"TuckIs",label:"Who checks on them at night",opts:[["Mom","A woman"],["Dad","A man"],["Grandma","A woman"],["Grandpa","A man"]]},
+  look:["Fav"],who:{k:"Tuck",is:"TuckIs",label:"Who checks on them at night",opts:[["Mom","A woman"],["Dad","A man"],["Grandma","A woman"],["Grandpa","A man"]]},
   say:{Skin:"Their skin",Fav:"Their favorite color"},
   bare:{Old:[["Age {Old}. Old enough","Old enough"]],
     Teacher:[["Why was {Teacher}","Why was my teacher"],["{Teacher}","My teacher"]],
     Friend:[["Why did {Friend}","Why did my friend"],["It's {Friend}'s","It's your friend's"],["{Friend}","My friend"]],
     Cat:[["if {Cat} was asleep. {Cat} had","if the cat was asleep. The cat had"]],
     Say:[["{Say}","Sleep tight"]]},
-  photos:[["ded","The first page"],["id","The goat's file","A serious face is best."],["sleep","The last page, big","Asleep is best."],["tree","The tree of lost things","A lost toy, or somebody you miss."]],
+  photos:[["front","Their face"],["ded","The first page"],["id","The goat's file","A serious face is best."],["sleep","The last page, big","Asleep is best."],["tree","The tree of lost things","A lost toy, or somebody you miss."]],
   more:[
     {t:"What you say at the door",at:[10,1],f:["Say"],tap:["Sleep tight","I love you","See you in the morning","Good night, my love"]},
     {t:"What they do instead of sleeping",at:[4,0],w:"habit",tap:["Needed water. Twice.","Had one more question. It had four parts.","Suddenly hungry.","Wanted a different blanket."]},

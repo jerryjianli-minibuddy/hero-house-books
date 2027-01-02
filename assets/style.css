@@ -2911,7 +2911,7 @@ body:has(>#app):not(:has(>.site-head))::before{content:"";display:block;height:1
 .bk-do-it:not(.ppg,.ppg *) .page.page .wt:not(:has(.did,h4)){top:5%}
 .bk-do-it .spread .page.wide-l:has(img[src*="/arms"]) .wt.wt{right:36%;text-wrap:wrap}
 .bk-do-it:not(.ppg,.ppg *) .page:has(img[src*="/hello"]) .wt.wt p:not(.mid){font-size:1.3em}
-.bk-who-took-six .spread .page .wt p.shout:not(.s1,.s2,.s3){font-size:4.5em}.bk-who-took-six .spread .page .wt p.his.his{margin-top:10.8em}
+.bk-who-took-six .shout .q1{margin-right:.07em}.bk-who-took-six .shout .q2{margin-left:.07em}.bk-who-took-six .spread .page .wt p.shout:not(.s1,.s2,.s3){font-size:4.5em}.bk-who-took-six .spread .page .wt p.his.his{margin-top:10.8em}
 .bk-who-took-six:not(.ppg,.ppg *) .page.page .wt.wt:has(.eye){top:4.5%;gap:.3em}.bk-who-took-six .spread .page .wt.wt:has(.eye) p{font-size:1.2em}
 .bk-who-took-six .spread .page.art-page:has(img[src*="/night-1"]) .wt.wt{top:4.5%;font-size:.7em}.ppg.bk-who-took-six .spread .page.art-page:has(img[src*="/night-1"]) .wt.wt.wt,.ppg .bk-who-took-six .spread .page.art-page:has(img[src*="/night-1"]) .wt.wt.wt{top:4.8%;font-size:.93em}
 .bk-crowd .spread .page .wt.wt:has(.sky):not(:has(.board)){top:4%}.bk-crowd:not(.ppg,.ppg *) .page.page.wide-l .wt.wt:has(.sky){font-size:.7em}

@@ -125,7 +125,7 @@ const TUNES={"first-star":[68.57143,"goodnight goodnight-warm big-bedtime hold-y
   "bouncing-ball":[57.31342,"everybodys-nose peanut has-a-dragon used-to-be-quiet one-second-ouch youre-welcome doctor-now do-it"],
   "tiptoe":[73.84615,"night-shift what-cat clover-happy stay-there bottom-drawer fairest coming-this-way"],
   "island-porch":[68.57143,"each-other not-a-hat not-monday in-my-words coach-at-home"],
-  "jig-in-boots":[55.38463,"mom-in-trouble cant-find-shoe never-bremen one-of-each not-yet-hose"],
+  "jig-in-boots":[55.38463,"mom-in-trouble burnt-one cant-find-shoe never-bremen one-of-each not-yet-hose"],
   "march-of-socks":[65.08474,"carry voted-to-keep same-age applause two-against coach-rules kid-parade"],
   "banjo-fence":[68.57143,"not-a-rex slowpoke socks three-houses picked-us our-pet"],
   "rag-tag":[72.91138,"all-did-it best-loser clang we-forgot fridge-gallery"],

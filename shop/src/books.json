@@ -354,6 +354,10 @@
   "name": "Mom, You’re in Trouble!",
   "price": 4799
  },
+ "burnt-one": {
+  "name": "Mom Likes the Burnt One",
+  "price": 4799
+ },
  "you-were-there": {
   "name": "You Were There, Mom",
   "price": 4799
@@ -544,10 +548,6 @@
  },
  "half-of": {
   "name": "Half of Mom",
-  "price": 4799
- },
- "own-room": {
-  "name": "Nora Gets Her Own Room",
   "price": 4799
  }
 }

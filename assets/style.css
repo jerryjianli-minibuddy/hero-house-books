@@ -3395,29 +3395,30 @@ h1[tabindex="-1"]:focus,main[tabindex="-1"]:focus,:is(div,section,ul,form,figure
 .bk-burnt-one .kd-pc{isolation:isolate}/* the necks are in the drawings */.bk-burnt-one .kd-hd>svg.kd-nk{display:none!important}
 .bk-burnt-one .spread .page .wt.wt{text-align:left;gap:0;color:#3a2317;font-size:calc(var(--z)*var(--u)*var(--fit,1));text-wrap:pretty;text-shadow:none}.bk-burnt-one .spread .page .wt.wt.lt{color:#fff3d6}
 .bk-burnt-one .spread .page .wt.wt p{margin:0;font:500 1em/1.32 "Fredoka",var(--story);color:inherit}.bk-burnt-one .spread .page .wt.wt p+p{margin-top:calc(var(--g)*1em)}.bk-burnt-one .spread .page .wt.wt i{font-style:normal;color:#b02a1c;font-weight:600}.bk-burnt-one .spread .page .wt.wt.lt i{color:#ffd24d}
-.bk-burnt-one .spread .page .wt.wt p.bang{font-size:2.9em;font-weight:700;line-height:.98;color:#c4281c;letter-spacing:-.01em}.bk-burnt-one .spread .page .wt.wt p.low{position:absolute;left:0;top:calc(72*var(--u));font-size:1.9em}
+.bk-burnt-one .spread .page .wt.wt p.bang{font-size:2.9em;font-weight:700;line-height:.98;color:#c4281c;letter-spacing:-.01em}
 .bk-burnt-one .spread .page .wt.at-s5l :is(p,h5),.bk-burnt-one .spread .page .wt.at-blast :is(h5,p){font-family:"Caveat",cursive;color:#1f4fa8}.bk-burnt-one .spread .page .wt.at-s5l h5{font:700 1em/1.1 "Caveat",cursive;margin:0 0 .25em}.bk-burnt-one .spread .page .wt.at-s5l p{font-weight:700;line-height:1.15;color:#c4281c}
-.bk-burnt-one .spread .page h4{font:700 calc(10.2*var(--u)*var(--k,1))/1.04 "Fredoka",var(--story);color:#3a2317;text-align:center;margin:0;letter-spacing:-.005em}.bk-burnt-one .spread .page h4 b{font-weight:700;color:#c4281c}
-.bk-burnt-one .spread .page .wt.at-bcover{left:3%;right:3%;top:4%;text-align:center;--z:4;--room:.3}.bk-burnt-one .spread .page .wt.at-btitle{left:8%;right:8%;top:12%;text-align:center;--z:4;--g:1;--room:.38}.bk-burnt-one .spread .page .wt.at-btitle h4{font-size:calc(9*var(--u)*var(--k,1))}.bk-burnt-one .spread .page .wt.at-btitle p{margin-top:1em;text-align:center}
+.bk-burnt-one .spread .page h4{font:700 calc(10.2*var(--u))/1.04 "Fredoka",var(--story);color:#3a2317;text-align:center;margin:0;letter-spacing:-.005em}.bk-burnt-one .spread .page h4 span{font-size:calc(1em*var(--k,1))}.bk-burnt-one .wt q{quotes:none;white-space:nowrap}.bk-burnt-one .spread .page h4 b{font-weight:700;color:#c4281c}
+.bk-burnt-one .spread .page .wt.at-bcover{left:3%;right:3%;top:4%;text-align:center;--z:4;--room:.3}.bk-burnt-one .spread .page .wt.at-btitle{left:8%;right:8%;top:9%;text-align:center;--z:3.9;--g:1;--room:.38}.bk-burnt-one .spread .page .wt.at-btitle h4{font-size:calc(9*var(--u))}.bk-burnt-one .spread .page .wt.at-btitle p{margin-top:1em;text-align:center}
 .bk-burnt-one .spread .page .wt.at-bback{left:12%;right:12%;top:13%;text-align:center;--z:4.4;--g:.5;--room:.55}
 .bk-burnt-one .spread .page .wt.at-blast{left:15%;right:15%;top:14%;--z:6;--g:0;--room:.72}.bk-burnt-one .spread .page .wt.at-blast h5{font:700 1em/1.05 "Caveat",cursive;margin:0;text-align:center}.bk-burnt-one .spread .page .wt.at-blast p.small{font:700 .72em/1.2 "Caveat",cursive;color:#3a2317;text-align:center;margin:.2em 0 0}.bk-burnt-one .wt.at-blast .ln{display:block;height:calc(8.6*var(--u));border-bottom:calc(.25*var(--u)) solid #8fa6cf}
 .bk-burnt-one .spread .page .wt.at-s1l{left:22%;top:7%;right:6%;--z:5.2;--g:0.5;--room:0.32}
-.bk-burnt-one .spread .page .wt.at-s2l{left:22%;top:7%;right:5%;--z:4.5;--g:0.22;--room:0.32}
+.bk-burnt-one .spread .page .wt.at-s2l{left:22%;top:5%;right:4%;--z:4.3;--g:0.2;--room:0.28}
 .bk-burnt-one .spread .page .wt.at-s2r{left:56%;top:6%;right:4%;--z:3.9;--g:0.35;--room:0.37}
 .bk-burnt-one .spread .page .wt.at-s3l{left:5%;top:4%;right:4%;--z:3.85;--g:0.25;--room:0.135}
 .bk-burnt-one .spread .page .wt.at-s3r{left:5%;top:4%;right:4%;--z:3.85;--g:0.25;--room:0.15}
 .bk-burnt-one .spread .page .wt.at-s4l{left:7%;top:8%;right:10%;--z:5;--g:0.5;--room:0.28}
-.bk-burnt-one .spread .page .wt.at-s5l{left:18%;top:10%;right:16%;--z:7.6;--g:0.1;--room:0.55}
+.bk-burnt-one .spread .page .wt.at-s5l{left:18%;top:10%;right:16%;--z:7.6;--g:0.1;--room:0.5}
 .bk-burnt-one .spread .page .wt.at-s5r{left:6%;top:7%;right:5%;--z:4.2;--g:0.4;--room:0.26}
 .bk-burnt-one .spread .page .wt.at-s6l{left:17%;top:6%;right:5%;--z:3.85;--g:0.35;--room:0.32}
 .bk-burnt-one .spread .page .wt.at-s7l{left:58%;top:5%;right:2%;--z:3.6;--g:0.4;--room:0.33}
-.bk-burnt-one .spread .page .wt.at-s7r{left:4%;top:4%;right:51%;--z:3.5;--g:0.25;--room:0.22}
+.bk-burnt-one .spread .page .wt.at-s7r{left:4%;top:4%;right:51%;--z:3.5;--g:0.25;--room:0.185}
 .bk-burnt-one .spread .page .wt.at-s8l{left:20%;top:6%;right:4%;--z:4.5;--g:0.35;--room:0.22}
 .bk-burnt-one .spread .page .wt.at-s9l{left:7%;top:8%;right:10%;--z:4.5;--g:0.45;--room:0.55}
-.bk-burnt-one .spread .page .wt.at-s10r{left:5%;top:4%;right:4%;--z:3.6;--g:0.2;--room:0.2}
+.bk-burnt-one .spread .page .wt.at-s10l{left:6%;top:5%;right:6%;--z:4.1;--g:0.25;--room:0.27}
+.bk-burnt-one .spread .page .wt.at-s10r{left:79%;top:47%;right:1%;--z:4.6;--g:0;--room:0.12}
 .bk-burnt-one .spread .page .wt.at-s11l{left:7%;top:9%;right:2%;--z:5;--g:0.35;--room:0.5}
 .bk-burnt-one .spread .page .wt.at-s12l{left:7%;top:6%;right:5%;--z:4;--g:0.32;--room:0.43}
-.bk-burnt-one .spread .page .wt.at-s13l{left:55%;top:4%;right:2%;--z:3.45;--g:0.35;--room:0.34}
+.bk-burnt-one .spread .page .wt.at-s13l{left:57%;top:4%;right:1.5%;--z:3.4;--g:0.35;--room:0.31}
 .bk-burnt-one .spread .page .wt.at-s13r{left:6%;top:5%;right:5%;--z:3.9;--g:0.2;--room:0.19}
 .bk-burnt-one .spread .page .wt.at-s14l{left:7%;top:8%;right:10%;--z:4.5;--g:0.5;--room:0.45}
 /* end burnt-one */
